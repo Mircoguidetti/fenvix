@@ -1,0 +1,152 @@
+US 7,480,610 B2
+
+13
+
+the flop means that software state replay tool 301 must use the
+previous input value to calculate the state update. More par-
+ticularly, the effective algorithm depends upon the path length
+between the FPGA input and the flop D input, which is “p” in
+the example, as well as the time between edges of Clk1 and
+Clk2. Both these values are measured in veycles. The algo-
+rithm may therefore be described as:
+
+time__between__edges := timestamp(posedge Clk2) -—
+timestamp(posedge
+Clk1); if
+(time__between__edges < t)
+use sampled input for state update
+calculation else if (time__between_edges >= t+p)
+use sampled input for state update
+calculation else*
+use previously sampled input for state update calculation
+
+With various implementations of the invention, this algo-
+rithm may be incorporated in the input stream to the software
+state replay model. With these implementations, no changes
+to the software state replay model itself are required beyond
+the path duplication discussed above. It also should be noted
+that, with various examples of the invention, clock edges may
+not explicitly time stamped. Instead, however, 8-bit deltas
+between edges may be available to software state replay tool
+301, from which timestamps may be computed.
+
+The problem of modeling cross-domain nets becomes
+more complex if there are multiple paths which sample nets
+that transition on another clock domain. For example, FIG. 10
+illustrates a cross-domain net with multiple paths. In this
+example, the pipeline delays p1 and p2 might be different. If
+so, then there might exist points in time where one but not
+both ofthe flop D input samples are inconsistent with an input
+sampled at I, following the reasoning discussed in detail
+above. As a result, the nets need to be split.
+
+After splitting, inputs for I are duplicated in most cases to
+produce inputs for 12, as graphically illustrated in FIG. 11.
+The situation where the inputs differ is based on the algorithm
+for adjusting input values as discussed in detail above. In this
+situation, the inputs would differ because I has an associated
+pipeline delay of p1, while 12 has a delay of p2. Therefore,
+each input has a different region of time in which input
+samples would be inconsistent with flop data samples. Of
+course, there may be more complex netlists with, for
+example, reconvergent fan-out and different path lengths
+along each net. For these more complex arrangements, not
+only the inputs but also the associated logic would be dupli-
+cated, as illustrated in FIG. 12. In this figure, the input labeled
+“15” is the input with path length of 5 to a flop, while the input
+labeled “14” is the input with path length 4 to a flop. The node
+“A” is duplicated with node “A” to reproduce the logic cor-
+rectly. The netlist configuration may yet be more complex
+with another flop introduced. As shown in FIG. 13, the addi-
+tional flop produces a path of length 3 from input I, and
+requires still more logic duplication.
+
+It should be noted, however, that the addition ofa flop will
+not necessarily require the duplication of an input or of logic
+if it does not add a new path length to the netlist. An example
+of this situation is illustrated in FIG. 14. A second cross-
+domain input may also complicate the model, as illustrated in
+FIG. 15.
+
+From the foregoing examples, some general principles for
+a path-splitting algorithm to model a reconvergent fan-out
+netlist with two inputs emerge. For as many different vcycle
+path lengths as there are from a cross-domain input to a flop
+
+10
+
+15
+
+14
+
+data input, there must be that many inputs in the model. For
+example, if there are three different veycle path lengths, the
+input must be duplicated twice to produce three different
+inputs. Also, logic elements must be duplicated as necessary
+when inputs are duplicated, in order to preserve the logical
+integrity of the netlist (i.e., it must compute the same logic
+value.) If a logic element lies along two different paths of
+different vcycle length, it may be shared only if all paths
+leading from that logic element forward to flop data inputs all
+have the same vcycle length. The node “D” in the previously-
+described examples above is an example of this. While the
+previously-discussed examples did not describe the situation
+where a node “D” has a multiple fan-out meeting this condi-
+tion, but they will be appreciated from the foregoing expla-
+nation.
+
+Repetitive scheduling is a technique that may be applied to
+some nets that transition on two time domains. This type of
+configuration introduces an unreliability in FPGA input sam-
+pling for the software state replay tool 301. In general, a net
+which transitions on two time domains is sampled twice at the
+input to the FPGA: at the vcycle in which the net might
+change with respect to each time domain. The repetitive
+scheduling case thus introduces multiple time points at which
+a net might change.
+
+FIG. 16 illustrates an example of a netlist using repetitive
+scheduling. In this figure, net values that are transported
+between FPGAs must occupy a particular time slice in the
+virtual wires multiplexing over the physical FPGA intercon-
+nect. In other words, each net value can be said to be trans-
+ported on a particular veycle. Transport is always with respect
+to a particular user clock that is relevant to the transitioning
+and sampling of the net. In this figure, the values on net A are
+transported with respect to Clk1, as are the values on net C.
+Values on net B are transported with respect to Clk2. These
+values will be transported on vcycles that follow an edge of
+the clock. FIG. 17 illustrates a timing diagram showing the
+time slices available for transport in each clock domain (CIk1
+and Clk2). More particularly, this figure shows transport with
+so-called “repetitive scheduling.” The dotted line shows how
+net transitions would affect each other (implicitly assuming
+intra-FPGA transport delays of 0, which is not generally true,
+but the general principle nonetheless still applies.)
+Repetitive scheduling is used when the dependency of C on
+B is recognized by the compiler. Transport of values on net C
+and any other values scheduled for transport after it) is
+scheduled iteratively as long as Clk1 is held low. This allows
+transitions on B to influence C as long as some minimum
+setup time is met. Without repetitive scheduling, the result of
+a transition on net B could be missed on net C, while still
+maintaining a correct setup time with respect to the next
+positive edge of Clk1. In fact, a transition on net B could be
+dropped entirely in some circumstances, particularly when
+Clk1 is held still.
+
+For example, referring to the timing diagram illustrated in
+FIG. 17, in case 1 the transition on Clk2 edge cannot be seen
+on next edge of Clk1 because transport of B follows transport
+of C. With Case 2, the transport is interleaved well, as B
+precedes C, but the previous transition on B is missed entirely.
+Repetitive scheduling avoids this problem by scheduling the
+transport of C repeatedly throughout the negative edge of
+Clk1. Referring back to FIG. 15 the sampling of net C will be
+on some time slice, i.¢., one of the repetitively scheduled time
+slices in which C could potentially be transported, but not
+necessarily the time slice on which C was actually trans-
+ported. With various examples of the invention, sampling at
+all repetitively scheduled time slices would introduce too
+much overhead in the FPGA input sampling. Therefore,
+

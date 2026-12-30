@@ -1,0 +1,23 @@
+U.S. Patent Mar. 31, 2009 Sheet 20 of 102 US 7,512,728 B2
+
+DURING
+EVALUATION
+
+~Eval==
+
+Stabilize
+Logic
+
+Mux-wire=1
+
+Enable
+inputs
+
+INPUT-EN = 1;
+RESET-EDGE-REGS = 1
+
+~Eval==
+
+542
+
+FIG. 20

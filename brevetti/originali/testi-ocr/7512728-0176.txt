@@ -1,0 +1,165 @@
+US 7,512,728 B2
+
+145
+
+MEMFSM unit 1240 to the address/control mux 1246 so that
+the address and control signals on bus 1239 are sent to the
+high bank SRAM on bus 1277. Thereafter, a write data trans-
+fer occurs from the FPGA logic devices to the SRAM
+memory devices. If the mem_wr_H signal on line 1271 is a
+logic 0, a read operation is desired so the Simulation system
+waits for data on the FPGA bus FD[63:32] placed there by the
+SRAM memory device. As soon as data is ready, the read data
+transfer occurs from the SRAM memory devices to the FPGA
+logic devices.
+
+As shown in FIG. 57, address and control signals are pro-
+vided to low bank SRAM memory device and the high bank
+memory device via bus 1276 and 1277, respectively. The bus
+1276 for the low bank corresponds to the combination of the
+buses 1229 and 1216 in FIG. 56. Similarly, the bus 1277 for
+the high bank corresponds to the combination of the buses
+1214 and 1215 in FIG. 56.
+
+The operation of the CTRL_FPGA unit 1200 for the
+memory Simulation system in accordance with one embodi-
+ment of the present invention is generally as follows. The
+DONE signal on line 1259, which is provided to the comput-
+ing system and the MEMFSM unit 1240 inthe CTRL_FPGA
+unit 1200 indicates the completion of a Simulation write/read
+cycle. The DATAXSFR signal on line 1260 indicates the
+occurrence of the DMA data transfer period of the Simulation
+write/read cycle. Memory address/control signals on both of
+the FPGA bus FD[31:0] and FD[63:32] are provided to the
+memory address/control latch 1243 and 1247 for the high and
+low banks, respectively. For either bank, MEMFSM unit
+1240 generates the latch signal (1263 or 1269) to latch the
+address and control information. This information is then
+provided to the SRAM memory devices. The mem_wr signal
+is used to determine if'a write or a read operation is desired. If
+a write is desired, data is transferred from the FPGA logic
+devices 1201-1204 to the SRAM memory devices via the
+FPGA bus. If a read is desired, the Simulation system waits
+for the SRAM memory device to put the requested data onto
+the PFGA bus for transfer between the SRAM memory
+device to the FPGA logic devices. For DMA data transfers of
+SPACE4 and SPACES, the select signal on lines 1265, 1269
+can select the output of the address counter 1245 as the data to
+be transferred between the main computing system and the
+SRAM memory devices in the Simulation system. For all of
+these accesses, appropriate wait cycles are inserted so that
+logic processes data only when it is ready and data is avail-
+able.
+
+FIG. 60 shows a more detailed view of the memory read
+data double buffer 1251 (FIG. 57). Each memory block N in
+each FPGA logic device has a double buffer to latch in the
+relevant data which may be coming in at different times, and
+then finally buffering out this relevant latched data at the same
+time. In FIG. 60, double buffer 1391 for memory block 0
+includes two D-type flip-flops 1340 and 1341. The output
+1343 of the first D flip-flop 1340 is coupled to the input of the
+second D flip-flop 1341. The output 1344 of the second D
+flip-flop 1341 is the output of the double buffer, which is
+provided to the memory block N interface in the user’s design
+logic. The global clock input is provided to the first flip-flop
+1340 on line 1393 and the second flip-flop 1341 on line 1394.
+
+The first D flip-flop 1340 receives on line 1342 its data
+input from the SRAM memory devices via bus 1283 and the
+FPGA bus FD[63:32] for the high bank and FD[31:0] for the
+low bank. The enable input is coupled to line 1345 which
+receives the rd_latx (e.g., rd_lat0) signal from the EVALF-
+SMX unit for each FPGA logic device. Thus, for read opera-
+tions (i-e., wrx=0), the EVALFSMx unit generates the rd_latx
+signal to latch in the data on line 1342 to line 1343. The input
+
+10
+
+20
+
+25
+
+30
+
+40
+
+fon
+3
+
+146
+
+data for all the double buffers of all memory blocks may come
+in at different times, the double buffer ensures that all of the
+data is latched in first. Once all the data is latched in to D
+flip-flop 1340, the clk_en signal (i.e., the software clock) is
+provided on line 1346 as the clock input to the second D
+flip-flop 1341. When the clk_en signal is asserted, the latched
+data on line 1343 is buffered into D flip-flop 1341 to line
+1344.
+
+For the next memory block 1, another double buffer 1392
+substantially equivalent to double buffer 1391 is provided.
+The data from the SRAM memory devices are input on line
+1396. The global clock signal is input on line 1397. The
+clk_en (software clock) signal is input to the second flip-flop
+(not shown) in the double buffer 1392 on line 1398. These
+lines are coupled to analogous signal lines for the first double
+buffer 1391 for memory block 0 and all other double buffers
+for other memory blocks N. The output double buffered data
+is provided on line 1399.
+
+The rd_latx signal (e.g., rd_lat1) for the second double
+buffer 1392 is provided on line 1395 separately from other
+rd_latx signals for other double buffers. More double buffers
+are provided for other memory blocks N.
+
+The state diagram of the MEMF'SM unit 1240 will now be
+discussed in accordance with one embodiment of the present
+invention. FIG. 58 shows such a state diagram of the finite
+state machine of the MEMFSM unit in the CTRL_FPGA unit.
+The state diagram in FIG. 58 has been structured so that the
+three periods within the Simulation write/read cycle are also
+shown with their corresponding states. Thus, states 1300-
+1301 correspond to the DMA data transfer period; states
+1302-1304 correspond to the evaluation period; and states
+1305-1314 correspond to the memory access period. Refer to
+FIG. 57 in conjunction with FIG. 58 in the discussion below.
+
+Generally, the sequence of signals for the DMA transfer,
+evaluation, and memory access is set. In one embodiment, the
+sequence is as follows: DATA_XSFR triggers the DMA data
+transfer, if any. The LAST signals for both high and low banks
+are generated at the completion of the DMA data transfer and
+trigger the DONE signal to indicate the completion of the
+completion of the DMA data transfer period. The XSFR_
+DONE signal is then generated and the EVAL cycle then
+begins. At the conclusion of EVAL, memory read/write can
+begin.
+
+Turning to the top of FIG. 58, state 1300 is idle whenever
+the DATAXSER signal is at logic 0. This indicates that no
+DMA data transfers are occurring at the moment. When the
+DATAXSER signal is at logic 1, the MEMFSM unit 1240
+proceeds to state 1301. Here, the computing system requires
+DMA data transfer between the computing system (main
+memory in FIGS. 1, 45, and 46) and the Simulation system
+(FPGA logic devices 1201-1204 or SRAM memory device
+1205, 1206 in FIG. 56). Appropriate wait cycles are inserted
+until the DMA data transfer is complete. When the DMA
+transfer has completed, the DATAXSFR signal returns to
+logic 0.
+
+When the DATAXSER signal returns to logic 0, the gen-
+eration of the start signal is triggered in the MEMFSM unit
+1240 at state 1302. The start signal starts the EVAL counter
+1242, which is a programmable counter. The duration of the
+programmed counts in the EVAL counter is equivalent to the
+duration of the evaluation period. So long as the EVAL
+counter is counting at state 1303, the EVAL signal is asserted
+at logic 1 and provided to the EVALFSMx in each FPGA
+logic device as well as the MEMFSM unit 1240. At the end of
+the count, the EVAL counter presents the EVAL signal at
+logic 0 to the EVALFSMsx in each FPGA logic device and the
+MEMFSM unit 1240. When the MEMFSM unit 1240
+

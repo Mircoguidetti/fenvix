@@ -1,0 +1,144 @@
+US 2008/0306721 Al
+
+the said design code or in the net-list) can be collected during
+the Ist simulation run, (the front-stage simulation), and the
+said one or more post-1st simulation runs are executed fast
+while obtaining the visibility, thereby providing both fast
+simulation speed and high visibility for debugging.
+
+131. The design verification method, in which there is no
+change in the design objects, where the minimal simulation
+results are saved during the run of the front-stage simulation,
+the saved simulation results are used for running one or more
+back-stage simulations either in parallel with two or more
+simulators or in sequence with a single simulator, and, if
+necessary, the signal dump for one or more variables or sig-
+nals in one or more design objects is carried out during the
+back-stage simulation, thereby achieving high visibility.
+
+132. The design verification method, in which a simulation
+at the higher level of abstraction is executed in such a way that
+its simulation result is entirely or partially corrected by using
+the simulation result from a simulation at the lower level of
+abstraction.
+
+133. A design verification apparatus comprising: a verifi-
+cation software and at least two or more different verification
+platforms, wherein the said verification software instruments
+the additional code or circuit into the design code or into the
+net-list in an automatic way so that the necessary information
+(with which one or more post-Ist verification runs as the
+back-stage verification on the verification platforms among
+which at least one verification platform is different from the
+verification platform for the 1st verification run can be
+executed against one or more design objects in the said design
+code or net-list) can be collected during the 1st verification
+run, which is the front-stage verification, and the said one or
+more post-1st verification runs are executed fast.
+
+134. A design verification method, in which one or more
+design bugs in the design code or in the design net-list are
+identified and corrected by running a number of verification
+executions using at least two or more verification platforms in
+a hybrid way, comprising the following steps: some of the
+said verification executions are decomposed into the Ist veri-
+fication run as the front-stage verification and the post-1st
+verification runs as the back-stage verification; an additional
+code or a circuit is instrumented into the design code or the
+design net-list in an automatic way so that the necessary
+information (with which one or more post-1st veritication
+runs as the back-stage verification on the verification plat-
+forms among which at least one verification platform is dif-
+ferent from the verification platform for the 1st verification
+run can be executed against one or more design objects in the
+said design code or in the design net-list) can be collected
+during the 1st simulation run (front-stage simulation), and the
+said one or more post-1st simulation runs are executed fast as
+they are executed against one or more specific blocks only.
+
+135. A design verification method, in which an additional
+verification uses the results from previous execution of an
+arbitrary simulation, simulation acceleration, hardware emu-
+lation, or prototyping, comprising the following steps” the
+said additional verification is decomposed into the 1 st verifi-
+cation run as the front-stage verification and the post-Ist
+verification runs as the back-stage verification; verification
+software instruments an additional code or a circuit to in the
+design code or into the net-list in an automatic way so that the
+necessary information (with which one or more post-1st veri-
+fication runs as the back-stage verification can be executed
+against one or more design objects in the said design code or
+in the design net-list) can be collected during the 1st verifi-
+
+Dec. 11, 2008
+
+cation run, which is the front-stage verification, and the said
+one or more post-1st verification runs are executed fast.
+
+136. A design verification apparatus comprising: a verifi-
+cation software and at least one or more verification plat-
+forms, wherein the said verification software instruments an
+additional code or a circuit into the design code or into the
+net-list in an automatic way so that the dynamic information
+can be collected during one or more verification runs(simu-
+lation runs or simulation acceleration runs), and the said
+dynamic information collected is re-used at the post-debug-
+ging simulation after at least one design object is changed for
+debugging, thereby entirely or partially reducing total verifi-
+cation time.
+
+137. A design verification method comprising: by using a
+verification software and at least one or more verification
+platforms the additional code or circuit is instrumented into
+the design code or into the design net-list in an automatic way
+so that the dynamic information can be collected during one
+or more verification runs(simulation runs or simulation accel-
+eration runs), and the collected dynamic information is re-
+used at the post-debugging simulation after at least one design
+object is changed for debugging, thereby entirely or partially
+reducing total verification time.
+
+138. A design verification method according to claim 137,
+wherein the detection method of finding verification time in
+the case when the verification result of at least one design
+object changed for debugging differs from the verification
+result of the said design object before the change, includes to
+compare either all values of outputs and inouts of the said
+design object before and after the change, or compare all
+values of outputs of the said design object before and after the
+change in an automatic way, or to apply the re-simulation
+input stimuli(input information for replay), obtained in one or
+more verification runs(simulation runs or simulation accel-
+eration runs) before modification, to the said changed design
+object in an automatic way, or to compare either all values of
+outputs and inouts of the said design object before and after
+the change or compare all values of outputs of the said design
+object before and after the change, and to apply the re-simu-
+lation input stimuli(input information for replay), obtained in
+one or more verification runs(simulation runs or simulation
+acceleration runs) before modification, to the said changed
+design object in an automatic way.
+
+139. A design verification method according to claim 137,
+wherein the verification run(simulation run or simulation
+acceleration run), after at least one design object has been
+modified, is executed only either with the said at least one
+design object changed for debugging and its re-execution
+input stimuli or with the said at least one design object
+changed for debugging, its re-execution input stimuli(input
+information for replay) and only the part of design objects
+unchanged at least up to the first verification time when the
+verification result of at least one design object changed for
+debugging differs from the verification result of the said
+design object before the change from the verification time 0.
+
+140. A design verification method according to claim 137,
+wherein the verification run(simulation run or simulation
+acceleration run), after at least one design object has been
+modified, is executed with all the design objects after the first
+time when the verification result of at least one design object
+changed for debugging differs from the verification result of
+the said design object before the change in an automatic way.
+
+141. A design verification method according to claim 137,
+wherein the verification run(simulation run or simulation

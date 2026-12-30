@@ -1,0 +1,153 @@
+US 7,825,687 B2
+
+13
+
+configuration bit (stored in cells 1910) that the multiplexer
+1905 supplies to the latch 1810’s enable signal, the latch 1810
+can either pass through the output of the interconnect circuit
+1805, or store this circuit’s output right before its enable
+signal went active. Hence, by changing the reconfiguration
+signal, the operation of the interconnect circuit 1900 can be
+changed from an interconnect operation that passes through
+one of the inputs to multiplexer 1805, to a latching operation
+that stores one of the inputs to the multiplexer 1805.
+
+Instead of the two-bit reconfiguration signal 1715 and the
+multiplexer logic 1705 and 1905 of FIGS. 17 and 19, some
+embodiments use alternative switching circuitry and clock
+distribution schemes for providing configuration data to con-
+figurable logic or interconnect circuits at certain desired rates.
+Several such embodiments are described further below.
+
+In the configurable node array 1500 of FIG. 15, the inter-
+connect/storage circuits 1505a-1505/ do not appear within
+the array according to any particular pattern. FIG. 20, on the
+other hand, illustrates a configurable node arrangement 2000
+that has interconnect/storage circuits appearing throughout
+the arrangement according to a particular pattern. In this
+arrangement, the interconnect circuits that can also be con-
+figured to serve as storage circuits are the interconnect cir-
+cuits that appear horizontally adjacent to one or two logic
+circuits. FIG. 21 illustrates another configuration node
+arrangement 2100 architecture. In this architecture, each
+interconnect circuit can be configured to be a storage circuit.
+
+As mentioned above, the storage element in the intercon-
+nect/storage circuit 1600 of FIG. 16 is established by feeding
+back the output of this circuit as one ofits inputs. On the other
+hand, the storage elements in the interconnect/storage circuits
+1800 and 1900 of FIGS. 18 and 19 are latches 1810 separate
+from the interconnect circuit 1805.
+
+FIG. 22 illustrates yet another alternative implementation
+of an interconnect/storage circuit 2200. As shown in this
+figure, the circuit 2200 includes (1) one set of input buffers
+2205, (2) three sets 2210, 2215, and 2220 of NMOS pass gate
+transistors, (3) two pull-up PMOS transistors 2225 and 2230,
+(4) two inverting output buffers 2235 and 2240, and (5) two
+cross-coupling transistors 2245 and 2250.
+
+The circuit 2200 is an eight-to-one multiplexer that can
+also serve as a latch. Specifically, with the exception of two
+differences, the implementation of the eight-to-one multi-
+plexer 2200 is similar to a traditional complementary pass
+logic (CPL) implementation of an eight-to-one multiplexer
+2300, which is illustrated in FIG. 23. The two differences are
+(1) the inclusions of the two transistors 2245 and 2250 that
+cross couple the two output buffers 2235 and 2230, and (2) the
+inclusion of the enable signal with a signal that drives the last
+set 2220 of the pass transistors of the eight-to-one multi-
+plexer. These two inclusions allow the eight-to-one multi-
+plexer 2200 to act as a storage element whenever the enable
+signal is active (which, in this case, means whenever the
+enable signal is high).
+
+In a CPL implementation of a circuit, a complementary
+pair of signals represents each logic signal, where an empty
+circle at the input or output of a circuit denotes the comple-
+mentary input or output of the circuit in the figures. In other
+words, the circuit receives true and complement sets of input
+signals and provides true and complement sets of output
+signals. Accordingly, in the multiplexer 2200 of FIG. 22, one
+subset of the input buffers 2205 receives eight input bits (0-7),
+while another subset of the input buffers 2205 receives the
+complement of the eight inputs bits (i.e., receives ENABLE).
+These input buffers serve to buffer the first set 2210 of pass
+transistors.
+
+35
+
+14
+
+The first set 2210 of pass transistors receive the third select
+bit S2 or the complement of this bit, while the second set 2215
+of pass transistors receive the second select bit $1 or the
+complement of this bit. The third set 2220 of pass transistors
+receive the first select bit or its complement after this bit has
+been “AND’ed” by the complement of the enable signal.
+When the enable bit is not active (i-e., in this case, when the
+enable bit is low), the three select bits S2, S1, and S0 cause the
+pass transistors to operate to pass one of the input bits and the
+complement of this input bit to two intermediate output nodes
+2255 and 2260 of the circuit 2200. For instance, when the
+enable signal is low, and the select bits are 011, the pass
+transistors 2265a, 2270a, 2275a, and 22655, 22704, and
+22756 turn on to pass the 6 and 6 input signals to the inter-
+mediate output nodes 2255 and 2260.
+
+The pull-up PMOS transistors 2225 and 2230 are used to
+pull-up quickly the intermediate output nodes 2255 and 2260,
+and to regenerate the voltage levels at the nodes that have been
+degenerated by the NMOS threshold drops, when these nodes
+need to be at a high voltage. In other words, these pull-up
+transistors are used because the NMOS pass transistors are
+slower than PMOS transistors in pulling a node to a high
+voltage. Thus, for instance, when the 6” input signal is high,
+he enable signal is low, and the select bits are 011, the pass
+transistors 2265-2275 start to pull node 2255 high and to push
+node 2260 low. The low voltage on node 2260, in turn, turns
+on the pull-up transistor 2225, which, in turn, accelerates the
+pull-up of node 2255.
+
+The output buffer inverters 2235 and 2240 are used to
+isolate the circuit 2200 from its load. These buffers are
+formed by more than one inverters in some embodiments, but
+the feedback is taken from an inverting node. The outputs of
+these buffers are the final output 2280 and 2285 of the mul-
+tiplexer/latch circuit 2200. It should be noted that, in some
+embodiments, the output buffers 2235 and 2240 are followed
+by multiple inverters.
+
+The output of each buffer 2235 or 2240 is cross-coupled to
+the input of the other buffer through a cross-coupling NMOS
+transistor 2245 or 2250. These NMOS transistors are driven
+by the enable signal. Whenever the enable signal is low, the
+cross-coupling transistors are off, and hence the output of
+each buffer 2235 or 2240 is not cross-coupled with the input
+of the other buffer. Alternatively, when the enable signal is
+high, the cross-coupling transistors are ON, which cause
+them to cross-couple the output of each buffer 2235 or 2240
+o the input of the other buffer. This cross-coupling causes the
+output buffers 2235 and 2240 to hold the value at the output
+nodes 2280 and 2285 at their values right before the enable
+signal went active. Also, when the enable signal goes active,
+the signal that drives the third set 2220 of pass transistors (i.e.,
+the “AND’ing” of the complement of the enable signal and
+the first select bit S80) goes low, which, in turn, turns off the
+third pass-transistor set 2220 and thereby turns off the mul-
+tiplexing operation of the multiplexer/latch circuit 2200.
+
+Some embodiments do not use the cross-coupling transis-
+tors 2245 and 2250 at the output stage of the multiplexer/latch
+2200. For instance, FIG. 24 illustrates an alternative imple-
+mentation of this output stage. In this implementation, the
+transistors 2245 and 2250 have been replaced by direct con-
+nections between intermediate output node 2255 and final
+output node 2285 and the intermediate output node 2260 and
+the final output node 2280. In this implementation, the output
+inverters 2235 and 2240 need to be weaker inverters so that
+they can be overdriven by the pass transistors 2210, 2215, and
+2220 and/or the pull-up PMOS transistors 2225 and 2230.
+These output buffers, however, are followed by other output
+buffering inverters in some embodiments.
+

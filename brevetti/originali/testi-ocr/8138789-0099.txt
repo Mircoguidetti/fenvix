@@ -1,0 +1,157 @@
+US 8,138,789 B2
+
+47
+
+Tn some embodiments, the position and orientation of the
+circuits in the actual physical architecture ofa configurable IC
+are different from the position and orientation of the circuits
+in the topological architecture of the configurable IC. Accord-
+ingly, in these embodiments, the ICs physical architecture
+appears quite different from its topological architecture. For
+example, FIG. 37 provides one possible physical architecture
+of the configurable IC 3600 illustrated in FIG. 36.
+
+Having the aligned tile layout with the same circuit ele-
+ments of FIG. 37 simplifies the process for designing and
+fabricating the IC, as it allows the same circuit designs and
+mask patterns to be repetitively used to design and fabricate
+the IC. In some embodiments, the similar aligned tile layout
+not only has the same circuit elements but also have the same
+exact internal wiring between their circuit elements. Having
+such layout further simplifies the design and fabrication pro-
+cesses as it further simplifies the design and mask making
+processes.
+
+Some embodiments might organize the configurable cir-
+cuits in an arrangement that does not have all the circuits
+organized in an array with several aligned rows and columns.
+Therefore, some arrangements may have configurable cir-
+cuits arranged in one or more arrays, while other arrange-
+ments may not have the configurable circuits arranged in an
+array.
+
+Some embodiments might utilize alternative tile structures.
+For instance, FIG. 38 illustrates an alternative tile structure
+that is used in some embodiments. This tile 3800 has four sets
+3810 of 4-aligned LUTs along with their associated IMUXs.
+It also includes six sets 3820 of RMUXs and five banks 3830
+of configuration RAM storage. Each 4-aligned LUT tile
+shares one carry chain. One example of which is described in
+the above mentioned U.S. patent application Ser. No. 11/082,
+193. One of ordinary skill in the art would appreciate that
+other organizations of LUT tiles may also be used in conjunc-
+tion with the invention and that these organizations might
+have fewer or additional tiles.
+
+Aconfigurable IC of the invention can also include circuits
+other than a configurable circuit arrangement and I/O cir-
+cuitry. For instance, FIG. 39 illustrates a system on chip
+(SOC) embodiment of a configurable IC 3900. This IC has a
+configurable block 3910, which includes a configurable cir-
+cuit arrangement 3920 and I/O circuitry 3930 for this arrange-
+ment. It also includes a processor 3940 outside of the config-
+urable circuit arrangement, a memory 3950, and a bus 3960,
+which conceptually represents all conductive paths between
+the processor 3940, memory 3950, and the configurable block
+3910. As shown in FIG. 39, the IC 3900 couples to a bus 3970,
+which communicatively couples the IC to other circuits, such
+as an off-chip memory 3980. Bus 3970 conceptually repre-
+sents all conductive paths between the system components.
+
+This processor 3940 can read and write instructions and/or
+data from an on-chip memory 3950 or an offchip memory
+3980. The offchip memory 3980 can be non-volatile (e.g.,
+flash memory) that stores the configuration data, which is
+then loaded onto the IC at power up. The on-chip memory
+3950 can also be non-volatile to store the configuration data to
+load onto the IC at power up. The processor 3940 can also
+communicate with the configurable block 3910 through
+memory 3950 and/or 3970 through buses 3910 and/or 3930.
+Similarly, the configurable block can retrieve data from and
+supply data to memories 3920 and 3925 through buses 3910
+and 3970.
+
+The data also includes in some embodiments configuration
+data that configure the nodes to perform particular operations.
+FIG. 40 illustrates a more detailed example of this. Specifi-
+cally, this figure illustrates a configuration data pool 4005 for
+
+25
+
+a
+on
+
+48
+
+the configurable IC 3900. This pool includes N configuration
+data sets (CDS). As shown in FIG. 40, the input/output cir-
+cuitry 3910 of the configurable IC 3900 routes different con-
+figuration data sets to different configurable nodes of the IC
+3900. For instance, FIG. 40 illustrates configurable node
+4045 receiving configuration data sets 1, 3, and J through the
+V/O circuitry, while configurable node 4050 receives configu-
+ration data sets 3, K, and N-1 through the I/O circuitry. In
+some embodiments, the configuration data sets are stored
+within each configurable node. Also, in some embodiments, a
+configurable node can store multiple configuration data sets
+so that it can reconfigure quickly by changing to another
+configuration data set. In some embodiments, some config-
+urable nodes store only one configuration data set, while other
+configurable nodes store multiple such data sets.
+
+Instead of, or in conjunction with, the SOC embodiment
+for a configurable IC, some embodiments might employ a
+system in package (SIP) embodiment for a configurable IC.
+FIG. 41 illustrates one such SIP 4100. As shown in this figure,
+SIP 4100 includes four ICs 4110, 4120, 4130, and 4140 that
+are stacked on top of each other on a substrate 4150. At least
+one of these ICs is a configurable IC that includes a config-
+urable block, such as the configurable block 4010 of FIG. 40.
+Other ICs might be other circuits, such as processors,
+memory, etc.
+
+As shown in FIG. 41, the IC communicatively connects to
+the substrate 4150 (e.g., through wire bondings 4160). These
+wire bondings allow the ICs 4110-4140 to communicate with
+each other without having to go outside of the SIP 4100. In
+some embodiments, the ICs 4110-4140 might be directly
+wire-bonded to each other in order to facilitate communica-
+tion between these ICs. Instead of, or in conjunction with the
+wire bondings, some embodiments might use other mecha-
+nisms to communicatively couple the ICs 4110-4140 to each
+other.
+
+As further shown in FIG. 41, the SIP includes a ball grid
+array (“BGA”) 4160 and a set of vias 4170. The BGA 4160 is
+a set of solder balls that allows the SIP 4100 to be attached to
+a printed circuit board (“PCB”). Each via connects a solder
+ball in the BGA 4160 on the bottom of the substrate 4150, to
+a conductor on the top of the substrate.
+
+The conductors on the top of the substrate 4150 are elec-
+trically coupled to the ICs 4110-4140 through the wire bond-
+ings. Accordingly, the ICs 4110-4140 can send and receive
+signals to and from circuits outside of the SIP 4100 through
+the wire bondings, the conductors on the top of the substrate
+4150, the set of vias 4170, and the BGA 4160. Instead of a
+BGA, other embodiments might employ other structures
+(e.g., a pin grid array) to connect a SIP to circuits outside of
+the SIP. As shown in FIG. 41, a housing 4180 encapsulates the
+substrate 4150, the BGA 4160, the set of vias 4170, the ICs
+4110-4140, the wire bondings to form the SIP 4100. This and
+other SIP structures are further described in U.S. patent appli-
+cation Ser. No. 11/081,820, now issued as U.S. Pat. No.
+7,530,044, entitled “Method for Manufacturing a Program-
+mable System In Package”.
+
+Many of the above-described components implement
+some or all the above described functionality through soft-
+ware processes that are specified as a set of instructions
+recorded on a machine readable medium (also referred to as
+computer readable medium). When these instructions are
+executed by one or more computational element(s) (such as
+processors or other computational elements like application
+specific ICs (ASICs) and field programmable gate arrays
+(FPGAs)), they cause the computational element(s) to per-
+form the actions indicated in the instructions. Computer is
+meant in its broadest sense, and can include any electronic

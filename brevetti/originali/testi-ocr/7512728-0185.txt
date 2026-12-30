@@ -1,0 +1,163 @@
+US 7,512,728 B2
+
+163
+
+gine RCC system will be incorporated into the coveritication
+system in accordance with one embodiment of the present
+invention.
+
+In FIG. 67, the RCC array system 2080 includes a RCC
+computing system 2081, a reconfigurable computing (RCC)
+hardware array 2084, and a PCI bus 2089 coupling them
+together. Importantly, the RCC computing system 2081
+includes the entire model of the user’s design in software and
+the RCC hardware array 2084 includes a hardware model of
+the user’s design. The RCC computing system 2081 includes
+the CPU, memory, an operating system, and the necessary
+software to run the single-engine RCC system 2080. A soft-
+ware clock 2082 is provided to enable the tight control of the
+software model in the RCC computing system 2081 and the
+hardware model in the RCC hardware array 2084. Test bench
+data 2083 are also stored in the RCC computing system 2081.
+
+The RCC hardware array system 2084 includes a PCI
+interface 2085, a set of RCC hardware array boards 2086, and
+various buses for interface purposes. The set of RCC hard-
+ware array boards 2086 includes at least a portion of the user’s
+design modeled in hardware (i.e., hardware model 2087) and
+memory 2088 for the test bench data. In one embodiment,
+various portions of this hardware model are distributed
+among a plurality of reconfigurable logic elements (e.g.,
+FPGA chips) during configuration time. As more reconfig-
+urable logic elements or chips are used, more boards may be
+needed. In one embodiment, four reconfigurable logic ele-
+ments are provided on a single board. In other embodiments,
+eight reconfigurable logic elements are provided on a single
+board. The capacity and capabilities of the reconfigurable
+logic elements in the four-chip boards can differ significantly
+from that of the reconfigurable logic elements in the eight-
+chip board.
+
+Bus 2090 provides various clocks for the hardware model
+from the PCI interface 2085 to the hardware model 2087. Bus
+2091 provides other I/O data between the PCI interface 2085
+and the hardware model 2087 via connector 2093 and internal
+bus 2094. Bus 2092 functions as the PCI bus between the PCI
+interface 2085 and the hardware model 2087. Test bench data
+can also be stored in memory in the hardware model 2087.
+The hardware model 2087, as described above, includes other
+structures and functions other than the hardware model of the
+user’s design that are needed to enable the hardware model to
+interface with the RCC computing system 2081.
+
+This RCC system 2080 may be provided in a single work-
+station or alternatively, coupled to a network of workstations
+where each workstation is provided access to the RCC system
+2080 on a time-shared basis. In effect, the RCC array system
+2080 serves as a simulation server having a simulation sched-
+uler and state swapping mechanism. The server allows each
+user at a workstation to access the RCC hardware array 2084
+for high speed acceleration and hardware state swapping
+purposes. After the acceleration and state swapping, each user
+can locally simulate the user design in software while releas-
+ing control of the RCC hardware array 2084 to other users at
+other workstations. This network model will also be used for
+the coverification system described below.
+
+The RCC array system 2080 provides designers with the
+power and flexibility of simulating an entire design, acceler-
+ating part of the test points during selected cycles via the
+hardware model in the reconfigurable computing array, and
+obtaining internal state information of virtually any part of his
+design at any time. Indeed, the single-engine reconfigurable
+computing array (RCC) system, which can be loosely
+described as a hardware-accelerated simulator, can be used to
+perform the following tasks in a single debug session: (1)
+simulation alone, (2) simulation with hardware acceleration
+
+BR
+on
+
+Ne
+ca
+
+w
+ca
+
+we
+oa
+
+164
+
+where the user can start, stop, assert values, and inspect inter-
+nal states of the design at any time, (3) post-simulation analy-
+ses, and (4) in-circuit emulation. Because both the software
+model and the hardware model are under the strict control of
+a single engine via a software clock, the hardware model in
+the reconfigurable computing array is tightly coupled to the
+software simulation model. This allows the designer to debug
+cycle-by-cycle as well as accelerate and decelerate the hard-
+ware model through a number of cycles to obtain valuable
+internal state information. Moreover, because this simulation
+system handles data instead of signals, no complex signal-to-
+data conversion/timing circuitry is needed. Furthermore, the
+hardware model in the reconfigurable computing array does
+not need to be re-compiled if the designer wishes to examine
+a different set of nodes, unlike the typical emulation system.
+For further details, review the description above.
+
+Coverification System without External I/O
+
+One embodiment of the present invention is a coverifica-
+tion system which uses no actual and physical external I/O
+devices and target applications. Thus, a coverification system
+in accordance with one embodiment of the present invention
+can incorporate the RCC system along with other fimction-
+ality to debug the software portion and hardware portion of a
+user’s design without using any actual target system or I/O
+devices. The target system and external I/O devices are,
+instead, modeled in software in the RCC computing system.
+
+Referring to FIG. 68, the coverification system 2100
+includes a RCC computing system 2101, the RCC hardware
+array 2108, and a PCI bus 2114 coupling them together.
+Importantly, the RCC computing system 2101 includes the
+entire model of the user’s design in software and the recon-
+figurable computing array 2108 includes a hardware model of
+the user’s design. The RCC computing system 2101 includes
+the CPU, memory, an operating system, and the necessary
+software to run the single-engine coverification system 2100.
+A software clock 2104 is provided to enable the tight control
+ofthe software model in the RCC computing system 2101 and
+the hardware model in the reconfigurable computing array
+2108. Test cases 2103 are also stored in the RCC computing
+system 2101.
+
+In accordance with one embodiment of the present inven-
+tion, the RCC computing system 2101 also includes the target
+applications 2102, a driver 2105 of the hardware model of the
+user’s design, a model of a device (e.g., a video card) and its
+driver in software labeled as 2106, and a model of another
+device (e.g., a monitor) and its driver also in software labeled
+as 2107. Essentially, the RCC computing system 2101 con-
+tains as many device models and drivers as necessary to
+convey to the software model and the hardware model of the
+user’s design that an actual target system and other I/O
+devices are part of this computing environment.
+
+The RCC hardware array 2108 includes a PCI interface
+2109, a set of RCC hardware array boards 2110, and various
+buses for interface purposes. The set of RCC hardware array
+boards 2110 includes at least a portion of the user’s design
+modeled in hardware 2112 and memory 2113 for the test
+bench data. As described above, each board contains a plu-
+rality of reconfigurable logic elements or chips.
+
+Bus 2115 provides various clocks for the hardware model
+from the PCT interface 2109 to the hardware model 2112. Bus
+2116 provides other I/O data between the PCI interface 2109
+and the hardware model 2112 via connector 2111 and internal
+bus 2118. Bus 2117 functions as the PCI bus between the PCI
+interface 2109 and the hardware model 2112. Test bench data
+can also be stored in memory in the hardware model 2113.
+The hardware model, as described above, includes other

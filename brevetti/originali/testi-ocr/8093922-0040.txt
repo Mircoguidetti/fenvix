@@ -1,0 +1,179 @@
+US 8,093,922 B2
+
+7
+
+Tn some embodiments, the routing fabric includes routing
+circuits with storage elements located at their output stage.
+For a particular routing circuit that connects a particular
+source circuit to a particular destination circuit, the output of
+the particular routing circuit’s storage element connects to an
+input of the destination circuit. When enabled, this storage
+holds the output of the source circuit for a particular duration
+(e.g., for one or more user design clock cycles or one or more
+sub-cycles). Typically, such a storage element is used to store
+data for a relatively small amount of time as its storage opera-
+tion prevents the routing circuit from performing its routing
+operation. Accordingly, at times, this storage element is
+referred to below as a short-term storage element.
+
+In addition to placing a short-term storage element at the
+output stage of a routing circuit, some embodiments place a
+“long-term” storage element in a feedback path between an
+output and input of the routing circuit. Such a storage element
+is referred to as a long-term storage element as it can be used
+to store data for a time duration that can be relatively long as
+the storage element does not disable the routing circuit’s
+routing operation. In other words, the placement of the stor-
+age element in a feedback path of the routing circuit allows
+the routing circuit to continue performing its routing opera-
+tions even when the storage element stores data. In some
+embodiments, either the short term or long term storage ele-
+ment of an interconnect circuit is performing a storage opera-
+tion at any given time.
+
+Some embodiments place the long-term storage element
+and the feedback path in series with the short term storage
+element. For instance, in some embodiments, the output of
+the routing circuit that passes through the short term storage
+element (1) is distributed to a destination component and (2)
+is distributed along the feedback path through the long term
+storage element to an input of the routing circuit.
+
+Other embodiments position the long-term storage ele-
+ment and the feedback path in parallel with the short-term
+storage element. For instance, the output of the routing circuit
+can be distributed along two separate output paths. The first
+output path passes the output of the routing circuit through the
+short-term storage before reaching the input of a destination
+circuit (where in some embodiments this path reaches the
+destination circuit’s input possibly through one or more wire
+segments, vias, and buffers). The second parallel output path
+passes the output of the routing circuit through the long-term
+storage element along the feedback path before passing this
+output back to an input of the routing circuit.
+
+Some embodiments do not utilize any short-term storage at
+the output of a routing circuit, but only utilize a long-term
+storage in a feedback path between the output and input of a
+routing circuit. Other embodiments utilize a long-term stor-
+age that receives the output of a routing circuit but does not
+supply its output back to the same routing circuit. Instead, this
+long-term storage routes its output to an input of another
+routing circuit.
+
+The PDP, short-term, and long-term storage elements are
+controllable storage elements that can controllably store data
+for arbitrary durations of time. In some embodiments, some
+or all of these storage elements are controlled by user design
+signals. In some embodiments, some or all of these storage
+elements are configurable storage elements whose storage
+operation is at least partly controlled by a set of configuration
+data stored in configuration data storage of the IC. For
+instance, in some embodiments, the set of configuration data
+determines the clock cycles or sub-cycles in which a PDP,
+short-term, or long-term storage element receives and stores
+data.
+
+5
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+8
+
+Some embodiments implement the storage elements
+described above using registers for all of the storage elements.
+Other embodiments use latches for some or all the storage
+elements. In some situations, latches have several advantages
+over registers. For instance, registers are edge triggered, i.e.,
+their operation is driven by the rising or falling edge of a user
+design clock cycle or sub-cycle. This limitation on their
+operation imposes an arbitrary temporal restriction on when
+data can be passed between a register and other circuits.
+Latches, on the other hand, do not suffer from such arbitrary
+constraints as they can operate solely in response to an enable
+signal. Hence, they can typically operate transparently in
+response to enable signals that can even be asynchronous.
+This ability to operate transparently allows the operations of
+the latches to adjust flexibly to receive and output data when-
+ever such data is provided or needed.
+
+Some embodiments use complementary pass logic to
+implement some or all of their circuits. Some of these
+embodiments use a set of cross-coupling transistors to form
+some or all the storage elements. Cross-coupling transistors
+remove the signal delay associated with traditional storage
+elements such as registers or latches. Also, cross-coupling
+transistors operate solely in response to an enable signal and
+therefore allow the storage elements to operate transparently
+in response to the enable signal.
+
+Several more detailed embodiments of the invention are
+described in the sections below. Before describing these
+embodiments further, an overview of the configurable IC
+architecture used by some embodiments to implement the
+routing fabric with storage elements is given in Section II
+below. This discussion is followed by the discussion in Sec-
+tion III of an overview of the reconfigurable IC architecture
+used by some embodiments to implement the routing fabric
+with storage elements. Next, Section IV describes various
+implementations of a configurable IC that includes storage
+elements in its routing fabric. Last, Section V describes an
+electronics system that has an IC which implements some of
+the embodiments of the invention.
+
+Il. Configurable IC Architecture
+
+An IC is a device that includes numerous electronic com-
+ponents (e.g., transistors, resistors, diodes, etc.) that are
+embedded typically on the same substrate, such as a single
+piece of semiconductor wafer. These components are con-
+nected with one or more layers of wiring to form multiple
+circuits, such as Boolean gates, memory cells, arithmetic
+units, controllers, decoders, etc. An IC is often packaged as a
+single IC chip in one IC package, although some IC chip
+packages can include multiple pieces of substrate or wafer.
+
+A configurable IC is an integrated circuit (IC) that has
+configurable circuits. A configurable circuit is a circuit that
+
+an “configurably” perform a set of operations. Specifically,
+a configurable circuit receives a configuration data set that
+specifies the operation that the configurable circuit has to
+perform in the set of operations that it can perform. In some
+embodiments, configuration data is generated outside of the
+configurable IC. In these embodiments, a set of software tools
+typically converts a high-level IC design (e.g., a circuit rep-
+resentation or a hardware description language design) into a
+set of configuration data bits that can configure the config-
+urable IC (or more accurately, the configurable ICs contig-
+urable circuits) to implement the IC design.
+
+Examples of configurable circuits include configurable
+interconnect circuits and configurable logic circuits. A logic
+circuit is a circuit that can perform a function on a set of input
+data that it receives. A configurable logic circuit is a logic
+circuit that can be configured to perform different functions
+on its input data set.
+

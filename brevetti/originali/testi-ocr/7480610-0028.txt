@@ -1,0 +1,159 @@
+US 7,480,610 B2
+
+3
+
+emulated on a discrete FPGA integrated circuit. According to
+some aspects of the invention, the software state replay tool
+301 may calculate the state values of two or more circuit
+design partitions in parallel. Because each partition software
+model employs only local input and state values, this type of
+parallel processing allows a user to efficiently analyze only
+desired state information across a circuit design. The use does
+not need to obtain or determine all of the state values for the
+entire circuit design.
+
+As will be discussed in more detail below, some implemen-
+tations of the invention may obtain state values at varying
+sampling intervals. Also, some implementations of the inven-
+tion may alternately or additionally sample changes in one or
+more state values rather than the actual values themselves.
+
+These and additional aspects of the invention will be fur-
+ther understood from the following detailed disclosure of
+illustrative embodiments.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The present invention will be described by way of illustra-
+tive embodiments shown in the accompanying drawings in
+which like references denote similar elements, and in which:
+
+FIG. 1 illustrates an example of an emulation system that
+may be employed according to various implementations of
+the invention.
+
+FIG. 2 illustrates an example of a programmable comput-
+ing device that may be employed according to various
+examples of the invention.
+
+FIG. 3 illustrates a software state replay tool that may be
+implemented according to various examples of the invention.
+
+FIGS. 4-24 illustrate various example circuits and timing
+diagrams that may be modeled by a software state replay tool
+according to various implementations of the invention.
+
+DETAILED DESCRIPTION OF ILLUSTRATIVE
+EMBODIMENTS
+
+Overview of an Illustrative Emulation System
+
+FIG. 1 shows an illustrative emulation system 100 or “emu-
+lator” As seen in this figure, the emulation system may
+include a plurality of emulation boards 101. Each emulation
+board 101 includes data processing resources 102, emulation
+integrated circuits (ICs) 104, reconfigurable interconnect cir-
+cuits 106, a bus 108, and trace memory 110. In the illustrated
+system, the reconfigurable interconnect circuits 106 are
+shown as separate from the emulation integrated circuits
+(ICs) 104, but with other implementations of the invention
+reconfigurable interconnect circuits 106 may be incorporated
+into the emulation integrated circuits (ICs) 104.
+
+In the illustrated example, the on-board data processing
+resources 102, the on-board emulation integrated circuits
+(ICs) 104, the on-board reconfigurable interconnect circuits
+106, and the on-board trace memory 110 are communica-
+tively coupled to each other through the on-board bus 108 as
+shown. Additionally, the on-board emulation circuits 104 are
+directly coupled to the on-board trace memory 110. As used
+herein, the term “on-board” refers to system components that
+are physically located on an emulation board.
+
+Hach emulation circuit 104 may include various resources,
+such as reconfigurable logic elements, reconfigurable inter-
+connects, emulation memories, context or state elements and
+the like to facilitate emulation of netlists making up a circuit
+design. Reconfigurable interconnect circuits 106 couple the
+emulation resources of the various emulation circuits 104 of
+the emulation logic board to other emulation logic boards 100
+to form an emulation system.
+
+20
+
+50
+
+a
+on
+
+4
+
+In the illustrated example, the on-board bus 108 and trace
+memory 110 perform their conventional functions of facili-
+tating on-board data and command transfers. These compo-
+nents also collect state information for the various emulation
+signals from the assigned partitions or netlists of the circuit
+design being emulated. On-board bus 108 and on-board trace
+memory 110 are intended to represent the broad range of
+elements that can be employed to perform these and other
+conventional functions, as known in the art. The data process-
+ing resources 102 then may be employed to locally and dis-
+tributively perform various conventional emulation functions
+on behalf of and at the direction of the control resources.
+
+As known to those of ordinary skill in the art, a part of a
+circuit design is assigned to each emulation circuit 104.
+Reconfigurable logic elements, context/state elements and
+emulation memory of the emulation circuit 104 then are used
+to emulate the circuit elements in the netlists of the assigned
+partition of the circuit design. In particular, the reconfigurable
+logic elements are used to emulate the combinatorial logic of
+the netlists, while the context/state elements are used to emu-
+late the state elements of the netlists, such as flip-flops and the
+like. The emulation memory is used to emulate storage ele-
+ments of the netlists, and reconfigurable interconnects are
+used to reconfigurably couple the logic elements, the
+memory, and the context/state elements 210.
+
+Various examples of the invention will employ EDA soft-
+ware in an emulation control system to operate and control the
+emulation system 100. The emulation control system may
+perform any desired functions relating to the emulation sys-
+tem 100 including, for example, partitioning the netlists of a
+circuit design and reconfiguring the reconfigurable logic ele-
+ments to synthesize structures in the circuit design. Some
+particular implementations of the invention discussed in more
+detail below may use, for example, the VSYN software pro-
+gram to synthesize structures of the circuit design on the
+emulation circuits 104. Other implementations of the inven-
+tion, however, may use any desired software or combination
+of software to perform these functions.
+
+Programmable Computing Device
+
+As will be apparent from the following discussion, one or
+more components of a software state replay tool 301 accord-
+ing to various embodiments of the invention may be imple-
+mented by executing software instructions on a program-
+mable computer. Still further, the software state replay tool
+301 according to various embodiments of the invention will
+employ computing resources to calculate state value for a
+circuit design partition based upon the sampled state values,
+the partition input values, and the partition circuit model.
+Both the tool 301 and its computing resources may be imple-
+mented using one or more computing devices, such as pro-
+grammable computers. An illustrative example of a comput-
+ing device 201 that may be used to implement various
+embodiments of the invention therefore is illustrated in FIG.
+2. As seen in this figure, the computing device 201 has a
+computing unit 203. The computing unit 203 typically
+includes a processing unit 205 and a system memory 207. The
+processing unit 205 may be any type of processing device for
+executing software instructions, but will conventionally be a
+microprocessor device. The system memory 207 may include
+both a read-only memory (ROM) 209 and a random access
+memory (RAM) 211. As will be appreciated by those of
+ordinary skill in the art, both the read-only memory (ROM)
+209 and the random access memory (RAM) 211 may store
+software instructions for execution by the processing unit
+205.

@@ -1,0 +1,66 @@
+. Figure 35. (continued)
+Noe
+
+Interrupt
+
+Trigger
+CE,WE.OE Condition
+
+|
+|
+|
+|
+|
+|
+|
+I
+|
+|
+l
+|
+Data ||
+Capture | |
+Control ||
+{
+
+I
+
+|
+
+I
+
+|
+
+|
+
+[
+
+|
+
+I
+
+|
+
+|
+
+|
+
+|
+
+|
+
+Data rage
+Lication
+Condition
+
+Ext. Trigger
+
+(b) Internal architecture of ChipScope ILA
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 47 of 55
+
+US 8,781,808 B2

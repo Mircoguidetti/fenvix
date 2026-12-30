@@ -1,0 +1,177 @@
+US 8,138,789 B2
+
+7
+
+FIG. 30A illustrates an exemplary embodiment including
+an equalized storage cell as a first stage, a half-swing clock
+latch as a second stage, and a decoder as the context switcher
+of some embodiments.
+
+FIG. 30B illustrates a timing diagram for the circuit of FIG.
+30A of some embodiments.
+
+FIG. 31A illustrates a dual-column storage cell as a first
+stage, and a two-to-one multiplexer as a second stage of the
+context switcher of some embodiments.
+
+FIG. 31B illustrates a timing diagram for the circuit of FIG.
+31A of some embodiments.
+
+FIG. 32A illustrates a two-stage multiplexer and decoder
+as the context switcher of some embodiments.
+
+FIG. 32B illustrates a timing diagram for the circuit of FIG.
+32A of some embodiments.
+
+FIG. 33A illustrates a single stage multiplexer as the con-
+text switcher of some embodiments.
+
+FIG. 33B illustrates a timing diagram for the circuit of FIG.
+33A of some embodiments.
+
+FIG. 34A illustrates a no-precharge, single-ended read
+storage cell, a pulsed-latch as a first stage, an SR latch as a
+second stage, and a decoder as the context switcher of some
+embodiments.
+
+FIG. 34B illustrates a timing diagram for the circuit of FIG.
+34A of some embodiments.
+
+FIG. 35A illustrates a pre-charged storage cell, an SR latch
+asa first stage, a decoder, and two second stages as the context
+switcher of some embodiments.
+
+FIG. 35B illustrates a timing diagram for the circuit of FIG.
+35A of some embodiments.
+
+FIG. 36 illustrates a tile structure alignment of configurable
+circuits of some embodiments.
+
+FIG. 37 illustrates an alternately arranged tile structure
+alignment of configurable circuits of some embodiments.
+
+FIG. 38 illustrates an alternative tile structure of some
+embodiments.
+
+FIG. 39 illustrates a system on a chip IC of some embodi-
+ments.
+
+FIG. 40 illustrates the transfer of configuration data from
+the data pool to the configurable circuits of the IC of some
+embodiments.
+
+FIG. 41 illustrates a system in a package IC of some
+embodiments.
+
+FIG. 42 illustrates a computer system of some embodi-
+ments.
+
+FIG. 43 conceptually illustrates a process that generates
+configuration data for an IC that includes configurable cir-
+cuits in some embodiments.
+
+FIG. 44 illustrates an example ofa circuit used to select one
+bit of configuration data for a configurable circuit during
+runtime of an IC in some embodiments.
+
+FIG. 45 conceptually illustrates how the configuration bit
+stream is encoded for an IC design that has eight reconfigu-
+ration cycles in some embodiments.
+
+DETAILED DESCRIPTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., master latches)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+15
+
+25
+
+30
+
+45
+
+35
+
+8
+
+I. Overview
+
+Different embodiments of the invention provide differen
+context switchers for retrieving configuration data from con-
+figuration data storage elements (e.g., SRAM cells) and sup-
+plying the retrieved data to a configurable circuit (e.g., con-
+figurable interconnect circuit or configurable logic circuit) of
+an IC. In some embodiments, the context switching circuitry
+re-times the data coming from the configuration storage ele-
+ments.
+
+FIG. 1 illustrates an example of an IC 100 with a contex
+switcher 120. As shown, the IC includes a set 110 of configu-
+ration data storage elements 140, a context switcher 120, and
+a runtime reconfigurable circuit 130. The configuration data
+storage elements 140 store several configuration data sets for
+the reconfigurable circuit 130, which may be a reconfigurable
+logic circuit (e.g., a LUT) or a reconfigurable interconnec
+circuit (e.g., a routing multiplexer or input-select multiplexer
+for the logic circuit). The context switcher 120 switchably
+connects to different configuration data storage sets 140.
+Whenever desired (e.g., at a periodic rate), the contex'
+switcher 120 switches to a new set of configuration data
+storage elements, retrieves the configuration data stored in
+this set, and provides the retrieved configuration data set to
+the reconfigurable circuit. When the provided configuration
+data set is different than the configuration data set that the
+context switcher was previously providing to the reconfig-
+urable circuit, the new configuration data set can “reconfig-
+ure” the reconfigurable circuit to perform a new operation
+from the set of operations that it can configurably perform.
+
+The context switcher of some embodiments includes one
+or more stages. These stages are different in different embodi-
+ments. They can simply include interconnect circuitry (e.g.,
+multiplexing circuitry), or they can include storage circuitry
+(e.g., latches or registers). Some embodiments build one o
+the stages in the configuration data storage elements. Also,
+some embodiments encode the configuration data bits and
+hence utilize a decoder in the context switcher to decode the
+encoded configuration data that is retrieved from the configu-
+ration storage elements. As further described below, differen
+embodiments place the decoder in different places of a multi-
+stage context switcher.
+
+Several more detailed embodiments of the invention are
+described in the sections below. Section II describes severa’
+different examples of configuration data storage elements
+that are used in several different embodiments of the inven-
+tion. This discussion is followed by the discussion in Section
+IJ of several different components that can be used to form a
+single-stage or a two-stage context switcher. Section II].A
+presents different embodiments of a first stage of the context
+switcher. Section III.B describes different embodiments of a
+second stage of the context switcher. That discussion is fol-
+lowed by Section ILC, which describes circuit combinations
+which implement the first two stages of the context switcher.
+Next, Section IJI.D describes the decoder used in some
+embodiments of the context switcher. This discussion is fol-
+lowed by the discussion in Section IIILE of the various differ-
+ent arrangements and embodiments of the decoder and the
+second stage of a context switcher. Section III.F details a
+number of exemplary circuits combining appropriate storage
+elements with different embodiments of the context switcher.
+Section IV describes the architecture of some embodiments
+ofa configurable IC. Section V describes the encoding of the
+configuration data used to configure the configurable IC.
+
+However, before describing these more detailed embodi-
+ments, several definitions and an overview will now be pro-
+vided.
+

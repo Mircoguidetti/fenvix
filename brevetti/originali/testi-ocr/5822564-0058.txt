@@ -1,0 +1,61 @@
+5,822,564
+
+19
+
+tion and examples be considered as exemplary only, with a
+true scope of the invention being indicated by the following
+
+claims.
+
+What is claimed is:
+
+1. An apparatus for emulating a circuit in real-time, the
+apparatus including a logic processor for solving equations
+to emulate the circuit design, wherein the logic processor has
+logic processor inputs and logic processor outputs, compris-
+
+ing:
+
+a first selector having first selector inputs and first selector
+outputs, wherein one or more outputs from the logic
+processor are coupled to the first selector inputs,
+wherein the first selector selects a subset of signals at
+the first selector inputs and applies the selected signals
+to the first selector outputs;
+
+a register having register inputs and register outputs,
+wherein the register inputs are coupled to the outputs of
+the first selector, wherein the register stores the signals
+received from the first selector;
+
+10
+
+15
+
+20
+
+a second selector having second selector inputs and
+second selector outputs, wherein the second selector
+inputs are coupled to the register outputs for selectively
+applying the register outputs to the second selector
+outputs;
+
+wherein the inputs of the logic processor are coupled to
+the output of the second selector; and
+
+an input line, having a first state indicating that the
+emulator is in SCAN mode;
+
+an output portion, coupled to the register and the input
+line, for outputting the contents of the register when
+input line enters the first state.
+
+2. The apparatus of claim 1, further comprising:
+
+a memory coupled to the logic processor; and
+
+an output portion, coupled to the memory and the input
+line, for outputting the contents of the memory when
+the input line enters the first state.
+
+* * * * *

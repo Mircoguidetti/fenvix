@@ -1,0 +1,20 @@
+U.S. Patent Nov. 2, 2010 Sheet 43 of 69 US 7,825,685 B2
+
+2600
+
+\ Storage Element / Storage Element /
+1* Stage 1* Stage
+
+BL 2620 BL BL 2620 BL
+
+2" Stage
+
+2630c
+
+2™ Stage
+2630a
+
+QO Ql Q2 Q3
+Configurable Circuits
+
+2640 Figure 26

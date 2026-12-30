@@ -1,0 +1,25 @@
+U.S. Patent Jul. 15, 2014 Sheet 29 of 55 US 8,781,808 B2
+
+Figure 24
+
+C st)
+
+ee
+
+5100
+~ }
+Import a model for simulation de
+“For each of local simulations, generate local design objects by
+partitioning a model
+S104
+vaw)
+ve ae a
+Compile for each of local simulations
+ee a cs
+$106
+’ a
+a ae ; ee I.
+Execute a distributed parallel simulation
+
+C - end)
+a

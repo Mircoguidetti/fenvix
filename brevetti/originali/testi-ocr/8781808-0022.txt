@@ -1,0 +1,44 @@
+U.S. Patent Jul. 15, 2014 Sheet 20 of 55 US 8,781,808 B2
+
+Figure 18
+‘timescale 1 ps/1 ps
+module nemo_outputfrom_subdut\tb.dut.i_count(dout),
+output [1:0] dout;
+reg dout; reg [2:0] sType: reg [127:0] memTable [127000:0] reg [127:0]}
+
+tmpReg: reg [63:0] delay;
+
+0);
+
+integer memIindex; integer I;
+
+initial
+
+begin
+memindex = 0;
+break_flag = 0;
+$Sreadmemb(“ct/nemo_outfrom_subdut#tb.dut.i_count.dat’, memTable,
+
+while(!break_flag) begin
+#0
+tmpReg = memTable [memIndex];
+sType = tmpReg [2:0];
+memIindex = memIndex +1;
+tmpReg = memTable[mem index];
+memindex = memindex +1;
+case(sType)
+3'd2:dout = tmpReg[0};
+3'do:
+begin
+delay = tmpReg[63:0]
+#(delay);
+end
+3'd1:
+begin
+break_flag = 1;
+end
+default;
+begin
+$display(‘Invalid signal’ $time, sType),;
+$finish;
+end

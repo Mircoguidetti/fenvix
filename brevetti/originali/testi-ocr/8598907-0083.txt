@@ -1,0 +1,158 @@
+US 8,598,907 B2
+
+21
+
+II]. Context Switcher
+
+The context switcher receives the data from the configura-
+tion data storage elements and provides data to the config-
+urable circuits of the IC. Subsection A below describes sev-
+eral embodiments of the first stage of the context switcher.
+Next, subsection B describes several embodiments of the
+second stage of the context switcher. Subsection C follows
+that discussion with single stages or combined first and sec-
+ond stages. In subsection D, the decoder is described. Sub-
+section E follows that discussion with a description of the
+various signal paths between the second stage and decoder.
+Finally, in subsection F a number of exemplary embodiments
+of the complete context switcher are described.
+
+A. First Stage of Context Switcher
+
+The first stage of the context switcher captures the data
+from the storage elements and provides its output data to the
+second stage of the context switcher or decoder, ifapplicable.
+The first stage may take differential or single-ended signals as
+its inputs. The first stage may be clocked or unclocked. In
+some cases, the storage elements described above are used at
+the first stage of the context switcher. Several embodiments of
+the first stage are described below.
+
+1. SR Latch
+
+FIG. 11 illustrates an SR latch 1120 used as a first stage in
+some embodiments of the context switcher 120. As shown,
+the SR latch 1120 connects to a column of storage elements
+1110 and a second stage or decoder 1130, the storage latch
+includes two NAND gates 1140 and 1150, where each NAND
+gate includes two pull-up transistors pl and p2, and two
+pull-down transistors nl and n2.
+
+As shown in the figure, the latch takes its inputs, the
+complements ofR and §, from the bit line outputs ofa column
+of storage cells 1110. The individual bit storage cells con-
+tained within the column could be any one of the differential-
+read cells described above in reference to FIGS. 6-8. The latch
+passes its outputs to either a second stage or decoder 1130.
+This second stage or decoder 1130 could be any one of the
+second stage or decoder variations shown in FIG. 3 (e.g.
+elements 1208, 120c, or 1204).
+
+The CMOS transistor-level embodiment of the NAND
+gates is shown in breakout section 1160 of FIG. 11. As shown,
+IN1 is tied to the gates of transistors pl and n1, while IN2 is
+tied to the gates of transistors p2 and n2. If either IN1 or IN2
+(or both) is brought to a logic high state, the respective par-
+allel pmos transistor p1 or p2 (or both) is turned on, and the
+output of the NAND gate is driven to a logic high state
+through the enabled pmos transistor (or transistors). Con-
+versely, because the nmos transistors n1 and n2 are connected
+in series, both IN1 and IN2 must be at a logic high level to turn
+on both transistors nl and n2 and drive the output of the
+NAND gate to a logic low value.
+
+The operation of the complete SR latch 1120 is shown by
+the truth table of FIG. 1170. As shown in the table, when both
+inputs are held at logic low, the latch is in a so-called restricted
+state. This is because when both inputs are held at logic low,
+both outputs are forced high, thus breaking the logical equa-
+tion Q=complement (complement Q). When both inputs are
+at logic high, the latch is in a hold state. When both inputs are
+logic high, whichever output was previously high drives the
+input of the other NAND gate, thus causing the output of the
+other NAND gate to stay at logic low because both inputs are
+logic high. In addition, the NAND gate with a high output
+continues to receive the output of the other NAND gate at one
+ofits inputs. Since the output of the other NAND gate is logic
+low, the output of the first NAND gate remains logic high. In
+the embodiments described above, the restricted state is not
+used because the bit lines of the column of storage cells 1110
+
+30
+
+22
+are either complementary, or both pre-charged to a logic high.
+When both bit lines are pre-charged to logic high, the SR latch
+is placed in its hold state.
+
+During normal operation of the latch, when S’s comple-
+ment is logic low and R’s complement is logic high, the Q
+output of the latch is driven to logic high because 8’s comple-
+ment is logic low at the input to the NAND gate 1150. Once
+the output of the NAND gate 1150 is driven to a logic high,
+both inputs of the other NAND gate 1140 are at a logic high
+level, and the complementary Q output is a logic low. Thus,
+the data is latched when both inputs to NAND gate 1140 are
+at logic high and both inputs of NAND gate 1150 are at a logic
+low. Conversely, when r’s complement is logic low and S’s
+complement is logic high, the complement of the Q output o
+the latch is driven to logic high because R’s complement is
+logic low at the input to the NAND gate 1140. Once the outpu
+of the NAND gate 1140 is driven to a logic high, both inputs
+of the other NAND gate 1150 are at a logic high level, and the
+Q output is a logic low. Thus, the data is latched when both
+inputs to NAND gate 1150 are at logic high and both inputs o
+NAND gate 1140 are at a logic low.
+
+The latch 1120 may be used with any of the differentia
+second stages (e.g. second stage/decoder, decoder/second
+stage, etc.) described below. In addition, one of ordinary skil
+in the art will recognize that the latch 1120 may be imple-
+mented using different embodiments. For example, the latch
+1120 could be implemented using NOR gates.
+
+2. Single-Ended Weak Keeper
+
+FIG. 12 illustrates a single-ended weak keeper 1210 and
+column of storage elements 1220 that implement the first
+stage of some embodiments. As shown, the weak keeper 1210
+is connected to a column of storage elements 1220 and a
+second stage 1230, while the weak keeper includes a control-
+lable pull-up transistor p1, a pull-up transistor p2, an inverter
+1240, and a row clock input (complement of ROWCLK).
+
+The weak keeper is used so the storage element does not
+have to source current through an nmos pass transistor when
+delay between the pre-charge and read or write is long (i.e.
+clock frequencies below some minimum limit). As shown in
+the figure, the weak keeper takes one input from the BL output
+of the column of storage cells 1220. This storage cell could be
+a single-ended read cell with pre-charge as described above in
+reference to FIG. 9A. The weak keeper 1210 passes its out-
+puts to either a second stage 1230. This second stage 1230
+could be any second stage configuration that requires only a
+single-ended input.
+
+One embodiment of the weak keeper is shown in section
+1210 of FIG. 12. As shown in the figure, the weak keeper 1210
+includes two series pull-up transistors p1 and p2. Transistor
+pl is controllable. The weak keeper also includes an inverter
+1240 that drives the second pull-up transistor p2. In some
+embodiments, the transistors pl and p2 are sized with rela-
+tively long gate lengths and are placed in series to avoid
+fighting with the active storage cell connected to the bit lines
+during a read or to the source driving the cell during a write.
+In addition, the ratio of the sizes of pmos to nmos transistors
+that make up the inverter 1240 may be selected such that the
+inverter has a relatively high switching threshold (e.g. p:n is
+4:1 instead of a more typical ratio of 2:1 for a mid-point
+threshold inverter) so that it turns off the transistor p2 when
+the pre-charged bit line’s (BL) voltage level drops below a
+relatively higher input voltage than an inverter with typical or
+other sizing.
+
+When reading data from the storage cell, after a pre-charg-
+ing operation, the complement of SC is held at logic low.
+When the complement of SC is held at logic low, transistor p1
+is turned on, enabling the weak keeper circuit. The weak
+

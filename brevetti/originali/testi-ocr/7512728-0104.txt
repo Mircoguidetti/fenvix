@@ -1,0 +1,176 @@
+US 7,512,728 B2
+
+1
+INTER-CHIP COMMUNICATION SYSTEM
+
+RELATED U.S. APPLICATION
+
+This application is a continuation of U.S. patent applica-
+tion Ser. No. 09/900,124, filed Jul. 6, 2001 now abandoned,
+entitled Inter-Chip Communication System.
+
+This is a continuation-in-part of U.S. patent application
+Ser. No. 09/373,014, filed with the United States Patent and
+Trademark Office on Aug. 11, 1999 now abandoned, which is
+a continuation-in-part application of U.S. patent application
+Ser. No. 09/144,222, filed Aug. 31, 1998.
+
+BACKGROUND OF THE INVENTION
+
+1. Field of the Invention
+
+The present invention generally relates to electronic design
+automation (EDA). More particularly, the present invention
+relates to dynamically changing the evaluation period to
+accelerate design debug sessions.
+
+2. Description of Related Art
+
+In general, electronic design automation (EDA) is a com-
+puter-based tool configured in various workstations to pro-
+vide designers with automated or semi-automated tools for
+designing and verifying user’s custom circuit designs. EDA is
+generally used for creating, analyzing, and editing any elec-
+tronic design for the purpose of simulation, emulation, pro-
+totyping, execution, or computing. EDA technology can also
+be used to develop systems (i.e., target systems) which will
+use the user-designed subsystem or component. The end
+result of EDA is a modified and enhanced design, typically in
+the form of discrete integrated circuits or printed circuit
+boards, that is an improvement over the original design while
+maintaining the spirit of the original design.
+
+The value of software simulating a circuit design followed
+by hardware emulation is recognized in various industries
+that use and benefit from EDA technology. Nevertheless,
+current software simulation and hardware emulation/accel-
+eration are cumbersome for the user because of the separate
+and independent nature of these processes. For example, the
+user may want to simulate or debug the circuit design using
+software simulation for part of the time, use those results and
+accelerate the simulation process using hardware models dur-
+ing other times, inspect various register and combinational
+logic values inside the circuit at select times, and return to
+software simulation at a later time, all in one debug/test ses-
+sion. Furthermore, as internal register and combinational
+logic values change as the simulation time advances, the user
+should be able to monitor these changes even if the changes
+are occurring in the hardware model during the hardware
+acceleration/emulation process.
+
+Co-simulation arose out of a need to address some prob-
+lems with the cumbersome nature of using two separate and
+independent processes of pure software simulation and pure
+hardware emulation/acceleration, and to make the overall
+system more user-friendly. However, co-simulators still have
+a number of drawbacks: (1) co-simulation systems require
+manual partitioning, (2) co-simulation uses two loosely
+coupled engines, (3) co-simulation speed is as slow as soft-
+ware simulation speed, and (4) co-simulation systems
+encounter race conditions.
+
+First, partitioning between software and hardware is done
+manually, instead of automatically, further burdening the
+user. In essence, co-simulation requires the user to partition
+the design (starting with behavior level, then RTL, and then
+gate level) and to test the models themselves among the
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+2
+
+software and hardware at very large functional blocks. Such a
+constraint requires some degree of sophistication by the user.
+
+Second, co-simulation systems utilize two loosely coupled
+and independent engines, which raise inter-engine synchro-
+nization, coordination, and flexibility issues. Co-simulation
+requires synchronization of two different verification
+engines—software simulation and hardware emulation. Even
+though the software simulator side is coupled to the hardware
+accelerator side, only external pin-out data is available for
+inspection and loading. Values inside the modeled circuit at
+the register and combinational logic level are not available for
+easy inspection and downloading from one side to the other,
+limiting the utility of these co-simulator systems. Typically,
+the user may have to re-simulate the whole design if the user
+switches from software simulation to hardware acceleration
+and back. Thus, ifthe user wanted to switch between software
+simulation and hardware emulation/acceleration during a
+single debug session while being able to inspect register and
+combinational logic values, co-simulator systems do not pro-
+vide this capability.
+
+Third, co-simulation speed is as slow as simulation speed.
+Co-simulation requires synchronization of two different veri-
+fication engines—software simulation and hardware emula-
+tion. Each of the engines has its own control mechanism for
+driving the simulation or emulation. This implies that the
+synchronization between the software and hardware pushes
+the overall performance to a speed that is as low as software
+simulation. The additional overhead to coordinate the opera-
+tion of these two engines adds to the slow speed of co-
+simulation systems.
+
+Fourth, co-simulation systems encounter set-up, hold time,
+and clock glitch problems due to race conditions in the hard-
+ware logic element or hardware accelerator among clock
+signals. Co-simulators use hardware driven clocks, which
+may find themselves at the inputs to different logic elements
+at different times due to different wire line lengths. This raises
+the uncertainty level of evaluation results as some logic ele-
+ments evaluate data at some time period and other logic
+elements evaluate data at different time periods, when these
+logic elements should be evaluating the data together.
+
+Another problem encountered by prior verification sys-
+tems is the slow evaluation time due to the limitations of
+segregating the user design into multiple FPGA chips.
+Because the user design may potentially be larger than a
+single FPGA chip, prior verification systems map the user
+design into multiple chips while provisions are made to allow
+communication among the multiple chips. However, each
+FPGA chip has a limited number of pins. To compensate for
+this pin limitation, various verification systems have
+employed inter-chip communication technology that has
+proven to be inefficient and costly.
+
+One such inter-chip communication technology involves
+direct connections where dedicated pins and cross-bar
+switches are used. Because of the limited number of FPGA
+chip pins, extra hardware cross-bar switches are provided.
+The performance gains are achieved only by utilizing these
+additional dedicated hardware resources.
+
+Another inter-chip communication technology is the so-
+called virtual wires technology. In this technology, no dedi-
+cated hardware resources are necessary since the existing
+hardware resources are shared. To allow inter-chip commu-
+nication to take place, the virtual wires technology uses a
+pre-scheduled time division multiplexing (TDM) scheme.
+The virtual wires technology requires static scheduling for
+the transfer of signal values across the FPGA chip boundary,
+even if these signal values do not change! Static scheduling
+results in the worst possible communication time regardless

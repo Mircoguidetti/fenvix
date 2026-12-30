@@ -1,0 +1,156 @@
+US 8,781,808 B2
+
+55
+
+output (if data is bi-directional, then data input) of memories
+with the signals or variables names of correspondings at the
+gate-level, because the synthesis process generally preserve
+those names, or some synthesis tools (for example, Design-
+Cornpiler from Synopsys, SynplifyPro from Synplicity,
+Encounter RTL Compiler from Cadence, Precision from
+Mentor, etc) only change their names with a specific name
+changing rules. Also, in the case of prototyping using FPGA,
+the technology transformation is needed for changing a gate-
+level netlist using a specific standard cell library or gate-array
+library to a gate-level netlist using a FPGA library, it is also
+not difficult to co-relate those signals or variables names as
+those names are unchanged or only changed with a specific
+name changing rules.
+
+For saving and obtaining the input information, the corre-
+sponding IP of ChipScope from Xilinx or SignalTal from
+Altera, the logic module of Identify from Synplicity provid-
+ing the corresponding feature, the logic module of other com-
+mercial embedded logic analyzers providing the correspond-
+ing feature (such as ClearBlue from DAFCA, etc), or some
+logic module providing similar feature (basically, this logic
+module has a memory writing capability with an input data
+stream coming into an input port of DUV, or one or more
+design objects for a specific verification time period in the
+entire verification time, and a memory reading capability for
+reading written contents later, and this logic module is the part
+of said instrumentation logic for debugging or instrumenta-
+tion code for debugging in this present invention) are instru-
+mented to DUV in an automatic way, and then the input
+information is saved into the embedded memories (for
+example, BlockRAM) inside chip or massive external memo-
+ries (one or more DDR-SDRAM’s, SDRAMs, DRAM’s,
+SRAM’s, etc) first, and retrieved into a computer later.
+
+Said logic module can be created by executing a SW ina
+computer so that it can be done automatically by reading and
+analyzing a DUV for debugging, or made as IP ina library and
+reused. DUV in FPGA ornon-memory chips ona target board
+is executed at speed in the in-circuit or in-system environment
+while the input sequence is provided from the outside of
+chips. In this situation, said instrumentation circuit for debug-
+ging or instrumentation code for debugging is also executing
+with DUV, it collects (in this present invention collecting
+means saving and obtaining) the input information of DUV, or
+one or more design objects in DUV for a specific time period
+from Ts to Te, (Ts, Te), and the design state information of
+DUYV, or one or more design objects in DUV at one or more
+specific time Tr between Ts and Te in real time (In general, Tr
+includes T's and additionally one or more arbitrary time points
+between Ts and Te, or one or more one or more arbitrary time
+points between Ts and Te. But for specific example it is
+desirable Tr may be two time points between Ts and Te in the
+in-circuit or in-system environment, as explained later). An
+example of method to determine the times of saving the
+design state information is to use a binary counter and a
+trigger module in said instrumentation circuit for debugging
+or instrumentation code for debugging, and its time is deter-
+mined by the specific condition of the counter (for example,
+when the counter reaches its terminal count) and the use of
+event trigger or sequence trigger feature of trigger module.
+Trigger module can be implemented by using ILA/IBA core
+(ILA, ILA/ACT, IBA/OPB, IBA/PLB) provided in Chip-
+Scope from Xilinx, trigger module provided SignalTap from
+Altera, or some logic module providing similar triggering
+feature. Said logic module (the part of instrumentation logic
+for debugging or instrumentation code for debugging) can be
+created by executing a SW ina computer so that it can be done
+automatically by reading and analyzing a DUV for debug-
+
+N
+on
+
+we
+oa
+
+fon
+3
+
+56
+
+ging. Therefore, in this present invention, we will call each of
+instrumented circuit to DUV, IP module, library cell, synthe-
+sizable HDL code, or any combination of these for collecting
+the input information and design state information, the instru-
+mentation circuit for debugging or instrumentation code for
+debugging.
+
+If we don’t use the built-in feature of built-in instrumenta-
+tion logic for debugging such as readback capture of Xilinx
+FPGA Xilinx FPGAs, the instrumentation logic for debug-
+ging or instrumentation code for debugging, which should be
+an additional instrumented circuit into DUV, IP module,
+library cell, synthesizable HDL code, or any combination of
+these for collecting the input information and design state
+information, must be instrumented. Especially, we will call
+the instrumentation circuit for debugging or instrumentation
+code for debugging probing the design state information,
+whichis consisted of flipflops and latches only in DUV, orone
+or more design objects in DUV, the flipflop/latch-probing
+instrumentation circuit for debugging or instrumentation
+code for debugging. The instrumentation circuit for debug-
+ging or instrumentation code for debugging in this presen’
+invention could be classified into the instrumentation circut
+for debugging or instrumentation code for debugging already
+built-in during the manufacturing of FPGA, SOC, or ASIC
+chips, and the instrumentation circuit for debugging or instru-
+mentation code for debugging instrumented into DUV and
+programmed with DUV during FPGA programming. We’l
+call the former the built-in instrumentation circuit for debug-
+ging, and the later the additionally instrumented instrumen-
+tation circuit for debugging or additionally instrumented
+instrumentation code for debugging if we need to distinguish
+them each other. We’d call the instrumentation circuit for
+debugging or instrumentation code for debugging if we don’
+need to distinguish them each other. Therefore, in this presen
+invention, using the instrumentation circuit for debugging or
+instrumentation code for debugging implemented with DUV
+could mean to use the built-in instrumentation circuit for
+debugging or instrumentation code for debugging, the addi-
+tionally instrumented instrumentation circuit for debugging
+or additionally instrumented instrumentation code for debug-
+ging, or the combination of two.
+
+For performing one or more simulations using one or more
+simulators (arbitrary simulators for design verification such
+as HDL simulators, VP, etc), TB and DFS (Design For Simu-
+lation) (DFS is one or more design objects for simulation) are
+generated from said input information and design state infor-
+mation, which are saved and obtained from a target board in
+the in-circuit or in-system environment, and said DUV or one
+or more design objects in DUV (The detailed method for
+producing TB and DFS for simulation could be found in
+Korean patent application 10-2005-116706).
+
+By simulation-compiling and elaborating said TB and DFS
+using one or more simulators (such as HDL simulators) to
+generate one or more simulation execution files, and perform-
+ing one or more simulations, high controllability and 100%
+visibility can be provided for DUV, which is difficult in the
+conventional hardware debugging on a target board, thereby
+enabling efficient debugging. For enhancing the visibility,
+when the simulation is performed with the design state infor-
+mation and input information collected from the in-circuit or
+in-system environment for DUV or one or more design
+objects in DUV where there are two or more user clocks, the
+visibility for all clock domains can be made by a single
+simulation execution, not multiple simulation executions for
+each clock domain if force/release statement, assign/deassign
+statement, force/release simulation command, or assign/
+deassign simulation command available in most of commer-
+

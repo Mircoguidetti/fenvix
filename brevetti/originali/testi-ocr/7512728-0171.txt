@@ -1,0 +1,154 @@
+US 7,512,728 B2
+
+135
+
+different; that is, jobs A and B are assigned high priority I,
+whereas jobs C and D are assigned lower priority I]. As shown
+in the time line chart of FIG. 52, the time-shared reconfig-
+urable hardware unit usage depends on the priority levels of
+the queued incoming jobs. At time 1190, the simulation starts
+with job A given access to the reconfigurable hardware unit.
+At time 1191, job A is preempted by job B because job B has
+the same priority as job A and the scheduler provides equal
+time-shared access to the two jobs. Job B now has access to
+the reconfigurable hardware unit. At time 1192, job A pre-
+empts job B and job A executes to completion at time 1193. At
+time 1193, job B takes over and it executes to completion to
+time 1194. At time 1194, job C, which is next in the queue but
+with a lower priority level than jobs A and B, now has access
+to the reconfigurable hardware unit for execution. At time
+1195, job D preempts job C for time-shared access because it
+has the same priority level as job C. Job D now has access
+until time 1196 where it is preempted by job C. Job C executes
+to completion at time 1197. Job D then takes over at time 1197
+and executes to completion until time 1198.
+
+VIUI. Memory Simulation
+
+The Memory Simulation or memory mapping aspect of the
+present invention provides an effective way for the Simula-
+tion system to manage the various memory blocks associated
+with the configured hardware model of the user’s design,
+which was programmed into the array of FPGA chips in the
+reconfigurable hardware unit. By implementing the embodi-
+ments of the present invention, the memory Simulation
+scheme does not require any dedicated pins in the FPGA
+chips to handle the memory access.
+
+As used herein, the phrase “memory access” refers to either
+a write access or a read access between the FPGA logic
+devices where the user’s design is configured and the SRAM
+memory devices which stores all the memory blocks associ-
+ated with the user’s design. Thus, a write operation involves
+data transfer from the FPGA logic devices to the SRAM
+memory devices, while a read operation involves data transfer
+from the SRAM memory devices to the FPGA logic devices.
+Referring to FIG. 56, the FPGA logic devices include 1201
+(FPGA1), 1202 (FPGA3), 1203 (FPGA0), and 1204
+(FPGA2). The SRAM memory devices include memory
+devices 1205 and 1206.
+
+Also, the phrase “DMA data transfer” refers to data trans-
+fer between the computing system and the Simulation system,
+in addition to its common usage among those ordinarily
+skilled in the art. The computing system is shown in FIGS. 1,
+45, and 46 as the entire PCI-based system with memory that
+supports the Simulation system, which resides in software as
+well as the reconfigurable hardware unit. Selected device
+drivers, socket/system calls to/from the operating system are
+also part of the Simulation system that allow the proper inter-
+face with the operating system and the reconfigurable hard-
+ware unit. In one embodiment of the present invention, a
+DMA read transfer involves the transfer of data from the
+FPGA logic devices (and FPGA SRAM memory devices for
+initialization and memory content dump) to the host comput-
+ing system. A DMA write transfer involves the transfer of data
+from the host computing system to the FPGA logic devices
+(and FPGA SRAM memory devices for initialization and
+memory content dump).
+
+The terms “FPGA data bus,” “FPGA bus,” “FD bus,” and
+variations thereof refer to the high bank bus FD[63:32] and
+low bank bus FD[31:0] coupling the FPGA logic devices
+which contain the configured and programmed user design to
+be debugged and the SRAM memory devices.
+
+a
+on
+
+136
+
+The memory Simulation system includes a memory state
+machine, an evaluation state machine, and their associated
+logic to control and interface with: (1) the main computing
+system and its associated memory system, (2) the SRAM
+memory devices coupled to the FPGA buses in the Simulation
+system, and (3) the FPGA logic devices which contain the
+configured and programmed user design that is being
+debugged.
+
+The FPGA logic device side of the memory Simulation
+system includes an evaluation state machine, an FPGA bus
+driver, and a logic interface for each memory block N to
+interface with the user’s own memory interface in the user
+design to handle: (1) data evaluations among the FPGA logic
+devices, and (2) write/read memory access between the
+FPGA logic devices and the SRAM memory devices. In
+conjunction with the FPGA logic device side, the FPGA I/O
+controller side includes a memory state machine and interface
+logic to handle DMA, write, and read operations between: (1)
+main computing system and SRAM memory devices, and (2)
+FPGA logic devices and the SRAM memory devices.
+
+The operation of the memory Simulation system in accor-
+dance with one embodiment of the present invention is gen-
+erally as follows. The Simulation write/read cycle is divided
+into three periods—DMA data transfer, evaluation, and
+memory access. The DATAXSFR signal indicates the occur-
+rence of the DMA data transfer period where the computing
+system and the SRAM memory units are transferring data to
+each other via the FPGA data bus—high bank bus (FD[63:
+32]) 1212 and low bank bus (FD[31:0]) 1213.
+
+During the evaluation period, logic circuitry in each FPGA
+logic device generates the proper software clock, input
+enable, and mux enable signals to the user’s design logic for
+data evaluation. Inter-FPGA logic device communication
+occurs in this period.
+
+During the memory access period, the memory Simulation
+system waits for the high and low bank FPGA logic devices to
+put their respective address and control signals onto their
+respective FPGA data buses. These address and control sig-
+nals are latched in by the CTRL_FPGA unit. If the operation
+is a write, then address, control, and data signals are trans-
+ported from the FPGA logic devices to their respective
+SRAM memory devices. If the operation is a read, then
+address and control signals are provided to the designated
+SRAM memory devices, and data signals are transported
+from the SRAM memory devices to their respective FPGA
+logic devices. After all desired memory blocks in all FPGA
+logic devices have been accessed, the memory Simulation
+write/read cycle is complete and the memory Simulation
+system is idle until the onset of the next memory Simulation
+write/read cycle.
+
+FIG. 56 shows a high level block diagram of the memory
+Simulation configuration in accordance with one embodi-
+ment of the present invention. Signals, connections, and buses
+that are not relevant to the memory Simulation aspect of the
+present invention are not shown. A CTRL_FPGA unit 1200,
+described above, is coupled to bus 1210 via line 1209. In one
+embodiment, the CTRL_FPGA unit 1200 is a programmable
+logic device (PLD) in the form of an FPGA chip, such as an
+Altera 1050 chip. Local bus 1210 allows the CTRL_FPGA
+unit 1200 to be coupled to other Simulation array boards Gf
+any) and other chips (e.g., PCI controller, EEPROM, clock
+buffer). Line 1209 carries the DONE signal which indicates
+the completion of a Simulation DMA data transfer period.
+
+FIG. 56 shows other major functional blocks in the form of
+logic devices and memory devices. In one embodiment, the
+logic device is a programmable logic device (PLD) in the
+form of an FPGA chip, such as an Altera 10K130 or 10K250
+

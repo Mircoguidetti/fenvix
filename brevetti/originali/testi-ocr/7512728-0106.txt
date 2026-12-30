@@ -1,0 +1,198 @@
+US 7,512,728 B2
+
+5
+
+FIGS. 35(A) to 35(D) illustrate the principle of “hops” and
+interconnections with two examples.
+
+FIG. 36 shows an overview of the FPGA chip used in the
+present invention.
+
+FIG. 37 shows the FPGA interconnection buses on the
+FPGA chip.
+
+FIGS. 38(A) and 38(B) show side views of the FPGA board
+connection scheme in accordance with one embodiment of
+the present invention.
+
+FIG. 39 shows a direct-neighbor and one-hop six-board
+interconnection layout of the FPGA array in accordance with
+one embodiment of the present invention.
+
+FIGS. 40(A) and 40(B) show FPGA inter-board intercon-
+nection scheme.
+
+FIGS. 41(A) to 41(F) show top views of the board inter-
+connection connectors.
+
+FIG. 42 shows on-board connectors and some components
+in a representative FPGA board.
+
+FIG. 43 shows a legend of the connectors in FIGS. 41(A) to
+41(F) and 42.
+
+FIG. 44 shows a direct-neighbor and one-hop dual-board
+interconnection layout of the FPGA array in accordance with
+another embodiment of the present invention.
+
+FIG. 45 shows a workstation with multiprocessors in
+accordance with another embodiment of the present inven-
+tion.
+
+FIG. 46 shows an environment in accordance with another
+embodiment of the present invention in which multiple users
+share a single simulation/emulation system on a time-shared
+basis.
+
+FIG. 47 shows a high level structure of the Simulation
+server in accordance with one embodiment of the present
+invention.
+
+FIG. 48 shows the architecture of the Simulation server in
+accordance with one embodiment of the present invention.
+
+FIG. 49 shows a flow diagram of the Simulation server.
+
+FIG. 50 shows a flow diagram of the job swapping process.
+
+FIG. 51 shows the signals between the device driver and the
+reconfigurable hardware unit.
+
+FIG. 52 illustrates the time-sharing feature of the Simula-
+tion server for handling multiple jobs with different levels of
+priorities.
+
+FIG. 53 shows the communication handshake signals
+between the device driver and the reconfigurable hardware
+unit.
+
+FIG. 54 shows the state diagram of the communication
+handshake protocol.
+
+FIG. 55 shows an overview of the client-server model of
+the Simulation server in accordance with one embodiment of
+the present invention.
+
+FIG. 56 shows a high level block diagram of the Simulation
+system for implementing memory mapping in accordance
+with one embodiment of the present invention.
+
+FIG. 57 shows a more detailed block diagram of the
+memory mapping aspect of the Simulation system with sup-
+porting components for the memory finite state machine
+(MEMFSM) and the evaluation finite state machine for each
+FPGA logic device (EVALFSMx).
+
+FIG. 58 shows a state diagram of a finite state machine of
+the MEMFSM unit in the CTRL_FPGA unit in accordance
+with one embodiment of the present invention.
+
+FIG. 59 shows a state diagram of a finite state machine in
+each FPGA chip in accordance with one embodiment of the
+present invention.
+
+FIG. 60 shows the memory read data double buffer.
+
+FIG. 61 shows the Simulation write/read cycle in accor-
+dance with one embodiment of the present invention.
+
+20
+
+30
+
+45
+
+50
+
+60
+
+65
+
+6
+
+FIG. 62 shows a timing diagram of the Simulation data
+transfer operation when the DMA read operation occurs after
+the CLK_EN signal.
+
+FIG. 63 shows a timing diagram of the Simulation data
+transfer operation when the DMA read operation occurs near
+the end of the EVAL period.
+
+FIG. 64 shows a typical user design implemented as a PCI
+add-on card.
+
+FIG. 65 shows a typical hardware/software coverification
+system using an ASIC as the device-under-test.
+
+FIG. 66 shows a typical coveritication system using an
+emulator where the device-under-test is programmed in the
+emulator.
+
+FIG. 67 shows a simulation system in accordance with one
+embodiment of the present invention.
+
+FIG. 68 shows a coverification system without external I/O
+devices in accordance with one embodiment of the present
+invention, where the RCC computing system contains a soft-
+ware model of the various I/O devices and the target system.
+FIG. 69 shows a coverification system with actual external
+I/O devices and the target system in accordance with another
+embodiment of the present invention.
+
+FIG. 70 shows a more detailed logic diagram of the data-in
+portion of the control logic in accordance with one embodi-
+ment of the present invention.
+
+FIG. 71 shows a more detailed logic diagram of the data-
+out portion of the control logic in accordance with one
+embodiment of the present invention.
+
+FIG. 72 shows the timing diagram of the data-in portion of
+the control logic.
+
+FIG. 73 shows the timing diagram of the data-out portion of
+the control logic.
+
+FIG. 74 shows a board layout of the RCC hardware array in
+accordance with one embodiment of the present invention.
+FIG. 75(A) shows an exemplary shift register circuit which
+will be used to explain the hold time and clock glitch prob-
+lems.
+FIG. 75(B) shows a timing diagram of the shift register
+circuit shown in FIG. 75(A) to illustrate hold time.
+
+FIG. 76(A) shows the same shift register circuit of FIG.
+75(A) placed across multiple FPGA chips.
+
+FIG. 76(B) shows a timing diagram of the shift register
+circuit shown in FIG. 76(A) to illustrate hold time violation.
+FIG. 77(A) shows an exemplary logic circuit which will be
+used to illustrate a clock glitch problem.
+
+FIG. 77(B) shows a timing diagram of the logic circuit of
+FIG. 77(A) to illustrate the clock glitch problem.
+
+FIG. 78 shows a prior art timing adjustment technique for
+solving the hold time violation problem.
+FIG. 79 shows a prior art timing resynthesis technique for
+solving the hold time violation problem.
+FIG. 80(A) shows the original latch and FIG. 80(B) shows
+a timing insensitive and glitch-free latch in accordance with
+one embodiment of the present invention.
+FIG. 81(A) shows the original design flip-flop and FIG.
+81(B) shows a timing insensitive and glitch-free design type
+flip-flop in accordance with one embodiment of the present
+invention.
+
+FIG. 82 shows a timing diagram of the trigger mechanism
+of the timing insensitive and glitch-free latch and flip-flop in
+accordance with one embodiment of the present invention.
+These figures will be discussed below with respect to sev-
+eral different aspects and embodiments of the present inven-
+tion.
+FIG. 83 shows a high level view of the components of the
+RCC system which incorporates one embodiment of the
+present invention.
+
+=
+

@@ -1,0 +1,150 @@
+US 2008/0306721 Al
+
+simulation runs are executed fast while obtaining the visibil-
+ity, thereby providing high simulation speed or high visibility
+for debugging.
+
+123. A design verification method, in which one or more
+design bugs in the design code or in the design net-list are
+identified and collected by a number of simulation executions
+with a number of test benches, comprising the following
+steps: some of said simulation executions are decomposed
+into the Ist simulation run as the front-stage simulation and
+the post-1st simulation runs as the back-stage simulation;
+verification software instruments an additional code or a cir-
+cuit into the design code or into the design net-list in an
+automatic way, so that the minimally necessary information
+(with which one or more post-1% simulations that run as the
+back-stage simulation can be executed against one or more
+design objects in the said design code or in the design net-list)
+can be collected during the 1st simulation run (the front-stage
+simulation), and said one or more post-1 st simulation runs are
+executed fast while obtaining the visibility, thereby providing
+fast simulation speed or high visibility for debugging.
+
+124. A design verification method, in which one or more
+design bugs in the design code or in the design net-list are
+identified and corrected by a number of simulation executions
+with a number of test benches, implemented as follows: some
+of the said simulation executions are decomposed into the Ist
+simulation run as the front-stage simulation and the post-Ist
+simulation runs as the back-stage simulation; verification
+software instruments an additional code or a circuit into the
+design code or the design net-list in an automatic way, so that
+the minimally necessary information(with which one or more
+post-1st simulations that run as the back-stage simulation can
+be executed against one or more design objects in the said
+design code or in the design net-list) can be collected during
+the Ist simulation run (the front-stage simulation), and said
+one or more post-1st simulation runs are executed fast while
+obtaining the visibility, thereby providing both fast simula-
+tion speed and high visibility for debugging.
+
+125. A design verification method, in which one or more
+design bugs in the design code or in the design net-list are
+identified and corrected by a number of simulation executions
+with a number of test benches, characterized in that the
+method is composed of the following steps: the design states
+of one or more design objects in DUV and, in necessary, the
+design states of one or more design objects in test bench are
+saved at one or more simulation times during one or more Ist
+simulation runs (the front-stage simulation), and the parallel
+post-1st simulation runs are executed from the saved design
+states as the back-stage simulation.
+
+126. A design verification method, in which one or more
+design bugs in the design code or in the design net-list are
+identified and corrected by a number of simulation executions
+with a number of test benches, comprising the following
+steps: some of the said simulation executions are decomposed
+into the 1st simulation run as the front-stage simulation and
+the post-1st simulation runs as the back-stage simulation;
+verification software instruments an additional code or a cir-
+cuit into the design code or the design net-list in an automatic
+way so that the necessary information (with which one or
+more post-Ist simulation runs as the back-stage simulation
+can be executed against one or more design objects in said
+design code or in the design net-list) can be collected during
+the Ist simulation run (the front-stage simulation), and the
+said one or more post-1st simulation runs are executed fast
+
+Dec. 11, 2008
+
+while obtaining the visibility, thereby providing both fast
+simulation speed and high visibility for debugging.
+
+127. The design verification method, in which a simulation
+at the lower level of abstraction is executed rapidly by using
+the simulation results from one or more simulation runs at the
+higher level of abstraction.
+
+128. A design verification method according to claim 127,
+wherein:
+
+one or more simulation runs at the higher level of abstrac-
+
+tion is a transaction-level simulation and the simulation
+at the lower level of abstraction is a register transfer-
+level simulation, a gate-level simulation, a transaction/
+register transfer mixed-level simulation, a transaction/
+gate mixed-level simulation, a register transfer/gate
+mixed-level simulation, or a transaction/register trans-
+fer/gate-level mixed-level simulation;
+
+one or more simulation runs at the higher level of abstrac-
+
+tion is a register transfer-level simulation and the simu-
+lation at the lower level of abstraction is a gate-level
+simulation, or a mixed register transfer/gate-level simu-
+lation;
+
+one or more simulation runs at the higher level of abstrac-
+
+tion is a simulation based on a simple delay model and
+the simulation at the lower level of abstraction is a simu-
+lation based on a more accurate delay model than the
+said simple delay model;
+
+one or more simulation runs at the higher level of abstrac-
+
+tion is a cycle-based simulation and the simulation at the
+lower level of abstraction is an event-driven simulation,
+or
+
+the said simulation results from one or more simulation
+
+runs at the higher level of abstraction which is used at a
+simulation at the lower level of abstraction contains
+either at least design state of one or more design objects
+so that a simulation at the lower level of abstraction is
+executed by the temporally parallel execution method or
+at least one or more input information for replay, or
+input/output information for replay of design objects so
+that a simulation at the lower level of abstraction is
+executed by the spatially parallel execution method.
+
+129. A design verification apparatus comprising: a verifi-
+cation software and one or more simulators, wherein the said
+verification software instruments an additional code or a cir-
+cuit into the design code or into the design net-list in an
+automatic way so that the necessary information (with which
+one or more post-1st simulation runs as the back-stage simu-
+lation can be executed against one or more design objects in
+the said design code or in the design net-list) can be collected
+during the 1st simulation run(the front-stage simulation), and
+the said one or more post-1 st simulation runs are executed fast
+while obtaining the visibility, thereby providing both fast
+simulation speed and high visibility for debugging.
+
+130. A design verification method, in which one or more
+design bugs in the design code or in the design net-list are
+identified and collected by a number of simulation executions
+with a number of test benches, comprising the following
+steps: some of the said simulation executions are decomposed
+into the Ist simulation run as the front-stage simulation and
+the post-1st simulation runs as the back-stage simulation;
+verification software instruments an additional code or a cir-
+cuit into the design code or into the design net-list in an
+automatic way so that the necessary information (with which
+one or more post-1st simulation runs as the back-stage simu-
+lation can be executed against one or more design objects in

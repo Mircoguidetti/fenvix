@@ -1,0 +1,163 @@
+US 8,806,404 B2
+
+21
+
+LUT’s output value for a given set of input values. For
+example, if all inputs 1112, 1114, and 1116) are “1” then the
+output (1118) will be “1°. Likewise, input columns 1122,
+1124, and 1126 represent every possible permutation of
+inputs on the input terminals of the same three-input recon-
+figurable LUT in sub-cycle 2. Output column 1128 represents
+the reconfigurable LUT’s configuration bit values in sub-
+cycle 2.
+
+Each output column 1118 and 1128 shows the configura-
+tion values stored in eight configuration cells. For a given
+output column, the eight configuration values represent one
+set of eight configuration cells. Each configuration cell in a
+given set is connected to a different multiplexer that provides
+the configuration data bit of that set to the reconfigurable LUT
+in the sub-cycle of that set. As shown in FIG. 8, in some
+embodiments, the active set is determined by the select lines.
+
+In some embodiments, the configuration selecting multi-
+plexer is the same as the multiplexer illustrated in FIG. 9A or
+9B. The stored data could be a stored “0” or a stored “1”. As
+the output columns are identical in each table, no configura-
+tion values change for the reconfigurable LUT when it is
+reconfigured from sub-cycle 1 to sub-cycle 2. In an embodi-
+ment with an IC that changes select lines in every sub-cycle,
+the energy consumed in reconfiguring the reconfigurable
+LUT from sub-cycle 0 to sub-cycle 1 would be approximately
+eight times the energy 1020 shown in FIG. 10. That is, the
+LUT consumes the energy 1020 for each of the LUT’s eight
+configuration bits.
+
+One of ordinary skill in the art will realize that the specific
+energy consumptions described in relation to FIGS. 11-14 are
+provided for ease of description. While the energy of the IC of
+some embodiments will generally increase when the number
+of reconfigured bits increases, other factors may raise or
+lower the energy consumption by amounts different from the
+ways described herein.
+
+FIG. 12 illustrates tables that represent reconfiguring an
+eight-bit LUT from an AND-gate to an OR-gate from one
+sub-cycle to the next. This figure shows that reconfiguring a
+reconfigurable LUT can change the values of some bits while
+leaving the values of other bits unchanged. The figure
+includes tables 1210 and 1220, output columns 1218 and
+1228 and outputs 1232, 1234, 1236, 1238, 1242, 1244, 1246,
+and 1248. The output column 1218 represents the configura-
+tion values ofa reconfigurable LUT that implements an AND-
+gate. The output column 1228 represents the configuration
+values of a LUT that implements an OR-gate. Outputs 1232-
+1248 represent configuration bits that change their values
+from sub-cycle 1 to sub-cycle 2. The energy consumed in
+reconfiguring the reconfigurable LUT from sub-cycle 1 to
+sub-cycle 2 would be approximately four times the energy
+1020 plus four times the (larger) energy 1030, both shown in
+FIG. 10. That is, the LUT consumes the energy 1030 for each
+of the four changing configuration values and the energy 1020
+for each of the four non-changing configuration values.
+
+FIG. 13 illustrates tables that represent reconfiguring an
+eight-bit LUT from an AND-gate 1310 to a NAND-gate 1320
+from one sub-cycle to the next. In this figure, all eight con-
+figuration bits change from one sub-cycle to the next. Accord-
+ingly, the energy consumed in reconfiguring the reconfig-
+urable LUT from sub-cycle 1 to sub-cycle 2 would be
+approximately eight times the (larger) energy 1030. That is,
+the LUT consumes the (larger) energy 1030 for each of the
+eight changing configuration values.
+
+The examples shown in FIGS. 12-13 illustrate changing
+the type of logic gates of the reconfigurable circuit. However,
+in the IC of some embodiments, a reconfiguration can leave
+the type of logic gate implemented on a reconfigurable LUT
+
+5
+
+3
+
+oa
+
+wa
+On
+
+fon
+3
+
+22
+
+unchanged while changing which inputs the LUT uses for the
+logic gate. FIG. 14 illustrates tables 1410 and 1420 that rep-
+resent reconfiguring an eight-bit LUT from an AND-gate
+with inputs B and C to an AND-gate with inputs A and B from
+one sub-cycle to the next. In this figure, two configuration bits
+change from one sub-cycle to the next due to the changing of
+inputs to the logic circuit. Accordingly, the energy consumed
+in reconfiguring the reconfigurable LUT from sub-cycle 1 to
+sub-cycle 2 would be approximately six times the energy
+1020 plus two times the energy 1030. That is, the LUT con-
+sumes the (larger) energy 1030 for each of the two changing
+configuration values and the (smaller) energy 1020 for each
+of the six non-changing configuration values.
+
+The above examples are merely some examples of chang-
+ing configurations, not a comprehensive list of possible con-
+figurations and reconfigurations. In various possible permu-
+tations, reconfiguring a LUT with 8 configuration bits could
+change between 0 and 8 of the configuration bit values. The
+amounts of energy were described in discrete terms (e.g., four
+times one specific energy, plus four times another specific
+energy) to provide clarity of the concept. However, in some
+embodiments, the energy consumed will not be a linear func-
+tion of the number of bits flipped. Similarly, the energy con-
+sumed will not be a function only of the number of bits flipped
+in some embodiments. In such embodiments other factors
+would affect the energy consumed when switching from one
+configuration to another. However, larger numbers of bits
+changed tends to result in larger amounts of energy consumed
+in some embodiments. In such embodiments, keeping the
+same configuration from one sub-cycle to the next consumes
+less energy than changing the configuration.
+
+C. Switching Aware Placement and Routing
+
+The placement and routing processes of some embodi-
+ments determine how to configure configurable circuits of an
+IC in order to implement a user design. The placement and
+routing processes “place” configurations representing the
+various logic circuits of the user design by determining which
+configurable circuits should implement each part or parts ofa
+user design. For an IC with reconfigurable circuits, the place-
+ment and routing processes also determine in which sub-
+cycle the reconfigurable circuits should implement which
+parts of the design. The placement and routing processes
+“route” signals by determining which configurable routing
+circuits should carry signals between the various circuits ofan
+IC with configurable circuits. For a reconfigurable IC, the
+routing process also determines in which sub-cycle the recon-
+figurable routing circuits should carry signals between vari-
+ous circuits. A set of data containing the results of such
+determinations can be referred to as a “layout” for the con-
+figurable circuits of the IC. The placement and routing pro-
+cesses of some embodiments generate a layout specific to a
+particular model of physical IC. The same user design can be
+implemented as different layouts for different models of
+physical ICs or even as different layouts for the same model of
+physical IC.
+
+In some embodiments, the placement and routing pro-
+cesses give preferences to configuration schemes that reduce
+the number of configuration bits that change from one sub-
+cycle to the next. It will be understood by one of ordinary skill
+in the art that descriptions of “setting” bits in placement and
+routing processes involve storing (sometimes called “defin-
+ing”) values intended for those bits in a layout that is being
+designed by the placement and routing processes. Similarly,
+“configuring” a configurable circuit in placement and routing
+processes means determining what configuration the config-
+urable circuit should have and storing that planned configu-
+ration in a layout. In the context of placement and routing for

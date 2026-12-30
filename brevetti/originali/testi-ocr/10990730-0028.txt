@@ -1,0 +1,66 @@
+US 10,990,730 B2
+
+13
+
+monitoring communication by each of the software
+engines so that each software engine can interact with
+the other modules in the other software engines.
+
+14. The computing system of claim 13,
+
+wherein the simulation of a module includes one or more
+
+time steps in carrying out the simulation; and
+
+wherein a user interacts with the runtime software via an
+
+interrupt queue such that interactions occur between the
+
+time steps.
+
+15. The computing system of claim 13,
+
+wherein the one or more processors are coupled to a
+
+device containing a programmable fabric; and
+
+wherein the one or more processors send modules to the
+programmable runtime fabric.
+
+16. The computing system of claim 13, wherein the
+update events cause any evaluate events resulting from the
+update events to be enqueued on the evaluate queue for the
+module.
+
+17. The computing system of claim 13, wherein the
+evaluate events cause any update events resulting from the
+evaluate events to be enqueued on the update queue for the
+module.
+
+18. The computing system of claim 13,
+
+wherein each module includes an application binary inter-
+
+face; and
+
+wherein the application binary interface includes inter-
+
+faces for specifying updating and evaluating the mod-
+ule.
+
+19. The method of claim 1, wherein the plurality of
+modules is arranged in a hierarchy and each module in the
+plurality of modules has a function based on its position in
+the hierarchy.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+14

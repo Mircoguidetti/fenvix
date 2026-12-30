@@ -1,0 +1,237 @@
+US 8,781,808 B2
+
+13
+
+FIG. 30 is a schematic diagram of an example of pseudo
+code for the behavior of some components in FIG. 8.
+
+FIG. 31 is a schematic diagram of an example of pseudo
+code for the behavior of the other components in FIG. 8.
+
+FIG. 32 is a schematic diagram of another example of
+components for the behavior of the instrumentation code of
+the distributed-processing-based parallel simulation in this
+present invention.
+
+FIG. 33 is another example of the entire flow diagram for a
+distributed-processing-based parallel simulation in this
+present invention.
+
+FIG. 34 is a schematic diagram of an example o
+verification apparatus in this present invention.
+
+FIG. 35 is a schematic diagram of the system structure of
+ChipScope and ILA core from Xilinx.
+
+FIG. 36 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including a parallel-load/serial-scanout register
+added to a user design.
+FIG. 37 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including a parallel-load register added to a user
+design.
+FIG. 38 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including a two-level parallel-load/serial-scanout
+register added to a user design.
+FIG. 39 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including CAPTURE _VIRTEX primitive for
+using the readback capture capability of Xilinx.
+
+FIG. 40 is a schematic diagram of another example of the
+design verification apparatus in this present invention.
+
+FIG. 41 is a schematic diagram of another example of the
+design verification apparatus in this present invention.
+
+FIG. 42 is a schematic diagram ofan example of situations
+in which a debugging reference point in time is located in a
+debugging window.
+
+FIG. 43 is a schematic diagram of another example of the
+instrumentation circuit for debugging or instrumentation
+code for debugging including a parallel-load/serial-scanout
+register added to a user design.
+
+the design
+
+EXPLANATION OF SYMBOL NUMBERS IN
+THE FIGURES
+
+32: Verification software
+
+34: HDL simulator
+
+35: Computer
+
+37: ESL model
+
+38: Design object for design block
+
+39: Design objects for design module
+
+40: RTL model
+
+42: On-chip bus
+
+50: Expected input
+
+52: Expected output
+
+53: Design object containing DUV and TB at higher level
+of abstraction
+
+54: Control module of run-with-expected-input&output/
+run-with-actual-input&output
+
+56: Selection module of expected-input/actual-input
+
+58: Compare module of expected-output/actual-output
+
+59: Compare module of expected-input/actual-input
+
+60: s-DCP generation/save module
+
+62: Instrumentation code added to a design under verifica-
+tion by the verification software
+
+5
+
+20
+
+25
+
+30
+
+45
+
+50
+
+35
+
+60
+
+65
+
+14
+
+64: Communication and synchronization module for dis-
+tributed parallel simulation
+
+333: SW server module existed in a central computer,
+which is responsible for controlling and connecting the
+local simulations of distributed parallel simulation in the
+star connection topology
+
+343: Simulator executing a local simulation in an environ-
+ment of distributed parallel simulation
+
+353: central computer
+
+354: peripheral computer
+
+370: GL model
+
+380: A specific design object in a RTL model
+
+381: Another specific design object in a RTL model
+
+382: Still another specific design object in a RTL model
+
+383: Still another specific design object in a RTL model
+
+384: Still another specific design object in a RTL model
+
+385: Still another specific design object in a RTL model
+
+387: Design object representing a design module existed in
+a GL model, but not in a RTL model
+
+404: A part of a model for design verification executed in a
+local simulator
+
+420: On-chip bus design object including a bus arbiter and
+an address decoder in a RTL model
+
+606: s-DCP save buffer
+
+644: Local simulation run-time module for distributed par-
+allel simulation
+
+646: Communication and synchronization module for
+simulation acceleration
+
+648: Hardware-based verification platform
+
+650: Simulation acceleration run-time module
+
+660: Design object ina model partitioned to be executed in
+a local simulator of distributed parallel simulation
+
+670: VPI/PLI/FLI
+
+674: Socket API
+
+676: TCP/IP socket
+
+678: Device API
+
+680: Device Driver
+
+682: HAL (Hardware Abstraction Layer)
+
+684: Giga-bit LAN card
+
+827: Target board
+
+828: Debugging interface cable
+
+832: In-circuit/in-system debugging software
+
+834: HDL simulator
+
+835: Computer
+
+838: FPGA or non-memory IC chip
+
+840: Other devices on board
+
+842: DUV
+
+843: Design object
+
+844: Trigger module
+
+846: CAPTURE_VIRTEX primitive module
+
+848: Flipflop or latch in a design object that requires 100%
+visibility
+
+850: Parallel-load/serial-scanout register
+
+852: Parallel-load register
+
+854: Two-level parallel-load/serial-scanout register
+
+855: Model checker
+
+856: Interface between a target board and a computer
+
+857: Software executed in a server computer in simulation
+acceleration mode/mixed simulation acceleration mode
+
+858: Design block implemented in an FPGA
+
+860: Computer network
+
+868: Transactor
+
+880: State information and input information saving and
+obtaining controller including a controller for loading
+time of a two-level parallel-load/serial-scanout register
+
+882: Clock domain of user clock 1 in a two-level parallel-
+load/serial-scanout register
+

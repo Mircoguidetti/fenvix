@@ -1,0 +1,47 @@
+U.S. Patent Mar. 31, 2009 Sheet 25 of 102 US 7,512,728 B2
+
+HARDWARE START-UP
+
+Power on or
+warm boot
+
+801
+
+PCI Controller reads
+EEPROM for
+initialization
+
+802
+
+Read/write PCI
+controller registers
+
+803
+
+Boundary scan test for
+all FPGAs
+
+804
+
+Configure
+CTRL_FPGA
+
+805
+
+Read/write
+CTRL_FPGA
+registers
+
+806
+
+Setup PCI controller for DMA
+master read/write modes.
+Transfer data and verify
+
+Configure all SEM_FPGAs
+with a test design, and verify.
+
+Hardware
+ready
+
+FIG, 25

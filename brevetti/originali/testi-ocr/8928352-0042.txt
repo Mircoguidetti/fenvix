@@ -1,0 +1,73 @@
+US 8,928,352 B2
+
+Sheet 39 of 52
+
+Jan. 6, 2015
+
+U.S. Patent
+
+| 3(11)
+
+210)
+
+19)
+
+48)
+
+Sub-cycle
+Config Bit
+(Latch Enable
+
+7
+
+Invalid/Unstable/Unreadable Data
+
+Figure 39
+
+ST
+6 oo]
+f Stetetatets
+
+f
+
+ce
+
+nen eee ee, See
+
+eens
+SEOSSOG
+
+tae
+aa
+ae
+
+ae
+en
+
+oy
+
+g Bit
+
+Confi:
+(Latch Enable)
+
+Invalid/Unstable/Unreadable Data
+
+ee
+sates
+
+statat
+See
+
+5
+
+=
+=
+ce
+Pe
+ae
+
+g
+k
+
+Figure 40

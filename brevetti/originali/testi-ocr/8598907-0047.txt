@@ -1,0 +1,21 @@
+U.S. Patent Dec. 3, 2013 Sheet 44 of 69 US 8,598,907 B2
+
+Storage Element / Storage Element /
+1" Stage 1“ Stage
+
+BL 2730 BL 2730
+
+2" Stage
+
+2710
+
+} Decoder
+2720
+
+QO Ql Q2
+Configurable Circuits
+2740
+
+Q3
+
+Figure 27

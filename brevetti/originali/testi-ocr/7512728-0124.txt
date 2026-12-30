@@ -1,0 +1,160 @@
+US 7,512,728 B2
+
+41
+
+fixed for this simulation session range t=14,555 to t=16,750.
+The user then moves on to the next simulation session range
+t=16,750 to t=19,100. Here, the simulation time t3 is (=19,
+100. In some cases, simulation time t3 represents the very last
+simulation time for the user design’s last debug session.
+
+The user may continue to simulate beyond this simulation
+time (3 if desired but for the moment, he is focused on debug-
+ging his design for the simulation times t0 to t3, the current
+simulation session range. Typically, when the bugs have been
+ironed out for the current simulation session range, the user
+will then proceed to simulate his design beyond simulation
+time t3 into the next simulation session range.
+
+In this abstract representation of the simulation session
+range, these simulation time periods t0-t3 are not necessarily
+contiguous to each other; that is, simulation time t0 and tl are
+not immediately adjacent to each other. Indeed, simulation
+times t0 and tl may be thousands of simulation time periods
+apart.
+
+Because one embodiment of the present invention will be
+implemented in the RCC System, references to various com-
+ponents of the RCC System shown in FIG. 83 will be made.
+First, the RCC System’s input and simulation history genera-
+tion operation will be discussed. This generation operation
+includes some form of data compression for the primary
+inputs and recordation of the compressed primary inputs.
+Second, the RCC System’s VCD generation operation will be
+discussed. This VCD generation operation includes decom-
+pressing the primary inputs to reproduce the simulation his-
+tory and dumping the hardware states into a VCD file for the
+simulation target range. Third, the VCD file review process is
+then discussed. Although the term “simulation history” is
+used at times, this does not mean that the entire debug session
+involves software simulation. Indeed, the RCC System gen-
+erates VCD files from hardware states and the software model
+is used only for later analysis of the VCD file.
+
+Input and Simulation History Generation—Compress and
+Record
+
+At the outset, the user models the design in software in the
+RCC Computing System 2600 of FIG. 83. For some portion
+of the design, the RCC Computing System 2600 automati-
+cally generates a hardware model of the design based on the
+hardware description language (e.g., VHDL). The hardware
+model is configured in the array of reconfigurable logic ele-
+ments 2621, which is a portion of the RCC Hardware Accel-
+erator 2620. With this setup, the user can simulate the design
+in software in the RCC Computing System 2600, accelerate a
+portion (i.e., simulation time step or distinct physical section
+of the circuit) of the design using the RCC Hardware Accel-
+erator 2620, or a combination of simulation and hardware
+acceleration.
+
+The user has just completed his latest circuit design. It is
+now time to debug the design to look for flaws. If the user had
+previously debugged an earlier version of the design, he has
+some idea of where a bug might be located. On the other hand,
+if this is the very first debug session for this new design, the
+user must make some guess as to the location of a potential
+bug. In either case, some guess work is needed to generally
+locate the bug. For the purposes of this discussion, assume is
+debugging the design for the very first time.
+
+In debugging the design, the user selects a simulation ses-
+sionrange. Theoretically, this simulation session range can be
+any length of simulation times. In practice, however, the
+simulation session range should be selected to be short
+enough to isolate a few bugs in the design and long enough to
+quickly move the debugging process and minimize the num-
+ber of debug sessions necessary to fully debug a design.
+
+20
+
+25
+
+35
+
+60
+
+42
+
+Obviously, a simulation session range of two or three simu-
+lation time steps will not reveal the existence of any bug.
+Furthermore, this small simulation session range will force
+the user to conduct many repetitive tasks that will slow the
+debug process. If the selected simulation session range is a
+million simulation time steps, too many bugs may manifest
+themselves and thus, the user will be find difficulty in imple-
+menting a more focused attack of the problem.
+
+Once the user has selected a simulation session range, he
+commands the RCC System to fast simulate from simulation
+time t0 to simulation time t3, as shown in FIG. 84. As
+explained above, the separation of the simulation times t0 to
+13 may be any selected range, but simulation time t0 repre-
+sents the beginning of the simulation and simulation time 13
+represents the last simulation time for this simulation session
+range.
+
+At simulation time t0, fast simulation begins in the RCC
+Computing System 2600. Fast simulation is performed from
+simulation time t0 to simulation time t3 instead of normal
+simulation mode because no regeneration of the software
+model is needed during this time period. As described else-
+where in this patent specification, the regeneration operation
+requires the RCC Computing System 2620 to receive hard-
+ware state information (e.g., node values, register states) so
+that more sophisticated logic elements (e.g., combinational
+logic) can be regenerated in software for further analysis by
+the user. Of course, some users may want to view the software
+model during the simulation process, in which case, the RCC
+Computing System 2600 does not perform fast simulation. In
+this case, the simulation process is much slower due to the
+extra time needed by the RCC Computing System 2600 to
+regenerate the software model from the primary outputs of the
+hardware model.
+
+Initially, the full states of the design, such as the software
+model states and hardware model register and node values,
+are saved at simulation time t0 into a file, called “simulation
+history” file, in the system disk. This allows the user to load
+the states of the design into the RCC System at any time in the
+future for debugging purposes. During this fast simulation
+period for the simulation session range from simulation time
+10 to simulation time t3, the RCC Computing System 2600
+applies two distinct processes to the primary inputs I, in
+parallel. The raw primary inputs from the test bench processes
+2603 are provided on line 2610 to the RCC Hardware Accel-
+erator 2620 for evaluation. Concurrently, the same primary
+inputs from the test bench processes are compressed and
+recorded in system disk as a separate file, called an “input
+history” file, so that the entire history of the primary inputs
+can be collected to allow the user to reproduce any part of the
+simulation later. In particular, the primary inputs correspond-
+ing to simulation time t0 to simulation time t3 are compressed
+and saved in system disk.
+
+When the RCC Hardware Accelerator 2620 receives the
+primary inputs I, from the test bench processes 2603, it pro-
+cesses the primary inputs. As a result, hardware states in the
+hardware model will most likely change as the various logic
+and other circuit devices evaluate the data. During this period
+from simulation time t0 to simulation time t3, the RCC Sys-
+em need not wait for the RCC Computing System 2600 to
+perform its logic regeneration since the user is not interested
+in finely debugging the design during this fast simulation
+period. The RCC System also does not save the primary
+outputs (e.g., hardware node values and register states) yet.
+Note that while the RCC Computing System 2600 com-
+presses the primary inputs for recording into the “input his-
+tory” file, the RCC Hardware Accelerator 2620 evaluates the
+raw and uncompressed primary inputs. In other embodi-
+

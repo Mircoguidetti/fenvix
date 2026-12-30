@@ -1,0 +1,1485 @@
+US008612201B2
+
+(12) United States Patent
+
+(16) Patent N6;
+
+Bershteyn et a].
+(54)
+
+(45) Date of Patent:
+
+HARDWARE EMULATION SYSTEM HAVING
+
+irisch {Wed~~~~~~~~~~~~~~~~ ~~ 709/217
+
+AHETEROGENEOUS CLUSTER 0F
+
+5,781,921 A *
+
+7/1998 Nichols ....................... .. 711/115
+
+PROCESSORS
+
+5,802,348 A
+
+9/1998 Stuart et a1.
+
+5,841,967 A
+
+11/1998 Sample etal.
+
+_
+
+Inventors: Mikhail Bershteyn, Cupertlno, CA
+
+,
+
+.
+
+2 * l
+
+-
+
+,
+
+5A (US)1’ BgilarasG'Elmufdl’
+unnyva 9,
+
+73
+
+A
+
+)
+
+_
+
+C d
+
+ssignee.
+
+D
+
+a ence
+
+s
+
+t
+
+I
+
+.
+
+S
+
+gample etlal
+
+,
+
+arno eta
+
+6,513,057 B1 *
+
+(U )
+
+_
+
+garWa et
+
+5,845,322 A * 12/1998 Leung ......................... .. 711/151
+
+(US); Mitchell G. Poplack, San Jose,
+
+(
+
+Dec. 17, 2013
+
+2 *
+,
+
+(75)
+
+US 8,612,201 B2
+
+.
+
+703/23
+
+................... ..
+
+1/2003 McCrory .................... .. 718/102
+
+6,618,698 B1
+
+9/2003 Beausoleil et a1.
+
+7,089,538 B1*
+
+8/2006 Beausoleil et a1. ......... .. 717/134
+
+eslgn ys ems, nc., an
+
+(Continued)
+
+Jose, CA (US)
+(*)
+
+Notice:
+
+Subject to any disclaimer, the term of this
+
+FOREIGN PATENT DOCUMENTS
+
+patent is extended or adjusted under 35
+
+EP
+
+0 849 672 A2
+
+@1998
+
+U-S-C- 154(b) by 1257 days-
+
+JP
+
+10171847 A
+
+6/1998
+
+(21) Appl. No.: 11/401,641
+
+(Commued)
+OTHER PUBLICATIONS
+
+(22) Filed:
+
+Apr. 11, 2006
+
+(65)
+
+US 2007/0239422 A1
+(51)
+
+(52)
+
+(58)
+
+M. Morris Mano, “Computer System Architecture”, second edition,
+1932, Prentice-Hall, PP~ 270-327~*
+
+Prior Publication Data
+
+Int. Cl.
+G06F 9/455
+
+Oct. 11, 2007
+
+(Continued)
+Primary Examiner * Kamini S Shah
+
+(2006.01)
+
+Assistant Examiner * Russ Guill
+
+US. Cl.
+
+(74) Attorney, Agent, or Firm * Holland & Knight LLP;
+
+USPC .......................................................... .. 703/28
+
+Mark H. Whittenberger, Esq.
+
+Field of Classi?cation Search
+USPC .......................................................... .. 703/28
+
+(57)
+
+See aPPhCallOn ?le for Complete Search hlstory-
+
+A hardWare emulation system having a heterogeneous cluster
+
+ABSTRACT
+
+References Cited
+
+hardWare design comprises a plurality of processors, Where
+
+of processors is described. The apparatus for emulating a
+
+(56)
+
+Us‘ PATENT DOCUMENTS
+
+each processor performs a different function during an emu
+
+lation cycle. The method performed by the apparatus com
+4,674,033 A * 6/19g7 Miller ,,,,,,,,,,,,,,,,,,,,,,,,, ,, 711/151
+4,969,117 A * 11/ 1990 Miranker .
+.... .. 708/441
+5233701 A :
+
+2 *
+
+8/1993
+
+Nakata ~ ~ ~ ~ ~
+
+~ ~ ~ ~ ~~ 711/153
+
+lsiélgg?taé't
+
+cessor to produce an output bit, supplying the output bit to an
+
+intracluster crossbar and using a data store processor to store
+
+5:471:593 A * 11/1995 Branigin ..................... .. 712/235
+5,551,013 A
+8/1996 Beausoleil et a1.
+5,701,507 A *
+
+prises using a data fetch processor to retrieve data from a data
+array, evaluating the retrieved data using the data fetch pro
+
+the Output bl‘ 1n the data array
+
+12/1997 Bonneau et a1. ............ .. 716/124
+
+EXTERNAL COMMUNICATION
+
+13 Claims, 7 Drawing Sheets
+
+322
+
+E5
+
+CONTROL
+
+2065
+
+2065
+
+IT;
+
+2085
+
+sEOuENcER
+
+300
+
+INTRACLUSTER
+
+-
+
+cROssBAR
+
+j
+
+3°? [
+
+30;‘ I
+
+3°? 1
+
+DATA FETCH
+PROCESSOR
+
+DATA sToRE
+PROCESSOR
+
+COMPUTATION
+PROCESSOR
+
+DATA FETCH
+MEMORY
+308
+
+DATA sToRE
+MEMORY
+310
+
+COMPUTATION
+MEMORY
+312
+
+328
+INTERCLUSTER
+
+DATA
+ARRAY
+
+314
+
+2085
+
+US 8,612,201 B2
+Page 2
+
+(56)
+
+References Cited
+
+OTHER PUBLICATIONS
+
+U.S. PATENT DOCUMENTS
+
+M. Morris Mano et al., “Logic and Computer Design Fundamentals”,
+
+12/2006 Kimura et al.
+7,146,582 B2
+7,257,665 B2* 8/2007 Niellet al. .................. .. 711/101
+7,464,227 B2* 12/2008 Edirisooriya et al. ...... .. 711/ 144
+2005/0013705 A1*
+2007/0180182 A1*
+
+1/2005
+8/2007
+
+Farkas et al. ................ .. 417/393
+Gostin et al. ................ .. 710/317
+
+2004, Pearson Prentice Hall, pp. 557-565.*
+John D. Davis et al., “A chip prototyping substrate: the ?exible
+
+architecture for simulation and testing (FAST)”, Sep. 2005, ACM
+SIGARCH Computer Architecture News, vol. 33, No. 4, pp. 34-43.*
+N. Jagadish et al., “An ef?cient scheme for interprocessor commu
+
+nication using dual-ported RAMs,” 1989, IEEE Micro, vol. 9, issue 5,
+FOREIGN PATENT DOCUMENTS
+JP
+JP
+JP
+JP
+WO
+
+10326189 A
+2002018819 A
+2004246402 A
+2008263323 A
+90/04233
+
+12/1998
+1/2002
+9/2004
+10/2008
+4/1990
+
+pp. 10-19.*
+
+Robert J. Gove, “The multimedia video processor (MVP): a chip
+architecture for advanced DSP applications,” 1994, 1994 Sixth IEEE
+
+Digital Signal Processing Workshop, pp. 27-30.*
+* cited by examiner
+
+US. Patent
+
+Dec. 17, 2013
+
+Sheet 1 017
+
+US 8,612,201 B2
+
+wOE
+ow?/
+ll
+
+CN TI
+
+o
+I
+m
+F
+/
+|
+\
+UUU U
+
+l
+
+\DU \EUD DU D UD UD\ D
+
+UD \Q
+
+i
+
+woP/\
+
+m2)!
+
+.EOnDm WEDO EmI O
+wO
+/
+
+(mow \o w
+
+m
+
+U
+m
+_
+__
+:
+
+Ug
+
+@
+
+:HIIIIIII]
+
+US. Patent
+
+Dec. 17, 2013
+
+Sheet 4 017
+
+US 8,612,201 B2
+
+DATA FETCH
+INSTRUCTION WORD
+
+@
+
+I
+
+I
+
+I
+
+I
+
+I
+
+402
+
+4041
+
+4042
+
+4043
+
+4044
+
+404
+
+FIG. 4
+
+COMPUTATION
+INSTRUCTION WORD
+
+@
+
+I
+
+I
+
+I
+
+I
+
+I
+
+602
+
+6041
+
+6042
+
+6043
+
+6044
+
+Y
+
+604
+
+FIG. 6
+
+US. Patent
+
+Dec. 17, 2013
+
+Sheet 5 017
+
+US 8,612,201 B2
+
+DATA STORE
+INSTRUCTION WORD
+
+292
+
+502
+
+5041
+
+5042
+
+5043
+
+5044
+
+k
+
+J
+Y
+
+504
+
+FIG. 5
+INTERCLUSTER
+COMUNICATION WORD
+
+@
+
+ACQUISITION
+
+TRANSMISSION
+
+CONTROL
+FIELD
+
+CONTROL
+FIELD
+
+802
+
+804
+
+FIG. 8
+
+EXTERNAL CONNECTIVITY
+INSTRUCTION WORD
+
+@
+
+ACQUISITION
+
+TRANSMISSION
+
+cONTROL
+FIELD
+
+CONTROL
+FIELD
+
+902
+
+904
+
+FIG. 9
+
+US. Patent
+
+Dec. 17, 2013
+
+Sheet 6 of7
+
+US 8,612,201 B2
+
+700
+
+FIG. 7
+
+START
+
+702
+
+OUTPUT INSTRUCTION WORD TO DATA FETCH
+PROCESSOR
+
+A 704
+
+READ DATA FROM DATA ARRAY
+
+A 706
+
+EVALUATE DATA
+
+A 708
+
+PLACE DATA BIT ON TO INTRACLUSTER
+I
+
+A710
+
+CROSSBAR
+
+OUTPUT INSTRUCTION WORD TO DATA STORE A712
+PROCESSOR
+
+READ DATA FROM INTRACLUSTER CROSSBAR
+
+EVALUATE DATA
+
+STORE DATA IN DATA ARRAY
+
+END
+
+720
+
+A718
+
+US. Patent
+
+Dec. 17, 2013
+
+Sheet 7 of7
+
+US 8,612,201 B2
+
+1%
+
+TECHNOLOGY MAPPING TO PRODUCE
+
+A 1004
+
+BOOLEAN FUNCTION
+
+ASSIGN TO CLUSTERS
+
+/\ 1006
+
+ASSIGN TO INSTRUCTION CYCLE
+
+A 1008
+
+ASSIGN TO PROCESSOR
+
+A 1010
+
+SAVE MODEL
+
+END
+
+FIG. 10
+
+/\ 1012
+
+1014
+
+US 8,612,201 B2
+1
+
+2
+
+HARDWARE EMULATION SYSTEM HAVING
+A HETEROGENEOUS CLUSTER OF
+PROCESSORS
+
+ing a hardWare design comprises a plurality of processors that
+
+BACKGROUND OF THE INVENTION
+
+ratus comprises using a data fetch processor to retrieve data
+from a data array, evaluate the retrieved data using the data
+
+form at least one heterogeneous cluster of processors, Where
+each processor in a cluster performs a different function dur
+
+ing an emulation cycle. The method performed by the appa
+
+1. Field of the Invention
+Embodiments of the present invention generally relate to a
+processor based hardware emulation system and, more par
+ticularly, to a heterogeneous processor based hardWare emu
+
+fetch processor to produce an output bit, supply the output bit
+to an intracluster crossbar and use a data store processor to
+
+store the output bit in the data array.
+
+lation system.
+2. Description of the Related Art
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+HardWare emulators are programmable devices used to
+So that the manner in Which the above recited features of
+the present invention can be understood in detail, a more
+
+verify hardWare designs. A common method of hardWare
+design veri?cation is to use processor-based hardWare emu
+
+lators to emulate the design prior to physically manufacturing
+the integrated circuit(s) of the hardWare. These processor
+based emulators sequentially evaluate combinatorial logic
+levels, starting at the inputs and proceeding to the outputs.
+
+particular description of the invention, brie?y summariZed
+
+Each pass through the entire set of logic levels is knoWn as a
+
+typical embodiments of this invention and are therefore not to
+
+above, may be had by reference to embodiments, some of
+Which are illustrated in the appended draWings. It is to be
+
+noted, hoWever, that the appended draWings illustrate only
+
+cycle; the evaluation of each individual logic level is knoWn 20 be considered limiting of its scope, for the invention may
+as an emulation step.
+admit to other equally effective embodiments.
+An exemplary hardWare emulator is described in com
+
+FIG. 1 is a general overvieW of a hardWare emulation
+
+monly assigned US. Pat. No. 6,618,698 titled “Clustered
+system;
+Processors InAn Emulation Engine”, Which is hereby incor
+FIG. 2 is a block diagram of a hardWare emulation chip;
+porated by reference in its entirety. HardWare emulators alloW 25
+FIG. 3 is a block diagram of a heterogeneous cluster of
+engineers and hardWare designers to test and verify the opera
+processors;
+tion of an integrated circuit, an entire board of integrated
+FIG. 4 is a diagram of a data fetch instruction Word;
+circuits, or an entire system Without having to ?rst physically
+FIG. 5 is a diagram of a data store instruction Word;
+fabricate the hardWare.
+FIG. 6 is a diagram of a computation instruction Word;
+The complexity and number of logic gates present on an
+30
+FIG. 7 is a How diagram of a method that can be utiliZed by
+integrated circuit has increased signi?cantly in the past sev
+one embodiment of the present invention;
+eral years. HardWare emulators need to improve in e?iciency
+FIG. 8 is a diagram of an intercluster communication
+to keep pace With the increased complexity of integrated
+
+instruction Word;
+
+circuits. The speed With Which a hardWare emulator can emu
+
+late an integrated circuit is one of the most important bench
+marks of the emulator’s e?iciency, and also one of the emu
+
+FIG. 9 is a diagram of an external connectivity instruction
+35
+
+Word; and
+
+lator’s most important selling factors in the emulator market.
+
+FIG. 10 is a How diagram of a process utiliZed by a com
+
+Conventional hardWare emulators are comprised of iden
+tical processors. The processors are generally arranged into
+
+piler in accordance With one embodiment of the present
+invention.
+
+groups of processors knoWn as clusters. In a conventional
+
+hardWare emulator, each processor performs an identical set 40
+
+of functions, i.e., retrieving data from a memory, evaluating
+the data, and Writing the processed result back to the memory.
+
+DETAILED DESCRIPTION
+
+The present invention is an improved method and appara
+
+Processors address the memory via an instruction Word. The
+instruction Word is stored in a special instruction memory and
+contains a read address for the data to be evaluated and a 45
+Boolean function table that instructs the processor on hoW to
+
+tus that uses a heterogeneous duster of processors to increase
+
+the ef?ciency of an emulation engine. An exemplary emula
+tion engine is disclosed in US. Pat. No. 6,618,698 “Clustered
+Processors InAn Emulation Engine” and US. Pat. No. 5,551,
+
+evaluate the data. The processor then stores the produced
+
+013 “Multiprocessor For HardWare Emulation” Which are
+
+result back to the same memory location as indicated by the
+
+hereby incorporated by reference in their entirety.
+
+instruction address.
+The amount of memory required by a conventional hard
+Ware emulator is directly dependent on the number of proces
+sors present in the hardWare emulator. Speci?cally, the hard
+
+50
+
+FIG. 1 depicts an overvieW of an emulation system 100.
+The system comprises a computer Workstation 105, an emu
+lation board 120 and a target system 130. The computer
+
+Workstation 105 provides emulation support facilities to the
+emulation board 120.
+
+Ware emulator must contain a memory that is at least equal to
+
+The computer Workstation 105 comprises at least one cen
+instruction memory. The instruction Word must contain sev 55 tral processing unit (CPU) 106, support circuits 108 and a
+memory 110. The CPU 106 may comprise one or more con
+eral address ?elds to enable the processor to address any
+
+the number of processors multiplied by the depth of the
+
+location Within the memory. Also, during each instruction
+execution cycle, each processor must perform numerous
+
+ventionally available microprocessors and/or microcontrol
+
+contains more processors than a conventional hardWare emu
+
+cuitry, cache and the like.
+Memory 110 may comprise random access memory, read
+only memory, removable disk memory, ?ash memory, optical
+storage and various combinations of these types of memory.
+
+lers. The support circuits 108 are Well knoWn circuits that are
+used to support the operation of the CPU 106. These circuits
+energy-consuming read and Write accesses to the memory.
+Thus, there is a need in the art for a hardWare emulator that 60 comprise poWer supplies, clocks, input/output interface cir
+
+lator but does not require substantially more memory.
+SUMMARY OF THE INVENTION
+
+The present invention generally relates to an improved
+
+The memory 110 is sometimes referred to as main memory
+and may in part be used as cache memory or buffer memory.
+
+processor-based emulation engine. The apparatus for emulat
+
+The memory 110 stores various forms of softWare and ?les,
+
+65
+
+US 8,612,201 B2
+3
+
+4
+
+such as an operating system (OS) 112, a compiler 114, and
+emulation support software 116.
+The compiler 114 converts a hardware design, e.g., hard
+Ware described in VHDL or Verilog, to a sequence of instruc
+
+memory 312 to sequentially output instruction Words (shoWn
+in FIG. 4-6). The instruction Words control the operation of
+their respective processors, i.e., an instruction Word produced
+by the data fetch instruction memory 308 controls the opera
+
+tions that can be evaluated by the emulation board 120.
+
+tion of the data fetch processor 302, an instruction Word
+
+produced by the data store instruction memory 310 controls
+the operation of the data store processor 304, and the instruc
+
+The computer Workstation 105 alloWs a user to interface
+
+With the emulation board 120, control the emulation process
+and collect emulation results for analysis. The emulation
+
+tion Word produced by the computation instruction memory
+controls the operation of the computation processor 306. The
+
+board 120 is composed of individual emulation chips 1221 to
+
+12264 (collectively 122). Under control of the computer
+
+sequencer 328 also controls the operation of the intercluster
+memory 320 and the external communication control 322 by
+providing sequential instruction addresses to the intercluster
+memory 320 and external communication control 322. The
+instruction memories 308/310/312 store instruction Words
+that are sequentially and repetitively provided to their respec
+tive processors 302/304/306 under the control of the
+
+Workstation 105, programming information and data is
+loaded to the emulation board 120.
+In response to the programming received from the emula
+
+tion support softWare 116, the emulation board 120 emulates
+a portion 125 ofthe target system 130. The portion 125 ofthe
+target system 130 may be an integrated circuit, a memory, a
+
+sequencer 328. Each increment of the sequencer 328 causes
+the step value to advance from Zero to a predetermined maxi
+
+processor, or any object or device that can be emulated in a
+
+programming language. Popular emulation programming
+languages include Verilog and VHDL.
+
+mum value and corresponds to one designpath clock cycle for
+FIG. 2 depicts an expanded vieW of an emulation chip 122 20 the emulated design.
+that is utiliZed by the emulation board 120. The emulation
+The processors 302/304/306 are a fundamental component
+
+chip 122 comprises heterogeneous clusters of processors
+
+of the emulation engine 120. The processors’ primary func
+
+2021 to 2026 (collectively 202) capable of communicating
+
+tion is to Work together to execute an N-input logical function
+(Where N is an integer) and produce a function bit out during
+
+With each other via an intercluster crossbar 210. Each hetero
+geneous cluster of processors 202 has at least one input 2061
+
+25
+
+each step of the sequencer 328. The inputs for each logic
+
+to 2067 and 2069 to 20612 (collectively 206) and at least one
+
+function can be selected from a variety of sources, including
+
+output 2081 to 2087 and 2089 to 20812 (collectively 208). The
+
+bits stored from a previous operation, or from another one or
+more processors. The resulting function bit out may corre
+
+input 206 and output 208 alloWs the heterogeneous cluster of
+
+processors 202 to communicate With other heterogeneous
+spond to any one of: a logic gate output of the emulated
+clusters of processors 202 via the intercluster crossbar 210, 30 design, a register output of the emulated design, a synthesiZed
+other emulation chips via external connectors 212 and 214,
+intermediate logic state, or a control bit generated for the
+and external hardware 216. The external hardware 216 may
+emulation process. In a conventional emulation engine, each
+
+be a Very Large Scale Integration (VLSI) circuit, A debugger,
+
+of the processors are identical to each other and are capable of
+
+a memory, or any combination of hardWare and softWare from
+
+performing identical functions. In the present invention, each
+
+Which the emulation chip 122 can bene?t. The emulation chip 35 of the processors 302/304/306 plays a unique role in the
+
+122 has input connectors 2121 to 2124 (collectively 212) for
+
+operation of the emulation engine 120. Thus, the clusters 202
+
+receiving data from other emulation chips and output connec
+
+that form the emulation engine 120 are considered heteroge
+
+tors 2141 to 2144 (collectively 214), knoWn as chip pads, for
+supplying data to other emulation chips.
+
+neous.
+
+The data fetch processor 302 receives an instruction Word
+
+FIG. 3 depicts a block diagram of one of the heterogeneous 40 from its associated data fetch processor memory 308. The
+instruction Word comprises a read address for a location in the
+clusters of processors, 2023, depicted in FIG. 2. The cluster
+data array 314. The data fetch processor 302 retrieves data
+2023 is de?ned as heterogeneous because each of the proces
+sors 302/3 04/306 Within the cluster 202 performs a different
+from the data array 3 14 using the read address provided by the
+instruction Word. The instruction Word also includes an oper
+function. Each processor 302/3 04/306 plays a unique role in
+the retrieval, evaluation, and storage of data Within the duster 45 ating instruction for evaluating the data retrieved from the
+data array 314. The data fetch processor 302 evaluates the
+202. For example, only a data fetch processor 302 is capable
+data in accordance With the instruction Word and produces an
+of retrieving data from a data array 314 and only a data store
+processor 306 is capable of Writing processed data to the data
+output bit. The data fetch processor 302 Writes the output bit
+array 314.
+The duster 202 comprises at least one data fetch processor 50
+302 and its associated data fetch instruction memory 308, at
+least one data store processor 304 and its associated data store
+instruction memory 310, an intracluster crossbar 300, a data
+array 314, a sequencer 328, an external communication con
+trol 322 and an intercluster memory 320. The cluster 202 also 55
+includes a computation processor 306 and its associated com
+
+to the intracluster crossbar 300.
+The data store processor 304 receives an instruction Word
+from its associated data store processor memory 310. The
+instruction Word enables the data store processor 304 to select
+data from the intracluster crossbar 300. The instruction Word
+
+instruction memory 310 and computation instruction
+
+312. The instruction Word enables the computation processor
+
+also includes an operating instruction for evaluating the data
+
+retrieved from the intracluster crossbar 300. The data store
+processor 304 evaluates the data in accordance With the
+instruction Word and produces an output bit. The data store
+putation instruction memory 312. As shall be discussed
+processor 304 Writes the output bit back to the intracluster
+beloW, the computation processor 306 and its memory 312 are
+crossbar 300 and to the data array 314. The output bit is stored
+optional components.
+The sequencer 328 is connected to the data array 314, the 60 in the data array 314 at a Write address provided by the
+data fetch instruction memory 308, data store instruction
+sequencer 328. In another embodiment of the invention, the
+output bit is stored at a Write address in the data array 314 that
+memory 310, computation instruction memory 312, inter
+cluster memory 320 and external communication control 322.
+is speci?ed by a ?eld in the data store processor instruction
+Word.
+The sequencer 328 provides timing information to the cluster
+The computation processor 306 receives an instruction
+202, provides sequential Write addresses to the data array 314, 65
+Word from its associated computation instruction memory
+and causes the data fetch instruction memory 308, data store
+
+US 8,6l2,20l B2
+5
+
+6
+
+306 to select data from the intracluster crossbar 300. The
+instruction Word also includes an operating instruction for
+
+402 and a plurality of address ?elds 404 1 to 4044 (collectively
+404). The siZe of the Boolean table function ?eld 402 is
+determined by tWo raised to the poWer of the number of
+address ?elds. In the present embodiment there are four
+
+evaluating the data retrieved from the intracluster crossbar
+300. The computation processor 306 evaluates the data in
+accordance With the instruction Word and produces an output
+bit. The computation processor 306 Writes the output bit back
+
+address ?elds 4041- to 4044, therefore the Boolean function
+table ?eld 402 contains sixteen bits. Each address ?eld 404
+
+has 12 bits. Therefore, the total length of the data fetch
+instruction Word 400 is sixty-four bits. One skilled in the art
+Will appreciate the length of the data fetch instruction Word
+
+to the intracluster crossbar 300.
+
+The computation processor 306 and its associated compu
+tation instruction memory 312 are optional and not necessary
+
+for the present invention to function. The computation pro
+
+400 is dependent on the siZe of the Boolean function table
+?eld 402 and the siZe of the address ?eld 404. The data fetch
+instruction Word 400 may be smaller or larger than sixty-four
+bits.
+The data fetch processor 302 uses the data fetch instruction
+Word 400 to retrieve data from the data array 314. The address
+?elds 404 provide a read address for the data array 314. The
+
+cessor 306 cannot address the data array 314, nor can it Write
+
+processed data to the data array 314. The computation pro
+cessor 306 can only address the intracluster crossbar 300.
+
+Therefore, the computation processor 306 and its associated
+computation instruction memory 312 is not necessary for the
+
+operation of the heterogeneous cluster of processors 202.
+HoWever, the computation processor 306 increases the
+
+data fetch processor 302 evaluates the data supplied by the
+data array 314 using the Boolean function table ?eld 402 to
+produce an output bit.
+
+amount of data the cluster 202 can evaluate in one instruction
+
+cycle.
+
+FIG. 5 represents one embodiment of a data store instruc
+The intracluster crossbar 300 enables the processors 302/ 20
+tion Word 500. The data store instruction Word 500 is stored in
+304/306 to communicate With each other. The processors
+302/304/306 evaluate data and Write the output bit to the
+the data store memory 310. The data store instruction Word
+500 comprises a Boolean table function ?eld 502 and a plu
+intracluster crossbar 300. A processor 302/304/306 can
+retrieve the data from the intracluster crossbar 300 Without
+rality of computation operand address ?elds 5041 to 5044
+having to retrieve the data from the data array 314. In one 25 (collectively 504). The Boolean table function ?eld 502 in the
+data store instruction Word 500 contains the same information
+embodiment of the invention, the intracluster crossbar 300 is
+as Boolean table function ?eld 402 in data fetch instruction
+comprised of at least one multiplexer. The intracluster cross
+Word 400. The computation operand address ?elds 504 are
+bar 300 has an external input 2065 and an external output 2085
+smaller in siZe than the address ?elds 404 in the data fetch
+that connects the duster 202 to external hardWare 216; an
+
+external input 2066 and an external output 2086 that connects 30 instruction Word 400 because they only need to address the
+intracluster crossbar (ICCB) 300 and not the full data array
+
+to the intercluster crossbar 210.
+The intercluster memory 320 stores control bits used to
+select data from the intercluster crossbar 210 and from intra
+cluster crossbar 300. The sequencer 328 causes the interclus
+ter memory 320 to output “control bits” to the intracluster 35
+
+314.
+The data store processor 304 uses the data store instruction
+Word 500 to retrieve data from the ICCB 300. The address
+?elds 504 provide a read address for the ICCB 300. The data
+
+crossbar 300. An output bit is selected using the “control bits”
+store processor 304 evaluates the data supplied by the ICCB
+300 using the Boolean function table ?eld 502 to produce an
+provided by the intercluster memory 320 and Written to the
+intercluster crossbar 21 0 via external output 2086. Another set
+output bit.
+of control bits is provided to the intercluster crossbar 210 to
+FIG. 6 represents one embodiment of a computation
+select the data acquired into intracluster crossbar 300 via 40 instruction Word 600. The computation instruction Word 600
+is stored in the computation memory 312. The computation
+external input 2066.
+The external communication control 322 stores “control
+instruction Word 600 comprises a Boolean table function ?eld
+bits” used to select data from the intracluster crossbar 300.
+602 and a plurality of computation operand address ?elds
+
+6041 to 6044 (collectively 604). The Boolean table function
+
+The sequencer 328 causes the external communication con
+
+trol 322 to output “control bits” to the intracluster crossbar 45 ?eld 602 in the computation instruction Word 600 contains the
+same information as Boolean table function ?eld 402 in data
+300. An output bit is selected using the “control bits” pro
+vided by the external communication control 322 and Written
+fetch instruction Word 400. The computation operand address
+?elds 604 are smaller in siZe than the address ?elds 404 in the
+to the external hardWare 216 via external output 208. Another
+data fetch instruction Word 400 because they only need to
+set of control bits enables the acquisition of data from external
+hardWare 216 into intracluster crossbar 300 via external input 50 address the intracluster crossbar (ICCB) 300 and not the full
+
+2065.
+
+data array 314.
+
+The operation and timing of the heterogeneous cluster of
+
+The computation processor 306 uses the computation
+
+processors 202 is controlled by the sequencer 328. Each
+
+instruction Word 600 to retrieve data from the ICCB 300. The
+address ?elds 604 provide a read address for the ICCB 300.
+
+increment of the sequencer 328 from Zero to the maximal
+value of the sequencer 328 is knoWn as an emulation step.
+
+The computation processor 306 evaluates the data supplied
+by the ICCB 300 using the Boolean function table ?eld 602 to
+produce an output bit.
+FIG. 7 depicts a How diagram of a method 700 that details
+302/304/306 respectively. Each emulation step results in data
+the operation of the heterogeneous cluster of processors 202
+being retrieved from the data array 314 by the data fetch 60 in accordance With one embodiment of the present invention.
+The method 700 starts at block 702 and proceeds to block
+processor 302, evaluated by the data fetch processor 302, and
+then stored back into the data array 314 by the data store
+704. At block 704, a sequencer 328 causes a data fetch
+55
+
+During each emulation step, the sequencer 328 causes the
+instruction memories 308/310/312 to provide instruction
+Words (shoWn in FIG. 4-6) to their associated processors,
+
+processor 304.
+FIG. 4 represents one embodiment of a data fetch instruc
+tion Word 400. The data fetch instruction Word 400 is stored in 65
+the data fetch memory 308. In one embodiment, the data fetch
+instruction Word 400 comprises a Boolean table function ?eld
+
+memory 308 to output a data fetch instruction Word 400 to its
+
+associated data fetch processor 302. At block 706, the data
+fetch processor 302 reads data from a data array 314 using a
+
+read address 4041-4044 supplied by the data fetch instruction
+Word 400. At block 708, the data fetch processor 302 evalu
+
+US 8,612,201 B2
+7
+
+8
+
+ates the data using a Boolean function table 402 that is a part
+of the data fetch instruction Word 400.
+At block 710, the data fetch processor 302 produces a data
+bit that is a result of the data evaluation and places the bit onto
+an intracluster crossbar (ICCB) 300. At block 712, the
+
+scheduling block 1008, the Boolean functions assigned to
+each heterogeneous cluster of processors 202 are further
+assigned to various instruction cycles of the cluster. The com
+piler must assure the cause-and-effect relationships betWeen
+the Boolean functions are consistent With the sequences of
+instruction cycles at Which these operations are scheduled.
+For example, if Boolean functionA depends on the evaluation
+of Boolean function B, then Boolean function B must be
+evaluated in an instruction cycle before function A is evalu
+ated. The compiler attempts to minimiZe the overall number
+of instruction cycles needed to execute the entire model
+
+sequencer 328 causes a data store memory 310 to output a
+data store instruction Word 500 to a data store processor 304.
+
+At block 714, the data store processor 304 reads data from the
+
+ICCB 300 using a read address 5041-5044 supplied by the
+data store instruction Word 500. At block 716, the data store
+processor 304 evaluates the data using a Boolean function
+table 502 that is a part of the data store instruction Word 500.
+At block 718, the data store processor 304 produces a data bit
+that is a result of the data evaluation and Writes it to the data
+array 314. In one embodiment of the invention, the data bit is
+Written to the same address produced by the sequencer 328
+from Which the data fetch processor 302 retrieved the instruc
+tion Word. The method ends at block 720.
+
+because the performance of the emulation system 100 is
+inversely proportional to the number of necessary instruction
+
+cycles.
+At timing-driven intra-duster placement and routing block
+1010, the Boolean functions assigned to the same instruction
+cycle in the same cluster are further assigned to processors
+302/304/306 that constitute the duster 202. The compiler is
+aWare that each processor 302/3 04/306 in the duster 202
+
+FIG. 8 represents one embodiment of an intercluster com
+
+munication Word 800. The intercluster communication Word 20 serves a unique purpose. Only data fetch processors 302 are
+800 is stored in the intercluster memory 320. The intercluster
+capable of retrieving data from the data array 314. Only data
+communication Word 800 comprises an acquisition control
+store processors 304 are capable of Writing data to the data
+?eld 802 and a transmission control ?eld 804. The transmis
+array 314. Data fetch processors 304 can implement the func
+sion control ?eld 804 addresses the ICCB 300 and selects data
+tions that receive their input from outside an identi?ed set of
+to be transmitted to the intercluster crossbar 210. In one 25 Boolean functions, While data store processors 304 can
+implement the functions Whose output values are consumed
+embodiment of the invention, the intercluster crossbar 210 is
+outside of the identi?ed set of Boolean functions.
+comprised of at least one multiplexer. The acquisition control
+?eld 802 is used to make a selection inside the intercluster
+Model saving block 1012 results in a sequence of instruc
+crossbar of the bit of data that should be acquired into the
+tions computed by the compiler in block 1004 to 1010 stored
+ICCB 300. The bit is provided by the ICCB 300 of another 30 in a persistent form on a medium that can be used conve
+niently for doWnloading the instructions into emulation sys
+heterogeneous cluster of processors 202 Within the emulation
+tem. The methods of such storage on various kinds of media
+engine 120 via the intercluster crossbar 210.
+are Well knoWn to those skilled in the art. The process 1000
+ends at block 1014.
+
+FIG. 9 represents one embodiment of an external connec
+
+tivity Word 900. The external connectivity Word 900 is stored
+
+The compiler must ensure that data is retrieved by the data
+in external connectivity memory 322. The external connec 35
+tivity Word 900 includes an acquisition control ?eld 902 and
+fetch processor 302 from the data array 314, evaluated, and
+then storedback to the data array 314 by a data store processor
+
+a transmission control ?eld 904. In one embodiment, the
+
+3 06 Within one instruction cycle time. The compiler must take
+acquisition control ?eld 902 is only one bit and enables data
+to be selected from the external hardWare 216. The transmis
+into account the total propagation delay of a signal through a
+sion control ?eld 904 is used to select the data and produce an 40 heterogeneous duster of processors 202 When assigning an
+output bit. This output bit is then transmitted to the external
+instruction to a particular processor 302/304/306 Within the
+hardWare 216.
+cluster 202. The time for an instruction to execute includes the
+FIG. 10 depicts a How diagram of a process 1000 utiliZed
+evaluation time by a particular processor 302/304/306, as
+Well as the delay the signal experiences on an intracluster
+by a compiler (shoWn in FIG. 1 as 114) in accordance With
+one embodiment of the present invention. The compiler 114 45 crossbar 300. The total time for an instruction to execute
+
+translates a design under veri?cation (hardWare design) into
+
+cannot exceed the total time allocated for one emulation step.
+
+Since the ability of compiler to meet this limitation in step
+1008 is strongly dependent on the con?guration of the set of
+304/ 306.
+logic gates identi?ed in steps 1004 and 1006, in some
+The process 1000 begins at block 1002 and proceeds 50 embodiments of the present invention these steps are
+
+instructions that can be stored in the instruction memories
+
+308/310/312/320/322 and evaluated by the processors 302/
+
+through a series of steps to convert the hardWare design into a
+
+executed in cooperative fashion, possibly through several
+
+sequence of instructions. At block 1004, the compiler
+
+employs technology mapping to reduce the variety of arith
+
+iterations until the desired result is achieved.
+As an alternative embodiment of the present invention, the
+
+metic and logic operations to Boolean functions. The number
+
+instruction cycle time may be determined by the best result
+
+of operands present in the Boolean function cannot exceed a 55 compiler could achieve in minimiZing the propagation delay
+?xed value. Generally, the number of operands present in the
+through a cluster 202. As another alternative, the emulation
+Boolean function are equal to the number of input ports on
+system 100 can assign different cycle times to different
+instructions in vieW of the results calculated by compiler.
+each processor. In one embodiment, the Boolean function has
+A bene?t of the present invention is that the number of
+a maximum of four operands to match four input ports present
+on each processor.
+
+60
+
+processors present on an emulation board can be increased
+
+Without a substantial increase in the amount of memory
+At partitioning block 1006, the Boolean functions pro
+duced by technology mapping step 1004 are assigned to het
+present on the emulation board. Only a portion of the proces
+sors on the emulation board require direct access to the
+erogeneous clusters of processors 202. The compiler attempts
+to uniformly distribute the Boolean functions betWeen all
+memory. The siZe of the memory is directly dependent upon
+available heterogeneous clusters of processors 202 and also 65 the number of proces sors Which can read from the memory. A
+attempts to minimiZe the amount of communication betWeen
+heterogeneous duster of processors, Where only certain pro
+cessors can read from the memory, alloWs for a total increase
+heterogeneous dusters of processors 202. At instruction
+
+US 8,612,201 B2
+10
+of processors on the emulation board because the total
+amount of memory does not have to correspondingly
+increase.
+
+While the foregoing is directed to embodiments of the
+present invention, other and further embodiments of the
+invention may be devised Without departing from the basic
+scope thereof, and the scope thereof is determined by the
+claims that folloW.
+The invention claimed is:
+1. An apparatus for emulating a hardWare design, compris
+
+ing:
+a data array memory;
+
+an intracluster crossbar;
+a plurality of proces sors in a heterogeneous cluster coupled
+
+to the intracluster crossbar;
+a data fetch processor of the plurality of processors con
+
+?gured to, Within one instruction cycle time,
+retrieve data from the data array memory, and
+Write the data to the intracluster crossbar;
+a data store processor of the plurality of processors con?g 20
+ured to, Within the one instruction cycle time,
+select the data from the intracluster crossbar, and
+store the data in the data array memory; and
+an intercluster memory con?gured to store control bits
+used to select the data from the intracluster crossbar and 25
+from an intercluster crossbar operatively connected to
+the intercluster memory.
+
+2. The apparatus of claim 1 further comprising:
+a data fetch instruction memory coupled to the data fetch
+30
+processor; and
+a data store instruction memory coupled to the data store
+processor.
+3. The apparatus of claim 2 further comprising a sequencer
+
+con?gured to provide timing to the data fetch instruction
+memory, the data store instruction memory and the data array 35
+memory.
+
+4. The apparatus of claim 1 Wherein the plurality of pro
+cessors includes a computation processor coupled to the
+intracluster crossbar.
+5. The apparatus of claim 4 further comprising a compu 40
+
+tation instruction memory coupled to the computation pro
+cessor.
+
+7. The apparatus of claim 1 Wherein the intracluster cross
+bar comprises at least one multiplexer.
+8. The apparatus of claim 1 Wherein the intracluster cross
+bar comprises an external connection for communication to at
+least one external hardWare device and an intercluster cross
+bar connection to an intercluster crossbar.
+
+9. The apparatus of claim 8 further comprising an external
+communication control con?gured to provide selected data to
+the external connection.
+10. The apparatus of claim 8 further comprising an inter
+cluster memory con?gured to provide selected data to the
+intercluster crossbar connection.
+11. A method for emulating a hardWare design comprising;
+providing a data array memory, an intracluster crossbar,
+and a plurality of processors in a heterogeneous cluster,
+
+each of the plurality of processors coupled to the data
+array memory and the intracluster crossbar;
+storing, at an intercluster memory operatively connected to
+the intracluster crossbar and an intercluster crossbar, one
+or more control bits used to select data from the intrac
+
+luster crossbar and from the intercluster crossbar;
+con?guring a data fetch processor of the plurality of pro
+cessors to retrieve data from the data array memory, and
+
+con?guring a data store processor of the plurality of
+processors to store data in the data array memory;
+
+using the data fetch processor to retrieve data from the data
+array memory, Within one instruction cycle time;
+evaluating the retrieved data using at least one of the data
+fetch proces sor, a computation processor of the plurality
+of processors and the data store processor to produce an
+
+output bit;
+supplying the output bit to the intracluster crossbar; and
+using the data store processor to store the output bit in the
+data array memory, Within the one instruction cycle
+time.
+
+12. The method of claim 11 further comprising using, by
+the data fetch processor, an instruction Word supplied by a
+data fetch memory, Wherein the instruction Word comprises a
+read address for accessing data from the data array memory.
+
+13. The method of claim 12 further comprising using, by
+the data store processor, a second instruction Word supplied
+by a data store memory to store the output bit in the data array
+memory, Wherein the second instruction Word comprises a
+
+6. The apparatus of claim 5 further comprising a sequencer
+second read address for accessing data from the intracluster
+con?gured to provide timing to at least one of the data fetch
+crossbar.
+45
+instruction memory, the data store instruction memory, the
+data array memory, and the computation instruction memory.
+
+

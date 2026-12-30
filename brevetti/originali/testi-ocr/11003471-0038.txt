@@ -1,0 +1,186 @@
+US 11,003,471 B2
+
+15
+
+“display(s)’ function in the code. If so, then in step 1854, the
+hardware engine pauses execution and in step 1865 invokes
+the ‘display(s)’ function to runtime system 1102. In step
+1858, the hardware engine receives an “end_step( )’ function
+from runtime system 1102, and in step 1860, the hardware
+engine resumes execution.
+
+In conclusion, in a design with a large number of com-
+ponents residing in hardware or software engines, each
+engine sends its outputs to many other engines and receives
+inputs from many other engines via the runtime system, as
+depicted in FIG. 12C. The communication via the runtime
+system can become an impediment to executing the design
+at high speed due to communication delays. The design of
+the scheduler in FIGS. 13A-C and the use of the ‘open_loop
+(n) function in the ABI cooperate to reduce the communi-
+cation delays in running the hardware engines of the design
+so that the components in the hardware engines run at close
+to hardware speeds.
+
+Certain embodiments as described above involve a hard-
+ware abstraction layer on top of a host computer. The
+hardware abstraction layer allows multiple contexts to share
+the hardware resource. In one embodiment, these contexts
+are isolated from each other, each having at least a user
+application running therein. The hardware abstraction layer
+thus provides benefits of resource isolation and allocation
+among the contexts. In the foregoing embodiments, virtual
+machines are used as an example for the contexts and
+hypervisors as an example for the hardware abstraction
+layer. As described above, each virtual machine includes a
+guest operation system in which at least one application
+runs. It should be noted that these embodiments may also
+apply to other examples of contexts, such as containers not
+including a guest operation system, referred to herein as
+“OS-less containers” (see, e.g., www.docker.com). OS-less
+containers implement operating system level virtualization,
+wherein an abstraction layer is provided on top of the kernel
+of an operating system on a host computer. The abstraction
+layer supports multiple OS-less containers each including an
+application and its dependencies. Each OS-less container
+runs as an isolated process in user space on the host
+operating system and shares the kernel with other contain-
+ers. The OS-less container relies on the kernel’s function-
+ality to make use of resource isolation (CPU, memory, block
+V/O, network, etc.) and separate namespaces and to com-
+pletely isolate the application’s view of the operating envi-
+ronments. By using OS-less containers, resources can be
+isolated, services restricted, and processes provisioned to
+have a private view of the operating system with their own
+process ID space, file system structure, and network inter-
+faces. Multiple containers can share the same kernel, but
+each container can be constrained to only use a defined
+amount of resources such as CPU, memory and I/O.
+
+The various embodiments described herein may be prac-
+ticed with other computer system configurations including
+hand-held devices, microprocessor systems, microproces-
+sor-based or programmable consumer electronics, minicom-
+puters, mainframe computers, and the like.
+
+One or more embodiments of the present invention may
+be implemented as one or more computer programs or as one
+or more computer program modules embodied in one or
+more computer readable media. The term computer readable
+medium refers to any data storage device that can store data
+which can thereafter be input to a computer system. Com-
+puter readable media may be based on any existing or
+subsequently developed technology for embodying com-
+puter programs in a manner that enables them to be read by
+a computer. Examples of a computer readable medium
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+16
+
+include a hard drive, network attached storage (NAS),
+read-only memory, random-access memory (e.g., a flash
+memory device), a CD (Compact Discs)—CD-ROM, a
+CD-R, or a CD-RW, a DVD (Digital Versatile Disc), a
+magnetic tape, and other optical and non-optical data storage
+devices. The computer readable medium can also be dis-
+tributed over a network coupled computer system so that the
+computer readable code is stored and executed in a distrib-
+uted fashion.
+
+Although one or more embodiments of the present inven-
+tion have been described in some detail for clarity of
+understanding, it will be apparent that certain changes and
+modifications may be made within the scope of the claims.
+Accordingly, the described embodiments are to be consid-
+ered as illustrative and not restrictive, and the scope of the
+claims is not to be limited to details given herein, but may
+be modified within the scope and equivalents of the claims.
+In the claims, elements and/or steps do not imply any
+particular order of operation, unless explicitly stated in the
+claims.
+
+Plural instances may be provided for components, opera-
+tions or structures described herein as a single instance.
+Finally, boundaries between various components, operations
+and data stores are somewhat arbitrary, and particular opera-
+tions are illustrated in the context of specific illustrative
+configurations. Other allocations of functionality are envi-
+sioned and may fall within the scope of the invention(s). In
+general, structures and functionality presented as separate
+components in exemplary configurations may be imple-
+mented as a combined structure or component. Similarly,
+structures and functionality presented as a single component
+may be implemented as separate components. These and
+other variations, modifications, additions, and improve-
+ments may fall within the scope of the appended claim(s).
+
+What is claimed is:
+
+1. A method for executing a hardware component of a
+design that includes a plurality of components executable in
+a plurality of software or hardware engines, the method
+comprising:
+
+compiling the hardware component to run in a hardware
+
+engine, wherein the compiling includes adding code to
+support an ‘open_loop’ function, and wherein invoking
+the ‘open_loop’ function requests that the hardware
+engine execute a plurality of steps before the hardware
+component communicates with a component in a dif-
+ferent hardware or software engine;
+
+transferring the compiled hardware component to the
+
+hardware engine for execution under the control of a
+scheduler; and
+
+invoking the ‘open_loop’ function of the compiled hard-
+
+ware component at the hardware engine.
+
+2. The method of claim 1, wherein the hardware engine
+with the compiled hardware component executes for all of
+the plurality of steps.
+
+3. The method of claim 1,
+
+wherein the compiled hardware component includes a
+
+display function for displaying data values used in the
+compiled hardware component; and
+
+wherein the hardware engine with the compiled hardware
+
+component executes for less than all of the plurality of
+steps in order to execute the display function.
+
+4. The method of claim 1,
+
+wherein operation of the compiled hardware component is
+
+specified in an intermediate representation of a hard-
+ware description language; and

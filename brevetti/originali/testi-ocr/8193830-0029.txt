@@ -1,0 +1,181 @@
+US 8,193,830 B2
+
+3
+
+FIG. 16 illustrates a logic circuit of another embodiment of
+the invention.
+
+FIG. 17 illustrates a sub-cycle configurable interconnect
+circuit of some embodiments of the invention.
+
+FIGS. 18 and 19 illustrate two examples of the interconnect
+circuit of FIG. 17.
+
+FIG. 20 illustrates the interconnect circuit of some embodi-
+ments of the invention.
+
+FIG. 21 illustrates a VPA interconnect circuit of some
+embodiments of the invention.
+
+FIG. 22 presents an example that illustrates the setting of
+vias in a VPA structure of FIG. 21.
+
+FIG. 23 illustrates another VPA interconnect circuit of
+some embodiments of the invention.
+
+FIG. 24 conceptually illustrates a process that transforms a
+non-VPA configurable interconnect circuit into a VPA con-
+figurable interconnect circuit.
+
+FIG. 25 illustrates an example of VPA configurable logic
+circuits.
+
+FIG. 26 presents an example that illustrates the setting of
+vias in a VPA structure of a logic circuit.
+
+FIG. 27 illustrates an example of the invention’s VPA
+configurable logic circuit, which has phase bits as part of its
+VPA structure.
+
+FIG. 28 illustrates an example of the setting of certain vias
+in the VPA of FIG. 27.
+
+FIG. 29 illustrates a portion of a configurable IC that has an
+array of logic circuits and interconnect circuits.
+
+FIG. 30 illustrates a traditional microprocessor design.
+
+FIG. 31 illustrates a configuration data pool for the contig-
+urable IC.
+
+FIG. 32 illustrates an IC that has an array of non-traditional
+processing units and configurable interconnects.
+
+FIG. 33 conceptually illustrates a more detailed example of
+a computing system that includes an IC of the invention.
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+I. Definitions
+
+Some embodiments of the invention are circuit elements
+that can be configured within “sub-cycles” ofa “design cycle”
+oran “interface cycle” ofan IC. AnIC typically has numerous
+clocks that are used to synchronize its operations. A clock
+typically has a number of repetitive cycles. A clock also has a
+period and a frequency (also called a rate). A clock’s period is
+the temporal duration of one of its repetitive cycles, while its
+frequency (or rate) is the inverse of its period. For example, a
+clock with a 10 ns period has a frequency of 100 MHz.
+
+The design clock rate (or frequency) of an IC ora portion of
+an IC is the clock rate for which the design of the IC or the
+portion of the IC has been specified. In some cases, the design
+clock rate is defined as one over the duration of time between
+the fastest, stable (.e., non-transient) change in a state of the
+design (e.g., the fastest change in an output of the design).
+When the design is a Register Transfer Level (RTL) design,
+the design clock rate can be the clock rate for which the user
+
+10
+
+15
+
+20
+
+25
+
+50
+
+fon
+3
+
+a
+on
+
+4
+
+specifies his or her design in a hardware definition language
+(HDL), such as VHDL or Verilog.
+
+An interface rate of an IC is the rate at which the IC
+communicates with other circuitry. For instance, in some
+cases, an IC’s interface rate is the rate that an interface circuit
+of the IC passes signals to and/or receives signals from cir-
+cuits outside of the IC. An IC can have one or more interface
+circuits, and these interface circuits can have the same or
+different interface rates. FIGS. 5 and 6 present two examples
+of interface circuits. FIG. 5 illustrates an IC 500 that has four
+one-directional interface circuits 505, 510, 515, and 520 that
+operate at three different interface rates. Specifically, the
+interface circuit 505 receives input at a first rate R1, the
+interface circuit 510 receives input at a second rate R2, the
+interface circuit 515 provides output at a third rate R3, and the
+interface circuit 520 provides output at a first rate R1. FIG. 6
+illustrates an IC 600 that has two bi-directional interface
+circuits 605 and 610 that operate at the same interface rate of
+RS.
+
+An alternative term for an IC’s interface rate is an input/
+output rate of the IC. An interface cycle is one over the
+interface rate, while a design cycle is one over the design rate.
+A sub-cycle of a design or interface cycle is a portion of the
+design or interface cycle. In the discussion of sub-cycle con-
+figurable circuits below, the term “primary cycle” refers to
+either a design cycle or an interface cycle. Similarly, the term
+“primary clock” refers to either a design clock or an interface
+clock.
+
+In some embodiments, a primary cycle’s period is broken
+into several sub-cycles of equal duration. For instance, a 10 ns
+cycle can be broken into 10 sub-cycles of 1 ns each. Some
+embodiments use sub-cycle signal generators that generate
+sub-cycle clocks and/or signals that have some relation with
+the primary clock but have faster rates than the primary clock.
+For instance, in some embodiments, the sub-cycle clocks
+and/or signals are derived from the primary clock. In some
+embodiments, the sub-cycle clocks and/or signals have rates
+that share a least common multiple with the rate of the pri-
+mary clock. Also, in some embodiments, the sub-cycle clocks
+and/or signals are aligned with the primary clock on at least
+some of their edge transitions. In some of these embodiments,
+each sub-cycle that falls within a particular cycle of the pri-
+mary clock is referred to as a “phase.”
+
+FIG. 7 illustrates an example of a sub-cycle signal genera-
+tor 700. This generator receives a primary clock 705 and
+generates a sub-cycle clock 710 that is four times faster than
+the received clock. Hence, as shown in FIG. 7, the sub-cycle
+clock has four phases (0, 91, $2, 3, during each cycle of the
+received clock. The sub-cycle signal generator can provide
+configurable circuit elements with its sub-cycle clock. In
+conjunction with this clock, or instead of this clock, the gen-
+erator can provide configurable circuit elements with a signal
+whose value can change in each sub-cycle period. For
+instance, in FIG. 7, the sub-cycle signal generator 700 gen-
+erates a 2-bit phase signal, with four different values 00, 01,
+10, and 11. These four values represent the four sub-cycles
+during each primary cycle. In this figure, these generated
+phase signals change in each sub-cycle and reset at the start 0
+each period of the received clock.
+
+Although FIG. 7 shows these phase signals as changing
+sequentially, these phase signals change in a non-sequentia
+manner in some embodiments. Also, in some embodiments,
+the order of the phase signals in each period of the received
+clock can differ, e.g., in one clock period the phase bits migh
+appear as 00, 10, 11, 01, and in the next clock period the phase
+bits might appear as 11, 10, 01, 00. In some embodiments, the
+sub-cycle signal generator can generate phase signals tha’
+

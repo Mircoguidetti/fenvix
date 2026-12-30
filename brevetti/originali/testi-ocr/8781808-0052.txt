@@ -1,0 +1,39 @@
+U.S. Patent Jul. 15, 2014 Sheet 50 of 55 US 8,781,808 B2
+
+Figure 38
+
+=
+arco
+
+a address 2 Aone bee ems wanecenrwonennenree
+
+M04. ala userciock_2
+
+cala.in out AD/MWR. 3
+
+104. i aoereek
+clan RD/nWA_m
+
+7 a
+
+a trigger signal_n~1
+
+pose clock.m~1
+48 g2 [48.. [48 [48 9448 106 48 «(148 &
+
+80
+= in
+i OK (lk CK
+Dy Pee Pty | ea th | Let
+f f f f E f
+loadi~m- ¢
+synchronized-
+to-userclock |seigcil | —
+\~m 5 3
+Q im -
+Mu iy
+Use 2
+»)
+- -in-yserclock mS
+LTT teins Usarcloc 5A 108
+Ce SF

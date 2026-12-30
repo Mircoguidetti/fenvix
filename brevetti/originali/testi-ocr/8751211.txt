@@ -1,0 +1,2799 @@
+USOO8751211B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+
+Tal et al.
+(54)
+
+US 8,751,211 B2
+
+(45) Date of Patent:
+
+SIMULATION USING PARALLEL
+
+(56)
+
+Jun. 10, 2014
+
+References Cited
+
+PROCESSORS
+
+(75)
+
+U.S. PATENT DOCUMENTS
+*
+_
+
+Inventors: Uri Tal, Netanya (IL); Shay Mizrachi,
+H0d_Hashar0n (IL). Tamer Ben_David
+Yavne (IL)
+
+’
+
+’
+
+6,144,932 A
+
+11/2000 Hachlya ~~~~~~~~~~~~~~~~~~~~~~~~ ~~ 703/14
+
+7,353,157 B2 *
+
+4/2008 Wasynczuk et al. .......... .. 703/14
+
+(Continued)
+(73) Assignee: Rocketick Technologies Ltd., Ramat
+Gan (IL)
+
+(*)
+
+Notice:
+
+patent
+Subjectistoextended
+any disclaimer,
+or adjusted
+the term
+under
+of this
+35
+
+2
+
+U.S.C. 154(b) by 996 days.
+
+(Commue )
+
+(21) App1.No.:
+
+d
+
+Ottoni et al., “Automatic Thread Extraction With Decou P led Software
+
+PCT Flled:
+
+Mar- 251 2009
+
+_
+
+(86)
+
+_
+
+OTHER PUBLICATIONS
+
+12/810,310
+
+.
+
+(22)
+
+FOREIGN PATENT DOCUMENTS
+
+PCT No..
+
+Pipelining”, 38th Annual IEEE/ACM International Symposium on
+Microarchitecture (MICRO-3 8), pp. 105-116, Barcelona, Spain,
+
+PCT/IL2009/000330
+
+NOV‘ 1246, 2005‘
+
+§ 371 (0X1),
+
+(2), (4) Date:
+
+-
+
+Jun. 24, 2010
+
+(87) PCT Pub NO; W02009/118731
+
+(Commued)
+
+Prirttary Examiner * Omar Fernandez Rivas
+Asszstant Examiner * Nlthya J Moll
+
+PCT Pub' Date: 0d“ 1’ 2009
+
+(65)
+
+(74) Attorney, Agent, orFirm * D. Kligler I.P. Services Ltd.
+
+PI‘IOI‘ Publication Data
+Us 2010/0274549 A1
+
+001- 28, 2010
+.
+
+.
+
+Related U's' Apphcatlon Data
+(60)
+
+(51)
+
+(58)
+
+ABSTRACT
+
+A method for design simulation includes partitioning a veri
+?cation task of a design into a ?rst plurality of atomic Pro
+
+cessing Elements (PEs) having execution dependencies, each
+
+Provisional application No. 61/039,817, ?led on Mar.
+27, 2008, provisional application NO_ 61 /079,461,
+
+executlon dependency spe01fy1ng that a respective ?rst PE 1s
+to be executed before a respective second PE. The method
+
+?led on JUL 10, 2008, provisional application NO_
+
+further includes computing an order for executing the PEs on
+
+61/086,803, ?led on Aug 7’ 2008’ provisional
+
+a mult1processor deV1ee, Whlch meludes a second plurality of
+
+application No 61/110,676’ ?led on NOV_ 3, 2008
+
+processors operating 1n parallel and schedules the PEs 'for
+
+Int_ CL
+G06G 7/62
+
+(2006 01)
+
+executlon by the processors accordmg to a bu11t-1n schedulmg
+policy. The order induces concurrent execution of the PEs by
+different ones of the processors Without violating the execu
+
+G06F 17/50
+
+(200601)
+
+tion dependencies irrespective of the scheduling policy. The
+
+'
+
+(52)
+
+(57)
+
+PEs are executed on the processors in accordance With the
+
+U‘s‘ Cl“
+
+computed order and the scheduling policy, to produce a simu
+
+USPC ............................................. .. 703/14; 703/13
+
+lation result A perfonnance of the design is veri?ed respon_
+
+Field of Classi?cation Search
+
+Sively to the simulation result,
+
+None
+
+See application ?le for complete search history.
+
+63 Claims, 7 Drawing Sheets
+
+A
+ITERATION #1
+
+3e
+
+EXECUTION ORDER————>
+
+%
+
+ITERATION #2 @
+
+9
+EXECUTION ORDER—————>
+
+\
+
+ITERATION #3 @
+EXECUTION ORDER—>
+
+US 8,751,211 B2
+Page 2
+(56)
+
+References Cited
+
+Li et al., “Design and Implementation of Parallel Verilog Simulation:
+PVSim”, Proceedings of the 17th International Conference on VLSI
+
+U.S. PATENT DOCUMENTS
+7,409,656 B1* 8/2008 Ruehl ......................... .. 716/112
+10/2008 Watt et al.
+7,444,276 B2
+12/2010 Rich et a1.
+7,856,347 B2
+2002/0049956 A1
+2005/0091025 A1
+2006/0242618 A1
+2007/0038987 A1
+2007/0073528 A1
+2007/0073999 A1
+2007/0074000 A1
+2007/0129924 A1
+2007/0129926 A1
+2007/0150702 A1
+2007/0206611 A1
+2007/0219771 A1
+2007/0250800 A1
+2008/0114937 A1
+
+4/2002 Bozkus et a1.
+4/2005 Wilson et a1.
+
+10/2006 Wang et a1.
+2/2007 Ohara et al.
+3/2007 Watt et al.
+
+3/ 2007 Verheyen et al.
+3/2007 Colwill et al.
+
+6/2007 Verheyen et al.
+6/ 2007 Verheyen et al.
+6/ 2007 Verheyen et al.
+9/2007 Shokri et al.
+
+9/ 2007 Verheyen et al.
+10/ 2007 Keswick
+5/2008 Reid et a1.
+
+2008/0208553 A1*
+
+8/2008
+
+2009/0150136 A1
+
+6/2009 Yang
+
+Borah et al. .................. .. 703/14
+
+2010/0332202 A1
+
+12/2010 Nakhiaet al.
+
+2011/0184713 A1
+
+7/2011 Yang
+
+FOREIGN PATENT DOCUMENTS
+JP
+JP
+WO
+WO
+WO
+WO
+WO
+
+2006259821 A
+2007048052 A
+0042535 A1
+0201346 A2
+0135283 A2
+2006117683 A2
+2010004474 A2
+
+9/2006
+2/2007
+7/2000
+1/2001
+5/2001
+11/2006
+1/2010
+
+OTHER PUBLICATIONS
+Ottoni et al., “Global Multi-Threaded Instruction Scheduling”, 40th
+Annual IEEE/ACM International Symposium on Microarchitecture
+
+Design, pp. 329-334, Mumbai, India, Jan. 5-9, 2004.
+Nanjundappa, M., “Accelerating Hardware Simulation on Multi
+cores”, Master Thesis, Virginia Polytechnic Institute and State Uni
+
+versity, May 4, 2010.
+Flowmaster Group, Flowmaster Announcements 2008.
+Todesco et al., “Symphony: A Simulation Backplane for Parallel
+Mixed-Mode Co-Simulation of VLSI Systems”, Proceedings of the
+33rd Design Automation Conference, pp. 149-154, Las Vegas, USA,
+Jun. 3-7, 1996.
+US. Appl. No. 13/084,574 Of?ce Action dated May 17, 2012.
+IEEE Stande 1364-2001, “IEEE Stande Verilog® Hardware
+
+Description Language”, Sep. 28, 2001.
+IEEE Stande 1800-2009, “IEEE Standard for System Verilogi
+Uni?ed Hardware Design, Speci?cation, and Veri?cation Lan
+guage”, Dec. 11, 2009.
+Cadambi et al., “A Fast, Inexpensive and Scalable Hardware Accel
+eration Technique for Functional Simulation”, Proceedings of the
+39th IEEE ACM Design Automation Conference (DAC 2002), pp.
+570-575, New Orleans, USA, Jun. 10-14, 2002.
+
+Karypis et al., “Multilevel Hypergraph Partitioning: Applications in
+VLSI Domain”, IEEE Transactions on Very Large Scale Integration
+(VLSI) Systems, vol. 7, No. 1, pp. 69-79, USA, Mar. 1999.
+NVIDIA Corporation, “Technical Brief, NVIDIA GeForce® GTX
+200 GPU Architectural Overview, Second-Generation Uni?ed GPU
+
+Architecture for Visual Computing”, May 2008.
+Gigabyte Technology Co., Ltd., “NVIDIA® GeForceTM GTX 285
+Graphics Accelerator”, User’s Manual, 2009.
+International Application PCT/IL09/00330 Search Report dated Jul.
+14, 2009.
+International Application PCT/IB09/ 52820 Search Report dated Jan.
+14, 2010.
+Rubinstein, M., “Discrete Approaches to Content-Aware Image and
+
+Video Retargeting”, M.Sc.Dissertation, The Interdisciplinary Center,
+E? AraZi School ofComputer Science, Heeria, Israel, May 21, 2009.
+Cadambi et al., “SinnPLE: An Inexpensive, Scalable & Fast Hard
+ware Acceleration Technique for Functional Simulation”, C&C
+
+(MICRO-2007), pp. 56-67, Chicago, USA, Dec. 1-5, 2007.
+Garland et al., “Parallel Computing Experiences with CUDA”, IEEE
+Micro, vol. 28, No. 4, pp. 13-27, Jul. 1, 2008.
+Ryoo et al., “Optimization Principles and Application Performance
+
+Research Laboratories, USA, Jun. 18, 2002.
+European Patent Application # 09724182 Extended Search Report
+
+Evaluation of a Multithreaded GPU using CUDA”, Proceedings of
+the 13th ACM SIGPLAN Symposium on Principles and Practice of
+
+Master Thesis, University of Massachusetts, pp. 1-52, Sep. 1, 2007.
+Narayanan et al.,“Fault simulation on massively parallel SIMD
+machines algorithms, implementations and results”, Journal of Elec
+tronic Testing, vol. 3, No. 1, pp. 79-92, Feb. 1, 1992.
+
+Parallel Programming (PPoPP’08), pp. 73-82, Salt Lake City, USA,
+Feb. 20-23, 2008.
+European Patent Application # 09794083 .7 Extended Search Report
+dated Nov. 13, 2012.
+Chinese Patent Application # 2009801268522 Of?ce Action dated
+
+dated Jun. 19, 2013.
+
+Perinkulam, A.S., “Logic simulation using graphics processors”,
+
+Willis et al., “Use of embedded scheduling to compile VHDL for
+
+effective parallel simulation”, Proceedings of European Design
+Automation Conference, Brighton, UK, pp. 400-405, Sep. 18-22,
+
+Aug. 29, 2012.
+
+1995.
+
+US. Appl. No. 13/084,574 Of?ce Action dated Oct. 11, 2012.
+Ezudheen et al., “ParalleliZing SystemC Kernel for Fast Hardware
+Simulation on SMP Machines”, 23rd ACM/IEEE/SCS Workshop on
+
+Mizrachi et., U.S. Appl. No. 13/907,922 dated Jun. 2, 2013.
+Japanese patent application No. 2011-517279 Of?ce Action dated
+Oct. 30,2013.
+
+Principles of Advanced and Distributed Simulation (PADS 2009),
+1087-4097/09, pp. 80-87, Lake Placid, USA, Jun. 22-25, 2009.
+
+* cited by examiner
+
+US. Patent
+
+20
+
+Jun. 10, 2014
+
+\
+
+Sheet 1 017
+
+US 8,751,211 B2
+
+24
+
+1
+
+P>
+SERVER
+GPU
+
+<,
+
+P)
+32
+
+CPU
+
+36 USER STATION
+<>
+
+N
+28
+
+INT
+
+<
+
+~
+
+N
+26
+
+FIG. 2
+
+(32
+_
+
+GPU
+
+\} ll
+
+MULTl-PROCESSOR
+
+SHARED MEMORY
+A
+
+REG ~48
+
+REG 1148
+"
+
+PROCESSOR
+A M
+
+k
+
+244
+
+m52
+
+A
+
+A
+
+REG 4,48
+"
+
+PROCESSOR
+k“
+
+k
+
+244
+
+"
+
+INSTRUCTION
+
+PROCESSOR
+A AA
+
+UNIT
+
+244
+
+CONSTANT CACHE
+
+’1/64
+M
+
+L
+
+TEXTURE CACHE
+
+*1/68
+
+-
+
+A
+
+T
+
+V
+
+DEVICE MEMORY
+
+‘}
+
+*1/56
+
+260
+
+US. Patent
+
+Jun. 10, 2014
+
+Sheet 2 017
+
+US 8,751,211 B2
+
+FIG.3
+70
+
+(\1
+ACCEPT DESIGN AND TEST-BENCH FILES
+
+74
+V
+
+CONVERT DESIGN INTO DEPENDENCY GRAPH (NETLIST)
+COMPRISING PEs AND DEPENDENCIES
+78
+
+V
+[J
+GENERATE, FOR EACH EXTERNAL TEST-BENCH EVENT,
+DIRECTED A-CYCLIC DEPENDENCY SUB—GRAPHS (TREES)
+COMPRISING PEs AFFECTED BY EVENT
+82
+
+V
+
+(\1
+
+WITHIN EACH SUB-GRAPH, DETERMINE EXECUTION ORDER OF
+PEs SO AS TO MAXlMlZE PARALLELIZATION AND COMPLY WITH
+DEPENDENCIES
+86
+
+v
+
+N
+
+GROUP PES INTO PEGs
+90
+
+v
+INVOKE GPU TO EXECUTE PEG SEQUENCE
+
+N
+
+US. Patent
+
+Jun. 10, 2014
+
+US 8,751,211 B2
+
+Sheet 3 0f 7
+
+w:
+
+vie
+$30
+
+8035 2.
+
+6QQ?
+
+we? 9|:9
+.QEv
+
+wIn_<0-mD
+
+US. Patent
+
+Jun. 10, 2014
+
+Sheet 4 017
+
+US 8,751,211 B2
+
+FIG. 5
+PHASE -3
+
+PHASE -2
+
+PHASE -1
+
+PHASE 0
+
+II
+
+I
+
+a
+
+I
+
+I
+
+|
+
+PE
+
+I
+
+II
+
+m
+
+>V
+PE
+
+II
+
+>@
+
+I
+
+I
+
+|
+
+| CLOCKED PEs
+
+BACKWARD PHASE PARTITIONING
+
+FIG. 6
+PHASE 0
+
+PHASE 1
+
+PHASE 2
+
+PHASE 3
+
+@
+g
+
+,
+
+J
+
+.
+
+I
+
+I
+
+CLOCKED PEs
+
+FORWARD PHASE PARTITIONING
+
+US. Patent
+
+Jun. 10, 2014
+
+Sheet 5 0f7
+
+US 8,751,211 B2
+
+\EXECUTION
+ORDER
+DEPENDENCY
+FIG. 8
+
+120
+
+(A
+
+DEFINE PE GROUPS A-E ACCORDING TO PE STATES
+
+II
+INITIALIZE GROUPS AND EXECUTION ORDER
+
+(4
+124
+
+v
+
+132
+
+SELECT PEs FROM GROUP C USING
+
+N
+
+SELECTION CRITERION
+
+v
+
+APPEND DUMMY PE TO
+"
+
+EXECUTION ORDER
+
+APPEND SELECTED PES TO EXECUTION ORDER
+
+H’s/V
+
+\
+144’1/
+
+N
+
+/
+UPDATE PE STATES
+
+I
+m MOVE PES FROM B—>C, C—>D AND D—>E
+148
+ACCORDING TO UPDATED STATES
+
+140
+
+US. Patent
+
+Jun. 10, 2014
+
+Sheet 6 0f7
+
+US 8,751,211 B2
+
+FIG. 9
+WITHIN A GIVEN PHASE, GROUP PEs HAVING
+OVERLAPPING INPUTS USING HYPER-EDGES
+
+160
+
+q/
+
+V
+
+GROUP PES INTO PEGs so AS TO MINIMIZE CUT
+
+HYPER-EDGES
+
+164
+
+q/
+
+FIG. 10
+PHASE K
+
+PHASE K+1
+
+HYPER-EDGE
+ADDED FOR ALL
+
+PES HAVING PE_X
+AS INPUT
+
+HYPER—EDGE
+ADDED FOR ALL
+
+PES HAVING PE_Y
+AS INPUT
+
+US. Patent
+
+Jun. 10, 2014
+
+Sheet 7 0f7
+
+US 8,751,211 B2
+
+FIG. 1 1
+170/1,
+
+INITIALIZE SINGLE PE PER PEG
+
+‘5
+174/» DETERMINE DEPENDENCY RELATIONS BETWEEN PEGs
+I
+178/»
+FIND OPTIMAL EXECUTION ORDER OF PEGs
+,
+
+I
+
+ASSIG EG PAIR A MERGING SCOR
+SED ON (1) THE
+BER
+EGs THAT PROVIDE INPUT
+E PEG PAIR,
+HE NUMBER OF ovERLAPPING MEMORY A
+ss COMMA
+
+3182
+REPEAT
+FOR EACH *
+
+186
+
+YES
+
+PEG PAIR
+
+FIG. 12
+ITERATION #1
+
+M
+NG
+THE PE
+R
+ES
+INSERTION
+DUMMY PEG?
+
+ADD PEG PAIR TO MERGING CANDIDATES
+
+"\1190
+
+MERGE HIGHEST-SCORE PEG PAIR
+
+q194
+
+A
+
+f, ‘
+—— EXECUTION ORDER—>
+
+/"—\<
+—— EXECUTION ORDER—P
+
+m
+
+ITERATION #3 GE
+————— EXECUTION ORDER—>
+
+US 8,751,211 B2
+1
+
+2
+
+SIMULATION USING PARALLEL
+PROCESSORS
+
+execute the preceding execution phase, and invoking the mul
+tiprocessor device to execute the given execution phase after
+execution of the preceding execution phase is completed. In
+another embodiment, computing the order includes preserv
+
+FIELD OF THE INVENTION
+
+ing the execution dependencies by inserting dummy PEs into
+the order.
+In some embodiments, computing the order includes order
+ing the PEs such that a time separation between the PEs
+speci?ed in each execution dependency is not lower than a
+
+The present invention relates generally to design simula
+tion and veri?cation, and particularly to methods and systems
+
+for design simulation using parallel processors.
+BACKGROUND OF THE INVENTION
+
+prede?ned minimum separation. In a disclosed embodiment,
+ordering the PEs includes:
+
+Hardware design is commonly tested and veri?ed by simu
+
+identifying a ?rst subset of the PEs, which depend on PEs
+whose execution has not yet started;
+identifying a second subset of the PEs, which depend on
+PEs whose execution has started but is not yet completed; and
+giving priority in the order to the PEs, which are ready for
+
+lation. Logic simulation is often a computationally-intensive
+
+task, especially for large and complex designs. In order to
+enable testing of large hardware designs at a feasible simula
+tion time, various methods and systems perform simulation
+using parallel processing. For example, Cadambi et al.
+
+execution and which provide input to a longest path of depen
+dent PEs.
+
+describe a simulation accelerator based on a Very Long
+
+Additionally or alternatively, ordering the PEs includes:
+Instruction Word (VLIW) processor in “A Fast, Inexpensive
+identifying a ?rst subset of the PEs, which depend on PEs
+and Scalable Hardware Acceleration Technique for Func 20
+whose execution has not yet started;
+tional Simulation,” Proceedings of the 39th IEEE ACM
+identifying a second subset of the PEs, which depend on
+PEs whose execution has started but is not yet completed; and
+giving priority in the order to the PEs, which are ready for
+processors are also addressed in US. Pat. No. 7,444,276 and 25 execution and whose execution would transition a highest
+number of the PEs from the ?rst subset to the second subset.
+in US. Patent Application Publications 2007/0219771, 2007/
+In some embodiments, partitioning the veri?cation task
+0150702, 2007/0129926, 2007/0129924, 2007/0074000,
+includes identifying multiple subsets of the PEs, such that
+2007/0073999 and 2007/0073528, whose disclosures are
+each subset includes the PEs that are affected by a respective
+incorporated herein by reference.
+30 external event applied to the design, and computing the order
+
+Design Automation Conference (DAC 2002), New Orleans,
+La., Jun. 10-14, 2002, pages 570-575, which is incorporated
+herein by reference. Aspects of logic simulation using VLIW
+
+SUMMARY OF THE INVENTION
+
+includes determining respective orders within each of the
+
+An embodiment of the present invention provides a method
+
+asynchronous signal. The asynchronous signal may include
+
+sub sets. In an embodiment, the external event includes an
+
+for design simulation, including:
+partitioning a veri?cation task of a design into a ?rst plu
+
+rality of atomic Processing Elements (PEs) having execution
+dependencies, each execution dependency specifying that a
+
+one of a clock signal and a reset signal.
+35
+
+In some embodiments, the processors in the multiproces
+sor device are arranged in modules, such that the processors in
+each module access a device memory of the multiprocessor
+
+device jointly, computing the order includes grouping the PEs
+in PE Groups (PEGs), and executing the PEs includes execut
+computing an order for executing the PEs on a multipro 40 ing each PEG by a respective module. In an embodiment,
+
+respective ?rst PE is to be executedbefore a respective second
+
+PE;
+
+ces sor device, which includes a second plurality of processors
+
+operating in parallel and schedules the PEs for execution by
+the processors according to a built-in scheduling policy of the
+
+executing the PEs includes synchronizing access to the device
+memory by the PEs within a given PEG. Synchronizing the
+
+access may include communicating among the PEs in the
+given PEG via a shared memory of the module that executes
+microprocessor device, such that the order induces concur
+rent execution of the PEs by different ones of the processors 45 the given PEG. Additionally or alternatively, synchronizing
+without violating the execution dependencies irrespective of
+the access may include communicating among the PEs in the
+given PEG via a hardware synchronization mechanism pro
+the scheduling policy of the multiprocessor device;
+vided by the module that executes the given PEG. Synchro
+executing the PEs on the processors in accordance with the
+nizing the access may include causing the PEs in the given
+computed order and the scheduling policy, to produce a simu
+50 PEG to access successive addresses in the device memory.
+lation result; and
+verifying a performance of the design responsively to the
+In a disclosed embodiment, grouping the PEs includes
+simulation result.
+identifying PEs that use input produced by a common PE, and
+
+In some embodiments, the multiprocessor device includes
+
+grouping the identi?ed PEs in a given PEG. In another
+
+a Graphics Processing Unit (GPU). Alternatively, the multi
+
+embodiment, grouping the PEs includes maximizing respec
+processor device may include at least one device type selected 55 tive sizes of the PEGs while minimizing respective numbers
+from a group of types consisting of a Digital Signal Processor
+of inputs provided to the PEGs. In still another embodiment,
+grouping the PEs includes iteratively merging pairs of the
+and a multi-core Central Processing Unit (CPU). In an
+embodiment, the veri?cation task includes at least one ele
+ment selected from a group of elements consisting of the
+
+PEGs so as to maximize the sizes while minimizing the num
+
+bers of the inputs and a number of memory access operations
+
+60 performed by each of the PEGs. In yet another embodiment,
+design and a test environment for testing the design.
+grouping the PEs includes maximizing respective sizes of the
+In a disclosed embodiment, computing the order includes
+dividing the PEs into a sequence of execution phases that are
+PEGs while minimizing respective numbers of outputs pro
+vided to the PEGs. Grouping the PEs may include sub-divid
+to be executed in succession so as to preserve the dependen
+ing a given PEG into subsets of the PEs, each subset including
+cies, and executing the PEs includes executing the PEs in a
+given execution phase only after the PEs in a preceding execu 65 the PEs that provide output to a common PEG.
+tion phases in the sequence are fully executed. Executing the
+In some embodiments, partitioning the veri?cation task
+includes selecting each PE from a prede?ned set of PE types,
+PEs may include invoking the multiprocessor device to
+
+US 8,751,211 B2
+3
+
+4
+
+and executing the PEs includes executing the same instruc
+
+the execution dependencies irrespective of the scheduling
+
+tion by all the processors in the multiprocessor device, and
+indicating the PE types to the respective processors by pro
+viding data to the instruction. In an embodiment, the design
+
+policy of the multiprocessor device, and to cause the proces
+
+includes multiple electronic components that are intercon
+nected according to a circuit topology, the PEs simulate an
+
+sors to execute the PEs in accordance with the computed
+order and the scheduling policy so as to simulate the design.
+There is additionally provided, in accordance with an
+
+embodiment of the present invention, apparatus for design
+
+operation of the electronic components, computing the order
+
+simulation, including:
+
+includes identifying a ?rst subset of the PEs that respectively
+simulate a second subset of the electronic components that
+
+veri?cation task of a design, which de?nes multiple elec
+
+an interface, which is coupled to accept a de?nition of a
+
+are not directly connected to one another in the circuit topol
+ogy, and executing the PEs includes invoking at least some of
+
+tronic components that are interconnected according to a
+
+the processors to execute the PEs in the ?rst subset concur
+
+circuit topology; and
+
+formed responsively to receiving a command from a simula
+
+a Central Processing Unit (CPU), which is arranged to
+partition the de?nition into a plurality of software Processing
+Elements (PEs) that simulate an operation of the electronic
+
+tor. In still another embodiment, executing the PEs includes
+evaluating simulation state values at respective time intervals,
+
+components, to identify a ?rst subset of the PEs that respec
+tively simulate a second subset of the electronic components
+
+and storing the simulation state values in at least one opera
+tional mode selected from a group of modes consisting of a
+continuous mode in which the simulation state values are
+
+topology, and to invoke multiple processors in a multiproces
+
+rently. In another embodiment, execution of the PEs is per
+
+stored continuously, and a snapshot mode in which only 20
+
+that are not directly connected to one another in the circuit
+
+sor device to execute the PEs in the ?rst subset concurrently.
+
+There is additionally provided, in accordance with an
+
+selected snapshots of the simulation state values are stored.
+
+embodiment of the present invention, apparatus for design
+
+There is additionally provided, in accordance with an
+embodiment of the present invention, a method for design
+
+simulation, including:
+
+a multiprocessor device, which includes multiple proces
+sors con?gured to operate in parallel and schedules execution
+partitioning a de?nition of a design veri?cation task, which 25 by the processors according to a built-in scheduling policy;
+and
+de?nes multiple electronic components that are intercon
+nected according to a circuit topology, into a plurality of
+a Central Processing Unit (CPU), which is arranged to
+partition the de?nition of a veri?cation task of a design into a
+software Processing Elements (PEs) that simulate an opera
+tion of the electronic components;
+plurality of atomic Processing Elements (PEs) having execu
+identifying a ?rst subset of the PEs that respectively simu 30 tion dependencies, each execution dependency specifying
+
+simulation, including:
+
+late a second subset of the electronic components that are not
+
+that a ?rst respective PE is to be executed before a second
+
+directly connected to one another in the circuit topology; and
+invoking multiple processors in a multiprocessor device to
+execute the PEs in the ?rst subset concurrently.
+
+respective PE, to compute an order for executing the PEs on
+
+the multiple processors of the multiprocessor device, such
+
+of the present invention, a computing method, including:
+
+tion dependencies irrespective of the scheduling policy of the
+
+that the order induces concurrent execution of the PEs by
+There is also provided, in accordance with an embodiment 35 different ones of the processors without violating the execu
+
+representing a computing task by a ?rst plurality of atomic
+
+multiprocessor device, and to cause the processors to execute
+
+Processing Elements (PEs) having execution dependencies,
+
+the PEs in accordance with the computed order and the sched
+uling policy so as to simulate the design.
+each execution dependency specifying that a respective ?rst
+40
+There is also provided, in accordance with an embodiment
+PE is to be executed before a respective second PE;
+computing an order for executing the PEs on a multipro
+of the present invention, apparatus for design simulation,
+ces sor device, which includes a second plurality of processors
+
+including:
+
+operating in parallel and schedules the PEs for execution by
+a multiprocessor device including multiple processors con
+?gured to operate in parallel; and
+the processors according to a built-in scheduling policy of the
+multiprocessor device, such that the order induces concurrent 45
+a Central Processing Unit (CPU), which is arranged to
+execution of the PEs by different ones of the processors
+
+partition a de?nition of a veri?cation task of a design, which
+
+without violating the execution dependencies irrespective of
+the scheduling policy of the multiprocessor device; and
+
+de?nes multiple electronic components that are intercon
+nected according to a circuit topology, into a plurality of
+executing the PEs on the processors in accordance with the
+software Processing Elements (PEs) that simulate an opera
+computed order and the scheduling policy, to produce a result 50 tion of the electronic components, to identify a ?rst subset of
+the PEs that respectively simulate a second subset of the
+of the computing task.
+There is further provided, in accordance with an embodi
+electronic components that are not directly connected to one
+another in the circuit topology, and to invoke the multiple
+ment of the present invention, apparatus for design simula
+processors of the multiprocessor device to execute the PEs in
+tion, including:
+
+an interface, which is coupled to accept a de?nition of a 55 the ?rst subset concurrently.
+There is further provided, in accordance with an embodi
+veri?cation task of a design to be simulated; and
+a Central Processing Unit (CPU), which is arranged to
+ment of the present invention, a computing apparatus, includ
+partition the de?nition into a ?rst plurality of atomic Process
+ing:
+ing Elements (PEs) having execution dependencies, each
+an interface, which is coupled to accept a de?nition of
+
+execution dependency specifying that a respective ?rst PE is 60 computing task; and
+a Central Processing Unit (CPU), which is arranged to
+partition the de?nition into a ?rst plurality of atomic Process
+includes a second plurality of processors operating in parallel
+ing Elements (PEs) having execution dependencies, each
+execution dependency specifying that a respective ?rst PE is
+and schedules the PEs for execution by the processors accord
+ing to a built-in scheduling policy of the microprocessor 65 to be executed before a respective second PE, to compute an
+device, such that the order induces concurrent execution of
+order for executing the PEs on a multiprocessor device, which
+the PEs by different ones of the processors without violating
+includes a second plurality of processors operating in parallel
+to be executed before a respective second PE, to compute an
+order for executing the PEs on a multiprocessor device, which
+
+US 8,751,211 B2
+5
+
+6
+
+and schedules the PEs for execution by the processors accord
+
+FIG. 7 is a diagram that schematically illustrates an optimal
+execution order of a dependency graph, in accordance with an
+
+ing to a built-in scheduling policy of the microprocessor
+
+embodiment of the present invention;
+
+device, such that the order induces concurrent execution of
+the PEs by different ones of the processors without violating
+
+FIG. 8 is a ?ow chart that schematically illustrates a
+method for determining an optimal execution order for a
+dependency graph, in accordance with an embodiment of the
+
+the execution dependencies irrespective of the scheduling
+policy of the multiprocessor device, and to cause the proces
+sors to execute the PEs in accordance with the computed
+order and the scheduling policy so as to produce a result of the
+
+present invention;
+
+computing task.
+
+method for grouping Processing Elements (PEs) in PE
+
+FIG. 9 is a ?ow chart that schematically illustrates a
+
+Groups (PEGs), in accordance with an embodiment of the
+
+There is also provided, in accordance with an embodiment
+
+present invention;
+
+of the present invention, a computer software product for
+
+FIG. 10 is a diagram that schematically illustrates an
+
+design simulation, the product including a computer-readable
+
+example of PEs grouped in PEGs, in accordance with an
+embodiment of the present invention;
+
+medium, in which program instructions are stored, which
+instructions, when read by a computer, cause the computer to
+
+FIG. 11 is a ?ow chart that schematically illustrates an
+
+partition a de?nition of a veri?cation task of a design into a
+
+iterative process for grouping PEs in PEGs, in accordance
+with an embodiment of the present invention; and
+
+?rst plurality of atomic Processing Elements (PEs) having
+execution dependencies, each execution dependency speci
+
+FIG. 12 is a diagram that schematically illustrates an
+
+fying that a ?rst respective PE is to be executed before a
+
+example of PEs grouped iteratively in PEGs, in accordance
+
+second respective PE, to compute an order for executing the 20 with an embodiment of the present invention.
+PEs on a multiprocessor device, which includes a second
+
+plurality of processors operating in parallel and schedules the
+
+DETAILED DESCRIPTION OF EMBODIMENTS
+OVERVIEW
+
+PEs for execution by the processors according to a built-in
+
+scheduling policy of the microprocessor device, such that the
+Design simulation has become an essential step in the
+order induces concurrent execution of the PEs by different 25
+development cycle of electronic hardware. As hardware
+ones of the processors without violating the execution depen
+
+dencies irrespective of the scheduling policy of the multipro
+
+designs grow in size and complexity, simulating such designs
+
+cessor device, and to cause the processors to execute the PEs
+
+requires increasing computational complexity and simulation
+
+in accordance with the computed order and the scheduling
+policy so as to simulate the design.
+
+30
+
+time. In many cases, simulation time is the limiting factor in
+the level of testing that can be applied to a given design.
+
+Therefore, it is advantageous to perform design simulation
+There is additionally provided, in accordance with an
+using multiple processors that operate in parallel. Electronic
+embodiment of the present invention, a computer software
+hardware designs, however, usually contain large numbers of
+product for design simulation, the product including a com
+interdependencies, which make them di?icult to partition into
+puter-readable medium, in which program instructions are
+stored, which instructions, when read by a computer, cause 35 parallel computing tasks.
+Embodiments of the present invention provide improved
+the computer to partition a de?nition of a veri?cation task of
+methods and systems for design simulation, which achieve a
+a design, which de?nes multiple electronic components that
+high level of parallelization. The disclosed methods and sys
+are interconnected according to a circuit topology, into a
+tems partition a given design veri?cation task into multiple
+plurality of software Processing Elements (PEs) that simulate
+an operation of the electronic components, to identify a ?rst 40 atomic Processing Elements (PEs), which have execution
+
+dependencies. A given execution dependency speci?es that
+
+subset of the PEs that respectively simulate a second subset of
+the electronic components that are not directly connected to
+one another in the circuit topology, and to invoke multiple
+processors in a multiprocessor device to execute the PEs in
+
+the ?rst subset concurrently.
+
+the output of one PE (referred to as a “driving PE”) is used as
+
+45
+
+input by another PE (referred to as a “driven PE”), and there
+fore the driving PE should be executed before the driven PE.
+The input veri?cation task may comprise the design to be
+
+The present invention will be more fully understood from
+
+simulated, some or all of a test environment that tests the
+
+the following detailed description of the embodiments
+thereof, taken together with the drawings in which:
+
+design, or both.
+The PEs are executed by a multiprocessor device, which
+
+comprises multiple processors that operate in parallel. In the
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+50
+
+embodiments described herein, the PEs are executed by a
+
+Graphics Processing Unit (GPU), which comprises multiple
+FIG. 1 is a block diagram that schematically illustrates a
+
+processing cores. The GPU applies a built-in scheduling
+
+system for design simulation, in accordance with an embodi
+ment of the present invention;
+
+policy for scheduling PEs for execution by the different pro
+cessing cores. The disclosed methods and systems compute
+
+FIG. 2 is a block diagram that schematically illustrates a 55 an order in which the PEs are to be executed. The order
+maximizes the amount of concurrency among the processors
+while ensuring that the execution dependencies are not vio
+FIG. 3 is a ?ow chart that schematically illustrates a
+lated, irrespective of the scheduling policy of the GPU. Sev
+eral methods for computing optimal execution orders are
+method for simulating hardware design on a GPU, in accor
+60 described hereinbelow. These methods take into account vari
+dance with an embodiment of the present invention;
+ous GPU architectural constraints and scheduling policies.
+FIG. 4 is a diagram that schematically illustrates a hard
+ware design represented by dependency graphs, in accor
+In some con?gurations, the processors are arranged in
+groups, such that access to external memory can be per
+dance with an embodiment of the present invention;
+FIGS. 5 and 6 are diagrams that schematically illustrate
+formed jointly on behalf of the processors in each group. For
+
+Graphics Processing Unit (GPU), in accordance with an
+embodiment of the present invention;
+
+methods for dividing a dependency graph into execution 65 example, some GPUs comprise multiple multi-processors,
+phases, in accordance with embodiments of the present inven
+each comprising multiple processing cores. Each multi-pro
+
+tion;
+
+cessor can access a device memory of the GPU in order to
+
+US 8,751,211 B2
+7
+
+8
+
+read or write data for its respective processing cores. Access
+to such external memory is usually expensive in terms of
+latency and throughput. In some embodiments, the PEs are
+grouped in PE Groups (PEGs), and the PEs in each PEG are
+executed by the same processor group. The mapping of PEs
+into PEGs is determined so as to maximize the ef?ciency of
+access to the external memory. Several examples of PEG
+grouping methods are described hereinbelow.
+It is possible in principle to devise a system in which the
+multiprocessor device does not apply any sort of internal
+
+28 and GPUs 32. Simulation results are provided to the user
+
+via interface 26. The results may comprise, for example,
+reports as to which tests have passed and which failed, sus
+
+pected faults, fault locations, and/or any other information
+that may assist the user in verifying the design.
+In the embodiments described herein, the test-bench runs
+on CPU 28 and the simulated design runs on GPUs 32,
+
+although the methods and systems described herein can be
+used with any other form of partitioning between the CPU and
+GPUs. The methods and systems described herein can be
+used to implement a co-simulator (also sometimes referred to
+
+scheduling, and is provided with instructions that explicitly
+de?ne the operation of each processing core in each cycle.
+This sort of solution, however, limits the solution to speci?c
+
+as a simulation accelerator), which is run under the control of
+
+a simulator. Alternatively, the disclosed techniques can be
+used to implement a standalone, self-contained simulator.
+Several partitioning schemes and the trade-offs between them
+are addressed, for example, in section 6.3, 6.6 and 6.7 ofU.S.
+
+multiprocessor con?gurations. By contrast, the methods and
+systems described herein can be used with a wide variety of
+
+multiprocessor device types, such as GPUs, Digital Signal
+Processors (DSPs) and multi-core Central Processing Units
+
+Provisional Patent Application 61/039,8l7, cited above, in
+sections 6.1, 6.3-6.5 and 6.8 ofU.S. Provisional PatentAppli
+
+(CPUs), irrespective of their built-in scheduling policies.
+As will be shown below, the methods and systems
+described herein identify PEs that can be executed concur 20
+rently because they do not depend on one another. In many
+cases, the execution orders described herein enable concur
+rent execution of PEs that simulate areas of the design that are
+topologically distant from one another. This feature is in
+
+sharp contrast to most known partitioning schemes, which 25
+
+typically group together contiguous parts of the design for
+parallel execution.
+In summary, the disclosed methods and systems partition a
+
+cation 61/079,461, cited above, and sections 5.2-5.3 of US.
+Provisional Patent Application 61/086,803, cited above. The
+embodiments described herein refer to a single GPU. In gen
+eral, however, any desired number of GPUs can be used.
+
+Typically, CPU 28 comprises a general-purpose processor,
+which is programmed in software to carry out the functions
+described herein. The software may be downloaded to the
+processor in electronic form, over a network, for example, or
+it may, alternatively or additionally, be provided and/or stored
+on tangible media, such as magnetic, optical, or electronic
+memory.
+
+given hardware design for parallel processing and achieve a
+The con?guration of system 20 is an example con?gura
+high degree of parallelization and memory access ef?ciency. 30
+Although the embodiments described herein refer mainly to
+tion, which is chosen purely for the sake of conceptual clarity.
+Any other suitable system con?guration can also be used. For
+the use of GPUs, the disclosed techniques can also be used
+with other sorts of parallel processors.
+
+System Description
+
+example, user station 36 may communicate with server 24
+locally or over a communication network. In alternative
+35
+
+embodiments, the user station functionality can be imple
+mented directly on server 24.
+
+FIG. 1 is a block diagram that schematically illustrates a
+system 20 for design simulation, in accordance with an
+
+GPU Con?guration
+
+embodiment of the present invention. System 20 performs
+simulation of hardware design, in order to test the design, 40
+
+verify its performance and identify potential design faults.
+
+FIG. 2 is a block diagram that schematically illustrates the
+internal structure of GPU 32, in accordance with an embodi
+
+ment of the present invention. In the present example, GPU 32
+In the present example, system 20 comprises a server 24,
+which comprises an interface 26, a Central Processing Unit
+comprises multiple multi-processors 40. Each multi-proces
+sor 40 comprises multiple processors 44, which are also
+28 and one or more Graphics Processing Units (GPUs) 32.
+Server 24 may comprise any suitable workstation or comput 45 referred to herein as processing cores. In some embodiments,
+each multi-processor 40 comprises a Single Instruction Mul
+ing platform. Each GPU, as will be described below, com
+prises a large number of processing cores that operate in
+tiple Data (SIMD) processor. In other words, all processors 44
+
+parallel. The methods and systems described herein produce
+
+in a given multi-processor 40 run the same instruction in each
+clock cycle. Different processors may, however, run the same
+GPU cores, and therefore enables system 20 to simulate 50 instruction over different data. In a typical application, all
+processors 44 in the entire GPU run the same instruction. The
+highly complex designs with relatively short run times.
+differentiation between functions of different processors is
+Server 24 interacts with a user, e.g., a veri?cation engineer,
+introduced by the data, as will be explained further below. In
+via a user station 36. Server 24 accepts from the user, via
+interface 26, a de?nition of the design to be simulated. The
+some embodiments, each multiprocessor comprises a Single
+design is typically accepted as one or more ?les that are 55 Instruction Multiple Thread (SIMT) processor. Although the
+embodiments described herein refer mainly to SIMD proces
+written in a Hardware Description Language (HDL) such as
+VHDL or Verilog. The server also accepts, via interface 26,
+sors, the disclosed techniques are similarly applicable to
+
+simulation code that maximizes the parallel utilization of the
+
+test-bench de?nitions, which specify the veri?cation environ
+SIMT processors, as well.
+ment of the design. The test-bench speci?es external asyn
+Each processor 44 can access a number of local registers
+chronous events (e. g., clock signals, reset signals and various 60 48. The different processors within a given multi-processor
+inputs) that are to be applied to the design. The test-bench also
+40 can store data in a shared memory 52. This shared memory
+speci?es tests that are to be applied to the simulated design.
+is accessible to processors 44 of the given multi-processor but
+The test bench typically comprises software written in C,
+not to processors of other multi-processors. In a typical GPU,
+Verilog, or in a veri?cation-speci?c language such as E or
+each multi-processor also comprises an instruction unit 60, as
+
+System-Verilog.
+
+65
+
+well as a constant cache 64 and a texture cache 68. Instruction
+
+The server compiles the test-bench and design to produce
+
+unit 60 manages the operation of the multi-processor. In a
+
+simulation code, and then runs the simulation code on CPU
+
+typical multi-processor, unit 60 creates, manages and
+
+US 8,751,211 B2
+10
+executes concurrent threads. In particular, unit 60 may com
+
+methods and systems can be used with various other types of
+
+prise hardware mechanisms that synchronize the operation of
+different threads running in the multi-processor.
+
+processors that operate multiple processing cores in parallel.
+
+GPU 32 further comprises a device memory 56, which is
+
+Ef?cient Mapping of Design Simulation onto GPU
+
+also referred to herein as an external memory. Memory 56
+
+Processing Cores
+
+typically comprises a Dynamic Random Access memory
+(DRAM). Unlike shared memory 52, device memory 56 is
+typically accessible to the processors of all multi-processors
+
+In some embodiments, CPU 28 of system 20 compiles the
+design and test-bench into simulation code for execution by
+GPU 32. (In the embodiments described herein, the same
+CPU compiles the design and then invokes the GPU to
+
+40. On the other hand, access to device memory 56 is typi
+
+cally expensive in terms of latency and throughput. In order to
+
+execute the simulation code produced by the compilation.
+This con?guration, however, is in no way mandatory, and is
+chosen purely for the sake of conceptual clarity. In alternative
+embodiments, the compilation functions may be separate
+from the execution functions. For example, the design may be
+compiled off-line and/or by a different computer from the
+computer that invokes the GPU).
+In general, CPU 28 represents the design and test-bench in
+
+access memory 56 ef?ciently, it is typically desirable to write
+into or read from consecutive and aligned memory addresses.
+Some of the methods described herein are concerned with
+producing simulation code that accesses memory 56 ef?
+
+ciently.
+
+The constant and texture caches typically comprise on
+chip cache memories, which can be read and written by host
+code and read by the GPU code. These caches are typically
+terms of atomic execution tasks, which are referred to herein
+used for speeding-up reading from respective memory areas 20 as Processing Elements (PEs). When the design and test
+in the device memory. Each multi-processor 40 typically
+bench are executed by GPU 32, each PE corresponds to a
+accesses the texture cache via a texture unit (not shown in the
+
+thread that is executed by a certain processor 44. The CPU
+
+?gure), which implements various addressing modes and data
+
+typically holds a library of PE types, such as, for example,
+
+?ltering.
+
+Look-Up Table (LUT) lookups, Flip-Flops, buffering opera
+
+The basic software code unit that each processor 44 runs at 25 tions, memory access operations, multiplexing operations,
+arithmetic operations (e.g., addition or multiplication), logi
+any given time is referred to as a thread. Typically, CPU 28
+cal operations or any other suitable tasks. Each PE belongs to
+invokes GPU 32 by providing the GPU with one or more
+one of the types, and operates on certain data.
+blocks of threads. A given block of threads is guaranteed to
+
+When processors 44 operate in SIMD mode, each thread
+run on the processors of a single multi-processor 40 in SIMD
+30 typically comprises code that is able to run the different PE
+or SIMT mode. Thus, the threads in a given block can com
+types. When the thread is executed, the actual PE type
+municate with one another via shared memory 52. Each
+executed by the thread is selected by the data. The data read by
+multi-processor 40 can run a single block of threads at any
+
+the thread can select the actual PE type, for example, by
+
+given time.
+
+jumping to a program address that carries out the desired PE
+Typically, the number of threads per block can be greater 35 functionality, or using any other suitable selection means. A
+
+than the number of processors in the multi-processor. The
+typical thread may thus execute the following ?ow:
+number of blocks can be greater than the number of multi
+Read the desired PE type from memory 56, and jump to the
+processors. The GPU schedules the execution of blocks and
+appropriate address that implements this PE type.
+threads according to certain internal criteria, which are
+Read the PE parameters and input values from memory 56.
+referred to herein as a built-in scheduling policy. Thus, other 40
+Execute the desired PE functionality.
+than the guarantee that the threads of a given block are
+Write the PE output values to memory 56.
+executed in the same multi-processors, there is no guarantee
+(In order to access memory 56 e?iciently, CPU 28 may
+as to the order in which the threads of a given block are
+divide the PEs into PE GroupsiPEGs. This feature is
+addressed in detail further below.) This technique can also be
+executed in the multi-processor. There is also no guarantee as
+to the order in which different blocks are executed in the 45 used in a similar manner in SIMT processors. In particular, it
+is generally desirable that threads that are scheduled to run
+GPU. In other words, CPU 28 generally has no control over
+concurrently in a given multi-processor SIMT unit will run
+the internal scheduling policy of the GPU.
+the same PE types, so that the unit will run effectively in
+Some of the methods and systems described herein pro
+SIMD mode.
+duce simulation code, which makes use of the architectural
+Reference is now made to FIGS. 3 and 4. FIG. 3 is a ?ow
+features of the GPU, such as the ability to synchronize and 50
+chart
+that schematically illustrates a method for simulating
+share data among threads in a given block. When partitioning
+hardware design on GPU 32, in accordance with an embodi
+the simulated design into threads, the disclosed methods and
+ment of the present invention. FIG. 4 is a diagram that sche
+
+systems preserve the inherent dependencies between differ
+ent computational tasks in the design, given the non-guaran
+
+teed nature of thread and block execution in the GPU (i.e.,
+
+irrespective of the scheduling policy of the GPU). These
+
+matically illustrates a hardware design represented by depen
+55
+
+dency graphs, in accordance with an embodiment of the
+
+present invention. The following description follows the
+
+method of FIG. 3 and makes simultaneous reference to FIG.
+4 for ease of explanation.
+The GPU con?guration of FIG. 2 is an example con?gu
+The method of FIG. 3 begins with server 24 accepting a
+ration, which is chosen purely for the sake of conceptual 60 design for simulation and a corresponding test-bench, at an
+
+features are explained in detail further below.
+
+clarity. In alternative embodiments, any other suitable GPU
+
+input step 70. The design and test-bench are provided by user
+
+con?guration can also be used. A typical GPU device that can
+
+be used for this purpose is the GTX285 device, produced by
+
+station 36 via interface 26.
+CPU 28 converts the design and test-bench into a depen
+
+NVIDIA Corp. (Santa Clara, Calif.). This device comprises
+
+dency graph, at a graph generation step 74. The dependency
+
+thirty multi-processors, each comprising eight processing 65 graph represents the design and test-bench using multiple
+cores. Further alternatively, although the embodiments
+
+PEs, which are interconnected by execution dependencies.
+
+described herein refer to the use of a GPU, the disclosed
+
+The dependency graph is also referred to herein as a netlist. A
+
+US 8,751,211 B2
+11
+
+12
+
+given dependency speci?es that the output of a certain PE
+
+the execution dependencies. In addition, the CPU may further
+
+(referred to as the “driving” PE) is to be used as input to
+another PE (referred to as the “driven” PE). In other words,
+the driven PE depends on the driving PE. Such a dependency
+means that the driving PE is to be executed before the driven
+PE. Otherwise, the input of the driven PE will not be valid.
+FIG. 4 shows an example design 100, which is converted into
+
+increase the simulation performance by synchronizing the
+access of the different PEs to device memory 56. As noted
+
+above, it is highly advantageous to access memory 56 in a
+series of memory access (read or write) operations to succes
+
+sive and aligned memory addresses.
+In some embodiments, the CPU synchronizes the memory
+access operations by grouping PEs in PE Groups (PEGs), at a
+grouping step 86. When the GPU is invoked, the PEs in each
+
+a dependency graph 104. Graph 104 comprises multiple ver
+tices 108 that represent the PEs, and directed edges 112 that
+
+represent the execution dependencies. A given edge is
+
+PEG are provided to the GPU in the same block of threads,
+and are therefore guaranteed to run in the same multi-proces
+sor 40. Since the PEs in a given PEG are provided to the CPU
+
+directed from the driving PE to the driven PE.
+
+CPU 28 produces multiple sub-graphs from the depen
+dency graph, at a sub-graph generation step 78. Each sub
+graph corresponds to a speci?c external event that is applied
+
+as a block of threads and therefore run on the same multi
+
+processor, they are able to communicate with one another via
+
+to the simulated design by the test-bench. Such an event may
+comprise, for example, a clock signal or an external input
+signal. Typically, each such event has an impact on only a
+
+shared memory 52 of this multiprocessor. In these embodi
+ments, the PE code has provisions that synchronize the access
+to device memory 56 by the different PEs within each PEG.
+
+subset of the PEs, and therefore each sub-graph typically
+comprises a subset of the PEs and dependencies of the depen
+
+For example, the PE code may comprise “synchronization
+
+dency graph. Unlike the dependency graph produced at step 20 barriers” at a certain code location. The synchronization bar
+rier halts the thread execution until all the PEs in the group
+74, which may generally be cyclic, each sub-graph is a-cyclic.
+FIG. 4 shows an example of multiple sub-graphs 116, which
+are produced from graph 104. Although each sub-graph is
+
+have reached the barrier. The PEs in a given PEG can signal to
+one another whether they have reached the barrier using a
+
+hardware-implemented synchronization mechanism. This
+associated with a given test-bench event, some test-bench
+25 mechanism is typically performed by unit 60 in the multi
+events may correspond to more than a single sub-graph.
+processor 40 that runs the PEG. A typical PEG code may have
+For example, each clock signal (or any other simulation
+signal value change) typically corresponds to two sub-graphs,
+
+the following ?ow:
+Read PE types and parameters for all PEs in the PEG.
+Read input values from device memory 56 to shared
+
+which are referred to herein as CLOCK and CLOCK
+
+UPDATE sub-graphs. The CLOCK sub-graph of a given
+
+clock signal typically comprises the set of PEs, which provide 30
+
+Execute PE functions.
+
+[Synchronization barrier]
+
+graph comprises the clocked PEs that update their output
+according to their inputs. The CLOCK and CLOCK-UP
+
+memory 52.
+
+[Synchronization barrier]
+
+input (directly or indirectly) to PEs that are clocked by this
+clock signal. The CLOCK sub-graph typically does not con
+tain the clocked PEs themselves. The CLOCK-UPDATE sub
+35
+
+DATE sub-graphs are separate, so that PEs in the CLOCK
+
+graph are driven only by previous-cycle values of the clocked
+PEs, and not by a mixture of pre-cycle and post-cycle values.
+The simulated design may be clocked by any desired num
+ber of clock signals. In some embodiments, the CPU scans the 40
+
+Write output values to device memory 56.
+Alternatively, the output values can be initially written to
+shared memory 52 (after execution and before the second
+
+synchronization barrier). Following the second synchroniza
+tion barrier, the output values can be written to device
+memory 56 in bulk, e.g., to consecutive memory addresses.
+
+In some embodiments, the GPU provides provisions for
+each thread to determine which PE type it is requested to
+that are clocked by each clock signal, as well as the PEs that
+execute and which data it is requested to process. For
+example, the thread may read an identi?cation number (ID)
+depend on the clocked PEs. In some embodiments, the CPU
+produces an additional sub-graph, which represents the logic
+that indicates this information, e. g., from a certain register.
+that returns output signals from the design to the test-bench. 45
+By synchronizing all the PEs in the PEG at the synchroni
+At this stage, the CPU has compiled the design and test
+zation barriers, the read and write operations of the different
+bench into a collection of directed, a-cyclic graphs. Each
+threads (to and from device memory 56) can be synchronized.
+sub-graph comprises a set of PEs and dependencies, which
+In order to access device memory 56 e?iciently, it is desirable
+that the memory addresses from which the PEs in the PEG
+represent a part of the overall dependency graph that is
+50 read their inputs, and the addresses to which they write their
+affected by a certain test-bench event (e. g., clock).
+Within each sub-graph, the CPU computes an order of
+outputs, are set to consecutive memory addresses to the extent
+executing the PEs, at an order computation step 82. The
+possible. When implementing step 86, the CPU may group
+PEs in PEGs using any suitable method or criterion. Several
+execution order attempts to optimize the concurrency of
+example methods for grouping PEs in PEGs are described
+executing the PEs by processors 44 of GPU 32, but without
+violating the execution dependencies. In other words, the 55 shown in FIGS. 9-12 below.
+
+different PEs in the dependency graph and identi?es the PEs
+
+CPU determines an execution order that distributes PE execu
+
+After grouping the PEs of each sub-graph in PEGs, the
+
+tion among as many parallel processors as possible, given the
+
+CPU invokes the GPU to execute the PEGs, at a GPU invo
+cation step 90. Typically, the CPU performs one or more GPU
+
+constraints (de?ned by the dependencies) that certain PE
+
+invocations. In each invocation, the CPU provides the GPU
+outputs are to be used as inputs for other PEs. Moreover, the
+CPU computes an execution order, which achieves these 60 with a set of thread blocks, which were compiled at steps
+
+goals irrespective of the built-in scheduling performed in the
+
+74-86 above. The GPU executes the thread blocks in accor
+
+dance with its internal scheduling scheme. As explained
+above, the invocation sequence and the partitioning of threads
+execution order are described in FIGS. 5-8 below. This pro
+into blocks maximize the concurrency among parallel pro
+65 cessors 44 of the GPU, while preserving the dependencies
+cess is repeated for each sub-graph.
+By executing the PEs according to the optimal execution
+de?ned in the dependency graph that represents the simulated
+design.
+order, system 20 maximizes concurrency without violating
+
+GPU, which is not under control of the CPU or the simulation
+
+code. Several example methods for computing the optimal
+
+US 8,751,211 B2
+13
+
+14
+
+As already noted above, the compilation stage of FIG. 3
+(steps 70-86) may be performed off-line and/or by a different
+
+In many practical cases, such a sequence of GPU invocations
+adds considerable latency to the execution process.
+In an alternative embodiment, the CPU inserts “dummy
+PEs” between successive phases, and executes the entire sub
+
+computer from the computer that carries out GPU invocation
+step 90.
+
+Example Methods for Determining the Optimal
+Execution Order
+
+graph in a single GPU invocation. A dummy PE is not part of
+the simulated design, and its purpose it to introduce suf?cient
+delay between the executions of successive phases, so that the
+outputs of a given phase are fully evaluated when the next
+
+phase begins execution. Typically, the delay of the dummy
+CPU 28 may apply any suitable method for determining the
+PEs may be smaller than the latency introduced by separate
+execution order of the PEs in a given sub-graph, i.e., for
+GPU invocations.
+implementing step 82 of the method of FIG. 3 above. In some
+Yet another possible method for determining the PE execu
+embodiments, the CPU divides a given sub -graph into execu
+tion order is referred to as a “single-phase” scheme. In this
+tion phases. Each phase comprises PEs that can be executed
+concurrently, and the PEs in each phase drive the PEs in the
+scheme, the CPU does not divide the PEs into phases. Instead,
+the CPU orders the PEs in a sequence, which ensures that each
+next phases.
+PE will be executed only after its inputs are fully evaluated.
+FIGS. 5 and 6 are diagrams that schematically illustrate
+The single-phase scheme assumes that the GPU is able to
+methods for dividing a dependency graph into execution
+phases, in accordance with embodiments of the present inven
+execute W threads concurrently, and that thread scheduling is
+deterministic and known a-priori. For ease of explanation, the
+tion. (The description that follows refers to division of the
+dependency graph, and not an individual sub-graph, into 20 description assumes that all threads have the same execution
+phases. This description may be applicable, for example, in a
+duration, although this assumption is not mandatory. The
+design having only a single clock. Generally, the processes of
+
+execution duration of a thread is referred to as a slot.
+
+When determining the execution order using the single
+FIGS. 5 and 6 can be applied to the entire dependency graph
+or to individual sub-graphs. Note that in the speci?c example
+phase scheme, each dependency of the form “PE_y depends
+of FIG. 6 the graph is cyclic, a situation that does not occur in 25 on PE_x” is translated to the constraint “PE_x is to be placed
+at least W slots before PE_y in the execution sequence.” If this
+sub-graphs.)
+FIG. 5 shows a process that is referred to as backward
+condition is met, when PE_y is scheduled for execution, PE_x
+is already fully executed and ?ushed out of the GPU. In most
+phase partitioning. In this process, the CPU begins by iden
+tifying the PEs that are clocked by the clock signal in ques
+practical cases, the thread execution duration in the GPU has
+tion, and associating them with phase “0”. From the remain 30 a certain variance, and the value of W is typically increased to
+account for this variance.
+ing PEs, the CPU identi?es the PEs whose outputs are used as
+input only to PEs in phase “0”. These PEs are associated with
+FIG. 7 is a diagram that schematically illustrates an execu
+phase “—l”. The CPU then identi?es the remaining PEs
+tion order computed by the single-phase scheme, in accor
+dance with an embodiment of the present invention. The
+whose outputs are used as input to PEs in phase “0” or “—l”.
+These PEs are associated with phase “—2”. The process con 35 ?gure shows a PE denoted PE_y, which depends on a PE
+tinues until all PEs have been associated with phases between
+denoted PE_x. In order to ensure that the output of PE_x is
+“0” and “—n”. In each clock cycle, the execution order begins
+valid when PE_y begins execution, PE_x is places at least W
+slots before PE_y in the execution order.
+with phase “0” and continues backwards to phase “—n”, “—(n—
+l)”, . . . , “—2” and “—l”. The backward partitioning scheme
+
+FIG. 8 is a ?ow chart that schematically illustrates an
+
+attempts to delay execution of each PE to the latest possible 40 example method for determining the optimal execution order
+phase.
+of the single-phase scheme, in accordance with an embodi
+FIG. 6 shows a process that is referred to as forward phase
+ment of the present invention. In this method, each PE may be
+classi?ed into one of ?ve possible states denotedA . . . E. The
+partitioning. In this process, the CPU attempts to execute each
+state of a given PE depends on its execution status and on the
+PE as early as possible, often immediately after its input
+values are evaluated. In the forward partitioning process, the 45 execution status of its dependencies, i.e., the PEs that provide
+
+CPU again begins by identifying the PEs that are clocked by
+the clock signal in question and associating them with phase
+“0”. From the remaining PEs, the CPU identi?es the PEs
+whose inputs are provided by the PEs in phase “0”. These PEs
+are associated with phase “1”. The CPU then identi?es the 50
+
+remaining PEs whose inputs are provided by PEs in phases
+“0” and “l”, and associates these PEs with phase “2”. The
+process continues in the same manner, until all the PEs have
+
+its inputs:
+State A: The PE dependencies have not yet started execu
+tion.
+State B: At least some of the PE dependencies have started
+execution, but not all dependencies have ?nished execu
+tion.
+State C: The PE dependencies ?nished execution. The PE
+is ready to run.
+State D: The PE started execution.
+State E: The PE ?nished execution.
+
+been assigned to phases between “0” and “n”. The execution
+order in each clock cycle begins with phase “0” and advances 55
+The method of FIG. 8 begins with CPU 28 de?ning ?ve
+to phases “1”, “2” until “n”. Note that the PEs in phase “0”
+may depend on PEs in any phase.
+groups of PEs, at a group de?nition step 120. The groups
+correspond to the ?ve states de?ned above and are also
+As noted above, the GPU usually does not guarantee an
+denoted A . . . E. A PE that is in a given state is regarded as
+execution order among threads. On the other hand, the
+schemes of FIGS. 5 and 6 assume that all the PEs in a given 60 belonging to the corresponding group. The CPU initializes
+phase ?nish executing before execution of the next phase
+the groups and the execution order, at an initialization step
+124. Initially, the execution order is empty, group C contains
+begins. Otherwise, the PE inputs may not be valid. The CPU
+may apply various measures in order to ensure that this
+all the PEs that depend only on PEs from the previous clock
+assumption is met. For example, the CPU may execute each
+cycle, and all other PEs are in group A.
+phase in a separate GPU invocation. When using this tech 65
+The CPU checks whether group C is empty, at a checking
+nique, the GPU is invoked by the CPU to execute a given
+step 128. If group C is not empty, the CPU selects one or more
+
+phase only after the preceding phase is executed completely.
+
+PEs from group C based on a prede?ned selection criterion, at
+
+US 8,751,211 B2
+15
+
+16
+
+a selection step 132. In some embodiments, the CPU selects
+the PE or PEs whose execution would move the most PEs
+
+group PEs having overlapping (common) inputs in the same
+PEG. A typical grouping criterion will aim to maximize the
+
+from group A to group B. Typically, the CPU begins by
+examining individual PEs in group C and tries to identify the
+PE whose execution would move the largest number of PEs
+
+number of PEs in each PEG, and minimize the number of
+
+from A to B. If no such PE exists, the CPU may examine PE
+
+pairs in group C. If no such PE pair exists, the CPU may
+
+inputs provided collectively to each PEG. Grouping PEs in
+this manner reduces the number of read and write operations
+to memory 56.
+FIG. 9 is a ?ow chart that schematically illustrates an
+
+examine PE triplets, and so on. In an alternative embodiment,
+
+example method for grouping PEs in PEGs, in accordance
+
+the CPU selects one or more PEs from group C whose execu
+
+with an embodiment of the present invention. The method of
+FIG. 9 is particularly suitable for use in conjunction with
+
+tion would provide input to the longest execution path (i.e.,
+the longest chain of dependent PEs) in the current GPU invo
+cation. Further alternatively, the CPU may apply a selection
+criterion that combines the two criteria described above. Hav
+
+ing selected the appropriate PE or PEs, the CPU appends the
+selected PE or PEs to the execution order, at an appending
+
+step 136.
+If, on the other hand, the CPU concludes at step 128 that
+group C is empty, the CPU appends a dummy PE to the
+execution order, at a dummy appending step 140. After
+
+methods that determine the optimal PE execution order by
+dividing the PEs into phases, such as the methods of FIGS. 5
+and 6 above. In such implementations, the method of FIG. 9
+can be used for grouping the PEs in each execution phase into
+PEGs.
+FIG. 10 is a diagram that schematically illustrates an
+example of such a scenario, in accordance with an embodi
+
+ment of the present invention. The description that follows
+
+appending either the selected PE (or PEs) or the dummy PE, 20 refers to FIGS. 9 and 10 simultaneously for ease of explana
+the CPU updates the states of the different PEs, at a state
+
+updating step 144. Based on the updated PE states, the CPU
+
+tion.
+The method of FIG. 9 begins with CPU 28 identifying,
+
+moves PEs from group B to C, from Group C to D and from
+group D to E, at a group updating step 148.
+The CPU then checks whether all PEs have reached group 25
+E, at a termination checking step 152. If all PEs have ?nished
+execution, the method terminates at a termination step 156.
+
+within a given execution phase, PEs having overlapping
+inputs (i.e., PEs whose inputs are provided by the same PE in
+a previous phase) and marking these PEs by hyper-edges, at a
+hyper-edge de?nition step 160. The example of FIG. 10
+
+Otherwise, the method loops back to step 128 above, and the
+
+execution phase. PE1 . . . PE4 depend on input provided by
+
+shows six PEs denoted PE1 . . . PE6, which belong to a certain
+
+PE_x in the previous phase, and are therefore marked by a
+CPU continues to append PEs to the execution order.
+It should be noted that the execution orders determined 30 common hyper-edge. PE3 . . . PE6 depend on input provided
+by PE_y in the previous phase, and are marked by another
+using the above-described methods often execute concur
+common hyper-edge.
+rently PEs, which simulate parts of the design that are topo
+The CPU groups the PEs in the given phase in PEGs in a
+logically distant from one another (because distant parts of
+manner that minimizes the number of cut hyper-edges, at a
+the design usually do not depend on one another). The design
+de?nition provided to server 24 typically models multiple 35 PEG grouping step 164. A cut hyper-edge means a hyper
+edge whose PEs belong to more than one PEG. In the example
+electronic components, which are interconnected according
+of FIG. 10, PE1 and PE2 are grouped in a PEG denoted
+to a certain circuit topology. By determining the execution
+PEG_A, and PE3 . . . PE6 are grouped in a PEG denoted
+orders using the above-described methods, PEs that are
+PEG_B. The hyper-edge that marks the PEs whose inputs are
+executed concurrently often represent electronic components
+that are topologically distant (i.e., not directly connected to 40 provided by PE_x is cut between the two PEGs. The hyper
+edge that marks the PEs whose inputs are provided by PE_y,
+one another in the circuit topology).
+
+on the other hand, is not cut since all of its members are
+
+PE Grouping in PEGs
+
+grouped in PEG_B.
+The effect of cut hyper-edges on the number of memory
+
+As noted above, data storage and retrieval in device 45 access operations can be seen from the example of FIG. 10.
+memory 56 of GPU 32 is expensive in terms of latency and
+Since the hyper-edge of PE_y is not cut, the output of PE_y
+throughput. Typically, a single memory access to the device
+can be read only once by PEG_B. The output of PE_x, on the
+memory reads or writes several hundreds of bytes, even if the
+other hand, will be read twice (once by PEG_A and once by
+actual number of bytes that needs to be stored or retrieved is
+PEG_B) since its hyper-edge is cut between the two PEGs.
+smaller. Therefore, it is highly advantageous to aggregate as 50 This example demonstrated the advantage of grouping PEs in
+much information as possible for storage or retrieval into each
+
+PEGs in a manner that minimizes the number of cut hyper
+
+such operation.
+
+edges. Note that this grouping criterion often creates PEGs
+
+In some embodiments, CPU 28 groups PEs in PEGs that
+run in the same multi-processor 40 of GPU 32, in order to
+access device memory 56 ef?ciently. The CPU aggregates 55
+multiple memory access operations of individual PEs in a
+given PEG to form a single memory access operation to the
+
+that are not balanced in the number of PEs. In the example of
+
+FIG. 10, balanced PEGs having three PEs each would have
+cut both hyper-edges, and would have resulted in a higher
+
+number of read operations. Additionally or alternatively, the
+
+grouping criterion may use any other suitable logic or heu
+ristic. For example, the CPU may also attempt to balance the
+number of inputs to each PEG.
+memory access operations applied to device memory 56 is
+reduced considerably. This technique is especially ef?cient if 60
+When applying the method of FIG. 9, CPU 28 may use
+the PEs in the PEG access successive and aligned addresses in
+various known processes for graph partitioning using hyper
+the device memory. A method that uses the multi-processor
+edges. Example methods are described by Karypis et al., in
+
+device memory. Using this mechanism, the number of
+
+“Multilevel Hypergraph Partitioning: Applications in VLSI
+Domain,” IEEE Transactions onVery Large Scale Integration
+The CPU may apply any suitable criteria for grouping PEs 65 (VLSI) Systems, volume 7, no. 1, March 1999, pages 69-79,
+which is incorporated herein by reference. Alternatively, any
+in PEGs, so that the aggregation of PE memory access opera
+
+shared memory for synchronizing the access to memory 56
+by the different PEs in a PEG has been described above.
+
+tions will be ef?cient. Typically, the CPU will attempt to
+
+other suitable method can also be used.
+
+US 8,751,211 B2
+17
+
+18
+
+FIG. 11 is a ?ow chart that schematically illustrates another
+
+same dynamic code trace. This sort of grouping improves the
+
+possible process for grouping PEs in PEGs, in accordance
+
+scheduling performance and the level of parallelization in the
+
+with an alternative embodiment of the present invention. The
+method of FIG. 11 is particularly suitable for use in conjunc
+tion with the single-phase scheme of FIGS. 7 and 8 above.
+The method of FIG. 11 groups PEs into PEGs in an iterative
+process, which begins with one PE per PEG and attempts to
+
+multi-processor.
+In some embodiments, the CPU further subdivides each
+
+PEG into Read-Only (RO) region groups. A given RO region
+group comprises a set of PEs whose outputs are used as input
+to the same PEG. It is bene?cial to have the PEs in a given RO
+
+region group store their outputs in successive addresses in
+
+gradually increase the PEG size by merging PEGs to form
+
+device memory 56, because the PEG that uses these outputs as
+
+larger PEGs. The iterative process groups the PEGs in a
+manner that minimizes the number of inputs of each PEG,
+
+input can read the data using a single read command from
+memory 56. This sort of subdivision can be carried out itera
+
+while applying minimal changes to the optimal execution
+order determined using the single-phase scheme.
+
+tively, possibly in parallel with the PEG grouping process.An
+
+FIG. 12 is a diagram that schematically illustrates an
+example of such a process, in accordance with an embodi
+
+Provisional Patent Application 61/039,8l7, cited above.
+
+ment of the present invention. The description that follows
+refers to FIGS. 11 and 12 simultaneously for ease of expla
+nation.
+The method of FIG. 11 begins with CPU 28 associating
+
+the dependency graph itself (see FIGS. 3 and 4) and avoid the
+
+example of such a process is shown in section 6.5.9.3 ofU.S.
+
+In some cases, the simulated design is clocked by only a
+single clock signal. In these cases, the CPU may operate on
+
+step of generating sub-graphs. Instead, the CPU may use a
+dual buffer mechanism. This feature is described in detail in
+
+each PE in the execution order with a separate PEG, at an 20 section 6.6.1 of US. Provisional Patent Application 61/039,
+
+initialization step 170. This initial situation is shown at the top
+of FIG. 12 and is denoted “Iteration #l .” The CPU then
+determines the dependency relations between PEGs, at a rela
+tion identi?cation step 174. PEG_Y is regarded as depending
+
+817, cited above. For “edge” events, such as rising-clock
+events, when the GPU executes the PE dependency graph,
+PEs whose inputs originate from clocked PEs typically need
+to accept the values that the clocked PEs produced right
+
+on PEG_X if one or more PEs in PEG_Y depend on one or 25
+
+before the rising edge of the clock. If the dependency graph
+
+more PEs in PEG_X. The CPU now determines the optimal
+execution order of the PEGs, at an order identi?cation step
+
+were to update the clocked PEs’ outputs, some clocked PEs
+
+would be updated before their driven PEs are executed, which
+may generate an incorrect output. One possible approach for
+regarded as a basic execution unit.
+resolving this issue is referred to as “even-and-odd buffers,”
+The CPU scans over the different pairs of PEGs in the 30 and is generally more suitable for the single-clock scenario.
+In this approach, the simulation state comprises two separate
+execution order and assigns each PEG pair a merging score, at
+buffers for the clocked PEs. One buffer holds the clocked PE
+a score calculation step 182. The merging score depends on
+outputs for even clock cycles, and the other buffer holds the
+(1) the number of PEGs that provide inputs to the PEG pair in
+outputs for odd clock cycles. In even clock cycles, the driven
+question, and (2) the number of memory access operations to
+the device memory, which the two PEGs in the pair have in 35 PEs receive their clocked-PE-inputs from the buffer of the
+odd clock cycles, and vice versa. Using this technique, the
+common. Using such a criterion, high merging scores are
+values of clocked PEs are separated between consecutive
+assigned to PEG pairs whose merging would (1) reduce the
+cycles. This feature is described in detail in section 6.6.1 of
+number of inputs to the merged PEG and (2) reduce the
+number of memory access operations.
+US. Provisional Patent Application 61/039,8l7, cited above.
+In some cases, merging of a certain PEG pair necessitates 40 A second possible approach, which uses separate CLOCK
+the addition of a dummy PEG to the execution order, so as not
+and CLOCK UPDATE sub-graphs as shown in FIG. 4 above,
+
+178. In this step, each PEG (rather than each individual PE) is
+
+is often more robust in the sense that it performs regardless of
+the number of clocks in the simulated design. In this
+
+to violate the execution dependencies. In some embodiments,
+the CPU regards this sort of merging as undesired. Thus, for
+
+each PEG pair, the CPU checks whether merging this pair
+would cause insertion of a dummy PEG, at a dummy check
+
+45
+
+approach, the dependency graph is divided into several sub
+graphs. Separate CLOCK and CLOCK UPDATE sub-graphs
+are produced for each clock signal. The CLOCK sub-graph
+calculates the non-clocked PEs until reaching the inputs of
+
+ing step 186. If a dummy PEG is not needed, the CPU adds the
+PEG pair to a list of candidates for merging, at a list adding
+clocked PEs, but does not update the output of the clocked
+step 190. Otherwise, i.e., is a dummy PEG is needed, the PEG
+pair is not considered a candidate for merging. After the
+PEs. The CLOCK UPDATE sub-graph, which is typically run
+candidate list is completed, the CPU merges the PEG pair 50 after the CLOCK sub-graph, calculates the outputs of the
+clocked PEs (typically copies the input of the clocked PE to
+having the highest merging score, at a merging step 194. The
+its output). This method also protects the PEs from receiving
+method then loops back to step 174 above, in which the CPU
+future values of clocked PEs.
+determines the optimal PEG execution order after merging.
+FIG. 12 illustrates this iterative merging process. In “Itera
+In some embodiments, system 20 stores the simulation
+tion #1” each PE is regarded initially as a separate PEG. In 55 state for each clock cycle, such that the operator can access
+“Iteration #2” the PEs have been merged into three PEGs, in
+any of the simulation results, as desired. In alternative
+a manner that minimizes inter-PEG dependencies. In “Itera
+embodiments, however, the simulation may run in a “snap
+tion #3” another PEG pair has been merged to form a four-PE
+shot” mode, in which only selected snapshots of the simula
+PEG.
+tion state are stored. The operator may request the simulation
+In some embodiments, the CPU considers the PE types 60 to start running from any desired snapshot, on an on-demand
+basis. Switching between continuous storage and snapshot
+when grouping PEs in PEGs. The CPU attempts to group PEs
+of the same type (i .e., PEs that perform the same functionality,
+storage can be performed in response to user request or upon
+the occurrence of a certain prede?ned event. This feature is
+although on different data) in the same PEG. Grouping PEs of
+described in detail in sections 6.2.4 and 6.3.3 of US. Provi
+the same type means that threads carrying out the same code
+are likely to run in parallel (or ef?cient) SIMT mode. In this 65 sional Patent Application 61/039,8l7, cited above.
+Although the embodiments described herein refer mainly
+case, the multi-processor scheduling does not need to handle
+to GPUs, the disclosed methods and systems can be used with
+code divergence or serialization, since the threads follow the
+
+US 8,751,211 B2
+19
+
+20
+
+various other types of multi-processor devices having mul
+tiple processors that operate in parallel, such as Digital Signal
+Processors (DSPs) and multi-core Central Processing Units
+(CPUs). Although the embodiments described herein mainly
+address design simulation using parallel processors, the
+
+6. The method according to claim 5, wherein executing the
+PEs comprises invoking the multiprocessor device to execute
+
+the preceding execution phase, and invoking the multiproces
+sor device to execute the given execution phase after execu
+
+tion of the preceding execution phase is completed.
+7. The method according to claim 1, wherein computing
+
+methods and systems described herein are not limited to
+
+design simulation and can also be used in various other appli
+
+the order comprises ordering the PEs such that a time sepa
+ration between the PEs speci?ed in each execution depen
+dency is not lower than a prede?ned minimum separation.
+8. The method according to claim 7, wherein ordering the
+
+cations having data-?ow dependencies and potential parallel
+ism, such as, for example, car-crash simulations, aircraft
+
+scheduling, signal processing problems, meteorology simu
+lations, physical simulations and many others.
+It will thus be appreciated that the embodiments described
+above are cited by way of example, and that the present
+
+PEs comprises:
+giving priority in the order to the PEs, which are ready for
+execution and which provide input to a longest path of
+
+invention is not limited to what has been particularly shown
+and described hereinabove. Rather, the scope of the present
+invention includes both combinations and sub-combinations
+
+dependent PEs.
+9. The method according to claim 7, wherein ordering the
+
+PEs comprises:
+
+of the various features described hereinabove, as well as
+variations and modi?cations thereof which would occur to
+
+persons skilled in the art upon reading the foregoing descrip
+tion and which are not disclosed in the prior art.
+
+20
+
+identifying a ?rst subset of the PEs, which depend on PEs
+whose execution has not yet started;
+identifying a second subset of the PEs, which depend on
+PEs whose execution has started but is not yet com
+
+pleted; and
+
+The invention claimed is:
+
+1. A method for design simulation, comprising:
+
+giving priority in the order to the PEs, which are ready for
+
+partitioning a logical veri?cation task of a design into a ?rst
+25
+plurality of atomic Processing Elements (PEs);
+determining execution dependencies between the PEs,
+
+execution and whose execution would transition a high
+est number of the PEs from the ?rst subset to the second
+subset.
+
+each execution dependency specifying that a respective
+
+10. The method according to claim 1, wherein partitioning
+the veri?cation task comprises selecting each PE from a pre
+de?ned set of PE types, and wherein executing the PEs com
+ond plurality of processors operating in parallel and 30 prises executing the same instruction by all the processors in
+schedules the PEs for execution by the processors
+
+?rst PE is to be executed before a respective second PE;
+providing a multiprocessor device, which comprises a sec
+
+the multiprocessor device, and indicating the PE types to the
+respective processors by providing data to the instruction.
+11. The method according to claim 1, wherein the design
+computing an order for executing the PEs on the multipro
+comprises
+multiple electronic components that are intercon
+cessor device, the order formed of a sequence of slots to 35
+according to a built-in scheduling policy of the micro
+processor device;
+
+nected according to a circuit topology, wherein the PEs simu
+late an operation of the electronic components, wherein com
+puting the order comprises identifying a ?rst subset of the PEs
+that respectively simulate a second subset of the electronic
+
+which the PEs are assigned, such that each second PE
+depending on a ?rst PE is located in the order at least a
+
+predetermined number of slots after the respective ?rst
+
+PE such that the order induces concurrent execution of
+the PEs by different ones of the processors without vio 40 components that are not directly connected to one another in
+the circuit topology, and wherein executing the PEs com
+lating the execution dependencies irrespective of the
+prises invoking at least some of the processors to execute the
+scheduling policy of the multiprocessor device;
+
+providing the PEs and the computed order to the multipro
+
+PEs in the ?rst subset concurrently.
+12. The method according to claim 11,
+
+cessor device for execution according to the scheduling
+policy, so as to produce a simulation result; and
+
+45
+
+verifying a performance of the design responsively to the
+simulation result,
+wherein computing the order comprises preserving the
+
+the group including Look-Up Table lookups, Flip-Flop
+operations, buffering operations, memory access opera
+
+execution dependencies by inserting dummy PEs into
+the order.
+
+wherein the atomic PEs each include a single atomic
+execution task belonging to one of the task types from
+
+50
+
+tions, multiplexing operations, arithmetic operations
+and logical operations.
+
+2. The method according to claim 1, wherein the multipro
+cessor device comprises a Graphics Processing Unit (GPU).
+3. The method according to claim 1, wherein the multipro
+
+such that the processors in each module access a device
+
+cessor device comprises at least one device type selected from
+
+memory of the multiprocessor device jointly, wherein com
+
+13. The method according to claim 12, wherein the proces
+sors in the multiprocessor device are arranged in modules,
+
+a group of types consisting of a Digital Signal Processor and 55 puting the order comprises grouping the PEs in PE Groups
+a multi-core Central Processing Unit (CPU).
+(PEGs), and wherein executing the PEs comprises executing
+4. The method according to claim 1, wherein the veri?ca
+each PEG by a respective module.
+tion task comprises at least one element selected from a group
+14. The method according to claim 13, wherein grouping
+of elements consisting of the design and a test environment
+the PEs comprises identifying PEs that use input produced by
+
+for testing the design.
+5. The method according to claim 1, wherein computing
+the order comprises dividing the PEs into a sequence of
+execution phases that are to be executed in succession so as to
+
+60
+
+a common PE, and grouping the identi?ed PEs in a given
+PEG.
+
+15. The method according to claim 13, wherein grouping
+the PEs comprises attempting to group PEs of the same type
+
+in the same PEG.
+preserve the dependencies, and wherein executing the PEs
+16. The method according to claim 1, wherein execution of
+comprises executing the PEs in a given execution phase only 65
+the PEs is performed responsively to receiving a command
+after the PEs in a preceding execution phases in the sequence
+
+are fully executed.
+
+from a simulator.
+
+US 8,751,211 B2
+21
+
+22
+
+17. The method according to claim 1, wherein the prede
+
+wherein the processors in the multiprocessor device are
+
+termined number of slots is at least equal to the number of PEs
+that the multiprocessor device can execute concurrently.
+
+module access a device memory of the multiprocessor
+
+arranged in modules, such that the processors in each
+
+device jointly, wherein computing the order comprises
+grouping the PEs in PE Groups (PEGs),
+wherein grouping the PEs comprises maximizing respec
+
+18. A method for design simulation, comprising:
+partitioning a logical veri?cation task of a design into a ?rst
+
+plurality of atomic Processing Elements (PEs);
+determining execution dependencies between the PEs,
+each execution dependency specifying that a respective
+
+tive sizes of the PEGs while minimizing respective num
+bers of outputs provided to the PEGs, and
+
+wherein executing the PEs comprises executing each PEG
+by a respective module.
+23. The method according to claim 22, wherein executing
+
+?rst PE is to be executed before a respective second PE;
+providing a multiprocessor device, which comprises a sec
+
+ond plurality of processors operating in parallel and
+schedules the PEs for execution by the processors
+according to a built-in scheduling policy of the micro
+processor device;
+computing an order for executing the PEs on the multipro
+
+the PEs comprises synchronizing access to the device
+memory by the PEs within a given PEG.
+
+cessor device, the order formed of a sequence of slots to
+which the PEs are assigned, such that each second PE
+
+in the given PEG via a shared memory of the module that
+executes the given PEG.
+
+24. The method according to claim 23, wherein synchro
+nizing the access comprises communicating among the PEs
+
+25. The method according to claim 23, wherein synchro
+nizing the access comprises communicating among the PEs
+PE such that the order induces concurrent execution of 20 in the given PEG via a hardware synchronization mechanism
+provided by the module that executes the given PEG.
+the PEs by different ones of the processors without vio
+lating the execution dependencies irrespective of the
+26. The method according to claim 23, wherein synchro
+nizing the access comprises causing the PEs in the given PEG
+scheduling policy of the multiprocessor device;
+providing the PEs and the computed order to the multipro
+to access successive addresses in the device memory.
+cessor device for execution according to the scheduling 25
+27. The method according to claim 22, wherein grouping
+the PEs comprises identifying PEs that use input produced by
+policy, so as to produce a simulation result; and
+a common PE, and grouping the identi?ed PEs in a given
+verifying a performance of the design responsively to the
+PEG.
+simulation result,
+wherein partitioning the veri?cation task comprises iden
+28. The method according to claim 22, wherein grouping
+tifying multiple subsets of the PEs, such that each subset 30 the PEs further comprises sub-dividing a given PEG into
+comprises the PEs that are affected by a respective exter
+subsets of the PEs, each subset comprising the PEs that pro
+vide output to a common PEG.
+nal event applied to the design, and wherein computing
+the order comprises determining respective orders
+29. A method for design simulation, comprising:
+depending on a ?rst PE is located in the order at least a
+
+predetermined number of slots after the respective ?rst
+
+within each of the subsets.
+
+partitioning a logical veri?cation task of a design into a ?rst
+
+the order comprises preserving the execution dependencies
+by inserting dummy PEs into the order.
+
+plurality of atomic Processing Elements (PEs);
+determining execution dependencies between the PEs,
+each execution dependency specifying that a respective
+
+20. The method according to claim 18, wherein the external
+event comprises an asynchronous signal.
+
+?rst PE is to be executed before a respective second PE;
+providing a multiprocessor device, which comprises a sec
+
+19. The method according to claim 18, wherein computing 35
+
+21. The method according to claim 20, wherein the asyn
+
+40
+
+ond plurality of processors operating in parallel and
+schedules the PEs for execution by the processors
+according to a built-in scheduling policy of the micro
+processor device;
+computing an order for executing the PEs on the multipro
+
+chronous signal comprises one of a clock signal and a reset
+
+signal.
+22. A method for design simulation, comprising:
+partitioning a logical veri?cation task of a design into a ?rst
+45
+plurality of atomic Processing Elements (PEs);
+determining execution dependencies between the PEs,
+each execution dependency specifying that a respective
+
+cessor device, the order formed of a sequence of slots to
+which the PEs are assigned, such that each second PE
+
+?rst PE is to be executed before a respective second PE;
+providing a multiprocessor device, which comprises a sec
+
+predetermined number of slots after the respective ?rst
+
+ond plurality of processors operating in parallel and 50
+
+PE such that the order induces concurrent execution of
+the PEs by different ones of the processors without vio
+
+lating the execution dependencies irrespective of the
+
+schedules the PEs for execution by the processors
+according to a built-in scheduling policy of the micro
+processor device;
+computing an order for executing the PEs on the multipro
+cessor device, the order formed of a sequence of slots to
+
+depending on a ?rst PE is located in the order at least a
+
+scheduling policy of the multiprocessor device;
+providing the PEs and the computed order to the multipro
+cessor device for execution according to the scheduling
+55
+
+policy, so as to produce a simulation result; and
+
+depending on a ?rst PE is located in the order at least a
+
+verifying a performance of the design responsively to the
+simulation result,
+
+predetermined number of slots after the respective ?rst
+
+wherein the processors in the multiprocessor device are
+
+which the PEs are assigned, such that each second PE
+
+PE such that the order induces concurrent execution of
+the PEs by different ones of the processors without vio 60
+
+lating the execution dependencies irrespective of the
+
+scheduling policy of the multiprocessor device;
+providing the PEs and the computed order to the multipro
+cessor device for execution according to the scheduling
+policy, so as to produce a simulation result; and
+
+verifying a performance of the design responsively to the
+simulation result,
+
+arranged in modules, such that the processors in each
+module access a device memory of the multiprocessor
+
+device jointly, wherein computing the order comprises
+grouping the PEs in PE Groups (PEGs), and
+wherein grouping the PEs comprises maximizing respec
+tive sizes of the PEGs while minimizing respective num
+bers of inputs provided to the PEGs.
+30. The method according to claim 29, wherein grouping
+the PEs comprises iteratively merging pairs of the PEGs so as
+
+

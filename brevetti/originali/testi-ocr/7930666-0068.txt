@@ -1,0 +1,160 @@
+US 7,930,666 B1
+
+11
+
+tain the signal strength, reduce noise, delay signal, etc.) along
+the wire segments that establish the direct connections.
+Inverting buffer circuits also allow an IC design to reconfigure
+logic circuits less frequently and/or use fewer types of logic
+circuits. In some embodiments, buffer circuits are formed by
+one or more inverters (e.g., two or more inverters that are
+connected in series). A via is an opening in the insulation
+between wiring layers that allows wires on different wiring
+layers to form an electrical connection.
+
+In the embodiments described below, most of the intercon-
+nect circuits are multiplexers, each with eight inputs and one
+output. Multiplexers in other embodiments may have other
+numbers of inputs and/or outputs. Also in the embodiments
+described below, most of the logic circuits are LUTs, each
+with three inputs and one output. One of ordinary skill in the
+art will realize that other embodiments may have different
+types of interconnect or logic circuits, and that other embodi-
+ments can have interconnect or logic circuits with different
+numbers of inputs. It will also be clear to one of ordinary skill
+in the art that the configurable ICs may extend considerably
+farther than the regions shown, and that the tiles on the edge
+of the illustrated regions may not be on the edges of the
+configurable ICs.
+
+A non-neighboring offset connection (NNOC) is a direct
+connection that connects two tiles that are not in the same
+column or row as each other and are either at least two rows or
+at least two columns apart.
+
+A virtual memory port (sometimes referred to as a “logical
+memory port”) is a port in a user design that the user design
+treats as though it is a physical port, but that is not a physical
+port. In some embodiments a virtual memory port may be
+associated with a specific physical port, but accesses to the
+memory using the virtual port would be limited to specific
+fractions of the available time of the physical memory port. In
+other embodiments a virtual port may be assigned to various
+physical ports using some assignment plan.
+
+Aclock domain is the time of operation. Integrated circuits
+typically use clocks to tell them when to perform an opera-
+tion. Such clocks typically provide a square wave or other
+repeating function. Some integrated circuits have all or sub-
+stantially all their digital circuits perform an operation within
+a time period specified by the clock. Some circuits perform
+one set of operations per clock cycle, some perform a set of
+operations each time the repeating function is high, some
+perform a set of operations each time the repeating function is
+low, some perform a set of operation when the repeating
+function switches from high to low or from low to high, or
+both. A single integrated circuit may have components that
+use different sets of signals. In each case, a set of operations
+that are supposed to take place simultaneously with each
+other are said to occur within a single clock domain. Clock
+domains are represented for some embodiments in tables with
+a “O” for operations supposed to occur when the repeating
+function is high, a “1” for operations supposed to occur when
+the repeating function is low and with an arrow for operations
+supposed to occur when the repeating function switches from
+high to low or vice versa. More detailed descriptions of sev-
+eral embodiments can be found below.
+
+A user is anyone who operates something or causes it to be
+operated. Providing something to a user includes any way of
+providing it, including, but not limited to, giving, leasing or
+selling the thing to the user, giving, leasing or selling the thing
+to a third party who will give or sell it to the user or to a chain
+of people or entities that will ultimately result in the item
+being in the user’s custody or possession. Providing informa-
+tion may include providing it in text form, in some magnetic,
+optical, or other digital media form, providing a download of
+
+Ne
+ca
+
+w
+2
+
+12
+
+the information or any other way of transmitting it. Param-
+eters chosen by a user may include, but are not limited to
+parameters that are set by another person or a computer pro-
+gram on the user’s behalf.
+
+III. Configurable Integrated Circuit Architecture
+
+A. Example of a Tile
+
+Some embodiments of the invention are implemented in
+configurable ICs. The configurable ICs have configurable
+interconnect and logic circuits. These interconnect and logic
+circuits can be conceptually grouped in configurable “tiles”.
+Such tiles may be arranged in arrays of rows and columns or
+in other groupings. The tiles themselves are not physical
+objects, but are a way of describing sections of the array or
+grouping of circuits. FIG. 8 illustrates a tile of some embodi-
+ments. In this figure, the interconnects are multiplexers and
+the logic circuits are look up tables. This figure shows a tile
+with eight routing multiplexers (“(RMUXs”) 810, three input-
+multiplexers (“IMUXs”) 820 and one look-up table 805. Each
+of these multiplexers selects one among several inputs and
+allows data coming in on that input to pass through to the
+output of that multiplexer. The selected input can be called the
+“active input”. The IMUXs select among their various inputs
+and pass the selected input on to the look-up table. A particu-
+lar input line on a particular multiplexer can be called an
+“input locus”. Thus there are sixty-four input loci of the eight
+RMU<Xs 810 and twenty-four input loci of the three IMUXs
+820 of the tile in FIG. 8.
+
+In some embodiments, multiple tiles may each have cir-
+cuits identical to each other. Two input loci, one on each tile,
+that occupy the same position relative to their tiles can be
+referred to as “corresponding inputs”. For example, the left-
+most input of the middle IMUX on one tile is the correspond-
+ing input to the leftmost input of the middle IMUX on another
+tile. Selecting an input locus for a set of tiles means that the
+input at that locus on each tile in the set becomes an active
+input.
+
+In some embodiments, each RMUX, IMUX, and LUT has
+a single output. However, for RMUXs and LUTs, this output
+may fan out to directly connect to several other inputs. That is,
+one output value can be sent to many input loci. A direct
+connection is not itself configurable, but if the input is one of
+the inputs of a multiplexer, then the multiplexer can be used to
+select which of several direct connections to receive data from
+and which ones to ignore. This type of selection is accom-
+plished by making the appropriate input active.
+
+The outputs (not shown) of the RMUXs 810 may connect
+to inputs on IMUXs 820 or other RMUXs 810 on the same
+tile, or to IMUXs or other RMUXs on other tiles (not shown).
+The output of the look-up table 805 may connect to inputs on
+IMUXs 820 or RMUXs 810 on the same tile, or to IMUXs or
+RMU<Xs on other tiles (not shown). In several of the figures,
+some of these features may be omitted for clarity, but those
+skilled in the art will realize that they may be present in some
+embodiments. In particular, several figures have some or all
+of the RMUXs not shown in order to reduce confusion.
+
+B. Connections Between Tiles
+
+Connections between tiles in a configurable IC affect the
+function of the configurable IC. These connections will be
+illustrated in some of the following figures using an array of
+squares, such as that shown in FIG. 9. Hach small square
+represents a tile. Tiles drawn with thick lines (such as tiles
+905a and 9056) are used to illustrate concepts of the inven-
+tion. Tiles drawn with thin lines are used to illustrate the point
+that there are more tiles in a configurable IC than the few that
+are specifically identified in the descriptions of the figures. A
+line from one thick tile to another thick tile, such as line 910,
+represents a direct connection. The connection connects an

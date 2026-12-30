@@ -1,0 +1,27 @@
+U.S. Patent Nov. 2, 2010 Sheet 15 of 35 US 7,825,687 B2
+
+S1:2630a - $1:2630c - S1:2630b - $1:2630d - S1:2630a - S$1:2630c - S1:2630b
+S1:2635a : Si:2635e : 81:2635b : §1:2635d : $1: 2635a : S1:2635¢ : 51: 2635b
+CLK : : : : : :
+
+STO
+
+STI
+
+Figure 27
+2610 2620 >
+2605 J. J. ze00
+
+ENABLE
+
+ENABLE
+
+CLK
+
+2635d = STT
+
+q
+a
+n
+
+Figure 28

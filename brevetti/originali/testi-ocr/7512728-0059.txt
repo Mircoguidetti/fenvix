@@ -1,0 +1,21 @@
+Program | System Call
+
+Client
+
+FIG. 55
+
+Socket
+System Call
+
+Server
+
+Simulation
+Server
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 58 of 102
+
+US 7,512,728 B2

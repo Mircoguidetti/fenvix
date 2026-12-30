@@ -1,0 +1,160 @@
+US 7,984,400 B2
+
+11
+
+acquired by the simulator processor. The names of the
+memory elements can be directly correlated to signal
+instances compatible with the software simulator.
+
+As an example is provided in connection with FIGS. 1, 6,
+and 9. One or more programs in computer 20 in FIG. 1
+generate files, including in HDL code, to generate circuit
+functionality and layouts for the circuits of FIG. 6 (block 240
+of FIG. 9). The same or another program(s) in computer 20
+modifies and optimizes the functionality and layout designs
+(block 242 of FIG. 9). As used herein, the term optimize
+merely means to improve, not necessarily to reach a math-
+ematical optimum. A chip including the circuitry of FIG. 6 is
+configured or fabricated (block 244 of FIG. 9). In response to
+a trigger signal, the initial conditions and input signals are
+gathered as described in connection with FIG. 6 and made
+available for the simulator program that may be run in com-
+puter 20 or another computer. A correlating technique or
+techniques are used to correlate the gathered initial conditions
+with specific locations within the HDL code in the simulator
+(block 246 (1) of FIG. 9). For example, the correlating may be
+a correlation between correlated (mapped) netlists for an
+FPGA with an HDL source code. Of course, there may be
+various intermediate and revised files between the blocks of
+FIG. 9.
+
+Various heuristics may be used in the correlating
+technique(s). One such heuristic is naming of components of
+the circuits. A linkage between ordering of the initial condi-
+tion states in scan chains and the name and location of the
+data’s associated elements found in HDL code may be estab-
+lished. Source code may be used for all logic being replicated.
+Inthe case of black boxes, e.g., circuit blocks without detailed
+information of the inner devices, their outputs may be
+handled as additional inputs into the replicated design. Out-
+puts from the black boxes in the original design may be run
+through FIFOs to those inputs in the replicated circuitry. A
+synthesis tool may support disabling retiming and sequential
+optimization on a per-module basis. Other embodiments do
+not include the details of this section or include variations of
+them.
+
+Some embodiments provide a methodology to associate
+values of gathered initial conditions from the hardware with
+specific location within the HDL code by prohibiting sequen-
+tial optimization within the compiler software used to map the
+HDL design into netlists. The compiler software used in
+mapping will create a list of all memory elements in the
+module in an order which can be associated with sequence in
+which the values for the initial conditions are acquired by the
+processor. The name of the memory elements can be directly
+correlated to signal instances compatible with the software
+simulator.
+
+C. Generating a List of Hardware Substitutions
+
+Some embodiments involve associating values of gathered
+initial conditions from the hardware by generating a list of all
+hardware substitutions performed by the compiler in gener-
+ating a netlist. The substitution list is used to trace back signal
+names and values from physical implementation to HDL
+level representations compatible with the software simulator.
+In an embodiment, a proprietary module can be replaced with
+an equivalent circuit. The equivalent circuit can facilitate
+debugging, for example, by providing access to unexposed
+states.
+
+D. Access to Internal States
+
+When a memory element is to be replicated, an exact dupli-
+cate might not be useful for debugging purpose because the
+original memory element usually does not have access to
+internal states. That is, the original memory has some unex-
+posed states. The replicated memory typically will provide
+access to those states. The replicated memory can be a sub-
+
+50
+
+60
+
+12
+
+stituted memory (an example of a hardware substitution)
+because it includes additional structure to allow access to the
+unexposed states. A replicated memory can include a control
+circuitry to allow access to the memory data. A correlating
+(mapping) is provided to associate the substituted memory in
+the HDL code in the simulator. The flowchart of FIG. 9 may
+apply with part (2) of block 246 in particular.
+
+FIG. 10 illustrates a substituted memory. Replicated Ran-
+dom Access Memory (RAM) 254 may be the same as a design
+(original) RAM. Control circuitry 252 freezes RAM 254 after
+a trigger condition and also allows the contents of RAM 254
+to be clocked out through scan chains 256 to provide, for
+example, serial data out to a controlling computer. Addresses
+from the replicated module and data from the replicated mod-
+ule are provided to the control circuitry 252 and RAM 254. In
+some embodiments, when needed, a synthesis tool can calla
+function in, for example, a C library that will then return a
+pointer to a netlist containing the substitute RAM design.
+
+Some embodiments include circuitry and a method to
+handle various forms of RAM in the replicated logic by
+substituting special RAM structure containing access control
+logic, such as control circuitry 252 in FIG. 10. The access
+control logic allows the specialized RAM structure to operate
+like normal RAM when all the normal read/write signals and
+clocks are enabled. The access control logic allows the opera-
+tion of the RAM to be frozen once the trigger condition has
+been detected. The access control logic then allows the con-
+tents of the RAM to be scanned out to the controlling com-
+puter. The access control logic can also include a scan chain to
+allow serial output of the content of the RAM. The RAM
+contents are used to gather initial conditions of the RAM for
+software simulation. Other embodiments do not include the
+details of this section or include variations of them. For
+example. RAMs can also be treated like black boxes. The
+outputs of the RAMs can be fed in to delay FIFOs which are
+feeding the replicated module similar to the input. This
+approach is preferable in case the RAM structures, for
+example, BlockRAM, cannot be inferred.
+
+Some embodiments include circuitry and a method to
+handle various basic proprietary logic modules (for example,
+Xilinx SRL16 shift registers and Altera Altshifttap shift reg-
+isters) in replicated logic. This includes substituting these
+proprietary modules with logical equivalent circuits that
+allow access to the internal states of those modules. These
+internal states can be scanned by a computer and used as
+initial conditions during software simulation. For example, a
+Xilinx SRL 16 shift register, represented as a proprietary mod-
+ule with input and output pins for connection to external
+circuitry can be substituted with a functional equivalent cir-
+cuit with accessible internal states. Other embodiments do not
+include the details of this section or include variations of
+them.
+
+E. Formal Verification Flow Techniques
+
+In the past, formal verification flow techniques have been
+used to confirm that actual designs match the description in
+HDL code. Some embodiments involve associating values of
+initial conditions from hardware by using formal verification
+flow techniques. An example is provided in FIG. 9, with block
+246 (3) in particular. Other embodiments do not include this
+feature or include a variation of it.
+
+F. Partitioning
+
+In an embodiment, the replicated module comprises addi-
+tional delay circuits from within the design module to the
+respective locations of the replicated module. For example, a
+first delay circuit connects the input of the design module to
+the input of the replicated module. A second (and optional
+others) delay circuit can connect from any location of the

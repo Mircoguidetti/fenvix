@@ -1,0 +1,155 @@
+US 8,664,974 B2
+
+19
+
+entire path (i.e., overall-path timing constraint, which in this
+case is the quadruple sub-cycle constraint 2548), then it can-
+not be made legal through retiming or operational time exten-
+sion. When the path meets the overall-path timing constraint
+2548 (1.e., when the duration of the neighboring sub-cycles 1,
+2, 3, and 4 is less than the sum of the four sub-cycle dura-
+tions), it might not meet one of the other sub-cycle or sub-
+cycle set constraints. However, in this situation, it might be
+possible to make the path legal through retiming, and it will be
+possible to make the path legal through time extension, as
+further described below.
+
+The examples above and below discuss optimizing a four
+sub-cycle design. Other embodiments, however, might
+include some other number of reconfiguration sub-cycles,
+like six or eight. Using the guidelines provided above, these
+embodiments have a different number of signal delay timing
+constraints. Assuming that a path has at least one circuit in
+each sub-cycle that needs to be reconfigured in that sub-cycle,
+the path in a six sub-cycle embodiment would have to satisfy:
+1 six sub-cycle constraint, 2 five sub-cycle constraints, 3 four
+sub-cycle constraints, 4 three sub-cycle constraints, 5 two
+sub-cycle constraints, and 6 single sub-cycle constraints.
+Assuming that a path has at least one circuit in each sub-cycle
+that needs to be reconfigured in that sub-cycle, the path in an
+eight sub-cycle embodiment would have to satisfy: 1 eight
+sub-cycle constraints, 2 seven sub-cycle constraints, 3 six
+sub-cycle constraints, 4 five sub-cycle constraints, 5 four
+sub-cycle constraints, 6 three sub-cycle constraints, 7 two
+sub-cycle constraints, and 8 single sub-cycle constraints. In
+addition, other embodiments might define the signal delay
+timing constraints differently, or define the sub-cycle or the
+sub-cycle set durations difterently.
+
+V. Operational Time Extension
+
+As mentioned above, some embodiments allow the opera-
+
+tion of a circuit that is assigned to one sub-cycle to start or end
+in another sub-cycle. In other words, these embodiments
+allow the circuit to time extend in one or more sub-cycles that
+are before and/or after the circuit’s assigned sub-cycle. The
+optimizer of some embodiments penalizes each move that
+will cause the duration of the operation of the circuits
+assigned to one sub-cycle to exceed the sub-cycle’s duration.
+The optimizer penalizes such moves as these moves reduce
+the overall reconfigurable nature of the reconfigurable IC.
+They reduce the IC’s reconfigurability by having one circuit
+operate in more than one sub-cycle, which reduces the num-
+ber of operational circuit sites for the other circuits in the
+design.
+In some embodiments, operational time extension is
+enabled through the use of state elements that can maintain
+their states (e.g., can store a value). Such state elements
+maintain the input of the time-borrowing circuit in the sub-
+cycle or sub-cycles that the circuit borrows. In the examples
+described below, this state element is the interconnect/storage
+element 1300 of FIG. 13. This element can operate as an
+interconnect or as a latch. As such, this element will be
+referred to below as a latch.
+
+FIG. 26 provides an example that illustrates operational
+time extension and the use of latches to perform operational
+time extension. Specifically, this figure illustrates a path 2600
+between two user registers 2665 and 2670. The path 2600
+includes twelve circuits. As shown in part (a) of FIG. 26, the
+operation of these circuits is initially divided into four sub-
+cycles, with three circuits in each sub-cycle. As shown in part
+(a) of FIG. 26, three of the twelve circuits are latches 2615,
+2630, and 2645 that are defined at the sub-cycle boundaries.
+The latches 2615, 2630, and 2645 are defined from the start to
+
+20
+
+30
+
+20
+
+extend their operation from one sub-cycle to the next (i.e., to
+receive data in one sub-cycle and latch and hold the received
+data in the next sub-cycle).
+
+Parts (a) and (b) of FIG. 26 illustrate reassignment of the
+circuit 2625 from the second sub-cycle to the third sub-cycle.
+As shown in part (b) of FIG. 26, this reassignment moves the
+latch 2630 from the front of the circuit 2625 to back of the
+circuit 2625. This reassignment also leads to the time period
+for the third sub-cycle terminating before the operation of the
+circuit 2640 has been completed.
+
+Accordingly, to solve this short fall, the circuit 2640 is
+assigned to both the third and fourth sub-cycles, as shown in
+part (c) of FIG. 26. The latch 2645 is moved from in front of
+the circuit 2640 to behind the circuit 2640, as this new posi-
+tion is needed to facilitate the transition between the third and
+fourth sub-cycles. In this position, the interconnect/storage
+circuit 2645 acts during the third sub-cycle as an interconnect
+circuit that passes the signal from the circuit 2635 to the
+circuit 2640, while acting during the fourth sub-cycle as a
+latch that outputs the value that the interconnect circuit 2645
+was outputting during the third sub-cycle. In other words, the
+interconnect circuit 2645 acts as a storage element in the
+fourth sub-cycle in order to provide the circuit 2640 with the
+same input during the third and fourth sub-cycle, so that the
+circuit 2640 can complete its operation during the fourth
+sub-cycle along with the circuits 2650, 2655, and 2660.
+
+In the example illustrated in FIG. 26, the circuit 2645 is an
+interconnect/storage circuit that is moved after the optimizer
+identifies the move for the circuit 2625. When this intercon-
+nect/storage circuit is moved from the front to the back of the
+circuit 2640, it might be moved from one physical circuit site
+to another physical circuit site, or it might be at the same
+physical circuit site but defined to receive the output of the
+circuit 2635 instead of the output of the circuit 2640.
+
+More generally, after identifying a move, the optimization
+process 2000 might determine that the move results in the
+operation of a path violating one or more signal delay timing
+constraints over one or more sections of the path. The opti-
+mization process 2000 then will try to address the timing
+constraint violation through retiming or time extensions.
+Both retiming and time extension involve shorting a section
+of the path that does not meet one or more timing constraint,
+by moving the latch at the end of the section back in the path.
+Moving the latch back in the path reduces the length of the
+section of the path (behind the latch) that does not meet one or
+more timing constraints. This move, however, expands the
+duration of the path in front of the latch that is moved back.
+
+Both retiming and time extension require a latch to be
+moved in the path. In some embodiments, retiming can be
+performed by moving the latch backwards or forwards in a
+path, while time extension only allows the latch to be moved
+back in the path. Another difference between retiming and
+time extension is that in retiming, the latch commences its
+storage operation (e.g., its latching operation) at a boundary
+between two sub-cycles, while in time extension, the latch
+commences its storage operation (e.g., its latching operation)
+behind one or more circuits that commence their operations in
+the earlier of the two sub-cycles.
+
+Aretiming move still needs to result in a path that meets all
+single and multi sub-cycle constraints. A time-extension
+move also needs to result in a path that meets all applicable
+single and multi sub-cycle constraints, except that the time
+extending circuits are not taken into consideration when con-
+sidering one or more of the constraints. Specifically, when
+considering a time-extension move ofa particular latch that is
+between a first earlier sub-cycle and a second later sub-cycle,
+all timing constraints that relate to durations that end with the

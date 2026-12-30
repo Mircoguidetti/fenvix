@@ -1,0 +1,17 @@
+U.S. Patent Dec. 3, 2013 Sheet 28 of 69 US 8,598,907 B2
+
+fl
+4 ROWCLK: p2
+i I
+
+\ IN OUT |
+
+ROWCLK }
+
+TNO
+
+Decoder / Configurable Circuits
+
+1830
+
+Figure 18A

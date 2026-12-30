@@ -1,0 +1,71 @@
+Figure 26 (continued)
+To S402 y Erom S408 S40 A To
+S402
+
+1. Obtain all present simulation times of local simulations, in which the possible.
+roll-back occurred
+
+2. Determine the necessity of rol!-back/roli-forward and the roll-back/rol|—forward
+time for the local simulation
+
+S412
+Yes _—Tfroll-back is needed =
+
+No
+[Execute roll-back Wns"! 4
+
+S4ig |
+
+1.Pass its actual output, that is the result of the simulation, to other
+local simulation which is the actual output as its input. At the same
+time, compare the actual input with the expected input
+
+2.1f the present simulation time of local simulation is equal to the
+
+simulation end time, GOTO F
+
+$421
+
+No
+
+Yes
+<< if roll-forward is needed ——=
+
+$420
+
+he matches between the actua
+
+input and the expected input ts equal to
+
+a predetermined numbe After determining
+the actua
+
+S422 roll-back time,
+
+A roll-back is
+
+per formed
+
+A checkpoint is
+generated at the present
+simulation time
+
+Yes No
+
+Other loca
+simulations
+erminated
+
+Yes CF)
+
+Roll-back is
+
+No necessaryary Yes
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 32 of 55
+
+US 8,781,808 B2

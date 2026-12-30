@@ -1,0 +1,13 @@
+US 8,093,922 B2
+
+39 40
+34. An electronic device comprising: ration data, said signal from said selected input before
+amemory for storing configuration data; and said signal is supplied to the input of the destination
+an integrated circuit (“IC”), said IC comprising: circuit; and
+a) a destination circuit comprising at least one input; c) a second storage element for receiving said signal from
+b) an interconnect circuit comprising a plurality of inputs, 5 the first storage element and storing said signal before
+an output stage for routing a signal from a selected input supplying said signal to one of the inputs of the inter-
+of the interconnect circuit to the input of said destination connect circuit.
+
+circuit, said output stage comprising a first storage ele-
+ment for configurably storing, based on a set of configu- Bok RR

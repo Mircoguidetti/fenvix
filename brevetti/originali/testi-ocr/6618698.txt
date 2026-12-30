@@ -1,0 +1,1582 @@
+US006618698B1
+
+(12) United States Patent
+
+(10) Patent N0.:
+
+Beausoleil et al.
+
+(54)
+
+(45) Date of Patent:
+
+5,210,700 A
+
+5/1993 Tom ......................... .. 364/489
+
+EMULATION ENGINE
+
+5,263,149 A
+
+11/1993 Winlow .................... .. 395/500
+
+Inventors:
+
+William E Beausole?, Hopewell
+
+5,313,618 A
+
+Junction, NY (Us); Tak_kwong Ng,
+H de Park NY (US)_ Helmut Roth
+
+5,327,361 A
+5,329,470 A
+
+y
+
+’
+
+,
+
+’
+
+_
+
+’
+
+5/1994
+
+Pawloski . . . . . . . .
+
+395/200
+. . . . ..
+
+703/28
+
+7/1994 Long et al. ..
+..... .. 364/57
+7/1994 Sample et al. ............ .. 364/578
+
+5,339,262 A
+
+8/1994
+
+Hopewell Juncnon’ NY (Us), Peter
+
+5,375,074 A
+
+12/1994 Greenberg et a1. ........ .. 364/578
+
+Rostoker et al. .......... .. 364/578
+
+Tannenbaum Rafi H9019 NY (Us); N-
+
+5,410,300 A
+
+4/1995 Gould et a1. ......... .. 340/825.79
+
+5,425,036 A
+5,442,772
+
+6/1995 Childs
+8/1995
+Liu et a1.
+et a1.
+
+Ass1gnee: Qulckturn Design Systems, Inc., San
+
+5,448,496 A
+
+9/1995 Butts et aL __
+
+5,452,231 A
+
+9/1995 Butts et a1. ..
+
+5,452,239 A
+
+9/1995
+
+Jose, CA (US)
+_
+
+(*)
+
+3/1994 Petersen et a1.
+*
+
+James
+_
+T0massett1,K1ngst0n,NY(US)
+_
+
+_
+
+(73)
+
+Sep. 9, 2003
+
+CLUSTERED PROCESSORS IN AN
+
+5,299,313 A
+(75)
+
+US 6,618,698 B1
+
+_
+
+Notice:
+
+_
+
+_
+
+_
+
+SubJect to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+Dai et a1.
+
+................. .. 364/578
+
+(List Continued on next page)
+
+U.S.C. 154(b) by 0 days.
+OTHER PUBLICATIONS
+
+(21) Appl. No.: 09/373,125
+(22) Filed;
+
+Encyclopedia of Computer Science, A. Ralston, p. 1248,
+ISBN 0—88405—321—0, 1975*
+Microsoft Press Computer Dictionary, p. 447, ISBN
+
+Aug 12, 1999
+
+_
+
+(51)
+
+Im. c1.7 .............................................. .. G06F 9/455
+
+(52)
+
+US. Cl. ........................... .. 703/23; 703/20; 703/25;
+
+712/11; 712/20; 712/23
+(58)
+
+Field of Search ............................ .. 703/23, 20, 25;
+
+712/20, 23, 11
+
+(56)
+
+_
+
+_
+
+>F
+
+1 57231 446 X>1997~
+
+Computer
+
+Systems
+
+Architecture,
+
+1
+
+Baer,
+
+ISBN
+
+0—914894—15—3, Computer Science Press, 1980*
+Collins, L., “Way Ahead of the Pack,” Electronics Times,
+Jan. 30, 1997, pp. 16—17.
+
+References Cited
+
+k
+Primary Examiner—Kevin J. Tes a
+Assistant Examiner—Fred Ferris
+
+US‘ PATENT DOCUMENTS
+3,775,598 A
+
+11/1973 C1160 et a1. ............... .. 235/153
+
+(74) Attorney, Agent, or Firm—OrriCk, Herrington &
+
+4,306,286 A
+
+12/1981 Cooke et al. ..
+
+SlltCliffG LLP
+
+4,594,677 A
+
+6/1986 Barlow ..................... .. 364/578
+
+4,656,580 A
+
+4/1987 Hitchcock, Sr. c161.
+
+4,744,084 A
+
+5/1988
+
+4754 398 A
+
+*
+
+Beck et al.
+
+364/200
+
+364/200
+
+(57)
+
+ABSTRACT
+
+................. .. 371/23
+
+_
+
+_
+
+6/1988 Pribnow _____ __
+
+709/226
+
+Clusters of processors are mterconnected as an emulation
+
+4:769j817 A
+4,775,950 A
+4,782,440 A
+
+9/1988 Krohn et a1_ __
+10/1988 Terada ct a1,
+11/1988 NomiZu et a1.
+
+371/23
+364/578
+364/200
+
+engine such that processors share input and data stacks, and
+the setup and storing of results are done in parallel, but the
+output of one evaluation unit is connected to the input of the
+
+4,819,150 A
+47862347 A
+
+4/1989 Jennings 9t a1~ ~~
+8/1989 Rudy ~~~~~~~~~~~~~ ~~
+
+364/200
+364/200
+
+neXt evaluation unit. Aset of ‘cascade’ connections provides
+access to the intermediate values. By tapping intermediate
+
+2
+,
+
+,
+
+getf’c?ket a1‘
+IllZ
+
+a
+
+values from one processor, and feeding them to the next, a
+
+. . . . . ..
+
+~
+
+5,132,971 A *
+5,146,460 A
+
+7/1992 Oguma et a1.
+9/1992 Ackerman et a1.
+
+714/28
+371/23
+
+5,179,672 A
+
+1/1993 Genduso et a1. .......... .. 395/375
+
+~
+
+~
+
+-
+
+-
+
+slgm?cam emulanon Speedup 1S achleved'
+13 Claims, 5 Drawing Sheets
+
+V. ,,,,,,,,,,, c,
+
+OUTPU
+
+,
+
+DELAY
+
+PRDCSSOR 7
+40/5005 CONNECHOH
+
+FUNCTlON
+TABLE
+
+OUTP
+DELAY
+
+3
+
+US 6,618,698 B1
+Page 2
+
+US. PATENT DOCUMENTS
+
+5,721,953 A
+
+2/1998 Fogg, Jr. et a1. .......... .. 395/841
+
+5,475,624 A
+
+12/1995 West ........................ .. 364/578
+
+5,727,217 A
+5,734,581 A
+
+*
+
+3/1998 Young ....................... .. 703/24
+3/1998 Butts et aL _______________ u 364/489
+
+5,477,475 A
+5,490,266 A
+
+12/1995 Sample 94 a12/1996 Sturges ---- --
+
+364/578
+395/500
+
+5,734,869 A
+5,737,578 A
+
+3/1998 Chen ........................ .. 395/500
+4/1998 Hennenhoefer et a1.
+395/500
+
+5,537,341 A
+5,548,785 A
+5,551,013 A *
+
+7/1996 Rose et a1
+8/1996 F988, Jr- er a1- --
+
+364/579
+
+8/1996 Beausoleiletal-
+
+5,566,097 A
+5581562 A
+
+5,742,180 A
+
+4/1998 DeHon et a1. .............. .. 326/40
+
+5,754,871 A *
+5,761,483 A
+5,761,484 A
+
+5/1998 Wilkinson et a1.
+
+712/20
+
+6/1998 Tiiniboigoi ..... ..
+
+.395/500
+
+10/1996 Myers et a1
+
+395/841
+703/23
+-- 364/578
+
+6/1998 Agarwal et a1.
+
+395/500
+
+12/1996 L111 94 a1- ---- --
+
+- 371/22-1
+
+5,784,313 A
+
+7/1998 Tiiniboigoi et a1. .
+
+365/182
+
+326/41
+
+5,790,479 A
+
+8/1998
+
+712/11
+
+5,796,623 A
+
+8/1998 Butts et a1.
+
+364/489
+
+-~ 395/823
+-- 395/500
+
+5,798,645 A
+5,801,955 A
+
+8/1998 Zeiner et a1.
+9/1998 Burgun et a1.
+
+364/578
+364/489
+
+395/500
+
+5,583,450 A
+
+12/1996 Trimberger er a1
+
+5,590,345 A
+5590372 A
+
+* 12/1996 Barkeret 91
+12/1996 Dieffenderfer 9t 91-
+
+Conn ............. ..
+
+. 368/118
+
+5,596,742 A
+
+1/1997 Agalwal er a1
+
+5,600,263 A
+
+2/1997 Tnmberger er a1
+
+326/39
+
+5,802,348 A
+
+9/1998 Stewart et a1.
+
+5,602,754 A
+
+2/1997 Beatty er a1- -
+
+-- 364/489
+
+5,812,414 A
+
+9/1998 Butts et a1. ..... ..
+
+364/489
+
+5,612,891 A
+
+3/1997 Butts er a1
+
+-- 364/489
+-- 364/489
+326/93
+
+5,815,687 A
+5,819,065 A
+5,822,564 A
+
+9/1998 Masleid et a1.
+10/1998 Chilton et a1.
+10/1998 Chilton et a1. .
+
+395/500
+395/500
+395/500
+
+5,615,127 A
+
+3/1997 Béatty er a1
+
+5,629,637 A
+
+5/1997 Tnmberger er a1
+
+5,629,858 A
+
+5/1997 Kundu er a1
+
+-- 364/488
+
+5,822,570 A
+
+10/1998
+
+5,634,003 A
+
+5/1997 Saiwh er a1- -
+
+-- 395/200-1
+
+5,825,662 A
+
+10/1998 Tiiniboigoi
+
+-- 364/578
+
+5,842,031 A
+
+* 11/1998 Barker et a1.
+
+Lacey
+
+......... ..
+
+. 395/500
+
+.364/491
+
+5,644,515 A
+
+7/1997 sample er a1
+
+5,646,545 A
+
+7/1997 Tr1II1_ber8ereta1
+
+326/38
+
+5,696,987 A
+
+12/1997 DeLlsle er a1- --
+
+-- 395/800
+
+6,035,117 A
+
+*
+
+3/2000 Beausoleil et a1. ..
+
+703/25
+
+5,699,283 A
+5,701,441 A
+
+12/1997 OkaZaki er a112/1997 Trimberger
+
+364/578
+395/500
+
+6,051,030 A
+6,075,937 A
+
+*
+*
+
+4/2000 Beausoleil et a1. ..
+6/2000 Scalzi et a1. ....... ..
+
+703/20
+703/23
+
+5,715,172 A
+
+2/1998 T1998 ----------- --
+
+364/490
+
+6,370,585 B1 *
+
+5,715,433 A
+
+2/1998 Raghavan et a1.
+
+.. 395/500
+
+5,721,695 A
+
+2/1998 McMinn et a1. .......... .. 364/578
+
+5,966,528 A * 10/1999 Wilkinson et a1.
+
+* cited by examiner
+
+712/23
+
+712/222
+
+4/2002 Hagersten et a1. ........ .. 709/213
+
+U.S. Patent
+
+Sep. 9, 2003
+
+Sheet 1 0f 5
+
+INPUT AND DATA STORE
+
+INPUT
+
+DATA
+
+PROCESSOR
+
+Fig. 1
+
+US 6,618,698 B1
+
+U.S. Patent
+
+Sep. 9, 2003
+
+Sheet 4 0f 5
+
+Fig. 4
+
+US 6,618,698 B1
+
+WORST CASE TDTAL TIME:
+D1+D2+D3+D4=
+
+INPUT 4
+
+DATA
+
+*
+
+DI + D2 + (4 * DF) + D4
+
+COMMON]
+INPUT
+AND DATA
+STORE
+
+'
+
+m r
+
+FUNCTION
+
+ADDRO1
+
+PROCESSOR 0j
+
+TABLE
+
+ADDRy-r
+
+oUTPUT
+
+i
+
+ADDR4
+
+’
+
+ADDRSLADDRGF'
+
+3
+
+ADDP7-I
+
+;
+
+PROCESSOR 11
+
+~—CASCADE CONNECTION
+FUNCTION
+r
+
+:
+
+5
+
+INPUT
+
+TABLE _ OUTPUT
+
+DELAY
+
+E /|
+
+i
+
+5
+-D3
+
+D4—>
+
+r
+
+ASBRDRQP
+
+;
+
+10
+ADDRHJ
+
+5
+;
+r
+
+PROCESSOR 2“
+
+—CASCADE CONNECTION
+FUNCTION
+TABLE
+
+INPUT
+E
+
+DELAY
+
+f
+ADDR12
+
+>=
+
+ADDRMF’
+ADDR15—I
+
+:
+
+_
+
+DELAY
+
+V
+
+D3—--<—D4—>J
+
+r
+;
+
+OUTPUT
+
+F-DF-vj
+
+L§<—D2
+
+ADDR1 3
+
+L
+
+DELAY
+
+:<—DF-~f
+
+L§<-—D2
+
+ADDRBL
+
+DELAY
+
+PROCESSOR I;
+»—CASCADE CONNECTION
+EUNcTIoNL
+TABLE
+
+INPUT
+DELAY
+
+;
+
+;
+
+oUTPUT
+
+_
+
+DELAY
+
+'
+
+f<~DE—>f
+§<—DI—~[§<—D2
+
+>=
+
+[)3
+
+>9
+
+D4_>J
+
+U.S. Patent
+
+Sep. 9, 2003
+
+Sheet 5 0f 5
+
+US 6,618,698 B1
+
+296a 5mg
+TTTT
+
+llA5%I
+
+AllZL9A62 |l‘|I._a.
+
+A5%l
+FII.
+29x62B
+
+Am
+J
+k
+
+295
+
+_1
+
+i
+‘ITI
+
+of ‘I!
+Q
+
+w
+
+US 6,618,698 B1
+1
+
+2
+
+CLUSTERED PROCESSORS IN AN
+EMULATION ENGINE
+
+FIG. 2 illustrates hoW, in accordance With the invention,
+clusters of processors share input and data stacks and are
+
+FIELD OF THE INVENTION
+
+interconnected such that the setup and storing of results is
+done in parallel, and an option is available to route the output
+of one evaluation unit, via ‘cascade’ connections, to the
+input of the neXt evaluation unit.
+
+This invention relates to processor-based emulation
+
+engines.
+
+FIG. 3 illustrates a single processor, With times listed as
+
+D1 through D4, shoWing hoW the total step time is equal to
+
+TRADEMARKS
+
+IBM is a registered trademark of International Business
+
+the sum D1+D2+D3+D4.
+10
+
+Machines Corporation, Armonk, NY.
+
+FIG. 4 shoWs four clustered processors and their shared
+
+input and data stacks, With the signal ‘cascading’ through the
+four function evaluation units, and With the total step time
+
+BACKGROUND
+
+equal to the same sum D1+D2+D3+D4.
+
+HardWare emulators are programmable devices used in
+
+FIG. 5 illustrates three methods of routing thirteen signals
+the veri?cation of logic designs. Acommon method of logic 15 through four function evaluation units, With the total step
+design veri?cation is to use processors to emulate the design.
+
+time in each case equal to the same sum D1+D2+D3+D4.
+
+These processor-based emulators sequentially evaluate com
+DETAILED DESCRIPTION OF THE
+
+binatorial logic levels, starting at the inputs and proceeding
+
+INVENTION
+to the outputs. Each pass through the entire set of logic levels
+is called a Target Cycle; the evaluation of each individual 20
+Before turning to the detailed description of our
+logic level is called an Emulation Step.
+invention, We Would note that one method of speedup is to
+Speed is a major selling factor in the emulator market, and
+evaluate independent logic paths in parallel. A parallel
+
+is a Well knoWn problem. The purpose of this invention is to
+
+signi?cantly improve our emulator’s speed.
+
+system may consist of hierarchically arranged processors:
+25
+
+multiprocessor modules on multi-module boards, in a multi
+
+Our invention is an improvement over that disclosed in
+
+board system. Synchronization is achieved by delaying the
+
+US. Pat. No. 5,551,013, “Multiprocessor for HardWare
+
+start of the neXt target cycle until the completion of all paths.
+
+This means that the effective emulation speed is determined
+Emulation,” issued to Beausoleil, et al., Where a softWare
+driven multiprocessor emulation system With a plurality of
+by the time required to evaluate the longest path (called the
+emulation processors connected in parallel in a module has 30 critical path).
+one or more modules of processors to make up an emulation
+
+For evaluation of independent logic paths in parallel, We
+
+system. Our current processor-based emulator consists of a
+can describe our improvement over that disclosed in US.
+large number of interconnected processors, each With an
+Pat. No. 5,551,013, “Multiprocessor for HardWare
+individual control store, as described in detail in the US.
+Emulation,” issued to Beausoleil, et al. (fully incorporated
+Pat. No. 5,551,013. It Would be desirable to improve the 35 herein by this reference) Where a softWare-driven multipro
+speed of this emulator.
+cessor emulation system With a plurality of emulation pro
+cessors connected in parallel in a module has one or more
+While not suitable for our purposes, but for completeness,
+We note that FPGA-based emulation systems eXist that
+modules of processors to make up an emulation system. To
+achieve high speeds for small models. HoWever, FPGA
+illustrate, refer to FIG. 1 of US. Pat. No. 5,551,013, Which
+based emulators are inherently I/O bound, and therefore 40 shoWs an emulation chip, called a module here, having
+
+perform poorly With large models. In general, the problem of
+
+multiple (eg 64) processors. All processors Within the
+
+high-speed emulation of large models had not been solved.
+
+module are identical and have the internal structure shoWn
+in FIG. 1. The sequencer and the interconnection netWork
+
+SUMMARY OF THE INVENTION
+
+occurs only once in a module. The control stores hold a
+
+We have increased the processor-based emulation speed 45 program created by an emulation compiler for a speci?ed
+processor. The stacks hold data and inputs previously gen
+by increasing the amount of Work done during each emu
+erated and are addressed by ?elds in a corresponding control
+lation step. In the original emulator, an emulation step
+Word to locate the bits for input to the logic element. During
+consisted of a setup phase, an evaluation phase, and a
+each step of the sequencer an emulation processor emulates
+storage phase. With this invention, clusters of processors are
+interconnected such that the evaluation phases can be cas
+
+50
+
+caded. All processors in a cluster perform the setup in
+
+parallel. This setup includes routing of the data through
+multiple evaluation units for the evaluation phase. (For most
+ef?cient operation, the input stack and data stack of each
+
+a logic function according to the emulation program. The
+data How control interprets the current control Word to route
+and latch data Within the processor. The node-bit-out signal
+from a speci?ed processor is presented to the interconnec
+tion netWork Where it is distributed to each of the multi
+
+processor must be stored in shared memory Within each 55 pleXors (one for each processor) of the module. The node
+address ?eld in the control Word alloWs a speci?ed processor
+cluster.) Then, all processors perform the storage phase,
+
+to select for its node-bit-in signal the node-bit-out signal
+
+again in parallel. The net result is multiple cascaded evalu
+ations performed in a single emulation step. Akey feature of
+
+from any of the processors Within its module. The node bit
+is stored in the input stack on every step. During any
+
+the invention is that every processor in a cluster can access
+
+the input and data stacks of every other processor in the
+cluster.
+DESCRIPTION OF THE DRAWINGS
+
+60
+
+operation the node-bit-out signal of a speci?ed processor
+may be accessed by none, one, or all of the processors Within
+the module.
+
+Data routing Within each processor’s data How and
+through the interconnection netWork occurs independently
+and associated operands from the input and data store, 65 of and overlaps the execution of the logic emulation function
+in each processor. Each control store stores control Words
+performs the operation, and Writes the results, all in a single
+executed sequentially under control of the sequencer and
+step.
+FIG. 1 illustrates hoW a processor reads a logic function
+
+US 6,618,698 B1
+3
+
+4
+
+program steps in the associated module. Each revolution of
+
+system to emulate a complex array of Boolean logic, Which
+
+the sequencer causes the step value to advance from Zero to
+
+a predetermined maximum value and corresponds to one
+
+may represent all of the logic gates in a complex logic
+semiconductor chip or system. Each cycle of processing
+
+target clock cycle for the emulated design. Acontrol Word in
+the control store is simultaneously selected during each step
+of the sequencer. A logic function operation is de?ned by
+
+by the single emulation processor illustrated in FIG. 1,
+having our ‘cascade’ connection control facility improve
+
+each control Word. Thus, We have provided in FIG. 1 a
+
+ment.
+
+softWare-driven multiprocessor emulation system Which
+uses in a module a plurality of emulation processors. Each
+of these emulation processors has an execution unit for
+
+processing multiple types of logic gate functions. Each
+emulation processor sWitches from a speci?ed one logic gate
+function to a next logic gate function in a sWitched
+
+may control the emulation of a level of logic being veri?ed
+
+For a more detailed understanding of our invention, it
+should be understood that at each emulation step, a proces
+sor reads a logic function and associated operands from the
+
+data store, performs the operation, and Writes the results as
+illustrated by FIG. 2 (consider the ?rst stage as illustrative
+
+here). The internal clock frequency of the emulator is given
+
+emulation sequence of different gate functions. The
+as (l/t), Where t is the time taken for a single step. In general,
+sWitched-emulation sequence of each of the processors thus 15 if a processor is designated to evaluate the critical path With
+
+can emulate a subset of gates in a hardWare arrangement in
+
+Which logic gates are of any type that the emulation pro
+cessors functionally represent for a sequence of clock cycles.
+The processors are coupled by a like number of multiplexors
+
+having outputs respectively connected to the emulation
+processors of a module and having inputs respectively
+
+n logic levels, then the time taken Will be (n*t). (This
+assumes that the evaluation of the logic levels is not delayed
+
+by the availability of the input signals. Sharing input and
+data stacks Within the clusters greatly enhances the prob
+ability that signals are available When needed.) The effective
+speed of the emulator, measured in cycles per unit time, is
+
+connected to each of the other emulation processors. The bus
+given as 1/(n*t). As our goal is to make the emulator run as
+connected to the multiplexors enables an output from any
+fast as possible, We have developed the system as illustrated,
+emulation processor to be transferred to an input of any other
+Where When, as stated above, t represents the time taken for
+of the emulation processors. In accordance With our 25 a single emulation step, our invention enables, With the
+
+improvement, it Will be understood that We have provided
+
+clusters of processors Which are interconnected as an emu
+
+lation engine such that the setup and storing of results is
+done in parallel, but the output of one evaluation unit is
+made available as the input of the next evaluation unit. For
+this purpose We enabled processors to share input and data
+stacks, and have provided a set of ‘cascade’ connections
+Which provides access to the intermediate values as We Will
+
+ability to evaluate four logic functions in the same time t, a
+
+400% speedup by enabling each processor to evaluate
+effectively in parallel four (four stages are shoWn in FIG. 2)
+logic functions in this same time t.
+Before We developed our current emulator, the clock
+granularity Was the time for one processor to evaluate one
+
+logic function. We have found that signal propagation times
+and poWer consumption considerations determine the step
+
+describe. By tapping ‘intermediate’ values from one
+processor, and feeding them to the next, signi?cant emula 35 time t. This time t is greater-than or equal-to D1+D2+D3+
+D4.
+tion speedup is achieved.
+This sum, D1+D2+D3+D4, includes reading from the
+The embedded control store in each of the emulation
+
+processors stores logic-representing signals for controlling
+
+data store, setting up the operation, performing the
+
+evaluation, and storing the results. Note that setup can
+
+operations of the emulation processor. The emulation
+engine’s processor evaluation unit illustrated by FIG. 1 is
+
+include gathering data from other processors on the same
+
+provided With an embedded data store for each of the
+
+module or on other modules. We determined that for our
+
+emulation processors Which receives data generated by the
+
+planned interconnection netWorks, the setup times dominate
+
+the sum; there is a large differential betWeen the amount of
+very same emulation processor under control of softWare
+time spent during setup versus the amount of time spent
+signals stored in the embedded control store in the same
+emulation processor. It is the controls that are used to 45 during the logic evaluation.
+We have provided, in accordance With our invention, the
+transmit data from any emulation processor through a con
+
+nected multiplexor under control of softWare signals stored
+
+ability to exploit this time differential by tapping the results
+
+in the embedded control store to control computational
+
+from one processor and feeding them to the next, Within the
+step time t. Thus, When clusters of processors are intercon
+
+emulation of the hardWare arrangement by operation of the
+plurality of processors Which form evaluation units of the
+emulation engine under softWare control in accordance With
+
+the folloWing description of FIGS. 2, 3, 4, and 5.
+An execution unit in each processor’s emulation unit
+includes a table-lookup unit for emulating any type of logic
+
+nected such that the setup and storing of results is done in
+parallel, as illustrated by FIG. 2, the output of one evaluation
+unit has the option of being connected to the input of the next
+evaluation units. We have, in accordance With our invention,
+a set of ‘cascade’ connections Which provides access to these
+
+gate function and a connection from the output of each 55 intermediate values.
+FIG. 3 shoWs a single processor, With the times listed as
+processor to a multiplexor input With every other processor
+D1 through D4; the relative times are not draWn to scale. The
+in a module. Each processor embeds a control store to store
+total step time t is equal to the sum D1+D2+D3+D4. NoW
+softWare logic-representing signals for controlling opera
+When We illustrate our invention in accordance With FIG. 4
+tions of each processor. Also in the prior system a data store
+is embedded in each processor to receive data generated
+With four clustered processors arranged With the signal
+under control of the softWare signals in the control store. The
+?oWing through all four function evaluation units, here
+again, the total step time is D1+D2+D3+D4. Note that the
+parallel processors on each module have a module input and
+number of evaluations that can be performed Within a step
+a module output from each processor. The plurality of
+is limited by the relative times of DF and D3. The connec
+modules have their module outputs interconnected to mod
+ule inputs of all other modules. A sequencer synchronously 65 tions betWeen the processors in FIG. 4 are through the
+cascade connections shoWn in FIG. 2. To visualiZe the
+cycles the processors through mini-cycles on all modules.
+Logic softWare drives all of the processors in the emulation
+speedup achieved through this invention, consider a logic
+
+US 6,618,698 B1
+6
+
+5
+
+of said plurality of clusters via said cascade connec
+tions to eXploit a time differential betWeen data How
+Where time is measured as the time taken to perform a
+
+path With 18 levels, A through R. In our current emulator,
+each evaluation Would take a single step, for a total time of
+
+18 steps. With this invention, levels A through D Would be
+
+single emulation step.
+
+distributed among the four processors in a cluster for evalu
+
+ation in the ?rst step. E through H Would be distributed to
+the same four processors for evaluation in the second step.
+I through L Would be evaluated in the third step, M through
+P in the fourth step, and Q and R in the ?fth step. The
+evaluation of the entire path Would be reduced from 18 to 5
+
+steps.
+
+2. The method according to claim 1, Wherein for each
+emulation step, an emulation processor reads a logic func
+
+tion and associated operands from the data store, performs
+the operation, and Writes the results With an effective speed
+of the emulation; measured in cycles per unit time, given as
+10 1/(n*t), Where n is the number of logic levels emulated and
+
+Illustrating hoW different connections can be made for
+differing numbers of processors, FIG. 5 illustrates three
+
+t is the time measured as the time taken to perform a single
+
+emulation step, and multiple logic functions are evaluated
+
+methods of routing thirteen signals through four function
+
+effectively in parallel at the same time t.
+3. The method according to claim 2, Wherein for each
+
+evaluation units, With the total step time in each case equal
+to the same sum D1+D2+D3+D4.
+
+While the preferred embodiment to the invention has been
+described, it Will be understood that those skilled in the art,
+both noW and in the future, may make various improvements
+and enhancements Which fall Within the scope of the claims
+Which folloW. These claims should be construed to maintain
+the proper protection for the invention ?rst described.
+What is claimed is:
+
+15
+
+cluster, a single emulation step includes reading from the
+data store (Which contains both input data and generated
+
+data), setting up the operation, performing the evaluation,
+and storing the results as an intermediate value, and feeding
+said intermediate value from one processor to the neXt
+
+processor of a cluster, such that the setup and storing of
+results is done in parallel With the output of one emulation
+processor connected to the input of the neXt emulation
+
+1. A method for use in a softWare-driven multiprocessor
+processor With said cascade connection providing access to
+the intermediate values.
+emulation system, Wherein there are a plurality of emulation
+4. The method according to claim 3, Wherein signals ?oW
+processors, each emulation processor containing an eXecu 25
+tion unit for processing multiple types of logic gate
+through all emulation processors Within a cluster, and
+Wherein multiple logic levels are distributed among said
+functions, With means provided for each emulation proces
+sor to sWitch from one logic gate function to a neXt logic gate
+emulation processors Within a cluster for evaluation as a
+function in a sWitched-emulation sequence of different gate
+single step, With the same emulation processors Within a
+
+functions, and Wherein the sWitched-emulation sequence of
+each of the plurality of processors enables emulating a
+subset of gates in a hardWare arrangement in Which logic
+gates are of any type that the emulation processors func
+tionally represent for a sequence of clock cycles, and
+
+cluster being employed for evaluation of additional logic
+levels in additional steps employed for other logic levels
+
+With n evaluation steps, Where n is the number of logic levels
+evaluated.
+5. A method for use in a softWare-driven multiprocessor
+Wherein a plurality of multipleXors having outputs respec 35 emulation system, Wherein there are a plurality of emulation
+tively connected to the emulation processors and having
+processors, each emulation processor containing an eXecu
+
+inputs respectively connected to each of the other emulation
+
+tion unit for processing multiple types of logic gate
+
+processors, and bus means connected to the multipleXors to
+enable an output from any emulation processor to be trans
+ferred to an input of any other of the emulation processors,
+an embedded control store in each of the emulation proces
+sors to store softWare logic-representing signals for control
+
+functions, With means provided for each emulation proces
+sor to sWitch from one logic gate function to a neXt logic gate
+function in a sWitched-emulation sequence of different gate
+
+functions, and Wherein the sWitched-emulation sequence of
+each of the plurality of processors enables emulating a
+subset of gates in a hardWare arrangement in Which logic
+ling operations of the emulation processor, an embedded
+data store in each of the emulation processors to receive
+gates are of any type that the emulation processors func
+input for, and data generated by the same emulation pro 45 tionally represent for a sequence of clock cycles, and
+cessor under control of softWare signals stored in the embed
+Wherein a plurality of multipleXors having outputs respec
+ded control store in the same emulation processor, and bus
+tively connected to the emulation processors and having
+controls to transmit data on the bus from any emulation
+inputs respectively connected to each of the other emulation
+processors, and bus means connected to the multipleXors to
+processor through a connected multipleXor under control of
+softWare signals stored in the embedded control store to
+enable an output from any emulation processor to be trans
+control computational emulation of the hardWare arrange
+ferred to an input of any other of the emulation processors,
+
+ment by operation of the plurality of emulation processors
+under softWare control, comprising the steps of:
+
+an embedded control store in each of the emulation proces
+sors to store softWare logic-representing signals for control
+ling operations of the emulation processor, an embedded
+on an integrated circuit, arranging said plurality of emu
+lation processors to form a plurality of clusters of 55 data store in each of the emulation processors to receive
+
+processors such that the setup and storing of results
+calculated by each of said plurality of emulation pro
+cessors Within each of said plurality of clusters is done
+in parallel, but the output of one of said emulation
+processors Within each of said plurality of clusters is
+made available as the input of said emulation proces
+sors Within each of said plurality of clusters via a set of
+‘cascade’ connections to intermediate values used in
+
+the emulation engine by tapping said intermediate
+values from one emulation processor Within one of said
+
+plurality of clusters, and feeding said intermediate
+values to the neXt emulation processor Within said one
+
+input for, and data generated by the same emulation pro
+cessor under control of softWare signals stored in the embed
+ded control store in the same emulation processor, and bus
+controls to transmit data on the bus from any emulation
+
+processor through a connected multipleXor under control of
+softWare signals stored in the embedded control store to
+control computational emulation of the hardWare arrange
+
+ment by operation of the plurality of emulation processors
+under softWare control, comprising the steps of:
+on an integrated circuit, arranging said plurality of emu
+lation processors to form a plurality of clustered
+processors, each of said plurality of clustered proces
+
+US 6,618,698 B1
+8
+
+7
+sors sharing one input and data stacks, said clustered
+processors providing an emulation engine such that the
+
+setup and storing of results is done in parallel, but the
+output of one of said plurality of emulation processors
+is made available as the input of a next one of said
+plurality of emulation processors via a set of ‘cascade’
+connections to intermediate values used in the emula
+
+tion engine by tapping said intermediate values from
+one of said emulation processors Within one of said
+
+clustered processors, and feeding said intermediate 10
+values to the next one of said emulation processors
+Within one of said clustered processors via said cascade
+
+each of said plurality of clusters of emulation processors
+being associated With a corresponding one of said
+plurality of input and data stack structures such that
+outputs from said corresponding one of said plurality of
+input and data stack structures are provided to each of
+said plurality of processors Within one of said plurality
+of clusters of emulation processors and outputs from
+each of said plurality of emulation processors Within
+said one of said plurality of clusters of emulation
+processors are input to said corresponding one of said
+
+plurality of input and data stack structures.
+10.
+The integrated circuit of claim 9 further comprising a
+connections to exploit a time differential betWeen data
+plurality
+of cascade connections, each of said plurality of
+How Where time is measured as the time taken to
+cascade connections placing a ?rst of said plurality of
+15
+perform a single emulation step.
+emulation processors Within one of said plurality of clusters
+6. The method according to claim 5, Wherein for each
+of emulation processors in substantially direct electrical
+emulation step, an emulation processor reads a logic func
+communication With all others of said plurality of emulation
+tion and associated operands from the data store of any
+
+speed of the emulation, measured in cycles per unit time,
+
+processors Within said one of said plurality of clusters of
+emulation processors.
+11. The integrated circuit of claim 9 Wherein one of said
+
+given as 1/(n*t), Where n is the number of logic levels
+
+plurality of emulation processors Within each of said plu
+
+emulated and t is the time measured as the time taken to
+
+rality of clusters of emulation processors can have its output
+directed to either a subsequent one of said plurality of
+
+emulation processor Within the clustered processor, per
+forms the operation, and Writes the results With an effective
+
+perform a single emulation step, and multiple logic func
+tions are evaluated effectively in parallel at the same time t.
+
+25
+
+emulation processors Within each of said plurality of clusters
+
+7. The method according to claim 6, Wherein for each
+
+of emulation processors through a cascade connection or to
+
+emulation engine, a single emulation step includes reading
+from the data store (Which contains both input data and
+generated data) of any emulation processor Within the clus
+tered processor, setting up the operation, performing the
+
+said corresponding one of said plurality of input and data
+stack structures.
+
+evaluation, and storing the results as an intermediate value,
+and feeding the intermediate value from one emulation
+
+sequential logic, comprising:
+
+12. An integrated circuit used in a processor-based system
+
+for emulating logic designs comprised of combinatorial and
+
+processor to the next emulation processor of a clustered
+processor When emulation processors Within a clustered
+processor are interconnected With a cascade connection, 35
+
+such that the setup and storing of results is done in parallel
+
+that sequentially evaluates the combinatorial logic
+functions, Wherein said plurality of emulation proces
+sors are arranged as a plurality of clusters of emulation
+processors;
+
+With the output of one emulation processor connected to the
+
+input of the next emulation processor With said cascade
+connection providing access to the intermediate values.
+8. The method according to claim 7, Wherein With clus
+
+an interconnection netWork for interconnecting outputs
+from each of said plurality of emulation processors to
+inputs on any other of said plurality of emulation
+processors; and
+a plurality of cascade connections, each of said plurality
+of cascade connections making outputs from said
+
+tered processors share input and data stacks, arranged With
+the signal flowing through all emulation processors Within
+said clustered processors, and Wherein multiple logic levels
+are distributed among said emulation processors Within a
+
+clustered processor for evaluation as a single step, With the
+
+a plurality of emulation processors, each of said plurality
+of emulation processors comprising an execution unit
+
+45
+
+execution unit available to said execution unit Within a
+
+same clustered processors being employed for evaluation of
+
+subsequent one of said plurality of emulation proces
+
+additional logic levels in additional steps employed for other
+
+sors Within one of said plurality of clusters of emulation
+processors.
+
+logic levels With n evaluation steps, Where n is the number
+
+of logic levels evaluated.
+9. An integrated circuit used in a processor-based system
+
+for emulating logic designs comprised of combinatorial and
+
+sequential logic gates, comprising:
+a plurality of input and data stack structures;
+a plurality of clusters of emulation processors, each of
+said plurality of clusters of emulation processors com 55
+prising a plurality of emulation processors, each of said
+plurality of emulation processors comprising an execu
+
+tion unit that sequentially evaluates the combinatorial
+
+logic functions;
+an interconnection netWork for interconnecting outputs
+from each of said plurality of emulation processors to
+inputs on any other of said plurality of emulation
+processors; and
+
+13. The integrated circuit of claim 12 further comprising
+a plurality of input and data stack structures;
+each of said plurality of clusters of emulation processors
+sharing a corresponding one of said plurality of input
+and data stack structures such that outputs from said
+corresponding one of said plurality of input and data
+stack structures are provided to each of said plurality of
+processors Within one of said plurality of clusters of
+emulation processors and outputs from each of said
+plurality of emulation processors Within said one of
+said plurality of clusters of emulation processors are
+
+input to said corresponding one of said plurality of
+input and data stack structures.
+*
+
+*
+
+*
+
+*
+
+*
+
+

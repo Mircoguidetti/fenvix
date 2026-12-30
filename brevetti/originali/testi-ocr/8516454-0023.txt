@@ -1,0 +1,157 @@
+US 8,516,454 B2
+
+19
+
+ously-placed warps and SYNCs beyond a certain column are
+pushed to the right. This push may trigger a chain of subse-
+quent push-right operations of other warps and/or SYNCs.
+When computing the allocation cost ofa certain warp position
+(at step 214 above), the cost is usually increased only in
+response to push-right operations that increase the overall
+SID execution time L. Push-right operations that do not
+change L typically do not incur allocation cost.
+
+In many situations, the compiler encounters several
+options for placing a given PE. In some cases, it may not be
+globally optimal to place a given PE in the lowest-cost posi-
+tion (at step 218 above) because this placement may cause
+considerable penalties in future PE placements. Therefore,
+the compiler may improve the PE allocation process by con-
+sidering two or more alternative SIDs in parallel, and carry
+out two or more respective alternative allocation processes in
+these SIDs. Various search methods, such as “A-star”
+schemes or even genetic search algorithms, may be used to
+converge to the globally best SID.
+
+Memory Management for Efficient Sid Operation
+
+As can be appreciated, executing a SID on GPU 32 often
+involves large numbers of memory access operations. In the
+GPU, data can be stored in device memory 56 or in shared
+memory 52. Device memory 56 typically offers large storage
+space (e.g., several Gigabytes), but access to this memory is
+costly in terms of latency. Typically, multiprocessors 40
+access device memory 56 at a large granularity (e.g., 512 bits
+at a time). Thus, the cost of reading or writing a single bit to
+device memory 56 is similar to the cost of reading or writing
+512 bits. Read and write commands to device memory 56 are
+typically aligned to these large-granularity addresses. On the
+other hand, shared memory 52 in each multiprocessor can be
+accessed by processors 44 of that multiprocessor at a rela-
+tively fast access time, in small granularity and without align-
+ment. The size of shared memory 52, however, is consider-
+ably smaller than that of the device memory (e.g., on the order
+of Kilobytes as opposed to Gigabytes).
+
+In some embodiments of the present invention, the PEG
+sequences in the SID use shared memories 52 as cache memo-
+ries, in order to access device memory 56 efficiently and
+minimize the associated latency penalties. In the description
+that follows, the terms “shared memory” and “cache” are
+sometimes used interchangeably.
+
+It is important to note that the caching and memory man-
+agement schemes described herein are fully-determined dur-
+ing compilation, and remain deterministic throughout SID
+execution. This feature is in contrast to some known caching
+schemes, whose operation may vary according to data at
+runtime and are therefore statistical in nature. In the tech-
+niques described herein, the pattern and timing at which data
+is requested and produced by the different PEG sequences is
+known a-priori during compilation. The compiler may exploit
+this knowledge and decide on certain optimal memory man-
+agement means (e.g., caching in or out of a certain variable at
+a certain time, or consolidating multiple read requests into a
+single read operation) that access device memory 56 effi-
+ciently. These means will be carried out deterministically by
+the GPU at runtime.
+
+FIG. 9 is a diagram that schematically illustrates a cache
+management scheme, in accordance with an embodiment of
+the present invention. FIG. 9 refers to a specific PEG execu-
+tion sequence, which comprises nine PEGs denoted P1... P9.
+The PEGs use as input six variables denoted A... F, with each
+PEG using a certain subset of these variables. In the present
+example, shared memory 52 can hold a maximum of three
+
+20
+
+45
+
+60
+
+20
+
+variables at any given time. The compiler defines a determin-
+istic caching pattern, which specifies when certain variables
+are to be fetched from device memory 56 into shared memory
+52 and when certain variables are to be discarded, so as to
+optimize the use of the limited-size shared memory and mini-
+mize the number of read operations from the device memory.
+
+A region 250 at the top of the figure shows the variables
+used as input by each PEG. For example, PEG P1 uses vari-
+ables A and B as input, PEG P2 uses variables B and C, PEG
+P3 uses only variable A, and so on. An up-pointing arrow
+denotes a variable that is fetched from device memory 56 to
+shared memory 52 for use as input by the corresponding PEG.
+A down-pointing arrow denotes a variable that is discarded
+from the shared memory following execution of a PEG, in
+order to free space for a variable needed in the next PEG. A
+variable marked with a bold frame denotes a cache hit, i.e., a
+variable that is already present in the cache and need not be
+fetched from the device memory. For example, in preparation
+for executing PEG P2 it is not necessary to fetch variable B
+from the device memory, since it is already present in the
+shared memory from the previous PEG.
+
+A region 254 at the bottom of the figure shows the content
+of shared memory 52 at the beginning of each PEG. For
+example, at the beginning of PEG P1 the shared memory
+holds variables A and B. Variable C is fetched at the beginning
+of PEG P2, and the shared memory thus holds variables A, B
+and C. The cache does not change during PEG P3. PEG P4,
+however, needs variable D as input. Therefore, variable A is
+discarded at the end of PEG P3 and variable D is fetched at the
+beginning of PEG P4. The process continues throughout the
+PEG sequence execution.
+
+For each variable that is present in the shared memory at a
+given time, the compiler records the identity of the next PEG
+in the sequence that will request this variable as input. The
+compiler typically determines these PEG identities by scan-
+ning the PEG sequence according to the execution order. The
+recorded PEG identities are shown in region 254 at the bottom
+ofthe figure. For example, when variables A and B are fetched
+at the beginning of PEG P1, the compiler notes that variable
+Awill be requested next by PEG P3, and that variable B will
+be requested next by PEG P2. As another example, at the
+beginning of PEG P3, the compiler notes that variable A will
+be requested next by PEG PS, and variables B and C will both
+be requested next by PEG P4. A symbol © indicates a variable
+that will not be requested by any of the subsequent PEGs in
+the sequence.
+
+Using these records, the compiler decides which variable is
+o be discarded when space is to be freed in the shared
+memory. When a variable needs to be discarded, the compiler
+typically selects to discard the variable which will be
+requested by a PEG that is furthest away in the sequence, i.e.,
+has a largest distance from the current PEG. Consider, for
+example, the situation at the end of PEG P3. At this point in
+time, the shared memory holds variables A, B and C. One of
+these variables needs to be flushed out in order to enable
+fetching of variable D for PEG P4. Since variable A will be
+requested by PEG 5 and variables B and C will be requested
+earlier by PEG P4, variable A is discarded.
+
+The example of FIG. 9 refers to a specific sequence, spe-
+cific variables and a specitic cache size. Generally, however,
+this cache management scheme can be used with any other
+suitable PEG sequence, set of variables and cache size. In
+alternative embodiments, the compiler may design the cach-
+ing-in and caching-out of variables in shared memory 52
+using any other suitable criterion. The multiprocessor 40 that
+is assigned by the GPU to execute a given PEG sequence
+fetches variables from device memory 56 to shared memory
+

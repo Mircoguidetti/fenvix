@@ -1,0 +1,69 @@
+5012
+
+Fabric_cin
+
+LCB cin
+
+LCB_compare
+
+(Gitk, Pik) (Gm:j, Pm:j)
+NS > wa 5040
+va , /
+
+‘\(Gij, Pij) \
+‘\
+XN
+
+ared
+ared
+
+huo0d Fs]
+
+—_——
+
+od SW
+
+VALVANU ANY,
+VUOUY
+
+MSB 4 bit
+
+Figure 50
+
+ee ee
+
+--------£
+
+5050 a  MSB_cor
+
+Kmux -
+Compare Out
+
+5030
+
+Bussed Kmux - Sum Out <0:3>
+
+3055
+
+Kmux -
+Carry Out
+5035
+
+Compare out
+
+i
+1 ot
+= i
+5050 4
+1d
+i
+
+Carry out
+
+U.S. Patent
+
+Jan. 27, 2015
+
+Sheet 50 of 70
+
+US 8,941,409 B2

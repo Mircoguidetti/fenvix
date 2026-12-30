@@ -1,0 +1,161 @@
+US 11,003,471 B2
+
+9
+
+-continued
+
+ABI function
+
+display(s as String)
+forward(c as Engine)
+open_loop(steps as Int)
+end__step( )
+
+finish( )
+
+end( )
+
+The function ‘there_are_updates( )’ queries a module and
+returns a Boolean to indicate whether or not there are any
+updates. The function ‘evaluate( )’ requests that the module
+empty its queue of evaluation events by processing such
+events. Processing such events involves reading and writing
+values to and from the data plane. The function ‘update( )’
+requests that the module empty its queue of update events by
+processing such events. The function ‘read(e as Event)’
+requests that the module become informed of an event, e.
+The function ‘write(e as Event)’ requests that module output
+an event, e. The function ‘io(e as Event)’ requests that the
+module perform an io operation event, e, such as changing
+an I/O resource or illuminating an LED. The function
+“get_state( )’ is a message that runtime system 1102 sends to
+a software engine or hardware in the process of in-lining or
+fusing as further described in regard to FIGS. 14 and 15. The
+message requests of the engine executing the module that all
+values of the internal state (i.e., the state of all of the stateful
+objects) be returned by the function whose return type is
+State. The function ‘set_state(s as State)’ is a message that
+runtime system 1102 sends to an engine which just had one
+more modules inlined into it. The message requests that
+values of the internal state, the variable s having type State,
+of the module be loaded. The function ‘display(s as String)’,
+which is a directive to the runtime system 1102, requests that
+runtime system 1102 display the variable s of type String on
+the user output interface, such as user terminal 416. The
+directive can be included in the module code and causes,
+when encountered, a software or hardware engine to yield to
+the runtime system 1102 to have the directive executed by
+runtime system 1102. Other functions, such as ‘monitor(x)’,
+which is also a directive to the runtime system 1102 and
+produces a print statement whenever the value of x changes,
+can be included. The function ‘forward(c as Engine)’ is a
+request by a module that the specified engine, c, handle the
+request. The function ‘open_loop(steps as Int)’ requests that
+an engine iterate for a requested integer number of steps of
+the scheduler. The requested number of steps determines
+how long the engine runs on its own without communication
+with other engines via the runtime system, thus reducing
+expensive communication with other engines. An engine
+may end its iterations before the requested number of steps
+if an intervention of the runtime system is needed, say to
+carry out a ‘display(s)’ function. The ‘end_step()’ is invoked
+by the runtime system for every engine at the end of each
+iteration of the scheduler, thus notifying each engine that a
+scheduler step has ended. The ‘finish( )’ function is a
+message invoked by an engine. The message tells the
+runtime system to request that all of the engines stop
+running. In response, the runtime system sends (i.e.,
+invokes) an ‘end( )’ function to every engine to carry out the
+request.
+
+Runtime system 1102 architecture is also coupled to an
+SoC device 1132 containing a reprogrammable fabric 1134.
+SoC device 1132, in one embodiment, is an Intel Cyclone V
+ARM system with a reprogrammable fabric 1134 of 110K
+logic elements and a 50 MHz clock.
+
+wn
+
+w
+oy
+
+we
+an
+
+40
+
+45
+
+10
+
+FIG. 11B depicts the details of code for a software engine
+and a hardware engine. In the example depicted, a compo-
+nent Main( ) 1152 for a software engine references module
+A() 1154. Intermediate representation code for a software
+engine instantiates module A( ) 1154 into the code for Main
+() 1152 to create code 1156 and adds automatically gener-
+ated code supporting the ABI interactions with the runtime
+system to the code 1156. Intermediate representation code
+for a hardware engine includes the original code 1166 for the
+component, a number of auxiliary variables 1162, an ABI
+1168, an advanced extensible interface (AX) interface 1160
+and a mapping 1164 of auxiliary variables 1162 to variables
+in other sections of the intermediate representation code for
+the hardware engine. AXI interface 1168 consists of a
+number of different memory-mapped IO channels for send-
+ing data to and receiving data from other components.
+
+FIG. 12A depicts a flowchart of the operations of a
+scheduler in the runtime system in which each module has
+both an evaluation queue and an update queue. In procedure
+1200, runtime system 1102 executes step 1202 to determine
+whether any module has any events in its evaluation queue
+or any events in its update queue. If any module has an
+event, then, in step 1205, runtime system 1102 determines if
+the event is in the update queue. If so, then runtime system
+1102 calls a drain function DRAINGn, update events) in step
+1206, where the drain function performs an update for
+module m as detailed in regard to FIG. 13. If, as determined
+in step 1205, the event is not in the update queue, then the
+event is in the evaluation queue and runtime system 1102
+calls DRAIN(m, evaluation events) in step 1212 for module
+m as detailed in FIG. 13. If any module has any events still
+present in either its update or evaluate queue, as determined
+in step 1202, then runtime system 1102 repeats the drain
+function until no module has any update or evaluation events
+remaining. When this condition occurs (i.e., no branch in
+step 1202), then runtime system 1102 executes any pending
+user interactions in step 1214 and advances to the next time
+step in step 1216.
+
+FIG. 12B depicts a flowchart 1200 of the operations
+performed by the drain function DRAIN(a, events) used in
+FIG. 12. Runtime system 1102 executes drain function to
+first determine according to step 1252 whether any events
+are present in the update queue or the evaluation queue of
+the module. If so, and events are present in the update queue
+(i.e., T, the type of event is an update) as determined in step
+1254, then runtime system 1102 causes, via the update
+function in the ABI, an update of the affected object, such as
+a register or other stateful object, in step 1256 and in step
+1258 adds any needed evaluation events and update events
+to the queues of any affected modules, as an update in one
+module can require an update in other modules. If any events
+are present in the evaluate queue (i.e., T, the type of event is
+an evaluate) of the module as determined in step 1254, then
+runtime system 1102 causes, via the evaluate function in the
+ABI, the evaluation of combinational logic, in step 1260 and
+step 1262 adds any resulting update events and evaluation
+events to the queues of any affected modules. The drain
+function returns when no event is present, as determined in
+step 1252.
+
+Executing with a queue for each module minimizes the
+amount of communication that occurs across the data/
+control plane and maximizes the amount of parallelism
+which is exposed between modules.
+
+FIG. 12C depicts the virtual clock in relation to clocks for
+the software engine and the hardware engine. A tick of the
+virtual clock 1290 is defined as two iterations of scheduler
+1136 in the runtime system 1102, and thus two transitions of

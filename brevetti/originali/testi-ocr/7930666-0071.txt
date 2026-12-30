@@ -1,0 +1,157 @@
+US 7,930,666 B1
+
+17
+
+multiple other sets of tiles 2830 and 2840. In some embodi-
+ments, multiple NNOCs fan out from a single output to inputs
+on several other tiles. In some embodiments, multiple
+NNOCs come from multiple outputs on a single tile and
+terminate on inputs of multiple tiles.
+
+Some embodiments use multiple sets of parallel NNOCs
+that go from one or more output loci on a set of tiles to more
+than one input loci on another tile. FIG. 29 illustrates multiple
+sets of parallel NNOCs 2911, 2912, and 2913 going from one
+output loci 2910 of a set of tiles to multiple input loci 2930,
+2940, and 2950 of another set of tiles. This figure demon-
+strates that direct connections can start from RMUXs, suchas
+RMUXs 2970 rather than simply being limited to starting
+from LUTs 850. The figure also demonstrates that direct
+connections can terminate at inputs to RMUXs, such as
+RMUXs 2980 and 2990. Taken together, these features allow
+data to enter and leave a tile using only RMUXs, without
+passing through the LUT at all, as will be further illustrated in
+FIG. 44, below.
+
+FIG. 30 shows multiple sets of parallel NNOCs 3011,
+3012, and 3013 going from multiple output loci 2910, 3020,
+and 3030 ofa set of tiles to multiple input loci 3040, 3050, and
+3060 of another set of tiles. It will be clear to one of ordinary
+skill in the art that multiple NNOCs from one tile to another
+can be present in the same embodiment as other direct con-
+nections to or from the same tiles, whether NNOCs or other
+types of connections.
+
+H. Parallel Intra-Tile Connections
+
+Some embodiments include intra-tile connections, for
+example, a connection from the output ofan RMUX to one of
+the inputs of an IMUX in the same tile or to another RMUX
+in the same tile. Such parallel intra-tile connections are illus-
+trated in FIG. 31. In this figure, parallel connections 3115
+connect RMUXs 3120 to inputs of IMUXs 3130. Parallel
+connections 3145 connect RMUXs 3150 to inputs of IMUXs
+3160. In some embodiments, where multiple parallel NNOCs
+from other chips provide inputs to RMUXs 3120 or 3150,
+parallel connections 3115 and 3145 (respectively) may pro-
+vide a step of the data path on its way from one set of tiles to
+another.
+
+I. Four-Input Multiplexer
+
+Some embodiments include tiles that can be configured in
+the user design as four input multiplexers. An example of such
+embodiments is illustrated in FIG. 32. FIG. 32 illustrates part
+of a tile; the illustrated part includes a LUT 805 and three
+IMUXs 3210, 3220 and 3230. The IMUXs 3210, 3220 and
+3230 each have eight inputs. IMUXs 3210, 3220, and 3230
+each require three selection bits, 3211-3213, 3221-3223, and
+3231-3233 (respectively) to select which of the eight inputs
+will be active. Selection bits 3211, 3212, 3221, 3222, and
+3231-3233 for IMUXs 3210, 3220 and 3230 are provided by
+configuration data. Selection bits 3213 and 3223 are provided
+by user signals.
+
+The two selection bits 3211-3212 provided by the configu-
+ration data for IMUX 3210 narrow down the set of potential
+active inputs of that IMUX from eight inputs to two inputs.
+The third selection bit 3213 is provided by a user signal. This
+selection bit 3213 determines which of the two remaining
+inputs is the active one. From the perspective of the user, the
+eight-input IMUX 3210 acts as a two-input multiplexer con-
+trolled by the user signal. IMUX 3220 and its inputs are set up
+in a similar fashion.
+
+The three selection bits for IMUX 3230 select one input.
+The bit coming in on that selected input is provided by a user
+signal, effectively turning IMUX 3230 into a pass-through for
+a bit provided by the user signal. The effective components
+defined by this configuration are illustrated in FIG. 33.
+
+40
+
+18
+
+In FIG. 33 the IMUX 3210 operates as a two-input multi-
+plexer, with selection bit 3213 selecting between inputs 3314
+and 3315. Similarly, IMUX 3220 operates as a two-input
+multiplexer, with selection bit 3223 selecting between inputs
+3324 and 3325. The input 3335, which was selected by selec-
+tion inputs 3231-3233 is passed through directly to the LUT
+805.
+
+The LUT 805 can also be configured as a two-input mul-
+tiplexer. FIG. 34 illustrates a conceptual diagram of the circuit
+when the LUT 805 is configured as a two-input multiplexer,
+with the third input 3335 acting as the selection bit. The LUT
+805 remains physically a LUT but acts as a two input multi-
+plexer. The values for the table of the LUT 805 necessary to
+configure the LUT 805 as a two-input multiplexer will be
+obvious to one of ordinary skill in the art. In FIG. 34, two
+IMUXs 3210 and 3220 are set up as two-input multiplexers
+and the outputs of the multiplexers are fed into the inputs
+3406 and 3407 of LUT 805 configured as a two-input multi-
+plexer 805. In that configuration, the tile will act as a four-
+input multiplexer. User signals on selection inputs 3213 and
+3223 select among the four inputs 3314, 3315, 3324, 3325
+and another user signal on selection input 3335 selects
+between inputs 3406 and 3407, and passes the result to the
+output 3450. Note that in some embodiments, the user signals
+on selection inputs 3213 and 3223 may come from a single
+source (or a have a single value), and the user signal on
+selection input 3335 may come from a second source. In other
+embodiments, the selection bits on selection inputs 3213,
+3223, and 3335 may come from separate sources.
+
+For example, a selection bit with a value “0” sent to IMUXs
+3210 and 3220 activates input 3314 of IMUX 3210 and input
+3324 of IMUX 3220. A second selection bit with a value of
+“0” is sent to look-up table 805, activating input 3406. The net
+result of these two selection bits is that data coming in to input
+3314 is passed through to output 3450.
+
+J. Barrel Shifting
+
+One application of parallel NNOCs allows a section of a
+configurable IC to be configured as a barrel shifter. A barrel
+shifter is a device that can shift a data word by some number
+of bits. Some barrel shifters allow shifts of amounts ranging
+from zero to one less than the length of the word. For example,
+a four-bit barrel shifter can take as its input a four-bit word,
+“ABCD” (each letter representing one bit) and shift it to the
+left by zero, one, two, or three positions, resulting in (respec-
+tively) “ABCD”, “BCDO”, “CD00”, or “D000”. A four-bit
+barrel shifter that shifts bits to the right by zero, one, two, or
+three positions would result in (respectively) “ABCD”,
+“QABC”, “OOAB”, or “OOOA”. In each case, bits that are
+shifted outside the range of the word (left of the leftmost, or
+right of the rightmost) are lost. In the preceding example,
+positions that don’t have a corresponding bit before the shift
+are filled in with zeros, however It will be clear to one of
+ordinary skill in the art that those bits could be filled in with
+ones, or with random bits, or with the bits they started with, or
+with inversions of the bits they started with, or by any other
+method of determining which values to fill the vacated posi-
+tions.
+
+1. 4-Bit Barrel Shifter
+
+Barrel shifters are known to those skilled in the art, though
+applying NNOCs ina configurable IC to create a barrel shifter
+is not. Some embodiments create a barrel shifter with NNOCs
+and multiplexers such as the four input multiplexer described
+above. FIG. 35 illustrates the implementation of a four-bit
+barrel shifter by use of four-input multiplexers, NNOC con-
+nections, and non-NNOC connections. Tiles 3500-3503 act
+as four-input multiplexers. Connections 3510a, 3511a,
+3512a, and 3513a each connect an output on one tile to an

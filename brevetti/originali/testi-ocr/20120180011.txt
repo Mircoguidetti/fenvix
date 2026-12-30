@@ -1,0 +1,2022 @@
+US 20120180011A1
+
+(19) United States
+(12) Patent Application Publication (10) Pub. No.: US 2012/0180011 A1
+(43) Pub. Date:
+
+Gupta et al.
+(54)
+(76)
+
+REGISTER TRANSFER LEVEL DESIGN
+COMPILATION ADVISOR
+
+Sanjay Gupta, Noida (IN);
+
+Inventors:
+
+Charles W. Selvidge, Wellesley,
+MA (U S); Praveen Shukla,
+Allahabad (IN)
+
+(21) Appl. No.:
+
+13/017,929
+
+Filed:
+
+Jan. 31, 2011
+
+(22)
+
+(57)
+ABSTRACT
+Techniques and tool for selecting compilation parameter val
+ues for compiling a ?rst description of a circuit design, such
+as a register transfer language description, into a second
+description of the design, such as a model description for
+implementation With an emulator are provided. According to
+rates” a ?rst description of a circuit design into a third descrip
+tion for a circuit design. Typically, the third description or
+“elaboration” Will cross one or more hierarchical boundaries
+
+represented in the ?rst description of the design, so that the
+elaboration Will represent at least a portion of tWo or more
+
+hierarchical modules in the ?rst description design according
+
+Provisional application No. 61/431,426, ?led on Jan.
+
+to a non-hierarchical or “?at” manner. Also, With some imple
+
+10, 2011.
+
+mentations of the invention, the elaboration may include only
+a simple representation of the corresponding portion of the
+circuit design. For example, if the ?rst description Will be
+Publication Classi?cation
+
+(51)
+
+us. c1. ...................................................... .. 716/103
+
+various examples of the invention, a compilation tool “elabo
+
+Related US. Application Data
+
+(60)
+
+(52)
+
+Jul. 12, 2012
+
+Int. Cl.
+
+G06F 9/455
+
+(2006.01)
+
+implemented on an emulator, then the elaboration may
+
+describe the primitive components that Will be used for the
+emulation model, along With the interconnections between
+
+the primitive components.
+
+609: THE RTL COMPILATION
+VARIABLE SELECTION UNIT
+RECOMMENDS COMPILATION
+PARAMETER VALUES FOR EACH
+DESIGN PORTION
+
+611: RTL COMPILATION ADVISOR
+TOOL PROVIDES THE
+RECOMMENDED COMPILATION
+PARAMETER VALUES TO THE RTL
+COMPILATION UNIT
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 1 0f 8
+
+US 2012/0180011 A1
+
+xh:
+
+EOwm MOwmE
+P:.523
+
+F:.2 3
+
+MOw NE ZOwmE
+I;.523
+
+_\
+F
+P
+
+Patent Application Publication
+
+I.
+
+_
+
+I
+I
+I
+I
+|
+
+:
+l
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+Jul. 12, 2012 Sheet 2 0f 8
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+_
+
+US 2012/0180011 A1
+
+_
+
+_
+
+_
+
+_
+
+_
+
+PROCESSOR CORE 201
+
+PROCESSOR CORE 201
+
+l
+l
+l
+l
+:
+
+COMPUTING ENGINE
+
+COMPUTING ENGINE
+
+|
+
+203
+
+203
+
+|
+
+PROCESSOR UNIT 109
+
+:
+:
+I
+I
+I
+I
+I
+I
+
+__
+
+|
+
+|l
+MEMORY CACHE 205
+
+I
+
+MEMORY CACHE 205
+
+INTERCONNECT 207
+
+l
+l
+l
+l
+l
+l
+l
+
+:
+
+:
+
+|
+
+I
+I
+I
+
+l
+l
+l
+
+|
+
+INPUT/OUTPUT
+
+INTERFACE 209
+
+MEMORY CONTROLLER 210
+
+l
+
+I
+
+:
+
+|
+
+I
+I
+
+l
+I
+
+I
+
+TO SYSTEM
+MEMORY 107
+
+To BUS 113
+
+l
+|
+
+:
+
+|
+
+I
+I
+I
+
+l
+l
+l
+
+L
+
+_'
+
+FIG. 2
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 3 0f 8
+
+US 2012/0180011 A1
+
+RTL DESIGN
+DATA 311
+
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+
+RTL COMPILATION
+
+UNIT 303
+
+I
+
+I
+EMULATION COMPILATION
+
+|
+|
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+:
+
+l
+
+RTL COMPILATION ADVISOR
+
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+l
+
+UNIT 309
+
+|_____
+
+______________________ __I
+
+‘
+
+UNIT 305
+
+I
+CHIP COMPILATION
+UNIT 307
+
+I
+I
+I
+I
+
+I
+
+I
+I
+
+I
+|
+
+I
+I
+
+Y
+301
+
+STRUCTURAL
+DESCRIPTION 313
+
+FIG. 3
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 4 0f 8
+
+US 2012/0180011 A1
+
+401: THE RTL
+
+COMPILATION UNIT
+RECEIVES RTL DESIGN DATA
+
+403: THE RTL COMPILATION UNIT
+COMPILES THE RTL DESIGN DATA
+INTO MODEL DESIGN DATA
+
+405: THE EMULATION COMPILATION
+UNIT FURTHER COMPILES THE
+HIERARCHICAL MODEL DESIGN
+DATA FOR USE BY AN EMULATOR
+
+407: THE RTL COMPILATION
+ADVISOR UNIT GENERATES A SET
+OF RECOMMENDED COMPILATION
+VARIABLES
+
+FIG. 4A
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 5 0f 8
+
+NO
+
+US 2012/0180011 A1
+
+409:
+DETERMINE IF RTL
+COMPILATION IS
+COMPLETED
+
+OPERATION 4112 THE CHIP
+COMPILATION UNIT PROGRAMS
+THE VARIOUS PROGRAMMABLE
+CIRCUIT DEVICES AVAILABLE IN
+THE EMULATION DEVICE
+
+FIG. 4B
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 6 0f 8
+
+US 2012/0180011 A1
+
+ELABORATION
+UNIT 503
+
+ELABORATED
+DATA ANALYSIS
+UN IT 505
+
+r
+
+ANALYSIS
+CRITERIA
+LIBRARY 507
+
+|
+
+|
+
+I DESIGN DATA :
+01 O A
+
+r_ £
+
+' PARTITIONING |
+UNIT 509
+'
+|
+|
+|
+F
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+l
+
+RTL
+COMPILATION
+VARIABLE
+SELECTION UNIT
+511
+
+COMPILATION
+VARIABLE
+LIBRARY 513
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 7 0f 8
+
+601: THE RTL COMPILATION
+ADVISOR TOOL RECEIVES DESIGN
+DATA FOR THE DESIGN TO BE
+IMPLEMENTED
+
+603: THE ELABORATION UNIT
+CREATES AN ELABORATION OF AT
+LEAST A PORTION OF THE DESIGN
+
+605: THE ELABORATED DATA
+ANALYSIS UNIT ANALYZES THE
+ELABORATION TO IDENTIFY
+IMPROVABLE PORTIONS OF THE
+COMPILED MODEL DESIGN
+
+607: THE DESIGN DATA
+PARTITIONING UNIT PARTITIONS
+THE ELABORATION
+
+FIG. 6A
+
+US 2012/0180011 A1
+
+Patent Application Publication
+
+Jul. 12, 2012 Sheet 8 0f 8
+
+US 2012/0180011 A1
+
+609: THE RTL COMPILATION
+VARIABLE SELECTION UNIT
+RECOMMENDS COMPILATION
+PARAMETER VALUES FOR EACH
+DESIGN PORTION
+
+611: RTL COMPILATION ADVISOR
+TOOL PROVIDES THE
+RECOMMENDED COMPILATION
+PARAMETER VALUES TO THE RTL
+COMPILATION UNIT
+
+FIG. 6B
+
+Jul. 12, 2012
+
+US 2012/0180011A1
+
+REGISTER TRANSFER LEVEL DESIGN
+COMPILATION ADVISOR
+RELATED APPLICATION
+
+[0001]
+
+The present application claims priority under 35
+
+USC §119(e) to US. Provisional Patent Application No.
+
+61/431,426, entitled “Register Transfer Level Design Com
+pilationAdvisor,” ?led on J an. 10, 201 1 and naming Selvidge
+et al. as inventors, Which application is incorporated entirely
+
+herein by reference.
+FIELD OF THE INVENTION
+
+[0002] The present invention is directed to the compilation
+of circuit desi gns containing circuit elements With a high level
+
+of abstraction into circuit designs containing circuit elements
+
+Which may use conventional ?eld-programmable gate array
+circuits, emulate the functionality of a circuit design using a
+combination of state elements, memories and lookup tables.
+Of course, other types of emulators may provide additional or
+
+alternate primitive components. For example, alternatively,
+an emulator may function by using combinatorial elements
+computing a selectable function over a ?xed number of
+
+inputs.
+[0006] Accordingly, before the functionality of a circuit
+design can be veri?ed With an emulator, the description of the
+circuit design must be converted or “compiled” into a model
+of the design that can be implemented using the available
+primitive components. For example, a VHDL or Verilog
+description of a circuit design may be converted into a model
+made up of a combination of state elements, memories,
+
+lookup tables, or other primitive elements, Which Will imple
+ment the functionality de?ned in the design description. A
+
+With a loWer level of abstraction. Various implementations of
+the invention may be particularly useful for compiling a cir
+
+variety of compilation algorithms are knoWn and can be
+
+cuit design de?ned using a register transfer level language
+into a circuit design containing primitive circuit elements for
+
+employed to compile HDL circuit design descriptions into the
+assortment of primitive components provided by different
+
+implementation in an emulator.
+
+emulators.
+
+BACKGROUND OF THE INVENTION
+
+[0007] Different compilation algorithms may generate dif
+
+[0003] Electronic circuits, such as integrated circuits, are
+used in a variety of products, from automobiles to micro
+
+ferent models With different characteristics, hoWever. For
+example, applying a ?rst algorithm to a portion of a circuit
+design may produce a model With a relatively small number
+
+Waves to personal computers. Designing and fabricating
+
+of primitive components. Applying another algorithm to the
+
+these circuit devices typically involves many steps, knoWn as
+a “design How.” The particular steps of a design How often are
+
+same circuit portion may then alternately produce a different
+model With a larger number of primitive components, but
+having a smaller operational delay (e.g., a model that more
+quickly converts an input value to the appropriate output
+
+dependent upon the type of integrated circuit being designed,
+its complexity, the design team, and the integrated circuit
+fabricator or foundry that Will manufacture the circuit. Typi
+cally, softWare and hardWare “tools” Will verify a design at
+
+value). Moreover, various design improvement techniques
+can be employed to modify a model in order to enhance
+
+various stages of the design How by running softWare simu
+
+desirable characteristics. For example, retiming techniques
+
+lators and/ or hardWare emulators, and errors in the design are
+corrected.
+[0004] Several steps are common to most design ?oWs.
+
+may be used to alter a model so as to improve its operational
+
+Typically, the speci?cation for the neW circuit initially is
+described at a very abstract level as a logical design. An
+
+example of this type of abstract description is a register trans
+fer level (RTL) description of the circuit. With this type of
+description, the circuit is de?ned in terms of both the
+
+exchange of signals betWeen hardWare registers and the logi
+cal operations that are performed on those signals. A register
+
+transfer level design typically employs a HardWare Design
+Language (HDL), such as the Very high speed integrated
+circuit HardWare Design Language (VHDL) or the Verilog
+language. The logic of the circuit is then analyZed, to con?rm
+that the logic incorporated into the design Will accurately
+perform the functions desired for the circuit. This analysis is
+sometimes referred to as “functional veri?cation.”
+
+[0005]
+
+In some instances, the functionality of the circuit
+
+speed. The retiming technique may require adding primitive
+components to the design, hoWever, increasing its siZe. Still
+further, even a single compilation algorithm or design
+improvement technique may provide different model results
+depending upon the amount of processing effort applied. For
+example, applying a feW iterations of a compilation algorithm
+to a circuit design may produce a model With a relatively
+
+small operational delay. Applying several more iterations of
+the same compilation algorithm might then produce a model
+With an even smaller operational delay.
+
+[0008] The various compilation algorithms used to compile
+a given circuit design region into a model, design improve
+ment techniques and corresponding processing efforts for
+applying those algorithms and techniques to a design, as Well
+as other compilation variables and options are often referred
+to as “compilation parameters” or “compilation parameter
+values.” While a designer has a variety of compilation param
+
+design Will veri?ed by simulating the operation of the design
+
+eter values that can be used to obtain models With desired
+
+using softWare. Some designs may be too large or complex to
+
+characteristics, in practice it is dif?cult for a designer to select
+an optimal combination of these compilation parameter val
+ues. Additionally, a designer typically Will not employ a
+
+e?iciently simulate using softWare, hoWever. Instead, the
+functionality of the circuit design Will veri?ed by emulating
+the circuit design using a hardWare emulator. Examples of
+hardWare emulators include, for example, the VELOCE fam
+ily of emulators available from Mentor Graphics Corporation
+of Wilsonville, Oreg., the ZEBU family of emulators avail
+able from EVE SA of Palaiseau, France, and the PALLA
+DIUM family of emulators available from Cadence Design
+Systems of San Jose, Calif. An emulator typically Will pro
+vide a set of primitive components for emulating the opera
+tion of a circuit design. For example, emulators, some of
+
+single combination of compilation parameter values. For
+example, some portions of a circuit design may have critical
+timing requirements, such that the emulation may not operate
+e?iciently, or even operate correctly, if the corresponding
+model does not operate at a suf?ciently fast speed. Other
+
+portions of the design Will not have signi?cant critical timing
+requirements, hoWever. Instead, it may be more important to
+minimiZe the siZe of the model corresponding to these other
+circuit portions so that, e. g., the entire model can be emulated
+
+Jul. 12, 2012
+
+US 2012/0180011A1
+
+The compilation parameter values selected by the compila
+
+by a selected portion of an emulator. It therefore is undesir
+able to use the same combination of compilation parameter
+
+tion advisor can then be used for future compilations of the
+
+values to compile different circuit design portions With vary
+
+?rst description of the design.
+
+ing degrees of timing and siZe sensitivity.
+
+[0012]
+
+[0009] To add to the complexity of compiling an RTL
+description of a circuit design into an emulator’s primitive
+components, the design typically Will be organiZed in a hier
+archical structure. For example, a design may be made up of
+“modules,” With each module itself containing a description
+
+pilation advisor analyZes the elaboration to identify critical
+capacity regions, along With the instances of hierarchical
+modules in the ?rst description that encompass those regions.
+
+In some implementations of the invention, the com
+
+Subsequently, the compilation advisor may select one or
+more compilation parameter values that may be used to
+
+of one or more RTL circuit devices, a reference to one or more
+
+improve the capacity requirements of those instances of the
+
+loWer-level modules, or some combination of both. A module
+
+hierarchical modules in a later compilation process for gen
+
+may describe the logic of a frequently-used circuit structure,
+
+erating the second description. For example, the compilation
+
+such as a memory unit. With this arrangement, each occur
+
+advisor, according to various implementations, may select to
+map portions of the ?rst description in the analyZed hierar
+
+rence of the memory unit Will be represented in the design by
+a reference to the module, rather than With a detailed descrip
+
+chical module into dedicated memory logic elements inside
+
+tion of the circuit logic making up the memory unit. Typically,
+a speci?c combination of compilation parameter values Will
+
+the emulator, as opposed to mapping them to a look up table
+
+be used to compile a single module into a model, and the
+compiled model then Will be used for each instantiation of the
+modules in the design. Some instantiations of the modules
+
+and sequential logic elements Within the emulator. With fur
+ther implementations, the compilation advisor may perform a
+mutual exclusivity analysis of various read and Write opera
+tions Within the ?rst description to determine Which portions
+
+description may represent timing-critical portions of the cir
+
+to map to dedicated memory logic elements. In still further
+
+cuit design, hoWever, While other instantiations of the module
+may represent siZe-critical portions of the circuit design. Fur
+
+implementations, the mutual exclusivity analysis may cros
+hierarchical boundaries Within the ?rst description.
+
+ther, a signi?cant feature of the circuit, such as a critical
+timing path, may cross a boundary of tWo or more modules,
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+making it dif?cult to apply a single desirable combination of
+compilation parameter values to that circuit feature.
+BRIEF SUMMARY OF THE INVENTION
+
+[0010]
+
+Aspects of the invention relate to the selection of
+
+compilation parameter values for compiling a ?rst descrip
+tion of a circuit design, such as a register transfer language
+description, into a second description of the design, such as a
+model description for implementation With an emulator.
+
+According to various examples of the invention, a compila
+tion tool “elaborates” a ?rst description of a circuit design into
+a third description for a circuit design. Typically, the third
+description or “elaboration” Will cross one or more hierarchi
+
+cal boundaries represented in the ?rst description of the
+design, so that the elaboration Will represent at least a portion
+of tWo or more hierarchical modules in the ?rst description
+design according to a non-hierarchical or “?at” manner. Also,
+
+With some implementations of the invention, the elaboration
+
+may include only a simple representation of the correspond
+ing portion of the circuit design. For example, if the ?rst
+description Will be implemented on an emulator, then the
+elaboration may describe the primitive components that Will
+be used for the emulation model, along With the interconnec
+
+tions betWeen the primitive components.
+[0011] With various implementations of the invention, a
+compilation advisor next analyZes the elaboration to identify
+compilation variable preferences appropriate for better com
+piling the ?rst description of the circuit design into the second
+description of the circuit design. For example, the elaboration
+may be analyZed to identify critical paths, along With the
+instances of hierarchical modules in the ?rst description
+through Which those paths travel. The compilation advisor
+
+[0013] FIGS. 1 and 2 illustrate an example of a computing
+environment that may be employed to implement various
+embodiments of the invention.
+[0014] FIG. 3 illustrates an example of a compilation sys
+tem that may be employed to compile a ?rst design descrip
+tion into a second design description according to various
+embodiments of the invention.
+[0015] FIGS. 4A and 4B illustrate a ?owchart shoWing the
+
+operation of a compilation system according to various
+embodiments of the invention.
+[0016] FIG. 5 illustrates an example of a compilation advi
+sor that may be implemented according to various embodi
+ments of the invention.
+[0017] FIGS. 6A and 6B illustrate a ?owchart shoWing the
+operation of a compilation advisor unit according to various
+embodiments of the invention.
+DETAILED DESCRIPTION OF THE INVENTION
+
+Example Operating Environment
+[0018] The execution of various electronic design automa
+tion processes according to embodiments of the invention
+
+may be implemented using computer-executable softWare
+instructions executed by one or more programmable comput
+
+ing devices. Because these embodiments of the invention may
+
+be implemented using softWare instructions, the components
+and operation of a generic programmable computer system
+on Which various embodiments of the invention may be
+
+employed Will ?rst be described. Further, because of the
+complexity of some electronic design automation processes
+and the large siZe of many circuit designs, various electronic
+
+may then select one or more compilation parameter values
+
+design automation tools are con?gured to operate on a com
+
+that can be used to improve the operational delay of those
+instances of the hierarchical modules in a subsequent compi
+lation process. For example, the compilation advisor accord
+ing to various implementations of the invention may select the
+use of a retiming technique to compile those instances of the
+
+puting system capable of simultaneously running multiple
+
+hierarchical modules in subsequent compilation processes.
+
+processing threads. The components and operation of a com
+puter netWork having a host or master computer and one or
+more remote or servant computers therefore Will be described
+
+With reference to FIG. 1. This operating environment is only
+one example of a suitable operating environment, hoWever,
+
+US 2012/0180011A1
+
+and is not intended to suggest any limitation as to the scope of
+use or functionality of the invention.
+
+[0019] In FIG. 1, the computer network 101 includes a
+master computer 103. In the illustrated example, the master
+computer 103 is a multi-processor computer that includes a
+plurality of input and output devices 105 and a memory 107.
+The input and output devices 105 may include any device for
+receiving input data from or providing output data to a user.
+
+The input devices may include, for example, a keyboard,
+microphone, scanner or pointing device for receiving input
+from a user. The output devices may then include a display
+
+Jul. 12, 2012
+
+softWare instructions and then performing the actions speci
+?ed in the fetched instructions. These actions may include, for
+
+example, adding, subtracting, multiplying, and comparing
+numbers, performing logical operations such as AND, OR,
+NOR and XOR, and retrieving data. Each computing engine
+203 may then use its corresponding memory cache 205 to
+quickly store and retrieve data and/or instructions for execu
+tion.
+[0024] Each processor core 201 is connected to an inter
+connect 207. The particular construction of the interconnect
+207 may vary depending upon the architecture of the proces
+
+monitor, speaker, printer or tactile feedback device. These
+
+sor unit 201. With some processor cores 201, such as the Cell
+
+devices and their connections are Well knoWn in the art, and
+thus Will not be discussed at length here.
+
+microprocessor created by Sony Corporation, Toshiba Cor
+
+[0020]
+
+poration and IBM Corporation, the interconnect 207 may be
+
+The memory 107 may similarly be implemented
+
+implemented as an interconnect bus. With other processor
+
+using any combination of computer readable media that can
+be accessed by the master computer 103. The computer read
+able media may include, for example, microcircuit memory
+devices such as read-Write memory (RAM), read-only
+
+units 201, hoWever, such as the OpteronTM and AthlonTM
+dual-core processors available from Advanced Micro
+Devices of Sunnyvale, Calif., the interconnect 207 may be
+
+memory (ROM), electronically erasable and programmable
+read-only memory (EEPROM) or ?ash memory microcircuit
+devices, CD-ROM disks, digital video disks (DVD), or other
+optical storage devices. The computer readable media may
+
+also include magnetic cassettes, magnetic tapes, magnetic
+disks or other magnetic storage devices, punched media,
+holographic storage devices, or any other medium that can be
+used to store desired information.
+
+implemented as a system request interface device. In any
+case, the processor cores 201 communicate through the inter
+connect 207 With an input/ output interface 209 and a memory
+
+controller 211. The input/output interface 209 provides a
+communication interface betWeen the processor unit 201 and
+the bus 115. Similarly, the memory controller 211 controls the
+exchange of information betWeen the processor unit 201 and
+the system memory 107. With some implementations of the
+invention, the processor units 201 may include additional
+components, such as a high-level cache memory accessible
+shared by the processor cores 201.
+[0025] While FIG. 2 shoWs one illustration of a processor
+
+[0021] As Will be discussed in detail beloW, the master
+computer 103 runs a software application for performing one
+or more operations according to various examples of the
+invention. Accordingly, the memory 107 stores softWare
+instructions 109A that, When executed, Will implement a
+softWare application for performing one or more operations.
+The memory 107 also stores data 109B to be used With the
+
+unit 201 that may be employed by some embodiments of the
+invention, it should be appreciated that this illustration is
+representative only, and is not intended to be limiting. For
+example, some embodiments of the invention may employ a
+
+softWare application. In the illustrated embodiment, the data
+
+master computer 103 With one or more Cell processors. The
+
+109B contains process data that the softWare application uses
+to perform the operations, at least some of Which may be
+
+Cell processor employs multiple input/output interfaces 209
+
+parallel.
+
+sor has nine different processor cores 201 of different types.
+More particularly, it has six or more synergistic processor
+elements (SPEs) and a poWer processor element (PPE). Each
+
+[0022]
+
+The master computer 103 also includes a plurality of
+
+processor units 111 and an interface device 113. The proces
+sor units 111 may be any type of processor device that can be
+
+and multiple memory controllers 211. Also, the Cell proces
+
+synergistic processor element has a vector-type computing
+engine 203 With 428x428 bit registers, four single-precision
+
+programmed to execute the softWare instructions 109A, but
+Will conventionally be a microprocessor device. For example,
+
+?oating point computational units, four integer computa
+
+one or more of the processor units 111 may be a commercially
+
+tional units, and a 556 KB local store memory that stores both
+instructions and data. The poWer processor element then con
+
+generic programmable microprocessor, such as Intel® Pen
+tium® or XeonTM microprocessors, Advanced Micro Devices
+AthlonTM microprocessors or Motorola 68K/Cold?re®
+microprocessors. Altemately or additionally, one or more of
+the processor units 111 may be a custom-manufactured pro
+cessor, such as a microprocessor designed to optimally per
+
+form speci?c types of mathematical operations. The interface
+device 113, the processor units 111, the memory 107 and the
+input/output devices 105 are connected together by a bus 115.
+[0023] With some implementations of the invention, the
+master computing device 103 may employ one or more pro
+cessing units 111 having more than one processor core.
+
+Accordingly, FIG. 2 illustrates an example of a multi-core
+processor unit 111 that may be employed With various
+embodiments of the invention. As seen in this ?gure, the
+processor unit 111 includes a plurality of processor cores 201.
+Each processor core 201 includes a computing engine 203
+and a memory cache 205. As knoWn to those of ordinary skill
+
+in the art, a computing engine contains logic devices for
+performing various computing functions, such as fetching
+
+trols that tasks performed by the synergistic processor ele
+ments. Because of its con?guration, the Cell processor can
+perform some mathematical operations, such as the calcula
+
+tion of fast Fourier transforms (FFTs), at substantially higher
+speeds than many conventional processors.
+[0026] It also should be appreciated that, With some imple
+mentations, a multi-core processor unit 111 can be used in
+
+lieu of multiple, separate processor units 111. For example,
+rather than employing six separate processor units 111, an
+alternate implementation of the invention may employ a
+single processor unit 111 having six cores, tWo multi-core
+processor units each having three cores, a multi-core proces
+sor unit 111 With four cores together With tWo separate single
+core processor units 111, etc.
+[0027] Returning noW to FIG. 1, the interface device 113
+alloWs the master computer 103 to communicate With the
+servant computers 117A, 117B, 117C . . . 117x through a
+
+communication interface. The communication interface may
+be any suitable type of interface including, for example, a
+
+Jul. 12, 2012
+
+US 2012/0180011A1
+
+conventional Wired network connection or an optically trans
+
+missive Wired network connection. The communication inter
+face may also be a Wireless connection, such as a Wireless
+
+optical connection, a radio frequency connection, an infrared
+connection, or even an acoustic connection. The interface
+
+device 113 translates data and control signals from the master
+computer 103 and each of the servant computers 117 into
+netWork messages according to one or more communication
+
+protocols, such as the transmission control protocol (TCP),
+the user datagram protocol (UDP), and the lntemet protocol
+(IP). These and other conventional communication protocols
+
+grammable read-only memory (EEPROM) or ?ash memory
+microcircuit devices, CD-ROM disks, digital video disks
+(DVD), or other optical storage devices. The computer read
+able media may also include magnetic cassettes, magnetic
+tapes, magnetic disks or other magnetic storage devices,
+punched media, holographic storage devices, or any other
+medium that can be used to store desired information.
+According to some implementations of the invention, one or
+more of the servant computers 117 may alternately or addi
+tionally be connected to one or more external data storage
+
+devices. Typically, these external data storage devices Will
+
+are Well knoWn in the art, and thus Will not be discussed here
+
+include data storage devices that also are connected to the
+
+in more detail.
+
+master computer 103, but they also may be different from any
+data storage devices accessible by the master computer 103.
+[0031] It also should be appreciated that the description of
+the computer netWork illustrated in FIG. 1 and FIG. 2 is
+provided as an example only, and it not intended to suggest
+
+[0028] Each servant computer 117 may include a memory
+119, a processor unit 121, an interface device 123, and,
+optionally, one more input/output devices 125 connected
+together by a system bus 127. As With the master computer
+
+103, the optional input/output devices 125 for the servant
+
+any limitation as to the scope of use or functionality of alter
+
+computers 117 may include any conventional input or output
+
+nate embodiments of the invention.
+
+devices, such as keyboards, pointing devices, microphones,
+display monitors, speakers, and printers. Similarly, the pro
+
+Hierarchical Organization of Data
+
+cessor units 121 may be any type of conventional or custom
+
+manufactured programmable processor device. For example,
+one or more of the processor units 121 may be commercially
+
+generic programmable microprocessors, such as lntel® Pen
+tium® or XeonTM microprocessors, Advanced Micro Devices
+AthlonTM microprocessors or Motorola 68K/Cold?re®
+microprocessors. Altemately, one or more of the processor
+units 121 may be custom-manufactured processors, such as
+
+microprocessors designed to optimally perform speci?c
+types of mathematical operations. Still further, one or more of
+the processor units 121 may have more than one core, as
+
+described With reference to FIG. 2 above. For example, With
+some implementations of the invention, one or more of the
+processor units 121 may be a Cell processor. The memory 119
+
+then may be implemented using any combination of the com
+puter readable media discussed above. Like the interface
+device 113, the interface devices 123 alloW the servant com
+puters 117 to communicate With the master computer 103
+
+[0032]
+
+The design of a neW integrated circuit may include
+
+the interconnection of millions of transistors, resistors,
+capacitors, or other electrical structures into logic circuits,
+memory circuits, programmable ?eld arrays, and other circuit
+devices. In order to alloW a computer to more easily create
+
+and analyZe these large data structures (and to alloW human
+users to better understand these data structures), they are
+
+often hierarchically organized into smaller data structures,
+sometimes referred to as “modules.” Thus, for a microproces
+sor or ?ash memory design, all of the transistors making up a
+
+memory circuit for storing a single bit may be categoriZed
+into a “single-bit memory” module. Rather than having to
+enumerate each transistor individually, the group of transis
+tors making up a single-bit memory circuit can thus collec
+tively be referred to and manipulated as a single unit. Simi
+
+larly, the design data describing a larger “16-bit memory
+register” circuit can be categoriZed into a single module. This
+
+over the communication interface.
+
+higher level “register module” might then include sixteen
+single-bit memory modules, together With the design data
+
+[0029] In the illustrated example, the master computer 103
+is a multi-processor unit computer With multiple processor
+units 111, While each servant computer 117 has a single
+processor unit 121. It should be noted, hoWever, that alternate
+
+describing other miscellaneous circuitry, such as an input/
+output circuit for transferring data into and out of each of the
+bit memory modules. Similarly, the design data describing a
+
+implementations of the invention may employ a master com
+puter having single processor unit 111. Further, one or more
+
+combination of only 64,000 register modules, together With
+
+of the servant computers 117 may have multiple processor
+units 121, depending upon their intended use, as previously
+discussed. Also, While only a single interface device 113 or
+123 is illustrated for both the master computer 103 and the
+servant computers, it should be noted that, With alternate
+embodiments of the invention, either the computer 103, one
+or more of the servant computers 117, or some combination of
+both may use tWo or more different interface devices 113 or
+
+123 for communicating over multiple communication inter
+faces.
+
+128 kB memory array can then be concisely described as a
+
+the design data describing its oWn miscellaneous circuitry,
+such as an input/output circuit for transferring data into and
+out of each of the register modules.
+
+[0033] By categoriZing microcircuit design data into hier
+archical modules, large data structures can be processed more
+
+quickly and ef?ciently. For example, a circuit designer typi
+cally Will analyZe a design to ensure that each circuit feature
+
+described in the design complies With design rules speci?ed
+by the foundry that Will manufacture microcircuits from the
+design. With the above example, instead of having to analyZe
+
+storage devices. These external data storage devices may be
+
+each feature in the entire 128 kB memory array, a design rule
+check process can analyZe the features in a single bit module.
+The results of the check Will then be applicable to all of the
+single bit modules. Once it has con?rmed that one instance of
+
+implemented using any combination of computer readable
+
+the single bit modules complies With the design rules, the
+
+[0030]
+
+With various examples of the invention, the master
+
+computer 103 may be connected to one or more external data
+
+media that can be accessed by the master computer 103. The
+
+design rule check process then can complete the analysis of a
+
+computer readable media may include, for example, micro
+
+register module simply by analyZing the features of its addi
+
+circuit memory devices such as read-Write memory (RAM),
+
+tional miscellaneous circuitry (Which may itself be made of
+
+read-only memory (ROM), electronically erasable and pro
+
+up one or more hierarchical modules). The results of this
+
+Jul. 12, 2012
+
+US 2012/0180011A1
+
+check Will then be applicable to all of the register modules.
+Once it has con?rmed that one instance of the register mod
+
+ules complies With the design rules, the design rule check
+softWare application can complete the analysis of the entire
+128 kB memory array simply by analyZing the features of the
+additional miscellaneous circuitry in the memory array. Thus,
+the analysis of a large data structure can be compressed into
+
+the analyses of a relatively small number of modules making
+up the data structure.
+
+[0037]
+
+An additional impact of reuse of de?nitions is that
+
+the context of the modules instantiation is not considered
+
+When the module is reused. With various implementations of
+the invention, the context of the module may be analyZed
+during reuse. For example, constant values on input ports or
+mutually exclusive values on the input ports of the different
+instances of a hierarchical module may be determined. Then,
+based in part upon this determination, different portions of a
+
+circuit design may be compiled using different compilation
+
+Compilation of an Register Transfer Level (RTL) Design into
+
+parameter values to achieve better capacity and performance.
+As indicated above, the various implementations of the inven
+
+a Model
+
+tion may be applied across hierarchical boundaries in the
+
+[0034] As knoWn to those of ordinary skill in the art, the
+process of converting a ?rst description of a circuit design to
+a second description of the circuit design is sometimes
+referred to as “compilation.” For example, many designers
+Will de?ne a circuit design in a high-level description format,
+such as a register transfer level (RTL) description of a circuit
+design. In order to analyZe the circuit design using an emu
+lator, hoWever, the circuit design Will be compiled into a
+second circuit description or “model” that can be imple
+mented on an emulator (i.e., a binary image that con?gures
+
+circuit design.
+
+the emulator hardWare). The model Will describe a set of
+
+“primitive” components and their interconnections that the
+emulator can use to implement the functionality described in
+
+the RTL description. The speci?c primitive elements used in
+a model Will depend upon the type of emulator being used to
+analyZe the circuit design. Those of skill in the art Will appre
+ciate that various implementations of the invention may be
+applied to emulators using a variety of technology With Which
+to emulate a design. As such, Where reference to one particu
+
+lar emulator technology is made, it is to be appreciated that
+this type of technology is not limiting and those of skill in the
+art Will appreciate hoW to modify the illustrative implemen
+tations presented for various other technologies available.
+[0035] With conventional circuit designs, an RTL descrip
+tion of the circuit design may have a hierarchical organiZa
+tion, as discussed in detail above. During a compilation pro
+cess, an RTL design is typically compiled one hierarchical
+module at a time. Thus, compilation of a high-level module
+Will lead to the instantiation of one or more loWer-level mod
+
+ules into the model, each of Which in turn Will lead to the
+instantiation of one or more still loWer-level modules into the
+
+model, and so on for up to, e.g., 20-30 levels, until the loWest
+level “leaf” modules are instantiated in the model. During a
+conventional compilation process, once a particular transla
+tion of a module into primitive elements for the model has
+
+been made, it Will be reused (e.g., for each instance of the
+module in the RTL design).
+[0036] This reuse of de?nitions can impact both perfor
+
+Compilation Tool
+[0038] FIG. 3 illustrates an example of a compilation tool
+301 that may be employed to compile a ?rst design descrip
+tion into a second design description according to various
+embodiments of the invention. As seen in this ?gure, the
+
+compilation tool 301 includes an RTL compilation unit 303,
+an emulation compilation unit 305, and a chip compilation
+unit 307. The compilation tool 301 also includes an RTL
+
+compilation advisor unit 309.
+[0039] As Will be appreciated by those of ordinary skill in
+the art, the RTL compilation unit 303 receives an RTL level
+
+representation of a design at as input. This type of design
+description typically Will be in the form of a hardWare
+description languages (HDL), such as Verilog, VHDL, or
+
+System Verilog. With some circuit designs, the description of
+the design Will have a hierarchical organization, as discussed
+
+in detail above. The RTL compilation unit 303 is con?gured
+to compile a provided RTL level design description into a
+
+functionally equivalent hierarchical design description made
+up of the primitive elements that Will be used in a hardWare
+emulator to emulate the circuit.
+
+[0040]
+
+The emulation compilation unit 305 receives the
+
+hierarchical model design description produced by the RTL
+compilation unit 303. It then partitions the model design to
+correspond With the various programmable circuit devices
+(e.g., FPGAs) available in the emulation device, determines
+Where the various design components Will be placed in the
+various programmable circuit devices available in the emu
+lation device, and determines hoW interconnections betWeen
+
+those components Will be routed. The chip compilation unit
+307 programs the various programmable circuit devices
+available in the emulation device to implement the circuit
+
+description provided by the emulation compilation unit 305.
+[0041] As previously noted, various examples of the inven
+tion may be implemented using a computing system, such as
+the computing system 101 illustrated in FIGS. 1 and 2.
+
+mance and capacity, hoWever. For example, some instances of
+a module may occur along a critical path, Where the opera
+tional delay of the module must fall beloW a threshold amount
+
+Accordingly, one or more components of each of the RTL
+
+in order for the emulated circuit design to operate properly.
+
+unit 309 may be implemented by one or more processors in a
+
+Still other instances of the same module may occur in large
+numbers at locations that are not timing sensitive. With these
+instances, even a small reduction in the siZe of the compiled
+
+computing system, such as the computing system 101,
+executing softWare instructions, by softWare instructions
+
+design may signi?cantly reduce the area required to emulate
+the design. More particularly, the amount of resources
+required to emulate the design may be decreased. As Will be
+discussed in further detail beloW, various implementations of
+the invention alloW different portions of a circuit design,
+including different instances of a hierarchical module, to be
+
+compiled using different compilation parameter values.
+
+compilation unit 303, the emulation compilation unit 305, the
+chip compilation unit 307 and the RTL compilation advisor
+
+stored on a computer readable medium (such as the memory
+107 or the memory 119) for execution, or by some combina
+
+tion of both. It also should be appreciated that, While the RTL
+
+compilation unit 303, the emulation compilation unit 305, the
+chip compilation unit 307 and the RTL compilation advisor
+unit 309 are shoWn as separate units in FIG. 3, a single
+computing system may be used to implement tWo or more of
+these modules at different times, or components of tWo or
+
+Jul. 12, 2012
+
+US 2012/0180011Al
+
+the RTL compilation unit 303, the emulation compilation unit
+305, the chip compilation unit 307 and the RTL compilation
+
+pilation parameter values used in the preceding RTL compi
+lation process). Still other implementations of the invention
+may determine that the RTL compilation is complete When
+
+more of these modules at different times. Still further, While
+
+advisor unit 309 are illustrated as separate units, it should be
+
+the RTL compilation advisor unit 309 generates no recom
+
+appreciate that alternate implementations of the inventions
+may employ different combinations of the components of
+
+mended compilation parameter values (i.e., the RTL compi
+
+these units. For example, With some alternate implementa
+
+the compilation parameter values used in the preceding RTL
+
+tions of the invention, a unit may incorporate some compo
+nents of both the RTL compilation unit 303 and the emulation
+
+compilation process).
+
+compilation unit 305.
+[0042] The operation of the compilation tool 301 Will be
+
+compilation is not yet completed, then the operation ?oW
+
+explained With reference to the ?owchart illustrated in FIG. 4.
+
+Initially, in operation 401, the RTL compilation unit 303
+receives RTL design data 311. The RTL design data 311 may
+be in any desired design format, such as VHDL orVerilog. As
+used herein, the term “design” is intended to encompass data
+describing an entire integrated circuit device. This term also is
+intended to encompass a smaller group of data describing one
+or more components of an entire microdevice, hoWever, such
+as a section of an integrated circuit device. Still further, the
+
+term “design” also is intended to encompass data describing
+more than one circuit device, such as data to be used to
+
+simultaneously form multiple circuits on a single Wafer, such
+as, for example, a System-on-Chip (SOC) device.
+
+[0043] Next, in operation 403, the RTL compilation unit
+303 compiles the RTL design data into model design data for
+use by an emulator. With various examples of the invention,
+
+the RTL compilation unit 303 may initially employ any
+desired compilation parameter values to compile the RTL
+design data. The initial compilation parameter values may be
+
+default compilation parameter values, user-de?ned compila
+tion parameter values, or some combination thereof.
+
+[0044]
+
+The emulation compilation unit 305 receives the
+
+hierarchical model design data produced by the RTL compi
+lation unit 303, and, in operation 405 further compiles it for
+use by an emulator. For example, With various implementa
+tions of the invention, the emulation compilation unit 305 Will
+
+partition the model design provided by the RTL compilation
+unit 303 to correspond With the various programmable circuit
+devices available in the emulation device. It also Will deter
+mine Where the various design components Will be placed in
+the various programmable circuit devices available in the
+emulation device, and hoW interconnections betWeen those
+components Will be routed.
+
+[0045] In operation 407, the RTL compilation advisor unit
+309 analyZes data provided by the RTL compilation unit 303
+and the emulation compilation unit 305 to generate a set of
+
+recommended compilation parameter values. The operation
+of the RTL compilation advisor unit 309 Will be discussed in
+more detail beloW.
+
+[0046] Next, in operation 409, the compilation tool 301
+
+lation advisor unit 309 concludes that it cannot improve upon
+
+[0047]
+
+If the compilation tool 301 determines that the RTL
+
+returns to operation 403 for another compilation of the RTL
+
+design data. In this subsequent operation, hoWever, the RTL
+compilation unit 303 employs the recommended compilation
+parameter values that have just been generated by the RTL
+compilation advisor unit 309. If the compilation tool 301
+determines that the RTL compilation is completed, then in
+operation 411 the chip compilation unit 307 programs the
+various programmable circuit devices available in the emu
+
+lation device to implement the circuit description described
+
+by the RTL design data.
+[0048] While a speci?c order of operations is illustrated in
+FIGS. 4A and 4B, it should be appreciated that alternate
+implementations of the invention may employ a different
+order of operations. For example, With some implementations
+of the invention, the determination of Whether the RTL com
+
+pilation is completed may be made before the RTL compila
+tion advisor unit 309 generates recommended compilation
+parameter values. Altemately or additionally, With some
+
+implementations of the invention the RTL compilation advi
+sor unit 309 may not employ data provided by the emulation
+compilation unit 305. With these implementations of the
+invention, the RTL compilation advisor unit 309 may gener
+ate the recommended compilation parameter values concur
+rently With or even before the emulation compilation unit 3 05
+
+further compiles the RTL design data. Still further, With these
+implementations, the determination of Whether the RTL com
+pilation is completed or not may be made before the operation
+
+of the emulation compilation unit 305. As such, the operation
+of the emulation compilation unit 305 may be excluded from
+multiple iterations of the compilation process as described
+above.
+[0049] It also should be appreciated, that While the opera
+tion of the compilation tool 301 has been described With
+reference to the operation ?oW shoWn in FIGS. 4A and 4B,
+
+still other operation ?oWs may be employed With the compi
+lation tool 301 according to various embodiments of the
+invention. Further, the operation ?oW shoWn in FIGS. 4A and
+
+4B may be employed With other compilation tools according
+to still other various embodiments of the invention.
+
+Compilation Advisor Tool
+
+determines Whether the RTL compilation process is com
+
+[0050] As previously noted, the compilation tool 301
+
+pleted. As Will be appreciated by those of ordinary skill in the
+
+includes an RTL compilation advisor unit 309. FIG. 5 illus
+trates an RTL compilation advisor tool 501 that may be used
+
+art, any desired criteria can be used to determine if the RTL
+
+compilation is completed. For example, With some imple
+mentations of the invention, the compilation tool 301 may
+determine that the RTL compilation is completed after a
+prede?ned number of iterations of the RTL compilation pro
+cess. Still other implementations of the invention may deter
+
+mine that the RTL compilation is completed When the RTL
+compilation advisor unit 309 generates recommended com
+pilation parameter values that are substantially the same as
+
+to implement the RTL compilation advisor unit 309 accord
+ing to various examples of the invention. As seen in this
+?gure, the RTL compilation advisor tool 501 includes an
+elaboration unit 503, an elaborated data analysis unit 505, and
+an analysis criteria library 507. The RTL compilation advisor
+tool 501 also (optionally) includes a design data partitioning
+unit 509, a RTL compilation variable selection unit 511, and
+a compilation variable library 513.
+
+previously-generated recommended compilation parameter
+
+[0051] As previously noted, various examples of the inven
+
+values or initial compilation parameter values, (i.e., the com
+
+tion may be implemented using a computing system, such as,
+
+Jul. 12, 2012
+
+US 2012/0180011Al
+
+for example, the computing system 101 illustrated in FIGS. 1
+and 2. Accordingly, one or more components of each of the
+
+[0055] Typically, the elaboration will represent two or more
+hierarchical modules from the compiled design in a “?at”
+
+elaboration unit 503, the elaborated data analysis unit 505, the
+design data partitioning unit 509, and the RTL compilation
+
+manner. That is, the elaboration typically will ?atten two or
+more separate compiled hierarchical modules into one
+
+variable selection unit 511 may be implemented by one or
+
+description of primitive components and their interconnects,
+
+more processors in a computing system (eg the computing
+
+so that the primitive components corresponding to the com
+piled hierarchical modules are interconnected across hierar
+
+system 101) executing software instructions, by computer
+able medium (e. g. the memory 107 or the memory 119), or by
+
+chical boundaries. Also, according to various examples of the
+invention, the elaboration will note which primitive compo
+
+some combination of both. Similarly, one or more compo
+
+nents and interconnects correspond to which hierarchical
+
+nents of the analysis criteria library 507 and the compilation
+
+modules in the compiled model design. As will be discussed
+in more detail below, this allows the RTL compilation advisor
+tool 501 to generate recommended compilation parameter
+values for speci?c modules in the RTL design data.
+
+executable software instructions stored on a computer read
+
+variable library 513 may be implemented using one or more
+computer-readable medium in a computing system, such as
+
+the computing system 101, to store the data for the library.
+[0052] It also should be appreciated, that while the elabo
+ration unit 503, the elaborated data analysis unit 505, the
+
+[0056]
+
+In operation 605, the elaborated data analysis unit
+
+505 analyZes the elaboration to identify portions of the com
+
+design data partitioning unit 509, and the RTL compilation
+
+piled model design for which the compilation potentially can
+
+variable selection unit 511 are shown as separate units in FIG.
+
+be improved in some way. More particularly, with some
+
+5, a single computing system may be used to implement two
+
+implementations of the invention, the elaborated data analy
+
+or more of these modules at different times, or components of
+two or more of these modules at different times. Still further,
+
+sis unit 505 reviews the elaboration to identify portions of the
+compiled model design that correspond to heuristics stored in
+the analysis criteria library 507. The analysis may be a global
+analysis of the entire elaboration, a local analysis of speci?c
+
+while the elaboration unit 503, the elaborated data analysis
+unit 505, the design data partitioning unit 509, and the RTL
+compilation variable selection unit 511 are illustrated as sepa
+
+portions of the elaboration, or some combination of both.
+
+rate units, it should be appreciate that alternate implementa
+tions of the inventions may employ different combinations of
+the components of these units. Likewise, while the analysis
+criteria library 507 and the compilation variable library 513
+
+Also, with various embodiments of the invention, the poten
+tial improvement can be a potential increase to the perfor
+mance of the circuit that will be implemented from the com
+
+are shown as separate units in FIG. 5, a single storage system
+
+piled design data, a potential reduction in the siZe of the
+circuit that will be implemented from the compiled design
+
+may be used to implement two or more of these modules at
+different times, or components of two or more of these mod
+
+data (thereby increasing the capacity of the programmable
+integrated circuit that will implement the compiled design
+
+ules at different times. Still further, while the analysis criteria
+library 507 and the compilation variable library 513 are illus
+trated as separate units, it should be appreciate that alternate
+implementations of the inventions may employ different
+combinations of the components of these units.
+[0053] The operation of the compilation tool 301 will be
+explained with reference to the ?owchart illustrated in FIGS.
+
+data), or some combination of both. Still further, a potentially
+
+6A and 6B. Initially, in operation 601, the RTL compilation
+advisor tool 501 receives design data for the design to be
+
+improvable design portion may be a portion of the design data
+where a speci?c improvement can be implemented. Alter
+
+nately, a potentially improvable design portion may be a
+portion of the design data where, if an improvement is pos
+sible, it would signi?cantly improve the operation or imple
+mentation of the circuit described in the design data. Accord
+ingly, it should be appreciated that various embodiments of
+the invention may employ any desired heuristics for identi
+
+implemented. With various implementations of the invention,
+
+fying potentially improvable portions of the compiled design
+
+for example, RTL compilation advisor tool 501 may receive a
+
+data.
+
+structural design netlist for the design from the RTL compi
+lation unit. As will be appreciated by those of ordinary skill in
+the art, the structural design netlist will contain the primitive
+components for the compiled modules of the hierarchical
+
+[0057] For example, with some implementations of the
+invention, the elaborated data analysis unit 505 may perform
+a global analysis of the compiled model design may to iden
+
+design, as well as their interconnections. With still other
+
+implementations of the invention, however, the RTL compi
+lation advisor tool 501 may receive the original RTL design
+data, and perform its own RTL compilation of the original
+RTL design data to obtain a structural design netlist of com
+
+piled modules for the design.
+[0054] Next, using the structural design netlist, the elabo
+ration unit 503 creates an elaboration of at least a portion of
+
+the design in operation 603. As previously noted, the elabo
+ration provides a simple description of the components of the
+circuit to be implemented. For example, if the design will be
+implemented on an emulator, then the elaboration may
+
+describe the primitive components that will be used for the
+emulation model, along with the interconnections between
+the primitive components in the elaboration. With some
+implementations, the elaboration will be a global elaboration
+of the entire design. With still other implementations, how
+ever, the elaboration may be for only a portion of the design.
+
+tify “un-reachable” areas within the design. These so called,
+“dead-logic” areas within the design may be optimiZed dif
+ferently than other areas of the design. Still further, with
+various embodiments of the invention, the elaborated data
+
+analysis unit 505 will identify critical paths in the compiled
+design data. Even further still, in various implementations,
+the elaborated data analysis unit 505 will identify capacity
+critical modules in the compiled design and their associated
+memory logic elements. As indicated above, with various
+
+implementations of the invention, these analysis operations
+performed by the analysis unit 505 may cross one or more
+
+hierarchical boundaries in the circuit design.
+
+[0058] In operation 607, the design data partitioning unit
+509 partitions the elaboration. Typically, the design data par
+titioning unit 509 partitions the elaboration based upon the
+potential improvements to the compiled model design iden
+ti?ed by the elaborated data analysis unit 505. For example, if
+the elaborated data analysis unit 505 identi?ed a critical path
+
+in the elaboration, then the design data partitioning unit 509
+
+Jul. 12, 2012
+
+US 2012/0180011Al
+
+may partition the instances of the compiled module or mod
+ules that include that critical path into an identi?able set of
+module or modules instances, separate from other instances
+of that module or modules. Similarly, if the elaborated data
+analysis unit 505 identi?ed a region of the elaboration that
+
+included a high density of memory devices, then the design
+data partitioning unit 509 may partition the instances of the
+compiled module or modules that correspond to that region
+into an identi?able set of module or modules instances, sepa
+rate from other instances of that module or modules.
+
+[0059] The RTL compilation variable selection unit 511
+selects these recommended compilation parameter values by
+analyZing the focus area to investigate compilation parameter
+value recommendations. Then an approximation of the actual
+
+impact of the parameter value When it Will be passed to the
+compilation unit 303 during operation 611 is made. For
+example, under various implementations of the invention, a
+focus circuit area around a critical path may be analyZed,
+subsequently, the variable selection unit 511 Will compare the
+
+impact of various compilation parameter values, such as, for
+
+mation processes, it should be appreciated that various
+
+examples of the invention may be implemented using any
+desired combination of electronic design automation pro
+cesses.
+
+What is claimed is:
+1. A computer implemented method of compiling a circuit
+
+design for emulation in an emulator, comprising:
+elaborating a ?rst abstract description of a circuit design to
+produce an elaboration of at least a portion of the circuit
+
+design;
+analyZing the elaboration to identify compilation param
+eter values appropriate for compiling the ?rst abstract
+description of the circuit design into a second abstract
+
+description of the circuit design; and
+compiling the ?rst abstract description of the circuit design
+into a second abstract description of the circuit design
+
+using the identi?ed compilation parameter values.
+2. The method recited in claim 1, the ?rst abstract descrip
+
+tion of the circuit design including hierarchically organized
+module descriptions.
+
+example, retiming, path based decomposition, technology
+
+3. The method recited in claim 2, the elaboration including
+
+mapping, etc., and then choose Which compilation parameter
+
+a reference for each module occurrence to a corresponding
+
+values are to be passed to the compilation unit 303 in opera
+tion 611. With some implementations, the variable selection
+unit 511 performs a cost bene?t analysis as part of selecting
+Which compilation parameter values to select. In another
+
+example, under various implementations of the invention, the
+compilation variable selection unit 511 Will analyZe capacity
+critical design partitions With a focus to identify constant or
+
+mutually exclusive values ?oWing into the partition. After
+Which a cost bene?t analysis of their impact on capacity
+critical compilation parameters, such as, mapping to memory
+
+logic elements, capacity driven logic decomposition and
+mapping, etc., and then select the compilation parameter val
+
+module description and Wherein the elaboration references
+modules from at least tWo hierarchical levels.
+
+4. The method recited in claim 3, Wherein analyZing the
+elaboration includes:
+identifying a ?rst set of compilation parameter values for a
+?rst occurrence of a ?rst module in the ?rst abstract
+
+description; and
+identifying a second set of compilation parameter values
+for a second occurrence of the ?rst module in the ?rst
+
+abstract description.
+5. The method recited in claim 1, Wherein the elaboration is
+a global elaboration for an entirety of the ?rst abstract
+
+ues to be passed to the compilation unit 303 in operation 611.
+
+description of the circuit design.
+
+[0060] Next, in operation 609, the RTL compilation vari
+
+compilation parameter values for each design portion parti
+
+6. The method recited in claim 1, Wherein the compilation
+parameter values include at least one compilation algorithm.
+7. The method recited in claim 1, Wherein the compilation
+
+tioned by the design data partitioning unit 509.
+
+parameter values include a process effort amount for a com
+
+able selection unit 511 selects one or more recommended
+
+[0061] The RTL compilation advisor tool 501 then pro
+vides the recommended compilation parameter values to the
+RTL compilation unit 303 in operation 611.
+[0062] As Will be appreciated by those of skill in the art,
+various goals are desired With respect to each compilation or
+emulation of a circuit design. For example, as detailed above,
+it may be desired that the compiled circuit emulate quicker at
+the expense of some other goal. With some implementations,
+the RTL compilation unit 303 in operation 611 produces
+results consistent With the cost bene?t analysis done by the
+
+pilation algorithm or a design improvement technique.
+8. The method recited in claim 1, Wherein the compilation
+parameter values includes at least one design improvement
+
+technique.
+9. The method recited in claim 8, Wherein analyZing the
+elaboration includes selecting one or more improvement
+
+techniques for improving an operational performance of an
+implementation of the second abstract description of the cir
+
+cuit design.
+10. The method recited in claim 8, Wherein analyZing the
+
+variable selection unit 511. As a result, the various desired
+
+elaboration includes selecting one or more improvement
+
+compilation goals may be attained.
+
+techniques for improving a capacity of an implementation of
+the second abstract description of the circuit design.
+11. The method recited in claim 1, Wherein the second
+abstract description includes:
+a plurality of primitive elements; and
+a plurality of interconnections betWeen the primitive ele
+
+CONCLUSION
+
+[0063]
+
+While the invention has been described With respect
+
+to speci?c examples including presently preferred modes of
+carrying out the invention, those skilled in the art Will appre
+ciate that there are numerous variations and permutations of
+
+ments.
+
+the above described systems and techniques that fall Within
+
+12. The method recited in claim 11, further comprising
+programming an emulator based in part upon the second
+
+the spirit and scope of the invention as set forth in the
+
+abstract description.
+
+appended claims. For example, While speci?c terminology
+has been employed above to refer to electronic design auto
+
+

@@ -1,0 +1,48 @@
+Figure 27 CStart) Sogg
+
+Set the present simulation time to 0
+
+$300
+
+f the possible roll~back is
+
+occurred in other local simulation
+1 $30?
+0
+
+l.lf a checkpoint should be generated at the present simulation time and there is no
+checkpoint generated earlier, then a checkpoint is generated at the present simulation
+time.
+
+2.1f the present simulation time of local simulation is equal to the actual roll-forward
+time GOTO R, or if it is greater than or equal to the simulation end time GOTO E
+
+3.Run forward a local simulation with an expected input, obtain an actual output, and
+compare the actual output with an expected output
+
+Set the present simulation | 9304 $306
+time to the event time of 239
+actual output Yes No
+
+Yes
+
+Pause the simulation temporarily, send an occurrence of possible rollback and the
+present simulation time (the possible roll-back time) to other local simulations Sah
+
+1.0btain all present simulation times of local simulations, in which the possible
+From |. roll-back occurred
+$391 |.2.Determine the roll-back/roll-forward time for the local simulation
+
+V 10 $312
+
+—~
+
+Fram S316
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 33 of 55
+
+US 8,781,808 B2

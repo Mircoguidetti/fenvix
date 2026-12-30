@@ -1,0 +1,9 @@
+Patent Application Publication Jul. 11, 2013 Sheet 21 0f37 US 2013/0179142 Al
+
+FIG. 19
+
+0B 4J8]Ul [Od
+
+OS kernel
+PCI driver
+

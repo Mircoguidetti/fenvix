@@ -1,0 +1,182 @@
+US 7,512,728 B2
+
+47
+
+Upon analyzing the VCD file, the user may or may not
+discover the bug. If the bug is found, the user will of course
+commence fixing the design. If the bug is not found, the user
+may have made a wrong guess of the simulation target range
+that he suspects has the bug. The user must employ the same
+process that he used above with respect to the decompress and
+VCD file dump. The user makes another guess with, hope-
+fully, a better simulation target range within the simulation
+session range. Having done so, the RCC System fast simu-
+lates from the beginning of the simulation session range to the
+beginning of the new simulation target range, decompressing
+the primary inputs and delivering them to the RCC Hardware
+Accelerator 2620 for evaluation. When the RCC System
+reaches the beginning of the new simulation target range, the
+primary outputs from the RCC Hardware Accelerator 2620
+are dumped into a VCD file. At the end of the new simulation
+target range, the RCC System ceases dumping the hardware
+state information into the VCD file. At this point, the user can
+then view the VCD file for isolating the bug.
+
+In sum, from simulation time t0 to simulation time t1, the
+RCC System fast simulates the design by decompressing the
+previously compressed primary inputs and delivering them to
+the hardware model for evaluation. During the simulation
+target range from simulation time t1 to simulation time t2, the
+RCC System dumps the primary outputs from the hardware
+model into a VCD file. At the end of the simulation target
+range, the user can cease fast simulating the design. At this
+point, the user can then view the VCD file by going directly to
+simulation time t1 without rerunning the simulation from the
+very beginning at simulation time t0.
+
+When the review of this simulation target range is com-
+pleted and the bug has been isolated and removed, the user
+can then proceed to the next simulation session range. This
+new simulation session range begins at simulation time t3.
+The particular length of the new simulation target range,
+which can be the same length as the previous simulation
+session range, is selected by the user. The RCC System loads
+the previously saved hardware state information correspond-
+ing to simulation time (3. The RCC System is now ready for
+fast simulation of this new simulation session range. Note that
+this new simulation session range corresponds to the range
+from simulation time t0 to t3, where the loaded hardware state
+now corresponds to simulation time t0. The fast simulation,
+VCD on-demand dump, and VCD review process is similar to
+that described above.
+
+In accordance with one embodiment of the present inven-
+tion, the decompression step does not negatively impact per-
+formance. The RCC System can decompress the simulation
+history (.e., compressed and recorded primary inputs) at a
+rate of 20,000 to 200,000 simulation time steps per second.
+With proper checkpoint control, the RCC System can extract
+(i.e., reproduction of the simulation from the primary inputs
+and selected VCD file generation) the simulation history
+within 50 seconds.
+
+As for the specific manner in which the VCD on-demand
+feature is controlled in the RCC System, the user must use the
+$axis_rpd command. The $axis_rpd is an interactive com-
+mand to extract the RCC evaluation record and create a VCD
+file on demand. Unlike conventional simulation rewind tech-
+nologies, the execution of the $axis_rpd command neither
+rewinds the internal simulation state nor corrupts the external
+PLI and file I/O states. The user can continue simulation after
+invoking the $axis_rpd command in the same manner as the
+user is capable of simulating after the $stop command.
+
+When no arguments are specified, the $axis_rpd command
+displays all available simulation time periods within the
+simulation session range; that is, the user can select the simu-
+
+30
+
+45
+
+48
+
+lation target range. The time unit is the same time unit in the
+command line interface. An example of a simulation log is as
+follows:
+
+C1>$ree(record, r1);
+
+C2>#1000 $rcec(xt0, run);
+
+C3>#50000 S$rec(off);
+
+C4>#50500 Srec(run);
+
+C5>#60000 Srec(stop);.
+
+- - - Start RCC engine at 100500.
+
+- - - Back to SIM: stop RCC engine at 5000000.
+
+- - - Start RCC engine at 5050500.
+
+- - - Back to SIM: stop RCC engine at 6000000.
+
+Interrupt at simulation time 60000.0000 ns
+
+C6>$axis_rpd;
+
+available simulation history:
+
+1005.000000 to 50000.000000
+
+50505.000000 to 60000.000000
+
+Interrupt at simulation time 60000.0000 ns
+
+From this simulation log, the user used the RCC engine
+form the time right after 1000 to 50000 and the time right after
+50500 to 60000. Thus, $axis_rpd shows the recorded simu-
+lation windows.
+
+To generate a VCD file from the simulation history, the user
+uses the $axis_rpd command with the following control argu-
+ments:
+
+Saxis_rpd(start-time, end-time, “dump-file-name”,
+<level and scope control>);
+
+The start-time and end-time specify the simulation time
+window, or the simulation target range, for the VCD file. The
+unit of the time control arguments is the time unit used in the
+command line interface. The “dump-file-name” is the name
+of the VCD file. The dump <level and scope control> param-
+eters are identical to the standard $dumpvars command in the
+IEEE Verilog.
+
+As an example of the $axis_rpd command:
+
+C7>$axis_rpd(50505, 50600, “fl .dump’’);
+
+- - - start RCC VCD at 50505.010000!!
+
+--- end RCC VCD at 50600.000000!!
+
+Interrupt at simulation time 60000.0000 ns
+
+This Saxis_rpd command creates a VCD file called
+“fl.dump” for the simulation target range from simulation
+time 50505 to 50600. Just like $dumpvars, if no level and
+scope control parameters are provided, the $axis_rpd com-
+mand will dump the entire hardware states or primary out-
+puts.
+
+Another example of the use of the Saxis_rpd commandis as
+follows:
+
+C8>$axis_rpd(40444, 50600, “fl .dump”, 2, dp0);
+
+- - - start RCC VCD at 40000.000000!!
+
+- - - skip at time 50000.000000.
+
+- - - continue at time 50505.000000!!
+
+---end RCC VCD at 50600.000000!!
+
+Interrupt at simulation time 60000.0000 ns
+
+This $axis rpd command creates a 2-level VCD file
+“f2.dump” on the scope dp0 from time 40000 to 50600. Since
+the simulation swaps back to software control during time
+50000 to 50500, $axis_rpd skips that window because no
+simulation record is available.
+
+VCD on-demand is also available after the user terminates
+the simulation process. To conduct off-line VCD on-demand,
+the user starts the simulation program named “vlg” with the
+trecplay option. With this option, the RCC System is
+instructed to extract the simulation record instead of execut-
+ing the normal initialization sequence for simulation. Once
+the user enters the simulation program, the user can use the

@@ -1,0 +1,17 @@
+U.S. Patent Jul. 15, 2014 Sheet 43 of 55 US 8,781,808 B2
+
+Figure 32
+
+actual input
+——e
+
+rollback_time
+
+possibility of
+run_with_expected data
+
+run_with_actual|cata
+possible_rolloack |time
+
+actual outout
+

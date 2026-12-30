@@ -1,0 +1,97 @@
+US 10,885,247 B2
+
+9
+
+10. The non-transitory computer readable storage medium
+of claim 9, wherein the hardware compiler performs a timing
+analysis of the component after placing and routing the
+component.
+
+11. The non-transitory computer readable storage medium
+of claim 8, wherein the hardware compiler generates a
+bitstream for an FPGA.
+
+12. The method of claim 11, wherein hardware compiler
+downloads the bitstream into the FPGA after generating the
+bitstream.
+
+13. The non-transitory computer readable storage medium
+of claim 8, wherein monitoring the communication includes:
+
+receiving communications messages from the one hard-
+ware engine; and
+
+posting the communications messages in a communica-
+tions memory in the runtime.
+
+14. The non-transitory computer readable storage medium
+of claim 8, wherein the components in the plurality of
+components are individual components or fused compo-
+nents.
+
+15. A computing system for implementing a distributed
+hardware system, the system comprising:
+
+a storage storing a hardware design for the distributed
+hardware system described in a hardware description
+language;
+
+one or more processors coupled to the storage; and
+
+a memory coupled to the one or more processors and
+containing runtime software, wherein the runtime,
+when executed by the one or more processors, carries
+out the steps of:
+retrieving from the storage the hardware design,
+
+wherein the hardware design includes a plurality of
+components; and
+
+10
+
+for each component of the hardware design:
+sending the component to a hardware compiler and
+to one of a plurality of software engines, wherein
+the hardware compiler compiles the component to
+5 run in one of a plurality of hardware engines and
+wherein the one software engine simulates the
+component while the hardware compiler compiles
+the component for the one hardware engine; and
+upon completion of the compilation of the compo-
+nent,
+sending the compiled component to one of the
+hardware engines to be executed by the one
+hardware engine; and
+monitoring communication so that the one hard-
+ware engine can interact with other components
+in other hardware engines or software engines.
+16. The computing system of claim 15, wherein the
+hardware compiler places and routes the component.
+17. The computing system of claim 16, wherein the
+hardware compiler performs a timing analysis of the com-
+ponent after placing and routing the component.
+18. The computing system of claim 15, wherein
+hardware compiler generates a bitstream for an FPGA.
+19. The method of claim 18, wherein hardware compiler
+downloads the bitstream into the FPGA after generating the
+bitstream.
+20. The computing system of claim 15, wherein monitor-
+ing the communication includes
+receiving communications messages from the one hard-
+ware engine; and
+posting the communications messages in a communica-
+tions memory in the runtime.
+
+10
+
+15
+
+20
+
+ne
+
+25
+
+30
+
+* oo * * oo

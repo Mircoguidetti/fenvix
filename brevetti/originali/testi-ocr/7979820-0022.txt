@@ -1,0 +1,171 @@
+US 7,979,820 B1
+
+17
+
+Tn some embodiments, the probabilities may further be
+used to predict which path a given input stimulus will take.
+Subsequent simulation may be used to verify the prediction.
+
+In some embodiments, common replicant groups may also
+be cached to disk, and retrieved upon subsequent analysis of
+the same design/partition. In this way, simulation may
+become faster with each analysis performed: the simulator 10
+“Jearns” which patterns of replicant groups and transitions
+therebetween are intrinsic to the operation of the design under
+test and “replays” these previously calculated results to avoid
+present simulation.
+
+Tn some embodiments, power consumption in the circuit
+being simulated may also be tracked. Current flows from the
+power supply and to ground (e.g. V,,,, and V,. in digital
+CMOS circuits) may be captured during the simulation to
+allow power consumption to be calculated.
+
+Computer Medium and System
+
+Turning now to FIG. 13, a block diagram of a computer
+accessible medium 200 is shown. Generally speaking, a com-
+puter accessible medium may include any media accessible
+by a computer during use to provide instructions and/or data
+to the computer. For example, a computer accessible medium
+may include storage media suchas magnetic or optical media,
+e.g., disk (fixed or removable), tape, CD-ROM, or DVD-
+ROM, CD-R, CD-RW, DVD-R, DVD-RW, volatile or non-
+volatile memory media such as RAM (e.g. synchronous
+dynamic RAM (SDRAM), Rambus DRAM (RDRAM),
+static RAM (SRAM), etc.), ROM, Flash memory, non-vola-
+tile memory (e.g. Flash memory) accessible via a peripheral
+interface such as the Universal Serial Bus (USB) interface,
+etc., microelectromechanical systems (MEMS), etc. The
+media may be insertable into the computer, integrated into the
+computer (e.g. a fixed disk or RAM), or coupled to the com-
+puter via a communication medium such as a network and/or
+a wireless link.
+
+The computer accessible medium 200 in FIG. 13 may store
+one or more of the simulator 10, the simulation result 14, the
+circuit description 12 and/or data structures 202. The data
+structures 202 may comprise, e.g., one or more data structures
+50 such as those shown in FIG. 5 and/or one or more data
+structures 140 such as those shown in FIG. 10. The simulator
+10 may comprise instructions which, when executed, imple-
+ment the operation described herein for the simulator 10.
+Generally, the computer accessible medium 200 may store
+any set of instructions which, when executed. implement a
+portion or all of the flowcharts shown in one or more of FIGS.
+2, 6, 7, and 11.
+
+FIG. 14 is a block diagram of one embodiment of an
+exemplary computer system 210. In the embodiment of FIG.
+14, the computer system 210 includes a processor 212, a
+memory 214, and various peripheral devices 216. The pro-
+cessor 212 is coupled to the memory 214 and the peripheral
+devices 216.
+
+The processor 212 is configured to execute instructions,
+including, in one embodiment, the instructions in the soft-
+ware described herein. In various embodiments, the proces-
+sor 212 may implement any desired instruction set (e.g. Intel
+Architecture-32 (IA-32, also known as x86), IA-32 with 64
+bit extensions, x86-64, PowerPC, Sparc, MIPS, ARM, IA-64,
+etc.). In some embodiments, the computer system 210 may
+include more than one processor.
+
+The processor 212 may be coupled to the memory 214 and
+the peripheral devices 216 in any desired fashion. For
+example, in some embodiments, the processor 212 may be
+coupled to the memory 214 and/or the peripheral devices 216
+via various interconnect. Alternatively or in addition, one or
+more bridge chips may be used to couple the processor 212,
+
+w
+
+0
+
+35
+
+18
+
+the memory 214, and the peripheral devices 216, creating
+multiple connections between these components.
+
+The memory 214 may comprise any type of memory sys-
+tem. For example, the memory 214 may comprise DRAM,
+and more particularly double data rate (DDR) SDRAM,
+RDRAM, etc. A memory controller may be included to inter-
+face to the memory 214, and/or the processor 212 may
+include a memory controller. The memory 214 may store the
+instructions to be executed by the processor 212 during use
+(including the instructions implementing the software
+described herein), data to be operated upon by the processor
+212 during use, etc.
+
+Peripheral devices 216 may represent any sort of hardware
+devices that may be included in the computer system 210 or
+coupled thereto (e.g. storage devices, optionally including a
+computer accessible medium 200, other input/output (I/O)
+devices such as video hardware, audio hardware, user inter-
+face devices, networking hardware, etc.).
+
+Numerous variations and modifications will become
+apparent to those skilled in the art once the above disclosure
+is fully appreciated. It is intended that the following claims be
+interpreted to embrace all such variations and modifications.
+
+What is claimed is:
+
+1. A method comprising:
+
+retaining, by a computing device, at least a portion o
+
+simulation results corresponding to a first simulateable
+partition from a previous simulation time; and
+using the simulation results for a second simulateable par-
+tition at a current simulation time, wherein the second
+simulateable partition is equivalent to the first simulate-
+able partition and one or more input stimuli to the second
+simulateable partition at the current simulation time are
+approximately the same as the input stimuli to the firs
+simulateable partition at the previous simulation time.
+
+2. The method as recited in claim 1 wherein the second
+simulateable partition being equivalent to the first simulate-
+able partition comprises electrical and functional equiva-
+lence.
+
+3. The method as recited in claim 1 further comprising
+using the simulation results from the previous simulation
+time for the first simulateable partition at the current simula-
+tion time if one or more input stimuli to the first simulateable
+partition at the current simulation time are approximately the
+same as the input stimuli to the first simulateable partition at
+the previous simulation time.
+
+4. The method as recited in claim 1 wherein the simulation
+results are represented as one or more transient groups asso-
+ciated with the first simulateable partition and the second
+simulateable partition.
+
+5. The method as recited in claim 4 wherein a data structure
+is associated with each transient group, wherein the data
+structure comprises an internal state shared by the first simu-
+lateable partition and the second simulateable partition when
+both partitions are included in the same transient group.
+
+6. The method as recited in claim 5 wherein the data struc-
+ture further comprises one or more links to other transient
+groups, the links describing input stimuli to the simulateable
+partitions in the transient group that cause a transition to the
+other transient groups.
+
+7. The method as recited in claim 4 wherein the retaining
+comprises retaining a subset of the transient groups that
+excludes at least one of the transient groups.
+
+8. The method as recited in claim 7 further comprising
+maintaining one or more retention metrics, wherein the
+excluding is responsive to the retention metrics.
+
+9. A computer non-transitory accessible medium storing a
+plurality of instructions which, when executed, implement a
+

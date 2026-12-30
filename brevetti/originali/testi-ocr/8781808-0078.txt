@@ -1,0 +1,170 @@
+US 8,781,808 B2
+
+41
+
+possible roll-back occurred) become a set of possible roll-
+back times. The actual roll-back time T_rb(FINAL) is the
+smallest value among t_rb(1), t_rb(2), .. . , t_rb(N-1), and
+t_rb(N). i.e. the earliest time among them (in equation, T_rb
+(FINAL)=min(t_rb(1), t_rb(2), . . . , t_rb(N-1), t_rb(N))). If
+the present simulation time of a specitic local simulation
+LP(k), t_c(k), is equal or greater than T_rb(FINAL), a roll-
+back requires for said local simulation LP(k). It t_c(k) is
+smaller than T_rb(FINAL), then a roll-forward requires for
+LP(k).
+
+At step S412 if roll-back is needed, the flow proceeds to
+$414. Or, the flow proceeds to S416. At step S416, if roll-
+forward is needed, the flow proceeds to step S402, otherwise,
+the flow proceeds to step 8418. At step $414, the roll-back for
+the local simulation is executed, and then the flow proceeds to
+step S418. At step S418, the simulation with actual input is
+performed, and passes its actual output, that is the result of the
+simulation, to other local simulation which is the actual out-
+putas its input. At the same time, the comparison is made with
+the actual input and the expected input. If the present simu-
+lation time of local simulation is equal to the simulation end
+time, then the flow proceeds to the end for termination. If not,
+the flow proceeds to step S420. At step S420, the number of
+matches of the comparison between the actual input and the
+expected input made at step S418 is equal to a predetermined
+number (for example, three times), then the flow proceeds to
+step S421. Otherwise, the flow proceeds to step $418. At step
+$422, if all of other local simulations end, then terminate the
+local simulation. Otherwise, the flow proceeds to step S424.
+At step $424, if the roll-back is required, then the flow pro-
+ceeds to step S426. Otherwise, the flow proceeds to step S422.
+At step S426, the roll-back is performed after determining the
+actual roll-back time, then proceed to step S418.
+
+At least one local simulation among the plurality of local
+simulations is executed while performing at least one check-
+point, the checkpoint being performed for roll-back which
+can happen in the future. The checkpoint is exemplified as X
+marks in FIGS. 6 and 12.
+
+In performing a local simulation, the next steps may be
+provided.
+
+(e1) determining whether the actual outputs match with the
+expected outputs obtained in the step (a), wherein the actual
+outputs are outputs obtained from an execution in which the at
+least one local simulation among the plurality of local simu-
+lations is executed independently with other local simulations
+by using the expected inputs as inputs of simulation for local
+design object corresponding to the local simulation while
+omitting a communication and a synchronization with other
+local simulations;
+
+(e2) if the actual outputs do not match with the expected
+outputs in the step (1), informing other local simulations of
+an occurrence of mismatch and a corresponding simulation
+time at which the mismatch occurred,
+
+(e3) in each of the local simulations, determining whether
+the roll-back is needed by comparing the corresponding
+simulation time informed by the local simulation in which the
+mismatch occurred in the step (e2) to a current simulation
+time, and performing the roll-back if it is determined that the
+roll-back is needed, and
+
+(e4) executing at least one local simulation among the
+plurality of local simulations by using the actual inputs as
+inputs of simulation for local design object corresponding to
+the local simulation, wherein the actual inputs are inputs
+obtained from an execution in which the at least one local
+simulation is executed while performing a communication
+and a synchronization with other local simulations.
+
+10
+
+15
+
+20
+
+we
+oa
+
+50
+
+60
+
+42
+
+Alternatively, in performing a local simulation, the nex
+steps may be provided.
+
+(f1) determining whether the actual outputs match with the
+expected outputs obtained in the step (a), wherein the actua.
+outputs are outputs obtained from an execution in which the a
+least one local simulation among the plurality of local simu-
+lations is executed by using the expected inputs as inputs o
+simulation for local design object corresponding to the loca
+simulation while omitting a communication and a synchro-
+nization with other local simulations;
+
+(£2) if the actual outputs do not match with the expected
+outputs in the step (f1), informing other local simulations o
+an occurrence of mismatch and a corresponding simulation
+time t_d at which the mismatch occurred,
+
+(£3) in each of the local simulations, comparing the corre-
+sponding simulation time t_d, which is informed by the loca:
+simulation in which the mismatch occurred in the step (£2), to
+a current simulation time t_d of each of local simulations,
+
+(f4) setting the current simulation time of every local simu-
+lation identical by either determining that a roll-back is
+needed if the time t_c is later than the time t_d (1e., t_c>t_d)
+and performed a roll-back, or determining that a roll-forward
+is needed if the time t_c is earlier than the time t_d (ie.,
+t_c<t_d) and performing a roll-forward, and
+
+(f5) executing every local simulation by using actual inputs
+as inputs of simulation for local design object corresponding
+to the local simulation, wherein the actual inputs are inputs
+obtained from an execution in which the every local simula-
+tion is executed while performing a communication and a
+synchronization with other local simulations.
+
+Details for these steps are shown as flow charts in FIGS.
+26-29, especially in FIGS. 26 and 27.
+
+FIG. 27 is another example of the overall flow diagram for
+the execution of the local simulation for the execution of
+distributed-processing-based parallel simulation (sub-block
+$212 in FIG. 25).
+
+Therefore, it is possible to exist other flow diagrams for the
+execution of distributed-processing-based parallel simula-
+tion. Also, the execution order of the sub-blocks can be
+changed if it is not disturb the correct execution of the entire
+processes, or more than one sub-block can be executed at the
+same time if it is also not disturb the correct execution of the
+entire processes.
+
+In FIG. 27, the flow diagram is consisted of sixteen sub-
+blocks excluding start and end. At step S298, the present
+simulation time is set to 0, and the flow proceeds to step S300.
+At step S300, if the possible roll-back is occurred in other
+local simulation, the flow proceeds to step S310, otherwise
+proceeds to step $302. At step S302, ifa checkpoint should be
+generated at the present simulation time and there is no check-
+point generated earner, then a checkpoint is generated at the
+present simulation time. The flow proceeds to step $318 if the
+present simulation time of local simulation is equal to the
+actual roll-forward time, or it proceeds to step $322 if it is
+greater than or equal to the simulation end time. If none of
+these holds, run forward a local simulation with an expected
+input, obtain an actual output, and compare the actual output
+with an expected output. Then, the flow proceeds to step
+$306. At step S306, if the correct output and the expected
+output obtained at step S302 match, proceed to step S304, or
+proceed to step $308 ifno match. At step S304, set the present
+simulation time of the local simulation to the event time of
+actual output (the time of actual output change happening),
+and proceed to step $302. At step $308, pause the simulation
+temporarily, send an occurrence of possible rollback and the
+present simulation time (the possible roll-back time) to other
+local simulations, then proceed to step $310. At step $310, all
+

@@ -1,0 +1,42 @@
+US 8,674,721 B2
+
+Sheet 39 of 52
+
+Mar. 18, 2014
+
+U.S. Patent
+
+3(11)
+
+2(10)
+
+1(9)
+
+Figure 39
+
+Invalid/Unstable/Unreadable Data
+
+Per]
+eesanee,
+Seg
+
+)
+
+0
+1
+
+Ss
+S
+Sub-cycle
+
+CLK
+CLK
+T
+T
+Sub-cyele
+Config
+(Latch Enable
+
+Figure 40
+
+ee Invalid/Unstable/Unreadable Data

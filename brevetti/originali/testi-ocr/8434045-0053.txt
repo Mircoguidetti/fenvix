@@ -1,0 +1,38 @@
+U.S. Patent Apr. 30, 2013 Sheet 48 of 56 US 8,434,045 B1
+
+5020
+
+Memory
+
+address iz chit
+
+word
+
+Mem
+adrs
+
+binary
+
+255 | (L111 111 | 252.4
+
+e
+)
+Memory e
+address | lo-bit word in memory location
+in binazy 5 JO01 Li. | BeBra
+4 J001 110 | 3:By
+3 J001 101 | BBiy
+12 JOG1 L0G | BBs
+1 J001 OlL | BB
+0 J0U1 O10 | ByBy
+g 001 00 BB
+g J001 000 |} BBs
+7 9000 111 | Assy
+6 J000 110 | Asap
+5 9000 101 | Adar
+4 J000 L0G | ALAS
+3 1000 O11 | ANA,
+2 1000 O10 | Ay
+1 J000 O01 | Asay
+( 000 000 } AlAs
+

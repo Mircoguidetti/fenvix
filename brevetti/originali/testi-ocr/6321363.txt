@@ -1,0 +1,1385 @@
+US006321363B1
+
+(12) United States Patent
+
+(54)
+
+(10) Patent N0.:
+
+Huang et al.
+
+(45) Date of Patent:
+
+INCREMENTAL SIMULATION USING
+PREVIOUS SIMULATION RESULTS AND
+
+5,051,938 *
+5,111,413 *
+
+9/1991 Hyduke ................................ .. 703/15
+5/1992 LaZansky et a1. ..
+703/14
+
+KNOWLEDGE OF CHANGES TO
+
+2883;?
+
+$1332 24$“? "('1 ' ' ' ' ' ' '
+
+' ' ' ' " 3Z2
+
+gggggggg $13,?“ ACHIEVE FAST
+
+5,838,947
+,
+,
+* 11/1998 Drum
+Sarin
+a 0 .............
+e a . . ..
+
+703/14
+
+Yen-son Huang, sarawga, W98);
+
+336E323 * 52333 $532525. 6.5.51‘
+
+111 3121i?
+
+Martin LIL HS1I1Chu(TW); chia'Huei
+
+6,134,705 * 10/2000 Pedersen eta. .................... .. 716/18
+
+(75)
+
+Lee; Jensen Tsai, both of San Jose, CA
+(Us)
+_
+
+_
+
+Notice:
+
+Nov. 20, 2001
+
+OTHER PUBLICATIONS
+Ribas—Xirgo et al. (“On the reuse of symbolic simulation
+
+(73) Asslgnees' Novas sot'tware Inc" San_JOSe’ CA
+(*)
+
+US 6,321,363 B1
+
+results for incremental equivalence veri?cation of
+
+(US)> Spnngsoft Inc" Hsmchu
+
+sWitch—level circuits”, Proceedings of Design, Automation
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+and Test In Europe’ 1998 pp' 624 629)’ Feb' 1998'
+* cited by examiner
+
+U'S'C' 154(k)) by 0 days'
+
+-
+
+_
+
+*
+
+Primary Examiner—MattheW Smith
+Assistant Examiner—Phallaka Kik
+
+(21) Appl- NOJ 09/228,905
+(22) Filed:
+Jan. 11, 1999
+
+(74) Attorney, Agent, or Firm—Smith-Hill and Bedell
+(57)
+ABSTRACT
+
+(51)
+
+Prior Simulation results and model Changes are used to
+Shorten re_simulation
+in improved design Veri?cation
+methodology, Wherein simulator is re-run on design revi
+sion. Accelerated incremental simulation scheme boosts
+
+(58)
+
+Int. Cl.7 .................................................... .. G06F 17/50
+U-S- Cl- .................................. ..
+Field of Search ..................... .. 716/1—21; 703/14—16
+_
+
+(56)
+4,827,427
+
+References Clted
+
+engineer design and veri?cation productivity, and facilitates
+
+U'S' PATENT DOCUMENTS
+
+storage of different design revisions and simulation results.
+
+5/1989 Hyduke ................................ .. 703/14
+
+6 Claims, 5 Drawing Sheets
+
+/ 7°
+Decide (V. I. C) e the set of variant, invariant, and
+conditional blocks 7' by mapping the revised design to
+
+the original design,
+1'
+
+Adjust (V, I, C) to take into account the not-dumped
+
+signals,
+
+Estimate cost. If there is no gain doing incremental
+
+simulation, stop and perform regular simulation,
+
+Perform incremental simulation.
+
+72.
+
+U.S. Patent
+
+Nov. 20, 2001
+
+Sheet 1 of5
+
+US 6,321,363 B1
+
+SIMULATION FOR
+2 \
+
+x HOURS
+
+R
+
+MODIFIED
+
+INCREMENTAL
+SIMULATION
+
+4
+
+FOR Y HOURS
+
+FIG. 1
+12
+
+A
+
+P1
+
+@3FIG. 2A
+
+E
+
+16
+
+18 P3
+
+F
+
+20
+N
+22
+
+G
+
+P4
+
+H
+
+_
+
+_
+
+_
+
+A [-
+
+424
+
+|
+
+_/26
+_
+
+FIG. 2B
+
+_
+
+_
+
+_
+
+_J
+
+P1
+
+I
+
+_
+
+_
+
+U.S. Patent
+
+Nov. 20, 2001
+
+Sheet 3 of5
+
+US 6,321,363 B1
+
+[.1
+
+70
+
+Decide (V. l. C) a the set of variant, invariant, and
+conditional blocks by mapping \hc revised design ie
+
+the original design.
+1'
+
+Adjust (V, I, C] to take into account the nol~dumped
+
+signals‘
+
+Eslimate cost. If there is no gain doing incrementai
+
+simulation, stop and perform regular simulation
+
+Perform incremental simulaiionr
+
+FIG. 4
+
+71.
+
+U.S. Patent
+
+Nov. 20, 2001
+
+Sheet 4 of5
+
+US 6,321,363 B1
+
+FIG. 5A
+30
+lnitialimtion. Set all blocks in C in copy mode.
+
+l
+
+#8
+
+3.
+
+lnitializc cmTcnt simulation time T.
+
+Ll
+
+%
+
+g4
+
+Loop‘ compute each nmnablc
+
+Whcn done
+
+block in V and Canddoq.
+
+l
+
+20
+
+F or each output signal which has a
+
+value change. and suppose the
+signal drives a block B, do.‘
+
+Scl B runnablc
+
+No
+
+Are all inputs to B now
+the same as those in the
+
+Are all inputs to B no“
+still the same as those
+in the dump ? ‘
+
+Sci B to copy mode,
+
+1
+
+Set B to compute mode.
+
+l
+Sct B runnablc
+
+l
+~10)
+
+L-—-——-—|
+
+Yes
+
+(B stays in copy mode)
+
+U.S. Patent
+
+L2
+
+Nov. 20, 2001
+
+Sheet 5 of5
+
+US 6,321,363 B1
+
+i
+For each V not scheduled, and each C in compute
+mode and not scheduled, having input signals from an
+Invariant block or from a Conditional block which is
+
+currently in copy mode, ?nd next value change from
+
+the dump ?le. Schedule the block accordingly.
+
+4
+Find next simulation time T’ which is the smallest
+
+#100
+
+among the scheduled V or C blocks.
+
+l
+Advance current simulation time to T‘_
+
+FIG. 5B
+
+wloe
+
+US 6,321,363 B1
+1
+
+2
+
+INCREMENTAL SIMULATION USING
+PREVIOUS SIMULATION RESULTS AND
+KNOWLEDGE OF CHANGES TO
+SIMULATION MODEL TO ACHIEVE FAST
+SIMULATION TIME
+
+Workstations and/or distributed netWork systems or multi
+user combinations thereof.
+
+In particular, preferred embodiment of such novel soft
+Ware includes one or more application programs and/or
+
+associated data ?les effectively to achieve improved system,
+
+logic, and/or circuit simulation performance, namely by
+reducing time to re-simulate thereof, Whereby earlier or
+
+FIELD OF INVENTION
+
+contemporaneous simulation results and/or knoWledge of
+Invention relates to computer-aided veri?cation tools,
+changes made to subject design are used therefor.
+particularly incremental simulation of electronic circuit 10
+Hence, as shoWn in FIG. 1, for example, When simulation
+designs.
+model V 2 and prior simulation is accomplished in X time
+to complete simulation run, and thereby produce simulation
+BACKGROUND OF INVENTION
+result R 4, then substantial performance improvement is
+attained over prior approach. In this improved manner, V 2
+In electronic circuit design, engineers use may conven
+tional logic simulator for design veri?cation, such that When 15 becomes V‘ 6, Wherein improved re-simulation scheme
+described herein operates using V 2, V‘ 6, and R 4 values;
+design problem is discovered during simulation, for
+and neW simulation result R‘ 8 is thereby obtained in
+example, engineers may seek to identify and correct certain
+substantially
+shorter time than X, preferably through effec
+circuit component or portion of subject design that causes
+tive usage of earlier and/or contemporaneous simulation
+such problem. Then, after design correction, revised design
+result R as Well as obtained knoWledge about value differ
+is often re-simulated. Depending design siZe and
+ence betWeen V 2 and V‘ 6.
+complexity, simulation time may vary signi?cantly. Further,
+
+Optionally, engineering productivity may be enhanced
+
+during chip-level or system integration phase, circuit design
+
+further by integrating hardWare description language (HDL)
+
+changes usually require re-simulation of entire chip or
+system, resulting in increased simulation time, Which may
+
+detrimentally impact product delivery.
+SUMMARY OF INVENTION
+
+debugger or other related EDA tool With incremental or
+25
+
+re-simulation methodology described herein, especially
+When employed in chip or system integration level design
+and/or veri?cation. Thus, various design versions and simu
+lation results thereof may be stored and managed more
+
+Invention resides in automated electronic design method
+
+ology and system for reducing re-simulation time, Whereby
+previous simulation results and knowledge of changes made
+to design are used.
+
+ef?ciently and quickly.
+In preferred embodiment described herein, logic simula
+tion may be performed using digital logic or circuit simu
+lator or functionally equivalent design veri?cation applica
+
+Accordingly, given simulation model V, for example,
+
+tion program, such as available commercially from Cadence
+
+Whereby prior simulation approach took X amount of time
+
+Design Systems, Synopsys, etc., in cooperation With one or
+
+to run simulator to come up With simulation result R, then 35 more simulation models having various parts, such as:
+
+improvement is provided over prior approach, such that V
+becomes V‘, Wherein improved re-simulation scheme oper
+ates using V, V‘, and R values, and neW simulation result R‘
+is thereby obtained in substantially shorter time than X,
+through effective usage of previous simulation result R and
+knoWledge about difference betWeen V and V‘.
+
+input/output (I/O) ports, registers, combinatorial circuits,
+and/or testbench facility. I/O ports, or primary I/O ports,
+may be provided on chip boundary, having various input and
+output ports. Input ports are those connection points Where
+
+signal values or other electronic stimuli may be applied, and
+output ports are those connection points Where resultant
+signal values or other stimuli accordingly may be observed.
+Furthermore, When integrated With hardWare description
+Also, registers are storage elements that can hold values
+language (HDL) debugger, such incremental or
+independent of input, and do not change such values until
+re-simulation scheme substantially improves engineer
+productivity, particularly at chip or system integration level 45 certain events occur (e.g., clock arrival.) Combinatorial
+design veri?cation. Accordingly, different design versions
+circuits include gates, such as logical AND/OR/NOT/etc.,
+and corresponding simulation results are more easily stored
+for performing Boolean or other related functions on ports
+
+and managed.
+
+and registers, for example. Further, such circuits may couple
+input ports and/or register outputs to output ports and/or
+
+BRIEF DESCRIPTION OF DRAWINGS
+
+FIG. 1 is general diagram of inventive methodology.
+
+register inputs. Moreover, so-called testbenches are used to
+generate test, control, data or other signal values as stimuli
+
+for application to various input ports.
+
+FIGS. 2A—B and 3A—B are sample logic diagrams to
+Generally, therefore, simulator program operates initially
+illustrate present invention.
+by evaluating testbench to generate data log or list of time
+FIGS. 4 and 5A—B are How charts of operational steps for 55 and/or other values applicable to certain input ports. When
+
+implementing present invention.
+
+DETAILED DESCRIPTION OF PREFERRED
+
+EMBODIMENT(S)
+
+such values change or otherWise transition logically or
+
+electrically as inputs to combinatorial circuits, then such
+circuits are evaluated by simulator to determine neW values
+
+as next-state or subsequent time slice output signals for
+
+Preferred embodiment is implemented in electronic
+
+current, next or other subsequent temporal cycle for simu
+
+design automation (EDA) softWare, ?rmWare, and/or asso
+
+lation run. As appropriate, gate or other circuit delays may
+be applied thereto. Moreover, if register or other circuit
+triggering event is detected, any value held by such triggered
+register or circuit may be updated appropriately, for
+
+ciated hardWare as Well as system and/or circuit design
+
+and/or veri?cation methodologies associated thereWith.
+
+Hence, present improvement contemplates functional coop
+
+eration of novel design and/or veri?cation softWare, for 65 example, by propagating input value or signal representative
+example, With conventional computing or processing
+thereof. Again, as appropriate gate or other circuit delays
+
+equipment, such as computer-aided engineering design
+
+may be applied on such registers or circuits.
+
+US 6,321,363 B1
+3
+
+4
+
+Simulator operation continues execution over incremental
+
+be re-computed for various applicable simulation times. For
+
+time steps according to subject design simulation models
+and any input values applied thereto, until quiescent state or
+
+example, at simulation time 1, P1 is calculated as 0 value,
+Which is same as original simulation run. Hence, at simu
+lation time 1, conditionals are not evaluated. Next, at simu
+
+similar pause, halt, or other non-simulating condition is
+reached according to subject simulation model, or When
+user-speci?ed or programmed condition, or simulation time
+
+lation time 2, P1 value is computed as 1, Which differs from
+original run value. Thus, conditionals are evaluated
+appropriately, Whereupon M value may be determined cor
+respondingly to change from 0 to 1. Furthermore, simulation
+time 3 computed value for M is determined to change from
+
+or event is reached. During simulation run, simulator com
+
+putes neW signal values for each signal in combinatorial
+circuits, register outputs, and output ports. NeW values, as
+Well as simulation times, are recorded in simulation result
+?le or data log.
+
+10
+
+Optionally, present methodology and system may apply
+
+FIG. 2A logic diagram of sample combinatorial circuit or
+simulation model thereof, including interconnected AND
+
+incremental simulation as Well to circuits containing
+
+register-type sequential circuits. In this case, any invariants
+circuit portions are considered independent of change; and,
+
+gates 12, 14, 16, 18, 20, 22 and various associated I/O ports,
+serves to illustrate incremental simulation aspect of present
+
+1 to 0.
+
+15
+
+register-type circuits included therein do not matter for
+
+novel design and veri?cation methodology and system.
+Here, digital test vectors or speci?ed input signals may be
+
+present purpose. Regarding any variants circuit portions,
+such portions, Which may contain register-type circuits, are
+
+applied to input ports A, B, C, D, E, F, G, H, for example,
+
+re-simulated from beginning to end simulation times.
+
+as input values (0, 0, 0, 0, 1, 1, 1, 1) at simulation time 1, as
+input values (1, 0, 1, 1, 1, 0, 0, 0) at simulation time 2, and
+input values (1, 1, 1, 1, 0, 0, 0, 0) at simulation time 3.
+
+Additionally, regarding any conditionals circuit portions,
+such portions may be re?ned further, particularly by divid
+ing such portions into tWo sub-categories: i.e., pure
+conditionals, and register-conditionals. So-called pure
+
+Hence, such sample Boolean logic appropriately provides:
+
+M=0, N=1 at time 1, M=0, N=0 at time 2, and M=1, N=0 at
+conditionals are sub-circuits Which may be extracted from
+time 3.
+original conditionals containing substantially all combina
+In FIG. 2B, above sample combinatorial circuit may be 25 torial circuits. And so-called register-conditionals are sub
+circuits Which may be extracted from original conditionals
+modi?ed, Whereby inverter 28 is added as shoWn to negate
+
+signal B prior to application to AND gate 12. Further,
+
+containing substantially all registers.
+
+resimulation of such modi?ed circuit design is run by
+
+present design veri?cation system, particularly by applying
+
+Preferably, because of foregoing re?nement of various
+portions, incremental simulation scheme is performed such
+
+same previous input test vectors.
+
+that values from signals interconnecting invariants, variants,
+
+NoW, some parts or portions of neWly con?gured combi
+natorial circuit, shoWn in FIG. 2B, may be mapped corre
+
+and conditionals, as Well as signals interconnecting pure
+conditionals and register-conditionals are provided in simu
+lation result ?le.
+
+spondingly to original unmodi?ed circuit design, shoWn in
+FIG. 2A. In particular, signal values in such corresponding
+
+FIG. 3A logic diagram of another sample combinatorial
+
+unmodi?ed circuit part or portion also remain unchanged 35 circuit or simulation model thereof, including intercon
+
+and speci?cally not re-simulated, i.e., during subsequent
+
+nected AND gates 30, 32, 34, 36, 46, 48, D-type ?ip-?ops
+
+re-simulation of such modi?ed circuit design. HoWever,
+other parts or portions include circuit changes, and, thus,
+
+38, 40, 42, 44, 50, 52 and various associated I/O ports,
+
+require re-simulation, preferably from beginning to end
+
+present novel design and veri?cation methodology and
+system.
+
+serves further to illustrate incremental simulation aspect of
+
+simulation times.
+
+Furthermore, although some neWly modi?ed circuit parts
+or portions may be mapped to original circuits, some input
+
+Here, incremental simulation is performed on circuits
+containing one or more register-type circuits, substantially
+as described herein. FIG. 3B logic diagram shoWs modi?ed
+
+signals applicable thereto are connected to one or more
+
+outputs of such circuits including such modi?ed logic. In 45 subject circuit design With various apportionments (i.e., as
+this case, such modi?ed circuit portions are re-simulated for
+described further herein, regular dotted line portion 64
+simulation cycles When values on certain signals differ from
+encloses part of circuits of “invariant” case, thick dash
+original simulation run.
+dotted line portion 54 encloses part of circuits of “variant”
+case, including modi?cation inverter 58, and thick dotted
+Still referring to FIG. 2B, modi?ed subject circuit design
+line portions 56, 60, 62 enclose part of circuits of “condi
+is shoWn With various apportionments (i.e., as described
+further herein, regular dotted line portion 29 encloses part of
+tional” case).
+circuits of “invariant” case, thick dash-dotted line portion 24
+Regarding invariants sub-circuit type, Which are change
+encloses part of circuits of “variant” case, and thick dotted
+line portion 26 encloses part of circuits of “conditional”
+
+case).
+Preferably, present novel incremental simulation method
+ology and system is accomplished using one or more signal
+values Which interconnect such invariants, variants, and/or
+conditionals circuit portions, Which are provided in simula
+tion result or data log ?le. For example, representative
+
+independent, and variants sub-circuit type, Which are
+re-simulated entirely, such tWo sub-circuit types may handle
+55
+
+simulation delay calculations. In addition, regarding pure
+conditionals and register-conditionals sub-circuit types, fol
+
+loWing preferred approaches may be taken for handling
+simulation delay calculations:
+
+Register-Conditionals:
+
+values of P1 and P2 shoWn may be saved in simulation result
+
+To evaluate signal propagation and functionality through
+register-conditionals sub-circuit block, simulation event(s)
+
+?le, and, further, by applying input test vectors to original
+circuit, then present simulation scheme initially produces:
+
+speci?ed register delay has elapsed. MeanWhile, such reg
+
+are scheduled to be triggered or otherWise invoked after
+
+P1=0, P2=0 at simulation time 1; P1=0, P2=1 at simulation
+ister sub-circuit(s) may continues to hold unchanged value
+time 2; and P1=1, P2=1 at simulation time 3.
+65 (s). Then, When such simulation event(s) occur, neWly
+computed values corresponding thereto are set on such
+Then, to perform incremental simulation on neWly
+modi?ed circuit of present example, P1 or other value may
+register(s).
+
+US 6,321,363 B1
+5
+
+6
+
+To evaluate signal propagation and functionality through
+
+initial blocks, alWays blocks, and rnodule instantiations.
+Preferably, incrernental simulation is directed at relatively
+
+Pure-Conditionals:
+
+small or minor changes, relative to original design.
+In accordance With present invention, various design
+
+pure-conditionals sub-circuit block, in response to value
+changes of input signals, all sub-circuit block gates are
+
+changes or rnodi?cations are conternplated, such as: adding
+
+processed or otherWise calculated for simulation at same
+
+neW signal, rernoving signal, rnodifying signal (e.g., by
+
+time, While accounting for any delays on each gate. After
+
+changing number of signal bits), adding neW process block,
+
+such calculation pass, events may be scheduled for each
+
+rernoving process block, rnodifying process block, inserting
+
+output signal thereof. Tirne arnounts scheduled for each
+
+neW node in hierarchy (e.g., by adding cornponent instan
+
+event to ?re up or otherWise invoked may be based on all
+
+delays aggregated collectively for particular paths.
+
+10
+
+If such sirnulation scheduling results in con?icting mul
+tiple events for same output signal, then such case may be
+resolved as folloWs:
+
+1. If output signal delay is “transport” type, then such
+events are left unchanged as originally scheduled.
+
+tiation staternent), rernoving node from hierarchy (e.g., by
+removing cornponent instantiation staternent), rnodifying
+Wiring to node in hierarchy (e.g., by modifying cornponent
+instantiation staternent), renarning (e.g., signal, process
+block, entity, or architecture), etc.
+
+15
+
+Renarne cases are appropriate When user can provides list
+
+of name rnappings for corresponding conversion betWeen
+
+2. OtherWise, if such signal delay type is “inertial”, then
+
+revised and original names. In particular, When renarne cases
+
+events triggered sooner may be canceled by events
+
+are excluded, other rernaining cases in subject design may be
+categoriZed as: no change in hierarchy, and change in
+
+triggered at relatively later simulation time.
+Optionally, present incrernental re-sirnulation methodol
+ogy and/or system may be applied as Well at system and/or
+circuit designs speci?ed at other higher or loWer functional
+abstraction levels, such as register transfer level (RTL),
+behavioral, etc. Preferred scherne steps folloW:
+
+hierarchy.
+In case of no change in hierarchy, speci?ed signals,
+
+process blocks, and/or Wiring may be added, deleted, and/or
+rnodi?ed relative to speci?ed instances, preferably Without
+affecting hierarchy tree. Generally, nodes in hierarchy tree
+1. Deern each functional or behavioral block as “box”
+25 may be mapped in straightforWard fashion from revised
+With input and output signals.
+model to original model. Thus, for each node in given design
+2. Identify blocks containing changes in neW circuit; call
+hierarchy tree, changed process or instantiation blocks (i.e.,
+such blocks variants.
+variants) may be separated from unchanged blocks (i.e.,
+3. Identify blocks rnapped completely to original design,
+invariants or conditionals).
+and inputs are independent of changes; call such blocks
+
+Then, after such processing is done for each and every
+node, next step is to separate invariants frorn conditionals,
+
+invariants.
+4. Other blocks are conditionals. For conditionals blocks,
+
+preferably by tracing signals. Any unchanged block Whose
+
+identify those Which contain “registers”, then extract
+
+input is tied to variants or conditionals are then designated
+
+as conditionals, preferably in iterative rnanner until number
+“registers” by dividing blocks into sub-blocks. When
+extraction done, then resulting sub-blocks deerned 35 of conditionals does not change. Furtherrnore, registers in
+
+pure-conditionals and register-conditionals. OtherWise,
+
+process blocks in conditionals group are identi?ed and
+
+consider such conditionals as variants.
+
+separated into pure-conditionals, register-conditionals, or
+variants using procedure described herein.
+
+5. After variants, invariants, pure-conditionals and
+
+In particular, for each type of node in design hierarchy or
+entity-architecture, folloWing sets are de?ned accordingly:
+I0: Set of input ports not changed
+in same manner.
+Iv: Set of input ports neW or changed
+In particular, according to aspect of present invention,
+revised simulation model is appropriately mapped to origi
+B0 : Set of process/instantiation blocks not changed
+nal simulation model. For example, so-called VHDL-forrnat
+Bv: Set of process/instantiation blocks neW or changed
+high-level description rnodel ?le may be used accordingly, 45 Further, for each node in hierarchy or instance of entity
+register-conditionals blocks are decided, incrernental
+re-sirnulation scherne described herein may be applied
+
+thereby de?ning prototype design having hierarchically
+
+organiZed architecture entities. Thus, entity architecture may
+include: signal declarations, including I/O ports, process
+blocks, cornponent instantiations, and/or other related func
+tional design entities.
+More particularly, cornponent instantiation represents
+
+“placement” of entity architecture. Through cornponent
+instantiations, entity architectures may be placed inside or
+
+outside other entity architectures, thereby forming hierarchy
+tree structure. Cornponent instantiations may also specify 55
+
+architecture, folloWing sets are de?ned:
+
+IIO: Set of input ports not changed
+IIV: Set of input ports neW or changed
+BB0: Set of process or instantiation blocks not changed
+BBV: Set of process or instantiation blocks neW or
+
+changed, i.e., variants blocks
+IIC: Set of input ports not changed, but during sirnulation,
+values may different from original run
+BBC: Set of process or instantiation blocks not changed,
+
+but during sirnulation, they may re-calculated from
+
+Wiring of signals betWeen placed entity architectures to
+containing entity architecture. Additionally, process block
+may specify sequential processing of circuit design blocks.
+
+time to time, i.e., conditionals blocks
+BBr: Set of conditionals blocks contain internal registers
+
+Entity architecture may contain number of process blocks,
+and signals may be Wired betWeen process blocks.
+Hence, When Verilog or VHDL-forrnat design or model is
+
+or latches; “internal” registers and latches are those
+Whose outputs are not outputs of containing block.
+Furtherrnore, regarding case of no change in hierarchy,
+
+revised according to preferred rnethodology and/or system,
+for example, particular changes may arise in signal
+declarations, process blocks, and/or cornponent instantia
+tions. In case of Verilog rnodel forrnat, sirnulation design 65
+
+modules are similarly organiZed hierarchically, and thereby
+correspondingly contain signal declarations with I/O ports,
+
+folloWing preferred methodology is applied using foregoing
+de?ned sets:
+
+1. Sort changed input ports and changed blocks in each
+entity-architecture. For each type of node in hierarchy
+tree, partition input ports, process blocks, and instan
+tiation blocks into I I B0, and Bv.
+
+US 6,321,363 B1
+7
+
+8
+
+2. Initialize partitions on input ports and blocks for each
+
+instance in design hierarchy. For each node in hierarchy
+
+In addition, conditional block sWitches from compute
+mode to copy mode When folloWing occurs, causing Iv and
+
+tree, make IIO same as I0, IIV same as Iv, BB0 same as
+
+Ic values to be same as in dump ?le:
+
+B0 and BBV same as Bv from corresponding node type.
+Set IIC, BBC and BB, to empty.
+3. Sort input ports on unchanged instances, but may have
+different values at various time comparing With original
+
+1. Variant block is executed, and value change arrives on
+signal in Iv, and value is same as in dump ?le; or
+2. Conditional block in compute mode is executed, and
+value change arrives on signal in Ic, and value is same
+run. For each node in hierarchy tree, examine each
+as in dump ?le.
+member in H0. If connected to member in BBV or BBC,
+Variant
+block processing is substantially similar to con
+then move from He to H6.
+10 ditional block processing in compute mode, as described
+4. Sort unchanged blocks, but inputs may have different
+herein. But, variant blocks need not compare current input
+values at various time comparing With original run. For
+signal values With values in dump ?le. In particular, variant
+each node in hierarchy tree, examine each member in
+block may be executed When folloWing occurs:
+BB0. If connected to member in BBV, BBC or IIC, then
+1. Variant block is executed, and value change arrives on
+move from BB0 to BBC.
+signal in Iv;
+5. Repeat Step 3 and Step 4 until no more changes.
+6. Sort conditionals blocks that contain internal registers
+2. Conditional block in compute mode is executed, and
+or latches. For each node in hierarchy, examine each
+value change arrives on Ic signal; or
+member in BBC. If internal registers or latches are
+3. Detected in dump ?le that value change occurs on
+contained, then move to BB,.
+signal in Ii, or Ic Whose driving conditional block is in
+7. Decide if conditionals blocks that contain internal
+copy mode.
+registers or latches should become variants blocks, or
+For time-saving analysis described herein, folloWing val
+
+split into sub-blocks With each sub-block becoming
+
+ues are de?ned:
+
+variants or conditionals.
+
+B: Number of blocks in model
+
+When computing variant or conditional blocks, input 25
+signal values may be determined for simulation thereof
+Although output values for variant blocks are readily
+available, other values may be more readily obtained from
+dump ?le, or if not present in dump ?le, then converted from
+block driving such signals to variant block.
+
+S: Number of signals in model
+T: Number of time units simulated
+f: Percentage of blocks ?red per time unit
+
+Pblock: Average processing time on executing block
+Psigmlupdm: Average processing time on scheduling block
+
+and conditional blocks are treated differently. Invariant
+
+for execution
+Psche d“ ,6: Average processing time on updating and propa
+
+blocks are not re-computed, thereby effectively skipped for
+re-simulation. Variant blocks are re-computed, and, thus,
+
+Hence, estimated total time for simulation folloWs:
+
+Further, during incremental simulation, variant, invariant,
+
+scheduled for execution as in normal simulation scheme,
+
+(i.e., input signal changes, regardless of computed or copied
+results, trigger re-computation of such blocks.)
+
+gating signal
+35
+
+Preferably, condition blocks are provided in “compute”
+and “copy” modes. Conditional block is in compute mode
+
+When input signals have different values than in dump ?le,
+and copy mode When value change on input signals causes
+such values to be same as in dump ?le. Moreover, When
+
+conditional block is in copy mode, output signals values are
+
+obtained directly from dump ?le, and When conditional
+block is in compute mode, output signals are thereby cal 45
+culated.
+Input signals to conditional or variant block are sourced
+from variant blocks, invariant blocks, or conditional blocks.
+
+As speci?ed herein, Iv represents input signals from variant
+blocks, Ii represent input signals from invariant blocks, and
+Ic represents input signals from conditional blocks.
+During signal processing, conditional blocks initially are
+in copy mode (i.e., output signals of conditional blocks
+
+B *fk (Pbloc/(+1)schedule)*T+5 *f’‘PSignalupdm’q
+
+BvBl-BC: Number of blocks in variants, invariants, and
+conditionals (i.e., Bv+Bi+BC is close to B)
+SvSl-SC: Number of signals in variants, invariants, and
+conditionals (i.e., Sv+Si+SC is close to S)
+T: Number of time units simulated
+f: Percentage of blocks ?red per time unit
+
+fC: Percentage of blocks in conditionals that need
+re-calculation per time unit
+
+Pblock: Average processing time on executing block
+Psche d“ ,6: Average processing time on scheduling block for
+execution
+
+Psigmlupdm: Average processing time on updating and
+
+propagating signal
+
+Psig'mlcompare: Average‘ processing time. on comparing
+signal to decide if different from previous run
+
+obtain initial values from dump ?le Conditional block is in
+copy mode until value change on Iv or Ic, and such value is 55
+different from dump ?le. Then, conditional block is sWitched
+to compute mode.
+
+Accordingly, folloWing calculations are provided:
+
+Preferably, When conditional block is in compute mode,
+
+Removing common factor f*T,
+Original case. B (PblOCk+Pschedule)+s * Psignalupdate
+
+output values are calculated When folloWing occurs to cause
+
+Iv or Ic values to differ from dump ?le:
+1. Variant block is executed, and value change arrives on
+
+signal in Iv;
+
+Bv’?fk (Pblock-l'Pschedule)*T*SJ*Psignalupdate*T+Bcf*fc*(Pblock+
+
+Pschedule)*T+Sc*f*fc*Psignalupdate*T+Sc*f\k psignalcomparey?T
+
+vs.
+
+Revised Case:
+
++Bc*fc)*(Pbl0ck+Pschedule)+(svsc*fc)
+
+*PSignu lup dare +S*P'l
+c
+~szgna c'ompare
+'
+In Worst-case scenario, fc is equal to 1 (i.e., every block
+
+2. Conditional block in compute mode is executed, and
+value change arrives on signal in Ic; or
+in conditionals group is re-calculated.) So, revised calcula
+3. Detected in dump ?le that value change occurs on 65 tion folloWs:
+signal in Ii, or Ic Whose driving conditional block is in
+copy mode.
+
+(Bv+Bc)*(Pbloc/(+1)SChEduIQ'I'GV'I'SC) *PSignalupdME+Sc*Psignalcompare
+
+US 6,321,363 B1
+10
+Here, prefer to treating conditionals as variants, thereby
+
+mentation of invention described herein may be imple
+
+mented equivalently in hardWare, softWare, ?rmWare, and/or
+
+removing last term, Which is time to compare signal values.
+Additionally, conditionals may be merged to variants, as
+follows:
+
+other available functional components or building blocks.
+Other variations and embodiments are possible in light of
+above teachings, and it is thus intended that the scope of
+invention not be limited by this Detailed Description, but
+
+(B V+B c) * (P bloc/(+1)sch Ed” IE)+(S V+S c) *Psignalu pda re
+
+rather by claims folloWing.
+
+Thus, When conditionals are merged to variants, achieved
+simulation performance time depends on siZe of invariants,
+
+What is claimed is:
+1. A method for designing and simulating a circuit com
+
+Whereby the larger the invariants part, the bigger saving in
+
+prising the steps of:
+
+time achieved.
+
+Moreover, in best-case scenario, fC is close to 0 (i.e.,
+
+a. providing a ?rst circuit model describing the circuit as
+
+blocks in conditionals group are rarely re-calculated.)
+Hence, revised calculation folloWs:
+
+processing input signals to produce output signals,
+
+EV (Pbloc/(+1)schedule)+sv Psignalupdate-hgc Psignalcompare
+96
+
+96
+
+96
+
+a netWork of blocks, including blocks for receiving and
+
+Wherein the output signals produced by some of the
+15
+
+blocks;
+
+Because variants siZes may be relatively small (i.e.,
+
+b. performing a ?rst simulation of behavior of the circuit
+
+assuming associated signals are dumped in original run),
+prior calculation may be dominated by sjPsigmkomme.
+Thus, in best-case scenario, dominating factor in determin
+ing time for incremental simulation is ef?ciency of compar
+ing signals in conditionals With result from prior run.
+FIG. 4 illustrates general operational steps of present
+inventive methodology and associated implementation sys
+tem. Initially, system processor determines 70 sets of variant 25
+(V), invariant (I), and/or conditional (C) block states or
+representative instantiations, as applicable to subject circuit
+
+design blocks, preferably by automated mapping of revised
+design to original design.
+
+tion of at least one of the circuit blocks While descrip
+
+tions of others of the blocks remain unchanged, thereby
+to produce a second circuit model;
+d. processing the ?rst and second circuit models to
+a changed description as a variant block, to classify
+Within a fan-out cone of a variant block as a conditional
+
+block, and to classify each other unchanged block as an
+
+estimated 74, Whereby if there is no advantage or gain for
+
+invariant block; and
+
+proceeding With incremental simulation, then halt and con
+35
+
+FIGS. 5A—B detailed ?oW chart further illustrate incre
+
+e. performing a second simulation of the behavior of the
+
+circuit described by the ?st circuit model in response to
+
+the input signal during each of a plurality of successive
+
+mental simulation aspects of present invention, as imple
+mented preferably by system processor as programmably
+
+second simulation cycles, Wherein a separate decision
+made relative to each conditional block immediately
+
+con?gured per speci?cation herein. Initially, subject design
+
+preceding each second simulation cycle determines
+
+blocks are set 80 in C in copy mode, and current simulation
+time T is also set 82.
+
+Whether a state of each output signal of the conditional
+block at the end of the second simulation cycle is
+
+Feedback loop is provided 84 for computing steps shoWn
+
+thereafter determined from dump ?le data produced by
+
+for each runnable block in V and C, Which transfers to steps
+
+104, 106, 108 in FIG. 5B When done looping (L2). In
+particular, for each V not scheduled, and each C in compute 45
+
+mode, and not scheduled, having input signals from invari
+
+the ?rst simulation or determined by simulating the
+behavior of the conditional block during the second
+
+simulation cycle.
+2. The method in accordance With claim 1
+Wherein the second simulation determines states of output
+signals of the variant blocks at an end of each second
+
+ant block or from conditional block Which is currently in
+
+copy mode, neXt value change is determined 104 from dump
+?le, and block is scheduled accordingly. Next simulation
+
+simulation cycle by simulating behavior of the variant
+blocks during’that second simulation cycle, and
+
+time T‘, Which is smallest among scheduled V or C blocks,
+is determined 106, then current simulation time T‘ is
+
+advanced 108, and return loop control (L2).
+Moreover, for each output signal, Which has value change,
+Whereby such signal drives a block B, then perform 86
+folloWing steps. Determine 88 Whether B is variant block; if 55
+
+particular, Applicants contemplate that functional imple
+
+cycles;
+c. modifying the ?rst circuit model to change its descrip
+
+each block having an unchanged description that is
+
+system processor along With signals Which are not stored in
+dump ?le. Next, cost or other comparable design attribute is
+
+so, then set 90 B as runnable. OtherWise, determine 92
+Whether B is in copy mode. If so, then determine Whether all
+inputs to B are same as in dump ?le; if so, B stays in copy
+mode, and return to step 86, otherWise, set 100 B to compute
+mode. If B is determined not to be in copy mode, then
+determine 98 Whether all input to B are same as in dump ?le;
+if so, then set 98 B to copy mode. Then, B is set 102 to be
+runnable, as shoWn, and return to step 86.
+Foregoing described embodiments of the invention are
+provided as illustrations and descriptions. They are not
+intended to limit the invention to precise form described. In
+
+described by the ?rst circuit model during successive
+?rst simulation cycles, the ?rst simulation producing
+dump ?le data indicating states of block input and
+output signals betWeen successive ?rst simulation
+
+classify each block of the second circuit model having
+
+Then, such V, I, and C determinations considered 72 by
+
+tinue normal (i.e., non-incremental) simulation 76.
+
+blocks are supplied as the input signals to others of the
+
+Wherein the second simulation determines states of output
+signals of invariant blocks at the end of each second
+
+simulation cycle from the dump ?le data produced by
+the ?rst simulation.
+3. The method in accordance With claim 1 Wherein the
+separate decision made relative to each conditional block
+
+immediately preceding each second simulation cycle is
+based on a comparison of data produced during the second
+
+simulation and the dump ?le data produced by the ?rst
+simulation.
+4. The method in accordance With claim 1
+Wherein each second simulation cycle corresponds to a
+separate one of the ?rst simulation cycles, and
+65
+Wherein the separate decision made relative to each
+
+conditional block immediately preceding each second
+simulation cycle comprises comparing a determined
+
+US 6,321,363 B1
+11
+state of each input signal to the conditional block at an
+end of a preceding second simulation cycle to a deter
+mined state of each input signal to the conditional block
+at an end of a corresponding ?rst sirnulation cycle as
+
+12
+input signal to the conditional block at the end of the
+
+corresponding ?rst sirnulation cycle, the second simu
+lation determines the state of each output signal of the
+conditional block at the end of the second sirnulation
+
+indicated by the dump ?le data produced by the ?rst
+
+cycle from the dump ?le data produced by the ?rst
+
+simulation.
+5. The method in accordance with claim 4
+Wherein When the determined state of each input signal to
+the conditional block at the end of the preceding second
+sirnulation cycle fails to match the determined state of 10
+each input signal to the conditional block at the end of
+
+sirnulation indicating a state of each output signal of the
+conditional block at the end of a ?rst sirnulation cycle
+corresponding to the second sirnulation cycle.
+6. The method in accordance with claim 5
+Wherein the second sirnulation deterrnines states of output
+signals of the variant blocks at an end of each second
+
+the corresponding ?rst sirnulation cycle, the second
+sirnulation determines the state of each output signal of
+
+sirnulation cycle by simulating behavior of the variant
+blocks during that second sirnulation cycle, and
+
+the conditional block at the end of the second simula
+
+Wherein the second sirnulation deterrnines states of output
+signals of invariant blocks at the end of each second
+
+tion cycle by simulating the behavior of the conditional 15
+block during the second sirnulation cycle, and
+Wherein When the determined state of each input signal to
+the conditional block at the end of a preceding second
+sirnulation cycle matches the determined state of each
+
+sirnulation cycle from the dump ?le data produced by
+the ?rst sirnulation.
+
+

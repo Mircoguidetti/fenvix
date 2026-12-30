@@ -1,0 +1,33 @@
+U.S. Patent Jul. 15, 2014 Sheet 55 of 55 US 8,781,808 B2
+
+Figure 43
+
+aaress |
+Userclock, |
+
+MALI aes sevcasesseceeneecesuesesstes
+-—|| 104 ca \ssiclod
+datain out ny fie
+eee ie
+ia
+mill et
+“igger signal_1~?
+
+90
+shift, | pe
+clock i
+|
+nLoad/
+Shit
+
+{F
+
+load. {.-m_synchronized fo_usarclack_1-"0 S
+
+sto
+Cc
+Rae
+
+N.
+
+TAG a ve

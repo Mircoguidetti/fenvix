@@ -1,0 +1,153 @@
+US 8,674,721 B2
+
+23
+
+cuits arranged in one or more arrays, while other arrange-
+ments may not have the configurable circuits arranged in an
+array.
+
+Some embodiments might utilize alternative tile structures.
+For instance, FIG. 6 illustrates an alternative tile structure that
+is used in some embodiments. This tile 600 has four sets 605
+of 4-aligned LUTs along with their associated IMUXs. It also
+includes eight sets 610 of RMUXs and eight banks 615 of
+configuration RAM storage. Each 4-aligned LUT tile shares
+one carry chain. One example of which is described in U.S.
+patent application Ser. No. 11/082,193, now issued as U.S.
+Pat. No. 7,295,037, entitled “Configurable IC with Routing
+Circuits with Offset Connections”, filed on Mar. 15, 2005.
+One of ordinary skill in the art would appreciate that other
+organizations of LUT tiles may also be used in conjunction
+with the invention and that these organizations might have
+fewer or additional tiles.
+
+Ill. Reconfigurable IC Architecture
+
+Some embodiments of the invention can be implemented in
+a reconfigurable integrated circuit that has reconfigurable
+circuits that reconfigure (i.e., base their operation on different
+sets of configuration data) one or more times during the
+operation of the IC. Specitically, reconfigurable ICs are con-
+figurable ICs that can reconfigure during runtime. A recon-
+figurable IC typically includes reconfigurable logic circuits
+and/or reconfigurable interconnect circuits, where the recon-
+figurable logic and/or interconnect circuits are configurable
+logic and/or interconnect circuits that can “reconfigure” more
+than once at runtime. A configurable logic or interconnect
+circuit reconfigures when it bases its operation on a different
+set of configuration data.
+
+A reconfigurable circuit of some embodiments that oper-
+ates on four sets of configuration data receives its four con-
+figuration data sets sequentially in an order that loops from
+the first configuration data set to the last configuration data
+set. Such a sequential reconfiguration scheme is referred to as
+a4 “loopered” scheme. Other embodiments, however, might
+be implemented as six or eight loopered sub-cycle reconfig-
+urable circuits. In a six or eight loopered reconfigurable cir-
+cuit, a reconfigurable circuit receives six or eight configura-
+tion data sets in an order that loops from the last configuration
+data set to the first configuration data set.
+
+FIG. 7 conceptually illustrates an example of a sub-cycle
+reconfigurable IC (i.e., an IC that is reconfigurable on a sub-
+cycle basis). In this example, the sub-cycle reconfigurable IC
+implements an IC design 705 that operates at a clock speed of
+X MHz. The operations performed by the components in the
+IC design 705 can be partitioned into four sets of operations
+720-735, with each set of operations being performed at a
+clock speed of X MHz.
+
+FIG. 7 then illustrates that these four sets of operations
+720-735 can be performed by one sub-cycle reconfigurable
+IC 710 that operates at 4X MHz. In some embodiments, four
+cycles of the 4X MHz clock correspond to four sub-cycles
+within a cycle of the X MHz clock. Accordingly, this figure
+illustrates the reconfigurable IC 710 reconfiguring four times
+during four cycles of the 4X MHz clock (i.e., during four
+sub-cycles of the X MHz clock). During each of these recon-
+figurations (i.e., during each sub-cycle), the reconfigurable IC
+710 performs one of the identified four sets of operations. In
+other words, the faster operational speed of the reconfigurable
+IC 710 allows this IC to reconfigure four times during each
+cycle of the X MHz clock, in order to perform the four sets of
+operations sequentially at a 4X MHz rate instead of perform-
+ing the four sets of operations in parallel at an X MHz rate.
+IV. Transparent Storage Elements within the Routing Fabric
+
+fon
+3
+
+24
+
+As mentioned above, the configurable routing fabric of
+some embodiments is formed by configurable RMUXs along
+with the wire-segments that connect to the RMUXs, vias that
+connect to these wire segments and/or to the RMUXs, and
+buffers that buffer the signals passing along one or more of the
+wire segments. In addition to these components, the routing
+fabric of some embodiments further includes configurable
+storage elements.
+
+Having the storage elements within the routing fabric is
+highly advantageous. For instance, such storage elements
+obviate the need to route data computed by a source compo-
+nent to a second component that stores the computed data
+before routing the data to a destination component that will
+use the data. Instead, such computed data can be stored opti-
+mally within storage elements located along the existing rout-
+ing paths between source and destination components, which
+can be logic and/or interconnect circuits within the IC.
+
+Such storage functionality within the routing fabric is ideal
+when in some embodiments the destination component is
+unable to receive or process the signal from the source com-
+ponent during a certain time period. This functionality is also
+useful in some embodiments when a signal from a source
+component has insufficient time to traverse the defined route
+to reach the destination within a single clock cycle or sub-
+cycle and needs to be temporarily stored along the route
+before reaching the destination in a later clock cycle (e.g.,
+user-design clock cycle) or in a later sub-cycle in case of a
+sub-cycle reconfigurable IC. By providing storage within the
+routing fabric, the source and destination components con-
+tinue to perform operations (e.g., computational or routing)
+during the required storage time period.
+
+FIG. 8 provides an illustrative example of the functionality
+provided by placing storage elements within the routing fab-
+ric of a configurable IC. In FIG. 8, a component 810 is
+outputting a signal for processing by component 820 at clock
+cycle 1. However, component 820 is receiving a signal from
+component 830 at clock cycles 1 and 2 and a signal from
+component 840 at clock cycle 3. Therefore, the signal from
+810 may not be routed to 820 until clock cycle 4. Hence, the
+signal is stored within the storage element 850 located within
+the routing fabric. By storing the signal from 810 within the
+routing fabric during clock cycles 1 through 3, components
+810 and 820 remain free to perform other operations during
+this time period. At clock cycle 4, 820 is ready to receive the
+stored signal and therefore the storage element 850 releases
+the value. It should be apparent to one of ordinary skill in the
+art that the clock cycles of some embodiments described
+above could be either (1) sub-cycles within or between dif-
+ferent user design clock cycles of a reconfigurable IC, (2)
+user-design clock cycles, or (3) any other clock cycle.
+
+FIG. 9 illustrates several examples of different types of
+controllable storage elements 930-980 that can be located
+throughout the routing fabric 910 of a configurable IC. Each
+storage element 930-980 can be controllably enabled to store
+an output signal from a source component that is to be routed
+through the routing fabric to some destination component. In
+some embodiments, some or all of these storage elements are
+configurable storage elements whose storage operation is
+controlled by a set of configuration data stored in configura-
+tion data storage of the IC. U.S. patent application Ser. No.
+11/081,859, now issued as U.S. Pat. No. 7,342,415, describes
+a two-tiered multiplexer structure for retrieving enable sig-
+nals on a sub-cycle basis from configuration data storage for
+a particular configurable storage. It also describes building
+the first tier of such multiplexers within the output circuitry of
+the configuration storage that stores a set of configuration
+data. Such multiplexer circuitry can be used in conjunction

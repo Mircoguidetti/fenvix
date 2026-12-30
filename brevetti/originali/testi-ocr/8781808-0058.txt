@@ -1,0 +1,151 @@
+US 8,781,808 B2
+
+1
+PREDICTION-BASED DISTRIBUTED
+PARALLEL SIMULATION METHOD
+
+CROSS-REFERENCE TO RELATED PATENT
+APPLICATIONS
+
+This application is a continuation-in-part of application
+Ser. No. 12/089,665, filed Apr. 9, 2008, which is National
+Phase entry case of PCT Application PCT/KR2006/004059
+filed on Oct. 10, 2006.
+
+Also, this application claims the benefit of Korean Patent
+Application No. 10-2005-0095803, Korean Patent Applica-
+tion No. 10-2005-0098941, Korean Patent Application No.
+10-2005-0122926, Korean Patent Application No. 10-2005-
+0126636, Korean Patent Application No. 10-2006-0006079,
+Korean Patent Application No. 10-2006-0019738, Korean
+Patent Application No. 10-2006-0037412, Korean Patent
+Application No. 10-2006-0038426, Korean Patent Applica-
+tion No. 10-2006-0043611, Korean Patent Application No.
+10-2006-0048394, Korean Patent Application No. 10-2006-
+0068811, Korean Patent Application No. 10-2006-0092573,
+and Korean Patent Application No. 10-2006-0092574, filedin
+Korean Intellectual Property Office, the disclosure of whichis
+incorporated herein in its entirety by reference.
+
+BACKGROUND OF THE INVENTION
+
+(1) Field of the Invention
+
+The present invention is to increase the verification perfor-
+mance and efficiency for systematically verifying digital sys-
+tems with more than multi-million gates by using simulation
+and prototyping from Electronic System Level (ESL) down to
+Gate Level (GL) through Register Transfer Level (RTL).
+
+(2) Description of the Related Art
+
+Tn design verification, simulation is to build a pair of com-
+puter-executable models which consists of DUV (Design
+Under Verification) or one or more than one design object (to
+be defined later) inside of DUV, and TB (testbench) which
+drives it, to translate it into a sequence of machine instructions
+ofa computer through a simulation compilation process, and
+to execute it on the computer. Therefore, simulation execution
+is basically accomplished by the sequential execution of
+machine instructions ofa computer, and there are many simu-
+lation methods (event-driven simulation, cycle-based simu-
+lation, compiled simulation, interpreted simulation, co-simu-
+lation, algorithmic-level simulation, — instruction-level
+simulation, transaction-level simulation, RTL simulation,
+gate-level simulation, transistor-level simulation, circuit-
+level simulation, etc). In other words, simulation represents a
+variety of processes in which DUV and TB, that are execut-
+able SW models built in a computer at a proper abstraction
+level (there are many abstraction level existed in IC design
+such as circuit-level, transistor-level, gate-level, RTL, trans-
+action-level, instruction-level (if the design object is a pro-
+cessor), algorithmic-level, etc) by a modeling process, are
+executed in a computer to realize its functional specification
+or functional characteristic in SW. The advantage of simula-
+tion is to virtually evaluate the fimctional specification or
+functional characteristic of design object before the design
+objects is actually implemented and fabricated, to provide a
+high flexibility due to the SW nature, and to obtain high
+visibility and controllability on DUV or TB which is critical
+for debugging. But, its shortcoming is a low performance
+comes from the fact that the simulation execution is a sequen-
+tial execution of machine instructions sequence. If the design
+complexity is large alike to the modern designs having 100
+million or more gates, the simulation speed becomes
+
+10
+
+25
+
+2
+
+extremely slow (for example, it will take 3.2 years to simu-
+lation an 100 million gates design for 100,000,000 cycles by
+an event-driven simulation whose speed is 1 cycle/sec). In this
+present invention, the simulation is defined as any SW mod-
+eling and SW execution method of DUV and TB at the proper
+abstraction level. More specifically, in this present invention,
+the simulation is defined as the process including implement-
+ing the behavior of DUV and TB ata specific abstraction level
+as a specific computer data structure and its well defined
+operations on it so that it is computer-executable, and per-
+forming a series of computations and processing of the opera-
+tions on the data structure with input values in computer
+(Therefore, in this present invention, the simulation can be
+carried out by not only any commercial simulator, but also
+internally built simulators. Also, any process including a
+series of computation or processing the operations on the data
+structure with input values in computer is considered as the
+simulation if the process meets the above definition of simu-
+lation).
+
+In contrast, the traditional prototyping is to build a system
+on PCB (Printed Circuit Board) by using manufactured semi-
+conductor chips (for example, sample chips) or FPGA (Field
+Programmable Gate Array) chips, which implement DUV,
+and other components necessary to the construction of the
+entire system (in simulation, other components are modeled
+as TB), and to verify the DUV in either in-circuit or in-system
+environment while the entire system is running a real or
+almost real operation speed. If DUV and TB are not modeled
+virtually in SW, but physically implemented for verification,
+it is advantageous to verify at the extremely high speed.
+However, as in the prototyping environment the visibility and
+controllability are very low, the debugging is very difficul
+when it operates incorrectly.
+
+The design size of digital circuits or digital systems are
+growing to tens of million or hundreds of million gates and
+their functionality is becoming very complex as the IC (Inte-
+grated Circuit) design and fabrication technology has been
+being developed rapidly. Especially, system-level ICs so
+called SOC (System On Chip) has usually one or more
+embedded processor cores (RISC core or DSP core, and
+specific examples are ARM11 core from ARM or Teak DSP
+core from CEVA), and the large part of its functionality is
+realized in SW. The reduction of design time is very critical to
+the related products success because of short time to market
+due to the growing competition in the market. Therefore,
+there is a growing interest from the industry about ESL design
+methodology for designing chips. Chips that are designed by
+using ESL design methodology, which exists at the higher
+level abstraction level than traditional RTL (Register Transfer
+Level), need the SW developments that drives them as well as
+the HW designs. Therefore, in recent development trend the
+Virtual Platform which is a SW model ofa real HW (we wil
+call it VP hereafter) is built as a system level model (ESL
+model) for architecture exploration, SW development,
+HW/SW co-verification, and system verification (whereas,
+traditional prototyping is a physical platform (we will call i
+PP hereafter)). VP can be also used as an executable specifi-
+cation, i.e. a golden reference model. As VP is made of a
+higher abstraction level, its development time is short. Also, i
+can be used to verify TB before DUV is available. VP also
+plays a critical role in platform-based design (PBS), which is
+widely adopted in SOC designs, because VP can be made o
+transaction-level on-chip bus models and other transaction-
+level component models (these are called TLM models),
+which can be simulated at much higher simulation speed
+(about 100 to 10,000 times faster than RTL model). Currently,
+there are many commercial tools for creating and executing
+

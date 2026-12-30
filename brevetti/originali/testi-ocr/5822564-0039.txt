@@ -1,0 +1,47 @@
+SIGNAL SLICE : 1 OF 1; SIGNALS 1-30 OF 30 PAGE : 1 OF 1
+SCAN A WORD IN TO THE EMULATION RAM TIME RANGE: (37,434.38, 37,452.70)
+TIME SLICE: 1 OF 1; TIME (37,434.38, 37,452.70]
+
+TIME (SIMTICKS)
+GROUP AUTOGROUP 0 +06 3.74360+06 3.7438e+06 3.7440+06 3.7442e+08 3.7444e+06 3.74460+06 3.7448e+06 3.745e+06 3.74526+0
+
+testbench.addressj11:0]
+testbench.bypass_address
+testbench.bypass_din
+testbench.bypass_dout
+testbench.bypass_write
+testbench.clk
+testbench.din[31:0]
+testbench.dout[31:0]
+testbench.load_address
+testbench.Joad_din
+testbench.load_dout
+testbench.load_ write
+testbench.|p
+testbench.scan_address
+testbench.scan_din
+testbench.scan_dout
+testbench.scan_write
+testbench.scanned_address[1 1:0] ii . LOOT
+testbench.scanned_din[31:0} Cs MEA : a 41 C089588 1
+testbench.scanned_dout[31:0}
+testbench.scanned_write
+testbench.sin_address
+testbench.sin_din
+testbench.sin_dout
+testbench.sin_write
+testbench.sout_address
+testbench.sout_din
+testbench.sout_dout
+testbench.sout_write
+testbench.write
+
+FIG. 48
+
+U.S. Patent
+
+Oct. 13, 1998
+
+Sheet 37 of 46
+
+5,822,564

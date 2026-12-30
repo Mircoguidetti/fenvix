@@ -1,0 +1,178 @@
+US 8,516,454 B2
+
+29
+
+diagram 330 comprises states 334, 338, 342, 346, 348 and
+
+350, which represent the U, ML, SL, P, RD and FD classes,
+
+respectively. Transitions between states are marked by arrows
+
+in the figure. The iterative allocation process moves
+sequences from class to class (from state to state) over these
+transitions, until class U is empty and all sequences reach the
+
+ML, SL or P classes.
+
+FIG. 17 is a flow chart that schematically illustrates a
+method for reducing inter-SID communication, in accor-
+dance with an embodiment of the present invention. (The
+process is typically repeated for each inter-SID cache-line.)
+The method begins with the compiler initializing database H,
+at an initialization step 360. The currently-processed inter-
+SID cache-line is denoted c. For each sequence s that uses
+cache-line ¢ (i.e., a sequence that satisfies F(s, c)#90), the
+compiler adds the sequence to class U.
+
+The compiler then attempts to resolve cache-line ¢, i.e., to
+classify the sequences in U, using functions S and P, at a
+resolving step 364. The resolving step comprises several
+stages that are performed in succession, as follows:
+
+1) ML resolving stage: For each sequence s in class U, the
+compiler checks if the variables of cache-line c used by
+sequence s can be obtained from another sequence that
+uses this cache-line. (Possible sequences for providing
+the variables are identified using function F. Possible
+paths for transferring the variables are identified using
+function P.) Ifno sequence and path are found for obtain-
+ing the variables to sequence s, the compiler removes
+sequence s from the U class and adds it to the ML class.
+
+2) RD resolving stage: For each sequence s in class U, the
+compiler identifies (using F and P) sequences that can
+obtain the variables they need from cache-line c from a
+sequence in the ML, SL or PL classes. The compiler
+removes the identified sequences from class U and adds
+them to class RD.
+
+3) The compiler repeats the following three sub-stages
+until class U is empty:
+
+a) RD sub-stage: Using functions F and P, the compiler
+identifies sequences that can obtain the variables they
+need from cache-line c from a sequence in class SL.
+The compiler removes these sequences from class U
+and adds them to class RD.
+
+b) FD sub-stage: Using functions F and P, the compiler
+identifies sequences that can obtain the variables they
+need from cache-line c from a sequence in class RD or
+FD. The compiler removes these sequences from
+class U and adds them to class FD. If at least one
+sequence was found, the FD sub-stage is repeated.
+
+c) SL sub-stage. This stage of the process identifies and
+resolves cyclic dependency patterns among two or
+more of the sequences. A detailed example ofa cyclic
+dependency is described in section 10.3.1.2.4 of US.
+Provisional Patent Application 61/185,609, cited
+above.
+
+1. The compiler selects a sequence s in class U list of
+cache-line c. A variable denoted req_offset is set to
+F(s, c).
+
+. Using function P, the compiler scans sequences in
+class U (other than sequence s) and attempts to
+identify source sequences that can provide the vari-
+ables of cache-line c needed by sequence s at an
+offset that is not later than req_offset.
+
+. Ifa source sequence ss is found, s is set to be s=ss,
+and req_offset is set to be the offset in which ss
+needs to have the cache-line ¢ available. The pro-
+cess loops back to step 2 above.
+
+N
+
+w
+
+15
+
+N
+on
+
+35
+
+fon
+3
+
+30
+
+4. If no source sequence is found, the compiler
+removes sequence s from class U and adds it to the
+SL class.
+
+After completing resolving step 364, for a given inter-SID
+cache-line c, class U is empty and the sequences that use
+cache-line c are classified to classes ML, SL, RD and FD. The
+sequences in the ML and SL classes are defined as loading
+cache-line ¢ individually from device memory 56, and this
+definition will not change by subsequent iterations of the
+process.
+
+The compiler now attempts to allocate intra-SID resources
+for providing the inter-SID variables to the sequences in the
+RD class, at a placement step 368. Typically, as long as there
+are sequences remaining in any of the RD class lists in data-
+base H, the compiler performs the following process for a
+given inter-SID cache-line c:
+
+1) From among the sequences in the RD class of cache-line
+c, the compiler selects the sequence s having the smallest data
+size it needs from this cache-line. The compiler chooses (us-
+ing function P) a path p (or a combination of multiple paths),
+which uses a minimum amount of Intra-SID cache-line
+resources to deliver the required variables to sequence s from
+sequences that already possess these variables. Note that if
+path p traverses more than one hop (i.e., reaches sequence s
+via one or more intermediate sequences) then the resources
+over these multiple Intra-SID cache-lines along the path
+should be taken into account.
+
+2) If no suitable path p is found, step 368 terminates.
+
+3) If a suitable path p is found, the compiler removes
+sequence s from class RD and adds it to class PL.
+
+4) The compiler commits (allocates) usage of Intra-SID
+cache-lines over path p to transport the inter-SID variables of
+cache-line ¢ that are required by sequence s. The compiler
+refreshes function P to reflect possible changes in possible
+paths due to the newly-allocated resources.
+
+At this stage, the compiler typically committed intra-SID
+communication resources to some of the sequences in class
+RD, and moved them to class PL accordingly. For the
+sequences remaining in class RD, the compiler did not suc-
+ceed in finding a path with available resources for providing
+them with the necessary inter-SID variables.
+
+The compiler now reshuffles the sequences in classes RD
+and FD, at a reshuffling step 372. In this step, the compiler
+moves all the sequences in the RD and FD classes (if any
+remain) to class U. The compiler checks whether class U is
+empty, at an empty checking step 376. If there are sequences
+remaining in class U, the method loops back to step 364
+above, and the compiler continues to attempt resolving the
+currently unresolved sequences. If class U is empty, all
+sequences are classified to classes ML, SL or PL, and the
+method terminates, at a termination step 380. Each sequence
+in classes ML and SL will load the inter-SID cache-line
+individually from the device memory.
+
+Each sequence in class PL will receive the necessary inter-
+SID variables from other sequences, over a predefined and
+pre-committed path of one or more intra-SID cache-lines.
+Thus, when using this technique, the number of inter-SID
+cache-line load operations from device memory 56 is
+reduced, and the overall SID execution time is reduced
+accordingly.
+
+Example Dependency Problem Applications
+
+The methods and systems described herein can be used to
+solve dependency problems in a wide range of fields and
+applications. Generally, any computing task that can be rep-
+resented as a set of Processing Elements (PEs) having execu-

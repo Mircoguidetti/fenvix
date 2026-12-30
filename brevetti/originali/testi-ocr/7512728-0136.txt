@@ -1,0 +1,162 @@
+US 7,512,728 B2
+
+65
+
+Thus, in one embodiment, each FPGA chip uses only 41 pins
+for interfacing with the SEmulator system. These pins will be
+discussed further with respect to FIG. 22.
+
+These FPGA chips are interconnected to each other via
+non-crossbar or non-partial crossbar interconnections. Each
+interconnection between chips, such as interconnection 602
+between chip F11 and chip F14, represents 44 pins or 44 wire
+lines. In other embodiments, each interconnection represents
+more than 44 pins. Still in other embodiments, each intercon-
+nection represents less than 44 pins.
+
+Each chip has six interconnections. For example, chip F11
+has interconnections 600 to 605. Also, chip F33 has intercon-
+nections 606 to 611. These interconnections run horizontally
+along a row and vertically along a column. Each interconnec-
+tion provides a direct connection between two chips along a
+row or between two chips along a column. Thus, for example,
+interconnection 600 directly connects chip F11 and F13;
+interconnection 601 directly connects chip F11 and F12;
+interconnection 602 directly connects chip F11 and F14;
+interconnection 603 directly connects chip F11 and F31,
+interconnection 604 directly connects chip F11 and F21; and
+interconnection 605 directly connects chip F11 and F41.
+
+Similarly, for a chip F33 that is not located on the edge of
+the array (e.g., chip F11), interconnection 606 directly con-
+nects chip F33 and F13; interconnection 607 directly con-
+nects chip F33 and F23; interconnection 608 directly con-
+nects chip F33 and F34; interconnection 609 directly
+connects chip F33 and F43, interconnection 610 directly con-
+nects chip F33 and F31; and interconnection 611 directly
+connects chip F33 and F32.
+
+Because chip F11 is located within one hop from chip F13,
+interconnection 600 is labeled as “1.” Because chip F11 is
+located within one hop from chip F12, interconnection 601 is
+labeled as “1.” Similarly, because chip F11 is located within
+one hop from chip F14, interconnection 602 is labeled as “1.”
+Similarly, for chip F33, all interconnections are labeled as
+“y”
+
+This interconnect scheme allows each chip to communi-
+cate with any other chip in the array within two “jumps” or
+interconnections. Thus, chip F11 is connected to chip F33
+through either of the following two paths: (1) interconnection
+600 to interconnection 606; or (2) interconnection 603 to
+interconnection 610. In short, the path can be either: (1) along
+a row first and then along a column, or (2) along a column first
+and then along a row.
+
+Although FIG. 8 shows the FPGA chips configured in a
+4x4 array with horizontal and vertical interconnections, the
+actual physical implementation on a board is through low and
+high banks with an expansion piggyback board. So, in one
+embodiment, chips F41-F44 and chips F21-F24 are in the low
+bank. Chips F31-F34 and chips F11-F14 are in the high bank.
+The piggyback board contains chips F11-F14 and chips F21-
+F24. Thus, to expand the array, piggyback boards containing
+a number (e.g., 8) of chips are added to the banks and hence,
+above the row currently containing chips F11-F14. In other
+embodiments, the piggyback board will expand the array
+below the row currently containing chips F41-F44. Further
+embodiments allow expansion to the right of chips F14, F24,
+F34, and F44. Still other embodiments allow expansion to the
+left of chips F11, F21, F31, and F41.
+
+Represented in terms of “1” or “0,” FIG. 7 shows a con-
+nectivity matrix for the 4x4 FPGA array of FIG. 8. This
+connectivity matrix is used to generate a placement cost result
+from a cost function used in the hardware mapping, place-
+ment, and routing process for this SEmulation system. The
+cost function was discussed above with respect to FIG. 6. As
+
+10
+
+Ne
+ca
+
+30
+
+we
+oa
+
+66
+
+an example, chip F11 is located within one hop from chip
+F13, so the connectivity matrix entry for F1-F13 is “1.”
+
+FIG. 21 shows the interconnect pin-outs for a single FPGA
+chip in accordance with one embodiment of the present
+invention. Each chip has six sets of interconnections, where
+each set comprises a particular number of pins. In one
+embodiment, each set has 44 pins. The interconnections for
+each FPGA chip are oriented horizontally (East-West) and
+vertically (North-South). The set of interconnections for the
+West direction is labeled as W[43:0]. The set of interconnec-
+tions for the East direction is labeled as E[43:0]. The set of
+interconnections for the North direction is labeled as N[43:0].
+The set of interconnections for the South direction is labeled
+as $[43:0]. These complete sets of interconnections are for
+the connections to adjacent chips; that is, these interconnec-
+tions do not “hop” over any chip. For example, in FIG. 8, chip
+F33 has interconnection 607 for N[43:0], interconnection 608
+for E[43:0], interconnection 609 for S[43:0], and intercon-
+nection 611 for W[43:0].
+
+Returning to FIG. 21, two additional sets of interconnec-
+tions are remaining. One set of interconnections is for the
+non-adjacent interconnections running vertically—Y H[21:0]
+and YH[43:22]. The other set of interconnections is for the
+non-adjacent interconnections running horizontally—XH
+[21:0] and XH[43:22]. Each set, YH[... ] and XH[. . . ], are
+divided into two, where each half of a set contains 22 pins.
+This configuration allows each chip to be manufactured iden-
+tically. Thus, each chip is capable of being interconnected in
+one hop to a non-adjacent chip located above, below, left, and
+right. This FPGA chip also shows the pin(s) for global sig-
+nals, the FPGA bus, and JTAG signals.
+
+The FPGA I/O controller will now be discussed. This con-
+troller was first briefly introduced in FIG. 10 as item 327.
+FPGA I/O controller manages the data and control traffic
+between the PCI bus and the FPGA array.
+
+FIG. 22 shows one embodiment of the FPGA controller
+between the PCI bus and the FPGA array, along with the
+banks of FPGA chips. The FPGA I/O controller 700 includes
+CTRL_FPGA unit 701, clock buffer 702, PCI controller 703,
+EEPROM 704, FPGA serial configuration interface 705,
+boundary scan test interface 706, and buffer 707. Appropriate
+power/voltage regulating circuitry as known to those skilled
+in the art is provided. Exemplary sources include Vee coupled
+to a voltage detector/regulator and a sense amplifier to sub-
+stantially maintain the voltage in various environmental con-
+ditions. The Vcc to each FPGA chip is provided with fast
+acting thin-film fuses therebetween. The Vcc-HI is provided
+to the CONFIG# to all FPGA chips and LINTI#to a LOCAL_
+BUS 708.
+
+The CTRL_FPGA unit 701 is the primary controller for
+FPGA I/O controller 700 to handle the various control, test,
+and read/write substantive data among the various units and
+buses. CTRL_FPGA unit 701 is coupled to the low and high
+banks of FPGA chips. FPGA chips F41-F44 and F21-F24
+(i.e., low bank) are coupled to low FPGA bus 718. FPGA
+chips F31-F34 and F11-F14 (i.e., high bank) are coupled to
+high FPGA bus 719. These FPGA chips F11-F14, F21-F24,
+F31-F34, and F41-F44 correspond to the FPGA chips in FIG.
+8, retaining their reference numbers.
+
+Between these FPGA chips F11-F14, F21-F24, F31-F34,
+and F41-F 44 and the low bank bus 718 and high bank bus 719
+are thick film chip resistors for appropriate loading purposes.
+The group of resistors 713 coupled to the low bank bus 718,
+includes, for example, resistor 716 and resistor 717. The
+group of resistors 712 coupled to the high bank bus 719,
+includes, for example, resistor 714 and resistor 715.

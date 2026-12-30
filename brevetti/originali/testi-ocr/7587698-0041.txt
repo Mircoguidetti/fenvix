@@ -1,0 +1,157 @@
+US 7,587,698 B1
+
+21
+
+time extension is that in retiming, the latch commences its
+storage operation (e.g., its latching operation) at a boundary
+between two sub-cycles, while in time extension, the latch
+commences its storage operation (e.g., its latching operation)
+behind one or more circuits that commence their operations in
+the earlier of the two sub-cycles.
+
+Aretiming move still needs to result in a path that meets all
+single and multi sub-cycle constraints. A time-extension
+move also needs to result in a path that meets all applicable
+single and multi sub-cycle constraints, except that the time
+extending circuits are not taken into consideration when con-
+sidering one or more of the constraints. Specifically, when
+considering a time-extension move of a particular latch that is
+between a first earlier sub-cycle and a second later sub-cycle,
+all timing constraints that relate to durations that end with the
+particular latch have to be met. Also, the time-extension move
+has to meet all timing constraints that are measured starting at
+the first circuit after the last time extending circuit (i.e., start-
+ing at the first circuit of the second sub-cycle). In addition, the
+time-extension move has to meet all timing constraints that
+are measured starting at the first circuit of the first sub-cycle
+and ending with the latch or register at the end of the second
+sub-cycle.
+
+Tn some embodiments, time extensions might result in the
+elimination of one or more timing constraints, except the
+overall-path timing constraint. Specifically, when consider-
+ing atime-extension move ofa first latch that is between a first
+earlier sub-cycle and a second later sub-cycle, one possible
+move would be to move the latch behind all of the circuits that
+are to operate in an first earlier sub-cycle. When the optimi-
+zation process 2000 is left with only such a move, the process
+considers eliminating the latch between the earlier and later
+sub-cycles and having all the circuits in the earlier sub-cycle
+time extend into (i.e., also operate in) the later sub-cycle. This
+time extension possibility would rely on a second latch that is
+between the first earlier sub-cycle and a third sub-cycle that is
+before the first earlier sub-cycle. This time extension possi-
+bility effectively eliminates the timing constraints that were
+defined with respect to the eliminated latch. Also, if this time
+extension does not lead to a path that meets the timing con-
+straints, the process 2000 can explore moving the second
+latch back in the third sub-cycle.
+
+Alternatively, when a time extension operation results in a
+first latch being moved backward to abut a second prior latch
+in a particular path, some embodiments do not eliminate the
+first latch or the timing constraints that were defined by ref-
+erence to the first latch. These embodiments maintain such a
+first latch to simplify the timing analysis of the particular path
+during any move of this path’s circuits, which might later be
+identified by the optimizer. Also, the timing constraints that
+are defined by reference to the first latch remain after the
+move that abuts the first and second latch, although these
+timing constraints would mostly be perfunctory as there is no
+duration or little duration defined between the two latches, in
+some embodiments.
+
+Timing extension and retiming will now be further
+described by providing different signal delay values for the
+path 2600 of FIG. 26. In the previous discussion of this
+example, it was assumed that time extending the operation of
+the circuit 2640 to the fourth sub-cycle allows the signal to
+pass through the path 2600 within the alloted time. However,
+in certains situations, this might not be the case. To illustrate
+this, FIGS. 27 and 28 present two sets of signal-delay values
+through the path 2600 of FIG. 26. One set of values (the ones
+provided in FIG. 27) can be rectified through time extending
+the operation of the circuit 2640, while the other set of values
+(the ones provided in FIG. 28) cannot. In both these examples,
+
+we
+oa
+
+35
+
+22
+
+it is assumed that the signal has to pass through the path 2600
+in 4000 picoseconds (ps), and that each sub-cycle is 1000 ps
+long.
+In the example illustrated in FIG. 27, the actual duration of
+operation of the circuits in each sub-cycle before the move is
+700 ps, as shown in part (a) of this figure. Given this opera-
+tional duration, FIG. 27 illustrates an example where the
+timing violation caused by the reassignment of the circuit
+2625 (to the third sub-cycle) can be alleviated through opera-
+tional time extension. Specitically, part (b) of FIG. 27 illus-
+trates that the duration of the third sub-cycle is 1050 ps after
+the assignment of the circuit 2625 to this sub-cycle. However,
+part (c) of FIG. 27 illustrates that allowing the circuit 2640 to
+time extend into the fourth sub-cycle, leads to a signal flow
+that meets all three constraints that are at issue at the boundary
+of the third and fourth sub-cycles. Specifically, the time
+extending the operation of the circuit 2640 results in:
+1. a combined signal path delay of 1750 ps from the input
+of circuit 2625 to the input of the user register 2670 (i.e.,
+a duration of 1750 ps for the circuits operating in the
+third and fourth sub-cycles), which does not exceed the
+2000 ps allotted for the third and fourth sub-cycles;
+
+2.a signal path delay that does not exceed 1000 ps from the
+input of the circuit 2625 to the input of the latch 2645
+(.e., a duration that does not exceed 1000 ps for the
+operations of the circuits in the third sub-cycle before the
+latch 2645);
+
+3. a signal path delay that does not exceed 1000 ps from the
+input of the circuit 2650 (which is the first circuit after
+the last time extending circuit 2640 to the input of the
+user register 2670.
+
+In the example illustrated in FIG. 28, the actual duration of
+operation of the circuits in each sub-cycle before the move is
+900 ps, as shown in part (a) of this figure. Given this opera-
+tional duration, FIG. 28 illustrates an example where the
+timing violation caused by the reassignment of the circuit
+2625 (to the third sub-cycle) is not alleviated through one
+operational time extension. Specifically, part (b) of FIG. 28
+illustrates that the duration of the third sub-cycle is 950 ps
+after the assignment of the circuit 2625 to this sub-cycle.
+Moreover, part (c) of FIG. 28 illustrates that even with the
+circuit 2640 time extending into the fourth sub-cycle, the
+combined duration of the third and fourth sub-cycles is 2150
+ps, which is more than the available 2000 ps for these two
+sub-cycles. However, this situation might be alleviated
+through other time extension (e.g., potentially moving latch
+2630 behind 2620, which would result in time extending
+across more than one sub-cycle).
+
+Time extensions are useful in addressing time violations
+that cannot be fixed through retiming. To illustrate this, FIG.
+29 presents another set of numerical values for the durations
+of the operations of the circuits in the example illustrated in
+FIG. 26. Part (a) of FIG. 29 illustrates that the duration of the
+operation of the circuits in the first, second and fourth sub-
+cycles are 900 ps each, while the duration of the operation of
+the circuits in the third sub-cycle is 1100 ps, which exceeds
+the 1000 ps allotment. In other words, part (a) shows that the
+path initially has a timing violation in sub-cycle 3.
+
+Part (b) of this figure illustrates that this timing violation
+cannot be cured through retiming. Specifically, it illustrates
+that moving the operation of the circuit 2640 to the fourth
+sub-cycle creates a timing violation in the fourth sub-cycle
+(i.e., it causes the duration of the operation of the circuits in
+the fourth sub-cycle to be 900 ps, which exceeds the 1000 ps
+allotment).
+
+However, the timing violation illustrated in part (a) of FIG.
+29 can be addressed through time extending the operation of
+

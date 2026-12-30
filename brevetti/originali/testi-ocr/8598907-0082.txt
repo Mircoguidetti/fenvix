@@ -1,0 +1,154 @@
+US 8,598,907 B2
+
+19
+
+sistorn1. Ifa logic low is held at the output of the inverter 930,
+for instance, BL is driven to a logic low by inverter 930.
+
+The storage cell 950 may be used with any of the single-
+ended latches described below. In addition, one of ordinary
+skill in the art will recognize that the storage cell 950 may be
+implemented using different embodiments. For example, the
+storage cell 950 could be implemented without pre-charge.
+
+FIG. 9B illustrates the timing diagram for the column 900
+of storage cells described in reference to FIG. 9A above. As
+shown, the timing diagram includes the signals CLK, RW’s
+complement, RW PRE, SC*RW PRE, RW WL1, SC*RW
+WL1, BL and BL’s complement. Before a write operation,
+RW PRE and SC*RW PRE are brought to a logic low to
+pre-charge both bit lines of the storage cell column 900. When
+RW WL1 and SC*RW WL1 are brought to a logic high, the
+cell is enabled to perform a write operation as described
+above in reference to FIG. 9A. When a write operation is
+performed, the value on BL and its complement is stored in
+the cross coupled inverters 920 and 930 of the storage cell
+950. Before a single-ended read operation, a single-ended
+pre-charge is performed by bringing SC*RW PRE to a logic
+low, while holding RW PRE at a logic high. This activates
+transistor p2, while transistor p3 is turned off. When SC*RW
+WL is brought to a logic high, the cell is enabled to perform
+a read operation as described above in reference to FIG. 9A.
+When a read operation is performed, the value stored by the
+cross-coupled inverters 920 and 930 is provided at the outputs
+(BL and its complement). Other storage cells 950 in the
+column 900 are read from or written to by activating other
+word lines (e.g. WL2 for the second cell in the column, etc.).
+
+E. Six Transistor SRAM Single-Ended Read without Pre-
+Charge
+
+FIG. 10A illustrates a column 1000 of 6-T single port
+SRAM storage cells 1050 using pre-charge of the bit lines
+(BL and its complement) for a write operation, while allow-
+ing a single-ended read operation without pre-charging the bit
+lines. As shown in FIG. 10A, the storage element 1050
+includes a read/write port 1010, two cross-coupled inverters
+1020 and 1030, three controllable pull-down transistors n1,
+n2 and n3, two cross-coupled pull-down transistors n4 and n5,
+two controllable pass transistors, p1 and p2, a read/write input
+(RW), a read/write pre-charge input (complement of RW
+PRE), a read/write word line input (complement of RW WL),
+a sub-cycle read/write word line input (complement of
+SC*complement of RW WL), and a pair of complementary
+bit line outputs (BL and its complement).
+
+The single-ended read saves power because only one bit
+line (instead of two) is switched. The six transistor embodi-
+ment uses a smaller area than the ten transistor embodiment,
+allowing greater density of storage cells. Because there is no
+second port, both read and write operations are performed
+through the same port. As shown in FIG. 10A, the bit lines are
+connected to a read/write port 1010 which may be connected
+to a context switcher that will capture and re-time the data
+provided on the bit line. During a write operation, both bit
+lines (BL and its complement) are accessed through the read/
+write port 1010. During a read operation, only one bit line is
+accessed through the read/write port 1010. The read/write
+port 1010 may include a single-ended second stage as will be
+described in reference to FIGS. 20A and 20B below. In addi-
+tion to a single-ended second stage, read/write port 1010 may
+connect to a context switcher which may include a decoder as
+described above in reference to FIG. 3, element 220.
+
+In order to avoid fighting between the contents of the cell
+and the cross-coupled transistors n4 and 05, before a configu-
+ration write operation the bit lines are discharged. Discharg-
+ing of the bit lines is accomplished by holding the comple-
+
+45
+
+20
+
+ment of RW PRE ina logic high state, while holding RW ina
+logic low state. This turns on transistors n2 and n3, pulling the
+bit lines to logic low values, while turning off transistor n1,
+disabling cross-coupled transistors n4 and n5. When RW is
+held at a logic high state and the complement of RW PRE is
+held at a logic low state, transistor nl is turned on, while
+transistors n2 and n3 are turned off, thus leaving the bit lines
+at the discharge voltage.
+
+During a write operation, the complementary value being
+written is placed on BL and its complement, while the
+complements of RW WL and SC*RW WL are held at logic
+low states and RW is held at a logic high state. By holding the
+complements of RW WL and SC*RW WL at logic low, both
+pl and p2 are turned on, passing the values being driven at BL
+and its complement to the inputs of cross-coupled inverters
+1020 and 1030. Turning on transistor n1 enables the cross-
+coupled pull-down transistors n4 and n5. During storage, RW
+WL and SC*RW WL are held at logic high, thus turning off
+transistors pl and p2, and inducing reinforcing feedback
+between inverters 1020 and 1030 as described above.
+
+The inverters 1020 and 1030 are connected a variable volt-
+age supply (VDDCELL) in some embodiments. In some
+embodiments, the storage cells 1050 of the column 1010 are
+written at a lower supply voltage (VDDCELL) than is used on
+the rest of the circuit 1000, while the read operations are
+performed at the same supply voltage used in the rest of the
+circuit. In some embodiments, the reduced voltage write (or
+“assisted write”) is used because the non pre-charged single-
+ended read circuit includes pmos pass transistors, and the
+assisted write increases the stability of the circuit. In other
+embodiments, the storage cell is always operated a lower
+supply voltage than is used on the rest of the IC.
+
+During a single-ended read operation, RW is held at logic
+high and the complement of SC*RW WL is held at logic low,
+while the complement of RW PRE is held at logic low, thus
+turning on transistors p1 and n1, while turning off transistors
+n2 and n3. The bit line is driven only by the output of the
+inverter 1030 through transistor p1. Ifa logic low is held at the
+output of the inverter 1030, for instance, BL is driven to a
+logic low by inverter 1030.
+
+The storage cell 1050 may be used with any of the single-
+ended latches described below. In addition, one of ordinary
+skill in the art will recognize that the storage cell 1050 may be
+implemented using different embodiments. For example, the
+storage cell 1050 could be implemented using a differential
+read.
+
+FIG. 10B illustrates the timing diagram for the column
+1000 of storage cells described in reference to FIG. 10A
+above. As shown, the timing diagram includes the signals
+CLK, RW, RW PRE’s complement, RW WL1’s complement,
+SC*RW WL1’s complement, and BL. Before a write opera-
+tion, RW PRE' complement is brought to a logic low to
+pre-charge both bit lines of the storage cell column 1000.
+When RW WL1’s complement and SC*RW WL1’s comple-
+ment are brought to a logic low, the cell is enabled to perform
+a write operation as described above in reference to FIG. 10A.
+When a write operation is performed, the value on BL and its
+complement is stored in the cross coupled inverters 1020 and
+1030 of the storage cell 1050. When SC*RW WL1’s comple-
+ment is brought to a logic low, the cell is enabled to perform
+a read operation as described above in reference to FIG. 10A.
+When a read operation is performed, the value stored by the
+cross-coupled inverters 1020 and 1030 is provided at the
+outputs (BL and its complement). Other storage cells 1050 in
+the column 1000 are read from or written to by activating
+other word lines (e.g. WL2 for the second cell in the column,
+etc.).

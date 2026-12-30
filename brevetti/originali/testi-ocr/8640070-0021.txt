@@ -1,0 +1,163 @@
+US 8,640,070 B2
+
+21
+
+loading test code for conducting a simulation of said target
+system into at least one external memory device acces-
+sible to said plurality of target field programmable gate
+arrays; and
+
+simulating said target system with said plurality of target
+
+field programmable gate arrays, in a cycle-reproducible
+manner, under control of said test code,
+
+wherein said plurality of target field programmable gate
+
+arrays each comprises a local clock generation unit and
+a device under test partition of said test system, said local
+clock generation unit generating a set of stoppable
+clocks supplied to said device under test partition and a
+set of free-running clocks, wherein said set of free-
+running clocks are synchronized to said set of stoppable
+clocks and each of said plurality of target field program-
+mable gate arrays runs in lockstep according to said
+free-running clocks.
+
+14. The method of claim 13, further comprising:
+
+programming a global control field programmable gate
+
+array and at least a first local control field programmable
+gate array, said global control field programmable gate
+array being coupled to a host control computer, said at
+least first local control field programmable gate array
+being coupled to said global control field programmable
+gate array and at least a first portion of said plurality of
+target field programmable gate arrays;
+
+receiving, at said global control field programmable gate
+
+array, from said host control computer, a command to
+start said simulating step by running a predetermined
+number of clock cycles; and
+
+translating said command to start said simulating step to a
+
+“go” pulse that has a duration corresponding to said
+predetermined number of clock cycles, using said global
+control field programmable gate array.
+
+15. The method of claim 14, wherein: said programming of
+said plurality of target field programmable gate arrays, and
+said programming of said global control field programmable
+gate array and said at least first local control field program-
+mable gate array, comprises downloading from said host con-
+trol computer.
+
+16. The method of claim 13, wherein said simulating com-
+prises:
+
+collecting short snapshots at regular intervals to identify a
+
+period where a fault originates; and
+
+obtaining a more complete waveform trace in said identi-
+
+fied period where said fault occurs, via a simulation
+replay at a finer granularity.
+17. An apparatus comprising:
+means for programming a plurality of target field program-
+mable gate arrays to map portions of a target system;
+
+means for initializing a plurality of local clock control state
+machines residing in said target field programmable gate
+arrays;
+
+means for training serial communication links which inter-
+
+connect said plurality of target field programmable gate
+arrays in accordance with a connection topology, such
+
+bE
+
+5
+
+30
+
+40
+
+means for programming a global control field program-
+
+22
+
+that said links are free-running and synchronized, and
+configured to guarantee transfer of a new sample of
+multiplexed target system signals between two commu-
+nicating ones of said plurality of target field program-
+mable gate arrays in one target system clock cycle;
+
+means for loading test code for conducting a simulation of
+
+said target system into at least one external memory
+device accessible to said plurality of target field pro-
+grammable gate arrays; and
+
+means for simulating said target system with said plurality
+
+of target field programmable gate arrays, in a cycle-
+reproducible manner, under control of said test code,
+
+wherein said plurality of target field programmable gate
+
+arrays each comprises a local clock generation unit and
+a device under test partition of said test system, said local
+clock generation unit generating a set of stoppable
+clocks supplied to said device under test partition and a
+set of free-running clocks, wherein said set of free-
+running clocks are synchronized to said set of stoppable
+clocks and each of said plurality of target field program-
+mable gate arrays runs in lockstep according to said
+free-running clocks.
+18. The apparatus of claim 17, further comprising:
+
+mable gate array and at least a first local control field
+programmable gate array, said global control field pro-
+grammable gate array being coupled to a host contro
+computer, said at least first local control field program-
+mable gate array being coupled to said global contro.
+field programmable gate array and at least a first portion
+of said plurality of target field programmable gate
+arrays;
+
+means for receiving, at said global control field program-
+mable gate array, from said host control computer, a
+command to start said simulating step by running a
+predetermined number of clock cycles; and
+
+means for translating said command to start said simulat-
+ing step to a “go” pulse that has a duration corresponding
+to said predetermined number of clock cycles, using said
+global control field programmable gate array.
+
+19. The apparatus of claim 18, wherein:
+
+said means for programming of said plurality of target field
+programmable gate arrays, and said means for program-
+ming of said global control field programmable gate
+array and said at least first local control field program-
+mable gate array, comprise means for downloading from
+said host control computer.
+
+20. The apparatus of claim 17, wherein said means for
+
+simulating comprise:
+
+means for collecting short snapshots at regular intervals to
+identify a period where a fault originates; and
+
+means for obtaining a more complete waveform trace in
+said identified period where said fault occurs, via a simu-
+lation replay at a finer granularity.
+
+* * * * %

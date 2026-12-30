@@ -1,0 +1,194 @@
+US 8,156,457 B2
+
+13
+
+includes HDL code that drives the hardware design under
+specific test conditions. The tests differ only in their test
+bench components since they all target the same hardware
+design. A typical approach to perform the simulations
+depicted in scenario 1000 is to launch the N tests in sequence
+on a single simulation system. Another standard approach is
+to dispatch the tests on multiple simulation systems and run
+them in parallel. In scenario 1010, in contrast, all N tests are
+performed concurrently on a single simulation system that
+employs the concurrent simulation technique discussed
+above to perform multiple DUT simulations at the same time.
+In scenario 1010, the HDL variables of the DUT component
+are encoded as Boolean variables and are allocated on N-bit
+memory words of the simulation system such that the i-th bit
+ofa word indicates the value of the associated Boolean vari-
+able (and, hence, of the associated HDL variable) in the i-th
+concurrent simulation. An interface logic in the concurrent
+simulation system maps the values of the interface signals
+between the TB components and the DUT, where the i-th
+simulation of the DUT will be applied to the stimuli generated
+by the i-th TB component and, likewise, the i-th TB compo-
+nent will be subject to the output response from the i-th
+simulation of the DUT component.
+
+In some embodiments, the concurrent simulation tech-
+nique discussed above is used to perform a single logic simu-
+lation of a design that has a high-degree of internal replica-
+tion. Examples of such designs include multi-core
+processors, graphic processors, network processors, memo-
+ries, or other circuits with many replicated modules. FIG. 11
+is a block diagram illustrating an example scenario in which
+a single test is applied to a hardware design. Similarly to the
+example discussed above, the test comprises a Test Bench
+(TB) component and a Design Under Test (DUT) component.
+In scenario 1100 the DUT component includes two HDL
+modules M1 and M2, each module being duplicated N times.
+The module instances may be connected to the other parts of
+the DUT component in various ways and, in general, will be
+subjected to different stimuli. A standard approach to perform
+the simulation depicted in scenario 1100 is to consider the
+multiple module instantiations as separate entities and simu-
+late them separately. In scenario 1110, in contrast, a simula-
+tion system that employs the concurrent simulation technique
+discussed above is used to perform the N simulations of the N
+instances of module M1 as a single concurrent simulation of
+module M1, and likewise for module M2. The simulation
+system in scenario 1110 includes an interface logic that maps
+the input/output signals of module M1 in the i-th concurrent
+simulation of M1 to the DUT components in scenario 1110
+that are connected to the i-th instance of module M1 in sce-
+nario 1100.
+
+Although the foregoing embodiments have been described
+in some detail for purposes of clarity of understanding, the
+invention is not limited to the details provided. There are
+many alternative ways of implementing the invention. The
+disclosed embodiments are illustrative and not restrictive.
+
+What is claimed is:
+
+1. A method of simulating hardware, including:
+
+using a processor, generating a data flow representation of
+the hardware, based on a hardware description language
+(HDL) description, the data flow representation includ-
+ing a computation graph, which includes compatibility
+information that preserves behavioral and synthesizable
+characteristics of the HDL description during simula-
+tion;
+
+generating code from the data flow representation; and
+
+executing the code concurrently.
+
+35
+
+45
+
+50
+
+60
+
+65
+
+14
+
+2. The method of claim 1, wherein executing the code
+concurrently includes concurrently simulating the hardware
+under a plurality of operating scenarios.
+
+3. The method of claim 1, wherein executing the code
+concurrently includes concurrently simulating the hardware
+under a plurality of test conditions.
+
+4. The method of claim 1, wherein the hardware includes a
+plurality of duplicated modules, and executing the code con-
+currently includes performing a concurrent simulation on the
+plurality of duplicated modules.
+
+5. The method of claim 1, wherein the compatibility infor-
+mation includes information to preserve control flow.
+
+6. The method of claim 1, wherein the compatibility infor-
+mation includes information to preserve timing and a hard-
+ware description of scheduling semantic information.
+
+7. The method of claim 1, wherein the compatibility infor-
+mation includes information for modeling a hardware
+description of system call.
+
+8. The method of claim 1, wherein the compatibility infor-
+mation includes information for modeling interaction with an
+external software module.
+
+9. The method of claim 1, wherein the compatibility infor-
+mation includes information pertaining to the possible values
+of a hardware description of a variable.
+
+10. The method of claim 9, wherein the hardware descrip-
+tion of the variable includes four possible logical states.
+
+11. The method of claim 9, wherein the hardware descrip-
+tion of the variable has a logical state and a signal strength
+level.
+
+12. The method of claim 1, wherein
+mation includes an operator.
+
+13. The method of claim 1, wherein the compatibility infor-
+mation includes an operator, and the operator has an attribute.
+
+14. The method of claim 1, wherein the compatibility infor-
+mation includes an assignment type.
+
+15. The method of claim 1, wherein
+mation includes a sensitivity list.
+
+16. The method of claim 1, wherein
+mation includes a precedence are.
+
+17. The method of claim 1, wherein
+mation includes a posedge operator.
+
+18. The method of claim 1, wherein
+mation includes a delay operator.
+
+19. The method of claim 1, wherein
+mation includes a spike operator.
+
+20. The method of claim 1, wherein generating the code
+includes generating a Boolean representation from the data
+flow representation and generating the code based on the
+Boolean representation.
+
+21. The method of claim 20, wherein a multi-valued HDL
+variable in the data flow representation is converted into a
+plurality of Boolean variables in the Boolean representation.
+
+22. The method of claim 20, wherein an operator in the data
+flow representation is converted into an operation on Boolean
+variables in the Boolean representation.
+
+23. The method of claim 1, wherein the code that is gen-
+erated based on the data flow representation includes a bit-
+wise instruction.
+
+24. The method of claim 1, wherein the code that is gen-
+erated based on the data flow representation includes a Single
+Instruction Multiple Data (SIMD) instruction.
+
+25. A hardware simulation system, comprising:
+
+a processor configured to:
+
+generate a data flow representation of the hardware,
+based on a hardware description language (HDL)
+description, the data flow representation including a
+computation graph, which includes compatibility
+
+he compatibility infor-
+
+he compatibility infor-
+
+he compatibility infor-
+he compatibility infor-
+
+he compatibility infor-
+
+he compatibility infor-
+

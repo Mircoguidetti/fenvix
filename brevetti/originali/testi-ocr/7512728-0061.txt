@@ -1,0 +1,86 @@
+LASTH LASTL DONE SHIFTIN SHIFTOUT FD[63:32] or FD[31:0]
+1254 1255 .1241 CTRL_FPGA 1200 1279 1280 FPGAO (to FPGA3)
+
+[256-4259 mi
+
+1257 tL an HY 1260 DATAXSFR
+
+cere Ol
+EVAL
+
+7
+1282 £1203
+
+i (1204,
+mux_en_ 1283 1 4909
+
+| —1 1249 \ 1204)
+\
+
+FDO_MUXx \
+1289 \
+
+EVALFSMx
+
+Mem_Addr/
+ctrl_Latch for
+
+FD[31:0]
+1275
+
+1290
+
+1299 SPACE2
+
+\
+l
+data H
+1
+t
+
+Addr/ctrl
+
+MEMFSM
+
+(conversion from
+user's memory
+type to SRAM)
+
+Meee, _—
+
+Memory address /
+
+and controls (user's
+memory type)
+
+signals to
+ctrl_Mux H_SRAM
+1277 \ Memory
+MA[18:2) tead data
+CTRL \
+Mem_Addi/ ‘ 1297
+ctrl_Latch for FD[63:32] *
+
+H-bank 4278 AA
+
+Mem_Block_N interface
+in User's.togic
+
+signals to
+Mux L_SRAM
+1276 ,
+MA[18:2) Ad
+CTRL f Mem_Read_ 1293 \
+f clk_e aaa address \ \
+(for syne. Butter aN
+memory) 1252 \ ,
+Addr! Addrictrl 1294 Memory Model | :
+¢
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 60 of 102
+
+US 7,512,728 B2

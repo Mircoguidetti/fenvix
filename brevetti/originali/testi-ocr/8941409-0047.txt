@@ -1,0 +1,28 @@
+U.S. Patent Jan. 27, 2015 Sheet 44 of 70 US 8,941,409 B2
+
+4400
+
+,eeo]
+
+4 Select
+Line
+
+onfig storage
+and Config
+Retrieval Circuit
+
+Reconfiguration —»
+Signals
+
+4415
+
+4420
+
+onfig Storage
+and Config
+Retrieval Circuit
+
+Reconfiguration
+Signals
+
+Figure 44

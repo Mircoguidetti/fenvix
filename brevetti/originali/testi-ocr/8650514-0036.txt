@@ -1,0 +1,160 @@
+US 8,650,514 B2
+
+9
+
+periphery component 204 is at 180", and the output node in the
+rescaled subset at the nearest earlier phase of capture is G,
+which is at phase 90°.
+
+In some embodiments, optimization trims offall sequential
+nodes in the rescaled netlist that are neither (i) zero-degree
+sequential nodes, nor (ii) input or output nodes. Some
+embodiments replace a sequential node trimmed off by this
+optimization operation with a logical wire. In some embodi-
+ments, the optimized netlist is logically equivalent to the
+original or the rescaled netlist because explicit zero degree
+flops have been inserted in the existing implicit zero degree
+crossings (e.g., the insertion of explicit zero degree sequential
+element 221 during stage 220 of FIG. 2a). FIG. 2c illustrates
+an additional optimization stage 270 in which the rescaled
+circuit 265 is further optimized to become an optimized cir-
+cuit 275. In the optimized circuit 275, a logical wire replaces
+each non-zero degree sequential element. Specifically, logi-
+cal wires replace: (i) 90° sequential elements 234, 237, and
+238; (ii) 180° sequential elements 243, 242, 245, 246, and
+241; and (iii) 270° sequential elements 244, 247, and 248.
+
+Though not illustrated in FIGS. 2a-c, some embodiments
+perform a further step of optimization after the seventh stage
+270. The further optimization step, in some embodiments,
+trims off nodes in the netlist that do not lead to any output. In
+the example of FIG. 2, since all combinational elements and
+all sequential elements in the rescaled netlist lead to at least
+one output (either 203 or 204), none of the elements are
+trimmed off during optimization.
+
+The examples illustrated in FIGS. 1 and 2a-6 rescale a
+subset of a netlist by a factor of 2 (k=2) so the rescaled netlist
+can run at half the frequency. In some embodiments, the
+rescaling operation can be performed at any integer factor.
+FIGS. 3a-b illustrate an example in which a subset of the
+netlist is rescaled by a factor of four (k=4) so the rescaled
+netlist can run at a quarter of the frequency. FIGS. 3a-6
+illustrate the rescaling operation in eight stages 310-380.
+
+The first stage 310 shows the netlist 300 before the rescal-
+ing operation. As illustrated, the netlist 300 includes sequen-
+tial elements 311-314. The netlist 300 also includes combi-
+national elements labeled A, B, and C. Sequential elements
+311 and 312 are running at 4x frequency and, along with
+combinational elements A, B, and C, are to be rescaled as part
+of the subset 309. Sequential elements 313 and 314 are run-
+ning at 1x frequency and serve as input and output periphery
+components for the subset of the netlist to be rescaled. In this
+example, sequential elements 313 and 314 are at phase 0° of
+the 1x frequency clock, and sequential elements 311 and 312
+are at phase 0° of the 4x frequency clock.
+
+At the second stage 320, the subset to be rescaled is repli-
+cated into four copies 301-304. All four copies run on the 1x
+frequency clock. Each of the four copies includes logical
+equivalents of combinational elements A-C, and counterparts
+of sequential elements 311 and 312. (A-C and 321-322 in
+copy 301, A'-C! and 323-324 in copy 302, A?-C? and 325-
+326 in copy 303, and A®-C? and 327-328 in copy 304.) In
+some embodiments, the phase of each sequential element is
+determined by equation (1). For example, sequential element
+327 is in the fourth copy (i=3) of a 4x rescaling operation
+(k=4), and that sequential element 327 is replicated from the
+sequential element 311 (@=0°). Therefore, according to equa-
+tion (1), the phase of sequential element 327 is (0°+360°x3)/
+4=270°.
+
+At the third stage 330, the rescaling operation identifies the
+connections that need to be rewired. In this example, input
+connections to sequential elements 321-328 are all identified
+as not coming from the correct phase and thus need to be
+rewired. In some embodiments, whether the input connection
+
+N
+on
+
+we
+oa
+
+10
+
+to a sequential element has the correct phase is determined by
+equation (2). For example, the sequential element 326 in the
+rescaled netlist is at 180° ($'=180°), and that sequential ele-
+ment 326 is replicated from the sequential element 312 at 0°
+(p—0° or 360°). The input to sequential element 312 is at 0°.
+Thus the difference in phase between sequential element 312
+and its input is 360° (A($—9 ypu) 360°-0°=360°). Therefore,
+according to equation (2), the correct input phase to the
+sequential element 326 is 180°-360°/4=90°. Since the origi-
+nal input connection of the sequential element 326 is not 90°
+(325 is at phase 180° instead of 90°), some embodiments
+identify this connection as one of the connections that needs
+to be rewired.
+
+At the fourth stage 340, the rescaling operation rewires
+sequential elements to receive input from equivalent logic
+elements at the correct phases. For example, since sequential
+element 312 receives input from combinational element B,
+the sequential element 326 in the rescaled netlist has to
+receive input from an equivalent of combinational element B.
+As mentioned earlier, sequential element 326 requires input
+at 90° phase. Accordingly, some embodiments rewire input to
+sequential element 326 to receive input from the equivalent of
+combinational element B at phase 90°. In the example illus-
+trated, the output of combinational element B' following
+sequential element 323 is at phase 90°. Thus, some embodi-
+ments rewire the input of sequential element 326 to come
+from element B’.
+
+At the fifth stage 350, the rescaling operation connects the
+rescaled subset to the rest of the netlist at the input. In some
+embodiments, each input of the rescaled subset is connected
+to an input periphery component with the nearest earlier
+phase of capture. In this example, since sequential element
+313 at 0° phase is the only input periphery component pro-
+viding input to the rescaled subset, it is used to provide input
+to combinational elements A, A', A”, and A?.
+
+At the sixth stage 360, the rescaling operation connects the
+rescaled subset to the rest of the netlist at the output. In some
+embodiments, each output periphery component connects to
+the rescaled subset at an output node that is at the neares
+earlier phase of capture. In this example, the output periphery
+component 314 is at 0° phase, and thus, output node C? after
+sequential element 328 at 270° has the nearest earlier phase o
+capture. Thus, some embodiments connect combinationa:
+element C after sequential element 328 as the output of the
+resealed subset.
+
+At the seventh stage 370, the rescaling operation optimizes
+the rescaled netlist by trimming off nodes that are not needed
+for output. In this example, since node C* following sequen-
+tial element 328 is the only node that connects to an output, al.
+nodes in the rescaled netlist that do not directly or indirectly
+feed node C* can be trimmed off.
+
+The eighth stage 380 illustrates an additional optimization
+stage, in which some embodiments perform a further optimi-
+zation by eliminating all sequential nodes in the rescaled
+netlist that are neither (i) zero-degree sequential nodes, nor
+(ii) input or output nodes. In the example of FIG. 34, sequen-
+tial elements 325 (180°) and 328 (270°) are both replaced by
+wires, resulting ina rescaled netlist in which node A’ directly
+connects B? logically, and B? directly connects C? logically,
+without any intermediate sequential elements.
+
+The example netlist illustrated in FIGS. 3a-b has only one
+input at one phase and only one output at one phase at the
+periphery of the rescaled subset of the netlist. Other netlists,
+such as the netlist 200 in FIG. 2a, have multiple input ports
+driving the same input node at different phases, and have
+multiple output ports at different phases receiving signals
+from the same output node. In these instances, each additional
+

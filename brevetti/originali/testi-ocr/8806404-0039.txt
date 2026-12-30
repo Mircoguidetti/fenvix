@@ -1,0 +1,176 @@
+US 8,806,404 B2
+
+5
+
+any reconfigurable circuit in a row requiring reconfiguration
+from one reconfiguration cycle to a subsequent reconfigura-
+tion cycle. Similarly, placement and routing processes in
+some embodiments decrease the cost of placing a configura-
+tion that will not result in reconfiguration (of any recontig-
+urable circuit in a row) from one reconfiguration cycle to a
+subsequent reconfiguration cycle.
+
+Some embodiments provide a post-placement and routing
+process that increases the number of empty rows, either as a
+supplement to, or instead of an initial placement and routing
+process (such as the placement and routing process described
+above) that increases the number of empty rows (i.c., rows in
+which no circuit requires reconfiguration in one or more
+sequential reconfiguration cycles). Such post-placement and
+routing processes modify an existing layout in order to
+increase the number of empty rows. Regardless of whether
+empty rows are generated in an initial placement and routing
+process or in a post-placement and routing process, the empty
+rows allow the gating of reconfiguration signals without dis-
+rupting the implementation of the user design.
+
+The preceding Summary is intended to serve as a brief
+introduction to some embodiments of the invention. It is not
+meant to be an introduction or overview of all inventive
+subject matter disclosed in this document. The Detailed
+Description that follows and the Drawings that are referred to
+in the Detailed Description will further describe the embodi-
+ments described in the Summary as well as other embodi-
+ments. Accordingly, to understand all the embodiments
+described by this document, a full review of the Summary,
+Detailed Description and the Drawings is needed. Moreover,
+the claimed subject matters are not to be limited by the illus-
+trative details in the Summary, Detailed Description and the
+Drawing, but rather are to be defined by the appended claims,
+because the claimed subject matters can be embodied in other
+specific forms without departing from the spirit of the subject
+matters.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for the purpose of explanation,
+several embodiments of the invention are set forth in the
+following figures.
+
+FIG. 1 illustrates an example ofa configurable logic circuit.
+
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 3 illustrates a configurable circuit arrangement/archi-
+tecture of some embodiments.
+
+FIG. 4 provides one possible physical architecture of tiles
+of the configurable IC of some embodiments.
+
+FIG. 5 illustrates a possible physical architecture ofa small
+group of tiles that is used in some embodiments.
+
+FIG. 6 conceptually illustrates an example of a sub-cycle
+reconfigurable IC.
+
+FIG. 7 illustrates an example of a reconfigurable logic
+circuit of some embodiments.
+
+FIG. 8 illustrates circuits for driving select lines of multi-
+plexers that select configurations of configurable circuits.
+
+FIG. 9A illustrates a single-stage multiplexer used to pro-
+vide configuration data to a particular configuration bit in
+some embodiments
+
+FIG. 9B illustrates an alternative embodiment of a multi-
+plexer with added buffering inverters at its outputs.
+
+FIG. 10 conceptually illustrates the energy consumed in
+implementing one configuration bit for one sub-cycle.
+
+45
+
+50
+
+6
+
+on
+
+6
+
+FIG. 11 illustrates configurations of a reconfigurable LUT
+maintaining the same configuration from one sub-cycle to the
+next.
+FIG. 12 illustrates configurations of a reconfigurable LUT
+that reconfigures from an AND-gate to an OR-gate.
+
+FIG. 13 illustrates configurations of a reconfigurable LUT
+that reconfigures from an AND-gate to a NAND-gate.
+FIG. 14 illustrates configurations ofa reconfigurable LUT
+that reconfigures from an AND-gate to an AND-gate acting
+on different inputs of the LUT.
+
+FIG. 15 conceptually illustrates a placement process that
+gives preference to similar configurations in successive sub-
+cycles.
+
+FIG. 16 conceptually illustrates a routing process that gives
+preference to similar configurations in successive sub-cycles.
+FIG. 17 illustrates multiple configurations for unused sub-
+cycles that minimize configuration bit changes.
+
+FIGS. 18A and 18B illustrate increasing the cost of recon-
+figuring in an empty row.
+
+FIG. 19A illustrates a set of circuits for driving select lines
+of a one-hot multiplexer that selectively maintains the select
+line of a previous sub-cycle.
+
+FIG. 19B illustrates an alternate set of circuits for driving
+select lines that allows the user design to unilaterally block
+reconfiguration of a row of circuits.
+
+FIG. 20 illustrates another embodiment of circuits for driv-
+ing select lines ofa one-hot multiplexer that selectively main-
+tains the select line of a previous sub-cycle.
+
+FIG. 21 illustrates a process of some embodiments that
+reduces the number of configuration changes for previously
+placed rows of circuits.
+
+FIGS. 22 and 23 illustrate part of a layout of planned
+configurations before and after the planned configurations of
+LUTs in the layout are swapped.
+
+FIG. 24 illustrates gating of a reconfiguration signal of a
+reconfigurable circuit without filling in unused configura-
+tions in the layout.
+
+FIG. 25 illustrates gating of a reconfiguration signal of a
+reconfigurable circuit after filling in unused configurations in
+the layout.
+
+FIG. 26 conceptually illustrates moving configurations
+from almost empty rows to almost full rows.
+
+FIG. 27 conceptually illustrates post-processing moving of
+configurations to unconfigured tiles.
+
+FIG. 28 conceptually illustrates a process that implements
+multiple features of the embodiments described herein.
+FIG. 29 illustrates a portion of a configurable IC of some
+embodiments of the invention.
+
+FIG. 30 illustrates configurable nodes receiving configu-
+ration data sets through I/O circuitry
+
+FIG. 31 illustrates a system on chip (“SoC”) implementa-
+tion of a configurable IC.
+
+FIG. 32 illustrates a system in a package (“SiP”).
+
+FIG. 33 conceptually illustrates an example of a computing
+system used for implementing the ICs of some embodiments.
+
+DETAILED DESCRIPTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures

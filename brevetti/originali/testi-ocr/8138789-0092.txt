@@ -1,0 +1,166 @@
+US 8,138,789 B2
+
+33
+
+includes two output buffering inverters 2280 and 2290 which
+drive the complementary outputs of the multiplexer.
+
+As shown in FIG. 22, each input to the multiplexer is
+directly connected to the Q node of a storage element 2240
+which also serves as a first stage in this configuration. Within
+the first stage 2220 of the multiplexer 2210, each input to the
+multiplexer has an nmos pass transistor which is controlled by
+a select line. When a particular select line is logic high the
+value at that input is passed to the second stage 2230 of the
+multiplexer, for instance if sello is logic high, the transistor
+nl is turned on, and the value at in1o is passed to the input of
+the inverter 2260.
+
+The first stage 2220 of the multiplexer 2210 also performs
+an optional pre-charge function. When the preo signal’s
+complement is logic low, for instance, transistor p1 is turned
+on, and the node at the input of the inverter 2260 is pulled up
+to a logic high through p1. In some embodiments, the con-
+trollable pull-up transistor p1 is omitted. When the input of
+inverter 2260 is pulled to logic high, the output of the inverter
+is driven to a logic low, turning on transistor p3 and reinforc-
+ing the logic high at the input to the inverter 2260 through
+transistors p2 and p3. Thus the input to inverter 2260 is held
+at logic high after pre-charge until a logic low inputis selected
+and drives the node at the input of inverter 2260 to logic low.
+Pmos transistor p2 is placed in series with transistor p3 such
+that the pull-up of the node at the input of inverter 2260 is
+relatively weak, and able to be driven to a logic low by the
+output of the storage element 2240. In addition, the transistors
+within the inverters 2260 and 2270 may be sized to produce a
+low input voltage threshold (e.g., the size ratio of the pmos to
+nmos device may be 1:2 as oppose to a typical inverter that is
+2:1). The pull up transistors p2 and p3 are sized with relatively
+long gate lengths to prevent fighting with the circuits driving
+the inputs of the multiplexer 2200.
+
+The second stage 2230 of the multiplexer 2210 is used for
+re-timing and synchronization of the captured input, this
+functionality is analogous to the functionality of the second
+stages described above in reference to FIGS. 16A-20B. The
+re-timing and synchronization is achieved by varying the
+odd/even selection at the first stage with the odd/even selec-
+tion of the second stage. For instance, when capturing a value
+from one of the odd inputs (i.e. inlo to inSo), the value at the
+output of inverter 2270 is allowed to settle before the second
+stage 2230 of the multiplexer 2210 selects the even input side
+of the first stage 2220.
+
+One of ordinary skill in the art will recognize that the
+multiplexer 2210 may be implemented using different
+embodiments. For example, the multiplexer 2210 could be
+implemented using transmission gates at its inputs.
+
+2. Single-Stage Multiplexer
+
+FIG. 23A illustrates a single-stage multiplexer 2310 used
+as a first and second stage in some embodiments of the con-
+text switcher 2300. As shown, the multiplexer 2310 includes
+connection to storage element 2320, a connection to a
+decoder or configurable circuits 2330, an inverter 2340, an
+optional controllable pull-up transistor p1, two pull-up tran-
+sistors p2 and p3, and nine controllable pass transistors n1,
+n2, n3, n4, n5, n6, 07, n8 and n9.
+
+FIG. 238 illustrate an alternative embodiment 2355 of the
+multiplexer 2310 with added buffering inverters at its outputs.
+As shown, in addition to the components of multiplexer 2310,
+multiplexer 2360 also includes two more inverters 2370 and
+2380.
+
+Combined with the storage element 2320 and decoder
+2330, the 9-input multiplexers 2310 or 2360 show one
+embodiment of the context switcher described above in ref-
+erence to FIG. 3, element 120/. As shown in FIGS. 23A and
+
+=
+ca
+
+N
+on
+
+40
+
+45
+
+50
+
+34
+
+23B, the multiplexer takes its inputs from the Q node of a
+storage cell 2320. This storage element could be any one of
+the cells described above in reference to FIGS. 6A-10B. The
+multiplexer passes its outputs to either the IC’s configurable
+circuits ora decoder 2330. In some embodiments, the decoder
+2330 is needed because the configuration data has been pre-
+viously encoded. Some embodiments of the decoder 2330
+will be described below in reference to FIG. 25A, 25B, or
+25C. Although the inputs are shown as single-ended, and are
+connected through nmos pass transistors, other embodiments
+may use different devices. For instance, in some embodi-
+ments, the nmos pass transistors are replaced by complemen-
+tary transmission gates containing both an nmos and a pmos
+pass transistor. In other embodiments, the nmos transistors
+may be driven by boosted select lines, where the select signals
+are driven by a higher voltage supply than is used in the rest of
+the circuit (e.g. the select lines could be driven by 1.2V
+signals instead of 1V signals). If a higher voltage supply is
+used, it may be generated externally, or through the use of a
+bootstrap circuit. Other embodiments may use complemen-
+tary inputs instead of single-ended, such one or the other
+complementary inputs will be a low, and can be used to
+pull-up its corresponding complementary input through a
+pmos device instead of an nmos pass transistor. Any of these
+alterations to the input structure can be applied to the input
+structure of the multiplexer described above in reference to
+FIG. 22.
+
+As shown in FIG. 23A and FIG. 23B, each input to the
+multiplexer is directly connected to the Q node of a storage
+element 2320 which also serves as a first stage in this con-
+figuration. Each input to the multiplexer 2310 or 2360 has an
+mmos pass transistor which is controlled by a select line.
+When a particular select line is logic high the value at that
+input is passed to the outputs of the multiplexer 2310 or 2360.
+For instance, if sell is logic high, the transistor n1 is turned
+on, and the value at in1 is passed to the output of the multi-
+plexer and the input of the inverter 2340. The output of
+inverter 2340 provides the complementary output of the mul-
+tiplexer.
+
+The out node of the multiplexer 2310 is connected to a
+controllable pull-up transistor pl that pre-charges the out
+node in some embodiments. In other embodiments, pre-
+charge is not performed, and the controllable pull-up transis-
+tor pl is omitted. In addition, the transistors within the cross-
+coupled inverters may be sized to produce a low input voltage
+threshold (e.g., the size ratio of the pmos to nmos device may
+be 1:2 as oppose to a typical inverter that is 2:1). The pull up
+transistors p2 and p3 may also be sized with relatively long
+gate lengths to prevent fighting with the circuits driving the
+inputs of the multiplexer 2300.
+
+One of ordinary skill in the art will recognize that the
+multiplexer 2310 or 2360 may be implemented using differ-
+ent embodiments. For example, the multiplexer 2310 could
+be implemented using transmission gates at its inputs.
+
+3. Single-Ended Read Pre-Sense First Stage with SR Latch
+Second Stage
+
+FIG. 24 illustrates a single-ended read pre-sense first stage
+2410 combined with an SR latch second stage 2420. As
+shown, the latch 2410 includes one controllable pass transis-
+tor p1, acontrollable pull-up transistor p2, a pull-up transistor
+p3, two controllable pull-down transistors nl and n2, two
+cross-coupled pull-down transistors n3 and n4, two cross-
+coupled NOR gates. Each NOR gate includes two pmos pull-
+up transistors connected in series and two nmos pull-down
+transistors connected in parallel. One NOR gate receives the
+Q value from the first stage 2410 at one input, and the output
+of the second NOR gate at its other input. The second NOR

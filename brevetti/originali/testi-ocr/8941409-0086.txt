@@ -1,0 +1,158 @@
+US 8,941,409 B2
+
+25
+
+current sub-cycle. Transparent storage elements have the dis-
+advantage that when used as synchronizers, closing and open-
+ing them takes two sub-cycles, limiting signal bandwidth.
+Signals can only pass through every other sub-cycle.
+
+Non-transparent (clocked) storage elements, also called
+conduits, have the advantage that signals can pass through
+every sub-cycle. Therefore signal bandwidth is double that of
+a transparent storage element. Conduits have the disadvan-
+tage that they cannot be transparent. ‘Therefore spatial reach
+does not increase for slower frequencies for a path that
+includes conduits. No matter how slow the frequency, the
+signal will stop at the conduit until the next sub-cycle starts.
+For this same reason, time borrowing does not work with
+conduits. However, conduits are considered cheaper than
+transparent storage elements because transparent storage ele-
+ments need one dynamic configuration memory bit. Conduits
+and clocked storage elements will be further described in
+Section IV below.
+
+Having hybrid storage elements that can be either non-
+transparent or transparent is highly advantageous. For
+instance, such storage elements allow data to be stored every
+clock cycle (or sub-cycle, configuration cycle, reconfigura-
+tion cycle, etc.). In addition, such storage elements can be
+transparent to enable time borrowing as well as traveling
+longer distances at slower clock rates. These hybrid storage
+elements may be placed within the routing fabric or elsewhere
+on the IC.
+
+In much of the discussion above, configurable storage ele-
+ments that are either transparent or non-transparent were
+introduced and described. In this section, we introduce and
+describe hybrid storage elements. A hybrid storage element is
+one where either a clock signal or a configuration signal
+directly drives the storage operation. So a hybrid storage
+circuit necessarily changes either at transitions in the clock or
+by the state of supplied configuration data. Thus the hybrid
+storage circuit can behave either in a more arbitrary manner
+like a configurable storage element or in a more strict manner
+like a clocked storage circuit.
+
+In different embodiments, hybrid storage elements can be
+defined at different locations in the routing fabric. FIGS. 21,
+22, 23, 24, 25, 26 illustrate several examples, though one of
+ordinary skill in the art will realize that it is, of course, not
+possible to describe every conceivable combination of com-
+ponents or methodologies for different embodiments of the
+invention. One of ordinary skill in the art will recognize that
+many further combinations and permutations of the invention
+are possible.
+
+For some embodiments, FIG. 21 illustrates a parallel dis-
+tributed output path for configurably providing a pair of trans-
+parent storage elements. FIG. 21 illustrates a routing fabric
+section 2100 that performs routing and storage operations by
+distributing an output signal of an RMUX 2110 through a
+parallel path to inputs of a sub-cycle reconfigurable output
+multiplexer 2120. The parallel path includes a first path 2125
+and a second path 2130. The routing fabric section 2100 is
+called YMUX pair in some embodiments. In other words, the
+reconfigurable transparent storage elements 2135 and 2140,
+along with their parallel paths and the output multiplexer
+2120 are referred to as a YMUX 2100 in some embodiments.
+In some embodiments, RMUXs and YMUXs are paired to
+form routing resources, such as micro-level fabric as further
+described below by reference to FIG. 65.
+
+In some embodiments, the first path 2125 passes the output
+of the RMUX 2110 through a configurable storage element
+2135, where the output may be optionally stored (e.g., when
+the storage element 2135 is enabled) before reaching a first
+input of the output multiplexer 2120. In some embodiments,
+
+40
+
+a
+on
+
+26
+
+the connection between the circuit 2110 and the storage ele-
+ment 2135 and the connection between the storage elemen
+2135 and the circuit 2120 are direct connections.
+
+In some embodiments, the second path 2130 runs in par-
+allel with the first path 2125 and passes the output of the
+routing circuit 2110 through a configurable storage elemen
+2140, where the output may be optionally stored (e.g., when
+the storage element 2140 is enabled) before reaching a second
+input of the output multiplexer 2120. In some embodiments,
+the connection between the circuit 2110 and the storage ele-
+ment 2140 and the connection between the storage elemen
+2140 and the circuit 2120 are direct connections. In some
+embodiments, one or more of the connections between cir-
+cuits 2110, 2135, 2140, and 2120 are configurable connec-
+tions.
+
+The same configuration bit 2145 controls both storage
+elements 2135 and 2140. The configuration bit 2145 controls
+storage element 2135 while the inverted version of the con-
+figuration bit 2145 controls storage element 2140. As a result,
+when one of the storage elements 2135 and 2140 is enabled
+(closed or storing a signal), the other one is disabled (open or
+passing a signal), and vice versa. A configuration bit 2150
+selects either the first path 2125 or the second path 2130 as the
+output of output multiplexer 2120.
+
+The routing circuit 2100 can behave like a transparent
+storage element when the output multiplexer 2120 selects a
+path with an open storage element as input. This enables time
+borrowing by allowing signals to travel longer distance at
+slower clock rates. The routing circuit 2100 can also behave
+like a conduit by selecting the input from a closed storage
+element and switching the configuration bits 2145 and 2150
+simultaneously. It acts like a double edge triggered (DET)
+flip-flop.
+
+In some embodiments, the configuration data 2145 and
+2150 come at least partly from configuration data storage of
+the IC. In some embodiments, the data in the configuration
+data storage comes from memory devices of an electronic
+device on which the IC is a component. In some embodiments
+that are not runtime reconfigurable, the configuration data
+storages store one configuration data set (e.g., one bit or more
+than one bit) for all clock cycles. In other embodiments that
+are runtime reconfigurable and have runtime reconfigurable
+circuits, the configuration data storages store multiple con-
+figuration data sets, with each set defining the operations of
+the storage element and output multiplexer during differing
+clock cycles. These differing clock cycles might be different
+user design clock cycles, or different sub-cycles of a user
+design clock cycle or some other clock cycle.
+
+FIG. 22 presents an example circuit implementation 2200
+of the routing fabric section 2100 of FIG. 21. As shown in this
+figure, the circuit 2200 includes (1) a source multiplexer
+2210, (2) a destination multiplexer 2220, (3) tri-state inverters
+2225 and 2230, (4) a first inverter pair 2235, (5) a first trans-
+mission gate 2240, (6) a first pair of NAND gates 2245 and
+2250, (7) a second transmission gate 2255, (8) a second pair
+of NAND gates 2260 and 2265, (9) a second inverter pair
+2270, and (10) a delay chain 2285. In some embodiments,
+some other types of circuits, e.g., a LUT, can replace the
+source multiplexer 2210.
+
+The sections 2275 and 2280 implement the configurable
+storage elements 2135 and 2140 on the two paths of circuit
+2100 of FIG. 21. Specifically, the configurable storage ele-
+ment 2135 of FIG. 21 is implemented via the tri-state inverter
+2225, the first transmission gate 2240, and the first pair of
+NAND gates 2245 and 2250. Similarly, the configurable stor-
+age element 2140 of FIG. 21 is implemented via the tri-state
+

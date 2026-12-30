@@ -1,0 +1,174 @@
+US 7,512,728 B2
+
+107
+
+value in the Min register 2821. The finite state machine 2822
+is also made aware of the EvalStart signal on line 2835 and
+also provides the Next signal on line 2836. The Next signal is
+analogous to a next instruction command. For the clock
+scheduler, the EvalStart signal is used to rotate register values
+among the RO, R1, and R2 registers within a winning clock
+generation slice. However, the Next signal is used to globally
+rotate register values across multiple clock generation slices.
+
+Clock Generation Slice
+
+In FIG. 94, three exemplary clock generation slices are
+shown. To examine the clock generation slices in more detail,
+refer now to FIG. 95. Here clock generation slice 2825, which
+generates CLK2, is illustrated in greater detail. Clock genera-
+tion slice 2825 contains five loadable registers -a T flip-flop
+2851, a Z register 2852, an RO register 2853, an R1 register
+2854, and an R2 register 2855. A control logic 2850 is pro-
+vided to control the operation of these five registers.
+
+The T flip-flop 2851 holds the clock value (i.e., logic “1” or
+“Q”) on line 2860 and thus represents CLK2 for this slice
+2825. This T flip-flop register is initialized to “vo” per the
+clkgen clock definition and toggles when both the 7 register
+2852 and the EvalStart signal on line 2835 are at logic “1.”
+The T flip-flop 2851 also receives a control signal from the
+control logic 2850 via line 2861 to control when the T flip-
+flop 2851 should toggle.
+
+The RO register 2853 keeps the time duration from the
+current time to the next trigger point. The RCC software will
+initialize the RO register 2853 to tl per the clkgen clock
+definition. The RO register 2853 in this slice 2825 links to
+other clock generation slices in a rotation ring for the clock
+scheduling. The previous RO from a neighboring slice is
+provided on line 2841, while the current RO value in the RO
+register 2853 of this slice 2825 is provided on line 2842 to the
+next RO register in the next neighboring slice. The R1 register
+2854 outputs its value to the RO register 2853 via line 2865 at
+the assertion of the Next signal from the clock generation
+scheduler. The Next signal from the scheduler will rotate R1
+with its neighboring slices.
+
+The R1 register 2854 keeps the time duration from the first
+toggle point to the second toggle point. The RCC system
+software will initialize R1 to (t2-t1). The R1 register 2854
+receives some value from the R2 register 2855 via line 2863,
+provides its value to the R2 register 2855 via line 2864, and
+provides its value to the RO register 2853 via line 2865 at the
+assertion of the EvalStart signal. The control logic 2850
+receives this EvalStart signal and translates it to a control
+signal on line 2867 to the R1 and R2 registers to rotate their
+respective values accordingly.
+
+The R2 register 2855 keeps the time duration from the
+second toggle point to the next first toggle point. The RCC
+system software will initialize R2 to (te-t2+t1). The R2 reg-
+ister 2855 receives some value from the RI register 2854 via
+line 2864, and provides its value to the R1 register 2854 via
+line 2863 at the assertion of the EvalStart signal. The control
+logic 2850 receives this EvalStart signal (and Z register value)
+and translates it to a control signal on line 2867 to the R1 and
+R2 registers to rotate their respective values accordingly.
+
+With respect to the relationship of the RO, R1, and R2
+registers, R1 transfers its value to RO, while R1 and R2 rotates
+when both the Z register 2852 and the EvalStart signal on line
+2835 are at logic “1.” The rotation occurs whenever the clock
+slice associated with these registers wins the comparison of
+the lowest RO value (i.e., closest next toggle point from the
+current time). All other RO, R1, and R2 registers in the losing
+clock slices do not rotate. However, the values in the RO
+registers for these losing clock slices are adjusted for the
+current time.
+
+BR
+on
+
+25
+
+&
+oS
+
+wa
+On
+
+108
+
+The Z register 2852 partially controls the toggling of the
+clock value and the rotation of the RO, R1, and R2 register
+values. Ifthe value of the RO register becomes logic “0,” then
+the value of the Z register becomes logic “1.” The Z register
+2852 is linked to its neighboring slices in a shift pipe for clock
+scheduling via lines 2838 and 2839. The Next signal from the
+clock generation scheduler will rotate the value in the Z
+register 2852 with its neighboring slices. The control logic
+2850 receives this Next signal and translates it to a control
+signal on line 2862 to the Z register to shift its value down the
+pipe. Also, the value of the Z register is provided to the control
+logic 2850 on line 2866 so that the control logic can determine
+whether to toggle the T flip-flop 2851 for the clock signal. If
+both the Z register value and the EvalStart signal are at logic
+“1,” then the control logic 2850 will toggle the T flip-flop
+2851.
+
+The control logic 2850 controls the operation of the five
+registers in this slice 2825. Also, the value of the Z register
+2852 is provided to the control logic 2850 on line 2866 so that
+the control logic can determine whether to toggle the T flip-
+flop 2851 for the clock signal. If both the Z register value and
+the EvalStart signal are at logic “1,” then the control logic
+2850 will toggle the T flip-flop 2851. The control logic 2850
+delivers a control signal via line 2861 to control when the T
+flip-flop 2851 should toggle. The control logic 2850 receives
+an EvalStart signal on line 2836 and translates it to a control
+signal on line 2867 to the R1 and R2 registers to rotate their
+respective values accordingly. The control logic 2850 also
+receives this same Next signal and translates it to a control
+signal on line 2862 to the Z register to shift its value down the
+pipe with its neighboring slices.
+
+Operation of the Clock Generation Logic
+
+The operation of the clock generation logic will now be
+described with respect to FIGS. 96 and 93. FIG. 96 shows not
+only the clock generation scheduler but also the internal com-
+ponents of the clock generation slices. FIG. 93 shows three
+clocks.
+
+Ata high level, the clock generation scheduler performs the
+following algorithm for each evaluation cycle, as indicated by
+EvalStart signal:
+
+(1) set initial values for all registers;
+
+(2) from the current time, find the next toggle point for all
+
+the clocks;
+
+(3) toggle the clock associated with this next toggle point;
+
+(4) adjust the current time to be the time associated with
+this toggle point;
+
+(5) adjust the next toggle point for the winning clock slice,
+while keeping all other clock slices’ respective next
+toggle points (the toggle points will be the same for the
+losing slices but the time durations will be adjusted
+based on the new current time).
+
+Stated differently and using clock scheduler component
+terminology, the clock generation scheduler performs the
+following two-step algorithm:
+
+(1) find the minimum value from the RO registers of all the
+
+clock generation slices; and
+
+(2) subtract the minimum value from the RO registers of all
+the clock generation slices and set the Z register to logic
+“1” if the result of the subtraction is “0.”
+
+When the EvalStart signal is provided, each clock genera-
+tion slice will update its clock value and the finite state
+machine starts execution of the above two step algorithm to
+determine the next clock toggle event while the RCC system
+performs logic evaluation with the current set of input stimu-
+lus. The finite state machine rotates the RO ring twice—the
+first time to find the minimum value of all the ROs, and the
+second time to subtract the minimum value from the current

@@ -1,0 +1,157 @@
+US 8,781,808 B2
+
+49
+
+ter of two-level parallel-load/serial-scanout register (906)
+(FIG. 38) in the instrumentation circuit for debugging or the
+instrumentation code for debugging, the content of said par-
+allel register must be also saved into a storage (for example,
+saving into a configuration memory by readback capture in
+Xilinx FPGA) as in the case of FIG. 37 where FPGA or
+non-memory IC chips has a built-in instrumentation circuit,
+or a serial-scanout register of two-level parallel-load/serial-
+scanout register as in the case of FIG. 38 where FPGA or
+non-memory IC chips has no such built-in instrumentation
+circuit (This is necessary for supporting pre-trigger debug-
+ging mode or mid-trigger debugging mode, and more detail
+will be followed).
+
+For this purpose, the instrumentation circuit for debugging
+
+or the instrumentation code for debugging should include a
+design state information and input information saving and
+obtaining controller in which has a controller for controlling
+the loading time (890 in FIGS. 37, and 880 in FIG. 38).
+For debugging in the case of non-deterministic malfunc-
+tion, which is not repeatable, the debugging with one of three
+debugging modes should be possible after the execution is
+over in the in-circuit or in-system environment (but, the
+debugging mode is selected prior to the execution). Specially
+useful debugging modes among three are pre-trigger debug-
+ging mode and mid-trigger debugging mode because the vis-
+ibility over the user design is needed much earlier (for
+example, 1,000 cycles earlier) than a debugging reference
+point in time W(t) in most of cases (FIG. 42 (a) and (6)).
+
+The architecture like ones in FIG. 37 or FIG. 38 makes any
+of three debugging modes possible. To explain more in detail,
+the time when a trigger is fired in a trigger module becomes
+the time at which an erroneous behavior found, W(t) (this is
+the debugging reference point in time), and for both pre-
+trigger debugging mode and mid-trigger debugging mode the
+design state information of DUV or one or more design
+objects in DUV for 100% visibility must be saved at much
+earlier than W(t).
+
+For this, the following method can be used. One of user
+clocks (for example, the slowest one) is selected, and a binary
+counter with a fixed bit length counts up its number with said
+user clock selected (such counter can be put in 890 of FIG. 37,
+or 880 of FIG. 38) in the in-circuit or in-system environment.
+When the value of the binary counter reaches to a specific
+predetermined value (for example, its terminal count value) at
+time L12(4) and there is no trigger fired from a trigger module
+(such trigger module can be also put in 890 of FIG. 37, or 880
+of FIG. 38) until L12(), an 1-2 loading occurs at L12(7) (that
+is, there will be a periodic 1-2 loading every time when the
+binary counter reaches to a specific predetermined value until
+a trigger fired), and there will be no more 1-2 loading after a
+trigger fired (that is, the trigger fired time is the debugging
+reference point in time). Such control can be possible by
+having a finite state machine in 890 of FIG. 37, or 880 of FIG.
+38.
+
+If there is no more 1-2 loading after a trigger fires, the
+instrumentation circuit for debugging or the instrumentation
+code for debugging has the design state information of DUV,
+or one or more design objects in DUV, which requires 100%
+visibility, at two points in time, 1,12(¢1) and L12(¢2) (L12(A1)
+is earlier than 1,12(72)), that are both earlier than the time at
+which the trigger fires (let’s call the time at which the trigger
+fires the time of trigger-fired).
+
+If the instrumentation circuit for debugging or the instru-
+mentation code for debugging has the design state informa-
+tion of DUV, or one or more design objects in DUV, which
+requires 100% visibility, at two points in time, L12(¢1) and
+L12(#2), then even though L12(/2) is very close to the time of
+
+&
+oS
+
+50
+
+trigger-fired, 1,12(71) is pretty far away from it (the time of
+trigger-fired) so that the debugging with either pre-trigger
+debugging mode or mid-trigger debugging mode is possible
+(for example, if the interval of 1-2 loading is 1,000 clock
+cycles, then L12(71) is at least 1,000 clock cycles far away
+from the time of trigger-fired). The pre-trigger debugging
+mode or mid-trigger debugging mode can be determined by
+the length of 1-2 loading interval. More specifically, if the bit
+length of the binary counter is relatively short, then the mid-
+trigger debugging mode is possible, and if the bit length ofthe
+binary counter is relatively long, then the pre-trigger debug-
+ging mode is possible
+
+In this present invention, 1-2 loading is defined as the
+saving operation of the design state information of DUV, or
+one or more design objects in DUV, which requires 100%
+visibility, at “two points” in time, which both are earlier than
+the time of erroneous behavior revealed W(t), into a storage
+location of the instrumentation circuit for debugging or the
+instrumentation code for debugging by using the instrumen-
+tation circuit for debugging or the instrumentation code for
+debugging. The instrumentation circuit for debugging or
+instrumentation code for debugging for 1-2 loading is defined
+as the instrumentation circuit for debugging or the instrumen-
+tation code for debugging, with which said 1-2 loading is
+performed.
+
+Similarly, in this present invention, 1 loading is defined as
+the saving operation of the design state information of DUV,
+or one or more design objects in DUV, which requires 100%
+visibility, at “one point”, which is earlier than the time of
+erroneous behavior revealed W(t), in time into a storage loca-
+tion of the instrumentation circuit for debugging or the instru-
+mentation code for debugging by using the instrumentation
+circuit for debugging or the instrumentation code for debug-
+ging. The instrumentation circuit for debugging or instrumen-
+tation code for debugging for 1 loading is defined as the
+instrumentation circuit for debugging or the instrumentation
+code for debugging, with which said 1 loading is performed.
+
+FIG. 39 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including CAPTURE_VIRTEX primitive for
+using the readback capture capability of Xilinx.
+
+FIG. 40 is a schematic diagram of another example of the
+design verification apparatus in this present invention.
+
+A computer (835) has in-circuit/in-system debugging soft-
+ware (832) and model checker (855), and is connected to an
+arbitrary target board (827) through a debugging interface
+cable (828). One or more FPGA or non-memory IC chips
+(838) are mounted on said arbitrary target board (827) so that
+they are operated in the in-circuit or in-system environment.
+The instrumentation circuit for debugging or instrumentation
+code for debugging (902) is implemented in said one or more
+FPGA or non-memory IC chips (838) together with DUV
+(842) so that the design state information of DUV, or one or
+more design objects in DUV are saved and obtained by said
+instrumentation circuit for debugging or instrumentation
+code for debugging (902) in the in-circuit or in-system envi-
+ronment of said target board (827), and semi-formal verifica-
+tion can be performed for DUV, or one or more design objects
+in DUV by said model checker (855).
+
+FIG. 41 is a schematic diagram of another example of the
+design verification apparatus in this present invention.
+
+FIG. 42 is a schematic diagram ofan example of situations
+in which a debugging reference point in time is located in a
+debugging window.
+
+FIG. 43 is a schematic diagram of another example of the
+instrumentation circuit for debugging or instrumentation

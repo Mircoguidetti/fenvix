@@ -1,0 +1,34 @@
+U.S. Patent Jan. 27, 2015 Sheet 34 of 70 US 8,941,409 B2
+
+3400
+3410 ca, Pa
+
+OPx IPy
+Clock
+
+Figure 34A
+
+pare
+Sub-cycle4 OP, >
+
+=?’
+
+Sub-cycle 3 OP,
+
+Able to store new
+
+data every subcycle Data available to
+
+next input every
+subcycle (after
+intial delay)
+
+Sub-cycle2 OP,
+
+Sub-cycle | OP,
+
+Time
+
+Space
+
+Figure 34B

@@ -1,0 +1,154 @@
+US 7,512,728 B2
+
+69
+
+FIG. 23 shows a more detailed illustration of the CTRL_
+FPGA unit 701 and buffer 707 of FIG. 22. The same input/
+output signals and their corresponding reference numbers for
+CTRL_FPGA unit 701 shown in FIG. 22 are also retained and
+used in FIG. 23. However, additional signals and wire/bus
+lines not shown in FIG. 22 will be described with new refer-
+ence numbers, such as SEM_FPGA output enable 1016, local
+interrupt output (Local INTO) 708a, local read/write control
+signals 7084, local address bus 708c, local interrupt input
+(Local INTI#) 708d, and local data bus 708¢.
+
+CTRL_FPGA unit 701 contains a Transfer Done Checking
+Logic (XSFR_DONE Logic) 1000, Evaluation Control Logic
+(EVAL Logic) 1001, DMA Descriptor Block 1002, Control
+Register 1003, Evaluation Timer Logic (EVAL timer) 1004,
+Address Decoder 1005, Write Flag Sequencer Logic 1006,
+FPGA Chip Read/Write Control Logic SEM_FPGA R/W
+Logic) 1007, Demultiplexer and Latch (DEMUX logic)
+1008, and latches 1009-1012, which correspond to buffer 707
+in FIG. 22. A global clock signal (CTRL_FPGA_CLK) on
+wire/bus 721 is provided to all logic elements/blocks in
+CTRL_ FPGA unit 701.
+
+The Transfer Done Checking Logic (XSFR_DONE) 1000
+receives LAST_SHIFT_H 733, LAST_SHIFT_L 732 and
+local INTO 708a. XSFR_DONE logic 1000 outputs a transfer
+done signal (XSFR_DONE) on wire/bus 1013 to EVAL
+Logic 1001. Based on the reception of LAST_SHIFT_H 733
+and LAST_SHIFT_L 732, the XSFR_DONE logic 1000
+checks for the completion of the data transfer so that the
+evaluation cycle can begin, if desired.
+
+The EVAL Logic 1001 receives the EVAL_REQ# signal on
+wire/bus 739 and WR_XSFR/RD_XSER signal on wire/bus
+1015, in addition to transfer done signal (XSFR_DONE) on
+wire/bus 1013. EVAL Logic 1001 generates two output sig-
+nals, Start EVAL on wire/bus 1014 and DATA_XSFR on
+wire/bus 736. The EVAL logic indicates when data transfer
+between the FPGA bus and the PCI bus will begin to initialize
+the address pointers. It receives the XSFR_DONE signal
+when the data transfer is complete. The WR_XSFR/RD_X-
+SER signal indicates whether the transfer is a read or a write.
+Once the I/O cycle is complete (or before the onset of an I/O
+cycle), the EVAL logic can start the evaluation cycle with the
+start ~EVAL signal to the EVAL timer. The EVAL timer
+dictates the duration of the evaluation cycle and ensures the
+successful operation of the software clock mechanism by
+keeping the evaluation cycle active for as long as necessary to
+stabilize the data propagation to all the registers and combi-
+national components.
+
+DMA descriptor block 1002 receives the local bus address
+on wire/bus 1019, a write enable signal on wire/bus 1020
+from address decoder 1005, and local bus data on wire/bus
+1029 via local data bus 708e. The output is DMA descriptor
+output on wire/bus 1046 to DEMUX logic 1008 on wire/bus
+1045. The DMA descriptor block 1002 contains the descrip-
+tor block information corresponding to that in the host
+memory, including PCI address, local address, transfer count,
+transfer direction, and address of the next descriptor block.
+The host will also set up the address of the initial descriptor
+block in the descriptor pointer register of the PCI controller.
+Transfers can be initiated by setting a control bit. The PCI
+loads the first descriptor block and initiates the data transfer.
+The PCI controller continues to load descriptor blocks and
+transfer data until it detects the end of the chain bit is set in the
+next descriptor pointer register.
+
+Address decoder 1005 receives and transmits local R/W
+control signals on bus 7084, and receives and transmits local
+address signals on bus 708c. The address decoder 1005 gen-
+erates a write enable signal on wire/bus 1020 to the DMA
+
+10
+
+70
+descriptor 1002, a write enable signal on wire/bus 1021 to
+control register 1003, the FPGA address SPACE index on
+wire/bus 738, a control signal on wire/bus 1027, and another
+control signal on wire/bus 1024 to DEMUX logic 1008.
+
+Control register 1003 receives the write enable signal on
+wire/bus 1021 from address decoder 1005, and data from
+wire/bus 1030 via local data bus 708e. The control register
+1003 generates a WR_XSFR/RD_XSFR signal on wire/bus
+1015 to EVAL logic 1001, a Set EVAL time signal on wire/
+bus 1041 to EVAL timer 1004, and a SEM_FPGA output
+enable signal on wire/bus 1016 to the FPGA chips. The sys-
+tem uses the SEM_FPGA output enable signal to turn on or
+enable each FPGA chip selectively. Typically, the system
+enables each FPGA chip one at a time.
+
+EVAL timer 1004 receives the Start EVAL signal on wire/
+bus 1014, and the Set EVAL time on wire/bus 1041. EVAL
+timer 1004 generates the ~EVAL signal on wire/bus 737, an
+evaluation done (EVAL_DONE) signal on wire/bus 1017,
+anda Start write flag signal on wire/bus 1018 to the Write Flag
+Sequencer logic 1006. In one embodiment, the EVAL timer is
+6 bits long
+
+The Write Flag Sequencer logic 1006 receives the Start
+write flag signal on wire/bus 1018 from EVAL, timer 1004.
+The Write Flag Sequencer logic 1006 generates a local R/W
+control signal on wire/bus 1022 to local R/W wire/bus 7084,
+local address signal on wire/bus 1023 to local address bus
+708c, a local data signal on wire/bus 1028 to local data bus
+708¢, and local INTI# on wire/bus 708d. Upon receiving the
+start write flag signal, the write flag sequencer logic begins
+the sequence of control signals to begin the memory write
+cycles to the PCI bus.
+
+The SEM_FPGA R/W Control logic 1007 receives control
+signals on wire/bus 1027 from the address decoder 1005, and
+local R/W control signal on wire/bus 1047 via local R/W
+control bus 7084. The SEM_FPGA R/W Control logic 1007
+generates enable signal on wire/bus 1035 to latch 1009, a
+control signal on wire/bus 1025 to the DEMUX logic 1008,
+an enable signal on wire/bus 1037 to latch 1011, an enable
+signal on wire/bus 1040 to latch 1012, a F_WR signal on
+wire/bus 734, and a F-RD signal on wire/bus 735, The SEM_
+FPGA R/W Control logic 1007 controls the various write and
+read data transfers to/from the FPGA low bank and high bank
+buses.
+
+The DEMUX logic 1008 is a multiplexer and a latch which
+receives four sets of input signals and outputs one set o
+signals on wire/bus 1026 to the local data bus 708¢. The
+selector signals are the control signal on wire/bus 1025 from
+SEM_FPGA R/W control logic 1007 and the control signa
+on wire/bus 1024 from address decoder 1005. The DEMUX
+logic 1008 receives one set of inputs from EVAL_DONE
+signal on wire/bus 1042, XSFR_DONE signal on wire/bus
+1043, and ~EVAL signal on wire/bus 1044. This single set o
+signals is labeled as reference number 1048. At any one time
+period, only one of these three signals, EVAL_DONE,
+XSFR_DONE, and ~EVAL will be provided to DEMUX
+logic 1008 for possible selection. The DEMUX logic 1008
+also receives, as the other three sets of input signals, the DMA
+descriptor output signal on wire/bus 1045 from the DMA
+descriptor block 1002, a data output on wire/bus 1039 from
+latch 1012, and another data output on wire/bus 1034 from
+latch 1010.
+
+The data buffer between the CTRL_FPGA unit 701 and the
+low and high FPGA bank bus comprise latches 1009 to 1012.
+Latch 1009 receives local bus data on wire/bus 1032 via
+wire/bus 1031 and local data bus 708e, and an enable signal
+on wire/bus 1035 from SEM_FPGA R/W Control logic 1007.
+Latch 1009 outputs data on wire/bus 1033 to latch 1010.
+

@@ -1,0 +1,16 @@
+U.S. Patent Nov. 2, 2010 Sheet 39 of 69 US 7,825,685 B2
+
+2400
+
+Storage Element |
+
+BL 2430 BL
+
+1* Stage
+
+ROWCLK }
+
+INO
+Figu re 24 Decoder / Configurable Circuits
+2440
+

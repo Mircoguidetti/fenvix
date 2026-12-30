@@ -1,0 +1,51 @@
+U.S. Patent Mar. 31, 2009 Sheet 48 of 102 US 7,512,728 B2
+
+SCHEDULER 1108
+
+I
+
+I
+
+l
+
+| a
+
+I
+
+|
+
+I
+
+| 1118 +3 1117 1121 4406
+| [_orerarincsystem
+
+| 1122
+
+a Cd
+|
+
+l
+
+|
+
+PCI BUS 0
+
+DEVICE |
+DRIVER(S) | doce cece eee eececceeeeee
+no .
+
+RECONFIGURABLE {7 EMULATION y TARGET :
+
+HARDWARE UNIT ! INTERFACE N SYSTEM :
+
+— <I 60 SN:
+40
+
+STN
+
+20 61; 30 :
+
+PCIPCI : :
+
+Ee] 51 ‘ :
+Leen e cece cence cece ceeeeee anaes

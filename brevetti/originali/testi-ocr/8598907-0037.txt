@@ -1,0 +1,18 @@
+U.S. Patent Dec. 3, 2013 Sheet 34 of 69 US 8,598,907 B2
+
+2100
+
+Storage Element / 1“ Stage
+2120
+
+lo-mid CLK }
+
+hi-mid CLK }
+
+INO IN1
+
+Decoder / Configurable Circuits
+
+2130
+
+Figure 21A

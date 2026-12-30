@@ -1,0 +1,147 @@
+US 2013/0179142 Al
+
+plurality of local simulations is saved. The first output is
+compared with a second output generated at a second simu-
+lation time following the first simulation time in the current
+local simulation. Values of the second output and position
+information of the values from the current local simulation
+are transmitted to at least one remaining local simulation
+among the plurality of local simulations in response to a
+determination of a mismatch between the first output and the
+second output.
+
+[0017] In an embodiment, the local simulations are per-
+formed by a plurality of design verification apparatuses,
+respectively, connected to each other through a network.
+
+[0018] In an embodiment, the method further comprises
+generating an input required at the second simulation time
+using an input generated at the first simulation time, the
+values and the position information of the value in the at least
+one remaining local simulation; and executing the at least one
+remaining local simulation using the input generated for the
+second simulation time.
+
+[0019] Inan embodiment, a non-transitory computer read-
+able recording medium is provided for recording a computer
+program for executing the distributed parallel simulation
+method.
+
+[0020] According to some embodiments of the inventive
+concept, there is provided a distributed parallel simulation
+method. An actual output is generated using a local design
+object in a current local simulation of a plurality of local
+simulations. An expected output is compared with the actual
+output. A mismatch is determined between the actual output
+and the expected output. One or more values of the actual
+output and position information of the one or more values are
+transmitted from the current local simulation to a remaining
+local simulation of the plurality of local simulations in
+response to the determination of the mismatch.
+
+[0021] In an embodiment, the local design object is
+included in a model at a specific abstraction level.
+
+[0022] In an embodiment, the method further comprises
+performing the local simulations by a plurality of design
+verification apparatuses connected to each other through a
+network.
+
+[0023] In an embodiment, the method further comprises
+generating one or more inputs from at least one of the
+expected input, the one or more values, and the position
+information of the one or more values; and executing the
+remaining local simulation using the one or more inputs.
+
+[0024] In an embodiment, generating the actual output
+comprises generating the actual output based on expected
+inputs used in a run-with-expected input/output mode or
+actual inputs used in a run-with-actual input/output mode.
+
+[0025] In an embodiment, the method further comprises
+detecting a number of matches between the expected input
+and the actual input while the current local simulation
+executes in a run-with-actual input/output mode using the
+actual input; and switching the current local simulation to a
+run-with-expected input/output mode using the expected
+input based on a result generated in response to detecting the
+number of matches.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0026] Theinventive concept will become more apparent in
+view of the attached drawings and accompanying detailed
+description.
+
+Jul. 11, 2013
+
+[0027] FIG. 1 is a block diagram of a design verification
+apparatus according to some embodiments of the inventive
+concept:
+[0028] FIG. 2 is a block diagram of a design verification
+apparatus according to other embodiments of the inventive
+concept;
+[0029] FIG. 3A is a block diagram of a design verification
+apparatus according to other embodiments of the inventive
+concept;
+[0030] FIG. 3B is a block diagram of a design verification
+apparatus according to other embodiments of the inventive
+concept;
+[0031] FIG. 4A is a block diagram of a design verification
+apparatus according to other embodiments of the inventive
+concept;
+[0032] FIG. 4B is a block diagram of a design verification
+apparatus according to still other embodiments of the inven-
+tive concept;
+
+[0033] FIG.5is aconceptual diagram of the hierarchy of an
+electronic system level (ESL) model and its corresponding
+hierarchy of a register transfer level (RTL) model;
+
+[0034] FIG. 6is aconceptual diagram of the hierarchy of an
+RTL model and its corresponding hierarchy of a gate level
+(GL) model;
+
+[0035] FIG. 7 is a conceptual diagram of a computer net-
+work including a plurality of computers that can execute a
+distributed parallel simulation according to some embodi-
+ments of the inventive concept;
+
+[0036] FIGS. 8A and 8B are conceptual diagrams of an
+example in which a temporal design check point (t-DCP) is
+obtained in a front-end simulation using a model at a high
+abstraction level and a rear-end simulation using a model at a
+low abstraction level is carried out by time-sliced parallel
+execution;
+[0037] FIGS. 9A and 9B are conceptual diagrams of an
+example in which a spatial design check point (s-DCP) is
+obtained in a front-end simulation using a model of a high
+abstraction level and a rear-end simulation using a model ofa
+low abstraction level carried out by distributed-processing-
+based parallel execution;
+
+[0038] FIG. 10 is a conceptual diagram of components
+included in an extra code added for a distributed-processing-
+based parallel simulation according to some embodiments of
+the inventive concept;
+
+[0039] FIG. 11 isa timing chart of signal-level cycle-accu-
+rate data and transaction-level data at a register transfer level
+(RTL);
+[0040] FIGS. 12A through 12C are schematic diagrams of
+design objects in the ESL model shown in FIG. 5, design
+objects in the RTL model shown in FIG. 5, and mixed design
+objects at a medium abstraction level;
+
+[0041] FIGS.13A through 13F are conceptual diagrams for
+illustrating a method of generating mixed design objects a’
+the medium level of abstraction by replacing each of the
+design objects in the ESL model shown in FIG. 12A with a
+corresponding one of the design objects in the RTL mode.
+shown in FIG. 12B;
+[0042] FIGS. 14A and 14B are conceptual diagrams tha
+illustrate an embodiment in which six mixed simulations o
+six respective mixed design objects shown in FIGS. 13A
+through 13F are independently executed in parallel and a
+time-sliced parallel simulation of the RTL model is executed
+

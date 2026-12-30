@@ -1,0 +1,143 @@
+US 2013/0179142 Al
+
+NRAD a necessity of run-with-actual data, PRBT a possible
+rollback time, and AD an actual output.
+
+[0270] When the run-with-expected input/output & run-
+with-actual input/output control module 54 receives a deci-
+sion indicating that an expected output does not match the
+actual output AD, while a current local simulation is being
+executed in the run-with-expected input/output mode and the
+run-with-expected input/output & run-with-actual input/out-
+put control module 54 are controlling the expected input/
+actual input select module 56 to select the expected input, the
+run-with-expected input/output & run-with-actual input/out-
+put control module 54 can provide an output for the expected
+input/actual input select module 56 to select the actual input
+Al. The run-with-expected input/output & run-with-actual
+input/output control module 54 can also switch a current state
+variable from a run-with-expected input/output to a run-with-
+actual input/output, and upon receiving a specitic rollback
+time RBT from the communication/synchronization module
+64, control a rollback to the specific rollback time RBT. When
+the run-with-expected input/output & run-with-actual input/
+output control module 54 receives a decision indicating that
+an expected output matches the actual output AD at least a
+predetermined number of times while a current local simula-
+tion is being executed in the run-with-actual input/output
+mode and thus the run-with-expected input/output & run-
+with-actual input/output control module 54 are controlling
+the expected input/actual input select module 56 to select the
+actual input AI, the run-with-expected input/output & run-
+with-actual input/output control module 54 can provide an
+output for the expected input/actual input select module 56 to
+select the expected input and switch a current state variable
+from the run-with-actual input/output to the run-with-ex-
+pected input/output.
+
+[0271] Also, the run-with-expected input/output & run-
+with-actual input/output control module 54 can send two
+outputs, due to the necessity of run-with-actual data NRAD
+and the possibility of run-with-expected data PRED, to the
+communication/synchronization module 64 to inform the
+other local simulations of the current state through the com-
+munication/synchronization module 64 and controls the
+s-DCP generation/saving module 60 to output an expected
+input or an expected output at a right timing.
+
+[0272] The expected output/actual output comparison
+module 58 compares the expected output from the s-DCP
+generation/saving module 60 with the actual output AD
+obtained from the part 404 of the model subjected to design
+verification, which is executed in a local simulation, provides
+the run-with-expected input/output & run-with-actual input/
+output control module 54 with an output indicating the match
+between the expected output and the actual output AD or an
+output indicating the mismatch therebetween, and simulta-
+neously sends a current simulation time for a rollback to the
+communication/synchronization module 64 so that the com-
+munication/synchronization module 64 transmits the infor-
+mation, i.e., the current simulation time for rollback, to other
+local simulations.
+
+[0273] Theexpected input/actual input comparison module
+59 compares the expected input from the s-DCP generation/
+saving module 60 with the actual input Al, which is obtained
+from at least one other local simulation and received through
+the communication/synchronization module 64. When the
+expected input matches the actual input AI at least a prede-
+termined number of times, the expected input/actual input
+comparison module 59 provides the run-with-expected input/
+
+Jul. 11, 2013
+
+output & run-with-actual input/output control module 54
+with an output indicating the occurrence of the predetermined
+number of matches.
+
+[0274] Theexpected input/actual input comparison module
+59 and the expected output/actual output comparison module
+58 determine in response to the comparison a match or mis-
+match between an expected value and an actual value using a
+bit signal unit and absolute simulation time and also a time
+alignment and s-DCP accuracy enhancement by a transaction
+transformation.
+
+[0275] The expected input/actual input select module 56
+selects either the actual input AJ received from the commu-
+nication/synchronization module 64 or the expected input
+from the s-DCP generation/saving module 60 based on the
+output from the run-with-expected input/output & run-with-
+actual input/output control module 54 and applies the
+selected input to the part 404 of the model subjected to veri-
+fication. The part 404 is executed by a local simulator 20.
+[0276] When the part 404 of the model is executed in a
+simulation acceleration mode on a local hardware-based veri-
+fication platform, the extra code 62 needs to be synthesizable.
+When the part 404 of the model is executed by a local simu-
+lator, the extra code 62 just needs to be in a form readily
+available for simulation, and therefore, the extra code 62 may
+be written in HDL, e.g., Verilog or VHDL, SDL, e.g., Sys-
+temC or SystemVerilog, C/C++, or any combination thereof.
+The extra code 62 is automatically generated by verification
+software according to some embodiments of the inventive
+concept.
+
+[0277] Inthe embodiments illustrated in FIG. 10, the entire
+extra code 62 exists asa C/C++ code or SystemC code outside
+an HDL simulator and interfaces with the part 404 of the
+model written in HDL through VPI/PLI/FLI. However, as
+described above, a part of the extra code 62 may be written in
+HDL while the remaining of the extra code 62 is written in
+C/C++ or SystemC.
+
+[0278] In FIG. 10, the communication/synchronization
+module 64 can include a communication and synchronization
+module necessary for distributed parallel simulation.
+
+[0279] As described above, in some embodiments, the
+s-DCP stored in the s-DCP generation/saving module 60
+includes input/output information of a local design object
+executed in a current local simulation. The input/output infor-
+mation is obtained from dynamic information obtained from
+a previous simulation and can be used as an expected input 50
+and an expected output 52.
+
+[0280] The expected input 50 and the expected output 52
+may be saved as a file so that they can be read in HDL (e.g.,
+Verilog $readmemb or $readmemh) or in C/C++ using VPI/
+PLI/FLI. A high abstraction level model may be included in
+the s-DCP. In this case, while the high abstraction level model
+is simulated together with a local design object corresponding
+to a low abstraction level model, an expected input and an
+expected output may be dynamically generated from the high
+abstraction level model and used for the simulation of the
+local design object, shown for example at FIG. 29.
+
+[0281] When an extra code for each local simulation in
+distributed-processing-based parallel simulation is created in
+the structure illustrated in FIG. 10 or 29, every local simula-
+tion may be consistently executed all together in the run-with-
+expected input/output mode or each local simulation may be
+independently executed in the run-with-expected input/out-
+put. For example, some local simulations may be executed in

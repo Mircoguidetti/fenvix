@@ -1,0 +1,153 @@
+US 8,941,409 B2
+
+21
+
+033263, which is incorporated herein by reference, some
+embodiments place the cross-coupled transistors 1745 and
+1750 in the routing fabric to establish a configurable storage
+element within the routing fabric outside of the routing mul-
+tiplexer (such as multiplexer 1500).
+
+In some embodiments (e.g., some embodiments that are
+not runtime reconfigurable), the latch enable signal of FIG. 16
+or 17 (referred to as Config Data in FIG. 16 and ENABLE in
+FIG. 17) is one configuration data bit for all clock cycles. In
+other embodiments (e.g., some embodiments that are runtime
+reconfigurable), this enable signal corresponds to multiple
+configuration data sets, with each set defining the operation of
+the storage elements during differing clock cycles. These
+differing clock cycles might be different user design clock
+cycles, or different sub-cycles of a user design clock cycle or
+some other clock cycle.
+
+B. Storage Elements at Input of Routing Circuit
+
+FIG. 18 illustrates a storage element 1805 at the input of a
+routing circuit 1800. In some embodiments, the storage ele-
+ment 1805 is a latch that is built in or placed at the input stage
+of a multiplexer 1820. In other embodiments, the latch 1805
+is physically placed at the output of another circuit 1810
+(either at the output stage of circuit 1810 or within the routing
+fabric outside of the routing multiplexer), or within the rout-
+ing fabric of the IC, and is directly connected to the input of
+the multiplexer 1820. The latch 1805 receives a latch enable
+signal. When the latch enable signal is inactive, the circuit
+simply acts as a routing circuit. On the other hand, when the
+latch enable signal is active, the circuit acts as a latch that
+holds the value that an upstream circuit 1810 was previously
+outputting while the storage element 1805 was serving as a
+routing circuit. Accordingly, when the multiplexer 1820 is not
+being used to route a changing input, or to select among
+inputs, the circuit 1800 can be used. By using the circuit 1800
+when the multiplexer 1820 is not being used for routing, the
+storage element 1805 eliminates bit flicker along the wire
+leading to the input of multiplexer 1820. Additionally, in
+some embodiments, to conserve power, the routing multi-
+plexer may select the input 1830 where the latch 1805 has
+been placed, when the latch is enabled, which will eliminate
+bit flicker at the output 1840 of the multiplexer 1820, and
+consequently, wiring and/or any circuits connected to the
+output 1840 of the multiplexer 1820.
+
+FIG. 19 illustrates a circuit level implementation of a rout-
+ing circuit 1900 having a storage element at its input stage.
+The routing circuit 1900 has a latch 1920 that is placed at the
+input of a multiplexer 1910. In this example, the latch 1920 is
+placed at input 5 1930 of the multiplexer 1910. Alternatively,
+the latch could be routed to input 5 (or any other input)
+through the routing fabric or another signal path (e.g., an
+interconnect circuit, pass transistor, buffer, or wire). Like-
+wise, the complementary output of the latch 1920 is placed at
+(or routed to) complementary input 5 1940 of the multiplexer
+1910. In this example, the selection of input 5 1930 and
+complementary input 5 1940, the values stored in latch 1920
+are carried along paths 1950 and 1960 to the outputs of
+multiplexer 1910. By holding a value in latch 1920 and select-
+ing the corresponding inputs 1930 and 1940, bit flicker at the
+outputs of the multiplexer 1910 is eliminated (and at any
+circuits or wires connected to those outputs).
+
+C. Storage Element in a Parallel Distributed Path
+
+In some embodiments, the routing fabric includes parallel
+distributed paths (PDP). A PDP receives includes two paths
+that both directly connect to a same output of a source circuit
+and arrive at a same destination circuit. At least one of the two
+paths in a PDP includes a configurable storage element. The
+
+22
+
+destination circuit can switchably receive from either one of
+the two paths in the PDP in any given clock cycle.
+
+FIG. 20 illustrates a routing fabric section 2000 that
+includes a parallel distributed path (PDP). The routing fabric
+section 2000 performs routing and storage operations by dis-
+tributing an output signal of a routing circuit 2010 through a
+parallel distributed path to a first input of a destination 2040,
+which in some embodiments might be (1) an input-select
+circuit for a logic circuit, (2) a routing circuit, or (3) some
+other type of circuit. The PDP includes a first path and a
+second path. In some embodiments, the first path 2020 of the
+PDP directly connects the output of the routing circuit 2010 to
+the destination 2040 (..e., the first path 2020 is a direct con-
+nection that routes the output of the routing circuit directly to
+the destination 2040).
+
+In some embodiments, the second parallel path 2025 runs
+in parallel with the first path 2020 and passes the output of the
+routing circuit 2010 through a controllable storage element
+2005, where the output may be optionally stored (e.g., when
+the storage element 2005 is enabled) before reaching a second
+input of the destination 2040. In some embodiments, the
+connection between the circuit 2010 and storage element
+2005 and the connection between the storage element 2005
+and the circuit 2040 are direct connections. The storage
+operation of the controllable storage element is enabled by a
+configuration data set 2030.
+
+As mentioned above, a direct connection is established
+through a combination of one or more wire segments and/or
+one or more vias. In some embodiments, a direction connec-
+tion does not include any intervening configurable circuits. In
+some of these embodiments, a direct connection include
+intervening non-configurable circuits such as (1) intervening
+buffer circuits in some embodiments, (2) intervening non-
+buffer, non-configurable circuits, or (3) a combination of such
+buffer and non-buffer circuits. In some embodiments, one or
+more of the connections between circuits 2010, 2005 and
+2040 are configurable connections.
+
+Because of the second parallel path, the routing circuit
+2010 of FIG. 20 is used for only one clock cycle to pass the
+output into the controllable storage element 2005. Therefore,
+storage can be provided for during the same clock cycle in
+which the routing operation occurs. Moreover, the PDP
+allows the output stage of the routing circuit 2010 to remain
+free to perform routing operations (or a second storage opera-
+tion) in subsequent clock cycles while storage occurs.
+
+Some embodiments require the second parallel path of a
+PDP to reach (1.e., connect) to every destination that the first
+parallel path of the PDP reaches (1.e., connects). Some of
+these embodiments allow, however, the second parallel path
+to reach (i.e., to connect) destinations that are not reached
+(e., that are not connected to) by the first parallel path.
+
+The controllable storage elements 2005 of FIG. 20 control-
+lably store the value output from the routing circuit 2010.
+When the storage element 2005 is enabled (e.g., receives a
+high enable signal) by the set of configuration data 2030, the
+storage elements 2005 store the output of the routing circui
+2010. Storage may occur for multiple subsequent clock
+cycles as determined by the set of configuration data 2030.
+During storage, alternate output paths of the routing circut
+2010 remain unrestricted, therefore permitting the routing
+fabric section 2000 to simultaneously perform routing and
+storage operations. For instance, at a first clock cycle, the
+configuration data sets of the circuits 2005 and 2010 cause the
+routing circuit 2010 to output one of its inputs and cause the
+storage element 2005 to store this output of the routing circui
+2010. At a second clock cycle, the set of configuration data
+2030 can cause the routing circuit 2010 to output another
+

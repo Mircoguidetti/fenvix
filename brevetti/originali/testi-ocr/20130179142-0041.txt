@@ -1,0 +1,149 @@
+US 2013/0179142 Al
+
+as a back-end simulation using state information collected at
+least one simulation time or period during the independent
+parallel simulation;
+
+[0043] FIG. 15 is a conceptual diagram of the design pro-
+cess and the verification process which proceed through pro-
+gressive refinement from the initial level of abstraction to the
+final level of abstraction according to some embodiments of
+the inventive concept;
+
+[0044] FIG. 16 is a conceptual diagram of a method of
+generating a GL model from a transaction level model via an
+RTL model using a progressive refinement process according
+to some embodiments of the inventive concept;
+
+[0045] FIG. 17 is a conceptual diagram of a method of
+executing a distributed-processing-based parallel simulation
+or time-sliced parallel simulation of a model of a lower
+abstraction level using an s-DCP or a t-DCP ina progressive
+refinement process in which verification using a transaction-
+level cycle-accurate model, verification using an RTL model
+and verification using a GL model are performed sequen-
+tially;
+
+[0046] FIGS. 18A and 18B are conceptual diagrams for
+explaining a combined method of distributed-processing-
+based parallel execution and singular execution;
+
+[0047] FIG. 19 is a conceptual diagram of an example of
+reducing the synchronization and communication overhead
+between a simulator and a hardware-based verification plat-
+form by carrying out a simulation with simulation accelera-
+tion using distributed-processing-based parallel execution
+according to some embodiments of the inventive concept;
+[0048] FIG. 20 is a diagram of the logical topology of a
+network of a plurality of local computers for a simulation
+using distributed-processing-based parallel execution
+according to some embodiments of the inventive concept;
+[0049] FIG. 21 is a diagram of the logical topology of a
+network of a plurality of local computers for a simulation
+using distributed-processing-based parallel execution
+according to other embodiments of the inventive concept;
+[0050] FIG. 22 is a diagram of the logical topology of a
+network of a plurality of local computers for a simulation
+using distributed-processing-based parallel execution
+according to further embodiments of the inventive concept;
+[0051] FIG. 23 is a conceptual diagram of a distributed
+parallel simulation environment in which a distributed paral-
+lel simulation is executed using a simulator installed in each
+of a plurality of computers according to some embodiments
+of the inventive concept;
+
+[0052] FIG. 24A is a flowchart of a method for distributed
+parallel simulation according to some embodiments of the
+inventive concept;
+
+[0053] FIG. 24B isa flowchart of a method for distributed-
+processing-based parallel simulation according to some
+embodiments of the inventive concept;
+
+[0054] FIGS. 25A and 25B are flowcharts of a local simu-
+lation executed in a local simulator for executing a distrib-
+uted-processing-based parallel simulation according to some
+embodiments of the inventive concept;
+[0055] FIGS. 26A and 26B are flowcharts of a local simu-
+lation executed by a local simulator for executing a distrib-
+uted-processing-based parallel simulation according to other
+embodiments of the inventive concept;
+[0056] FIGS. 27A and 27B are flowcharts of a local simu-
+lation executed by a local simulator in star topology accord-
+ing to some embodiments of the inventive concept;
+
+Jul. 11, 2013
+
+[0057] FIGS. 28A and 28B are flowcharts of a local simu-
+lation executed by a local simulator in star topology accord-
+ing to other embodiments of the inventive concept;
+
+[0058] FIG. 29 is a conceptual diagram of components
+included in an extra code added for a distributed-processing-
+based parallel simulation according to other embodiments of
+the inventive concept; and
+
+[0059] FIG. 30 is a flowchart of a method for distributed-
+processing-based parallel simulation according to other
+embodiments of the inventive concept.
+
+DETAILED DESCRIPTION OF THE
+EMBODIMENTS
+
+[0060] The inventive concept will now be described more
+fully hereinafter with reference to the accompanying draw-
+ings, in which exemplary embodiments of the inventive con-
+cept are shown. The advantages and features of the inventive
+concept and methods of achieving them will be apparent from
+the following exemplary embodiments that will be described
+in more detail with reference to the accompanying drawings.
+Tt should be noted, however, that the inventive concept is not
+limited to the following exemplary embodiments, and may be
+implemented in various forms. Accordingly, the exemplary
+embodiments are provided only to disclose the inventive con-
+cept and let those skilled in the art know the category of the
+inventive concept. In the drawings, embodiments of the
+inventive concept are not limited to the specific examples
+provided herein and are exaggerated for clarity.
+
+[0061] The terminology used herein is for the purpose of
+describing particular embodiments only and is not intended to
+limit the invention. As used herein, the singular terms “a,”
+“an” and “the” are intended to include the plural forms as
+well, unless the context clearly indicates otherwise. As used
+herein, the term “and/or” includes any and all combinations
+of one or more of the associated listed items. It will be under-
+stood that when an element is referred to as being “con-
+nected” or “coupled” to another element, it may be directly
+connected or coupled to the other element or intervening
+elements may be present.
+
+[0062] Similarly, it will be understood that when an ele-
+ment such as a layer, region or substrate is referred to as being
+
+on” another element, it can be directly on the other element
+or intervening elements may be present. In contrast, the term
+“directly” means that there are no intervening elements. It
+
+O46
+
+will be further understood that the terms “comprises”, “com-
+prising,”, “includes” and/or “including”, when used herein,
+specify the presence of stated features, integers, steps, opera-
+tions, elements, and/or components, but do not preclude the
+presence or addition of one or more other features, integers,
+steps, operations, elements, components, and/or groups
+thereof.
+
+[0063] Additionally, the embodiment in the detailed
+description will be described with sectional views as ideal
+exemplary views of the inventive concept. Accordingly,
+shapes of the exemplary views may be moditied according to
+manufacturing techniques and/or allowable errors. There-
+fore, the embodiments of the inventive concept are not limited
+to the specific shape illustrated in the exemplary views, but
+may include other shapes that may be created according to
+manufacturing processes. Areas exemplified in the drawings
+have general properties, and are used to illustrate specific
+shapes of elements. Thus, this should not be construed as
+limited to the scope of the inventive concept.

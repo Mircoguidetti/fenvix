@@ -1,0 +1,146 @@
+US 2013/0179142 Al
+
+[0064] It will be also understood that although the terms
+first, second, third etc. may be used herein to describe various
+elements, these elements should not be limited by these
+terms. These terms are only used to distinguish one element
+from another element. Thus, a first element in some embodi-
+ments could be termed a second element in other embodi-
+ments without departing from the teachings of the present
+invention. Exemplary embodiments of aspects of the present
+inventive concept explained and illustrated herein include
+their complementary counterparts. The same reference
+numerals or the same reference designators denote the same
+elements throughout the specification.
+
+[0065] Moreover, exemplary embodiments are described
+herein with reference to cross-sectional illustrations and/or
+plane illustrations that are idealized exemplary illustrations.
+Accordingly, variations from the shapes of the illustrations as
+a result, for example, of manufacturing techniques and/or
+tolerances, are to be expected. Thus, exemplary embodiments
+should not be construed as limited to the shapes of regions
+illustrated herein but are to include deviations in shapes that
+result, for example, from manufacturing. For example, an
+etching region illustrated as a rectangle will, typically, have
+rounded or curved features. Thus, the regions illustrated in the
+figures are schematic in nature and their shapes are not
+intended to illustrate the actual shape of a region of a device
+and are not intended to limit the scope of example embodi-
+ments.
+
+[0066] Hereinafter, a simulation can refer to any method of
+modeling a design under verification (DUV) or at least one
+design object within the DUV in software at a proper abstrac-
+tion level and executing the modeled design object in soft-
+ware.
+
+[0067] Indetail, a simulation can be defined as a process of
+implementing the behavior of the DUV or the at least one
+design object within the DUV ata specitic abstraction level in
+a specific computer data structure and its operations, making
+the behavior into a computer-executable form, operating the
+behavior in a computer with values input to the computer-
+executable form and performing a series of computations or
+processes on the input values.
+
+[0068] Therefore, a simulation carried out by a commercial
+simulator may be considered as the simulation. Also, a simu-
+lation carried out by a simulator fabricated in accordance with
+the above definition may be defined as the simulation. Even a
+software process virtually carried out in a computer using
+modeling through the same process as the above-described
+simulation process may be considered as a simulation.
+[0069] With the rapid development of integrated circuit
+(IC) design and semiconductor processing techniques, digital
+circuit design or digital system design has been scaled to
+accommodate several tens of millions of gates, or several
+hundreds of millions of gates, or more, resulting in a corre-
+sponding increase in complexity of the design.
+
+[0070] System-level ICs, a so called system-on-chip (SoC),
+typically includes one or more embedded processor cores,
+e.g., reduced instruction set computer (RISC) cores or digital
+signal processing (DSP) cores. A large part of its functionality
+is typically realized in software.
+
+[0071] The reduction of design time is very critical to the
+success of related electronic products since products of supe-
+rior quality need to be developed in a short time due to the
+growing competition in a market. Therefore, there is a grow-
+ing interest in electronic system level (ESL) design method-
+ologies for designing semiconductor chips. For semiconduc-
+
+Jul. 11, 2013
+
+tor chips that are designed using an ESL design methodology,
+which is at a higher abstraction level than a register transfer
+level (RTL) design methodology used in traditional digital
+hardware design, software that drives the semiconductor
+chips as well as the semiconductor chip design needs to be
+developed.
+
+[0072] Therefore, a recent trend of simultaneously pro-
+ceeding hardware design and software development includes
+the offering a virtual platform (VP), which is a software
+model for hardware is built that is used as a system level
+model, e.g., ESL model, for architecture exploration, soft-
+ware development, hardware/software co-verification, and/or
+system verification. The VP can be also used as an executable
+specification, i.e., a reference model.
+
+[0073] Since the VP is built at the higher abstraction level,
+it can be built in a reduced timeframe. Also, when the VP for
+an implementable DUV is built before the DUV is designed,
+a table bench (TB) can be verified using the VP before the
+existence of the DUV. The VP can therefore play acritical role
+in platform-based design (PBD), which is widely adopted in
+SoC design.
+
+[0074] The VP has as a core component a bus model,
+referred to as a transaction level model (TLM) when it is made
+at a transaction level, which is made by modeling an on-chip
+bus at a transaction level according to a predetermined bus
+protocol, to model design blocks connected to the on-chip bus
+at the transaction level, so that the design blocks at the trans-
+action level can communicate with the bus model according
+to an abstract bus protocol. As a result, the VP enables a
+simulation to be executed at relatively higher simulation
+speed, for example, about 100 to 10,000 times faster than the
+RTL model.
+
+[0075] Ina SoC design, it is most important that the VP has
+a sufficient execution speed to develop software, and there-
+fore, the VP is modeled not at the RTL using Verilog, Inc. or
+VHSIC hardware description language (VHDL) but at a
+higher abstraction level such as a transaction level or an
+algorithmic level using a language such as C, C++, SystemC,
+or the like.
+
+[0076] The abstraction level, which is a very important
+concept in system design, is the level that represents the
+degree of detail in the description of a design object.
+
+[0077] Digital systems can be classified into a layout-level,
+transistor-level, gate-level (GL), RTL, transaction-level,
+algorithmic-level, etc., from the low level of abstraction to the
+high level of abstraction. In other words, a GL is at a lower
+abstraction level than an RTL, an RTL is ata lower abstraction
+level than a transaction-level, and a transaction-level is at a
+lower abstraction than an algorithmic-level.
+
+[0078] Accordingly, when the abstraction level ofa specific
+design object A is transaction-level and the abstraction level
+of a design object B, which is the more refined description or
+representation of the design object A, is RTL, then the design
+object A can be at the higher level of abstraction than the
+design object B.
+
+[0079] When a design object X includes design objects A
+and C and a design object Y includes a design object B refined
+from the design object A and the design object C, the design
+object X can be at a higher level of abstraction than the design
+object Y. Moreover, the accuracy ofa delay model may deter-
+mine the abstraction level at the same GL or RTL. In other
+words, the more accurate the delay model, the lower the
+abstraction level.

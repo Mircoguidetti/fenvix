@@ -1,0 +1,159 @@
+US 8,941,409 B2
+
+31
+
+mission gate 2540 shares the same wire as the output of
+tri-state inverter 2525 to form an input of the NAND gate
+2550.
+
+The first inverter pair 2535 supply the original and the
+negative value of a configuration signal C, to the circuits in
+sections 2575 and 2580. The transmission gate 2540 is
+enabled by the configuration signal C,. When the signal C, is
+high, the transmission gate 2540 conducts current. When the
+signal C, is low, the transmission gate 2540 is in high imped-
+ance state, effectively removing the output from the transmis-
+sion gate 2540. The negative value of configuration signal C,
+controls tri-state inverter 2525. When the signal C, is low, the
+tri-state inverter 2525 is tumed on. When the signal C, is high,
+the tri-state inverter 2525 is turned off.
+
+Because the original value of C, enables the transmission
+gate 2540 while the negative value of C, enables tri-state
+inverter 2525, the transmission gate 2540 and the tri-state
+inverter 2525 will not conduct current at the same time.
+
+The section 2575 includes a storage element that is con-
+trolled by set and reset signals. When the set and reset signals
+are both high (i.e., de-asserted, since set and reset are both
+active low signals in this example), whatever value comes in
+as input of NAND gate 2550 will reach the input of transmis-
+sion gate 2540. So for the configurable storage element in
+section 2575 to function normally (i.e., storing or passing
+signals from source to destination), the set and reset signals
+must remain high (i.e., inactive).
+
+In section 2580, the tri-state inverter 2530 drives the output
+of multiplexer 2510 to one of the inputs of NAND gate 2565,
+which in turn drives it to NAND gate 2560. The NAND gate
+2565 has another input that is driven by an active low set
+signal, while the NAND gate 2560 has another input that is
+driven by an active low reset signal. The NAND gate 2560 in
+turn drives the transmission gate 2555. The output of trans-
+mission gate 2555 shares the same wire as the output of
+tri-state inverter 2530 to form an input of the NAND gate
+2565.
+
+The transmission gate 2555 is enabled by the negative
+value of configuration signal C,. When the signal C, is low,
+the transmission gate 2555 conducts current. When the signal
+C, is high, the transmission gate 2555 is in high impedance
+state, effectively removing the output from the transmission
+gate 2555. The original value of configuration signal C, con-
+trols tri-state inverter 2530. When the signal C, is high, the
+tri-state inverter 2530 is turned on. When the signal C, is low,
+the tri-state inverter 2530 is turned off.
+
+Because the negative value of C, enables the transmission
+gate 2555 while the original value of C, enables tri-state
+inverter 2530, the transmission gate 2555 and the tri-state
+inverter 2530 will not conduct current at the same time.
+
+The section 2580 also includes a storage element that is
+controlled by set and reset signals. When the set and reset
+signals are both high (i.e., de-asserted, since set and reset are
+both active low signals in this example), whatever value
+comes in as input of NAND gate 2565 will reach the input of
+transmission gate 2555. So for the configurable storage ele-
+ment in section 2580 to function normally (i-e., storing or
+passing signals from source to destination), the set and reset
+signals must remain high.
+
+When the configuration signal C, is changed to high, the
+tri-state inverter 2530 is enabled while the transmission gate
+2555 is disabled. At the same time, the tri-state inverter 2525
+is disabled while the transmission gate 2540 is enabled. As a
+result, the current output of multiplexer 2510 passes transpar-
+ently through the circuit section 2580 and drives one input of
+the destination multiplexer 2520, while the previous output
+(the one before C, turned high) of multiplexer 2510 is stored
+
+wa
+On
+
+32
+
+in the configurable storage element described by section 2575
+and drives another input of the destination multiplexer 2520.
+
+Similarly, when the configuration signal C, is changed to
+low, the tri-state inverter 2525 is enabled while the transmis-
+sion gate 2540 is disabled. At the same time, the tri-state
+inverter 2530 is disabled while the transmission gate 2555 is
+enabled. As a result, the current output of multiplexer 2510
+passes transparently through the circuit section 2575 and
+drives one input of the destination multiplexer 2520, while the
+previous output (the one before C, turned low) of multiplexer
+2510 is stored in the configurable storage element described
+by section 2580 and drives another input of the destination
+multiplexer 2520.
+
+The destination multiplexer 2520 includes four tri-state
+inverters 2582-2586. The second inverter pair 2570 supply a
+configuration signal C, to the multiplexer 2520. The original
+value of C, enables the tri-state inverter 2582 while the nega-
+tive value of C, enables the tri-state inverter 2583. So at any
+given time, only one of the tri-state inverters 2582 and 2583 is
+enabled to pass its value on. This circuit in effect selects either
+the input from section 2575 or the input from section 2580
+and passes it to the next tri-state inverter 2586.
+
+The inverter 2588 and the XOR gate 2590 supply a con-
+figuration signal C,@C, to the multiplexer 2520. The original
+value of C,@C, enables the tri-state inverter 2585 while the
+negative value of C,@C, enables the tri-state inverter 2586.
+So at any given time, only one of the tri-state inverters 2585
+and 2586 is enabled to pass its value on. When the value of
+C,@C, is high, the input from the bypass wire 2595 is
+selected as the output of multiplexer 2520. When the value of
+C,@C, is low, the input selected by configuration signal C, is
+passed on as the output of multiplexer 2520. By design, when
+the value of C,@C, is low (i.e., when configuration signals C,
+and C, have the same value), the input selected by C, will be
+the one coming from a closed storage element, not the one
+from the transparent storage element. The bypass path 2595,
+when selected, makes the circuit 2500 act as a transparent
+wire.
+
+It will be evident to one of ordinary skill in the art that the
+various components and functionality of FIG. 25 may be
+implemented differently without diverging from the essence
+of the invention. For example, other implementations of a
+latch may replace the configurable storage elements
+described in sections 2575 and 2580.
+
+In some ICs, the rising edge of the configuration signal C,
+is slower than its falling edge. For those ICs, closing the
+configurable storage element in section 2575 or 2580 on the
+rising edge of configuration signal C, will cause a hold time
+violation because the output of the multiplexer 2510 would
+have already changed before the rising edge of C,. Unfortu-
+nately, at any given time, one of the configurable storage
+elements in sections 2575 and 2580 will close on the rising
+edge of configuration signal C,. In order to mitigate the
+potential hold time violation, a delay chain (e.g., one that
+includes one or more inverters) is inserted in some embodi-
+ments into the data path between the output of multiplexer
+2510 and the inputs to tri-state inverters 2525 and 2530. In
+some embodiments, instead of inserting a delay chain into the
+data path following the output of the multiplexer 2510, a
+delay chain 2596 is inserted into the configuration retrieval
+circuitry of multiplexer 2510.
+
+Generally speaking, hold time problems can arise between
+a configurable transparent (or hybrid) storage element and its
+source or destination circuit (e.g., the RMUX that feeds it or
+the output multiplexer that receives the output of the storage
+element) if the configuration data retrieval path for the trans-
+parent/hybrid storage elements does not provide sufficient
+

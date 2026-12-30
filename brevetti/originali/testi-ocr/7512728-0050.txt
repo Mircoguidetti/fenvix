@@ -1,0 +1,27 @@
+U.S. Patent Mar. 31, 2009 Sheet 49 of 102 US 7,512,728 B2
+
+User 2
+1115
+| SJL |
+4117
+| a ye 15 |
+| 1118 |
+| M21 Sem |
+| = 1122 |
+| at HOST/PCI MEMORY l
+! Brince
+| l
+| 1 11410
+| lv
+: J
+
+WORKSTATION
+
+PCI BUS O
+
+1119 (DEVICE
+DRIVER(S)
+=<? 2
+
+1120
+

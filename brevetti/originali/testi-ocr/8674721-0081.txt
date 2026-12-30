@@ -1,0 +1,166 @@
+US 8,674,721 B2
+
+51
+
+One of ordinary skill in the art will recognize that the
+circuit 3660 may be implemented with more sets of flip-flops
+than the two shown. In other words, the circuit may be imple-
+mented, for instance, with a three-input multiplexer and three
+sets of flip-flops, where each set of flip-flops has its output
+connected to each input of the multiplexer. In this example,
+the circuit would be capable of producing three different
+delays from input to output.
+
+In some embodiments, the storage element 3620 is a shift
+register 3670 including four flip-flops 3645 and two 2:1 mul-
+tiplexers 3665 and 3680 that are built in or placed at the
+routing fabric between the routing circuit 3610 and a first
+input of a destination 3630. The flip-flops are clocked by the
+sub-cycle clock, such that the value at the input 3672 of the
+storage element 3670 is available at a first multiplexer input
+3674 two sub-cycles later, and is available at a second multi-
+plexer input 3677 four sub-cycles later. The multiplexer 3665
+is controlled by a user signal or configuration data such that
+the value at its output 3679 may be selected from either the
+value at its first input 3674 or its second input 3677. In other
+embodiments, the multiplexer 3665 may have more than two
+inputs. The 2:1 multiplexer 3680 selects between the user
+signal or configuration data based on another configuration
+data. In some embodiments, the configuration data for selec-
+tion and control may be provided by the same configuration
+data. Accordingly, when other circuits in later configuration
+cycles (specifically, two or four sub-cycles later) need to
+receive the value of a circuit 3610 in earlier configuration
+cycles (specifically, two or four sub-cycles earlier), the circuit
+3670 can be used.
+
+FIG. 37 illustrates one embodiment of a configurable, non-
+transparent (i.e. clocked) storage element (also referred to as
+a “programmable conduit”). In some embodiments, the stor-
+age element 3700 is a configurable shift register including
+two flip-flops 3730 and 3740 that is built in or placed at the
+routing fabric between a routing circuit 3720 and a first input
+of a destination 3750. The flip-flops are clocked by the sub-
+cycle clock, such that the value at the input 3725 of the storage
+element 3700 is available at its output 3745 in a later sub-
+cycle. Accordingly, when other circuits in later configuration
+cycles need to receive the value of a circuit 3720 in earlier
+configuration cycles, the circuit 3700 can be used.
+
+The configurable storage element 3700 functions in the
+same manner as storage element 3640 from FIG. 36 while the
+configuration bit 3710 is held in a logic high state. When the
+configuration bit 3710 is held in a logic high state, each flip
+flop (3730 and 3740) of the configurable storage element
+3700 is enabled during each clock cycle, so that its input 3725
+is available at its output 3740 two clock cycles later, and the
+value is held at the output for one clock cycle.
+
+When different configuration data is presented to the con-
+figurable storage element 3700, multiple variations of delay
+from input to output and of the hold time at the output may be
+achieved. For instance, if the configuration data 3710 pro-
+vided is logic high for 1 clock cycle, and logic low for 7 clock
+cycles, in an 8-loopered scheme, the input flip flop 3730 is
+enabled during the first clock cycle, and stores the data at its
+input 3725. Although the second flip flop 3740 is also
+enabled, the data at its input 3735 is not valid, so neither is the
+data at its output 3745 valid. During the second through
+eighth clock cycles, neither flip flop 730 and 3740) is
+enabled, so no new data is stored by either flip flop. During the
+ninth clock cycle, both flip flops are enabled, so the first flip
+flop 3730 stores the data at its input 3725, while presenting its
+stored data at its output 3735. The second flip flop 3740 is
+enabled and stores the data from the output of the first flip-flop
+3735, while the data at its output 3745 is still invalid. During
+
+30
+
+4
+
+vn
+
+5
+
+2
+
+fon
+3
+
+52
+
+the tenth to sixteenth clock cycles, neither flip flop (3730 and
+3740) is enabled, so no new data is stored or passed by either
+flip flop. During clock cycle 17, both flip flops (3730 and
+3740) are enabled, and the first flip flop 3730 again stores the
+data at its input 3725, and presents its stored data at its outpu
+3735. The second flip flop 3740 again stores the data at its
+input 3735 and also presents its stored data at its output 3745,
+where the data is now valid, and will be held until the nex
+enable signal and clock edge.
+
+One of ordinary skill in the art will recognize that other
+embodiments of the configurable clocked storage element’
+3700 may include more flip flops, or configuration data
+greater than one byte. Furthermore, the storage element may
+be placed at different locations within the IC. In addition, the
+various examples of configuration data are for illustrative
+purposes only, and any combination of bits may be used.
+VI. Using the Different Storage Elements
+
+As mentioned above, the configurable routing fabric of
+some embodiments is formed by configurable RMUXs along
+with the wire-segments that connect to the RMUXs, vias that
+connect to these wire segments and/or to the RMUXs, and
+buffers that buffer the signals passing along one or more of the
+wire segments. The routing fabric of some embodiments fur-
+ther includes configurable transparent (i.e. unclocked) stor-
+age elements. In addition to these components, the routing
+fabric of some embodiments further includes configurable
+and non-configurable non-transparent (i.e. clocked) storage
+elements.
+
+Having a mixture of configurable unclocked, clocked, con-
+trollable clocked, and configurable clocked storage elements
+is highly advantageous. For instance, clocked storage ele-
+ments allow data to be stored every reconfiguration cycle (or
+sub-cycle), while transparent storage elements can store data
+for multiple reconfiguration cycles. In addition, clocked stor-
+age elements allow new data to be stored at the input during
+the same clock cycle (or sub-cycle) that stored data is pre-
+sented at the output of the clocked storage element.
+
+A. Configurable Unclocked Storage Elements
+
+FIG. 38A illustrates one embodiment of a configurable,
+transparent (i.e. unclocked) storage element. In some
+embodiments, the storage element is a latch 3810 which may
+be placed between two other circuit elements. In some
+embodiments, the latch 3810 is implemented as shown in
+FIG. 12, element 1210. This latch is said to be transparent
+because it does not receive a clock signal. In FIG. 38A, OPy
+represents the output of some upstream circuitry, for instance,
+the output of an R-MUX. The input of the latch 3810 is driven
+by OP,. Similarly, IP, represents the input of some down-
+stream circuitry that will be driven by the output of the latch
+3810. The downstream circuitry could be an R-MUX, an
+I-MUX, or any other element of the configurable IC.
+
+FIG. 38B illustrates the use of the storage element 3810 to
+pass values from an earlier sub-cycle (or clock cycle) to a later
+sub-cycle. As shown, if a value from OP,, is latched during
+sub-cycle 1, that value is then held in sub-cycle 2, where it is
+available to be read at IP,. During sub-cycle 2, the storage
+element 3810 is unable to store a new value from OP,- because
+the latch is unable to read new data while data is being stored.
+As further illustrated, the storage element 3810 is ready to
+store new data from OP, during sub-cycle 3. The data stored
+during sub-cycle 3 is then available to be read at IP, during
+sub-cycle 4. This same process can be repeated in subsequent
+sub-cycles.
+
+FIG. 39 illustrates the operation of the storage element
+3910 through the use of a timing diagram. Note that FIG. 39
+is meant for illustrative purposes only, and is not meant to
+accurately reflect setup and hold times, rise times, etc. FIG. 39
+

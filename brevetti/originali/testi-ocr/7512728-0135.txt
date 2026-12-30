@@ -1,0 +1,163 @@
+US 7,512,728 B2
+
+63
+
+deasserted or set to logic “0,” the system returns to the idle
+state 540 and waits to evaluate upon the detection of a clock
+edge by the software.
+
+D. FPGA Array and Control
+
+The SEmulator system initially compiles the user circuit
+design data into software and hardware models based on a
+variety of controls including component type. During the
+hardware compilation process, the system performs the map-
+ping, placement, and routing process as described above with
+respect to FIG. 6 to optimally partition, place, and intercon-
+nect the various components that make up the user’s circuit
+design. Using known programming tools, the bitstream con-
+figuration files or Programmer Object Files (-pof) (or alterna-
+tively, raw binary files (rbf)) are referenced to reconfigure a
+hardware board containing a number of FPGA chips. Each
+chip contains a portion of the hardware model corresponding
+to the user’s circuit design.
+
+In one embodiment, the SEmulator system uses a 4x4 array
+of FPGA chips, totaling 16 chips. Exemplary FPGA chips
+include Xilinx XC4000 series family of FPGA logic devices
+and the Altera FLEX 10K devices.
+
+The Xilinx XC4000 series of FPGAs can be used, includ-
+ing the XC4000, XC4000A, XC4000D, XC4000H,
+XC4000E, XC4000EX, XC4000L, and XC4000XL. Particu-
+lar FPGAs include the Xilinx XC4005H, XC4025, and Xilinx
+4028EX. The Xilinx XC4028EX FPGA engines approach
+halfa million gates in capacity on a single PCI board. Details
+of these Xilinx FPGAs can be obtained in their data book,
+Xilinx, The Programmable Logic Data Book (9/96), which is
+incorporated herein by reference. For Altera FPGAs, details
+can be found in their data book, Altera, The 1996 Data Book
+(June 1996), which is incorporated herein by reference.
+
+A brief general description of the XC4025 FPGA will be
+provided. Each array chip consists of a 240-pin Xilinx chip.
+The array board populated with Xilinx XC4025 chips con-
+tains approximately 440,000 configurable gates, and is
+capable of performing computationally-intensive tasks. The
+Xilinx XC4025 FPGA consists of 1024 configurable logic
+blocks (CLBs). Each CLB can implement 32 bits of asyn-
+chronous SRAM, ora small amount of general Boolean logic,
+and two strobed registers. On the periphery of the chip,
+unstrobed I/O registers are provided. An alternative to the
+XC4025 is the XC4005H. This is a relatively low-cost version
+of the array board with 120,000 configurable gates. The
+XC4005H devices have high-power 24 mA drive circuits, but
+are missing the input/output flip/flops of the standard
+XC4000 series. Details of these and other Xilinx FPGAs can
+be obtained through their publicly available data sheets,
+which are incorporated herein by reference.
+
+The functionality of Xilinx XC4000 series FPGAs can be
+customized by loading configuration data into internal
+memory cells. The values stored in these memory cells deter-
+mine the logic functions and interconnections in the FPGA.
+The configuration data of these FPGAs can be stored in on-
+chip memory and can be loaded from external memory. The
+FPGAs can either read configuration data from an external
+serial or parallel PROM, or the configuration data can be
+written into the FPGAs from an external device. These
+FPGAs can be reprogrammed an unlimited number of times,
+especially where hardware is changed dynamically or where
+users desire the hardware to be adapted to different applica-
+tions.
+
+Generally, the XC4000 series FPGAs has up to 1024
+CLBs. Each CLB has two levels of look-up tables, with two
+four-input look-up tables (or function generators F and G)
+providing some of the inputs to a third three-input look-up
+table (or function generator H), and two flip-flops or latches.
+The outputs of these look-up tables can be driven independent
+of these flip-flops or latches. The CLB can implement the
+following combination of arbitrary Boolean functions: (1)
+
+20
+
+35
+
+40
+
+45
+
+35
+
+64
+
+any function of four or five variables, (2) any function of four
+variables, any second function of up to four unrelated vari-
+ables, and any third function of up to three unrelated vari-
+ables, (3) one function of four variables and another function
+of six variables, (4) any two functions of four variables, and
+(5) some functions of nine variables. Two D type flip-flops or
+latches are available for registering CLB inputs or for storing
+look-up table outputs. These flip-flops can be used indepen-
+dently from the look-up tables. DIN can be used as a direct
+input to either one of these two flip-flops or latches and Hi can
+drive the other through the H function generator.
+
+Each four-input function generators in the CLB (i.e., F and
+G) contains dedicated arithmetic logic for the fast generation
+of carry and borrow signals, which can be configured to
+implement a two-bit adder with carry-in and carry-out. These
+function generators can also be implemented as read/write
+random access memory (RAM). The four-input wire lines
+would be used as address lines for the RAM.
+
+The Altera FLEX 10K chips are somewhat similar in con-
+cept. These chips are SRAM-based programmable logic
+devices (PLDs) having multiple 32-bit buses. In particular,
+each FLEX 10K100 chip contains approximately 100,000
+gates, 12 embedded array blocks (EABs), 624 logic array
+blocks (LABs), 8 logic elements (LEs) per LAB (or 4,992
+LEs), 5,392 flip-flops or registers, 406 I/O pins, and 503 total
+pins.
+
+The Altera FLEX 10K chips contain an embedded array of
+embedded array blocks (EABs) and a logic array of logic
+array blocks (LABs). An EAB can be used to implement
+various memory (¢.g., RAM, ROM, FIFO) and complex logic
+functions (e.g., digital signal processors (DSPs), microcon-
+trollers, multipliers, data transformation functions, state
+machines). As a memory function implementation, the EAB
+provides 2,048 bits. As a logic function implementation, the
+EAB provides 100 to 600 gates.
+
+A LAB, via the LEs, can be used to implement medium
+sized blocks of logic. Each LAB represents approximately 96
+logic gates and contains 8 LEs and a local interconnect. An LE
+contains a 4-input look-up table, a programmable flip-flop,
+and dedicated signal paths for carry and cascade functions.
+Typical logic functions that can be created include counters,
+address decoders, or small state machines.
+
+More detailed descriptions of the Altera FLEX10K chips
+can be found in Altera, 1996 DATA BOOK (lune 1996),
+which is incorporated herein by reference. The data book also
+contains details on the supporting programming software.
+
+FIG. 8 shows one embodiment of the 4x4 FPGA array and
+their interconnections. Note that this embodiment of the
+SEmulator does not use cross bar or partial cross bar connec-
+tions for the FPGA chips. The FPGA chips include chips F11
+to F14 in the first row, chips F21 to F24 in the second row,
+chips F31 to F34 in the third row, and chips F41 to F44 in the
+fourth row. In one embodiment, each FPGA chip (e.g., chip
+F23) has the following pins for the interface to the FPGA I/O
+controller of the SEmulator system:
+
+Interface Pins
+Data Bus 32
+SPACE index 3
+READ, WRITE, EVAL 3
+DATA XSFR 1
+Address pointer chain 2
+TOTAL 41

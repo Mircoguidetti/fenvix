@@ -1,0 +1,156 @@
+US 8,941,409 B2
+
+75
+
+prevent signal flicker (and thereby to prevent unnecessary
+power consumption) as mentioned above. For instance, when
+their corresponding direction of routing is not needed (e.g.,
+when the unit north topological connection is not needed), the
+YMUX can be set to prevent signal flicker along that direction
+(e.g., along the unit north topological connection provided by
+the A-north RMUX).
+
+In addition to providing unit north topological connec-
+tions, the micro-level routing fabric also provides connec-
+tions between some of the LUTs in a 4-LUT tile in some
+embodiments. In some of these embodiments, the output of
+one or more of the LUTs in the 4-LUT tile connect directly to
+the IMUXs of one or more LUTs in the same 4-LUT tile. In
+other words, some embodiments connect some of the LUTs in
+a 4-LUT tile through the micro-level routing fabric, while
+connecting other LUTs in a 4-LUT tile through direct con-
+nection.
+
+As mentioned above, YMUXs are also used at the output of
+the LUTs in some embodiments. In some embodiments, these
+YMUXs are viewed as being part of the routing fabric as they
+are neither LUTs nor IMUXs. In some embodiments, four
+YMU<Xs are provided at the output of each LUT. These four
+YY MUX are for the north, south, east and west directions for
+routing the output of each LUT. When a LUT’s output does
+not need to be routed in a particular direction, the YMUX
+latching function is used to prevent signal flicker in that
+particular direction in order to reduce power consumption.
+
+The local-area routing fabric provides local neighboring
+and non-neighboring interconnect for each nibble wide set of
+LUTs (i.e., each 4-LUT tiles 6505). Specifically, in some
+embodiments, the local-area routing fabric provides direct
+connections between each 4-LUT tile and the other 4-LUT
+tiles that are a topological distance of 1,2, and 3 away from it
+in the north, south, east and west directions. In other words,
+the local-area routing resources of one particular 4-LUT tile
+connect this tile’s circuits (e.g., LUTs) with the circuits (e.g.,
+RMUXs, IMUXs, etc.) of the 4-LUT tiles that are 1-, 2-, and
+3-hops way and to the north, south, east and west of the
+particular tile, where each hop is one nibble wide (i.¢., is
+expressed in terms of one 4-LUT tile). In some embodiments,
+the local-area routing fabric includes one or more topologi-
+cally diagonal connections for each nibble wide set of LUTs.
+Such diagonal connections are used in some embodiments to
+perform bit shift operations.
+
+In some embodiments, the local-area routing fabric
+includes several pairs of RMUXs and KMUXs. For instance,
+the local-area routing fabric of some embodiments includes
+four RMUX/KMUX pairs for each LUT ofa 4-LUT tile, with
+each RMUX of each RMUX/KMUX pair (1) servicing a
+particular direction (i.e., north, south, east, or west), (2)
+receiving signals from circuits of 4-LUT tiles that are 1-, 2-,
+and 3-hops away, and (3) supplying signals to circuits of
+4-LUT tiles that are 1-, 2-, and 3-hops away along the par-
+ticular direction serviced by the RMUX/KMUX pair. In other
+words, for one LUT, these embodiments have a P-north
+RMUXxX< that provides the north topological 1-, 2- and 3-con-
+nections, a KMUX for the P-north RMUX, a P-south RMUX
+that provides the south topological 1-, 2-, and 3-connections,
+a KMUX for the P-south RMUX, and so on. As further
+described below, the local-area routing fabric circuits (e.g.,
+RMUXs, etc.) are used in some embodiments to route signals
+between the top two pairs of LCBs 6530a-6 and the bottom
+two pairs of LCBs 6530c-d.
+
+The micro-level and local-area routing fabric provide bit-
+wide direct connections between the 4-LUT tiles. The macro-
+level routing fabric, on the other hand, provides bus-wide
+direct connections between neighboring and non-neighbor-
+
+w
+
+0
+
+76
+
+ing 4-LUT tiles. Specifically, in some embodiments, the
+macro-level routing fabric provides direct connections
+between each 4-LUT tile and the other 4-LUT tiles that are a
+topological distance of 1, 2, 3, 4, and 5 away from it in the
+north, south, east and west directions.
+
+In some embodiments, the macro-level routing fabric
+includes several pairs of RMUXs and KMUXs. For instance,
+the macro-area routing fabric of some embodiments includes
+four RMUX/KMUX pairs for each LUT ofa 4-LUT tile, with
+each RMUX of each RMUX/KMUX pair (1) servicing a
+particular direction (i.e., north, south, east, or west), (2)
+receiving signals from circuits of 4-LUT tiles that are 1-, 2-,
+3-, 4-, and 5-hops away, and (3) supplying signals to circuits
+of 4-LUT tiles that are 1-, 2-,3-, 4-, and 5-hops away along the
+particular direction serviced by the RMUX/KMUX pair. In
+other words, for one LUT, these embodiments have a F-north
+RMUX that provides the north topological 1-, 2-3-, 4-, and
+5-connections, a KMUX for the F-north RMUX, a F-south
+RMUxX that provides the south topological 1-, 2-, 3-, 4-, and
+5-connections, a KMUX for the F-south RMUX, and so on.
+Because the macro-level routing fabric includes busses, sev-
+eral RMUXs that traverse along the same direction (e.g., in
+the north direction) are controlled by the same configuration
+data. For instance, the four F-north RMUXs for the four LUTs
+that form a nibble are controlled by the same configuration
+data set in each sub-cycle, the four F-south RMUXs for these
+four LUTs are controlled by the same configuration data set in
+each sub-cycle, and so on.
+
+The macro-level routing fabric in some embodiments is
+used to cross from one clock domain to another clock domain.
+Specifically, the macro-level routing fabric is used to traverse
+a signal from one part of the IC that has configurable circuits
+operating at a first clock rate and a second part of the IC that
+has configurable circuits operating at a second clock rate. At
+times, such traversal entails taking the signal through a third
+part of the IC that has configurable circuits operating at a third
+clock rate.
+
+When the macro-level routing fabric is used to cross clock
+domains, this fabric is configured to terminate at one or more
+low power conduit storages. Such storage are ideal for serving
+as the landing circuit for receiving a signal from another clock
+domain, as they include many storage elements that open in
+different sub-cycles to receive new data. They also provide a
+mechanism for transferring a signal from one clock domain to
+another in less than one user cycle, as a received signal can be
+synchronously output into the new clock domain at the start of
+the sub-cycle after it has been received by a storage element o
+the conduit.
+
+As mentioned above, the low power conduits along with
+the KMUXs and YMUXs are the three different types o
+storage elements that are used by the configurable tile 6500.
+These storage elements (low power conduits, KMUXs, and
+YMUXs) are space time crossing devices as they allow sig-
+nals to traverse from one sub-cycle to another. In order for
+signals arriving at these crossing devices to meet the hold time
+requirements, some embodiments reconfigure some or all o
+the RMUXs, LUTs and IMUXs later than the crossing
+devices so the signals provided by the RMUXs, LUTs and
+IMUX would not change before the crossing devices recon-
+figures.
+
+As described above by reference to FIGS. 44 and 45, the
+low power conduits provide an efficient way of holding a
+value for several sub-cycles, because each low power conduit
+has several registers that operate at the user design clock rate
+instead of the sub-cycle rate. Because of this, the IC of some
+embodiments uses these conduits to hold the majority of the
+values that are held for three or more sub-cycles, while using
+

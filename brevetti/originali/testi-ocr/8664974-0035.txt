@@ -1,0 +1,159 @@
+US 8,664,974 B2
+
+9
+
+circuits 1205, 1210, and 1215 are used in FIG. 12, as each of
+the gates in FIG. 10 can be implemented by one logic circuit,
+and the groupings illustrated in FIGS. 11 and 12 require at
+most three gates to be executed during any given phase. (In
+FIG. 12, each logic circuit’s operation during a particular
+phase is identified by a superscript; so, for example, reference
+numbers 1205', 12057, and 1205°, respectively, identify the
+operation of the logic circuit 1205 during phases 1, 2, and 3.)
+
+As shown in FG. 12, the outputs of certain logic circuits in
+earlier phases need to be supplied to logic circuit operations in
+the later phases. Such earlier outputs can be preserved for
+later computations by using state elements (such as registers
+or latches). Such state elements (not shown) can be standal-
+one circuits or can be part of one or more interconnect cir-
+cuits. For instance, in some embodiments, the state elements
+are storage elements that also (1) are interconnect circuits, (2)
+are part of interconnect circuits, or (3) are placed within or
+next to interconnect circuits.
+
+In some of these embodiments, such interconnect circuits
+are sub-cycle configurable interconnect circuits that are con-
+figured to connect the logic circuits in the desired manner.
+FIG. 13 illustrates a circuit representation of one such stor-
+age/interconnect circuit. This circuit 1300 is formed by plac-
+ing a latch 1305 at the output stage of a multiplexer 1310. The
+latch 1305 receives a latch enable signal. When the latch
+enable signal is inactive, the circuit simply acts as an inter-
+connect circuit. On the other hand, when the latch enable
+signal is active, the circuit acts as a latch that outputs the value
+that the circuit was previously outputting while serving as an
+interconnect circuit. Accordingly, when a second circuit in a
+second later sub-cycle needs to receive the value of a first
+circuit in a first earlier sub-cycle, the circuit 1300 can be used
+to receive the value in a sub-cycle before the second later
+sub-cycle (e.g., in the first earlier sub-cycle) and to latch and
+output the value to the second circuit in the second later
+sub-cycle. The circuit 1300 and other storage/interconnect
+circuits are further described in U.S. patent application
+entitled “Configurable IC with Interconnect Circuits that also
+Perform Storage Operations”, filed concurrently with the
+present application, now issued as U.S. Pat. No. 7,342,415.
+This application is incorporated herein by reference.
+
+FIGS. 10-12 illustrate that sub-cycle configurability allows
+a ten-gate design that operates at 100 MHz to be implemented
+by three sub-cycle configurable logic circuits and associated
+configurable interconnect circuits and state elements that
+operate at 400 MHz. Even fewer than three logic circuits
+might be necessary if one logic gate can perform the operation
+of two or more gates that are executing during each phase
+illustrated in FIG. 11.
+
+II. Overview
+
+Some embodiments of the invention assign the compo-
+nents in the IC design to different reconfigurable circuits and
+different sub-cycles of a sub-cycle reconfigurable IC. Some
+of these embodiments utilize an optimizer that concurrently
+optimizes the assignment of the IC-design components to
+different locations (i.e., different physical circuit sites) and
+different sub-cycles of a sub-cycle reconfigurable IC. Before
+describing these embodiments, several terms need to be fur-
+ther defined.
+
+A configurable or non-configurable IC design includes
+numerous circuits (referred to below as design components).
+For instance, FIG. 14 illustrates an example of an IC design
+1400 that includes seventy-two design components 1405. In
+anIC design, each component lies on one or more signal paths
+(“paths”). Forinstance, FIG. 15 illustrates a path through a set
+of components that are communicatively coupled to pass data
+to and receive data from each other. As shown in this figure, a
+
+50
+
+a
+on
+
+10
+
+path has two endpoints, a source point 1505 anda target point
+1510. The source and target designations of the endpoints are
+based on the direction of the signal flow through the path.
+
+An IC design also includes numerous nets, where each net
+specifies a set of component terminals that need to be con-
+nected (i.e., each net specifies the interconnection of a set of
+component terminals). For instance, FIG. 16 illustrates an
+example of two paths 1600 and 1605 that are established by
+eight nets 1610-1645. Seven nets 1610-1640 establish the
+path 1600 through user register 1650, components 1652-
+1662, and user register 1664. Four nets 1610-1620 and 1645
+establish the path 1605 through user register 1650, compo-
+nents 1652, 1654, and 1666, and user register 1668. Except
+net 1620, all nets are two terminal nets (i.c., connect two
+terminals). Net 1620 is a three terminal net (i.e., connects
+three terminals).
+
+A reconfigurable IC design includes numerous reconfig-
+urable circuits, where each reconfigurable circuit is at a physi-
+cal circuit site in the reconfigurable IC design. For instance,
+FIG. 17 illustrates an example of a reconfigurable IC design
+1700 that has twenty reconfigurable circuits 1705. In each
+sub-cycle, each reconfigurable circuit can be reconfigured to
+act as a different configured circuit. Each particular config-
+ured circuit exists at a particular operational circuit site,
+which is at a particular physical circuit site in a particular
+sub-cycle. For example, FIG. 17 illustrates that, in four sub-
+cycles, the twenty reconfigurable circuits 1705 can serve as
+eighty configured circuits that are at eighty operational circuit
+sites.
+
+FIG. 18 pictorially illustrates the relationship between the
+shortest signal transit delay in an IC design and the duration of
+sub-cycles in a reconfigurable IC. Specifically, this figure
+illustrates a set of input registers 1805, a set of output registers
+1810, and a collection 1815 of design components between
+the register sets 1805 and 1810. The collection 1815 of design
+components perform numerous operations on the data
+received by the input register set 1805 to produce the data tha
+the design supplies to the output register set 1810. FIG. 18
+pictorially illustrates the collection 1815 of design compo-
+nents in terms of a bubble, to pictorially convey a genera
+collection of components.
+
+FIG. 18 also illustrates an arrow 1820 that represents the
+shortest signal transit for data to propagate from the inpu'
+register set 1805 to the output register set 1810 through the
+components 1815. This shortest signal transit can be used
+(e.g., by the invention’s optimizer) to specify a duration for
+each sub-cycle of the reconfigurable IC that will implemen
+the IC design of FIG. 18. For instance, the duration of each
+sub-cycle might be specified as 950 ps when the reconfig-
+urable IC has four sub-cycles and the shortest signal transi
+between the input and output register sets is 5000 ps.
+
+Some embodiments of the invention utilize an optimizer
+that assigns the components in the IC design to differen
+locations (i.e., different physical circuit sites) and/or differen
+sub-cycles of a sub-cycle reconfigurable IC. In other words,
+the invention’s optimizer optimizes the assignment of IC-
+design components to different operational circuit sites,
+where some of the operational circuit sites exist in differen
+sub-cycles. Accordingly, the optimizer concurrently opti-
+mizes the physical-location and sub-cycle assignments of the
+IC-design components.
+
+Assigning a particular IC-design component to a particular
+operational circuit site that is defined at a particular physical
+circuit site in a particular sub-cycle, means that the reconfig-
+urable circuit at the particular physical circuit site is config-
+ured during the particular sub-cycle to perform the operation
+of the particular IC-design component (i.e., means that the
+

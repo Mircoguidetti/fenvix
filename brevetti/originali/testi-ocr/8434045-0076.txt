@@ -1,0 +1,160 @@
+US 8,434,045 Bl
+
+29
+
+-continued
+
+Output on Output on
+
+m,n WRIA WRIB RDA RDB MEM A B
+m=n 1 1 0) 0) ERR HOLD HOLD
+m>n 1 1 (0) 1 DINA HOLD DINB
+m<n 1 1 0) 1 DINB HOLD DINB
+m=n 1 1 10) 1 ERR HOLD ERR
+m>n 1 1 1 0) DINA DINA HOLD
+m<n 1 1 1 0 DINB DINA HOLD
+m=n 1 1 1 0 ERR ERR HOLD
+m>n 1 1 1 1 DINA DINA DINB
+m<n 1 1 1 1 DINB DINA DINB
+m=n 1 1 1 1 ERR ERR ERR
+
+Table 1 shows the outcomes of many different sets of input
+options. For example, when only one port is set to write, the
+value in the memory at the end of the cycle is the value written
+using that port. The table also shows that the ports have what
+is called “writethrough” in embodiments represented by the
+table. Writethrough means that when a port performs both a
+read and a write operation in the same clock domain, the value
+read by the port at the output is the same as the value written
+by the port at the input.
+
+Table 1 also shows that for some combinations of inputs,
+the results of reading and writing through multiple ports may
+be counter-intuitive. For example when the higher priority
+port writes and the lower priority port does not, the value
+stored in the memory at the end of the user cycle is the value
+written by the higher priority port. However, if the lower
+priority port reads during the same user cycle it reads the
+value that was already in the memory before the user cycle
+began. This is in contrast with the results when the lower
+priority port writes and the higher priority port does not. In
+that case, the value stored in the memory at the end of the
+clock cycle is the value written by the lower priority port. If
+the higher priority port reads during the same user cycle it
+reads the value written by the lower priority port. In other
+words, the lower priority port does not “see” writes made to
+the memory by the higher priority port during the same user
+cycle, but the higher priority port does “see” writes made by
+the lower priority port during the same user cycle, so long as
+the higher priority port is not also writing.
+
+4. Alternate Embodiments of Port Hierarchies
+
+Some embodiments use this type of hierarchy to provide
+the user with a description that matches a configurable IC that
+uses subcycles to provide multiple ports. It will be clear to one
+of ordinary skill in the art that hierarchies for configurable ICs
+that implement multiple-ports without using subcycles are
+also within the scope of the present invention.
+
+Table 1 is the truth table for a two-port memory, it will be
+clear to one of ordinary skill in the art that truth tables detail-
+ing a memory-port hierarchy for memories with four, eight,
+sixteen, or any other number of ports could be provided. The
+number of bits used in each word could be four, eight, ten,
+eighteen or any other number.
+
+The embodiments described by Table 1 uses separate write
+and read command signals. Other embodiments use alterna-
+tive sets of command signals. For example, some embodi-
+ments use a single input that determines whether the port will
+read or write in one clock domain. Some embodiments read
+whole words from the memory, but write half words to the
+memory. Each port of such embodiments would have an input
+to command the port to read a whole word, an input to com-
+mand the port to write the most significant half of the bits of
+a word, and a second input to command the port to write the
+least significant half of the bits of the a word. Some embodi-
+
+10
+
+5
+
+2
+
+30
+
+ments have ports operating in different clock domains to
+minimize the number of potential conflicts.
+
+5. Alternate Embodiments of Port Hierarchies
+
+Some integrated circuits have multiple blocks of memory
+circuits (sometimes referred to as “memory blocks”). Instead
+of using one large block of physical memory circuits in one
+location in the integrated circuit, the circuits have more than
+one block of physical memory circuits on the integrated cir-
+cuit. This may be done to put memory blocks close to the
+circuits that need the information stored in those memory
+blocks, or because no single location in the IC was available
+for a large memory, or for some other reason. FIG. 54 illus-
+trates an integrated circuit design with four separate physica
+memory blocks. The figure includes a physical integrated
+circuit 5400, with memory blocks 5411-5414. All other cir-
+cuit elements are omitted for clarity. Memory blocks 5411-
+5414 are placed in assorted physical locations within the
+circuit and are of assorted sizes. The positioning and sizes o
+the memory blocks are intended to illustrate that differen
+memories blocks within an integrated circuit are not neces-
+sarily the same size or positioned in an obvious pattern.
+
+Inan integrated circuit with several physically independen
+memory blocks, the separate memory blocks tend to have
+separate circuits for accessing each memory block. Each
+memory block has its own port or ports. FIG. 55 provides a
+simplified illustration of separate inputs and outputs of four
+memory blocks 5511-5514.
+
+In a configurable IC, there may be one large physical
+memory block in place of several smaller memory blocks. If
+alarge memory block has at least as much storage capacity as
+the total of multiple memory blocks in a user design circuit,
+then each smaller memory block in the user design can be
+assigned its own section of the storage capacity of the large
+memory block. So a large memory block in a configurable IC
+can be used to replace the storage capacity of several small
+blocks. FIG. 56 illustrates this conceptually. User design
+memory blocks 5611 to 5614 represent memory capacities
+demanded for various locations in the user design circuit. In
+the figure, the individual memory capacities are proportional
+to the size of the memory blocks. The user design memory
+blocks 5611 to 5614 can each be mapped to a set of memory
+locations within a physical memory block 5600. With each
+user design memory block assigned to a different, non-over-
+lapping, set of memory locations in the physical memory
+block 5600, a process or program that accesses one of the
+blocks can do so without overwriting a physical memory
+location assigned to another user design memory block.
+
+The user design in this example was created under the
+assumption that the memory blocks, being physically sepa-
+rate, each had separate access ports. Given that assumption, a
+program or process designed to access the individual user
+design memory blocks would have no reason to wait for an
+access of one memory block to be complete before trying to
+access another. Some programs and processes are designed
+with the assumption that the user design memory blocks are
+separate entities within an IC. Such programs or processes
+could try to access multiple user design memory blocks
+within the same user cycle. Attempting multiple accesses
+during one clock cycle would normally cause errors, unless
+there were either multiple physical ports or multiple virtual
+ports implemented using subcycles.
+
+Some embodiments of the present invention use subcycles
+to provide multiple user design ports though there may be as
+few as one physical port on the large physical memory block.
+FIG. 48, as described above illustrates the physical ports of
+the physical memory and the user design ports operating on a
+subcycle basis. The combination of using a larger memory
+

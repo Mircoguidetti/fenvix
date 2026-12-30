@@ -1,0 +1,37 @@
+US 8,650,514 B2
+
+31
+
+circuits to perform the storage operations at one of the
+N different phases of the user defined clock; and
+
+a memory device for providing the N sets of configura-
+tion data to the IC.
+
+23. The electronic device of claim 22, wherein each replica
+set of circuits perform functions that are replicated from an
+original set of functions performed by the original set of
+circuits.
+
+24. The electronic device of claim 22, wherein each replica
+set of circuits comprises (i) a set of combinational nodes that
+is logically equivalent to the set of combinational nodes in the
+original set of circuits and (ii) a set of sequential nodes having
+inputs that are logically equivalent to inputs of the set of
+sequential nodes in the original set of circuits.
+
+25. The electronic device of claim 24, wherein each
+sequential node in the rescaled set of circuits is associated
+witha fractional phase of the user defined clock, the fractional
+phase being based on dividing the phase of the corresponding
+sequential node by N.
+
+26. The electronic device of claim 22, wherein each replica
+set of circuits in the rescaled set of circuits is indexed by an
+integer between 0 and N-1, wherein a sequential node in the
+original set of circuits is associated with a phase @ and a
+corresponding sequential node in a replica set of circuits
+indexed i is associated with a phase 9’, wherein ¢'=($+360°x
+i/N.
+
+32

@@ -1,0 +1,29 @@
+U.S. Patent Nov. 2, 2010 Sheet 40 of 69 US 7,825,685 B2
+
+* my 2500
+Storage Element Storage Element ]
+BL 2520a__—iBL BL___2520b___—BY
+Pp Pd
+1* Stage D D 1*Stage D
+
+Q 2530a Q
+oT
+
+D  2™4Siage D
+
+Q
+
+Q 2530b Q
+Td
+
+Q 2540a
+
+i Decoder
+
+Configurable Circuits
+
+2550
+
+2560
+
+Figure 25A

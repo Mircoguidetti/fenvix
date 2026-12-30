@@ -1,0 +1,19 @@
+U.S. Patent
+
+2000
+
+Feb. 11, 2014 Sheet 24 of 29
+
+Perform rescaling operation on
+
+identified circuits
+
+Perform logic synthesis
+Perform Place and Route
+
+Generate description of physical
+design
+
+US 8,650,514 B2
+
+Figure 20

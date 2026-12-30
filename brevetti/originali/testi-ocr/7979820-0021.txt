@@ -1,0 +1,154 @@
+US 7,979,820 B1
+
+15
+
+each time the reference count goes from zero to one).
+The N most frequently used replicant groups may be
+retained. Alternatively, a criteria may be set to save
+replicant groups along paths taken more than N % of the
+time.
+
+Least recently used (LRU) data. The LRU data may be
+maintained either among the replicant groups corre-
+sponding to a given partition definition, or among all
+replicant groups in the simulation. The least recently
+used replicant groups may be destroyed.
+
+Execution time to generate the result for the replicant
+group. Those replicant groups which required more time
+to generate a solution may be retained as a preference
+over more quickly simulated groups. The execution time
+may be absolute (e.g. CPU or wall clock) time, or rela-
+tive execution time among the groups. The execution
+time for each group may also be estimated (relative to
+other groups) based on the composition of each group
+(e.g. the number of transistors in the circuitry included in
+the partition) and/or the number of iterations that the
+simulator 10 took to converge on the solution for each
+group.
+
+Other methods for detecting which replicant groups to
+retain may also be used that do not add retention metrics to the
+replicant group data structures. For example, the simulator 10
+may retain those replicant groups whose predecessor paths in
+the graph have the largest cumulative reference count. In such
+cases, these prior groups may eventually generate transitions
+to the retained groups. As another example, once the refer-
+ence count drops to zero for a replicant group, that replicant
+group may be placed on a FIFO queue of size N. If the
+replicant group is reused (i.e. its reference count becomes
+non-zero), it is taken out of the queue. If the replicant group
+reaches the end of the queue without being reused, it is
+destroyed. In yet another example, a priority queuing scheme
+may be used to save N replicant groups. When a replicant
+group is placed on the queue, it is given a unique time-stamp.
+The weight used for determining priority is a product of the
+time since last use, and the reciprocal of the amount of execu-
+tion time required to solve for that particular replicant group:
+
+ReplicantGroup=RG
+
+Weight(RG)=(Current time-Time-stamp(RG))*(1/
+CPU Solve Time(RG))
+
+Ifthe queue is full and a new replicant group is to be saved,
+the maximum weight group is first removed and destroyed.
+
+Turning next to FIG. 11, a flowchart is shown illustrating
+operation of one embodiment of the simulator 10 to simulate
+a partition using temporal replicant simulation. The flowchart
+of FIG. 11 may be performed, for example, each time that a
+partition is scheduled to simulate. The simulator 10 may
+implement any partition scheduling algorithm. In general,
+any partition whose input stimuli are available and which
+hasn’t yet been simulated may be eligible to be scheduled.
+The partitions may all be simulated for a given timestep
+before progressing to the next timestep, in some embodi-
+ments. The simulator 10 may comprise instructions which,
+when executed on a computer system, implement the opera-
+tion illustrated in FIG. 11. While the blocks are shown in a
+particular order, other orders may be used.
+
+In one embodiment, each partition may be a member of a
+replicant group. Even partitions which have no equivalents in
+a circuit description may benefit from temporal repetition of
+their own input stimuli. The simulator 10 may determine if the
+input stimulus to the partition matches any of the next-state
+edges in the replicant group (decision block 150). As men-
+
+10
+
+45
+
+16
+
+tioned previously, the input stimuli may be matched to within
+a configurable tolerance of the next-state edges. If the input
+stimuli does not match any of the next-state edges for the
+replicant group (decision block 150, “no” leg), then the input
+stimulus of the partition is differing from previously simu-
+lated partitions that were members of the replicant group.
+Accordingly, the partition will be included ina newly-created
+replicant group. The simulator 10 simulates the partition
+(block 152), and allocates a new replicant group data struc-
+ture for the partition (block 154). The simulator 10 may set the
+reference count in the newly-created data structure to one and
+update the replicant group pointer in the partition data struc-
+ture corresponding to the partition to point to the newly-
+created data structure. The simulator 10 may also update the
+old replicant group with a new next-state edge to point to the
+newly-created replicant group for the input stimuli provided
+to the partition. Additionally, in some embodiments, the
+simulator 10 may copy the internal state from the old replicant
+group to preserve internal state that may not be modified due
+to the input stimuli. In other embodiments, the simulator 10
+may calculate the entire internal state when simulating the
+partition, and no internal state need be copied. The simulator
+10 may record the result of the simulation in the internal state
+of the newly-created replicant group data structure (block
+156) and may decrement the reference count in the old repli-
+cant group’s data structure (block 158) to reflect removal of
+the partition from that replicant group.
+
+On the other hand, if the input stimuli to the partition
+matches a next-state edge for the replicant group (decision
+block 150, “yes” leg), a result of a previous simulation of a
+partition may be used for this partition. Note that, in this case,
+the previous simulation may have occurred at a previous
+simulation time. The reference count of the replicant group
+indicated by the next-state edge may even be zero. The simu-
+lator 10 may alias the partition to the replicant group indicated
+by the next-state edge that was matched (block 160). For
+example, the pointer to the replicant group in the partition’s
+data structure may be updated to point to the replicant group
+e.g. copied from the next-state edge). The simulator 10 may
+increment the reference count in the new replicant group’s
+data structure (block 162), and decrement the reference count
+in the old replicant group’s data structure (block 158).
+
+In either case, ifthe old replicant group’s reference count is
+zero (that is, there are no more members of the old replicant
+group—decision block 164, “yes” leg), the simulator 10 may
+determine if the replicant group is to be retained for possible
+reuse in a temporal repetition of the input stimulus. Any
+retention mechanism, such as any of the mechanisms
+described above, may be used. If the old replicant group is to
+be retained (decision block 166, “yes” leg), the simulator 10
+does not destroy the old replicant group. Otherwise (decision
+block 166, “no” leg), the simulator 10 may destroy the old
+replicant group’s data structures to reclaim the memory con-
+sumed by those data structures (block 168).
+
+Additionally, the simulator 10 may be configured to recom-
+bine replicant groups when the partitions reach quiescence,
+similar to FIG. 7 and the description thereof given above.
+Turning now to FIG. 12, a block diagram is shown illus-
+trating probabilities that various paths from a quiescent rep-
+licant group Q to various transient replicant groups T are
+taken for one example. Those replicant groups that exhibit a
+probability of exercise greater than a certain percent may be
+retained, even if their reference count temporarily drops to
+zero. For example, if retention is performed for those prob-
+abilities that are greater than 80%, the cross-hatched replicant
+groups may be retained.
+

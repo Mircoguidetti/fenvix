@@ -1,0 +1,177 @@
+US 8,093,922 B2
+
+3
+
+from or to such a component is stored within the routing
+fabric. The source and destination components include con-
+figurable logic circuits, configurable interconnect circuits,
+and various other circuits that receive or distribute signals
+throughout the configurable IC.
+
+In some embodiments, the routing fabric includes contig-
+urable interconnect circuits, the wire segments (e.g., the
+metal or polysilicon segments) that connect to the intercon-
+nect circuits, and vias that connect to these wire segments and
+to the terminals of the interconnect circuits. In some of these
+embodiments, the routing fabric also includes buffers for
+achieving one or more objectives (e.g., maintaining the signal
+strength, reducing noise, altering signal delay, etc.) vis-a-vis
+the signals passing along the wire segments. In conjunction
+with or instead of these buffer circuits, the routing fabric of
+some embodiments might also include one or more non-
+configurable circuits (e.g., non-contigurable interconnect cir-
+cuits).
+
+Different embodiments place storage elements at different
+locations in the routing fabric. Examples of such locations
+include storage elements coupled to or within the output stage
+of interconnect circuits, storage elements coupled to, cross-
+coupled to, or adjacent to buffer circuits in the routing fabric,
+and storage elements at other locations of the routing fabric.
+
+For instance, in some embodiments, the routing fabric
+includes a parallel distributed path (PDP) for an output of a
+source component that is being routed through the routing
+fabric to an input ofa destination component. A PDP includes
+a first path and a second path. The first path directly routes the
+output of the source to a first input of the destination, while the
+second path runs in parallel with the first path and passes the
+output of the source through a controllable storage element
+before reaching a second input of the destination. The storage
+element stores the output value of the source circuit when
+enabled. In addition to reaching the same destination compo-
+nent, some embodiments allow the second path to fan out to
+other destination components than the first path. In some
+embodiments, both the first and second paths of a PDP ema-
+nate from the output of an interconnect circuit that receives
+the output of the source component.
+
+In some embodiments, the routing fabric includes inter-
+connect circuits with storage elements located at their output
+stage. For a particular interconnect circuit that connects a
+particular source circuit to a particular destination circuit, the
+output of the particular interconnect circuit’s storage element
+connects to an input of the destination circuit. When enabled,
+this storage holds the output of the source circuit for a par-
+ticular duration (e.g., for one or more user design clock cycles
+or one or more sub-cycles). Typically, such a storage element
+is used to store data fora relatively small amount of time as its
+storage operation prevents the interconnect circuit from per-
+forming its routing operation. Accordingly, at times, this stor-
+age element is referred to below as a short-term storage ele-
+ment.
+
+In addition to placing a short-term storage element at the
+output stage of an interconnect circuit, some embodiments
+place a “long-term” storage element in a feedback path
+between an output and input of the interconnect circuit. Such
+a storage element is referred to as a long-term storage element
+as it can be used to store data for a time duration that can be
+relatively long as the storage element does not disable the
+interconnect circuit’s routing operation. In other words, the
+placement of the storage element in a feedback path of the
+interconnect circuit allows the interconnect circuit to con-
+tinue performing its routing operations even when the storage
+element stores data. In some embodiments, either the short
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+4
+
+erm or long term storage element of an interconnect circuit is
+performing a storage operation at any given time.
+Some embodiments place the long-term storage element
+and the feedback path in series with the short term storage
+element. For instance, in some embodiments, the output of
+the interconnect circuit that passes through the short term
+storage element (1) is distributed to a destination component
+and (2) is distributed along the feedback path through the long
+erm storage element to an input of the interconnect circuit.
+Other embodiments position the long-term storage ele-
+ment and the feedback path in parallel with the short-term
+storage element. For instance, the output of the interconnec
+circuit can be distributed along two separate output paths. The
+first output path passes the output of the interconnect circui
+through the short-term storage before reaching the input ofa
+destination circuit (where in some embodiments this path
+reaches the destination circuit’ s input possibly through one or
+more wire segments, vias, and buffers). The second paralle
+output path passes the output of the interconnect circui
+through the long-term storage element along the feedback
+path before passing this output back to an input of the inter-
+connect circuit.
+
+Some embodiments do not utilize any short-term storage a’
+the output of an interconnect circuit, but only utilize a long-
+term storage in a feedback path between the output and inpu
+of an interconnect circuit. Other embodiments utilize a long-
+term storage that receives the output of an interconnect circui
+but does not supply its output back to the same interconnec
+circuit. Instead, this long-term storage routes its output to an
+input of another interconnect circuit.
+
+The PDP, short-term, and long-term storage elements are
+controllable storage elements that can controllably store data
+for arbitrary durations of time. In some embodiments, some
+or all of these storage elements are controlled by user design
+signals. In some embodiments, some or all of these storage
+elements are configurable storage elements whose storage
+operation is at least partly controlled by a set of configuration
+data stored in configuration data storage of the IC. For
+instance, in some embodiments, the set of configuration bits
+determines the clock cycles in which a PDP, short-term, or
+long-term storage element receives and stores data.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for the purpose of explanation,
+several embodiments of the invention are set forth in the
+following figures.
+
+FIG. 1 illustrates an example ofa configurable logic circuit.
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 3A illustrates a portion of a prior art configurable IC.
+FIG. 3B illustrates an alternative way of constructing half
+a slice in a logic circuit of FIG. 3A.
+
+FIG. 4 illustrates a configurable circuit architecture that is
+formed by numerous configurable tiles that are arranged in an
+array with multiple rows and columns.
+
+FIG. 5 provides one possible physical architecture of the
+configurable IC illustrated in FIG. 4.
+
+FIG. 6 illustrates the detailed tile arrangement of some
+embodiments.
+
+FIG. 7 illustrates an example of a sub-cycle reconfigurable
+Ic.
+FIG. 8 provides an illustrative embodiment of the function-
+ality provided by placing storage elements within the routing
+fabric of a configurable IC.
+

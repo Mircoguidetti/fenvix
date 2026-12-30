@@ -1,0 +1,150 @@
+US 7,512,728 B2
+
+17
+
+restoring the entire software model, the user can inspect any
+signal value in the system. After stopping and inspection, the
+user can continue to run in simulation only mode or hardware
+model acceleration mode. As shown in the flow chart, step
+115 branches to the stop/value inspect routine. The stop/value
+inspect routine starts at step 160. At step 165, the user must
+decide whether to stop the simulation at this point and inspect
+values. If step 165 resolves to “YES,” step 170 stops the
+simulation that may be currently underway and inspects vari-
+ous values to check for correctness of the circuit design. At
+step 175, the algorithm returns to the point at which it
+branched, which is at step 115. Here, the user can continue to
+simulate and stop/inspect values for the remainder of the
+test/debug session or proceed forward to the in-circuit emu-
+lation step.
+
+Similarly, if step 105 resolves to “NO,” the algorithm will
+proceed to the hardware acceleration decision step 120. At
+step 120, the user decides whether to accelerate the test/debug
+process by accelerating the simulation through the hardware
+portion of the modeled circuit design. If the decision at step
+120 resolves to “YES,” then hardware model acceleration
+occurs at step 125. During the system compilation process,
+the SEmulation system mapped some portions into a hard-
+ware model. Here, when hardware acceleration is desired, the
+system moves register and combinational components into
+the hardware model and moves the input and evaluation val-
+ues to the hardware model. Thus, during hardware accelera-
+tion, the evaluation occurs in the hardware model for a long
+time period at the accelerated speed. The kernel writes test-
+bench output to the hardware model, updates the software
+clock, then reads the hardware model output values cycle-by-
+cycle. If desired by the user, values from the entire software
+model of the user’s circuit design, which is the entire circuit
+design, can be made available by outputting register values
+and combinational components by regenerating combina-
+tional components with the register values. Because of the
+need for software intervention to regenerate these combina-
+tional components, outputs of values for the entire software
+model are not provided at every cycle; rather, values are
+provided to the user only if the user wants such values. This
+specification will discuss the combinational component
+regeneration process later.
+
+Again, the user can stop the hardware acceleration mode at
+any time as indicated by step 115. Ifthe user wants to stop, the
+algorithm proceeds to steps 115 and 160 to branch to the
+stop/value inspect routine. Here, as in step 115, the user can
+stop the hardware accelerated simulation process at any time
+and inspect values resulting from the simulation process, or
+the user can continue with the hardware-accelerated simula-
+tion process. The stop/value inspect routine branches to steps
+160, 165, 170, and 175, which were discussed above in the
+context of stopping the simulation. Returning to the main
+routine after step 125, the user can decide to continue with the
+hardware-accelerated simulation or perform pure simulation
+instead at step 135. If the user wants to simulate further, the
+algorithm proceeds to step 105. Ifnot, the algorithm proceeds
+to the post-simulation analysis at step 140.
+
+At step 140, the SEmulation system provides a number of
+post-simulation analysis features. The system logs all inputs
+to the hardware model. For hardware model outputs, the
+system logs all values of hardware register components at a
+user-defined logging frequency (e.g., 1/10,000 record/cycle).
+The logging frequency determines how often the output val-
+ues are recorded. For a logging frequency of 1/10,000 record/
+cycle, output values are recorded once every 10,000 cycles.
+The higher the logging frequency, the more information is
+recorded for later post-simulation analysis. Because the
+
+15
+
+18
+
+selected logging frequency has a causal relationship to the
+SEmulation speed, the user selects the logging frequency
+with care. A higher logging frequency will decrease the
+SEmulation speed because the system must spend time and
+resources to record the output data by performing I/O opera-
+tions to memory before further simulation can be performed.
+
+With respect to the post-simulation analysis, the user
+selects a particular point at which simulation is desired. The
+user can then perform analysis after SEmulation by running
+the software simulation with input logs to the hardware model
+to compute the value changes and internal states of all hard-
+ware components. Note that the hardware accelerator is used
+to simulate the data from the selected logging point to analyze
+simulation results. This post-simulation analysis method can
+link to any simulation waveform viewer for post-simulation
+analysis. More detailed discussion will follow.
+
+At step 145, the user can opt to emulate the simulated
+circuit design within its target system environment. If step
+145 resolves to “NO,” the algorithm ends and the SEmulation
+process ends at step 155. If emulation with the target system
+is desired, the algorithm proceeds to step 150. This step
+involves activating the emulation interface board, plugging
+the cable and chip pin adapter to the target system, and run-
+ning the target system to obtain the system I/O from the target
+system. The system I/O from the target system includes sig-
+nals between the target system and the emulation of the circuit
+design. The emulated circuit design receives input signals
+from the target system, processes these, sends them to the
+SEmulation system for further processing, and outputs the
+processed signals to the target system. Conversely, the emu-
+lated circuit design sends output signals to the target system,
+which processes these, and possibly outputs the processed
+signals back to the emulated circuit design. In this way, the
+performance of the circuit design can be evaluated in its
+natural target system environment. After the emulation with
+the target system, the user has results that validate the circuit
+design or reveal non-functional aspects. At this point, the user
+can simulate/emulate again as indicated at step 135, stop
+altogether to modify the circuit design, or proceed to inte-
+grated circuit fabrication based on the validated circuit
+design.
+
+I. Simulation/Hardware Acceleration Modes
+
+A high level diagram of the software compilation and hard-
+ware configuration during compile time and run time in
+accordance with one embodiment of the present invention is
+shown in FIG. 3. FIG. 3 shows two sets of information: one set
+of information distinguishes the operations performed during
+compile time and simulation/emulation run time; and the
+other set of information shows the partitioning between soft-
+ware models and hardware models. At the outset, the SEmu-
+lation system in accordance with one embodiment of the
+present invention needs the user circuit design as input data
+200. The user circuit design is in some form of HDL file (e.g.,
+Verilog, VHDL). The SEmulation system parses the HDL file
+so that behavior level code, register transfer level code, and
+gate level code can be reduced to a form usable by the SEmu-
+lation system. The system generates a source design database
+for front end processing step 205. The processed HDL file is
+now usable by the SEmulation system. The parsing process
+converts ASCII data to an internal binary data structure and is
+known to those ordinarily skilled in the art. Please refer to
+ALFRED V. AHO, RAVI SETHI, AND JEFFREY D. ULL-
+MAN, COMPILERS: PRINCIPLES, TECHNIQUES, AND
+TOOLS (1988), which is incorporated by reference herein.
+
+Compile time is represented by processes 225 and run time
+is represented by processes/elements 230. During compila-

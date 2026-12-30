@@ -1,0 +1,157 @@
+US 8,650,514 B2
+
+27
+2420, 2425, 2430, and 2435 that are stacked on top of each
+other on a substrate 2405. At least one of the ICs is a config-
+urable IC that includes a configurable block, such as the
+configurable block 2350 of FIG. 23. Other ICs might be other
+circuits, such as processors, memory, etc.
+
+As shown in FIG. 24, the IC communicatively connects to
+the substrate 2405 through wire bondings 2460. These wire
+bondings 2460 allow the ICs 2420-2435 to communicate with
+each other without having to go outside of the SiP 2400. In
+some embodiments, the ICs 2420-2435 might be directly
+wire-bonded to each other in order to facilitate communica-
+tion between the ICs. Instead of, or in conjunction with, the
+wire bondings 2460, some embodiments might use other
+mechanisms to communicatively couple the ICs 2420-2435
+to each other.
+
+As further shown in FIG. 24, the SiP includes a ball grid
+array (“BGA”) 2410 and a set of vias 2415. The BGA 2410 is
+a set of solder balls that allows the SiP 2400 to be attached to
+a printed circuit board (“PCB”). Each via connects a solder
+ball in the BGA 2410 on the bottom of the substrate 2405, to
+a conductor on the top of the substrate 2405.
+
+The conductors on the top of the substrate 2405 are elec-
+trically coupled to the ICs 2420-2435 through the wire bond-
+ings 2460. Accordingly, the ICs 2420-2435 can send and
+receive signals to and from circuits outside of the SiP 2400
+through the wire bondings 2460, the conductors on the top of
+the substrate 2405, the set of vias 2415, and the BGA 2410.
+Instead of a BGA, other embodiments might employ other
+structures (e.g., a pin grid array) to connect a SiP to circuits
+outside of the SiP. As shown in FIG. 24, a housing 2480
+encapsulates the substrate 2405, the BGA 2410, the set of vias
+2415, the ICs 2420-2435, and the wire bondings 2460 to form
+the SiP 2400. This and other SiP structures are further
+described in U.S. Pat. No. 7,530,044 entitled “Method for
+Manufacturing a Programmable System In Package’, which
+is incorporated herein by reference.
+
+FIG. 25 conceptually illustrates a more detailed example of
+acomputing system 2500 that has an IC 2505, which includes
+acontigurable circuit arrangement with configurable circuits,
+storage elements, and routing fabric of some embodiments of
+the invention that are described above. The system 2500 can
+be a stand-alone computing or communication device, or it
+can be part of another electronic device. As shown in FIG. 25,
+in addition to the IC 2505, the system 2500 also includes a bus
+2510, a system memory 2515, a read-only memory 2520, a
+storage device 2525, input device(s) 2530, output device(s)
+2535, and a communication interface 2540.
+
+The bus 2510 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 2500. For instance, the bus
+2510 communicatively connects the IC 2505 with the read-
+only memory 2520, the system memory 2515, and the per-
+manent storage device 2525. The bus 2510 may be any of
+several types of bus structures including a memory bus or
+memory controller, a peripheral bus, and a local bus using any
+of a variety of conventional bus architectures. For instance,
+the bus 2510 architecture may include any of the following
+standard architectures: PCI, PCI-Express, VESA, AGP,
+Microchannel, ISA and EISA, to name a few.
+
+From these various memory units, the IC 2505 receives
+data for processing and configuration data for configuring the
+configurable logic and/or interconnect circuits of the IC.
+When the IC 2505 has a processor, the IC also retrieves, from
+the various memory units, instructions to execute. The read-
+
+=
+ca
+
+fon
+3
+
+28
+only-memory (ROM) 2520 stores static data and instructions
+that are needed by the IC 2505 and other modules of the
+system 2500.
+
+Some embodiments of the invention use a mass-storage
+device (such as a magnetic disk to read from or write to a
+removable disk, or an optical disk for reading a CD-ROM disk
+or to read from or write to other optical media) as the perma-
+nent storage device 2525. Other embodiments use a remov-
+able storage device (such as a flash memory card or memory
+stick) as the permanent storage device 2525. The drives and
+their associated computer-readable media provide non-vola-
+tile storage of data, data structures, computer-executable
+instructions, etc. for the system 2500. Although the descrip-
+tion of computer-readable media above refers to a hard disk,
+a removable magnetic disk, and a CD, it should be appreci-
+ated by those skilled in the art that other types of media which
+are readable by a computer, such as magnetic cassettes, digi-
+tal video disks, and the like, may also be used in the exem-
+plary operating environment.
+
+Like the storage device 2525, the system memory 2515 is
+a read-and-write memory device. However, unlike storage
+device 2525, the system memory is a volatile read-and-write
+memory, such as a random access memory. Typically, system
+memory 2515 may be found in the form of random access
+memory (RAM) modules such as SDRAM, DDR, RDRAM,
+and DDR-2. The system memory stores some of the sets of
+instructions and data that the processor needs at runtime.
+
+The bus 2510 also connects to the input and output devices
+2530 and 2535. The input devices 2530 enable the user to
+enter information into the system 2500. The input devices
+2530 can include touch-sensitive screens, keys, buttons, key-
+boards, cursor-controllers, touch screen, joystick, scanner,
+microphone, etc. The output devices 2535 display the output
+of the system 2500. The output devices 2535 include printers
+and display devices, such as cathode ray tubes (CRT), liquid
+crystal displays (LCD), organic light emitting diodes
+(OLED), plasma, projection, etc.
+
+Finally, as shown in FIG. 25, bus 2510 also couples system
+2500 to other devices through a communication interface
+2540. Examples of the communication interface 2540 include
+network adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. Through the communication interface 2540, the sys-
+tem 2500 can be a part of a network of computers (such as a
+local area network (“LAN”), a wide area network (“WAN”),
+oran Intranet) or a network of networks (such as the Internet).
+The communication interface 2540 may provide such con-
+nection using wireless techniques, including digital cellular
+telephone connection, Cellular Digital Packet Data (CDPD)
+connection, digital satellite data connection, or the like.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art wil
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. For
+example, many of the storage circuits can be used in ICs other
+than the ones described above, including ICs that do no
+include configurable circuits (e.g., pure ASICs, processors,
+etc.). Thus, one of ordinary skill in the art would understand
+that the invention is not to be limited by the foregoing illus-
+trative details, but rather is to be defined by the appended
+claims.
+
+What is claimed is:
+
+1. A computer readable storage medium storing a program
+that is executable by at least one processor, the program for
+designing an integrated circuit (IC), wherein a design of the
+IC comprises an original set of circuits operating on a par-
+ticular clock including a set of sequential nodes, a set of
+

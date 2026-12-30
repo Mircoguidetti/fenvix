@@ -1,0 +1,156 @@
+US 8,650,514 B2
+
+13
+
+The waveform 700 shows the timing relationships between
+the data provided to the interface node 650 and the 1x clock.
+Since the rescaling operation is transparent to circuits outside
+the rescaled subset, the interface node 650 still receives two
+sets of data for each T,,. period, which is equivalent to eight
+sets of data for each period T,,. of the 1x clock. These eight
+data sets are denoted by four (1, 2) pairs in FIG. 7. Each of the
+eight data sets is provided by one of the eight sequential
+elements 710-717. Each sequential element is at one of the
+eight fractional phases of the 1x clock (i.e., 0°, 45°, 90°, 135°,
+180°, 225°, 270°, and 315°), which correspond to eight dif-
+ferent data transition times (A0, B0, A1, B1, A2, B2, A3, and
+B3). The eight different sampling times in the T, period also
+correspond to the rising and falling edges of the 4x clock.
+Data sets marked as ‘1’ are required to arrive at the interface
+node 650 at a timing delay A, from the rising edge of the 4x
+clock (i.e., at a timing delay A, from the data transition times
+AO, Al, A2, and A3). Data sets marked as ‘2’ are required to
+arrive at the interface node 650 at a timing delay A, from the
+falling edge of the 4x clock (.e., ata timing delay A, from the
+data transition times BO, B1, B2, and B3). As data transition
+times AO, BO, Al, B1, A2, B2, A3, and B3 correspond to the
+data transition times of the eight fractional phase sequential
+elements 510-517, the interface node 650 is able to receive the
+data sets marked as ‘1’ and the data sets marked as ‘2’ from the
+rescaled subset 720, which operates on the slower 1x clock.
+
+For some embodiments, FIG. 8 conceptually illustrates a
+process 800 for performing the rescaling operation described
+above in FIGS. 1-7. In some embodiments, process 800 is
+used for ICs that include sub-cycle reconfigurable circuits.
+Examples of ICs that include sub-cycle reconfigurable cir-
+cuits can be found in U.S. Pat. No. 7,295,037, which is incor-
+porated herein by reference. However, this process can be
+implemented for other types of integrated circuits, such as
+other reconfigurable circuits, configurable circuits and appli-
+cation specitic integrated circuits (ASIC), etc.
+
+The process 800 starts (at 810) when a region or subset of
+a netlist is identified as a subset to be rescaled. In some
+embodiments, a region or a subset of the netlist designed to
+run at a higher clock rate (e.g., 2x) will be identified as the
+subset to be rescaled. In some embodiments, a physical
+design tool can designate any region of the netlist to be
+rescaled. In some embodiments, a rescaling factor is chosen
+so the subset of the netlist being rescaled will have the same
+clock frequency as the rest of the netlist. In some of these
+embodiments, the rescaling factor is chosen to be the same as
+the ratio between clock rates. In some other embodiments, a
+user may choose a rescale factor such that the rescaled subset
+does not run at the same clock frequency as the rest of the
+netlist.
+
+Next, the process identifies (at 820) and resolves implicit
+0° crossings. The process identifies connections from one
+sequential element through a logic element to another
+sequential element that implicitly crosses 0° phase. Some
+embodiments resolve such crossings, without changing func-
+tionality, by inserting explicit 0° sequential elements. This
+operation is illustrated in stage 220 of FIG. 2a.
+
+Next, the process 800 identifies (at 830) and resolves tem-
+porally shared sequential elements. A netlist may have com-
+ponents that are temporally shared (i.e., used in multiple
+contexts). Some embodiments resolve this by replicating
+components so each component is used in a single context.
+When process 800 is not used for an IC that includes sub-
+cycle reconfigurable circuits, some embodiments do not per-
+form the operation of identifying and resolving temporally
+
+40
+
+w
+2
+
+14
+
+shared sequential elements. This operation is performed in
+some embodiments to address issues specific to sub-cycle
+reconfigurable circuits.
+
+The process 800 next replicates (at 840) the subset of the
+netlist to be rescaled. Some embodiments replicate the subset
+according to the rescaling factor determined at 810. In the
+examples illustrated in FIGS. 1 and 2a-é, the rescaling factor
+is 2, and the subset of the netlist to be rescaled is replicated
+twice (as illustrated in 120 and 230). In the example illus-
+trated in FIGS. 3a-d, the rescaling factor is 4, and the subset
+of the netlist to be rescaled is replicated four times (as illus-
+trated in 320).
+
+Next, the process 800 sets (at 850) fractional phases of each
+sequential element in the replicated subset of the netlist. In
+some embodiments, each copy or replica of the subset of the
+netlist being rescaled is based on a different fractional phase
+of a fractional clock, and a different fractional phase is
+assigned to each copy based on the copy’s index. Within each
+copy, each sequential element is assigned an offset phase
+from the fractional phase of the copy based on the phase of the
+sequential element’s counterpart in the original netlist. In
+some embodiments, this determination is based on equation
+(1). Examples of the calculation of fractional phases for
+sequential elements are illustrated above in FIG. 1 at stage
+120, FIG. 2a at stage 230, and FIG. 3a at stage 320.
+
+Next, the process 800 rewires (at 860) connections accord-
+ing to the correct phase relationships. In some embodiments,
+this process includes a step for identifying input connections
+to sequential elements that are not in the correct phase rela-
+tionship with the sequential element and another step for
+rewiring those connections to a logically equivalent input that
+is at the correct phase relationship with the sequential ele-
+ment. Examples of identifying input connections are illus-
+trated above in FIG. 1 at stage 130, FIG. 26 at stage 240, and
+FIG. 3a at stage 330. Examples of rewiring connections to a
+logically equivalent input are illustrated in FIG. 1 at 140, FIG.
+26 at stage 250, and FIG. 3a at stage 340.
+
+Next, the process 800 connects (at 870) the rescaled region
+or subset to the rest of the netlist by connecting the rescaled
+subset to the periphery components. In some of these embodi-
+ments, each input of the rescaled subset is connected to an
+input periphery component with the nearest earlier phase of
+capture, and each output periphery component connects to the
+rescaled subset at an output node that is at the nearest earlier
+phase of capture. The periphery component can be a flip-flop
+that samples or provides data at precise clock edges, such as
+illustrated in FIGS. 1-3. The periphery component can also be
+an interface node of a memory interface or an I/O boundary
+that specifies a timing delay, such as described above by
+reference to FIGS. 4-7.
+
+Lastly, the process 800 optimizes (at 880) the resultant
+rescaled netlist by removing or trimming nodes (sequential
+and combinational elements) that do not lead to at least one
+output. Examples of such optimization can be found in FIG.
+Lat stage 170, FIG. 26 at stage 260, and FIG. 3 at stage 370.
+In some embodiments, the process 800 further optimizes the
+rescaled netlist by removing non-zero degree sequential ele-
+ments and replacing them with logical wires. Examples of
+such optimization can be found in FIG. 2c at stage 270, and in
+FIG. 36 at stage 380. After optimizing the resultant rescaled
+netlist, the process 800 ends.
+
+Il. Configurable IC Architecture
+
+An IC is a device that includes numerous electronic com-
+ponents (e.g., transistors, resistors, diodes, etc.) that are typi-
+cally embedded on the same substrate, such as a single piece
+of semiconductor wafer. These components are connected
+with one or more layers of wiring to form multiple circuits,
+

@@ -1,0 +1,165 @@
+US 7,512,728 B2
+
+97
+
+overall TIGF output Q) is coupled to the input of flip-flop
+2492 via line 2501. Flip-flop 2492 also has a trigger input on
+line 2502.
+
+Returning to the multiplexer 2493, its selector input is
+coupled to the output of AND gate 2497 via line 2509. AND
+gate 2497 receives one of its inputs from the CLK signal on
+line 2510 and the other input from the output of flip-flop 2496
+via line 2512. Flip-flop 2496 also receives its input from the
+CLK signal on line 2511 and its trigger input on line 2513.
+
+The operation of the TIGF flip-flop embodiment of the
+present invention will now be discussed. In this embodiment,
+the TIGF flip-flop receives the trigger signal at three different
+points—the D flip-flop 2491 via line 2499, the D flip-flop
+2492 via line 2502, and the D flip-flop 2496 via line 2513.
+
+The TIGF flip-flop stores the input value only when an
+edge of the clock signal has been detected. In accordance with
+one embodiment of the present invention, the required edge is
+the positive edge of the clock signal. To detect this positive
+edge of the clock signal, an edge detector 2515 has been
+provided. The edge detector 2515 includes a D flip-flop 2496
+and an AND gate 2497. The edge detector 2515 is also
+updated via the trigger signal on line 2513 of the D flip-flop
+2496.
+
+The D flip-flop 2491 holds the new input value of the TIGF
+flip-flop and resists any changes to the D input on line 2498
+until the trigger signal is provided on line 2499. Thus, before
+each evaluation period of the TIGF flip-flop, the new value is
+stored in the D flip-flop 2491. Accordingly, the TIGF flip-flop
+avoids hold time violations by pre-storing the new value until
+the TIGF flip-flop is updated by the trigger signal.
+
+D flip-flop 2492 holds the current value (or old value) of the
+TIGF flip-flop until the trigger signal is provided on line
+2502. This value is the state of the emulated TIGF flip-flop
+after it has been updated and before the next evaluation
+period. The input to the D flip-flop 2492 on line 2501 holds
+the new value (which is the same value on line 2500, for a
+significant duration of the evaluation period).
+
+The multiplexer 2493 receives the new input value on line
+2500 and the old value that is currently stored in the TIGF
+flip-flop on line 2503. Based on the selector signal on line
+2504, the multiplexer outputs either the new value (line 2500)
+or the old value (line 2503) as the output of the emulated TIGF
+flip-flop. This output changes with any clock glitches before
+all of the propagated signals in the user design’s hardware
+model approach steady-state. Thus, the input on line 2501
+will present the new value that is stored in flip-flop 2491 by
+the end of the evaluation period. When the trigger signal is
+received by the TIGF flip-flop, flip-flop 2492 now stores the
+new value that was present in line 2501 and the flip-flop 2491
+stores the next new value on line 2498. Thus, the TIGF flip-
+flop in accordance with one embodiment of the present inven-
+tion is not negatively affected by clock glitches.
+
+To further elaborate, this TIGF flip-flop also provides some
+immunity against clock glitches. One ordinarily skilled in the
+art will realize that by replacing the flip-flops 2420, 2421, and
+2423 in FIG. 77(A) with the TIGF flip-flop embodiment of
+FIG. 81(B), clock glitches will not impact any circuit utilizing
+this TIGF flip-flop. Referring to FIGS. 77(A) and 77(B) for a
+moment, a clock glitch negatively impacted the circuit of
+FIG. 77(A) because for the time between time t, and t,, the
+flip-flop 2423 clocked in a new value when it should not have
+clocked in a new value. The skewed nature of the CLK1 and
+CLK2 signals forced XOR gate 2422 to generate a logic |
+state during the time period between time t, and t,, which
+drove the clock line of the next flip-flop 2423. With the TIGF
+flip-flop in accordance with one embodiment of the present
+invention, the clock glitches will not affect its clocking in of
+
+Ne
+ca
+
+30
+
+we
+oa
+
+bh
+vn
+
+98
+
+the new value. Substituting the flip-flop 2423 with the TIGF
+flip-flop, once the signals have achieved steady-state during
+the evaluation period, the trigger signal during the short trig-
+ger period will enable the TIGF flip-flop to store the new
+value in flip-flop 2491 (FIG. 81(B). Thereafter, any clock
+glitches, like the clock glitch of FIG. 77(B) during the time
+interval from time t, and t,, will not clock in a new value. The
+TIGF flip-flop updates only with the trigger signal and this
+trigger signal will not be presented to the TIGF flip-flop until
+after the evaluation period when the signals propagating
+through the circuit have achieved steady-state.
+
+Although this particular embodiment of the TIGF flip-flop
+is a D-type flip-flop, other flip-flops (e.g., T, JK, SR) are
+within the scope of the present invention. Other types of
+edge-triggered flip-flops can be derived from the D flip-flop
+by adding some AND/OR logic before the D input.
+
+G. Dynamic Logic Evaluation
+
+One embodiment of the present invention provides a
+dynamic logic evaluation system and method which dynami-
+cally calculates the evaluation time necessary for each input.
+In contrast, the prior art systems provide for a fixed and
+statically calculated evaluation time that is primarily based on
+the worst possible evaluation time caused by the worst pos-
+sible circuit/trace length path. Thus, this embodiment of the
+preset invention will remove the performance burden that a
+fixed and statically calculated evaluation time would intro-
+duce. This dynamic logic evaluation system and method will
+not penalize 99% of the inputs for the sake of the 1% of the
+inputs that need the worst possible evaluation time. By
+dynamically calculating different evaluation times based on
+the input, the overall evaluation time is shortened by 10 to 100
+times compared to the current statically calculated constant
+evaluation time techniques. In addition, the static loop prob-
+lem will be a non-issue.
+
+A system diagram is provided on FIG. 90. In this exem-
+plary diagram, four FPGA chips 2710-2713 are shown. How-
+ever, any number of FPGA chips and boards can be provided
+while still incorporating the dynamic logic evaluation system
+in accordance with one embodiment of the present invention.
+As discussed throughout this patent specification, the FPGA
+chips collectively contain the hardware model of the user’s
+circuit design. Because the hardware model of the user’s
+circuit design is spread across multiple FPGA chips, the input
+can propagate from one FPGA chip to another. For example,
+FPGA chip 2710 accepts some input and the resulting process
+of that input becomes a2 and d1, as illustrated in FIG. 90. Data
+a2 makes its way to FPGA chip 2711, while data d1 is deliv-
+ered to FPGA chip 2713. Similarly, data d2 in FPGA chip
+2713 is delivered to FPGA chip 2710 and data c1 is delivered
+to FPGA chip 2712. The dynamic logic evaluation system
+keeps track of these propagating data in dynamically deter-
+mining the evaluation time.
+
+The evaluation time must be designed to be long enough to
+allow any given input to be evaluated properly until the cor-
+responding output stabilizes. So, ifthe input is processed and
+the changing data (if any) propagates through the FPGA
+chips, the dynamic logic evaluation system recognizes that
+the output has not stabilized yet. Accordingly, no new input
+must be processed at this point. In time though, the output will
+stabilize for a given input. Once the output has stabilized, the
+dynamic logic evaluation system will then instruct the next
+input to be processed.
+
+In accordance with one embodiment of the present inven-
+tion, the dynamic logic evaluation system and method com-
+prises a global control unit 2700 which is controlled by a
+master clock. This global control unit 2700 is coupled to
+several FPGA chips 2710-2713 in general and propagation

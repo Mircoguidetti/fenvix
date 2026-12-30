@@ -1,0 +1,88 @@
+US 8,598,907 B2
+
+53
+
+an interconnect circuit for switchably connecting the con-
+figurable circuit to different sets of storage circuits in the
+plurality of storage circuits to receive different configu-
+ration data sets, said interconnect circuit comprising a
+clocked storage circuit for temporarily storing contigu-
+ration data, wherein the clocked storage circuit receives
+aclock signal that enables the clocked storage circuit to
+store and receive configuration data, the clock signal
+having a first state and a second state, wherein (i) during
+the first state, the clock signal enables the clocked stor-
+age circuit to store a configuration data set received from
+the plurality of storage circuits and (ii) during the second
+state, the clock signal enables the clocked storage circuit
+to reinforce a logic value in the stored configuration data
+set.
+
+12. The IC of claim 11, wherein the clocked storage circuit
+comprises a pull-down transistor for reinforcing the logic
+value when the clock signal is at the second state.
+
+13. The IC of claim 11, wherein the clocked storage circuit
+comprises a pair of pull-up transistors.
+
+14. The IC of claim 13, wherein the pair of pull-up transis-
+tors are controlled by a pair of complimentary bit-lines from
+the plurality of storage circuits.
+
+15. The IC of claim 13, wherein the pair of pull-up transis-
+tors are controlled by the clock signal.
+
+16. An electronic device comprising:
+
+amemory device; and
+
+an integrated circuit (“IC”) comprising:
+
+a configurable circuit for configurably performing one
+of a plurality of operations based on configuration
+data provided by the memory device;
+
+15
+
+20
+
+25
+
+54
+
+a plurality of storage circuits for storing a plurality of
+configuration data sets for the configurable circuit;
+and
+
+an interconnect circuit for switchably connecting the
+configurable circuit to different sets of storage circuits
+to receive different configuration data sets, said inter-
+connect circuit comprising a set of clocked storage
+elements for temporarily storing the received configu-
+ration data sets, wherein the set of clocked storage
+elements is controlled by a pair of complementary
+clock signals.
+
+17. The electronic device of claim 16, wherein the pair of
+complementary clock signals comprises a first clock signal
+and a second clock signal, wherein the set of clocked storage
+elements stores a set of configuration data when the first clock
+signal is at a high voltage and the second clock signal is at a
+low voltage.
+
+18. The electronic device of claim 17, wherein the set of
+clocked storage elements holds a previously stored set of
+configuration data when the first clock signal is at the low
+voltage and the second clock signal is at the high voltage.
+
+19. The electronic device of claim 17, wherein the pair of
+complementary clock signals have opposite polarities.
+
+20. The electronic device of claim 16, wherein the pair of
+complementary clock signals comprises a first clock signal
+and a second clock signal, wherein when the first clock signal
+is for enabling the set of clocked storage elements to receive
+a set of configuration data and the second clock signal is for
+reinforcing stored logic values.
+
+* * So * oo

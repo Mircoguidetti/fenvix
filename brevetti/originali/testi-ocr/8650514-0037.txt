@@ -1,0 +1,156 @@
+US 8,650,514 B2
+
+11
+
+input/output periphery component would connect to an input/
+output node at the nearest later/earlier phase of capture. For
+example, if the netlist 300 has an additional output periphery
+component connected to node C at phase 180°, the rescaling
+operation in some embodiments would connect the additional
+180° output periphery component to node C! at 90° and
+would not trim off the paths leading to node C?.
+
+In the rescaling operation examples illustrated above, the
+netlist subsets (1.e., 105, 209 and 309), transformed by the
+rescaling operation, are connected to the rest of the netlist by
+clock driven sequential elements such as flip-flops. In other
+words, the input and output periphery components in these
+examples (i.e., 113, 114, 201, 202, 203, 204, 313, and 314)
+sample data at precise clock edges. In some embodiments, the
+rescaling operation described above can also be performed on
+memory interfaces and I/O boundaries. Unlike flip-flops that
+sample or provide data at precise clock edges, memory inter-
+faces and I/O boundaries often specify timing delays for
+sampling or providing data at a particular interface node. For
+some of these embodiments, connecting an input/output node
+to the nearest later/earliest phase of capture entails connect-
+ing sequential elements at different clock phases to the inter-
+face node according to the timing delay or timing require-
+ments of the interface node. FIGS. 4-5 illustrate connecting a
+rescaled subset of a circuit to an output interface node of a
+memory or I/O, while FIGS. 6-7 illustrate connecting a res-
+caled subset of a circuit to an input interface node of a
+memory or I/O.
+
+For some embodiments, FIGS. 4-5 illustrate two stages of
+an example 4x rescaling operation for a circuit 405 that
+receives data from an output interface node 450 ofa memory
+interface or I/O boundary. FIG. 4 illustrates the stage before
+the rescaling operation while FIG. 5 illustrates the stage after
+the rescaling operation. As illustrated, FIG. 4 includes a
+waveform 400 and a corresponding circuit 405 for before the
+4x rescaling operation. The circuit 405 includes an original
+subset 420 that is connected to an I/O or memory interface
+node 450. The interface node 450 connects the original subset
+420 at sequential elements 410 and 411, which are both driven
+by a fast 4x clock (at 4x frequency).
+
+The waveform 400 shows the timing relationships between
+the data provided at the interface node 450 and the 4x clock.
+During each period T,,,, of the 4x clock, the interface node 450
+provides two sets of data (‘1’ and ‘2”) that are denoted by the
+notation (1, 2). Data set ‘1’ is specified to be available at a
+timing delay A, before the rising edge (sampling time A0) of
+the 4x clock. Data set ‘2’ is specified to be available at a
+timing delay A, before the falling edge (sampling time BO) of
+the 4x clock. Correspondingly, the sequential element 410 in
+the original subset 420 is a flip-flop that samples data set ‘1’
+at 0° phase (rising edge) of the 4x clock, while the sequential
+element 411 is a flip-flop that samples data set ‘2’ at 180°
+phase (falling edge).
+
+The example rescaling operation has a rescaling factor of 4
+and rescales the original subset 420 that operates using the 4x
+clock into a rescaled subset that operates using a slower 1x
+clock (at 1x frequency or at 4 the frequency of the 4x clock).
+FIG. 5 illustrates a waveform 500 and a corresponding res-
+caled circuit 505 that has been rescaled by the 4x rescaling
+operation. The rescaled circuit 505 includes a rescaled subset
+520 that is connected to the interface node 450. The interface
+node 450 connects the rescaled subset 520 at eight sequential
+elements 510-517 that are driven by the 1x clock.
+
+The waveform 500 shows the timing relationship between
+the data provided at the interface node 450 and the 1x clock.
+Since the rescaling operation is transparent to circuits outside
+the rescaled subset, the interface node 450 still provides two
+
+0
+
+=
+
+40
+
+12
+
+sets of data for each T,,, period, which result in eight sets o
+data for each period T, , of the 1x clock. These eight data sets
+are denoted by four (1, 2) pairs in FIG. 5. Each of the eigh
+data sets arrives at one of the eight sequential elements 510-
+517. Each sequential element is at one of the eight fractiona.
+phases of the 1x clock (i.e., 0°, 45°, 90°, 135°, 180°, 225°,
+270°, and 315°), which correspond to eight different sam-
+pling times (A0, BO, Al, B1, A2, B2, A3, and B3). The eigh
+different sampling times in the T,,. period also correspond to
+the rising and falling edges of the 4x clock.
+
+Data sets marked as ‘1’ are specified to be available at a
+timing delay A, before the rising edge of the 4x clock (e., a
+A, before the sampling times A0, Al, A2, and A3). Data sets
+marked as ‘2’ are specified to be available at a timing delay A,
+before the falling edge of the 4x clock (.e., at A, before the
+sampling times BO, B1, B2, and B3). As sampling times AO,
+BO, Al, B1, A2, B2, A3, and B3 correspond to the sampling
+times of the eight fractional phase sequential elements 510-
+517, both the data sets marked as ‘1’ and the data sets marked
+as ‘2’ enter the rescaled subset 520, which operates using the
+slower 1x clock.
+
+For some embodiments, FIGS. 6-7 illustrate two stages of
+an example 4x rescaling operation for a circuit 605 that sup-
+plies data to an input interface node 650 of a memory inter-
+face or I/O boundary. FIG. 6 illustrates the stage before the
+rescaling operation while FIG. 7 illustrates the stage after the
+rescaling operation. As illustrated, FIG. 6 includes a wave-
+form 600 and a corresponding circuit 605. The circuit 605
+includes an original subset 620 that is connected to the inter-
+face node 650 through a two-input multiplexer 655. The mul-
+tiplexer 655 receives data from sequential elements 610 and
+611 that are driven by the 4x clock in the original subset 620.
+
+The waveform 600 shows the timing relationship between
+the data provided to the interface node 650 and the 4x clock.
+During each period T.,, of the 4x clock, the interface node 650
+samples two sets of data (‘1’ and ‘2”) that are denoted by the
+notation (1, 2). Data set ‘1° is specified to be sampled at a
+timing delay A, from the rising edge (sampling time AO) of
+the 4x clock while data set ‘2’ is specified to be sampled at a
+timing delay A, from the falling edge (sampling time BO) of
+the 4x clock. Correspondingly, the sequential element 610 in
+the original subset 620 is a flip-flop that provides data set ‘1’
+at 0° phase (rising edge) of the 4x clock, while the sequential
+element 611 is a flip-flop that provides data set ‘2’ at 180°
+phase (falling edge).
+
+The example rescaling operation has a rescaling factor of
+four and rescales the original subset 620, that operates using
+the fast 4x clock, into a rescaled netlist that operates using a
+slower 1x clock (at 1x frequency or at 4 the frequency of the
+4x clock). FIG. 7 illustrates a waveform 700 and a corre-
+sponding rescaled circuit 705 that has been rescaled by the 4x
+rescaling operation. The rescaled circuit 705 includes a res-
+caled subset 720 that is connected to the I/O or memory
+interface node 650 through an eight-input multiplexer 755.
+The multiplexer 755 receives data from eight sequential ele-
+ments 710-717 that are driven by the 1x clock in the rescaled
+subset 720. In some embodiments, each of the sequential
+elements 710-717 is active only in its own particular phase of
+the 1x clock (i.e., sequential element 710 is only active at 0°
+and the sequential element 711 is only active at 45°, etc). In
+some of these embodiments, the multiplexer 755 is imple-
+mented as a single conductive wire to the interface node 650
+since only one of the sequential elements is driving a signal to
+the interface node 650 at one time (i.e., different signals are
+driven on to the wire at non-overlapping statically scheduled
+time slots).
+

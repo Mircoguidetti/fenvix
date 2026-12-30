@@ -1,0 +1,16 @@
+4505
+
+non-encoded
+
+encoded
+8 Configuration Cycles x 4 bits = 64 bits
+
+Figure 45
+
+U.S. Patent
+
+Nov. 2, 2010
+
+Sheet 69 of 69
+
+US 7,825,685 B2

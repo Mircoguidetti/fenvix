@@ -1,0 +1,145 @@
+US 2013/0179142 Al
+
+[0098] FIG. 16 is a conceptual diagram of a method of
+generating a GL model from a transaction-level model via an
+RTL model using a progressive refinement process according
+to some embodiments of the inventive concept. Referring to
+FIG. 16, when a transaction-level model DUV(ESL) includes
+as lower blocks four design objects DO_esl_1, DO_esl_2,
+DO_esl_3, and DO_es|_4 at a transaction level, the four
+transaction-level design objects DO_esl_1, DO_esl_2,
+DO_esl_3, and DO_esI_4 are progressively and replaced
+with RTL design objects DO_rtl_1, DO_rtl_2, DO_rtl_3, and
+DO_rtl_4, respectively, through a mixed ESL/RTL. The
+transaction-level model DUV(ESL) is translated into an RTL
+model DUV(RTL) including only the RTL design objects
+DO_rtl_1, DO_rtl_2, DO_rtl_3, and DO_rtl_4 in the progres-
+sive refinement process.
+
+[0099] In addition, the four RTL design objects DO_rtl_1,
+DO_rtl_2, DO_rtl_3, and DO_rtl_4 exist as lower blocks in
+the RTL model DUV(RTL) and are progressively and respec-
+tively replaced with GL design objects DO_gl 1, DO_gl 2,
+DO_gl 3, and DO_gl 4 through a mixed level of RTL/GL
+and the RTL model DUV(RTL) is translated into a GL model
+DUV(GL) including only the GL design objects DO_gl 1,
+DO_gl_ 2, DO_gl_3, and DO_g]_4 in the progressive refine-
+ment process.
+
+[0100] There are two objects to be designed in a SoC
+design. The first is a DUV. The second is a TB for the simu-
+lation of the DUV. The DUV is the design entity that is
+eventually manufactured as a semiconductor chip through
+semiconductor manufacturing processes. ‘The TB is a model
+of an environment in which the semiconductor chip is
+mounted and operated and is used to simulate the DUV.
+
+[0101] During the simulation of the DUV, the TB provides
+inputs to the DUV and receives and processes outputs from
+the DUV. DUV and TB have a hierarchical structure includ-
+ing at least one lower module. The lower module is a design
+block which includes at least one design module. The design
+module includes at least one submodule.
+
+[0102] In accordance with the inventive concept, any
+design blocks, design modules, submodules, DUV, TB, com-
+binations thereof, and some parts thereof, and combinations
+of the parts can be referred to as a “design object”. Examples
+of a design object can include but not be limited to a module
+provided by Verilog, Inc. an entity in VHDL, and asc_module
+in SystemC.
+
+[0103] Accordingly, a VP may be a design object. A part of
+the VP, at least one design block in the VP, part of the design
+block, a design module in the design block, part of the design
+module, a submodule in the design module, and/or part of the
+submodule may alternatively be provided. In other words, a
+DUYV, part of a DUV, a TB, and/or part of a TB can be defined
+as a design object.
+
+[0104] Ina design process using conventional progressive
+refinement, verification at the high abstraction level can be
+performed quickly, but verification at the low abstraction
+level is relatively slow. Therefore, verification speed dramati-
+cally decreases as the progressive refinement process goes
+down to the lower level of abstraction.
+
+[0105] Embodiments of the inventive concept are provided
+to solve this problem and the inventive concept will be
+described in detail by explaining the embodiments.
+
+[0106] In contrast to the conventional single simulation,
+there is a distributed parallel simulation method using two or
+more simulators to increase the verification speed.
+
+Jul. 11, 2013
+
+[0107] Inaccordance with the inventive concept, the single
+simulation is defined to include not only a case using one
+simulator but also a case using two or more simulators, e.g.,
+using one Verilog simulator and one Vera simulator, and run-
+ning these simulators on a single central processing unit
+(CPU).
+
+[0108] Examples ofa simulator include hardware descrip-
+tion language (HDL) simulators, such as NC-Verilog/Ver-
+ilog-XL and X-sim from Cadence, VCS from Synopsys,
+ModelSim from Mentor, Riviera/Active-HDL from Aldec,
+FinSim from Fintronic, etc., hardware verification language
+(HVL) simulators such as e simulator from Cadence Design
+Systems, Vera simulator from Synopsys, etc., and system
+description language (SDL) simulators such as a SystemC
+simulator, Incisive simulator from Cadence Design Systems,
+and so on.
+
+[0109] In another classification, event-driven simulators
+and cycle-based simulators can be provided. A simulator in
+accordance with the inventive concept may include any of the
+above-described simulators. Accordingly, when two or more
+simulators are used, each of the simulators can include but not
+be limited to any of the simulators mentioned above. Accord-
+ingly, embodiments of the inventive concept are not limited to
+the simulators herein, i.e., other simulators not referred to
+herein can be included.
+
+[0110] Distributed parallel simulation in which a simula-
+tion is performed using distributed processing is also called
+parallel distributed simulation or parallel simulation. Herein-
+after, the term “distributed parallel simulation” will be used.
+According to some embodiments of the inventive concept,
+distributed parallel simulation is a technique in which DUV
+and/or TB, i.e., a model at a specitic abstraction level, is
+partitioned into at least two design objects and each of the
+design objects is distributed into and executed in a simulator.
+[0111] FIG. 7 is a conceptual diagram of a computer net-
+work including a plurality of computers that can execute a
+distributed parallel simulation according to some embodi-
+ments of the inventive concept. Referring to FIG. 7, the dis-
+tributed parallel simulation may be carried out in parallel ina
+plurality of computers 100-1 through 100-1 where “I” is a
+natural number.
+
+[0112] Verification software (S/W) 30 according to some
+embodiments of the inventive concept, a simulator 343
+executing a local simulation in a distributed parallel simula-
+tion environment, and a specific design object 380-1 (e.g., a
+specific design object in an RTL model) are executed at the
+first computer 100-1. A simulation of an on-chip bus design
+object 420 including a bus arbiter and an address decoder ina
+specific model, e.g., an RTL model, is executed in the simu-
+lator 343. The other computers 100-2 through 100-I can each
+run a verification S/W 30, and a simulator 343. A specific
+design object 380-2 through 380-I is executed on a corre-
+sponding one of the computers 100-2 through 1004.
+
+[0113] For convenience’ sake in the description, the verifi-
+cation S/W 30 is installed in each of the computers 100-2
+through 100-1 in the embodiments illustrated in FIG. 7. How-
+ever, the verification S/W 30 may not installed in the com-
+puters 100-2 through 100-I apart from the first computer
+100-1. In this case, the specific design objects 380-2 through
+380-1 respectively loaded to the computers 100-2 through
+1004 may be sequentially verified by the verification S/W 30
+which is running in the first computer 100-1. Whether the
+verification S/W 30 is installed in each of the computers
+100-1 through 100-I may be changed in various ways.

@@ -1,0 +1,162 @@
+US 8,806,404 B2
+
+23
+
+reconfigurable circuits of an IC, only the layout of the recon-
+figurable circuits is being changed, not the actual physical
+circuits of the IC or the actual configuration data stored in the
+configuration cells of the IC. Data is stored in the physical
+configuration cells only when the layout is implemented on
+the reconfigurable circuits, not while the layout is being gen-
+erated by the placement and routing processes. It will also be
+understood that in the context of the placement and routing
+processes, references to an “earlier sub-cycle” or a “later
+sub-cycle” describe what the layout plans for earlier and later
+sub-cycles once the layout is implemented on the reconfig-
+urable circuits of an IC.
+
+Setting a value in the placement and routing processes of
+some embodiments does not mean that the final configuration
+layout will necessarily use that value because placement and
+routing processes can change and rearrange the values of
+configuration bits in the layout before the layout is finalized.
+In some cases, a reconfigurable circuit in the layout may be
+described as “reconfiguring” from one sub-cycle to the next.
+However, in the context of placement and routing that means
+that the layout has planned a reconfiguration. If the layout is
+later implemented, then the reconfigurable circuit will recon-
+figure in the way designated by the layout.
+
+As described in section IV.B., in some embodiments,
+recontigurations that change fewer configuration bits use less
+energy than reconfigurations that change more configuration
+bits. Accordingly, when determining what configurations to
+place on various reconfigurable circuits in various sub-cycles,
+the placement and routing processes of some embodiments
+give preference to configurations that have fewer configura-
+tion bit value changes from the configuration of the previous
+sub-cycle. The placement and routing processes of some
+embodiments allow variable “costs” to be assigned to differ-
+ent placements. The configurations in the layout are placed in
+such a way to minimize the overall “cost” of a layout. When
+a particular circuit in a user design can be assigned to one of
+multiple places in an FPGA layout, the placement and routing
+software would avoid placement of the circuit in locations
+that result in a higher overall “cost”. The placement and
+routing processes of some embodiments dynamically deter-
+mine the “cost” for placing a particular configuration on a
+particular reconfigurable circuit in a particular sub-cycle. For
+example, the placement and routing processes of some
+embodiments increase the “cost” of placing a “circuit” of the
+user design in locations that are farther from the circuits to
+which the particular circuit connects. Similarly, the place-
+ment and routing processes of some embodiments increase
+the cost for placing configurations of reconfigurable circuits
+that are located in congested areas of the FPGA layout.
+
+The placement and routing processes of some embodi-
+ments also impose a higher “cost” for placing configurations
+that are different from the configuration of the previous sub-
+cycle. FIGS. 15 and 16 conceptually illustrate placement and
+routing processes that give preference to similar configura-
+tions in successive sub-cycles. FIG. 15 conceptually illus-
+trates a placement process that gives preference to similar
+configurations in successive sub-cycles. One of ordinary skill
+in the art will understand that this process is only a conceptual
+example of such a process and that many other factors go into
+determining placement of configurations for the reconfig-
+urable logic circuits than the factors described in relation to
+this figure. The figure demonstrates how the placement and
+routing processes of some embodiments weigh the placement
+of logic circuit configurations in favor of fewer configuration
+bit changes for reconfigurable circuits in various sub-cycles.
+Such weighting decreases the number of flipped configura-
+tion bits in the final layout. Decreasing the number of flipped
+
+oS
+
+vn
+
+2
+
+wa
+
+On
+
+a
+on
+
+24
+
+bits decreases the power consumption (energy consumed per
+sub-cycle) of the reconfigurable logic circuits. For ease of
+description, the figure and the following description refers to
+LUTs, however, in some embodiments, the placement pro-
+cess defines configurations for other types of reconfigurable
+logic circuits. The placement process of some embodiments
+also defines the configurations for IMUXs, either at the same
+time as it defines the configurations for the LUTs or at differ-
+ent times.
+
+The process 1500 begins with placement (at 1510) of a
+LUT. For example, in some embodiments, if the placement
+requires an AND-gate, the process 1500 1) chooses a particu-
+lar reconfigurable LUT in a particular sub-cycle for imple-
+menting the AND-gate, 2) creates a set of configuration data
+as shown in output column 1110 in FIG. 11, and 3) stores that
+set of configuration data for that LUT in that sub-cycle as part
+of the layout for the configurable IC.
+
+The process 1500 then increases (at 1520) the cost of
+placing a different LUT configuration for that particular LUT
+in the previous sub-cycle or the subsequent sub-cycle. In
+some embodiments, the process assigns costs that increase
+with the number of bits changed. For example, if for a par-
+ticular LUT, sub-cycle 1 is assigned the configuration of a
+three-input AND-gate, there will bea high increase in the cost
+for placing a three-input NAND-gate on the same LUT in
+sub-cycles 0 or 2. Changing from NAND to AND (going from
+sub-cycle 0 to sub-cycle 1) would flip eight bits, just as
+changing from AND to NAND would do (going from sub-
+cycle 1 to sub-cycle 2). Accordingly, the high increase in cost
+reflects the high number of configuration bits (all eight bits)
+that are different between a three-input AND-gate and a three-
+input NAND-gate.
+
+In some embodiments, the increase in the “cost” to place a
+different configuration on a particular configurable circuit
+extends to all unassigned sub-cycles before and after the
+assigned sub-cycle. In the AND-gate to NAND-gate example
+(assuming an eight loopered system), the cost of placing a
+NAND-gate on that LUT in sub-cycles 3-7 and 0 (the con-
+figuration of the IC loops back to sub-cycle 0 after sub-cycle
+7) would also increase. This is because unused sub-cycles of
+any configurable circuits can be configured to whatever the
+configuration of the closest used sub-cycle is. In other words,
+in some embodiments, once a configuration is placed for a
+particular configurable circuit in a particular sub-cycle, the
+placed configuration has an influence that extends forward
+and backward through the sub-cycles until the next placed
+configuration for that particular configurable circuit. As used
+herein, statements of the “influence” ofa placed configuration
+are a convenient way of indicating that the placement process
+takes the placed configuration into account rather than imply-
+ing that a placed configuration is an independent actor. In
+some embodiments, the influence of a placed configuration
+for a particular configurable circuit in a particular sub-cycle
+increases the cost to place different configurations on the
+same configurable circuit in other sub-cycles. Similarly, in
+some embodiments, the influence of a placed configuration
+for a particular configurable circuit in a particular sub-cycle
+decreases the cost to place identical configurations on the
+same configurable circuit in other sub-cycles.
+
+In some embodiments, the influence of a placed contigu-
+ration decreases the farther the unused sub-cycle in question
+is from the influencing configuration. Referring back to the
+AND-NAND example: placing a NAND-gate on sub-cycle 5
+of the particular LUT would cost less than placing a NAND-
+gate on sub-cycle 2 of the particular LUT in some embodi-
+ments. Furthermore, in some embodiments, because the
+influence of one configuration can affect the influence of
+

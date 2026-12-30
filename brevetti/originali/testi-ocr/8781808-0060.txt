@@ -1,0 +1,178 @@
+US 8,781,808 B2
+
+5
+
+In general, DUV and TB has a hierarchy so that there may be
+one or more lower modules at inside, each of these lower
+module can be called design block. In a design block there
+may be one or more design modules inside, and a design
+module there may be one or more submodules inside. In this
+present invention, we will call any of design blocks, design
+modules, submodules, DUV, TB, some part of design blocks,
+design modules, submodules, DUV, or TB, or any combina-
+tion of design blocks, design modules, submodules, DUV,
+and TB, “design object” (For example, any module or part of
+the module in Verilog is a design object, any entity or part of
+the entity in VHDL is a design object, or any sc_module or
+part of the sc_module in SystemC is a design object). There-
+fore, VP can be seen as a design object. So are the part of VP,
+one or more design blocks in VP, the part of a design block,
+some design modules in a design block, some submodules in
+a design module, the part of a design block, the part of a
+submodule, ete. (In short, entire DUV and TB, or some part of
+DUV and TB can be seen as design object).
+
+In the design process using progressive refinement the
+simulation at high level of abstraction can be run fast, but the
+simulation at low level of abstraction is relatively slow. There-
+fore, the simulation speed decreases dramatically as the
+refinement process goes down to lower level of abstraction.
+Contrast to the conventional single simulation (in this present
+invention, the definition of single simulation includes not
+only using one simulators, but also using more than one
+simulators, e.g. using one Verilog simulator and one Vera
+simulator, and running these simulators on a single CPU),
+there is a distributed parallel simulation method using two or
+more simulators for increasing the simulation speed. The
+examples of the simulator are HDL (Hardware Description
+Language) simulators (such as NC-Verilog/Verilog-XL and
+X-sim from Cadence, VCS from Synopsys, ModelSim from
+Mentor, Riviera/Active-HDL from Aldec, FinSim from Fin-
+tronic, etc), HVL (Hardware Verification Language) simula-
+tors (such as e simulator from Cadence, Vera simulator from
+Synopsys, etc), SDL (System Description Language) simu-
+lators (e.g. SystemC simulator such as Incisive simulator
+from Cadence, etc), and ISS (Instruction-Set Simulator)(such
+as ARM RealView Development Suite Instruction Set Simu-
+lator, etc). For another classification, there are event-driven
+simulators or cycle-based simulator. The simulators in this
+present invention include any of these simulators. Therefore,
+when two or more simulators use in this present invention,
+each of simulators can be any of simulators mentioned above.
+Distributed parallel simulation (or parallel distributed simu-
+lation, or parallel simulation in short), which is to perform a
+simulation in a distributed processing environment, is the
+most general parallel simulation technique, in which DUV
+and TB, i.e. a model at specific level of abstraction, are par-
+titioned into two or more design objects, and each of design
+objects is distributed into a simulator and executed on it (see
+FIG. 5). Therefore, the distributed parallel simulation
+requires the partitioning step at which divides a simulation
+model into two or more design objects. In this present inven-
+tion, we will call the design object that should be executed in
+a specific local simulation (to be defined later) through the
+partition a “local design object”.
+
+Recently, distributed parallel simulation can be possible by
+connecting two or more computers with a high speed com-
+puter network such as giga-bit ethernet and running a simu-
+lator on each computer, or using multiprocessor-computer
+which has two or more CPU cores (in this present invention,
+local simulation is the simulation executed by each of those
+simulators that is called a local simulator in the distributed
+parallel simulation). However, the performance of traditional
+
+BR
+on
+
+N
+on
+
+&
+oS
+
+fon
+
+0
+
+6
+
+distributed parallel simulation severely suffer from the com-
+munication and synchronization overhead among local simu-
+lators. Therefore, two basic methods are known for synchro-
+nization, one conservative (or pessimistic) the other
+optimistic. The conservative synchronization guarantees the
+causality relation among simulation events so that these is no
+need to roll-back, but the speed of distributed parallel simu-
+lation is dictated by the slowest local simulation and these is
+too much synchronizations. The optimistic synchronization
+temporally allows the violation of the causality relation, bu
+corrects it later by roll-back so that the reduction of roll-backs
+is very critical for the simulation speed. But, because curren’
+distributed parallel simulation using optimistic synchroniza-
+tion does not consider to minimize the roll-back by maximiz-
+ing the simulation periods when a local simulation does no
+require any synchronization with other local simulations, the
+simulation performance degrades significantly due to the
+excessive roll-backs. Distributed parallel simulation using
+conventional optimistic approach and one using conventiona
+pessimistic approach are well known in many documents and
+papers, therefore the detailed explanation is omitted in this
+present invention. One more thing to mention is itis desirable
+to have same number of processors in a distributed paralle
+simulation as the number of local simulations for maximizing
+the simulation performance, but it is still possible to perform
+a distributed parallel simulation as long as there are two or
+more processors available even though the number of loca
+simulation is larger than that of processors. In summary, the
+synchronization and communication methods for both opti-
+mistic approach and pessimistic approach greatly limit the
+performance of distributed parallel simulation using two or
+more simulators.
+
+Moreover, during the progressive refinement process it is
+very important to maintain the model consistency between a
+model at high level of abstraction and a model at low level of
+abstraction because the model at high level of abstraction
+serves as a reference model for the model at low level of
+abstraction. However, in the current progressive refinement
+process there is no efficient method to maintain the model
+consistency between two models existing at two different
+abstraction levels.
+
+Moreover, as there is no systematic method in the debug-
+ging process in which the design errors are identified and
+removed in the design process using the progressive refine-
+ment, the large amount of time must be consumed.
+
+PRIOR ART DOCUMENTS
+
+Korean Laid-open Patent Publication No. 10-2006-0066634
+which corresponds to Korean Patent Application No.
+10-2005-116706
+
+Korean Laid-open Patent Publication No. 10-0921314 which
+corresponds to Korean Patent Application No. 10-2004-
+93310
+
+Korean Laid-open Patent Publication No. 10-2001-0057800
+
+Japanese Laid-open Patent Publication No, JP2001-256267
+
+Pat. No. 6,182,247
+
+Pat. No. 6,247,147
+
+Pat. No. 6,286,114
+
+Pat. No. 6,389,558
+
+Pat. No. 6,460,148
+
+Pat. No. 6,704,889
+
+Pat. No. 6,760,898
+
+Pat. No. 6,826,717
+
+Pat. No. 7,036,046
+
+Pat. No. 6,345,240
+
+Pat. No. 5,801,938
+
+Pat. No. 6,701,491
+
+addddaededcdaad
+Prnnnnnnnininin
+

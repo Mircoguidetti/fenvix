@@ -1,0 +1,2726 @@
+lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll
+US005551013A
+United States Patent [191
+
+[11]
+
+Beausoleil et al.
+
+[451
+
+[54] MULTIPROCESSOR FOR HARDWARE
+EMULAT ION
+
+Patent Number:
+Date of Patent:
+
+5,551,013
+Aug. 27, 1996
+
+Walters, “Reprogrammable Hardware Emulation for ASICs
+
+makes thorogh Design Ver?cation Practical”, IEEE, 1989,
+pp. 484—486.
+
+[75] Inventors: William F. Beausoleil, Hopewell
+
+Walters, “Computer—Aided Prototyping for ASlC-Based
+
+Junction; Tak-Kwong Ng, Hyde Park;
+
+Systems”, IEEE Design and Test Computers, Jun. 1991, p.
+
+Harold R. Palmer, Poughkeepsie, all
+
+4-10.
+
+of NY.
+
+[73] Assignee: International Business Machines
+Corporation, Armonk, NY.
+
+Primary Examiner-Kevin .l. Teska
+Assistant Examiner-Tyrone V. Walker
+Attorney, Agent, or Firm-Bemard M. Goldman
+
+[21] Appl. No.: 253,881
+
+[57]
+
+[22] Filed:
+
+A software-driven multiprocessor emulation system com
+prising a plurality of emulation processors connected in
+
+Jun. 3, 1994
+
+ABSTRACT
+
+[51]
+
+Int. Cl.6 .................................................... .. G06F 9/455
+
+parallel in a module. One or more modules of processors
+
+[52]
+
+US. Cl. .................. .. 395/500; 364/578; 364/927.81;
+
+[58]
+
+Field of Search ................................... .. 364/200, 578;
+
+comprise an emulation system. An execution unit in each
+processor includes a tab1e~lookup unit for emulating any
+type of logic gate function. A parallel bus connects an output
+of each processor to a multiplexor input with every other
+
+395/ 183.13
+
+395/500, 200, 900; 371/162, 25.1, 68.3
+[56]
+
+References Cited
+U.S. PATENT DOCUMENTS
+4,306,286
+
+12/1981
+
+4,638,423
+
+l/l987 Ballard
+
+Cocke et al. .......................... .. 364/200
+
+4,674,089
+
+6/1987 Poret et a1.
+
+364/200
+
+4,789,924
+
+12/1988 Fukata ........ ..
+
+364/200
+
+4,868,822
+
+9/1989 Scott et a1.
+
+371/162
+
+4,873,656
+
+10/1989
+
+364/578
+
+364/200
+
+Catlin ..... ..
+
+4,916,647
+
+4/1990 Catlin
+
+364/578
+
+5,025,364
+5,036,473
+
+6/1991
+7/1991
+
+364/200
+364/489
+
+Zellmer ...... ..
+Butts et al. .... ..
+
+5,088,033
+
+2/1992 Binkley etal. ..
+
+395/500
+
+5,109,353
+5,132,971
+
+4/1992 Sample et al.
+7/1992 Ogurna et al.
+
+364/578
+371/162
+
+5,329,470
+
+7/1994 Sample et al. ........................ .. 364/578
+
+OTHER PUBLICATIONS
+
+“Quickturn Enterprise Emulation Systems”, Quicktum, Inc.
+
+(Corporate Brochure).
+
+processor in a module. Each processor embeds a control
+
+store to store software logic-representing signals for con
+trolling operations of each processor. Also a data store is
+embedded in each processor to receive data generated under
+control of the software signals in the control store. The
+parallel processors on each module have a module input and
+a module output from each processor. The plurality of
+modules have their module outputs inter-connected to mod
+
+ule inputs of all other modules. A sequencer synchronously
+cycles the processors through mini-cycles on all modules.
+Logic software drives all of the processors in the emulation
+system to emulate a complex array of Boolean logic, which
+may be all of the logic gates in a complex logic semicon
+ductor chip. Special control means associated with the
+embedded control store and the embedded data store in each
+of the processors enables them to emulate all or part of a
+
+memory array within a target logic entity being emulated by
+the multiprocessor emulation system. Each cycle of process
+ing may control the emulation of a level of logic being
+veri?ed by the emulation processor.
+
+Varghese et al., “An e?icient logic emulation system”, IEEE
+Trans VLSI Sys, vol. 1, No. 2, Jun ’93, pp. 171-174.
+
+7 Claims, 11 Drawing Sheets
+4-PORT
+STACKS
+
+555M755
+
+lNPUT STACK (1Z5x1)
+-- DATA SIACK (l28x1)
+
+1
+
+FEO's
+FROM s|x_.
+ADJACENT—>
+
+->FUNCT10N
+
+EMULAT‘ON:
+
+LOGIC ELEMENT
+
+BIT OUT
+
+PRocEssoRs_.
+
+Mo0ul£_.
+
+‘MODULE
+
+an \N
+
+DATA FLOW CONTROLS
+
+EXTERNAL->
+5” 1“
+NODE
+MEMORL’ Brr our
+ADDRESS
+REGISTER
+
+an out
+
+->EXTERNAL
+NODE NODE
+B" M
+ADDRESS an m
+MEMORY
+ADDRESS
+REGISTER
+an our
+
+F _______________ _.
+
+l
+
+ONE MULTIPLEXER FOR EACH NODE
+
+l NODE BIT OUT
+l FROM NODE 0
+I
+
+-
+
+i
+: NODE Bl'l OUT
+l
+l
+l
+l
+
+—
+
+FROM NODE 63
+
+T0 NODE Bil’ lN OF
+CORRESPONDING NODES
+
+US. Patent
+
+Aug. 27, 1996
+
+Sheet 1 of 11
+
+I'“____I
+S
+P
+L
+’ STE
+
+5,551,013
+
+4~PORT
+STACKS
+
+L
+
+-
+
+4-“ INPUT STACK (1128M)
+
+<~- DATA STACK (128M)
+
+LEFT
+
+RIGHT
+
+CONTROL
+
+CONTROL
+
+STORE
+
+SToRE
+
+128x16
+
+128x32
+
+_
+
+IIg I I
+
+I
+
+FBO’s
+
+FROM SIX:
+ADJACENT—>
+
+->FUNCT|ON
+
+EMULAT'ON:
+
+LOGIC ELEMENT
+
+BIT OUT
+
+PROCESSORS+
+
+MODULE_>
+
+~>MODULE
+
+BIT IN
+DATA FLOW CONTROLS
+BIT OUT
+EXTERNAL—>
+->EXTERNAL
+BIT ‘N
+NODE
+NODE NODE
+B'T OUT
+MEMORY" BIT OUT
+ADDRESS BIT IN T’MEMORY
+ADDRESS
+A
+ADDRESS
+REGISTER
+REGISTER
+BIT OUT
+I
+
+I NODE BIT OUT
+I FROM NODE o
+
+NODE BIT OUT
+FROM NODE 63
+TO NODE BIT IN OF
+CORRESPONDING NODES
+L '
+
+INTER-CONNECTION NETWORK
+
+US. Patent
+
+Aug. 27, 1996
+
+Sheet 2 of 11
+
+5,551,013
+
+LEFT CONTROL WORD
+
+(LOGIC OPERATION)
+NODE
+ADDRESS
+
+I6
+
+NAD
+
+PATH
+CONTROL
+
+I3
+
+LATCH
+CONTROL
+
+SOURCE
+CONTROL
+
+I4
+
+PC
+
+LC
+
+I3
+
+SRC
+
+MEMORY
+OPERATION
+
+I‘
+
+MOP=O
+
+FIG.
+
+RIGHT CONTROL WORD
+
+(LOGIC OPERATION)
+SOURCE
+CONTROL
+
+LOGIC
+FUNCTION
+
+I3
+SRC
+
+I8
+LFT
+
+READ
+READ
+READ
+ADDRESS A ADDRESS B ADDRESS C
+
+I7
+RAA
+FIG.2B
+
+I7
+RAB
+
+I7
+RAC
+
+US. Patent
+
+Aug. 27, 1996
+
+Sheet 3 of 11
+
+5,551,013
+
+LEFT CONTROL wORO
+
+(MEMORY OPERATION)
+NOOE
+ADDRESS
+
+PATH
+CONTROL
+
+MEMORY ADDRESS
+
+MEMORY
+OPERATION
+
+I6 I
+
+I3
+
+7
+
+‘II
+
+W
+
+PC
+
+MAD
+
+MOP=1
+
+7
+LINE ADDRESS 7
+STEP
+
+M
+u
+X
+
+ADDRESS TO
+RIGHT CONTROL
+STORE
+
+E!G.3A
+
+RIGHT CONTROL WORD
+
+(MEMORY OPERATION)
+MEMORY ELEMENT (32 BITS)
+32
+
+s
+E
+FUNCTION
+
+BLT OUT-T’ LATCH
+
+L
+
+MEMORY DATA
+
+1 C 32'
+
+REGISTER
+
+_
+
+E
+
+E
+
+M
+
+I
+
+32 Q1
+
+,
+
+MEMORY
+
+DATA OUT
+
+T
+O
+R
+I
+
+BIT ADDRESS
+
+\I——— WRITE OPERATION
+
+FIG.3B
+
+MAR“)
+
+US. Patent
+
+Aug. 27, 1996
+
+Sheet 4 0f 11
+
+5,551,013
+
+———|NPUT STACK (128M)
+
+‘ FDATA STACK (128x1)
+BOTH STACKS ARE READ BY
+THREE ADDRESSES AND WRITTEN
+
+STEP__E
+
+AT ONE ADDRESS FOR EACH STEP.
+
+21:1
+F-n AND F+n
+
+F-I ———*—>
+
+ARE FUNcTIoN
+
+H1
+
+' '
+
+BITS OUT FROM
+
+‘
+
+EP(C-n) AND F—2
+EP(C+n), wHERE H2
+0 Is THE CURRENTF_3
+EP NUMBER
+
+(MODULO 64)
+
+H?)
+
+I
+II
+
+SRC 6
+
+=
+
+v
+
+|
+
+8
+LOGIC FUNCTION
+
+i
+~
+
+I
+
+(3 BIT LFT IN
+
+1
+
+THE RIGHT
+
+I
+
+CONTROL WORD)
+
+I
+
+\
+
+~
+
+x
+
+_ A
+
+I
+
+TABLE LOOKUP LOGIC
+—
+
+- ._ —
+
+MULTIPLEXER
+
+TFUNCTION
+
+(SELECT 1 OF 8 BITS)
+
+| BIT OUT
+I
+
+I______L9G_'_C_E.L_E§A_E§T___I
+
+U.S. Patent
+
+m2z9ro.5w
+
+Aug. 27, 1996
+
+Sheet 8 of 11
+
+5,551,013
+
+UUUEJDDEHII‘
+EIDUEHIDUDL
+EIUUDEHIIEIEI“
+
+L
+
+2051 mEwonJiGsEm
+
+D
+
+QUD Q RU wdE
+
+US. Patent
+
+Aug. 27, 1996
+
+Sheet 9 of 11
+
+.
+
+5,551,013
+
+>OUTPUT
+
+R
+E
+0
+
+|NcREMENTER——> g —7L6—~
+T
+
+E——
+
+E
+
+IN
+
+R
+
+64 X 2
+
+I
+
+MEMORY
+
+CLOCK
+
+ARRAY
+‘—> ADDR
+
+WRITE 0L0<:K——~ wR
+OUT
+
+INVERTERS
+
+E|G.9A
+
+[2
+/
+
+CLOCK
+WRITE CLOCK
+
+[-1
+
+H
+n
+
+n
+
+US. Patent
+
+Aug. 27, 1996
+
+5,551,013
+
+Sheet 10 0f 11
+
+____.__>OUT 5
+——-——>OUT 4
+
+L_______
+
+FAQ?
+
+—-—>OUT 3
+
+X822 “J: REG C c a
+
+>OUT(0)
+
+F M352 7 X352% REG ((Q Q >OUT(1)
+
+(flag? fggz }_ REG <<< {C >0UT(2)
+'AND2 LX0R2 1'
+
+r 00
+
+O7 }_ REG
+
+-
+
+L
+
+H
+
+\\
+
+‘N
+
+>
+
+64 X 2
+
+r
+
+_
+
+ARRAY
+
+\
+
+- ADDR
+
+J
+XOR2
+
+‘
+
+__; MEMORY
+E
+
+08
+
+}, REG
+
+mv
+09
+
+REG
+
+WR
+OUT
+
+CLOCK
+
+L ‘NV
+WRITE CLOCK
+
+OB
+7
+
+WV
+
+OA
+
+\> OUT(6)
+> OUT(7)
+
+US. Patent
+
+Aug. 27, 1996
+
+PROCESSOR O
+
+P
+
+N
+
+Sheet 11 0f 11
+
+PROCESSOR 1
+
+PROCESSOR 2
+
+5,551,013
+
+PROCESSOR
+
+OUTP. OUTP OUTP
+N
+
+F.
+
+N
+
+N
+
+wA_
+
+mA.
+
+T.D
+FA NBC
+
+.lD
+FD NEC
+4
+m
+
+w
+m
+
+WA. T.D
+
+.ID
+UG A_
+N -_Im
+
+FIU
+
+NHC
+
+NKC1.1m
+
+g1
+
+E_o12345a789
+
+INPUT ._
+...._.
+v.
+
+INPUT. .:1_...
+
+INPUT ....v.1.
+
+INPUT ...1...
+
+FIG.11B
+
+WVZO1AUTPUT
+
+5,551,013
+1
+
+2
+
+MULTIPROCESSOR FOR HARDWARE
+EMULATION
+
+to check a VLSI chip design exhaustively by simulation due
+
+BACKGROUND OF THE INVENTION
+
+to the slowness of test execution and the di?iculty and cost
+of generating and running a complete suite of test cases.
+
+Increasing circuit densities of VLSI chips along with
+competitive pressures makes the prototyping and simulation
+approaches less desirable as the densities increase. Both
+
+In the brief span of less than two decades, fabrication
+
+techniques for “very large scale integration” (VLSI) chips
+have matured from a laboratory curiosity to routine manu
+
+facturing. As integrated circuit densities advance toward
+incredible numbers, chip production tools and methods
+strain to keep pace. To be useful, a VLSI chip must be
+
+precisely designed, thoroughly tested, and ?awlessly manu
+factured. Producing a piece of silicon that is the size of a
+
+approaches almost invariably require the iterative manufac
+turing of multiple prototype versions of a design to produce
+a fully functioning chip.
+Emulators are much better choice for design veri?cation
+than simulators, because an emulator can be used like a
+prototype and executes many times faster. An emulator uses
+
+the same input and output signals that would be used by a
+prototype, and may be substituted for a prototype in a real
+
+?ngernail and contains millions of working transistors with 15 system. This is not possible with a simulator, where the input
+
+millions of ?awless interconnections is a daunting task.
+Doing so on the very ?rst pass might seem impossible, but
+it is a realistic goal to which this invention is directed.
+
+In today’s competitive marketplace, companies must pro
+duce complex customized products quickly. The need to
+reduce time to market has increased the popularity of
+
+customized application speci?c integrated circuits (ASICs).
+Because it is an essential part of a new product, an ASIC
+
+chip must be developed quickly and designed right the ?rst
+time, or the product may fail in the marketplace for lack of
+timeliness. What is needed is a fast path from initial design
+to a veri?ed working ASIC chip. This invention can greatly
+shorten the design time for a new ASIC chip.
+
+The complexity and miniature size of ASICs place unique
+
+and output signals have to be synthesized and do not have
+the form of the real signals provided by an emulator or a
+
+prototype.
+SUMMARY OF THE INVENTION
+
+The subject invention helps to provide a fast path from
+initial design to a veri?ed working ASIC chip at an afford
+able cost. It allows the designer to verify a chip design in a
+
+working environment using “real world” system compo
+nents while the design is still “soft,” never having been
+committed to silicon, etc. It provides VLSI chip emulation
+
+with unprecedented capacity, inter-connectivity, ?exibility,
+e?iciency and speed. l/O pin limitations of current VLSI
+chip emulators are overcome by using a path-per-cycle
+
+demands on their development tools and processes. As a
+
+emulation technique coupled with unique interconnection
+
+result, mechanical and printed circuit board (PCB) designers
+
+facilities. The subject invention itself is embodied in VLSI
+technology and can emulate memory arrays and their soft
+ware contents along with very large, fast logic circuits
+embodied in a VLSI chip design.
+A basic building block of the subject invention is an
+emulation processor that emulates a large number, e. g., 128,
+of three-input logic gates. Each gate emulation can perform
+any of the 256 binary functions possible with 3-inputs and
+
+must work closely with ASIC designers to reduce the time
+to market. Although PCBs and ASICs may have a short
+useful lifespan, e.g., two years, ASICs often require two or
+more years to design, which is four to six times longer than 35
+most PCBs. Furthermore, large ASICs often exceed the
+
+memory and CPU capacity of PCB and other design tools.
+Simulating millions of gates of an ASIC logic design often
+exceed PCB simulation requirements. Finally, unlike PCB’s,
+fabricated ASICs prototypes are not easily tested, measured,
+or altered.
+
+stores the results in a data stack for subsequent use. Con
+
+ventional VLSI descriptions, such as a “50,000 gate array,”
+are usually understood to refer to 2-input NAND gates.
+
+To meet the demands imposed by ASIC designs, engi
+
+Analysis of various designs suggests that each three~input
+
+neers need high-performance, large-capacity, accurate tools.
+
+gate emulation with latched results of the subject invention
+
+Commonly called the “front-end process,” the design ore» 45 is comparable to four 2-input NAND gates. Therefore, each
+ation, synthesis, and simulation enables the designer to
+emulation processor can emulate a design of signi?cant
+develop a logical representation of their design. The “back
+complexity, i.e., comparable to ?ve hundred 2-input NAND
+end process” of physical layout and veri?cation assist . gates. Multiple, e.g., 64, emulation processors may be
+designers with the physical representation of their designs.
+packaged in a single emulation chip (called a module in this
+IC designers can choose from a variety of speci?c tools on
+document) and multiple, e.g., 65, emulation modules may be
+the market for both categories.
+mounted on an emulation board. Each board may emulate up
+to one~half a million three-input gates, or about two million
+
+It is axiomatic that a VLSI chip design must be veri?ed,
+i.e., tested exhaustively against a reliable statement of its
+
+2-input NAND gates. Of course, multiple emulation boards
+
+intended function, before it can be used. Without veri?ca
+
+may be combined in an emulation engine, so many millions
+
+tion, the probability of combining hundreds of thousands of 55 of logic gates may be emulated by an emulation engine of
+reasonable size.
+building blocks to obtain precisely the intended complex
+function is minuscule. Of course it is possible, given enough
+Most ASIC chips are designed with register-to-register
+time and money, to cycle through the process of manufac
+transfer logic where, during a single path clock cycle,
+turing prototypes of the chip and testing them in their
+signals propagate from register outputs through combinato
+intended environment until a working design is achieved.
+rial logic and arrive at register inputs where they may be
+Chip foundry turnaround times have been reduced dramati
+latched. The combinatorial logic consists of one or more
+cally in recent years, however the cost, in both time and
+
+money, of manufacturing a prototype is still large and is
+
+gates, where each gate has one or more inputs and produces
+one or more outputs. A logic path includes all of the gates in
+
+likely to remain so.
+
+the combinatorial logic through which signals pass to pro
+
+Software simulation of a VLSI chip design is an altema 65 duce a speci?c input to a register.
+tive to prototyping. However, it is slow, tedious, and quite
+Conventional emulators dedicate a processing element to
+
+limited in capability. It is di?icult, bordering on impossible,
+
+emulating each speci?c gate in the combinatorial logic (see
+
+5,551,013
+3
+
+4
+
+Reference, Quicktum, etc.). Because the invention prefer
+
+clusters. For each logical cluster, a control program consist~
+ing of a set of control words is constructed for a speci?c
+emulation processor. Individual emulation processor control
+
+ably uses a fast technology, one emulation processor may be
+
+used to emulate an entire logic path. During emulation, a
+sequencer (one in each emulation module) is incremented
+
+programs are loaded into the embedded control stores of the
+
+from zero to a maximum value, producing a common step
+
+emulation processors prior to emulation. During emulation,
+
+value sent to all emulation processors. An emulated path
+clock cycle begins when the sequencer is reset to zero, and
+
+the emulation processors execute control words from their
+
+arrays are addressed by the step value from the sequencer
+that is incremented after each emulation step. Each emula
+
+cessor executes its unique program to emulate its assigned
+logic cluster. It communicates with other emulation proces
+
+respective control programs in synchronism via step values
+ends when the maximum de?ned logic path length has been
+provided by a common sequencer in each emulation module.
+traversed. During the emulated path clock cycle, each emu
+During each step, an emulation processor executes a control
+lation processor emulates all of the logic for a speci?c logic 1O word that corresponds to a single three-input logic gate in
+path (path-per-cycle).
+the logic path between registers of the emulated design. A
+The preferred embodiment of an emulation processor
+complete sequence of steps corresponds to traversing all of
+contains two embedded memory arrays—a control store,
+the logic path in the combinatorial logic between register
+and a data stack, where each may have 128 entries. These
+outputs and a speci?c register input. Each emulation pro
+tion processor uses the step value to access a control word
+
+sor’s in the same emulation module via an inter-connection
+
+that de?nes an operation to be performed during that step.
+Thus, a single logic element in each emulation processor
+may be used repetitively to perform the logic functions of up
+to 128 three-input gates, or about ?ve hundred target system
+gates. Paths longer than 128 three-input gates are spread
+across multiple emulation processors. Emulation processor
+outputs may be latched within the emulation processor,
+
+network as required to combine the logic of the clusters in
+
+providing global and local register capabilities.
+
+the emulated design. Communication with the target system,
+emulation support facilities, and emulation processors not in
+
+the same emulation module is provided by input and output
+signals on emulation module pads dedicated to each emu
+lation processor.
+During emulation, the sequencer increments through a
+25
+
+The output produced by each emulation operation is
+stored within the emulation processor and is directly avail
+
+programmed number of steps and may repeat, until halted by
+the emulation support facilities. Each revolution of the
+sequencer corresponds to a path clock cycle of the emulated
+
+able to all of its successor operations. It is also available to
+all other emulation processors in the same emulation module
+through an inter-connection network. Additionally, an opera
+tion output may be latched as an emulation module output
+
+emulated path clock cycle into multiple, e.g., 128, steps
+
+and be made available to one or more other emulation
+processors in other emulation module(s) on the same emu~
+
+input logic gate of the emulated design.
+
+design where the register outputs and target system inputs
+are logically combined and latched as register inputs for the
+next path clock cycle. The sequencer effectively divides the
+where each step corresponds to the emulation of one three
+
+lation board. Further, an emulation operation output may be
+latched as an external output, becoming an input to other 35
+emulation boards, the target system or an emulation support
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+facility.
+VLSI chips often are used to access data in some form of
+a memory array that may be embedded within the chip or
+external to it. The emulation processor emulates both types
+of memory arrays, and intertwines this memory array emu
+
+lation ?exibly with the logic function emulation described
+above. A bit in each control word may indicate a memory
+
+operation, causing several bits, e.g., 32, in a (right) control
+word to emulate memory array data. Special addressing
+
+FIG. 1 is an overview of an emulation processor.
+
+FIGS. 2A and 2B describe the control words ?elds used
+
+for emulating logic.
+FIGS. 3A and 3B describe the control words ?elds used
+
+for emulating memory.
+FIG. 4 describes the logic element used for emulating
+
+logic.
+
+FIG. 5 describes the internal data ?ow of an emulation
+processor.
+in the right control words during memory operations.
+FIG. 6 is an overview of an emulation module.
+Right control words, e.g., 32 bits deep by 1 bit wide, used
+FIG. 7 is an overview of an emulation board.
+to emulate memory arrays can be ?exibly combined to
+50
+FIG. 8 is an overview of an emulation system.
+emulate single or multiple memory arrays with a very large
+FIGS. 9A and 9B are an overview of an example design.
+variety of depths and widths. Any right control word used to
+emulate a memory array can also be accessed multiple times
+FIG. 10 is a detailed block diagram of the example design.
+during an emulated path clock cycle to emulate a multi
+FIGS. 11A and 11B describe the assignments for the
+facilities are used to access the emulated memory array data
+
+ported memory array.
+55 example design.
+Logic function emulation operations and memory array
+
+emulation operations are ?exibly combined among the emu
+BRIEF DESCRIPTION OF TABLES
+lation processors within an emulation engine, which may
+have a very large emulation capacity. Each emulation pro
+(at end of speci?cation)
+cessor in the preferred embodiment has the potential to 60
+Table 1 illustrates examples of logic function table encod
+emulate up to 4,096 bits of memory array data (128x32). An
+rngs.
+emulation module has the potential to emulate up to one
+Table 2 describes allocation and scheduling for the
+quarter of a million bits of memory array data. An emulation
+example design.
+engine of moderate size can emulate several million hits of
+Table 3 describes latching external bits out for the
+memory.
+65 example design.
+Before emulation can start, an emulation compiler is used
+Table 4 describes loading memory address register bits for
+
+to partition a logic design to be emulated into logical
+
+the example design.
+
+5,551,013
+5
+
+6
+
+Table 5 describes the memory operation for the example
+
+CONTROL STORE
+Each control store in the preferred embodiment stores 128
+
+design.
+Table 6 describes the emulation programs for the example
+
+control words executed sequentially and repetitively under
+
+design.
+
+control of the common sequencer in the associated module.
+Each revolution of the sequencer causes the step value to
+advance from zero to a predetermined maximum value and
+
+DETAILED DESCRIPTION OF THE PREFERRED
+EMBODIMENTS
+
+corresponds to one design path clock cycle for the emulated
+design. A left control word and a right control word in the
+control store are simultaneously selected during each step of
+
+EMULATION PROCESSOR
+10 the sequencer. A multi-signal bus is referenced in these
+The emulation processor in FIG. 1, called a “processor” in
+?gures uses a notation where for example, PC(0-1) refer
+this document is a fundamental component in the emulation
+ences the ?rst and second signals of the PC bus, and LC(2)
+engine of the preferred embodiment. The processor’s pri
+references the third signal of the LC bus.
+mary function is to execute three-input logical function and
+A logic function emulation operation is de?ned by a left
+produce a function bit out during each step of the sequencer.
+and right control word pair when a memory operation bit in
+The inputs for each logic function can be selected from a
+the left control word is inactive (o?). A memory operation
+variety of sources, including bits stored from a previous
+is de?ned by a left control word when the memory operation
+operation, or from another one or more processors. The
+
+resulting function bit out may correspond to any one of: a
+
+logic gate output of the emulated design, a register output of
+the emulated design, a synthesized intermediate logic state,
+
+bit in it is active (on). For the memory operation, the right
+control store is not directly addressed by the step value, but
+instead is addressed by a combination of data from the left
+control word and a memory address register. Contents of the
+addressed right control word during a memory operation are
+interpreted as data in the emulated memory array. Accord—
+
+or a control bit generated for the emulation process. An
+alternative to the processors’ logic function is a memory
+operation where part of the control store is used to emulate
+ingly, any of the right control words may be addressed
+a memory array in the logic design being emulated. Addi 25 during any sequencer step, and only the left control words
+
+tional common operations performed by the processor dur
+ing a sequencer step include storing the function bit out for
+subsequent use by the processor, capturing and storing
+external (to the processor) data, receiving data from another
+processor, and latching data for use by another processor,
+external data, or the MAR.
+An emulation chip (called a module in this document)
+contains multiple, e.g., 64, processors. All processors within
+
+are sequentially addressed by the step signal from the
+module sequencer.
+FIGS. 2A and 2B and FIGS. 3A and 313 describe the
+control word ?elds used by the processor when it emulates
+a logic function or memory array operation respectively. It
+should be noted that the ?elds in the left and right control
+words are rede?ned with the exception of the node address
+and the path control bits which remain active when the
+memory operation bit (MOP) is active. The collective con—
+
+the module are identical and have the internal structure
+shown in FIG. 1. Details of the processor structure are 35 trol word ?elds are:
+
+presented in FIGS. 2 through 5. FIG. 1, a speci?ed processor
+includes all but the “sequencer” and the “inter-connection
+
+cessor to the inter~connection network that causes the asso
+
+networ ” (dotted boxes) which occur only once in a module.
+
+ciated 64'input multiplexer to select a node bit out from one
+
+The left and right control stores hold a unique program
+created by an emulation compiler for a speci?ed processor.
+The stacks hold data previously generated and are addressed
+by fields in a corresponding right control word to locate
+
+of sixty-four processors in the module. The selected node bit
+
+three binary bits for input to the logic element. The input
+stack holds data received via the node bit in (FIG. 5), and the
+
+data stack holds data previously generated by the processor 45
+(function bit out or memory bit out).
+During each step of the sequencer, an emulation processor
+emulates either a three input logic function, or a memory
+array access according to the emulation program. Selection
+
+Node address (NAD): Six bits presented from the pro
+
+out is received as a node bit in signal and is stored in the
+
+input stack and during logic operations may be stored in one
+or more of the latches in the processor.
+
+Path control (PC): Three bits that control the ?ow of data
+within the processor and primarily determines which data is
+to be presented as node bit out (see FIG. 5).
+Latch control (LC): (MOP=0) Four bits that indepen
+dently control the setting of four latches in the processor data
+
+?ow during logic operations only (see FIG. 5).
+Source control (SRC): (MOPIO) Six bits that select the
+
+of the logic or memory operation is dynamically determined
+
+three sources of data for input to the logic element for
+
+by a bit in each of the left control words. The data ?ow
+control interprets the current control word to route and latch
+data within the processor.
+The node bit out signal from a speci?ed processor is
+
+emulating a logic function (see FIG. 4).
+Memory operation (MOP): A single bit that determines
+whether a logic function emulation function or a memory
+
+array access operation is to be executed during the current
+
+presented to the inter-connection network (FIG. 1) where it 55 step. When the MOP bit is inactive, the right control store is
+is distributed to each of the sixty-four 64 input multiplexers.
+accessed by the step value. When the MOP bit is active, the
+The node address ?eld in the left control word allows a
+right control store is accessed by the logical “OR”ing of the
+speci?ed processor to select for its node bit in signal, the
+memory address ?eld in the left control word and the line
+node bit out signal from any of the 64 processors within the
+address from the memory address register (see FIG. 3).
+module. The node bit in is stored in the input stack on every
+Logic function table (LFT): (MOP=0) Eight bits that
+step. During any logic or memory operation, the node bit out
+de?ne the logic function to be emulated. The logic function
+signal of a speci?ed processor may be accessed by none,
+is emulated by forming an address from three data bits and
+one, or all of the processors within the module.
+extracting one of the eight bits.
+Data routing within each processor’s data ?ow and
+Read address A (RAA): (MOPw) Seven bits that address
+through the inter-connection network occurs independently 65 both stacks to select a data bit that may be used as address
+of and overlaps the execution of the logic emulation function
+bit 0 of the logic function emulation in the logic element (see
+in each processor.
+FIG. 4).
+
+5,551,013
+7
+
+8
+
+Read address B (RAB): (MOP=0) Seven bits that address
+
+latched function bit out values of the previous step. For
+
+both stacks to select a data bit that may be used as address
+
+example, a module with 64 processors can emulate a 129 bit
+
+bit 1 of the logic function emulation in the logic element (see
+
+input expanded logic function in one step.
+
+FIG. 4).
+Read address C (RAC): (MOP=O) Seven bits that address
+
+With the logic element, the contents of the control words
+in the left and right control store correlate to emulating low
+
+both stacks to select a data bit that may be used as address
+
+level logic gates of the programmed design. Normally, a
+good design limits the number of logic gates in a logic path
+to minimize path delay and increase performance. Our
+
+bit 2 of the logic function emulation in the logic element (see
+FIG. 4).
+Memory Address (MAD): (MOP=0) Seven bits that may
+be logically ORed with the line address from the memory
+address register to access a control word in the right control
+store during the emulation of a memory array access opera
+tron.
+
+STACKS
+Each processor in the module has two 128 by 1 bit 15
+multi-ported stacks for local data storage, where each stack
+has one write and three read addresses. The write address is
+derived from the step value and is used to store data into both
+stacks on every step. The three read addresses (RAA, RAB,
+and RAC) are used during a logic function emulation 20
+
+operation to selectively access data previously stored. The
+data read may be used by the logic element to build an
+address for accessing a single bit from the logic function
+(LED in the right control word.
+The data stack holds data generated internally by the 25
+speci?ed processor (function bit out or memory bit out). The
+input stack holds data acquired external to the processor, and
+
+selected by the processor data ?ow (see FIG. 5). Generally,
+
+analysis suggests that 128 control words are su?icient for
+
+emulating most designs. However, for a design that exceeds
+this limit, the expanded logic function can also be used to
+emulate a subset of low level logic gates in one step. The
+
+emulation compiler analyzes the low level logic gates of the
+design to be simulated and inserts expanded logic functions
+when appropriate.
+DATA FLOW
+The data ?ow in FIG. 5 shows the additional internal
+
+latches and multiplexers that complete the logic of a single
+processor. This data flow routes data within the processor
+and contains latches for holding data to be used external to
+the processor and module. Also shown in FIG. 5 is the
+
+corresponding 64-input multiplexer of the inter-connection
+network (FIG. 1) that selects data from another processor for
+the node bit in signal.
+The path control ?eld PC from the current left control
+word routes data within the data ?ow to select the data
+sources for node bit out and data to be written in the data
+
+stack. The latch control ?eld LC independently controls the
+latching of data in the four respective latches for later use.
+The module bit in and module bit out latches are used by
+
+this data comes from another processor, emulation support
+facilities, or the external target system.
+30 the processor to communicate with a speci?ed processor in
+LOGIC ELEMENT
+another module on the same emulation board (FIG. 7). These
+A logic function to be emulated by the logic element of
+two signals are connected to dedicated module pins and
+
+the processor is encoded as an eight bit logic function table.
+
+wired to speci?c matching pins on another module on the
+
+Three data bits are used to construct an index for the table,
+
+same emulation board. Data bits transferred on these pins is
+
+and the bit addressed represents the results, or output, of the 35 time multiplexed in that it can change from step to step and
+may correspond to several nodes in the design being emu
+can be encoded as ‘lll1l1l0’b. Only when all three address
+lated.
+bits are high does the accessed bit become inactive, i.e.,
+The external bit in and external bit out latches are used by
+NAND. Similarly, a three-input OR function can be encoded
+the processor to communicate with emulation support facili
+as ‘01 111 lll’b, where the accessed bit is inactive only when
+ties, the target system, or processors on other emulation
+all address bits are inactive. A simple inverter can be
+boards. These two signals are also connected to dedicated
+encoded as ‘lOlOlOlO’b where the bit accessed is the
+module pins and wired to connector pins on the emulation
+inverse of the least signi?cant address bit. With an eight bit
+board. Normally information on these pins changes at most
+logic function table, any of the 256 logic functions can be
+once during a revolution of the sequencer and corresponds
+speci?ed.
+45 to an input or output signal of the emulated design. When
+The logic element of the processor is shown in the dotted
+connected to emulation support facilities, the data bits may
+
+logic function. For example, a three-input NAND function
+
+box in FIG. 4. Three 4-input multiplexers each select data
+from one of four sources to become an address bit. The three
+
+address bits are combined as the select inputs to the 8-input
+
+multiplexer. The data input to this multiplexer is from the 8
+bit LFI‘ ?eld in the right control word. The bit selected from
+the LEI‘ ?eld is the result of the emulated function and
+presented as the function bit out signal.
+The six bits of the source control (SRC) ?elds in the
+control store are functionally divided into three 2-bit sub 55
+?elds where each is used by an address multiplexer.
+“Simple” logic functions are emulated when data from the
+input stack and/or the data stack is used for the logic
+function index. An “expanded” logic function can also be
+executed when adjacent processors are programmed to 60
+
+cooperate during a given step. For an expanded logic func
+
+change from step to step.
+An important feature of this data ?ow is the ability to
+execute a logic operation (saving the results) concurrently
+with passing module bit in data to the inter-connection
+network. This bypass routing feature augments the inter
+module board level wiring where speci?c processors are
+
+inter-connected. It provides non-blocking inter-processor
+communication in two steps when the processors are not in
+
+the same module and not directly connected via emulation
+
+board wiring.
+MEMORY ADDRESS REGISTER
+To augment emulated memory array operations, the emu
+lation module contains multiple, e.g., four, memory address
+registers. Each register is composed of three ?elds: a line
+address of 7 bits, a bit address of 5 bits, and a read/write
+
+tion step, the function bit out of one or more (up to three in
+
+operation bit. During a memory operation (FIGS. 3A and
+
+this embodiment) adjacent processors are used to form the
+
+3B), the line address is ORed with the memory address data
+(MAD) from the left control word to form an address that is
+applied to the right control store to access the embedded
+memory element. The bit address is used to select a single
+bit for the memory read or write operation.
+
+logic function index. In FIG. 4, these expanded inputs are
+designated as F-n and F+n, where n=1, 2, or 3. In the 65
+embodiment, the F—n inputs are from the function bit out of
+the identi?ed processors, and the F+n inputs are from
+
+5,551,013
+10
+Conceptually, the memory address register is independent
+of the processors in a module, however, physically, each
+memory address register is composed of the memory
+address bit latches (FIG. 5) in thirteen processors. Four
+independent memory address registers can be con?gured on
+a module with 64 processors, where each is associated with
+a quadrant of 16 processors. The emulation control programs
+
+in the associated processors cooperate to the build and alter
+the contents of the shared memory address register. The 12
+
+EMULATION BOARD
+At the next higher level of physical packaging, the emu
+lation board shown in FIG. 7 contains an array of 65
+identical emulation modules. These modules are intercon
+nected by their module I/O pins such that each module has
+
+a speci?c input and output signal pair to every other module
+on the emulation board. These signal pairs interconnect
+module/processor pairs such that processor X in module Y
+is connected to processor Y in module X, except where XIY.
+
+(3 from each quadrant) remaining (spare) memory address 10 The 65th emulation module is connected to the unused pair
+bit latches in each emulation module can be used for other
+
+purposes during a logic operation.
+EMULATION MODULE
+The emulation processor previously described is a fun
+
+damental component of the emulation engine. The emula
+tion module shown in FIG. 6 is the ?rst level of physical
+packaging and contains an array of 64 identical processors,
+
+(X=Y) of each of the other 64 emulation modules. Many
+alternative emulation board con?gurations are possible with
+more or fewer modules and fewer or more signal pairs
+
+between modules.
+External I/O pins from each module are connected to
+
+emulation board I/O connector pins for communicating with
+other cards, emulation support facilities, and the target
+environment. Spare module I/O’s (where X=Y above) can
+
+an inter-connection network, and a sequencer. The step value
+from the sequencer is provided to all of the processors in the
+also be used for additional these external signals. An emu
+module causing them to execute their emulation programs in 20 lation board with 64 modules can have 4160 input pins
+
+synchronism. During emulation, the sequencer repeatedly
+
+(4096 external+64 spare module) and 4160 output pins for
+
+increments from 0 to a maximum value. The maximum
+
+connecting to its environment and/or other cards.
+EMULATION ENGINE
+At the next higher level of physical packaging, several
+
+value (less than 128) depends on the maximum path length
+
+of the emulated design. When multiple modules are used to
+emulate a design, their sequencers step synchronously and 25 emulation boards of equal of different complexity can be
+contain the same value.
+interconnected to provide an emulation engine of signi?cant
+Within a module, each processor is considered a node.
+capacity. Such an engine may be con?gured to emulate a
+The 64 nodes are inter-connected through the non-blocking
+design of several million gates. A single emulation engine
+inter-connection network consisting of sixty-four 64-input
+may be programmed to emulate a single design or multiple
+multiplexers. Each multiplexer is associated with a proces 30 designs simultaneously. When emulating a single design,
+sor node. Each multiplexer receives a node address from its
+every sequencer in every module will contain the same value
+associated processor and returns a node bit in signal. Every
+and step synchronously. The sequencer stepping can also be
+multiplexer in the inter-connection network has as its input
+synchronized with clocks in the target system. When mul
+the node bit out signals from each of the 64 processors.
+tiple designs are emulated concurrently, only those sequenc
+Output of the multiplexer then becomes the node bit in to 35 ers operating for a speci?ed design need to be stepped
+
+that processor. Thus, each multiplexer selects for input to its
+
+synchronously.
+
+associated processor, the node bit out signal of any other
+processor in the module.
+The data bits transferred to the inter-connection network
+for a given processor can change from step to step and are
+
+several times under greatly varying test conditions. Design
+
+not dedicated to a speci?c net of an emulated design. The
+data from a processor to the inter-connection network on any
+
+speci?ed step may represent an emulated gate output, an
+emulated register or memory output, or inter-processor
+emulation control information. The node bit in value is 45
+stored in the input stack of a processor for subsequent use
+and effects a very high fan-in. A very high fan-out, or
+broadcast is accomplished when several processors select
+(as their node bit in) the node bit out of the same processor.
+Each processor is electrically connected to a set of four 50
+module pads for transferring data bits with devices other
+than the processors in the same module. Most module input
+and output pads are wired to other speci?c modules output
+and input pads on an emulation board (FIG. 7). A few
+module input and output pads are wired to emulation board 55
+connector pins. As with the inter-connection network, data
+bits on the module 110 pads can change from step to step.
+
+External input and output module pads are internally
+
+The design(s) may be “executed” on the emulation engine
+
+errors can be easily corrected by making changes to the
+emulation program control words or by re-compiling the
+
+modi?ed design. Because the emulation engine has high
+performance and runs at speeds compatible with the target
+system, the emulated design can be fully veri?ed.
+When a design has been fully developed, the emulation
+engine could become the permanent embodiment of the
+design. Additional support facilities would be required to
+load the emulation processors and control the emulation
+process.
+
+EMULATION SYSTEM
+An emulation system is composed of an emulation
+
+engine, the target system, and supporting facilities. Typically
+the supporting facilities include a control console, an emu
+
+lation control processor (e. g., personal computer), emulation
+monitoring and data capturing facilities.
+Selected emulation board connector pins on the emulation
+
+board(s) comprising the emulation engine are connected
+through signal interfacing circuits and connectors on a
+one-for~one basis to the signal pins of the target system.
+Thus, each input or output signal of the target system is
+
+connected to the external bit in and external bit out signals
+of the associated processor. These pads are normally used to
+communicate with other emulation boards or other facilities
+in the emulation system. Processors are thus assigned to
+speci?c emulation support facilities or I/O signals of the
+target system. Data on external I/O pads can change from
+step to step. However, when attached to the target system, it 65
+normally changes at most once during a revolution of the
+
+into a sequence of control words (CWs) that can be loaded
+into the control stores of the emulation processors in an
+
+sequencer (design clock cycle).
+
+emulation engine. The compiler reads data ?les describing
+
+connected to a speci?ed emulation processor output or input
+
+signal. Similarly, emulation processors may be connected to
+the monitoring and data capturing facilities.
+EMULATION COMPILER
+An emulation compiler translates a user’s logic design
+
+5,551,013
+11
+
+12
+
+the user’s design and creates a set of emulation program ?les
+to control the emulation processors during emulation.
+
+number of program steps. For an optimum solution, a gate
+
+The compiler processes three input ?les that describe the
+users design in terms of cells and their inter-connections,
+
+EMULATION EXAMPLE
+
+should be emulated by every processor during every step.
+
+A hypothetical example is presented to demonstrate the
+
+where each cell is either a logic gate, a register, or a memory
+array:
+
+processes of emulation compilation and the execution of
+emulation programs in the emulation engine. FIGS. 9A and
+9B present an overview of the example where a six bit
+register provides an address to a memory array (64 words by
+2 bits). Two bits are read from the memory, inverted, and
+written back to the same address on every design cycle. The
+contents of the register are also incremented on every design
+
+Design ?le: This ?le describes the internal functions of the
+user’s design. It contains multiple cell statements where
+each statement identi?es a speci?c cell, its logical or
+memory function, the names of its input signal(s), and the
+names of its output signal(s).
+Control ?le: This ?le describes how the users design
+connects to its external (target) environment. It contains
+multiple I/O statements where each statement identi?es a
+
+cycle. FIG. 10 describes the example in detail, i.e., at the
+gate level. Note that hexadecimal values are used in this
+example. FIGS. 11A and 11B describe the emulation pro
+
+speci?c physical I/O pin, the name of the signal attached to
+that pin, the direction of data transfer, and its connection(s)
+
+cessor assignments. Table 1 illustrates the logic function
+table encodings for a variety of logic functions. All values in
+
+to the target system.
+
+Assignment ?le: An optional ?le that describes how the
+cells in the user’s design are assigned to emulation proces
+sors. Statements in this ?le identify: the number of proces
+
+the tables are in hexadecimal notation where for example, a
+hex 3B indicates a binary value of 00111011.
+20
+
+sors to be used, cells that can be moved from one processor
+
+to another, the cost of moving such a move, the maximum
+
+Tables 2 through 5 present intermediate compiler data that
+re?ects the results of sizing, assignment and scheduling. For
+this simple example, no path breaking is required. Table 6
+
+logic path length, and the names of the time phases. Optional
+presents results of the compiler and the emulation programs
+statements identify: system input or output signals and their
+starting or ending program steps and the associated proces 25 for each of the fourteen emulation processors.
+sor number. When this ?le is not provided by the user, the
+
+compiler creates one during the assignment phase.
+
+During the sizing and assignment phases, the compiler
+makes the following assignments:
+
+Processors 00 through 05 are assigned to the six Out
+After processing the input ?les, the compiler proceeds
+signals.
+through four phases to prepare the emulation programs:
+Processors 08 and 09 are assigned to emulate the 64 bit
+Sizing: If the number of system input or output signals is 30
+memory array.
+greater than the processor number in the control ?le, the
+Processors 0A through 0F are assigned to address the
+compiler will increase that number to allow each processor
+to handle one input and/or output system signal.
+memory arrays.
+Assignment: For all cells in the design, one or more
+From the resulting emulation programs, it can be seen that
+processor(s) is assigned to one or more cell(s). The assign 35 processor 04 emulates the incrementer, passing data to the
+ment goals are:
+
+respective processors used for the register output.
+
+Group cells with the same input and output signals within
+the same processor. Any signal passing from a cell in
+
+TABLE 1
+
+one processor to a cell in a different processor requires
+
+Examples of Logic Function Table Eucodings
+
+an additional step to transfer the signal.
+40
+Logic
+Assign an approximately equal number of cells to every
+processor to balance the emulation work load.
+
+Function
+
+Path breaking: A path is de?ned in the compiler to begin
+AND3
+AND2
+at a system input signal or latching device (register or
+memory array), pass through zero or more logic gates, and 45 XOR2
+INV
+end at a system output signal or latching device. A delay
+MUX
+value is assigned to link in the path between interconnect
+ONE
+ZERO
+gates:
+1 for links between gates assigned to the same processor.
+2 for links between gates assigned to di?’erent processors
+
+Binary
+Hex
+Encoding Encoding
+00000001
+
+01
+
+00110011
+
+33
+
+00111100
+
+3C
+
+11110000
+00001001
+11111111
+00000000
+
+F0
+0B
+FF
+00
+
+assignment ?le. The criterion for determining the path
+breakpoint is dependent on minimizing the emulation 60
+
+processing time.
+Scheduling: During this phase, program ?les for each
+processor are created that specify what each processor is to
+do on each step. All processors have the same number of
+program steps and if no work is scheduled for a given step, 65
+
+the processor will be idle. The goal of this scheduling phase
+is to balance the workload by minimizing the maximum
+
+First and second inputs ignored
+Third input is selector
+
+TABLE 2
+
+in the same module.
+
+4 for links between gates assigned to processors in
+different modules.
+The path length is calculated to be the sum of delay values 55
+for a given path. When the path length is greater than
+the value speci?ed in the assignment ?le, it is divided
+by adding a register and adding a new time phase to the
+
+Third input ignored
+
+Allocation and Scheduling
+Gate
+
+Id
+
+Function
+
+FTB
+
+Proc
+
+Step
+
+00
+01
+02
+03
+04
+05
+06
+07
+08
+
+AND2
+AND2
+AND2
+AND2
+XOR2
+XOR2
+XOR2
+XOR2
+XOR2
+
+03
+03
+03
+03
+3C
+3C
+3C
+3C
+3C
+
+04
+04
+04
+04
+04
+04
+04
+04
+04
+
+00
+01
+02
+03
+04
+05
+06
+07
+08
+
+09
+
+1Nv_
+
+F0
+
+04
+
+09
+
+0A
+0B
+
+INV
+INV
+
+F0
+F0
+
+08
+09
+
+0B
+0B
+
+5,551,013
+13
+
+14
+
+TABLE 3
+
+Having thus described our invention, what we claim as
+new and desire to secure by Letters Patent is:
+
+1. A software-driven multiprocessor emulation system,
+
+Latching External Bit Out
+
+comprising
+
+Proc
+
+Step
+
+Data Source
+
+Signal
+
+00
+Ol
+02
+O3
+O4
+05
+
+04
+05
+06
+07
+08
+09
+
+Processor 04 PEG
+Processor 04 FBO
+Processor 04 FBO
+Processor 04 F130
+Processor 04 FBO
+Processor 04 F130
+
+Out(O)
+Out(l)
+Out(Z)
+Out(3)
+Out(4)
+Out(5)
+
+5
+
+a plurality of emulation processors, each emulation pro
+cessor containing an execution unit for processing
+
+multiple types of logic gate functions, each emulation
+processor rapidly switching from one logic gate func
+tion to a next logic gate function in a switched-emu
+
+lation sequence of different gate functions, and the
+switched~emulation sequence of each of the plurality of
+
+10
+
+processors emulating a subset of gates in a hardware
+
+arrangement in which logic gates are of any type that
+the emulation processors functionally represent for a
+
+TABLE 4
+Load Memory Address Register bits
+
+15
+
+sequence of clock cycles,
+
+a plurality of multiplexors having outputs respectively
+
+Pros
+
+Step
+
+Data Source
+
+connected to the emulation processors and having
+
+03
+
+00
+
+Logic 0 Constant
+
+03
+OA
+QB
+0C
+0D
+0E
+0F
+
+0B
+04
+05
+06
+07
+08
+09
+
+Logic 1 Constant
+Processor 04 PRO
+Processor 04 FBO
+Processor 04 PEG
+Processor 04 FBO
+Processor 04 F130
+Processor 04 PEG
+
+emulation processors, and bus means connected to the
+multiplexers to enable an output from any emulation
+processor to be transferred to an input of any other of
+
+inputs respectively connected to each of the other
+20
+
+the emulation processors,
+an embedded control store in each of the emulation
+
+processors to store software logic-representing signals
+for controlling operations of the emulation processor,
+
+25
+
+an embedded data store in each of the emulation proces
+sors to receive data generated by the same emulation
+
+TABLE 5
+
+processor under control of software signals stored in
+
+Memory Operation
+Proc
+
+MAD
+
+Proc
+
+Step
+
+RM
+
+08
+
+10
+
+O9
+
+10
+
+08
+08
+09
+09
+
+0A
+0C
+CA
+0C
+
+Read
+Write
+Read
+Write
+
+30
+
+the embedded control store in the same emulation
+processor, and
+bus controls to transmit data on the bus means from any
+
+emulation processor through a connected multiplexor
+under control of software signals stored in the embed
+ded control store to control computational emulation of
+
+the hardware arrangement by operation of the plurality
+of emulation processors under software control,
+TABLE 6
+Emulation Programs for the Example
+Proc
+
+Step
+
+NAD
+
+PC
+
+LC
+
+SRC
+
+MOP
+
+Fl‘B
+
+RAA
+
+RAB RAC
+
+00
+01
+02
+03
+03
+03
+04
+04
+04
+04
+04
+04
+04
+04
+O4
+04
+O5
+08
+08
+08
+09
+09
+09
+0A
+0B
+0C
+0D
+0E
+0F
+
+O4
+05
+06
+00
+07
+0B
+00
+O1
+O2
+O3
+O4
+05
+06
+O7
+08
+O9
+O9
+0A
+0B
+0C
+0A
+0B
+0C
+04
+05
+06
+07
+08
+09
+
+04
+04
+04
+00
+04
+00
+00
+00
+00
+00
+00
+O0
+O0
+O0
+00
+00
+04
+00
+00
+00
+00
+00
+00
+04
+04
+O4
+O4
+04
+04
+
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+0
+O
+O
+O
+0
+0
+3
+3
+3
+3
+3
+3
+
+4
+4
+4
+2
+4
+2
+O
+0
+0
+O
+0
+O
+O
+0
+4
+0
+4
+2
+O
+2
+2
+0
+2
+2
+2
+2
+2
+2
+2
+
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+222
+000
+222
+00O
+OOO
+222
+O00
+222
+222
+222
+222
+222
+222
+
+O
+0
+O
+l
+O
+1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+l
+0
+l
+l
+0
+l
+0
+0
+0
+0
+0
+' 0
+
+00
+0O
+00
+00
+00
+FF
+O3
+O3
+O3
+03
+3C
+3C
+3C
+3C
+3C
+F0
+0O
+00
+F0
+00
+00
+F0
+00
+O0
+O0
+O0
+O0
+00
+00
+
+O0
+0O
+0O
+00
+O0
+O0
+09
+O0
+01
+O2
+03
+02
+01
+00
+08
+09
+00
+00
+0A
+0O
+O0
+0A
+00
+00
+00
+00
+00
+O0
+O0
+
+00
+00
+00
+0O
+00
+O0
+O8
+07
+O6
+05
+O4
+05
+06
+O7
+09
+O0
+O0
+O0
+00
+00
+O0
+00
+0O
+00
+O0
+0O
+O0
+0O
+00
+
+0O
+00
+00
+0O
+00
+00
+00
+00
+00
+00
+00
+00
+O0
+00
+0O
+00
+O0
+O0
+00
+00
+00
+O0
+00
+00
+00
+00
+00
+00
+00
+
+5,551,013
+15
+
+16
+
+2. A software-driven multiprocessor emulation system as
+
+an embedded data store in each of the emulation proces
+sors to receive data generated by the same emulation
+
+de?ned in claim 1, further comprising
+
+processor under control of software signals stored in
+
+a table-lookup unit included in the execution unit of each
+
+emulation processor for computing operations of any of
+
+multiple types of logic gate functions.
+
+5
+
+bus controls to transmit data on the bus means from any
+
+3. A software-driven multiprocessor emulation system as
+
+emulation processor through a connected multiplexor
+under control of software signals stored in the embed
+ded control store to control computational emulation of
+
+de?ned in claim 1, further comprising
+a sequencer connected to the plurality of emulation pro
+
+cessors and providing output cycling signals to the
+emulation processors to synchronize the operations of
+
+the hardware arrangement by operation of the plurality
+
+the emulation processors.
+
+4. A software-driven multiprocessor emulation system as
+de?ned in claim 3, further comprising
+a single module unit containing the plurality of emulation 15
+processors, the bus means, the bus controls and the
+sequencer.
+5. A software-driven multiprocessor emulation system as
+
+of emulation processors under software control,
+a sequencer connected to the plurality of emulation pro
+
+cessors and providing output cycling signals to the
+emulation processors to synchronize the operations of
+the emulation processors,
+a plurality of module units,
+each emulation processor on each module having an
+external input and an external output,
+
+de?ned in claim 4, further comprising
+a plurality of module units, each module unit being
+
+intra-module bus means for connecting the external input
+
+constructed as de?ned in claim 4,
+
+and the external output of each emulation processor on
+each module to the external outputs and external inputs
+
+each emulation processor on each module having one or
+more external inputs and one or more external outputs,
+
+of emulation processors of a different module to obtain
+an intra-module bus connection from each module to
+
+intra-module bus means for connecting the external input
+and the external output of each emulation processor on 25
+
+each module to the external output and external input of
+a emulation processor on a different module to obtain
+
+an intra-module bus connection from each module to
+
+each other module in the emulation system, and
+means for synchronizing the sequencers on all of the 30
+
+modules for a cycle of execution by the multiprocessor
+emulation system.
+6. A software-driven multiprocessor emulation system,
+
+each other module in the emulation system,
+means for synchronizing the sequencers on all of the
+
+modules for a cycle of execution by the multiprocessor
+emulation system,
+logic software stored in the system, the logic software
+previously compiled to contain logic software clusters
+representing subsets of logic functions for being emu
+
+lated by the multiprocessor emulation system,
+
+comprising
+a plurality of emulation processors, each emulation pro
+cessor containing an execution unit for processing
+
+the embedded control store in the same emulation
+processor, and
+
+35
+
+multiple types of logic gate functions, each emulation
+processor rapidly switching from one logic gate func
+tion to a next logic gate function in a switched-emu
+
+lation sequence of different gate functions, and the
+switched-emulation sequence of each of the plurality of
+processors emulating a subset of gates in a hardware
+arrangement in which logic gates are of any type that
+the emulation processors functionally represent for a 45
+sequence of clock cycles,
+
+a plurality of multiplexors having outputs respectively
+connected to the emulation processors and having
+inputs respectively connected to each of the other
+emulation processors, and bus means connected to the 50
+
+multiplexers to enable an output from any emulation
+processor to be transferred to inputs of the other
+emulation processors,
+an embedded control store in each of the emulation
+
+processors to store software logic-representing signals 55
+for controlling operations of the emulation processor,
+
+loading means for loading different software clusters of
+the logic software into the embedded control stores of
+different emulation processors prior to an execution
+
+cycle by all of the emulation processors,
+initiating means for initiating the sequencer for an execu
+tion sequence for all of the emulation processors after
+software clusters are loaded into the emulation proces
+sors, and
+
+the loading means and the initiating means alternately and
+repetitively operating until all software clusters of the
+logic have been processed to complete an emulation
+
+operation.
+7. A software-driven multiprocessor emulation system as
+
+de?ned in claim 1, further comprising
+special control means associated with the embedded con
+trol store and the embedded data store associated with
+each of the emulation processors to enable the embed
+ded control store to operate with the embedded data
+store to emulate all or part of a memory array within a
+
+target logic entity being emulated by the multiprocessor
+emulation system.
+*
+
+*
+
+*
+
+*
+
+*
+
+

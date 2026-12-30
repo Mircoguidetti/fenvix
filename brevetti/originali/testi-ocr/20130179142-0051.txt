@@ -1,0 +1,140 @@
+US 2013/0179142 Al
+
+[0196] At-DCP similar to or the same as the state informa-
+tion of DUV or at least one design object in the DUV can be
+used to enable a simulation for the DUV or the at least one
+design object in the DUV to start at the specific simulation
+time ‘Ta other than the simulation time 0. When the t-DCP is
+used, an entire simulation time for the DUV can be divided
+into a plurality of time slices in each of which simulation is
+independently executed, so that a time parallel stmulation can
+be carried out.
+
+[0197] When simulation using HDL simulators is event-
+driven, it is important to ensure that there is no event loss even
+if a simulation for DUV or at least one design object in the
+DUV is restarted at the specific simulation time Ta other than
+the simulation time 0 using a t-DCP like the state information
+of the DUV or the at least one design object. It is also impor-
+tant than the simulation is executed from the simulation time
+0 to the specific simulation time Ta and then continued after
+being restarted at the specific simulation time Ta. It is also
+important that a simulation result obtained after the specific
+simulation time Ta is constant.
+
+[0198] To ensure the restart of simulation at the specific
+simulation time Ta, instead of saving the state information of
+a previous simulation only at the specific simulation time Ta,
+the state information of the previous simulation for a prede-
+termined time section “d” including the specific simulation
+time Ta is saved and the restart of the simulation begins with
+the predetermined time section “d” using the state informa-
+tion corresponding to the predetermined time section “d”.
+Here, the predetermined time section “d” is a maximum time
+interval at which an event is triggered by another event. The
+predetermined time section “d” varies with a model under
+simulation and may be input by a user. Alternatively, the
+predetermined time section “d’” may be automatically calcu-
+lated. For instance, when the specific simulation time Ta is a
+time point corresponding to the 10,000,000th nanosecond,
+saving the state information is carried out not just at the
+specific simulation time Ta, but during a time section, for
+example, an increment of 10 nanoseconds, from the 9,999,
+999th nanosecond to the 10,000,000th nanosecond. At this
+time, the predetermined time section “d” is 10 nanoseconds.
+Thereafter, when the simulation is restarted, it is executed
+from the 9,999,999th nanosecond to the 10,000,000th nano-
+second using the state information.
+
+[0199] When atleast one local simulation is event-driven in
+a distributed-processing-based parallel simulation, restarting
+the simulation without event loss is essential to correct a
+rollback. When the above-described method is used, a roll-
+back can be correctly performed.
+
+[0200] When distributed parallel simulation for DUV or at
+least two design objects ina DUV is carried out using at least
+two simulators, communication and synchronization is
+needed for the correct transmission of signal values or trans-
+action values between simulators respectively allocated the
+design objects. The s-DCP is necessary to minimize the com-
+munication and synchronization between the simulators. The
+s-DCP is defined as the dynamic information of an equivalent
+model of DUV or TB at different abstraction levels, the
+dynamic information of at least one design object in the
+equivalent model at different abstraction levels, the dynamic
+information of DUV or TB, the dynamic information of at
+least one design object in DUV or TB, a model of DUV and
+TB at a high abstraction level, and/or a model of entire DUV
+and TB optimized for fast simulation. An example can include
+using a two-state simulation option or radiant technology in
+
+Jul. 11, 2013
+
+VCS or a combination thereof or using a similar method in
+NC-sim or ModelSim for fast simulation.
+
+[0201] The s-DCP is simulated together with a specific
+local design object by a local simulator in distributed parallel
+simulation and is used to obtain the expected input and
+expected output of a local simulation S_1(4) for the specific
+local design object. When the actual output of the specific
+local design object, which is obtained by applying the
+expected input to the specitic local design object and actually
+executing the local simulation S_I(4), is the same as the
+expected output, the local simulation S_I(k) can proceed fur-
+ther without synchronization and communication with other
+local simulations executed by other local simulators for other
+local design objects in the model. Here, the terms “expected
+input and expected output for a local simulation” can corre-
+spond to an expected input and an expected output, which are
+estimated before or during an actual execution of the local
+simulation. The estimating the expected input and output
+before or during the actual execution includes estimating
+them before the actual simulation starts, dynamically estimat-
+ing the expected input before or at a specific simulation time
+when an actual input is applied during the actual execution
+and dynamically estimating the expected output before or at
+another specific simulation time when an actual output is
+output, or estimating them using a combined method thereof.
+Accordingly, the s-DCP may be the whole model for DUV
+and TB at a high abstraction level, the whole model for DUV
+and TB optimized for fast simulation, the input/output infor-
+mation of at least one design object collected from a previous
+simulation, or a combination thereof.
+
+[0202] To provide the s-DCP used for the expected input
+and expected output of a local design object in a local simu-
+lation and to control the execution of the simulation such as
+run with expected input and output, run with actual input and
+output, rollback, etc, described below, an extra code can be
+added to a design code or a simulation environment. The
+design code can be written in HDL, SystemC, C/C++, SDL,
+HVL, or any combination thereof. The simulation environ-
+ment can include simulation compiling, elaboration, or simu-
+lation script. The extra code may be written in HDL, such as
+Verilog, System Verilog, or VHDL, so that it is included in a
+model written in HDL; it may be written in C/C++/SystemC
+so that it is interfaced with a model in HDL using PLI/VPI/
+FLI. The extra code may alternatively be written in the com-
+bination of HDL and C/C++/SystemC so that it is included in
+and interfaced with the model in HDL using PLI/VPI/FLI.
+The extra code is normally added to TB of a model, i-e., the
+outside of DUV and written in C/C++. However, when nec-
+essary, the extra code may be partially added to DUV. The
+addition of the extra code may be automatically carried out by
+reading at least one design source file dictating a model or a
+simulation environment file using verification software in
+some embodiments of the inventive concept.
+
+[0203] The extra code instructs that an expected input be
+applied to a local design object under a local simulation, an
+expected output be compared with an actual output of the
+local design object obtained from an actual simulation of the
+local design object, and that a subsequent expected input be
+applied when the expected output is the same as the actual
+output. The extra code has a similar function to TB having a
+function that includes applying an input and checking
+whether an output is produced as expected, so that the extra
+code is automatically generated.
+

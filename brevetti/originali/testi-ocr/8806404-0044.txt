@@ -1,0 +1,156 @@
+US 8,806,404 B2
+
+15
+
+cycle during the operation of the IC (“runtime”). Reconfig-
+urable ICs are configurable ICs which have circuits that can
+be reconfigured during runtime. A reconfigurable IC typically
+includes reconfigurable logic circuits and/or reconfigurable
+interconnect circuits. The reconfigurable logic and/or inter-
+connect circuits are configurable logic and/or interconnect
+circuits that can cyclically “reconfigure” during runtime
+rather than being configured once (e.g., at the beginning of
+each runtime) and then maintaining the same configuration
+for the entire runtime. A reconfigurable logic or interconnect
+circuit reconfigures when it bases its operation on a different
+set of configuration data from the set of configuration data on
+which it previously based its operation.
+
+In some embodiments, the reconfigurable circuits recon-
+figure a set number of times in each user cycle. For example,
+some embodiments provide four sets of configuration data
+sequentially to each configurable circuit. The four sets of
+configuration data are provided over four sub-cycles, with the
+four sub-cycles taking the same time as one user design clock
+cycle. Once all four sets of configuration data have been
+supplied, the configuration “loops back” from the last con-
+figuration data set back to the first configuration data set by
+once again receiving the first set of configuration data. Such a
+sequential reconfiguration scheme is referred to as a four
+“loopered” scheme. Other embodiments, however, might be
+implemented with six or eight loopered sub-cycle reconfig-
+urable circuits. In a six or eight loopered reconfigurable cir-
+cuit, a reconfigurable circuit receives six or eight configura-
+tion data sets in one user design clock cycle, and then loops
+back to the first configuration data set. Still other embodi-
+ments might use some other loopered number than four, six,
+or eight. Furthermore, some embodiments might use different
+loopered numbers in different parts of the same IC.
+
+FIG. 6 conceptually illustrates an example of a sub-cycle
+reconfigurable IC (i.e., an IC that is reconfigurable on a sub-
+cycle basis). In this example, the sub-cycle reconfigurable IC
+implements a non-configurable IC design 605 that operates at
+a clock speed of X MHz. The operations performed by the
+components in the IC design 605 can be partitioned into four
+sets of operations 620-635, with each set of operations being
+performed at a clock speed of X MHz.
+
+FIG. 6 then illustrates that these four sets of operations
+620-635 can be performed by one sub-cycle reconfigurable
+IC 610 that operates at 4X MHz. In some embodiments, four
+cycles of the 4X MHz clock correspond to four sub-cycles
+within a cycle of the X MHz clock. Accordingly, this figure
+illustrates the reconfigurable IC 610 reconfiguring four times
+during four cycles of the 4X MHz clock (i.e., during four
+sub-cycles of the X MHz clock). During each of these recon-
+figurations (i.e., during each sub-cycle), the reconfigurable IC
+610 performs one of the identified four sets of operations. In
+other words, the faster operational speed of the reconfigurable
+IC 610 allows this IC to reconfigure four times during each
+cycle of the X MHz clock, in order to perform the four sets of
+operations sequentially at a 4X MHz rate instead of perform-
+ing the four sets of operations in parallel at an X MHz rate.
+The sets of operations in the illustrated figure are performed
+sequentially with respect to the other sets of operations, how-
+ever, in some embodiments, within each set of operations; at
+least some operations will be performed in parallel.
+
+While the above described reconfigurable circuits recon-
+figure in sub-cycles of a user design clock cycle, one of
+ordinary skill in the art will understand that in some embodi-
+ments, the reconfiguration cycles are not part of a larger user
+design clock cycle. Accordingly, any features described
+herein as using sub-cycles can also be implemented in some
+embodiments with reconfiguration cycles that are not sub-
+
+we
+oa
+
+35
+
+16
+
+cycles of a longer user design clock cycle. In some such
+embodiments, multiple reconfigurations of the reconfig-
+urable circuits are performed cyclically based on a reconfigu-
+ration clock cycle. In some such embodiments, some recon-
+figurable circuits reconfigure sequentially through a sequence
+of configurations over the course of multiple reconfiguration
+cycles, then repeat the sequence of configurations multiple
+times.
+
+B. Select Drivers
+
+The ICs of different embodiments implement the recon-
+figuration process in different ways. FIG. 7 illustrates an
+example of a group of circuits 700 including a reconfigurable
+logic circuit (LUT 740) and the configuration circuitry for the
+configurable logic circuit 740. As shown, the configuration
+circuits are implemented as a set of 4 to 1 multiplexers. The
+group of circuits 700 includes 16 configuration cells 705, a set
+of four select lines 710 that feed into the selects of four
+multiplexers 735, anda set oftwo input lines 715 for LUT 740
+with one output line 720.
+
+FIG. 7 shows one possible set of circuits for providing
+configuration data to a reconfigurable circuit 740. The recon-
+figurable circuit in this figure is shown as a LUT; however,
+any reconfigurable circuit can receive configuration data from
+such a circuit arrangement or other circuit arrangements.
+
+The configuration cells 705 each store one bit of contigu-
+ration data. In some embodiments, the select lines 710 receive
+a selection of a new active input for the multiplexers 735 in
+each sub-cycle. Based on the select lines 710, the multiplex-
+ers 735 selectively connect the 16 configuration cells to the
+configurable LUT 740. That is, the multiplexers 735 sequen-
+tially provide four sets of configuration data to the LUT 740,
+one set of four bits per sub-cycle. LUT 740 provides the value
+of one of the four configuration bits supplied in a given
+sub-cycle as output through output line 720. The input lines
+715 provide the input data for the LUT 740. The input data on
+lines 715 determine which of the supplied configuration val-
+ues will be supplied as the output.
+
+In FIG. 7, the configurable logic circuit 700 is operated on
+a four sub-cycle basis. In each of four sub-cycles, the config-
+urable logic circuit 700 is configured according to the bits
+stored in a different set of configuration cells 705. The illus-
+trated embodiment uses “one-hot” multiplexers for selecting
+which set of configuration cells 705 supply configuration data
+in a given sub-cycle. That is, in each sub-cycle, one of the
+select lines 710 is “hot” (active) while the other three of the
+select lines 710 are “cold” (inactive). The active select line
+710 may also be referred to as “on’’, “powered”, or “driven”.
+Each multiplexer 735 provides as its output, the configuration
+data from the configuration cell corresponding to the active
+select line. Together, the four multiplexers 735 present LUT
+740 with four configuration bits in each sub-cycle. For
+example, when the first select line 710 is active, each multi-
+plexer 735 passes the value of the top configuration cell 705 of
+that multiplexer 735 to LUT 740. When the second select line
+710 is active, each multiplexer passes the value of the second-
+from-the-top configuration cell 705 of that multiplexer 735 to
+LUT 740, and so on. The positions of the configuration cells
+relative to the order of the select lines in this example are
+provided only as examples. The ICs of some embodiments
+may provide configuration cells in different orders.
+
+FIG. 8 conceptually illustrates circuits for driving select
+lines 710 of multiplexers 735 for supplying configurable cir-
+cuit data. A one-hot multiplexer with four select lines can be
+driven by a select driver that switches the appropriate line to
+“hot” for each of four sub-cycles. The figure shows sub-cycle
+clock 810, sub-cycle counter 820, select driver 830, and logic
+table 840. The sub-cycle clock 810 provides a sub-cycle clock

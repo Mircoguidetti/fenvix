@@ -1,0 +1,163 @@
+US 7,480,610 B2
+
+9
+
+A region fed by nets which transition on both positive and
+negative edges of a clock signal must itself transition on both
+edges of the clock signal. For example, in the circuit shown in
+FIG. 4, the region “3”, fed by a positively transitioning region
+(“1”) and a negatively transitioning region (“2”), must itself
+transition on both edges of the clock signal. However, it is
+only really necessary to evaluate region “3” on both edges
+because it is sampled on both edges. Region “4” presents a
+different situation. Region “4” is driven by region “3”, which
+transitions on both clock edges. As region “4” only obtains
+the value from region “3” on a positive clock edge however,
+region “4” need only be evaluated on the negative edge of the
+clock signal, as evaluation on the negative edge will capture
+changes both from the negative edge as well as the previous
+positive edge.
+
+An algorithm for creating a software state replay model to
+evaluate this netlist might be created as follows:
+
+Where:
+
+cale_regionX evaluates cone X
+foreach cycle: begin
+/* positive edge: */
+posedge__state_update( );
+cale_region1( ); // positive transition cale_region3();
+// both edge transition
+/* negative edge: */
+negedge__state_update( );
+cale_region2( ); // negative transition calc_region3( ); // both edge
+transition calc_region4( ); // both edge transition, but sampled
+// next positive edge only
+end
+
+Thus, an algorithm for traversing a netlist to emit the asso-
+
+ciated software state replay model becomes more complex,
+when the software state replay model code needs to be created
+with functions that correspond to regions of edge sensitivity
+in the combinational logic, as described above. Further, these
+functions would need to be terminated when a transition is
+detected from one region of sensitivity to another, and a new
+function created. These transitions typically will be well-
+defined according to information conventionally provided by
+the synthesis functionality of the emulator control system.
+Furthermore, for each clock edge, a topological order must be
+determined among the functions generated in the software
+state replay model (e.g., cale_region2, calc_region3, calc_re-
+gion4 for the negative edge in the algorithm above.)
+In cases where there is more than one clock in a clock
+domain, there may be more than two distinct time intervals
+between successive rising edges of the slowest clock, where
+each time interval is demarcated by an edge on some clock
+within the domain. Flip-flops may change on any of these
+edges between intervals, and each flip-flop may change on
+any or all such edges. The description provided above may
+then be generalized to multiple clocks. It should be appreci-
+ated, however, that this process may become extremely com-
+plex in a circuit design partition having many clocks. Various
+examples of the invention may optionally reduce this com-
+plexity by introducing redundant evaluations, with the trade-
+off of making the software state replay model execute more
+slowly than it otherwise might.
+
+To consider an example of redundant evaluations, the
+entire netlist in FIG. 4 could correctly be evaluated twice a
+clock cycle. These evaluations could be achieved by creating
+a software state replay model with a single function to calcu-
+late all four cones of logic shown in the figure, with that
+function being evaluated on both positive and negative edges
+of the clock. With some examples of the invention, the soft-
+
+15
+
+20
+
+25
+
+30
+
+60
+
+10
+
+ware state replay too! 301 may have some limit to the number
+of clocks e (e.g., 4) that are evaluated optimally, and introduce
+non-optimal redundancy of evaluation for more complex
+cases.
+
+Clock folding may also be applicable when creating a
+software state replay model. Clock folding is a technique
+whereby the slowest clock in a domain becomes a data signal
+which gates the logic relevant to that clock. This technique
+may be inherently implemented by the synthesis functionality
+of the emulator control system, however, to optimize the
+virtual wires data transfer for cases where most nets transition
+on a faster clock, and rarely on the slow clock.
+
+It also should be appreciated that, when the software state
+replay model is created, data-dependent flops (i.e., flops
+whose clock inputs are driven by some cone of combinational
+logic) are converted by the synthesis functionality of the
+emulator control system to enabled flops that are synchro-
+nized to some edge of a user clock, and enabled by an edge
+produced by the cone of logic. The transformation performed
+by the synthesis functionality of the emulator control system
+is at the emulator clock level. Accordingly, the software state
+replay tool 301 will need to create its own transformation in
+the software state replay model for the user clock.
+
+This transformation is illustrated in FIG. 5. This type o
+transformation is discussed in detail in, for example, U.S. Pat.
+No. 6,009,531, entitled “Transition Analysis And Circuit
+Resynthesis Method And Device For Digital Circuit Model-
+ing” and naming Charley Selvidge et al. as inventors, and U.S.
+Pat. No. 5,649,176, entitled “Transition Analysis And Circuit
+Resynthesis Method And Device For Digital Circuit Model-
+ing” and naming Charley Selvidge et al. as inventors, both o
+which patents are incorporated entirely herein by reference.
+
+Depending upon the emulation system, a single FPGA wil
+be limited to a particular number of clock domains (e.g., two
+(2) clock domains). As used herein, a domain refers to the
+circuit structures that operate on a clock signal having a
+period that is not an integer multiple (e.g., 2x, 3x, 4x, etc.) o
+the period ofanother clock signal and vice versa. Thus, for the
+purposes of the software state replay tool 301, a 2-domain
+FPGA could be considered to be two different FPGAs. The
+synthesis functionality of the emulator control system wil
+route cross-domain nets through the periphery of the FPGA,
+so that transitions on those nets are sampled the same as
+cross-domain inputs from different FPGAs.
+
+Because transition samples are available for all cross-do-
+main nets, including those that originate within the same
+FPGA, the software state replay model simulation for each
+domain can be completely independent of the other. There-
+fore, each domain in a circuit design partition (e.g., the par-
+tition of a circuit design being emulated on a single FPGA)
+has its own separately compiled and executed software state
+replay model. Thus, when the software state replay tool 301 is
+invoked, it will be instructed which time domain to replay if
+the circuit design partition contains more than one time
+domain.
+
+The software state replay tool 301 needs to calculate only
+the state values within each circuit design partition for each
+cycle. Another software tool 301 can then later use these state
+values to recalculate combinational net values as necessary.
+Consequently, circuit design paths in a circuit design partition
+that do not eventually drive a flop are irrelevant to the software
+state replay tool 301. For example, with the circuit diagram
+shown in FIG. 6, state values associated with shaded logic
+cones do not need to be computed by the software state replay
+tool 301.
+
+The traversal algorithm that creates the software state
+replay model from the netlist of a circuit design partition
+

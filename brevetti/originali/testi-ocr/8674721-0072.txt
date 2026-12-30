@@ -1,0 +1,167 @@
+US 8,674,721 B2
+
+33
+
+cross-coupling transistor implementation of FIG. 11 or alter-
+natively through a CMOS implementation.
+
+FIGS. 19 and 20 illustrate one such CMOS implementation
+of the storage element 1705 of FIG. 18. The storage element
+1900 receives as its input the signal 1830 passing through the
+directly connected parallel path 1725 with a source compo-
+nent and outputs the signal 1840 to the second path directly
+connected to a destination component. The storage element
+1705 includes a pair of CMOS inverters 1920 and 1930 and a
+pair of tri-state inverters 1910 and 1940, which, as further
+described below by reference to FIGS. 20A and 20B, are
+controlled by an enable signal and its complement.
+
+Inverters 1910, 1920, and 1930 are connected in series.
+When the enable signal is high, the series of inverters 1910,
+1920, and 1930 pass through and invert the input from the
+parallel path 1725 after the input has passed through the
+inverter 1810 above. Upon output at the third inverter 1930,
+the original value of the multiplexer 1710 will have been
+restored. As shown in FIG. 17A, this restored original value
+will be passed from the storage element 1705 and will con-
+tinue along the second parallel path 1725 until reaching des-
+tination 1740 or the multiple destinations 1740 and 1750 of
+FIG. 17B.
+
+If the enable signal to the first tri-state inverter 1910 is low,
+the first tri-state inverter 1910 does not pass through and
+invert the signal coming in from the second parallel path
+1725. Instead, the first tri-state inverter 1910 acts to isolate the
+storage element 1900 from the signal. FIG. 20A illustrates an
+example of a circuit implementation for the first tri-state
+inverter 1910. The tri-state inverter 1910 includes two NMOS
+transistors 2010, one which receives the input 1830 and one
+which receives the enable signal. The tri-state inverter further
+includes two PMOS transistors 2030, one which receives the
+input 1830 and the other which receives the complement of
+the enable signal. In FIG. 20A, the tri-state inverter 1910
+inverts the input 1830 when the enable signal is high and acts
+as an open circuit (e.g., open switch) when the enable signal
+is low.
+
+FIG. 20B illustrates an example of a circuit implementa-
+tion for the second tri-state inverter 1940. Unlike the first
+tri-state inverter 1910, the second tri-state inverter 1940 is
+activated by a low enable signal. By swapping the enable
+signal and the complement to the enable signal, the second
+tri-state inverter 1940 has the opposite functionality to that of
+the first tri-state inverter 1910. Therefore, the second tri-state
+inverter 1940 acts as an open switch when the enable is high
+and acts as an inverter that sets up an inverting feedback path
+between the output 1960 and input 1955 of the inverter 1940
+when the enable is low.
+
+Moreover, because the inverter 1910 is not propagating the
+signal 1725 when the signal is low, this coupling of inverters
+1920 and 1940 creates a feedback path that stores a value
+within the circuit 1900 so long as the enable signal remains
+low. During this time, the third inverter 1930 will receive its
+input from the feedback path. Therefore, while the enable
+signal is low, the circuit 1900 will output at 1840 the value
+stored within the feedback path to destination 1740 via the
+second parallel path 1725.
+
+Re-assertion of the enable signal (e.g., enable is high) stops
+the inverter 1940 from propagating the stored signal, effec-
+tively removing the feedback path which causes the circuit
+1900 to stop storing a value. Instead, a new value is input into
+the storage element 1900 via the first inverter 1910 which
+resumes signal propagation.
+
+D. Storage Via a Feedback Path Connected in Series
+
+In some embodiments, the routing fabric provides storage
+through storage elements located within a feedback path and/
+
+BR
+on
+
+we
+oa
+
+4
+
+vn
+
+w
+2
+
+34
+
+or at the output stage of routing circuits. For a particular
+routing circuit that connects a particular source circuit to a
+particular destination circuit, the output of the particular rout-
+ing circuit’s storage element connects to an input of the des-
+tination circuit. When enabled, this storage holds the output
+of the source circuit for a particular duration (e.g., for one or
+more clock cycles). Typically, such a storage element is used
+to store data for a relatively small amount of time as its storage
+operation prevents the routing circuit from performing its
+routing operation. Accordingly, at times, this storage element
+is referred to below as a short-term storage element.
+
+In addition to placing a short-term storage element at the
+output stage of a routing circuit, some embodiments place a
+“long-term” storage element in a feedback path between an
+output and input of the routing circuit. Such a storage element
+is referred to as a long-term storage element as it can be used
+to store data for a time duration that can be relatively long as
+the storage element does not disable the routing circuit’s
+routing operation. In other words, the placement of the stor-
+age element in a feedback path of the routing circuit allows
+the routing circuit to continue performing its routing opera-
+tions even when the storage element stores data. Moreover, by
+implementing the long term storage within a feedback circuit,
+overall wire congestion needed for storage within the routing
+fabric is reduced as only a single input is required at the
+destination to route an output signal or a previously stored
+signal.
+
+FIG. 21 illustrates an example of short and long term stor-
+age elements. The routing fabric section 2100 includes the
+short term configurable storage element 2110 at the output
+stage of a source component 2140. The source 2140 is illus-
+trated in FIG. 21 as an interconnect circuit (e.g., a routing
+multiplexer or other routing circuit), though it should be
+apparent to one of ordinary skill in the art that the source 2140
+may include any configurable IC component which receives
+or distributes signals throughout the routing fabric. The sec-
+ond configurable storage element, referred to as the long term
+storage, is implemented via the feedback path 2130 which is
+connected in series to the short term storage section 2110.
+
+In some embodiments, the short term storage section 2110
+operates ina manner similar to those described with respect to
+FIGS. 10 and 11. The short term storage 2110 receives an
+enable signal 2160. When the enable signal 2160 is inactive,
+the circuit simply distributes the current output to the desti-
+nation 2150 and the feedback path 2130. In some embodi-
+ments, the connection from the short term storage 2110 to the
+destination 2150 is a direct connection. When the enable
+signal 2160 is active, the circuit acts as a latch that stores the
+current value and continually outputs that value so long as the
+enable signal 2160 remains active.
+
+However, continued use of the short term storage 2110
+causes the routing fabric section 2100 to perform only storage
+operations and therefore restricts the routing functionality of
+the routing fabric section 2100. For example, storing a value
+within the short term storage 2110 for three clock cycles
+prevents the routing circuit 2140 of the routing fabric section
+2100 from performing routing operations for the later two of
+the three clock cycles. Therefore, a second storage section
+2120 is used for long term storage when storing a value for
+two or more subsequent clock cycles.
+
+The long term storage is implemented via the feedback
+path 2130 that is directly connected to the output of the short
+term storage element 2110. The feedback path 2130 routes
+the output of the routing circuit 2140 through the controllable
+storage element 2120 which may store the output before
+returning the output to the routing circuit 2140 through a
+second direct connection. The feedback path 2130 receives its

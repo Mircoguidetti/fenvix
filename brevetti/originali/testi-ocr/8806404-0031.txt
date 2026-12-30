@@ -1,0 +1,22 @@
+U.S. Patent Aug. 12, 2014 Sheet 27 of 32 US 8,806,404 B2
+
+2810
+
+Run a placement and routing program penalizing
+recontigurations
+
+Run a post-placement and routing program to reduce
+reconfigurations
+Define SC gate bits
+
+Implement layout on IC
+Run the IC while gating according to defined SC gate bits
+and user design signals
+
+2820
+
+2830
+
+2850
+
+Figure 28

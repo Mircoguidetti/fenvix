@@ -1,0 +1,36 @@
+U.S. Patent Jan. 6, 2015 Sheet 40 of 52 US 8,928,352 B2
+
+Time
+
+4110 C2y yy
+Clock
+Figure 41A
+4150
+4
+
+ores, ~.
+
+.,
+
+Sub-cycle 4 OPx,—H- ;
+
+a
+
+“eet
+
+Sub-cyele 3 OPx;
+
+Able to store new -
+data every subcycle Data available to
+aes next input every
+Sub-cycle 2 OPx2 : subcycle (after
+
+intial delay)
+
+Sub-cycle 1
+
+OP x;
+
+Space
+
+Figure 41B

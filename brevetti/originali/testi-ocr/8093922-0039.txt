@@ -1,0 +1,181 @@
+US 8,093,922 B2
+
+5
+
+FIG. 9 illustrates placement of a storage element within the
+routing fabric of a configurable IC.
+
+FIG. 10 illustrates a circuit representation of a storage
+circuit.
+
+FIG. 11 illustrates another alternative implementation of a
+storage circuit.
+
+FIG. 12 illustrates an implementation of a storage circuit
+within the routing fabric.
+
+FIG. 13A illustrates a storage circuit with a parallel dis-
+tributed output path for providing simultaneous routing and
+storage capability at the interconnect.
+
+FIG. 13B illustrates a storage circuit with a parallel distrib-
+uted in which the parallel path is distributed to multiple des-
+tinations.
+
+FIG. 14 illustrates a circuit for generating a parallel dis-
+tributed output path.
+
+FIG. 15 illustrates a cross-coupling transistor storage ele-
+ment.
+
+FIG. 16A illustrates a circuit representation for a first tri-
+state inverter of FIG. 15.
+
+FIG. 16B illustrates a circuit representation for a second
+tri-state inverter of FIG. 15.
+
+FIG. 17 illustrates a storage element within the routing
+fabric with a feedback path connected in series to the output
+of a routing circuit.
+
+FIG. 18 illustrates an embodiment for the circuit of FIG.
+17.
+
+FIG. 19 presents an alternative placement for the storage
+element of the storage circuit of FIG. 18.
+
+FIG. 20 illustrates a storage element within the routing
+fabric with a feedback path connected in parallel to the output
+of a routing circuit.
+
+FIG. 21 illustrates an embodiment for the circuit of FIG.
+20.
+
+FIG. 22 present a circuit representation for a multiplexer
+containing a parallel set of complementary outputs.
+
+FIG. 23 presents an alternative placement for the storage
+element of the storage circuit of FIG. 21.
+
+FIG. 24A illustrates a storage element within the routing
+fabric with a feedback path connected in series to the output
+of a routing circuit.
+
+FIG. 24B illustrates a storage element within the routing
+fabric with a feedback path connected in parallel to the output
+of a routing circuit.
+
+FIG. 25 illustrates a pair of storage elements connected to
+the output stage of a routing circuit.
+
+FIG. 26 illustrates a pair of storage elements along a par-
+allel distributed output path.
+
+FIG. 27 illustrates using multiple storage elements within
+the routing fabric for providing long term storage.
+
+FIG. 28 provides an illustrative embodiment of the func-
+tionality provided by placing storage elements within the
+routing fabric.
+
+FIG. 29 illustrates an alternative placement and use of
+multiple storage elements within the routing fabric to provide
+long term storage.
+
+FIG. 30 illustrates a portion of a configurable IC of some
+embodiments of the invention.
+
+FIG. 31 illustrates a more detailed example of data between
+a configurable node and a configurable circuit arrangement
+that includes configuration data that configure the nodes to
+perform particular operations.
+
+FIG. 32 illustrates a system on chip (“SoC”) implementa-
+tion of a configurable IC.
+
+FIG. 33 illustrates an embodiment that employs asystem in
+package (“SiP”) implementation for a configurable IC.
+
+15
+
+30
+
+35
+
+45
+
+65
+
+6
+
+FIG. 34 conceptually illustrates a more detailed example of
+a computing system that has an IC, which includes one of the
+invention’s configurable circuit arrangements.
+
+DETAILED DESCRIPTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+I. Overview
+
+Some embodiments provide a configurable IC that
+includes a configurable routing fabric with storage elements.
+In some embodiments, the routing fabric provides a commu-
+nication pathway that routes signals to and from source and
+destination components. The routing fabric of some embodi-
+ments provides the ability to selectively store the signals
+passing through the routing fabric within the storage elements
+of the routing fabric. In this manner, a source or destination
+component continually performs operations (e.g., computa-
+tional or routing) irrespective of whether a previous signal
+from or to such a component is stored within the routing
+fabric. The source and destination components include con-
+figurable logic circuits, configurable interconnect circuits,
+and various other circuits that receive or distribute signals
+throughout the configurable IC.
+
+In some embodiments, the routing fabric includes routing
+circuits, the wire segments (e.g., the metal or polysilicon
+segments) that connect to the routing circuits, and vias that
+connect to these wire segments and to the terminals of the
+routing circuits. In some of these embodiments, the routing
+fabric also includes buffers for achieving one or more objec-
+tives (e.g., maintaining the signal strength, reducing noise,
+altering signal delay, etc.) vis-a-vis the signals passing along
+the wire segments. In conjunction with or instead of these
+buffer circuits, the routing fabric of some embodiments might
+also include one or more non-configurable circuits (e.g., non-
+configurable interconnect circuits).
+
+Different embodiments place storage elements at different
+locations in the routing fabric. Examples of such locations
+include storage elements coupled to or within the output stage
+of routing circuits, storage elements coupled to, cross-
+coupled to, or adjacent to buffer circuits in the routing fabric,
+and storage elements at other locations of the routing fabric.
+
+For instance, in some embodiments, the routing fabric
+includes a parallel distributed path (PDP) for an output of a
+source component that is being routed through the routing
+fabric to an input ofa destination component. A PDP includes
+a first path and a second path. The first path directly routes the
+output of the source to a first input of the destination, while the
+second path runs in parallel with the first path and passes the
+output of the source through a controllable storage element
+before reaching a second input of the destination. The storage
+element stores the output value of the source circuit when
+enabled. In addition to reaching the same destination compo-
+nent, some embodiments allow the second path to fan out to
+other destination components than the first path. In some
+embodiments, both the first and second paths of a PDP ema-
+nate from the output of a routing circuit that receives the
+output of the source component.

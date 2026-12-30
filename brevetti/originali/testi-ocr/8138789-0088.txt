@@ -1,0 +1,186 @@
+US 8,138,789 B2
+
+25
+
+As shown in FIG. 15A, the storage element 1510 passes the
+value on its Q node (i.e. the output of inverter 1550) to one
+input of the single-stage multiplexer 1570 that makes up the
+second stage 1520 of this embodiment of the context
+switcher. The multiplexer is depicted with 9 control inputs,
+but other embodiments could use, e.g., four encoded control
+bits. The embodiment of the odd-even multiplexer is
+described in detail below in reference to FIG. 22.
+
+FIG. 15B illustrates an alternate embodiment where the
+storage element 1510 is used as a first stage of the context
+switcher. As shown in breakout section 15154, the storage cell
+includes a buffering inverter 1560 at its output to prevent
+interference with or corruption of the internal Q node of the
+storage cell 15156.
+
+One of ordinary skill in the art will recognize that the
+context switchers 1500 and 1580 may be implemented using
+different configurations. For example, the multiplexer 1570
+could be implemented with more or fewer inputs and/or out-
+puts.
+
+FIG. 15C illustrates the timing diagram for the context
+switchers 1500 and 1580 described in reference to FIGS. 154A
+and 15B above. As shown, the timing diagram includes the
+signals CLK, ST WL1, ST WL2, ST WL3, ST WLA, and
+OUT. In the example shown in FIG. 15C, ST WL1 is high,
+selecting the first input to the multiplexer 1570, and passing
+its value to the output of the multiplexer (OUT). When ST
+WL2 is logic high, selecting the second input to the multi-
+plexer 1570, and passing its value to the output of the multi-
+plexer (OUT). Thus, each input is individually passed to the
+output in sequence. In other embodiments, the sequence of
+input selections may vary. For instance, only a subset of
+inputs could be selected, or inputs could be selected in non-
+sequential order. In some embodiments it is important not to
+have overlap between the input select signals so that the
+storage elements are not coupled through the multiplexer’s
+1570 output node.
+
+B. Second Stage of Context Switcher
+
+The second stage of the context switcher is used to syn-
+chronize the data from the first stage for output to the config-
+urable circuits of the IC. The second stage may take differen-
+tial or single-ended signals as its inputs. In some cases, the
+second stage is combined with the first stage of the context
+switcher. Several embodiments of the second stage are
+described below.
+
+1. Transparent Latch
+
+FIG. 16A illustrates a transparent latch 1610 that imple-
+ments the second stage of the context switcher 1600 of some
+embodiments. As shown, the transparent latch 1610 includes
+aconnection to a first stage 1620, a connection to a decoder or
+configurable circuits 1630, two pairs of cross-coupled invert-
+ers 1640 and 1650 and 1660 and 1670, where one inverter
+1680 of each pair includes a pull-up transistor p3 and a pull-
+down transistor n3 and each inverter 1690 includes two pull-
+up transistors p4 and p5 and two pull-down transistors n4 and
+n5, and four pass transistors nl, n2, pl and p2.
+
+Combined with the first stage 1620 and decoder 1630, the
+transparent latch 1610 shows one embodiment of the context
+switcher described above in reference to FIG. 3, element
+1206, 120c, 120¢ or 120 As shown in FIG. 16A, the latch
+takes its input from the BL outputs of a first stage 1620. The
+first stage could be any of the differential-read first stages
+described above in reference to FIGS. 11 and 13. In some
+embodiments, the first stage is one of the storage elements
+described above in reference to FIGS. 6A-10B. The latch
+passes its outputs to either a decoder or the IC’s configurable
+circuits 1630. In some embodiments, the decoder 1630 is
+needed because the configuration data has been previously
+
+=
+ca
+
+30
+
+we
+oa
+
+&
+oS
+
+4
+
+vn
+
+w
+2
+
+5
+
+On
+
+fon
+3
+
+a
+on
+
+26
+
+encoded. In some of these embodiments, the decoder may be
+placed before the transparent latch of FIG. 16A. Some
+embodiments of the decoder 1630 will be described below in
+reference to FIG. 25A, 25B, or 25C.
+
+As shown in FIG. 16A, the transparent latch 1610 takes its
+inputs (D and its complement) from the first stage’s 1620
+complementary BL outputs. Each input is passed through a
+transmission gate. For instance, the D input passes through a
+transmission gate made of transistors pl and n1. The use ofa
+transmission gate instead of a single nmos or pmos pass
+transistor is preferred because the transmission gate provides
+better performance over the full swing of input values. When
+CLK is logic high, and its complement is logic low, the
+transmission gates are disabled, and the outputs of the first
+stage 1620 are isolated from the inputs and outputs of the
+storage inverters 1640, 1650, 1660, and 1670. When CLK is
+logic low and its complement is logic high, the transmission
+gates are turned on, and the outputs of the first stage 1620
+drive the inputs of the inverters 1640 and 1660.
+
+Also shown in FIG. 16A is the transistor level embodi-
+ments of the inverters 1660 and 1670 (which are the same as
+inverters 1640 and 1650, respectively). As shown in breakou
+section 1680, the first inverters 1640 and 1660 are typica
+cmos inverters with single nmos and pmos transistors. The
+inverters 1650 and 1670 are clock-enabled. When CLK is
+logic high, and its complement is logic low, transistors p5 and
+n5 are turned on, and the inverter 1690 functions like a norma:
+cmos inverter. Thus, when the inverter 1690 is clock-enabled,
+a logic high on the input turns on n4 and drives the output to
+a logic low through n4 and n5, while a logic low on the inpw
+turns on p4 and drives the output to a logic high through p4
+and p5.
+
+During a write operation, CLK is logic low, and the trans-
+mission gates are enabled. Thus, if the outputs of the firs
+stage 1620 drive the inputs of inverters 1640 and 1660. The
+outputs of the inverters 1640 and 1660 drive the second
+inverters 1650 and 1670. The second inverters 1650 and 1670
+are disabled when CLK is logic low (and its complement is
+logic hi), which leaves their outputs floating, and thus they do
+not fight the outputs of the first stage 1620 during a write.
+
+During a storage or read operation, CLK is logic high and
+its complement is logic low. This disables the transmission
+gates and disconnects the outputs of the first stage 1620 from
+the inputs of the inverters 1640 and 1660. When CLK is logic
+high (and its complement is logic lo), the inverters 1650 and
+1670 are also enabled, thus inverting the values at the outputs
+of the inverters 1640 and 1660, and then reinforcing the value
+at the inputs of the inverters 1640 and 1660.
+
+One of ordinary skill in the art will recognize that the
+transparent latch 1610 may be implemented using different
+embodiments. For example, the transparent latch 1610 could
+be implemented as a single-ended latch instead of a differen-
+tial latch.
+
+FIG. 16B illustrates the timing diagram for the context
+switcher 1600 described in reference to FIG. 16A above. As
+shown, the timing diagram includes the signals CLK, BL, and
+Q’s complement. In the example shown in FIG. 16B, the
+value at the second stage’s 1610 input (BL) is a passed to the
+second stage’s output (Q’s complement) on CLK’s falling
+edge. On CLK’s rising edge, the previously stored value is
+held at the output (Q’s complement).
+
+2. Pulsed Latch
+
+FIG. 17A illustrates a pulsed latch 1710 that implements
+the second stage of the context switcher 1700 of some
+embodiments. As shown, the pulsed latch 1710 includes a
+connection to the first stage 1720, connections to the decoder
+or configurable circuits 1730, a pair of cross-coupled invert-
+

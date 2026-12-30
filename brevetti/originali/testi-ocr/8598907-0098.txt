@@ -1,0 +1,173 @@
+US 8,598,907 B2
+
+51
+
+identifying configuration data, without first generating unen-
+coded configuration data values.
+
+Some embodiments implement process 4300 using elec-
+tronic components such as microprocessor and memory that
+store computer program instructions ina machine-readable or
+computer-readable medium. Examples of machine-readable
+media or computer-readable media include, but are not lim-
+ited to magnetic media such as hard disks, memory modules,
+magnetic tape, optical media such as CD-ROMs and holo-
+graphic devices, magneto-optical media such as optical disks,
+hardware devices such as application specitic integrated cir-
+cuits (ASICS) that are specially configured to store and
+execute program code, programmable logic devices (PLD),
+ROM, and RAM devices. Examples of computer program or
+computer code include machine code, such as code produced
+by a compiler, and files including higher-level code that are
+executed by a computer, an electronic component, or a micro-
+processor using an interpreter.
+
+FIG. 44 illustrates an example of a configurable circuit
+4400 of some embodiments. As shown, the configurable cir-
+cuit is implemented as a 16 to 1 multiplexer. As shown, the 16
+to 1 multiplexer is implemented using two stages of 4 to 1
+multiplexers. The 16 to 1 multiplexer 4400 receives 16 input
+values 4405, two sets 4410-4415 of select lines, and generates
+one output 4420. There are four multiplexers 4435 in stage
+one and one multiplexer 4440 in stage two of the 16 to 1
+multiplexer 4400. The configurable circuit 4400 is configured
+by supplying different sets of configuration data at the select
+lines 4410-4415 during each configuration cycle.
+
+Some embodiments use one hot values for driving the
+select lines. As shown, the select lines of each 4 to 1 multi-
+plexer 4425 use four bits instead of two bits that is typically
+needed for a 4 to 1 multiplexer. Table 4430 shows one imple-
+mentation of a logic table that uses one hot values for the
+select lines. A value of logic one on each select line selects a
+corresponding input line to connect to the output of the mul-
+tiplexer.
+
+FIG. 45 conceptually illustrates how the configuration bit
+stream is encoded for the configurable circuit 4400 in an IC
+design that has eight configuration cycles. As shown, the
+input select lines of each stage one multiplexer 4435 and the
+stage two multiplexer 4440 require four non-encoded bits to
+select one of the 16 input values 4405 to be connected to the
+output 4505 of the 16 to 1 multiplexer. Therefore, when the
+configuration bit stream is not encoded, 64 bits of data (i.e., 8
+bits for each one of the eight configuration cycles) have to be
+stored in order to configure the configurable circuit during
+eight configuration cycles.
+
+On the other hand, when the configuration bit stream is
+encoded, only 32 bits (4 bits for each one of the eight con-
+figuration cycles) is stored to configure the configurable cir-
+cuit during eight configuration cycles. The encoded bit stream
+4510 is decoded by a decoder 4515 to generate the configu-
+ration data required to configure the configurable circuit dur-
+ing each configuration cycle. An example of decoder 4515 is
+described in relation with FIG. 25, above. Encoding configu-
+ration bit stream save the amount of storage required to store
+the configuration data at a slight overhead of decoding the
+encoded values during runtime of the IC.
+
+Although several examples of the encoding operation were
+described above, one of ordinary skill will realize that the
+encoding operations might be implemented differently in
+other embodiments. For instance, in the embodiments
+described above, each configuration data set is encoded based
+onits own value. Other embodiments, however, might encode
+configuration bit stream across multiple configurable circuits
+and/or multiple configuration cycles. Also, although several
+
+65
+
+52
+
+examples were given for encoding configuration bit stream,
+there is no need to do any encoding of the configuration bit
+stream. Therefore, some embodiments are implemented
+without encoding (and subsequent runtime decoding) of con-
+figuration data.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+
+What is claimed is:
+
+1. An integrated circuit (“IC”) comprising:
+
+a configurable circuit for configurably performing one ofa
+
+plurality of operations based on configuration data;
+
+a plurality of storage circuits for storing a plurality of
+
+configuration data sets for the configurable circuit;
+
+an interconnect circuit for switchably connecting the con-
+
+figurable circuit to different sets of storage circuits to
+receive different configuration data sets, said intercon-
+nect circuit comprising a set of clocked storage elements
+for temporarily storing the received configuration data
+sets, wherein the set of clocked storage elements is con-
+trolled by a pair of complementary clock signals.
+
+2. The IC of claim 1, wherein the pair of complementary
+clock signals comprises a first clock signal anda second clock
+signal, wherein the set of clocked storage elements store a set
+of configuration data when the first clock signal is at a high
+voltage and the second clock signal is at a low voltage.
+
+3. The IC of claim 2, wherein the set of clocked storage
+elements hold a previously stored set of configuration data
+when the first clock signal is at the low voltage and the second
+clock signal is at the high voltage.
+
+4. The IC of claim 2, wherein the pair of complementary
+clock signals have opposite polarities.
+
+5. The IC of claim 2, wherein the first clock signal drives
+n-type transistors in the set of clocked storage elements and
+the second clock signal drives p-type transistors in the set of
+clocked storage elements.
+
+6. The IC of claim 2, wherein both the first and second
+clock signals drives n-type transistors in the set of clocked
+storage elements.
+
+7. The IC of claim 1, wherein the pair of complementary
+clock signals comprises a first clock signal anda second clock
+signal, wherein when the first clock signal is for enabling the
+set of clocked storage elements to receive a set of contigura-
+tion data and the second clock signal is for reinforcing stored
+logic values.
+
+8. The IC of claim 2, wherein the first clock signal swings
+between a mid-point voltage to the high voltage and the
+second clock signal swings between the mid-point voltage to
+the low voltage.
+
+9. The IC of claim 8, wherein the set of clocked storage
+elements output a previously stored set of configuration data
+when the first and second clock signals are at the mid-point
+voltage.
+
+10. The IC of claim 8, wherein the pair of complementary
+clock signals drives a transmission gate, wherein the first
+clock signal drives a n-type transistor in the transmission gate
+and the second clock signal drives a p-type transistor in the
+transmission gate.
+
+11. An integrated circuit (“IC”) comprising:
+
+a configurable circuit for configurably performing one ofa
+
+plurality of operations based on configuration data;
+
+a plurality of storage circuits for storing a plurality of
+
+configuration data sets for the configurable circuit;
+

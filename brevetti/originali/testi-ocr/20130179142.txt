@@ -1,0 +1,658 @@
+US 20130179142A1
+
+(19) United States
+(12) Patent Application Publication (10) Pub. No.: US 2013/0179142 A1
+Kim et al.
+(54)
+
+(43) Pub. Date:
+
+DISTRIBUTED PARALLEL SIMULATION
+
+Jul. 11, 2013
+
+Publication Classi?cation
+
+METHOD AND RECORDING MEDIUM FOR
+
+STORING THE METHOD
+
+(51)
+
+(71) ApplicantszSamsung Electronics Co., Ltd.,
+
+Int- Cl
+G06F 1 7/50
+
+(2006.01)
+
+(52) US, Cl.
+
+SuWon-si (KR); PUSAN NATIONAL
+
+CPC ................................ .. G06F 17/5036 (2013.01)
+
+UNIVERSITY INDUSTRY-
+
+USPC
+
+.......................................................... .. 703/14
+
+UNIVERSITY COOPERATION
+
+FOUNDATION, Geumjeong-gu (KR)
+
+(57)
+
+(72) Inventors: $211111 lgoulsilnnz’g?glgm? (KR); sel Yang
+(73)
+
+(22)
+
+(30)
+
+Provided is a distributed parallel simulation method. In the
+
+g’
+Assignees, PUSAN NATIONAL UNIVERSITY
+
+method, a plurality of local simulations is executed in parallel
+for a plurality of local design objects, respectively. The local
+
+' INDUSTRY_ UNIVERSITY
+
+design objects are included in a model at a speci?c abstraction
+
+COOPERATION FOUNDATION
+
+level and are spatially distributed. At least one actual output is
+
+Gumjeong_gu (KR), samsung
+’
+Electronics Co Lt‘; suwomsi (KR)
+
+generated using at least one of the local design objects in a
+current local simulation of the plurality of local simulations.
+
+"
+
+(21)
+
+ABSTRACT
+
+"
+
+At least one expected output and the at least one actual output
+
+APPL NO; 13/736 588
+a
+Filed;
+Jam 8, 2013
+
+in the current local simulation are compared. Values of the at
+least one actual output and position information of the values
+from the current local simulation are transmitted to at least
+one remaining local simulation of the plurality of local simu
+
+Foreign Application Priority Data
+Jan. 9, 2012
+
+lations in response to a determination from the comparison
+that a difference exists between the at least one expected
+output and the at least one actual output.
+
+(KR) ........................ .. 1020120002259
+
+10A
+,/
+
+MODEL
+/
+
+2O
+
+3O
+
+LDO—I LDO—2 LDO—3
+
+,J
+VERIIgC/CTION
+
+LDO_4
+
+40*
+
+10—1
+/
+
+Simulator I
+2O”
+
+LDO-n
+
+10—2
+(J
+
+I
+
+30
+
+Sim ulator I
+20”
+
+r”
+
+IO—3
+
+30
+
+26’
+
+r’
+
+30
+
+VERIFICATION
+
+VERIFICATION
+
+S/ W
+
+S/W
+
+40-3
+
+40-4
+,1
+
+|
+
+|
+
+LDO—3
+
+|
+
+|
+
+2O
+
+r”
+
+S/W
+
+LDO-2
+
+10-n
+/
+
+I Simulator
+
+VERIFICATION
+
+40-2
+
+_._
+
+LDO—4
+
+_ _ _
+
+30
+
+/
+
+VERIFICATION
+
+S/W
+40-n
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 1 0f 37
+
+FIG. 1
+10A
+/
+
+VERIFICATION
+
+S/W
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 2 0f 37
+
+FIG. 2
+10B
+/
+
+Simulator
+30
+/
+
+VERIFICATION
+S/W
+
+21/
+
+40
+
+@
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 3 0f 37
+
+US 2013/0179142 A1
+
+Ego: T$09
+\\
+
+. Em CIOQI_
+
+290502q?
+
+$2$9I: \
+\
+8
+ON
+
+\8Omon
+
+_65:2856
+
+ZQ9E2O5?>
+
+Em5w> \w $2T?$3 \g
+_
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 4 0f 37
+
+TmlOonj
+
+wlOnj
+
+652:6
+
+omk
+om
+
+Tow
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 5 0f 37
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 8 0f 37
+
+US 2013/0179142 A1
+
+0mm
+
+mm
+
+mm
+
+mm
+
+mm
+
+hm
+mm
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 9 0f 37
+
+T02
+
+US 2013/0179142 A1
+
+on
+
+Towm
+
+www
+
+om
+
+_
+3
+
+_
+wlowm
+
+_
+mlowm
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 10 0f 37
+
+US 2013/0179142 A1
+
+FIG. 8A
+
+‘III :0
+
+"1-2
+
+III-I
+
+tn
+
+FIG. 8B
+0 STATE SAVING POINT
+
+SI?) s12)
+
+sIti-I) sIti) s(ti+1)
+
+s(tn—2)s(tr+-II s(tn)
+
+’[1=0
+I
+
+ti-I
+
+“1-2
+
+I
+
+t2
+
+ti
+
+n+1
+
+UH
+
+TIME—SLICED PAFIALLEL SIMULATION PERIOD
+
+m SIMLTJLAAI‘EIION
+I
+I
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 11 0f 37
+
+US 2013/0179142 A1
+
+FIG. 9A
+_» OBTAIN s-DCP FOR AT LEAST ONE DESIGN
+
+OBJECT IN HIGH ABSTRACTION LEVEL MODEL
+
+:—_+'_’—’—_ _____________ _+—_—_'
+SIMULATION
+TIME
+
+“=0
+
+FIG. 9B
+
+:
+
+:
+
+:
+
+:
+
+=
+
+_
+
+SIMULATION
+
+“'0
+
+TIME
+
+SIMULATION PERIOD OF RUN-WITH-EXPECTED
+INPUT/OUTPUT MODE
+SIMULATION PERIOD OF RUN-WITH-ACTUAL
+INPUT/OUTPUT MODE
+ROLLBACK OCCURRENCE POINT
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 12 0f 37
+
+US 2013/0179142 A1
+
+FIG. 10
+20x
+
+A|—>
+
+\
+
+RBT—>
+
+L I
+
+56
+
+Q
+
+_
+
+l
+l
+
+w;
+
+PRED<—
+NRAD<—
+
+m
+
+|@
+
+(II CD
+
+il
+
+E
+
+Patent Application Publication
+
+CLK
+
+Jul. 11, 2013 Sheet 13 0f 37
+
+|
+
+|
+
+|
+
+|
+
+|
+
+US 2013/0179142 A1
+
+| T
+
+READ
+WRITE
+ADDR
+
+A0
+
+Al
+
+I
+
+‘B.
+5.
+
+DATA
+
+D0
+
+D1
+
+—
+
+g
+(D
+
+(a) Signal-level cycle-accurate data
+
+Cycle
+accurate
+
+Transaction
+
+2*
+
+Wait ReadO Wait Fteadt WriteO Writet Wait]
+(b) cat-transaction level data
+
+i
+g‘
+3
+
+Cycle—
+approximate Wait Read
+
+5
+
+Write
+
+Transaction
+
+(c) timed-transaction level data
+
+Wait]
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 14 0f 37
+
+%\\\\\\
+\
+,| \
+
+mm38$2#21
+
+81:888N8noE“X
+
+358S,am8E52
+|1
+
+1mm2
+mm1
+
+E6:3Q8 E:368 .Om?.UE<mwmm?@_u_
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 15 0f 37
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 17 0f 37
+
+I START I
+
+I START I
+
+310-1
+
+810-2
+
+,J
+
+ESL
+DESIGN
+
+ESL
+VERIFICATION
+812-1
+
+812-2
+
+/
+
+/
+
+RTL
+DESIGN
+
+RTL
+VERIFICATION
+
+314-1
+
+814-2
+
+,./
+
+GL
+DESIGN
+
+GL
+VERIFICATION
+
+END
+
+END
+
+US 2013/0179142 A1
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 18 0f 37
+
+US 2013/0179142 A1
+
+FIG. 16
+DUV(ESL)
+ESL
+
+E
+
+Mixed
+
+Patent Application Publication
+
+Jul. 11, 2013 Sheet 19 0f 37
+
+10010
+
+106mom
+
+n50
+
+moo
+
+logQuamomn60n_0n_
+
+._|_
+50 2
+
+US 2013/0179142 A1
+
+

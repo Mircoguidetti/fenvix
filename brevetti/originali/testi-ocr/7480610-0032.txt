@@ -1,0 +1,154 @@
+US 7,480,610 B2
+
+11
+
+operates by finding all flops in the circuit design partition, and
+then executes recursive descent code generation for the nets
+connected to flop “D” inputs. The nets need only be computed
+once, so the nets are marked during the traversal and not
+re-traversed ifalready marked. Marking implies that the value
+has already been computed and is available in the global net
+array in generated code. The traversal algorithm also takes
+into account the edge on which the flop is clocked, as well as
+the edge(s) on which the traversed nets must be evaluated.
+
+With some examples of the invention, the software state
+replay tool 301 may employ forward traversal for netlist
+generation. While forward traversal provides some advan-
+tages, such as avoiding the use of excessive stack space during
+very deep recursion, with some implementations it could be
+more difficult to detect combinational regions that do not
+need to be computed, as noted above. By starting postorder
+recursion with nets connected to flop D inputs, it is guaran-
+teed with a simple algorithm that a software state replay
+model is generated that corresponds to only those combina-
+tional regions that affect flops.
+
+It should be noted that, with cross domain situations, a
+“previous” input may be mean more than 1 previous input
+(ie., the immediately previous input). This situation is
+graphically illustrated in FIG. 7. Accordingly, with various
+examples of the invention, input samples are made when the
+input changes, 1.¢., at the time point <clock edge>+<transport
+delay> for that particular input. (Repetitively scheduled nets
+are a different case, as will be described in more detail below.)
+This sampling point is ordinarily hidden from the software
+state replay tool, and the input trace interface delivers what-
+ever the current value is for an input, with respect to the
+domain of the model. As previously noted, a software state
+replay model is only ofa single domain. Thus, as illustrated in
+FIG. 7, different path lengths may require different “previ-
+ous” input samples; there may not be a single previous input.
+
+From the software state replay model’s point of view, the
+request for a “previous” input depends upon the original input
+signal name and the path length between the input and the
+time it is sampled at a flop. It should be noted that by the time
+the model is built, all cross-domain inputs will have a unique
+path length, because paths of different length will have been
+split. Further, split inputs will not really exist as separate
+samples in the input stream, and will instead be calculated
+from some existing input and the path length.
+
+This path length difference may be considered a type of
+skew, because the skew is applied backward from the sample
+point within the models domain, and the closest previous
+input selected as the necessary value for the cross-domain
+input. This type of skew information may be provided for all
+cross-domain inputs, even those that are not split. Also, the
+one-to-many map between cross-domain inputs and skews
+(or path lengths) can be made available after the model has
+been generated. It should be noted, however, that skews need
+to be applied to individual bits in the time sliced inputs, as
+relative previous sample times may be different for all bits. It
+also should be noted that this may be a very inefficient process
+if there are many cross-domain inputs and many path lengths
+from them.
+
+Transport delays are not relevant to the model for cross
+domain inputs, assuming the interface discussed above is
+employed (with an exception for repetitively scheduled
+inputs, as previously noted.) In order to determine the actual
+time of a cross-domain input sample, however, the transport
+delay will need to be taken into account. This is because only
+clock timestamps are recorded, and the actual sample time
+must be calculated from the timestamp for the domain clock
+edge and the transport delay to the cross-domain input. This
+
+20
+
+12
+
+calculation, however, may be hidden in the software state
+replay tool input data processing layer outside of the model
+itself.
+
+Both pipeline flops and no-flows will also be taken into
+account when creating the software state replay model of a
+partition of a circuit design. A pipeline flop is a D flip-flop
+clocked with the emulator clock that inserts a 1-vcycle delay
+in the path in which it is inserted. These will be present in the
+netlist to break combinational loops. A no-flow is a special
+case of a pipeline flop that will be present in the netlist to
+break combinational paths that do not need to be considered
+as such during the timing analysis performed by the synthesis
+functionality of the emulator control system. These are
+inserted into the emulation at the user’s direction. Both pipe-
+line flops and no-flows must be considered by software state
+replay model for the purpose of stopping a traversal. The use
+of pipeline flops to break loops, however, implies that the
+software state replay tool 301 does not need to perform loop
+detection of its own when creating a software state replay
+model.
+
+With some examples of the invention, the software state
+replay tool 301 may calculate the output values for all no-flow
+and loop-breaking pipeline flops, as an aid to reconstruction.
+This would eliminate the need for reconstruction to deal with
+combinational loops at all. There is potential disadvantage,
+however, if there are very many of these flops in a design,
+thereby causing the software state replay tool 301 to produce
+a very large output database. Accordingly, various examples
+of the invention can make the calculation of the output values
+for all no-flow and loop-breaking pipeline flops optional as
+desired by the user.
+
+Ifa net crosses two domains, then the state value of the net
+is sampled at the FPGA boundary, whether driven from a
+different FPGA or the same FPGA. Therefore cross-domain
+nets are always cross-domain inputs, as illustrated in more
+detail below.
+
+FIG. 8 illustrates an example of a cross-domain net. As
+seen in this figure, the clock signals Clk1 and Clk2 are asyn-
+chronous clocks, creating a domain in FPGA F1 that is dif-
+ferent from the domain in FPGA F2. Also, the Q output of the
+flop in FPGA F1 transitions each cycle of the clock signal
+Clkk1, while the input D to the flop in FPGA F2 is sampled on
+each cycle of the clock signal Clk2. The Q output of the flop
+in FPGA F1 then is transported to the input I of the FPGA F2
+with a transport delay of “t”, where “t” is some number of
+veycles. The input I of the FPGA F2 then is sampled on the
+veycle in which it changes, i.e., edge(Clk1)+t, while the input
+I of the FPGA F2 is available as the D input of the flop in
+FPGA F2 after a “pipeline” delay of “p”, where “p” is some
+number of veycles.
+
+As will be appreciated from this figure, the cross-domain
+net potentially introduces an inconsistency between the trace
+sample of the input I of the FPGA F2 and the value that must
+be sampled at the D input of the flop in the FPGA F2 for the
+state update. That is, in a cross-domain case, the interval
+between clock edges is in principle unpredictable, and incon-
+sistencies may occur. This is because the value sampled at the
+input IJ of the FPGA F2 may meet the setup time of “t”, while
+the value sampled for the D input of the flop in the FPGA F2
+may not meet the setup time of “t+p”’.
+
+As shown in FIG. 9, the input I to the FPGA F2 may be
+sampled as soon as it changes). In the cross-domain case, as
+illustrated on the second cycle of Clk2, this sample may be
+inconsistent with the value that is sampled at the flop. In order
+to properly model the operation of a cross-domain case like
+that illustrated in FIG. 8, the inconsistency between the
+sampled FPGA input and the value that must be sampled at

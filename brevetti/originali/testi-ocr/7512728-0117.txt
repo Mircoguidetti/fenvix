@@ -1,0 +1,152 @@
+US 7,512,728 B2
+
+27
+
+maximum ratio P_.c4/P avatiabte that is the lowest among all the
+maximums calculated for various placements is generally
+considered as the optimum placement in the FPGA array, all
+other factors being equal.
+
+The gate usage/availability G is based on the number of
+gates allowable by each FPGA chip. In one embodiment,
+based on the location of the circuits CKTQ in the array, if the
+number of gates used G,,,,., in each chip is above a certain
+threshold, then this second placement cost (C1*G) will be
+assigned a value indicating that the placement is not feasible.
+Analogously, if the number of gates used in each chip con-
+taining circuits CK TQ is at or below a certain threshold, then
+this second term (C1*G) will be assigned a value indicating
+that the placement is feasible. Thus, if the system initially
+wants to place circuit CKT1 in a particular chip and that chip
+does not have enough gates to accommodate the circuit
+CKTI, then the system may conclude through the cost func-
+tion that this particular placement is infeasible. Generally, the
+high number (e.g., infinity) for G ensures that the cost func-
+tion will generate a high placement cost value indicating that
+the desired placement of the circuits CK TQ is not feasible and
+that an alternative placement should be determined.
+
+In another embodiment, based on the location of the cir-
+cuits CKTQ in the array, the ratio G,,.../Guvatiabie 18 calculated
+for each chip, where G,,,..., is the number of gates used by the
+circuits CKTQ in each FPGA chip, and G,,, ,z257e 18 the num-
+ber of gates available in each chip. In one embodiment, the
+system uses the FLEX 10K 100 chip for the FPGA array. The
+FLEX 10K100 chip contains approximately 100,000 gates.
+Thus, in this embodiment, G.,,,,;7¢n7¢ 18 equal to 100,000 gates.
+Thus, for a 4x4 array of FPGA chips, sixteen ratios G,,,../
+Gyyaitabte are calculated. The more gates are used for a given
+number of available gates, the higher the ratio. Of the sixteen
+calculated ratios, the ratio yielding the highest number is
+selected. The second placement cost value is calculated from
+the second term C1*G by multiplying the selected maximum
+ratio G,,,..4/Gavaiiabie With the weighting constant C1. Because
+this second term depends on the calculated ratio G,,.../
+Goveitebte And the particular maximum ratio among the ratios
+calculated for each FPGA chip, the placement cost value will
+be higher for higher gate usage, all other factors being equal.
+The system selects the circuit placement yielding the lowest
+placement cost. The particular placement yielding a maxi-
+mum ratio G,.4/9Gayaiiabie that is the lowest among all the
+maximums calculated for various placements is generally
+considered as the optimum placement in the FPGA array, all
+other factors being equal.
+
+Tn another embodiment, the system selects some value for
+C1 initially. Ifthe ratio G,. /G,aitabre Zreater than “1,” then
+this particular placement is infeasible (.e., at least one chip
+does not have enough gates for this particular placement of
+circuits). As a result, the system modifies C1 with a very high
+number (e.g., infinity) and accordingly, the second term
+C1*G will also be a very high number and the overall place-
+ment cost value f(P, G, D) will also be very high. If, on the
+other hand, the ratio G,,../G, zante iS less than or equal to
+“1.” then this particular placement is feasible (i.e., each chip
+has enough gates to support the circuit implementation). As a
+result, the system does not modify C1 and accordingly, the
+second term C1*G will resolve to a particular number.
+
+The third term C2*D represents the number of hops
+between all gates that require interconnection. The number of
+hops also depends on the interconnection matrix. The con-
+nectivity matrix provides the foundation for determining cir-
+cuit paths between any two gates that need chip-to-chip inter-
+connection. Not every gate needs the gate-to-gate
+interconnection. Based on the user’s original circuit design
+
+5
+
+50
+
+28
+
+and the partitioning of clusters to certain chips, some gates
+will not need any interconnection whatsoever because the
+logic element(s) connected to their respective input(s) and
+output(s) is/are located in the same chip. Other gates, how-
+ever, need the interconnections because the logic element(s)
+connected to their respective input(s) and output(s) is/are
+located in different chips.
+
+To understand “hops,” refer to the connectivity matrix
+shown in tabular form in FIG. 7 and in pictorial form in FIG.
+8. In FIG. 8, each interconnection between chips, such as
+interconnection 602 between chip F11 and chip F14, repre-
+sents 44 pins or 44 wire lines. In other embodiments, each
+interconnection represents more than 44 pins. In still other
+embodiments, each interconnection represents less than 44
+pins.
+
+Using this interconnection scheme, data can pass from one
+chip to another chip within two “hops” or “jumps.” Thus, data
+can pass from chip F11 to chip F12 in one hop via intercon-
+nection 601, and data can pass from chip F11 to chip F33 in
+two hops via either interconnections 600 and 606, or inter-
+connections 603 and 610. These exemplary hops are the
+shortest path hops between these sets of chips. In some
+instances, signals may be routed through various chips such
+hat the number of hops between a gate in one chip and a gate
+in another chip exceeds the shortest path hop. The only circut
+paths that must be examined in determining the number o
+gate-to-gate hops are the ones that need the interconnections.
+The connectivity is represented by the sum of all hops
+between the gates that need the inter-chip interconnections.
+The shortest path between any two chips can be represented
+by one or two “hops” using the connectivity matrix of FIGS.
+7 and 8. However, for certain hardware model implementa-
+tions, I/O capacity may limit the number of direct shortes
+path connections between any two gates in the array and
+hence, these signals must be routed through longer paths (and
+herefore more than two hops) to reach their destinations.
+Accordingly, the number of hops may exceed two for some
+gate-to-gate connections. Generally, all things being equal, a
+smaller number of hops results in a smaller placement cost.
+
+The third term (i.e., C2*D) is reproduced in long form as
+follows:
+
+>. DISTUFPGA;, FPGA;)
+
+ftPG,D)=... [°°
+G,J=ECKT
+
+This third term is the product of a weighting constant C2
+and a summation component (2... ). The summation com-
+ponent is essentially the sum of all hops between each gate 1
+and gate j in the user’s circuit design that require chip-to-chip
+interconnections. As discussed above, not all gates need inter-
+chip interconnections. For those gates i and gates j that need
+inter-chip interconnections, the number of hops is deter-
+mined. For all gates i and gates j, the total number of hops is
+added together.
+
+The distance calculation can also be defined as:
+
+DIST (FPGA; FPGA;) = min(Mf; = 1)
+G,eECKT k 2
+
+Here, Mis the connectivity matrix. One embodiment of the
+connectivity matrix is shown in FIG. 7. The distance is cal-
+culated for each gate-to-gate connection requiring an inter-
+connection. Thus, for each gate i and gate j comparison, the
+connectivity matrix M is examined. More specifically,

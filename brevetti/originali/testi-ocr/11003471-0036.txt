@@ -1,0 +1,159 @@
+US 11,003,471 B2
+
+11
+
+clock 1290, such as t1-t2, t2-t3, t3-t4, which are created by
+scheduler 1136. The figure also depicts a software clock
+1292 for software engines which runs in the GHz range and
+a hardware clock 1294 for FPGAs that runs in the MHz
+range. Also depicted are the activity intervals, 1262-1288 of
+runtime system 1102, and software and hardware engines
+1116, 1118, 1120, 1122, 1124. Included in these activity
+intervals are communication intervals (no shading), over-
+head intervals (shaded) and compute intervals (hatched), as
+shown. For example, activity interval 1264 includes a first
+communication (clear portion) with runtime system 1102,
+computation interval (hatched portion) and a second com-
+munication (clear portion) with runtime system 1102. As is
+clear from the figure, communication between runtime sys-
+tem 1102 and the software and hardware engines 1116-1124
+frequently occurs so that the different components being
+executed in the hardware and software engines can interact.
+
+To have the software and hardware engines 1116-1124 run
+as fast as possible, it is desirable to reduce the number of
+interactions of the software and hardware engines 1116-1124
+with runtime system 1102 including scheduler 1136. Several
+features help bring this about. First, user logic can be
+combined with other user logic (inlined) so that communi-
+cation between the two pieces of logic does not involve
+runtime system 1102. Only the combined logic communi-
+cates with runtime system 1102. Second, communication
+between precompiled IO devices from the standard library
+and runtime system 1102 is avoided by using the ‘forward(
+y function in the ABI described above. According to this
+function, the user logic engine responds to requests on
+behalf of itself and any standard library components it
+contains without involving runtime system 1102. For
+example, evaluate requests on those engines are recursively
+invoked and the engines respond to ‘there_are_updates’ as
+true if the engine or the standard components therein have
+updates. Third, the ‘open_loop(n)’ function in the ABI
+allows a hardware engine to simulate as many iterations as
+possible. The engine remains in control of the iterations until
+either the upper limit is reached, as specified in the function,
+or a system task, such as a ‘display(s)’ function, requires
+runtime system 1102.
+
+FIG. 13A depicts an alternative to the scheduler of FIG.
+12A. In step 1352, scheduler 1136 determines whether any
+engine E has an evaluation event. If so, then in step 1354,
+scheduler 1136 calls the EvalAll function to perform all
+evaluation events in the engine E. If not, then in step 1356,
+scheduler 1136 determines whether any engine E has an
+update event. If so, then in steps 1358, 1360, scheduler 1136
+calls the EvalAll function for every engine E that has an
+update event. Upon completion, scheduler 1136 performs
+steps 1362, 1364, 1366 and 1368, during the time window
+after all evaluation and update events are completed. In step
+1362, scheduler 1136 updates any intermediate representa-
+tions in the components. Updates include creating new
+engines (software or hardware) in response to modules that
+are newly instantiated but have not yet been processed and
+rebuilding engines based on new read/write patterns
+between modules. In step 1364, scheduler 1136 moves any
+ready software engines into available hardware engines. In
+step 1366, scheduler 1136 handles any pending interrupts.
+Handling pending interrupts includes passing display events
+to the user output interface, such as user terminal 416, in
+response to any ‘display(s)’ function or ‘monitor’ function
+directives embedded in the engine code and terminating an
+engine in response to a ‘finish( )’ function. In step 1368,
+scheduler 1136 identifies program states in which it is safe
+to stop hardware engine interaction with the runtime system
+
+5
+
+°
+
+wn
+
+25
+
+4
+
+vn
+
+12
+
+and hand control over to the hardware engine by invoking its
+‘open_loop(n)’ function. Such program states include those
+where the entire program has been inlined into a single
+module, and whose only interaction with a standard library
+component is the clock. In step, 1370, scheduler 1136
+schedules any recurring events, such as virtual clock 1290.
+Thus, the time window in which scheduler 1136 executes
+steps 1362-1368 is a period of time between transitions of
+virtual clock 1290.
+
+FIG. 13B depicts a flowchart of operations performed by
+the EvalAll function. In step 1380, the function receives the
+queue for the engine from the call in step 1360, where
+‘Received(item from source)’ is a predicate that indicates
+that the ‘item’ was received via an underlying communica-
+tion mechanism, such as a mailbox, shared memory location
+or high-speed serial link from the specified source. In step
+1382, the function determines whether the queue for the
+engine E is empty. If not, then in step 1384, the function
+evaluates an event in the queue by calling Eval(e). The
+function continues to evaluate each event in the queue for
+the engine E until the queue is empty, at which point it
+returns in step 1386.
+
+FIG. 13C depicts a flowchart of operations performed by
+the Eval(e) function. In step 1388, the function determines
+the type of event in the queue. If the type of event is an
+update event, then in step 1390 the function performs a
+sequential update. Otherwise, the event is an evaluation
+event, so that in step 1392 the function performs an evalu-
+ation of the combination logic. In step 1394, the function
+enqueues onto the queue for E any new events caused by the
+sequential update or evaluation and in step 1396 returns to
+the Eval All function.
+
+FIG. 14 depicts a pipeline of runtime system 1102 in one
+embodiment. In the embodiment, there are five stages, i, ii,
+lii, iv and v, of processing, but more or fewer stages are
+possible. In stage i, module a 1118, module d 1120 and
+module c 1122 are being compiled, while module b 1116 and
+module e 1124 are already in hardware. Stage ii shows the
+case in which module a 1118, module ¢ 1122, and module d
+1120 have been moved into hardware after completion of
+their compilation for SoC device 1132. Stage iii shows the
+case in which module c 1122, module d 1120 and module e
+1124 have been joined together (i-e., inlined) to become a
+single entity 1402. Stage iv shows the case in which module
+a 1118 and module b 1116 have been joined to each other and
+together with portion 1402, portion 1404 now being fully
+inlined in hardware. Stage v shows the case in which all of
+the modules are inlined and are operational as a stand-alone
+system 1406, that is, without the aid of communication via
+runtime system 1102. To reach stage v, dispatcher 458
+instructs hardware compiler 478 to compile the entire set of
+modules to a bitstream for the target reprogrammable fabric.
+Modules in the reprogrammable fabric, however, are con-
+figured to respond to a get_state( ) request so that some or
+all of the modules can be moved back into software or one
+or more modules can be updated. In one embodiment, the
+logic to handle a get_state( ) request is embedded in the
+target reprogrammable fabric by including it in the bitstream
+which programs the reprogrammable target fabric.
+
+FIG. 15 depicts a flowchart 1500 of operations performed.
+to inline modules executed in one or more engines. In step
+1502, runtime system 1102 determines the target engine, 1.e.,
+the engine into which one or more source engines are to be
+inlined. In step 1504, runtime system 1102 determines the
+set of source engines, i.e., the one or more engines to be
+inlined into modules in the target engine. In step 1506,
+runtime system 1102 sends a get_state() request to the target

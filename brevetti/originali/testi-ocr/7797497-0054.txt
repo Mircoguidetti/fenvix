@@ -1,0 +1,50 @@
+5020
+
+Memory
+address in
+binary
+
+255 11111 111 215214
+
+2-bit
+word
+
+Mem
+adrs
+
+5010
+
+Memory
+address
+in binary
+
+| 32 | 12211 | 2152142132122 1121020%0272%62524Z32221Z0
+
+16-bit word in memory location
+
+7 00000 111 AysA14
+00000 110 Ai3Ai2
+
+Fig. 50 \ [a [90000 003 [Asta
+
+14
+13
+12
+11
+
+) 1 | 00001 BisB14B13B12B11BioBeBgB7BgB5B4B3B2B1Bo
+
+ArsAraAizAi2AiiAroAsAsA7AcAsAsA3A2A Ao
+
+5030
+
+\
+\ 5040
+
+US 7,797,497 B1
+
+U.S. Patent
+
+Sep. 14, 2010
+
+Sheet 48 of 50

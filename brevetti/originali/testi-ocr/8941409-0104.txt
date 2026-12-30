@@ -1,0 +1,164 @@
+US 8,941,409 B2
+
+61
+
+The process then retrieves (at 5520) the first reconfigurable
+circuit in the list and identifies (at 5525) a storage circuit that
+is associated with the retrieved reconfigurable circuit. The
+process 5500 next defines (at 5530) a configuration for the
+associated storage circuit such that it holds the value that it
+was outputting in a reconfiguration cycle prior to the particu-
+lar reconfiguration cycle. The storage circuit may be config-
+ured to either pass-through a value from its input to its output
+during a particular recontiguration cycle, or hold a value that
+it was outputting during a previous reconfiguration cycle.
+This prevents unnecessary transitions at the output of the
+identified storage element, for instance at the output of stor-
+age circuit 1805 from the example of FIG. 18. In some cases,
+the load presented by the section of wire leading from the
+output of the latch 1805 to the input 1830 of the next circuit
+1820 is significant, and thus eliminating unnecessary transi-
+tions can produce substantial power savings.
+
+The process 5500 next determines (at 5535) whether the
+storage circuit is at the output of the reconfigurable circuit at
+an input of the reconfigurable circuit. When the process 5500
+determines that the storage circuit is connected to the output
+of the reconfigurable circuit, the process proceeds to 5545.
+When the process 5500 determines that the storage circuit is
+connected to the input of the reconfigurable circuit, the pro-
+cess defines (at 5540) a configuration for the reconfigurable
+circuit to select the input that is connected to the storage
+circuit’s output. As such, bit flicker at the output of the recon-
+figurable circuit is prevented because the value latched by the
+storage circuit is selected as the input of the reconfigurable
+circuit.
+
+Finally, the process 5500 determines (at 5545) whether
+there are any other reconfigurable circuits in the list. If so, the
+process repeats the operations 5520-5545 until all the recon-
+figurable circuits in the list have been addressed, at which
+point the process ends.
+
+B. Sub-Cycle Reconfiguration Signal Gating
+
+The ICs of different embodiments implement the recon-
+figuration process in different ways. FIG. 56 conceptually
+illustrates a sub-cycle reconfigurable circuit 5600 that is con-
+trolled by a set of select lines 5650 of multiplexers 5635-5638
+for supplying configurable circuit data. As shown, the con-
+figuration circuits are implemented as the set of 4 to 1 multi-
+plexers 5635-5638. The group of circuits 5600 includes 16
+configuration cells 5605, a set of four select lines 5650 that
+feed into the selects terminals of the four multiplexers 5635-
+5638, and a set of two input lines 5615 for a LUT 5680 with
+one output line 5690.
+
+Rach of the configuration cells 5605 stores one bit of con-
+figuration data. In some embodiments, the select lines 5650
+receive a selection of a new active input for the multiplexers
+5635 in cach sub-cycle. Based on the select lines 5650, the
+multiplexers 5635-5638 selectively connect the 16 configu-
+ration cells 5650 to the configurable LUT 5680. That is, the
+multiplexers 5635 sequentially provide four sets of configu-
+ration data to the LUT 5680, one set of four bits per sub-cycle.
+LUT 5680 provides the value of one of the four configuration
+bits supplied in a given sub-cycle as output on output line
+5690. The input lines 5615 provide the input data for the LUT
+5680. The input data on lines 5615 determine which of the
+supplied configuration values will be supplied as the output of
+the LUT 5680.
+
+A one-hot multiplexer with four select lines can be driven
+by a select driver that switches the appropriate line to “hot”
+for each of four sub-cycles. The figure shows sub-cycle clock
+5610, sub-cycle counter 5620, select driver 5630, and logic
+table 5640. The sub-cycle clock 5610 provides a sub-cycle
+clock signal. The sub-cycle counter 5620 keeps track of
+
+N
+
+5
+
+30
+
+35
+
+bh
+vn
+
+w
+2
+
+62
+
+which sub-cycle is the reconfigurable circuit 5610 currently
+operating in. The select driver 5630 drives the appropriate
+signal line 5650 in each sub-cycle. Table 5640 shows one
+implementation ofa logic table that translates sub-cycle num-
+bers to active select lines.
+
+For each sub-cycle, the sub-cycle clock 5610 provides a
+signal that tells clocked circuits when to perform whatever
+functions they are designed to perform upon the changing of
+a sub-cycle (e.g., the sub-cycle clock signal could switch
+from “0” to “1” and back again each sub-cycle). The sub-
+cycle counter 5620 keeps track of what the present sub-cycle
+is. In some embodiments, the sub-cycle counter 5620 keeps
+track by incrementing a binary counter once per sub-cycle.
+The counter goes through binary values 00, 01, 10, and 11
+before returning to 00 and starting the count over. In embodi-
+ments with different loopered numbers, the binary values of
+the count will be different. In some embodiments the counter
+will use different numbers of binary digits or even use non-
+binary values. The select driver 5630 receives a signal from
+the sub-cycle counter corresponding to the present sub-cycle
+(e.g., a signal of “00” in sub-cycle 0, “11” in sub-cycle 3, etc.).
+The select driver 5630 then activates whichever select line
+among select lines 5650) corresponds to the present sub-
+cycle. The select driver 5630 may be described as “driving”
+the active select line 5650, or even “driving” one or more
+reconfigurable circuits. For example, the select line 5630 can
+be described as driving LUT 5680.
+
+‘Table 5640 shows a logical conversion of binary values
+from the counter 5620 to active select line 5650. The left
+column of table 5640 shows sub-cycles from 0-3 (in binary);
+while the right column of the table indicates which select line
+is “hot” in that sub-cycle. A value of logic “1” ona select line
+selects a corresponding configuration cell 5605 for each mul-
+tiplexer 5635 to connect to the output of that multiplexer. Ifa
+configuration cell 5605 of one multiplexer 5635 in one cycle
+stores a different bit value (e.g., “0” in sub-cycle 1 and “1” in
+sub-cycle 2) than the configuration cell 5605 of the previous
+sub-cycle, then changing the “hot” select line changes the
+output of that multiplexer 5635 from one sub-cycle to the
+next. Changing the output of the multiplexer changes the
+value of the configuration bit presented to reconfigurable
+LUT 5680.
+
+Ifa configuration cell 5605 of one multiplexer 5635 in one
+cycle happens to store the same bit value (e.g., “1” in sub-
+cycle 2 and “1” in sub-cycle 3) as the configuration cell 5605
+of the previous sub-cycle, then changing the “hot” select line
+does not change the output of that multiplexer 5635 from one
+sub-cycle to the next. Therefore, the value of the configura-
+tion bit presented to reconfigurable LUT 5680 by that multi-
+plexer 5635 would not change.
+
+The sub-cycle reconfigurable circuit 5600 of FIG. 56 is a
+four sub-cycle system having a logic circuit with four con-
+figuration bits in any given sub-cycle. Four configuration bits
+are enough bits to configure the two-input LUT 5680. How-
+ever, the ICs of other embodiments use different numbers of
+sub-cycles and different numbers of configuration bits in
+configurable circuits. For example, the ICs of some embodi-
+ments use six or eight sub-cycles instead of four and/or LUTs
+with other numbers of configuration bits per sub-cycle
+instead of four configuration bits per sub-cycle. Like the ICs
+of the embodiments illustrated in FIG. 56, the ICs some
+embodiments with other number of sub-cycles and/or con-
+figuration bits per sub-cycle also use multiplexers to provide
+different configuration data to configurable circuits in each
+sub-cycle. The reconfigurable circuit in FIG. 56 is shown as a
+

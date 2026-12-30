@@ -1,0 +1,149 @@
+US 2013/0179142 Al
+
+DISTRIBUTED PARALLEL SIMULATION
+METHOD AND RECORDING MEDIUM FOR
+STORING THE METHOD
+
+CROSS-REFERENCE TO RELATED
+APPLICATION
+
+[0001] This application claims priority under 35 U.S.C.
+§119(a) from Korean Patent Application No. 10-2012-
+0002259 filed on Jan. 9, 2012, the disclosure of which is
+hereby incorporated by reference in its entirety.
+
+FIELD OF THE INVENTION
+
+[0002] Embodiments of the inventive concept relate to a
+communication method in a distributed parallel simulation,
+and more particularly, to a method of systematically verifying
+design from an electronic system level (ESL) to a gate level
+using a simulation and an apparatus for performing the
+method.
+
+BACKGROUND
+
+[0003] Semiconductor design verification simulation
+includes a process of building a computer-executable model
+including a design under verification (DUV) or at least one
+design object within the DUV and test bench (TB), which
+drives the design object in software, translating the computer-
+executable model into a sequence of machine instructions of
+athrough a simulation compilation process, and executing the
+sequence on the computer. Therefore, a simulation is carried
+out by the sequential execution of machine instructions of a
+computer.
+
+[0004] There are many simulation techniques such as
+event-driven simulation, cycle-based simulation, compiled
+simulation, interpreted simulation, and co-simulation. In
+view of this, simulation represents a variety of processes in
+which an object to be designed or manifested is executed in
+software on a computer at a proper abstraction level through
+amodeling process to imitatively realize the operational func-
+tions or operational characteristics of the object. There are
+many abstraction levels in semiconductor design such as a
+gate-level (GL), register transfer level (RTL), transaction
+level, architecture level, behavioral level, algorithm level, and
+so on.
+
+[0005] The advantage of simulation is that the operational
+functions or characteristics of a design object can be virtually
+evaluate before the design object is physically implemented
+and that high flexibility is provided due to the software nature
+of the simulation. However, since the simulation is carried out
+by the sequential execution of machine instructions, simula-
+tion speed is very slow when the complexity of the design
+object is large like a semiconductor device such as an appli-
+cation processor of a smart phone, which can include 100
+million gates or more. For instance, when an event-driven
+simulation ofa design including 100 million gates is executed
+at a speed of 1 cycle/sec for a gate, it is estimated to take 3.2
+years, or more, to simulate a 100 million gate design for 100
+million cycles.
+
+SUMMARY
+
+[0006] According to some embodiments of the inventive
+concept, there is provided a distributed parallel simulation
+method. In the method, a plurality of local simulations is
+executed in parallel for a plurality of local design objects,
+respectively. The local design objects are included in a model
+
+Jul. 11, 2013
+
+at a specific abstraction level and are spatially distributed. At
+least one actual output is generated using at least one of the
+local design objects in a current local simulation of the plu-
+rality of local simulations. At least one expected output and
+the at least one actual output in the current local simulation
+are compared. Values of the at least one actual output and
+position information of the values from the current local
+simulation are transmitted to at least one remaining local
+simulation of the plurality of local simulations in response to
+a determination from the comparison that a difference exists
+between the at least one expected output and the at least one
+actual output.
+
+[0007] In an embodiment, the method further comprising
+performing the local simulations by a plurality of design
+verification apparatuses, respectively, connected to each
+other through a network.
+
+[0008] In an embodiment, each of the design verification
+apparatuses includes at least one of a computer, central pro-
+cessing unit core, and a processor.
+
+[0009] In an embodiment, the method further comprises
+generating one or more inputs from the expected inputs, the
+values, and the position information of the values; and execut-
+ing the at least one remaining local simulation using the one
+or more inputs.
+
+[0010] Inan embodiment, generating the at least one actual
+output comprises generating the at least one actual output
+based on expected inputs used in a run-with-expected input/
+output mode or actual inputs used in a run-with-actual input/
+output mode.
+
+[0011] In an embodiment, the method further comprises
+switching the current local simulation to the run-with-actual
+input/output mode using the actual inputs in response to the
+difference being determined while the current local simula-
+tion is executed in the run-with-expected input/output mode
+using the expected inputs.
+
+[0012] In an embodiment, the method further comprises
+rolling back the current local simulation to a specific rollback
+time in response to the specific rollback time for rollback
+being received.
+
+[0013] In an embodiment, detecting a number of matches
+between the expected inputs and the actual inputs while the
+current local simulation executes in the run-with-actual input/
+output mode using the actual inputs; and switching the cur-
+rent local simulation to the run-with-expected input/output
+mode using the expected inputs based on a result generated in
+response to detecting the number of matches.
+
+[0014] In an embodiment, the method further comprises
+transmitting a current simulation time for rollback from the
+current local simulation to the at least one remaining local
+simulation among the plurality of local simulations in
+response to a mismatch between the expected outputs and the
+actual outputs.
+
+[0015] In an embodiment, a non-transitory computer read-
+able recording medium for recording a computer program is
+provided for executing the distributed parallel simulation
+method.
+
+[0016] According to some embodiments of the inventive
+concept, there is provided a distributed parallel simulation
+method. A plurality of local simulations is executed in paral-
+lel for a plurality of local design objects, respectively. The
+local design objects are included in a model at a specific
+abstraction level and are spatially distributed. A first output
+generated at a first simulation time in a current local simula-
+tion of at least one of the local design objects among the
+

@@ -1,0 +1,17 @@
+U.S. Patent Mar. 31, 2009 Sheet 46 of 102 US 7,512,728 B2
+
+2x30 Header, SMD, component side
+
+ha SRO 2x30 Receptacle, SMD, solder side
+
+2x45, 2x30 Header, thru hole, component side
+
+1843
+— 2x45, 2x30 Receptacie, thru hole, solder side
+1844
+R-pack, SMD, component side
+1845
+
+“EEE R-pack, SMD, solder side
+
+FIG. 43

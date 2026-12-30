@@ -1,0 +1,1401 @@
+US005822564A
+
+Ulllted States Patent [19]
+
+[11] Patent Number:
+
+Chilton et al.
+
+[45]
+
+[54]
+
+5,084,824
+5,088,033
+
+1/1992 Lam et al. ............................ .. 364/490
+2/1992 Binkley etal. .
+395/500
+
+5,109,353
+
+4/1992 Sample et al. ..
+
+CHECKPOINTING IN AN EMULATION
+SYSTEM
+
+Date of Patent:
+
+[75] Inventors: John Chilton, Soquel; Tony Sarno,
+_
+
+,
+
+[73]
+
+’
+
+Oct. 13, 1998
+
+,
+
+a eman e
+
+a .
+
+"
+
+5,321,828
+5329 470
+
+’
+
+375/107
+
+6/1994 Phillips et al. ..
+395/500
+71994 S
+l
+t l. ........................ .. 364 578
+
+’
+
+Mountain View, Calif.
+
+/
+
+amp 6 e a
+
+/
+
+(List continued on next page.)
+OTHER PUBLICATIONS
+
+[21] Appl. No.: 672,762
+
+G'R.“Elt'fthM
+
+Related US‘ Application Data
+
+Malinia_k’ L" “Pin Multiplfzxing Yields LOW_COSt Logic
+
+6
+
+Emulation”, Electronic Design, Jan. 22, 1996.
+Agarwal, Anant, “Virtual Wires TM A Technology for
+Massive Multi—FPGASystems”, Vistual Machine Works (no
+publication date given).
+
+Int. Cl. .......................... .. G06F 9/455; G06F 17/50
+US. Cl. ............................................................ .. 395/500
+Field of Search ................................... .. 364/488—491,
+
+364/578; 395/500
+
+[56]
+
+”Elt'E'
+
+sxllgikljilgesliiM Hardware 5Emulator , Virtual
+6C Machine
+
+[60] Provisional application No. 60/019,078 Jun. 3, 1996.
+[51]
+[52]
+[58]
+
+..................... ..
+
+5,259,006 11/1993 Price et a1.
+
+Assignee: Quickturn Design Systems, Inc.,
+
+[221
+
+. 364/578
+
+gailple 91421-1 -------------------------
+
+23325332631lcgggjéhaefer’
+y
+
+5,822,564
+
+“Virtual Wires Published Papers,” Various Dates.
+“VHDL MiXed—Level Fault Simulator”, N/A.
+
+References Cited
+
+VirtuaLogic SLI Emulation System, “VirtuaLogic SLI”,
+N/A.
+“Logic Emulation for the Masses Arrives”, N/A.
+
+U-S- PATENT DOCUMENTS
+3,955,180 5/1976 Hirtle ................................. .. 340/1725
+4,306,286 12/1981 Cooke et a1. .
+
+“Ikos Systems to Acquire Virtual Machine Works,” N/A>
+Mar- 26, 1997, PP- 1 & 2
+
+4,357,678
+
+11/1982
+
+4,527,249
+
+7/1985 Van Brunt ............................. .. 364/578
+
+Davis .
+
+P’lW’yEmml'W—KeV1PJ~Teska
+
+_
+
+_
+
+_
+
+475837169
+
+4/1986 cooledge _
+
+Assistant Examzner—Ayn1 Mohamed
+
+4,587,625
+
+5/1986 Marino et a1. ........................ .. 364/578
+
+Attorney, Agent, or Firm—Lyon & Lyon LLP
+
+4,656,580
+
+4/1987 Hitchcock, Sr. et al. .
+
+4,695,968
+
+9/1987 Sullivan, 11 et a1. .
+
+4,697,241
+
+9/1987
+
+[57]
+
+477257971
+
+2/1988 Doshi et a1‘ ~~~~ n
+
+4,769,817
+
+9/1988 Krohn et a1. ............................ .. 371/23
+
+ABSTRACT
+
+Lavi ...................................... .. 364/488
+
+.
+
+364578
+
+A method and apparatus for outputting a current state of a
+real-Mme clrclllt emulator- When the emulator 15 Set to 4
+
+4,782,461 11/1988 Mick et al. .
+
+predetermined state, it checkpoints the contents of certain
+
+?e] et a] -
+
+memory and registers at the time it enters the predetermined
+
+,
+
+,
+
+e1 et a .
+
+.
+
+478197150
+
+4/1989 Jennings et a1‘ '
+
+4 862 347
+
+8/1989 Rudy _
+
+-
+
+state. The output of the emulator can be used as input to the
+emulator or as input to another system, such as a simulator,
+
+4,879,646 11/1989 Iwasaki et al. _
+4,914,612 4/1990 B6606 CI 8.1. .......................... ..
+4,972,334 11/1990 Yamabe et a1‘
+364/200
+5,031,129
+
+7/1991 Powell et al. .
+
+364/717
+
+5,036,473
+
+7/1991
+
+364/488
+
+5,068,812
+
+11/1991 Schaefer et al. ...................... .. 364/578
+
+Butts et a1. ..... ..
+
+which does not operate in real-time. If the simulator also
+generates an Output having Same format, the Output of the
+simulator can also be input to the real-time emulator.
+2 Claims, 46 Drawing Sheets
+222
+
+iGN/
+204
+
+/00\
+SCAN
+W
+
+F’Q‘jj
+EMUWOR
+
+REGS
+
+SCAN
+OUT
+
+MEM
+
+K200
+SHVIULATOR
+
+T
+MEM
+
+270 MOM SBA/12m MODE
+
+SCAN
+
+OUT
+
+[N
+
+__
+
+]
+
+CHECKPOWTED DA
+CHECKPWNTED DATA
+CHHIKPOINTED DATA
+
+5,822,564
+Page 2
+US. PATENT DOCUMENTS
+
+$332 2550?‘;
+
+5,448,496
+5,448,522
+
+9/1995 Butts et a1. ........................... .. 364/488
+9/1995 Huang ................................... .. 365/189
+
+"""""""""""" " ggjggg
+
+5,452,231
+
+9/1995 Butts e161. ........................... .. 364/489
+
+5345580
+
+9/1994
+
+Tamaru etaL _
+
+__ 395/500
+
+5,452,239
+
+9/1995
+
+573527123
+
+10/1994 Sample et aL _
+
+439/61
+
+5,475,624
+
+12/1995 West ...................................... .. 364/578
+
+13616161. .............................. .. 364/578
+
+5,377,123
+
+12/1994 Hyman ........ ..
+
+.. 364/489
+
+5,475,830
+
+12/1995
+
+5,386,550
+
+1/1995 Yumioka e161. .
+
+.. 395/575
+
+5,477,475
+
+12/1995 Sample 91 a1
+
+Chen et a1~
+
+~- 395/364
+-- 364/578
+
+5,396,498
+
+3/1995 Lestral e161. ..
+
+.. 371/371
+
+5,551,013
+
+8/1996 Beausoliel er al-
+
+-- 395/500
+
+5,425,036
+
+6/1995 Liu 8661,
+
+371/23
+
+5,572,710
+
+11/1996 AS666 e161. .......................... .. 395/500
+
+5,437,037
+
+7/1995
+
+Furuichi ................................ .. 395/700
+
+5,621,651
+
+4/1997
+
+Swoboda ............................... .. 364/489
+
+U.S. Patent
+
+Oct. 13,1998
+
+Sheet 2 0f 46
+
+752 i
+
+750 \
+F-H
+
+755
+
+7/
+
+750
+
+755
+
+7/
+
+r’’%
+
+0
+1
+2
+
+5,822,564
+
+O
+
+752
+A
+
+U.S. Patent
+
+Oct.13,1998
+
+Sheet3 0f 46
+
+5,822,564
+
+,/32
+64
+
+SHIFT/SHADOW REGISTER
+
+?
+
+(256PERHYDRA)
+
+785
+
+PROGRAM
+
+64:1
+
+6, LENGTH
+
+SELECTOR
+
+/
+
+I,
+
+78.2
+
+’
+
+’
+
+48.1
+
+5 INPUTMUX
+
+-
+
+CONTROL
+
+SELECTOR+—'_
+
+I,
++ +
+
+’
+
+2:1
+
+I
+
+1
+
+SELECTOR \754 CONTROL
+O
+
+1 /755
+
+64
+
+.
+
+/
+
+63
+
+SHADOW
+63
+
+<
+
+\
+
+SHIFT
+
+/
+
+REGISTER
+
+VALUES CLOCKED IN
+
+(63 LONG)
+
+TO 0-6 AT CLOCK O
+
+$64
+FIG. 3
+
+U.S. Patent
+
+Oct. 13,1998
+
+Sheet 4 0f 46
+
+5,822,564
+
+P202
+CONTROL 4
+
+f
+
+ZZZ
+
+33
+
+CON
+CONTROL
+
+2:1
+
+CONTROL
+CONTROL 1
+
+2
+CONTRO
+DATA
+
+REGISTER
+
+I
+
+EMULATION
+LOGIC
+
+OUTPUT 1
+
+DAT
+REGISTER
+EMULATION
+LOGIC
+
+1
+
+HLU
+OUTPUT 2
+
+HLU
+OUTPUT 3
+
+HLU
+OUTPUT 4
+
+FIG. 4
+
+U.S. Patent
+
+Oct. 13,1998
+
+Sheet 6 0f 46
+
+EMULATION MEMORY
+
+5,822,564
+
+4KX32
+RAM
+
+DATA
+
+To
+
+3
+
+32
+32:1
+ELECTO
+
+LUS
+
+32
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 8 0f 46
+
+5,822,564
+
+[300
+$13
+
+D M
+D
+
+Q
+
+Q2
+
+D
+
+Q
+
+03
+
+>
+
+Q1
+Q2
+Q0
+Q1
+Q2
+Q3
+
+Q1
+Q3
+
+>
+
+:D
+
+FIG. 8A
+
+U.S. Patent
+
+Oct. 13,1998
+
+Sheet 9 0f 46
+
+mm6E
+
+3Q?NXPMXN
+
+V520
+
+Em i
+
+5,822,564
+
+méo
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 10 0f 46
+
+5,822,564
+
+/7
+
+54
+
+53
+
+/
+
+/
+
+I/O
+CONTROLLER
+
+SYSTEM
+MEMORY
+
+CENTRAL
+PROCESSOR
+
+IV
+
+TyI
+
+"I
+
+4 I
+
+A}
+
+PR'NTER
+
+I
+
+/
+
+M
+
+A‘
+
+v
+
+"
+
+FIXED DISK
+
+EXTERNAL
+INTERFACE
+
+DISPLAY
+ADAPTER
+M
+
+v
+IvIONITOR
+
+55
+
+56
+
+/
+
+JV /
+
+SERIAL PORT
+
+KEYBOARD
+
+FIG. 10
+
+P
+
+U.S. Patent
+
+Oct. 13, 1998
+
+Sheet 12 0f 46
+
+5,822,564
+
+LOGIC PROCESSOR I/O DEPENDENCIESI
+LOGIC
+
+INPUT VALUE
+
+PROC
+A
+
+EARLIEST TIME
+
+OUTPUT VALUE
+
+AVAILABLE
+
+LATEST TIME REQUIRED
+
+(GENERATED)
+
+(USED)
+QO (STORED)
+CLEAR
+
+CLOCKgPOSEDGE
+
+0
+2
+2
+
+(NEXT PROGRAM CYCLE)
+
+(NEXT PROGRAM CYCLE)
+
+Q0 (STORED)
+OI (STORED)
+CLEAR
+
+CLOCK_POSEDGE
+OO (STORED)
+OI (STORED)
+O2 (STORED)
+
+(NEXT PROGRAM CYCLE)
+
+CLEAR
+
+CLOCK_POSEDGE
+(NEXT PROGRAM CYCLE)
+O2
+CLEAR
+
+CLOCK_POSEDGE
+CLEAR
+
+(BEFORE A, B, C & D)
+
+CLOCK_DELAYED
+
+(NEXT PROGRAM CYCLE)
+
+CLOCK_POSEDGE
+
+(BEFORE A, B, c & D)
+
+C3 (INPUT)
+RESET (INPUT)
+CLOCK (INPUT)
+
+CLOCK_DELAYED
+
+O
+
+(STORED)
+CLOCK
+
+FIG. 12
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 13 0f 46
+
+5,822,564
+
+ASSIGNMENT OF LOGIC PROCESSORS TO EMULATOR RESOURCES:
+
+OUTPUT VALUE
+GO
+O1
+O2
+O3
+CLEAR
+CLOCK_DELAYED
+CLOCK_POSEDGE
+
+LOGIC
+PROC
+A
+B
+C
+D
+E
+F
+G
+
+TIME
+SLICE
+2
+2
+2
+2
+I
+I
+I
+
+LOGIC
+UNIT
+O
+O
+O
+O
+O
+O
+O
+
+LOGIC
+OUTPUT
+3
+2
+I
+O
+0
+2
+I
+
+FIG. 13
+
+ASSIGNMENT OF PRIMARY INPUTS TO LOGIC BUS LOCATIONS:
+INPUT VALUE
+CO
+CI
+C2
+C3
+RESET
+CLOCK
+
+TIME SLICE
+0
+0
+0
+0
+0
+O
+
+FIG. 14
+
+LOGIC BUS WIRE
+352
+353
+354
+355
+356
+357
+
+LOGIC BUS
+WIRE
+355
+354
+353
+352
+352
+354
+353
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 14 0f 46
+
+5,822,564
+
+Y
+
+I
+
+g
+m
+.
+g
+m
+‘limInim154m 5m : 45m Jim
+
+5
+
+SUMO SUM1 UMZ SUMS
+
+RODTERM0.1.2D
+
+D.
+RI
+TERM
+0-
+
+RODTERM.9
+
+I -I
+
+LEAR
+
+I
+
+PCOLSEDCGK
+
+I
+I
+
+III
+
+I
+
+I - I.
+
+LUONGITCO
+
+I
+
+II
+IIII II
+I I I I II
+
+_CLOKDEAY
+
+III'IIIIIIII
+
+'4 I I I I I I I I
+
+ii iiiiiiiiiil
+"'EWWV'IIIIIIII
+
+P(1CRYOGRLAME) TIME:
+
+LOCATIN:
+
+PRES T CUMRE2N—T BLE RES T _—l PRES T CUSRRENTLATNEXT—NABLE RES T _I
+NEXTLA
+TD
+
+2C
+
+0
+O
+
+EN[I—
+
+__|
+
+O
+
+CLOCK
+
+gSUTNREXT_NT
+
+:-*-:II I-I —-lPREST ENAB—LEREST _ | —_IPREST CSUMR-IWREEINTiBE REST _|
+
+I
+
+I
+
+II7I."‘I
+
+LA—
+
+I'l''I'EI lI:IlI, I
+
+CLOCK P'IIIIIIII
+‘
+DELAYEE
+INPUT I .I‘I'I‘I‘I‘I‘I‘I
+
+SuNmEXT—
+
+I' I'l' l'I l -‘IIIF .I.I
+
+FIG. 15
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 15 0f 46
+
+CLOK_PSEDG
+
+I
+
+‘II-:I‘.I:
+-=.
+I
+
+I
+
+‘I I‘I
+
+I
+
+5,822,564
+
+I'llI'llI.‘I‘ IIII.‘
+
+il-il I‘I‘ L2Q1uRENTNEXT
+HITNBLE RES T _I0 0_1 CUR LASTEN
+REG0Q3SW8
+
+RNENXT
+
+PRES T LAgTO3— R_ESET g0 0—_I PRES T
+SCUUMO— 11ENBLECL—OCK
+
+POG)SEDG
+
+T
+LA
+
+CU EN
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 16 0f 46
+
+5,822,564
+
+1K:1 MUX SETTINGS FOR TIME 1 LOGIC UNIT 0.
+INPUT INDEX
+
+SELECT VALUE
+
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+1O
+
+508
+511
+381
+253
+509
+381
+639
+383
+511
+255
+63
+
+SHIFT REGISTER
+INDEX
+7
+23
+37
+51
+71
+85
+105
+
+SHIFT REGISTER
+DELAY
+4
+1
+3
+3
+3
+3
+1
+
+TIME
+GENERATED
+1
+0
+2
+2
+2
+2
+0
+
+117
+135
+147
+160
+
+1
+1
+1
+1
+
+0
+U
+0
+0
+
+SHIFT REGISTER
+DELAY
+1
+1
+4
+4
+4
+4
+
+TIME
+GENERATED
+1
+1
+2
+2
+2
+2
+
+FIG. 17
+
+1K:1 MUX SETTINGS FOR TIME 2 LOGIC UNIT 0.
+
+INPUT INDEX
+
+SELECT VALUE
+
+O
+1
+2
+3
+4
+5
+
+447
+191
+380
+252
+508
+380
+
+SHIFT REGISTER
+INDEX
+6
+18
+37
+51
+71
+85
+
+FIG. 18
+
+U.S. Patent
+
+0a. 13, 1998
+
+Sheet 17 0f 46
+
+5,822,564
+
+4811 IVIUX SETTINGS FOR TIME 0
+
+IVIUX INDEX
+23
+I05
+I17
+135
+I47
+160
+
+SELECT
+VALUE
+44
+44
+44
+44
+44
+44
+
+LOGIC BUS
+WIRE
+357
+356
+355
+354
+353
+352
+
+LOGIC UNIT
+I
+1
+O
+O
+0
+O
+
+LOGIC
+OUTPUT
+1
+O
+3
+2
+I
+O
+
+INPUT VALUE
+CLOCK
+RESET
+C3
+C2
+C1
+CO
+
+FIG. 19
+
+48:1 IVIUX SETTINGS FOR TIME 1
+MUX INDEX
+
+5
+7
+I8
+
+SELECT
+VALUE
+44
+44
+44
+
+LOGIC BUS
+WIRE
+353
+354
+352
+
+LOGIC UNIT
+
+O
+O
+O
+
+LOGIC
+OUTPUT
+I
+2
+0
+
+INPUT VALUE
+
+CLOCK_POSEDGE
+CLOCK_DELAYED
+CLEAR
+
+FIG. 20
+
+48:1 MUX SETTINGS FOR TIME 2
+MUX INDEX
+37
+51
+71
+85
+
+SELECT
+VALUE
+44
+44
+44
+44
+
+LOGIC BUS
+WIRE
+352
+353
+354
+355
+
+LOGIC UNIT
+0
+O
+O
+O
+
+FIG. 21
+
+LOGIC
+OUTPUT
+0
+1
+2
+3
+
+INPUT VALUE
+Q3
+Q2
+Q1
+O0
+
+U.S. Patent
+
+Oct.13,1998
+
+Sheet 18 0f 46
+
+5,822,564
+
+202
+
+204
+7
+
+00\
+
+m
+
+SCAN
+
+EMULATOR
+
+L REGS
+m
+
+SCAN
+
+[200
+SIMULATOR
+
+MEM
+OUT
+i4 _’
+MEM
+
+270 MODE SCAN270 Hing ICAN
+OUT
+
+A
+
+IN
+
+

@@ -1,0 +1,20 @@
+U.S. Patent Mar. 31, 2009 Sheet 70 of 102 US 7,512,728 B2
+
+SIMULATION
+
+Reconfigurable j
+Computing (RCC) Array
+
+RCC Computing
+System (with clocks
+Software Model)
+
+2082
+
+PCI BUS
+
+Incorporate into RCC Array
+
+SS
+
+FIG. 67

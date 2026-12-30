@@ -1,0 +1,160 @@
+US 8,806,404 B2
+
+19
+
+The out node of the multiplexer 910 is connected to a
+controllable pull-up transistor p1 that pre-charges the out
+node in some embodiments. In other embodiments, pre-
+charge is not performed, and the controllable pull-up transis-
+tor pl is omitted. In addition, the transistors within the cross-
+coupled inverters may be sized to produce a low input voltage
+threshold (e.g., the size ratio of the pmos to nmos device may
+be 1:2 as oppose to a typical inverter that is 2:1). The pull up
+transistors p2 and p3 may also be sized with relatively long
+gate lengths to prevent fighting with the circuits driving the
+inputs of the multiplexer 900.
+
+One of ordinary skill in the art will recognize that the
+multiplexer 910 or 960 may be implemented using different
+circuit elements in different embodiments. For example, the
+multiplexer 910 could be implemented using transmission
+gates at its inputs. In some embodiments, the circuits use an
+eight-loopered system with one select line (e.g., sell to sel9)
+active in each sub-cycle. In such a system, eight sub-cycles
+use eight select lines. In some such embodiments, when one
+of the select lines, or one of the configuration cells connected
+to a particular select line, is not working (as a result of defect,
+damage, wear-and-tear, etc.) the “extra” select line is used as
+a substitute for the non-working select line.
+
+IV. Energy Consumption in Reconfiguration
+
+A. Overview of Energy Consumption
+
+As shown in the section ITI, in some embodiments, provid-
+ing a separate set of configuration bits in each sub-cycle
+includes driving a different select line in each sub-cycle fora
+given set of configuration selecting multiplexers. When a
+configuration selecting multiplexer has a configuration bit in
+one sub-cycle that has a different value than the correspond-
+ing configuration bit in the next sub-cycle, the output of the
+configuration selecting multiplexer changes from one sub-
+cycle to the next. The circuitry that implements the configu-
+ration bit consumes some baseline amount of energy to power
+the configuration cell for the bit, as well as the multiplexer
+that selects the value for the bit in a given sub-cycle, the
+configurable circuit that is configured with the bit ete. How-
+ever, some operations use more energy in a given sub-cycle
+than others.
+
+FIG. 10 conceptually illustrates the energy consumed in
+supplying one configuration bit for one sub-cycle. Different
+amounts of energy are used for maintaining a select line, for
+changing the select line without changing the configuration
+value, and for changing the select line and the configuration
+value. The figure shows baseline energy 1010, select line
+switching energy 1020, and configuration value switching
+energy 1030.
+
+Baseline energy 1010 represents the average amount of
+energy needed merely to maintain a configuration selecting
+multiplexer (that selects among the configuration cells for a
+single configuration value) on the same select line for one
+sub-cycle beyond the initial sub-cycle in which that configu-
+ration is activated. Select line switching energy 1020 repre-
+sents the average amount of energy needed to switch a con-
+figuration selecting multiplexer (and thus one set of
+configuration cells) to a different select line without changing
+the configuration value. For example, this would occur when
+the configuration cells that each select line activates store the
+same value.
+
+Configuration value switching energy 1030 represents the
+average energy consumed in changing one configuration
+selecting multiplexer (and thus one set of configuration cells)
+to a different select line while also changing the configuration
+value (i.e., changing the configuration bit from “0” to “1” or
+from “1” to “0”). Configuration value switching energy 1030
+is larger than select line switching energy 1020. The differ-
+
+25
+
+40
+
+60
+
+20
+
+ence in the sizes of energy 1030 and energy 1020 conceptu-
+ally illustrates that some energy is saved if a configuration bit
+has the same value from one sub-cycle to an adjacent sub-
+cycle, even if the select line changes. Select line switching
+energy 1020 is larger than baseline energy 1010. The differ-
+ence in the sizes of energy 1020 and energy 1010 conceptu-
+ally illustrates that more energy can be saved by not switching
+from one select line to another in a given sub-cycle than by
+changing the select line without changing the configuration
+value.
+
+FIG. 10 does not present the energy to scale. Some embodi-
+ments may have larger or smaller differences in the energy
+consumed for maintaining a configuration and the energy
+consumed for changing a configuration. Other embodiments
+may have larger or smaller differences in the energy con-
+sumed for switching a select line and not switching a selec
+line. There may be other factors in the energy consumption
+than the factors described herein. For example, some embodi-
+ments use different amounts of energy to maintain a configu-
+ration value of “0” than to maintain a configuration value o
+“1”. Similarly, some embodiments use different amounts of
+energy to switch from a “1” to a “0” than to switch from a “0”
+toa“1”.
+
+B. Energy Consumption in Changing Configuration Bits
+
+As described in section IV.A., the reconfigurable circuits o
+some embodiments use less energy to maintain the same
+configuration bit value than to change (toggle) the configu-
+ration bit value. Accordingly, to save energy, the placemen
+and routing processes of some embodiments reduce the num-
+ber of configuration bit changes (amount of toggling) per-
+formed during runtime of a reconfigurable IC. This section
+(IV.B.) describes various combinations of configurations (in
+consecutive reconfiguration cycles). The number of bits that
+toggle from one reconfiguration cycle to the next aftects the
+amount of energy used when reconfiguring. Accordingly, this
+section also describes the number of bits that toggle when the
+various described combinations of configurations are used in
+adjacent sub-cycles. Placement and routing processes that
+minimize the number of configuration bit changes by prefer-
+entially placing configurations that result in fewer configura-
+tion changes are described in section IV.C., below.
+
+FIGS. 11-14 illustrate logic tables for various pairs of
+configurations. The pairs of configurations in the figures
+show which configuration bits flip when changing a three-
+input (eight-configuration-bits per sub-cycle) reconfigurable
+LUT from one configuration to another. FIG. 11 illustrates
+examples of tables that represent keeping a three-input (eight-
+configuration-bit) LUT in the same configuration (a logica
+AND gate that ANDs inputs B and C) from one sub-cycle to
+the next (e.g., sub-cycle 1 to sub-cycle 2). The figure shows an
+unchanging configuration in order to describe the features o
+the logic table without the complication of changing configu-
+ration bit values. The figure shows the LUT configurations
+along with the corresponding outputs. The figure includes
+logic tables 1110 and 1120. Logic table 1110 includes inpw
+columns 1112, 1114, and 1116 and output column 1118.
+Logic table 1120 includes input columns 1122, 1124, and
+1126 and output column 1128. The first three values in each
+row of the tables represent one possible set of inputs for the
+three-input LUT. The fourth value in each row of the tables
+represents the output of the reconfigurable LUT for the inputs
+given in the row.
+
+Input columns 1112, 1114, and 1116 collectively represent
+every possible permutation of inputs for the input terminals of
+a three-input reconfigurable LUT in sub-cycle 1. Output col-
+umn 1118 represents the reconfigurable LUT’s configuration
+bit values in sub-cycle 1. The configuration determines the
+

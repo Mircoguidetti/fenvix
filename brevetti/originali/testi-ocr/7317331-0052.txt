@@ -1,0 +1,155 @@
+US 7,317,331 B2
+
+25
+
+for the eight loopered mode, or the three one-hot signals
+necessary for the six loopered mode.
+
+FIG. 47 illustrates an example of one such variable local
+sub-cycle signal generator 4700 of some embodiments of the
+invention. The variable local signal generator 4700 is similar
+to the local sub-cycle signal generator 4600 of FIG. 46,
+except that it also includes a configurable two-to-one mul-
+tiplexer 4705 in the feedback paths between the outputs of
+the latches 4310 and 4320 and the input of the first latch
+4305. This two-to-one multiplexer 4705 allows the local
+sub-cycle signal generator 4700 to act either as the local
+sub-cycle signal generator 4300 for an eight loopered opera-
+tion, or as the local sub-cycle signal generator 4600 for a six
+loopered operation.
+
+Specifically, the select line 4715 of the multiplexer 4705
+is tied to the output of the storage cells 4710, which stores
+the configuration of the multiplexer. When the configuration
+value is 0, the multiplexer 4705 connects the output of the
+fourth latch 4320 to the input of the first latch 4305 in a cross
+coupled manner. This results in the clock generator 4700
+operating like the clock generator 4300, and producing two
+sets of four one-hot signals that allow the multiplexers 4240
+and 4245 to operate in an eight loopered mode (i.e., to allow
+these multiplexers to loop through all eight storage elements
+4205).
+
+On the other hand, when the configuration value is 0, the
+multiplexer 4705 connects the output of the AND/NAND
+gates 4605 and 4610 to the input of the first latch 4305. This
+results in the clock generator 4700 operating like the clock
+generator 4600, and producing two sets of three one-hot
+signals that allow the multiplexers 4240 and 4245 to operate
+in a six loopered mode. In other words, the two sets of three
+one-hot signals cause the multiplexers 4240 and 4245 to
+loop through all six of the eight storage elements 4205.
+When these multiplexers are operating in the six loopered
+mode, some embodiments set the signals that drive the
+fourth pairs of transistors in these multiplexers to values that
+turn off these transistors (i.e., set the STO[3] and ST1[3] to
+low).
+
+A slight modification to the local sub-cycle signal gen-
+erator 4700 would also allow this generator to generate
+sub-cycle signals STO and ST1 of FIG. 27, which, in turn,
+would allow the multiplexers 4240 and 4245 to operate in a
+four loopered mode (i.e., to allow these multiplexers to loop
+through four of the eight storage elements 4205). This
+modification entails (1) replacing the two-to-one multiplexer
+4705 with a three-to-one multiplexer that also receives the
+inverted output of latch 4310, and (2) adding a circuit (e.g.,
+an AND gate or a multiplexer) that can selectively feed a
+constant low signal into the latches 4315, to power down this
+latch and the latch 4320 during a four-loopered operation.
+
+FIG. 48 illustrates the configurable IC 4800 of some
+embodiments that takes advantage of the variable local
+sub-cycle signal generator 4700. As shown in FIG. 48, the
+configurable IC 4800 has four sections 4805, 4810, 4815,
+and 4820 that operate in different loopered modes and
+different clock rates.
+
+Tn some embodiments, each section of the configurable IC
+4800 (1) includes eight storage elements 4205 for storing up
+to eight configuration values for each configuration bit
+supplied to a configurable circuit, and (2) two multiplexers
+4240 and 4245 for reading each set of eight storage ele-
+ments. Each tile in each section also includes two variably
+configurable local sub-cycle signal generators, like the clock
+generator 4700. Hence, by configuring the configurable local
+
+15
+
+40
+
+26
+
+sub-cycle signal generators in each tile, each tile can be
+configured to operate in either a six loopered mode or an
+eight loopered mode.
+
+As mentioned above by reference to FIG. 39, each local
+sub-cycle signal generator can base its operation on a
+different global clock signal. Accordingly, each tile can be
+configured to operate in different modes and different clock
+rates. For instance, FIG. 48 illustrates that (1) the tiles in
+section 4805 operate in an eight loopered mode that operates
+at a 2*CLK1 rate; (2) the tiles in section 4810 operate in a
+six loopered mode that operates at a 2*CLK1 rate; (3) the
+tiles in section 4815 operate in an eight loopered mode that
+operates at a 2*CLK2 rate; and (4) the tiles in section 4810
+Operate in a six loopered mode that operates at a 2*CLK2
+rate. In this example, CLK1 has a frequency that is twice
+CLK2.
+
+It is highly advantageous to have different sections of a
+reconfigurable IC operate at different reconfiguration rates
+through and/or through different reconfiguration sets. For
+instance, this ability allows the resources of the reconfig-
+urable IC that implement a core user design to operate at a
+first rate and/or a first looperness mode, while the resources
+of the reconfigurable IC that implement the input/outpw
+interface of the design to operate at a second rate and/or a
+second looperness mode.
+
+In some embodiments, the configurable IC that can oper-
+ate in different loopered modes, has different number o
+storage elements for configurable circuits that are to operate
+in different loopered modes. For instance, when the config-
+urable IC in these embodiments can operate in six and eigh
+loopered modes, the configurable IC will have (1) a first se
+of tiles that have six storage elements for storing the
+configuration values for each configuration bit of the con-
+figurable circuits in the first set of tiles, and (2) a second se’
+of tiles that have eight storage elements for storing the
+configuration values for each configuration bit of the con-
+figurable circuits in the second set of tiles.
+
+VI. Alternative Two Tiered Structure for Retrieving Data
+
+Several circuits described above utilize a two-tiered struc-
+ture for retrieving data (e.g., configuration data, enable data,
+etc.) on a sub-cycle basis. Examples of such circuits are the
+circuits illustrated in FIGS. 26, 28, 29, 42, and 45. These
+circuits employ multiple storage elements 2625 that store
+multiple sets of data for multiple sub-cycles. They also
+include two tiers of multiplexers, where two two-to-one
+multiplexers (e.g., 2640 and 2645) form the first tier and one
+two-to-one multiplexer (e.g., 2615) forms the second tier. In
+different circuits, the two tiers of multiplexers might have
+intervening circuits between them, such as pull-up transis-
+tors, AND’ ing transistors or gates, or even buffer circuits.
+The second-tier multiplexer runs at the clock rate CLK,
+while the first-tier multiplexers runs at half that rate. From
+the storage elements, these multiplexers together output data
+at a sub-cycle rate that is twice the clock rate CLK.
+
+Some embodiments that use this two-tiered structure,
+build the first tier of multiplexers into the sensing circuitry
+of the storage elements 2625. FIG. 49 illustrates an example
+of such an approach. Specifically, this figure illustrates four
+storage elements 2625a—2625d that are arranged in two
+columns 4950 and 4955. Each storage element stores one
+logical bit of data in a complementary format. This data
+might be configuration data, enable data, or any other data
+that needs to be provided to the reconfigurable IC on a
+sub-cycle basis.
+
+Each of the two complementary outputs of each storage
+element 2625 connects to a pair of stacked NMOS transis-

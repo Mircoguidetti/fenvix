@@ -1,0 +1,18 @@
+U.S. Patent Dec. 3, 2013 Sheet 54 of 69 US 8,598,907 B2
+
+3300
+
+Storage
+[ : Element
+
+3310b
+
+Single-Stage
+Multiplexer
+
+3320b
+
+I Retiming
+y Circuitry
+
+Figure 33A

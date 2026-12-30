@@ -1,0 +1,124 @@
+US 7,656,188 B2
+
+31
+
+ent frequencies when the different configuration
+circuits receive configuration data at different fre-
+quencies; and
+
+(c) a third set of configurable circuits for configurably
+performing sets of operations based on received con-
+figuration data, wherein the third set of configurable
+circuits changes configuration data at a third fre-
+quency that is different than the first and second fre-
+quencies.
+
+8. An integrated circuit (IC) comprising:
+
+first and second reconfigurable circuits for configurably
+performing a set of operations based on a set of configu-
+ration data;
+
+a first data supplying circuitry for supplying configuration
+data to the first reconfigurable circuit at a first frequency
+during a particular duration during the operation of the
+IC;
+
+a second data supplying circuitry for supplying configura-
+tion data to the second reconfigurable circuit at a second
+frequency during the particular duration, wherein the
+first and second frequencies are different;
+
+a first local signal generator for generating signals based on
+a clock signal to direct the first data supply circuitry to
+supply configuration data to the first reconfigurable cir-
+cuit at the first frequency; and
+
+asecond local signal generator for generating signals based
+on the clock signal to direct the second data supplying
+circuitry to supply configuration data to the second
+reconfigurable circuit at the second frequency.
+
+9. The IC of claim 8, wherein a particular data supplying
+circuit comprises (1) a set of input terminals for receiving sets
+of configuration data, (2) a set of output terminals for con-
+necting a particular configuration data set from a particular
+input terminal to a reconfigurable circuit, and (3) a set of
+select terminals for selectively connecting configuration data
+at an input terminal to the output terminal set at a specified
+frequency.
+
+10. A method of operating first and second reconfigurable
+circuits of an integrated circuit (IC), the method comprising:
+
+reconfiguring the first reconfigurable circuit at a first fre-
+quency during a particular duration during the operation
+of the IC; and
+
+5
+
+10
+
+20
+
+30
+
+32
+
+reconfiguring the second reconfigurable circuit at a second
+frequency during the particular duration, wherein the
+first frequency is different than the second frequency;
+
+wherein the first reconfigurable circuit is located in a firs
+section of the IC comprising a first set of reconfigurable
+circuits and the second reconfigurable circuit is located
+in a second section of the IC comprising a second set o
+reconfigurable circuit;
+
+wherein the first section further comprises a first set of
+
+configuration data and a first clock signal for supplying
+configuration data from the first set of configuration data
+to the first reconfigurable circuit at the first frequency
+and the second section further comprises a second set o
+configuration data and a second clock signal for supply-
+ing configuration data from the second set of configura-
+tion data to the second reconfigurable circuit at the sec-
+ond frequency.
+
+11. The method of claim 10, wherein reconfiguring the first
+and second reconfigurable circuits occurs at least twice dur-
+ing runtime of the IC.
+
+12. A method of reconfiguring configurable circuits of an
+integrated circuit (IC), the method comprising:
+
+supplying configuration data sets to a first set of the con-
+
+figurable circuits at a first frequency, wherein different
+configuration data sets configure a configurable circuit
+to perform different operations; and
+
+supplying configuration data sets to a second set of the
+
+configurable circuits at a second frequency that is dif-
+ferent from the first frequency; and
+
+supplying configuration data sets to a third set of the con-
+
+figurable circuits at a third frequency that is different
+frequency from the first and second frequencies.
+
+13. The method of claim 12, wherein supplying configu-
+ration data sets to the first set of the configurable circuits
+comprises setting the first frequency with a first clock signal.
+
+14. The method of claim 13, wherein supplying configu-
+ration data sets to the second set of the configurable circuits
+comprises setting the second frequency with a second clock
+signal.
+
+15. The method of claim 14, wherein the first and second
+clock signals are the same clock signal.
+
+* * * * *

@@ -1,0 +1,160 @@
+US 7,512,728 B2
+
+15
+
+larly useful in the debug process by allowing the user to go to
+a particular point or cycle very quickly using the hardware
+acceleration mode and then using software simulation to
+examine various points thereafter to debug the circuit design.
+Moreover, the SEmulation system makes all components vis-
+ible to the user whether the internal realization of the com-
+ponent is in hardware or software. The SEmulation system
+accomplishes this by reading the register values from the
+hardware model and then rebuilding the combinational com-
+ponents using the software model when the user requests such
+a read. These and other features will be discussed more fully
+later in the specification.
+
+The workstation 10 is coupled to a bus system 50. ‘The bus
+system can be any available bus system that allows various
+agents, such as the workstation 10, reconfigurable hardware
+model 20, and emulation interface 30, to be operably coupled
+together. Preferably, the bus system is fast enough to provide
+real-time or near real-time results to the user. One such bus
+system is the bus system described in the Peripheral Compo-
+nent Interconnect (PCI) standard, which is incorporated
+herein by reference. Currently, revision 2.0 of the PCI stan-
+dard provides for a 33 MHz bus speed. Revision 2.1 provides
+support for 66 MHz bus speed. Accordingly, the workstation
+10, reconfigurable hardware model 20, and emulation inter-
+face 30 may comply with the PCI standard.
+
+In one embodiment, communication between the worksta-
+tion 10 and the reconfigurable hardware model 20 is handled
+on the PCI bus. Other PCI-compliant devices may be found in
+this bus system. These devices may be coupled to the PCI bus
+at the same level as the workstation 10, reconfigurable hard-
+ware model 20, and emulation interface 30, or other levels.
+Each PCI bus at a different level, such as PCI bus 52, is
+coupled to another PCI bus level, such as PCI bus 50, if it
+exists at all, through a PCI-to-PCI bridge 51. At PCI bus 52,
+two PC] devices 53 and 54 may be coupled therewith.
+
+The reconfigurable hardware model 20 comprises an array
+of field-programmable gate array (FPGA) chips that can be
+programmably configured and reconfigured to model the
+hardware portion of the user’s electronic system design. In
+this embodiment, the hardware model is reconfigurable; that
+is, it can reconfigure its hardware to suit the particular com-
+putation or user circuit design at hand. If, for example, many
+adders or multiplexers are required, the system is configured
+to include many adders and multiplexers. As other computing
+elements or functions are needed, they may also be modeled
+or formed in the system. In this way, the system can be
+optimized to perform specialized computations or logic
+operations. Reconfigurable systems are also flexible, so that
+users can work around minor hardware defects that arise
+during manufacture, testing, or use. In one embodiment, the
+reconfigurable hardware model 20 comprises a two-dimen-
+sional array of computing elements consisting of FPGA chips
+to provide the computational resources for various user cir-
+cuit designs and applications. More details on the hardware
+configuration process will be provided.
+
+Two such FPGA chips include those sold by Altera and
+Xilinx. In some embodiments, the reconfigurable hardware
+model is reconfigurable via the use of field programmable
+devices. However, other embodiments of the present inven-
+tion may be implemented using application specific inte-
+grated circuit (ASIC) technology. Stull other embodiments
+may be in the form of a custom integrated circuit.
+
+In a typical test/debug scenario, reconfigurable devices
+will be used to simulate/emulate the user’s circuit design so
+that appropriate changes can be made prior to actual proto-
+type manufacturing. In some other instances, however, an
+actual ASIC or custom integrated circuit can be used,
+
+25
+
+35
+
+35
+
+16
+
+although this deprives the user of the ability to quickly and
+cost-effectively change a possibly non-functional circuit
+design for re-simulation and re-emulation. At times, though,
+such an ASIC or custom IC has already been manufactured
+and readily available so that emulation with an actual non-
+reconfigurable chip may be preferable.
+
+In accordance with the present invention, the software in
+the workstation, along with its integration with an externa
+hardware model, provides a greater degree of flexibility, con-
+trol, and performance for the end user over existing systems.
+To run the simulation and emulation, a model of the circui
+design and the relevant parameters (e.g., input test-bench
+stimulus, overall system output, intermediate results) are
+determined and provided to the simulation software system.
+The user can use either schematic capture tools or synthesis
+tools to define the system circuit design. The user starts with
+acircuit design of an electronic system, usually in draft sche-
+matic form, which is then converted to HDL form using
+synthesis tools. The HDL can also be directly written by the
+user. Exemplary HDL languages include Verilog and VHDL;
+however, other languages are also available. A circuit design
+represented in HDL comprises many concurrent components.
+Each component is a sequence of code which either defines
+the behavior of a circuit element or controls the execution of
+the simulation.
+
+The SEmulation system analyzes these components to
+determine their component types and the compiler uses this
+component type information to build different execution
+models in software and hardware. Thereafter, the user can use
+the SEmulation system of the present invention. The designer
+can verify the accuracy of the circuit through simulation by
+applying various stimuli such as input signals and test vector
+patterns to the simulated model. If, during the simulation, the
+circuit does not behave as planned, the user re-detines the
+circuit by modifying the circuit schematic or the HDL file.
+
+The use of this embodiment of the present invention is
+shown in the flow chart of FIG. 2. The algorithm starts at step
+100. After loading the HDL file into the system, the system
+compiles, partitions, and maps the circuit design to appropri-
+ate hardware models. The compilation, partition, and map-
+ping steps are discussed in more detail below.
+
+Before the simulation runs, the system must run a reset
+sequence to remove all the unknown “x” values in software
+before the hardware acceleration model can function. One
+embodiment of the present invention uses a 2-bit wide data
+path to provide a 4-state value for the bus signal—“00” is
+logic low, “01” is logic high, “10” is “z,” and “117 is “x.” As
+known to those ordinarily skilled in the art, software models
+can deal with “0,” “1,” “x” (bus conflicts or unknown value),
+and “z” (no driver or high impedance). In contrast, hardware
+cannot deal with the unknown values “x,” so the reset
+sequence, which varies depending on the particular appli-
+cable code, resets the register values to all “0” or all “1.”
+
+At step 105, the user decides whether to simulate the circuit
+design. Typically, a user will start the system with software
+simulation first. Thus, if the decision at step 105 resolves to
+“YES.” software simulation occurs at step 110.
+
+The user can stop the simulation to inspect values as shown
+in step 115. Indeed, the user can stop the simulation at any
+time during the test/debug session as shown by the dotted
+lines extending from step 115 to various nodes in the hard-
+ware acceleration mode, ICE mode, and post-simulation
+mode. Executing step 115 takes the user to step 160.
+
+After stopping, the system kernel reads back the state of
+hardware register components to regenerate the entire soft-
+ware model, including the combinational components, if the
+user wants to inspect combinational component values. After
+

@@ -1,0 +1,29 @@
+5020
+
+Memory
+
+address in
+binary
+
+5010
+
+Memory
+address 16-bit word in memory location
+
+| 9 | 00002 002 | BB |
+4 00000 100 | Ashe |
+Fig. 50 \ [- 1 [00000 001 | Aste _|
+
+| 1 | 00001 Bi5Bi4B13B12B11Bi9BeBgB7B¢BsB4B3B2BiBo
+fo | 00000 AisA14A13A12A11A1pAgAsA7AgAsAsA3A2A Ag
+
+5030 \
+\ 5040
+
+U.S. Patent
+
+Jul. 24, 2012
+
+Sheet 48 of 50
+
+US 8,230,182 B2

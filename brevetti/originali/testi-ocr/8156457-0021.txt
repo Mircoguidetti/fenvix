@@ -1,0 +1,156 @@
+US 8,156,457 B2
+
+11
+TABLE 3
+
+©
+om
+°
+
+NH RONKEONKMEONMHEO
+KAM OM K MOMKM HOD OCS
+
+NNNNK KM M ER ER oOo S
+
+Assuming that 4-valued Verilog variables a, b, and o are
+encoded in Boolean representation using Boolean variables
+(a, a’, a"), (b, b’, b") and (0, o', o"), respectively, according to
+‘Table 3, the Boolean representation generated from the AND
+operator in the computation graph resulting from Verilog
+expression “o=a&&b” is:
+
+o=a AND b
+
+o'=(a OR a’ OR a") AND (b' OR b") OR (a' OR a”)
+AND b
+
+o"=0
+
+The Boolean representations can be similarly derived for
+other type of operations in the computation graph. For
+instance, the posedge operator in the computation graph of
+the two-bit counter module previously described has the fol-
+lowing Boolean representation, where Boolean variables clk,
+clk’, and clk" encode the current value of signal clk and
+variables pclk, pclk', pclk" encode the previous value of the
+signal
+
+o=(NOT (pelk OR pelk’ OR pelk")) AND (clk OR clk’
+
+OR clk") OR (pelk’ OR pelk") AND clk AND
+(NOT (clk’ OR clk")
+
+o'=0
+o"=0
+pelk=clk:
+pelk'=clk’
+
+pelk"=clk”
+
+Code generator 216 in FIG. 2 generates machine code that
+can be used to concurrently simulate the hardware design
+under multiple scenarios. In some embodiments, this is done
+by compiling the Boolean representation 214 in FIG. 2 into a
+number of software subroutines that efficiently perform, with
+a single invocation, a given computation for N different simu-
+lation scenarios. Processing the original hardware design 202
+into a Boolean representation facilitates concurrent process-
+ing of N independent simulations of the design because logic
+operations in the Boolean representation can be directly com-
+piled into bitwise logic instructions. For example, logic
+operations such as AND, OR, and NOT can be compiled into
+x86 SIMD instructions PAND, POR, and PNOT, respectively,
+which perform bitwise logic operations on 128-bit words.
+Likewise, arithmetic operations in the Boolean representation
+can be either converted into a sequence of logic operations
+
+10
+
+15
+
+20
+
+25
+
+30
+
+40
+
+45
+
+50
+
+65
+
+12
+
+and, thence, compiled into bitwise logic instructions, or can
+be more directly compiled into SIMD arithmetic instructions
+such as the x86 instructions PADDD and PSUBD, which
+perform arithmetic addition and subtraction on 4 adjacent
+words of 32 bits each. Because of the limitations of the
+available instructions on the computing system on which
+concurrent simulation is executed, it may not be always pos-
+sible to compile a given operation in the Boolean representa-
+tion into a single machine instruction and, therefore, a more
+complex set of machine instructions may be generated. (For
+instance, when the number of concurrent simulations N is
+larger than the maximum parallelism offered by the available
+SIMD instructions.)
+
+FIG. 9 is a diagram illustrating the operations of an
+embodiment of a code generator for the example of a Verilog
+expression “o-a && b” discussed above. The example
+assumes that concurrent simulation is performed on a com-
+puting system supporting x86 SIMD operations; the number
+of concurrent simulations, N, is equal to 128; and Table 1 is
+used for the encoding of Verilog variables into Boolean vari-
+ables. Once the Boolean representation has been generated,
+the code generator builds a directed graph 900 that factors out
+redundant computation by sharing the results from common
+operations. According to directed graph 900, the result of the
+logic OR of Boolean variables a’ and a" is reused. The code
+generator compiles directed graph 900 into a machine code
+subroutine 910. Lines 1-3 in machine code 910 compute the
+value of Boolean variable 0; lines 4-13 in machine code 910
+compute the value of Boolean variable o'; lines 14-15 in
+machine code 910 compute the value of Boolean variable o".
+
+Memory layout 920 shows how the code generator allo-
+cates Boolean variables in the memory of the computing
+system on which concurrent simulation is executed. The
+example assumes that x86 register RDX is used to index the
+memory region where Boolean variables are allocated. Each
+Boolean variable is allocated in a memory word of 128-bits.
+The 1-th bit of each memory word is used to express the value
+of the Boolean variable in the i-th concurrent simulation of
+the hardware design. According to memory layout 920, the
+content of the 128-bit words associated with Boolean vari-
+ables a, a’, and a" are <0... 01>, <0... 10>, <1... 00>,
+respectively. In the first simulation, the least significant bits of
+the words correspond to a=1, a'=0, a"=0; hence, Verilog vari-
+able a corresponds to ‘1’; in the second simulation, a—0, a’=1,
+and a"=0; hence, Verilog variable a is “X’; in the N-th simu-
+lation, the most significant bits of the words correspond to
+a=0, a'=0, a"=1; hence, Verilog variable a is *7”. Likewise,
+according to memory layout 920, the content of the 128-bit
+words associated with Boolean variables b, b', and b" are
+<O...10>,<1...00>, <0... 00>, respectively, which is
+interpreted as follows: in the first simulation, the least signifi-
+cant bits of the words correspond to b=0, b'-0, b"=0; hence,
+Verilog variable b is ‘0’; in the second simulation b=1, b'=0,
+and b"=0 and, hence, Verilog variable b is ‘1’; in the N-th
+simulation b=-0, b'=1, b"=0 and, hence, Verilog variable b is
+‘0’. By using this technique, N (in this case, 128) simulations
+can be carried out concurrently, improving performance over
+existing non-concurrent simulation techniques in which only
+the last few bits of each memory word are used to store a
+Verilog variable value and the rest are unused.
+
+Insome embodiments, the concurrent simulation is used to
+simulate a given design under multiple test conditions. FIG.
+10 is a diagram illustrating example scenarios where N dif-
+ferent tests are provided for a hardware design. In this
+example, each test comprises a Design Under Test (DUT)
+component that includes the HDL code of the considered
+hardware design, and a Test Bench (TB) component that

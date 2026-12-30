@@ -1,0 +1,85 @@
+US 8,183,882 B2
+
+31
+the reconfiguring comprising:
+for a first reconfigurable circuit in a first section,
+
+repeatedly retrieving a first sequence of configuration
+data sets from a first sequence of storage element
+sets, and
+
+supplying repeatedly the retrieved configuration data
+sets to the first reconfigurable circuit to perform a
+first sequence of operations repeatedly; and
+
+for a second reconfigurable circuit in a second section,
+
+repeatedly retrieving a second sequence of configu-
+ration data sets from a second sequence of storage
+element sets, and
+
+supplying repeatedly the retrieved configuration data
+sets to the second reconfigurable circuit to perform
+a second sequence of operations repeatedly,
+
+wherein the rate of retrieval for the first reconfigurable
+circuit is different from the rate of retrieval for the
+second reconfigurable circuit.
+
+14. The method of claim 13, wherein the first section of the
+IC stores N configuration data sets for each ofa set of recon-
+figurable circuits in the first section, while the second section
+of the IC stores M configuration data sets for each of a set of
+reconfigurable circuits in the second section, wherein N and
+M are different integers.
+
+15. The method of claim 13, wherein each particular recon-
+figurable circuit is coupled to a configuration data supplying
+circuit that supplies the particular reconfigurable circuit’s
+configuration data sets.
+
+10
+
+15
+
+20
+
+25
+
+32
+
+16. The method of claim 15, wherein a first configurable
+data supplying circuitry in the first section is controlled dif-
+ferently than a second configurable data supplying circuitry
+in the second section.
+
+17. The method of claim 14, wherein a first configurable
+data supplying circuitry iterates through a smaller sub-set of
+configuration data sets for the first reconfigurable circuit than
+configuration data sets iterated through by a second config-
+urable data supplying circuitry for the second reconfigurable
+circuit.
+
+18. The method of claim 14, wherein first and second
+sections have storage capacity to store a same number of
+configuration data sets for each reconfigurable circuit in the
+two sections, but a reconfigurable circuit in the first section
+iterates through a smaller sub-set of the configuration data
+sets than a reconfigurable circuit in the second section.
+
+19. The method of claim 13, wherein the reconfigurable
+circuits include reconfigurable logic circuits each for recon-
+figurably performing a set of functions, wherein a configura-
+tion data set for a reconfigurable logic circuit specifies a
+function for the reconfigurable logic circuit to perform within
+the reconfigurable logic circuit’s set of functions.
+
+20. The method of claim 19, wherein the reconfigurable
+circuits further include reconfigurable interconnect circuits
+each for reconfigurably performing a set of interconnect
+operations, wherein a configuration data set for a reconfig-
+urable interconnect circuit specifies an interconnect operation
+for the reconfigurable interconnect circuit to perform within
+the reconfigurable interconnect circuit’s set of interconnect
+operations.
+

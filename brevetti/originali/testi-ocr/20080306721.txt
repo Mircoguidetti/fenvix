@@ -1,0 +1,1562 @@
+US 20080306721A1
+
+(19) United States
+(12) Patent Application Publication (10) Pub. No.: US 2008/0306721 A1
+Yang
+(43) Pub. Date:
+Dec. 11, 2008
+(30)
+
+(54) DYNAMIC-VERIFICATION-BASED
+VERIFICATION APPARATUS ACHIEVING
+HIGH VERIFICATION PERFORMANCE AND
+VERIFICATION EFFICIENCY AND THE
+VERIFICATION METHODOLOGY USING
+THE SAME
+
+(76) Inventor:
+
+Foreign Application Priority Data
+
+Mar. 9, 2004
+
+(KR) ...................... .. 10-2004-0017476
+
+Mar. 16, 2004
+Jul. 12,2004
+
+(KR)
+(KR)
+
+.. 10-2004-0019066
+. .. 10-2004-0055329
+
+Nov. 8, 2004
+
+(KR)
+
+10-2004-0093309
+
+Jan. 24, 2005
+
+(KR)
+
+.. 10-2005-0007330
+
+Sei Yang Yang, Pusan (KR)
+
+Publication Classi?cation
+
+(51)
+
+Correspondence Address:
+ROBERTS MLOTKOWSKI SAFRAN & COLE,
+P.C.
+
+Intellectual Property Department
+
+(52)
+
+PO. Box 10064
+
+(57)
+
+MCLEAN, VA 22102-8064 (US)
+
+Int. Cl.
+G06F 11/26
+G06F 17/50
+
+(2006.01)
+(2006.01)
+
+US. Cl. ........................................................ .. 703/14
+
+ABSTRACT
+
+The present invention relates to a simulation-based veri?ca
+tion apparatus and a veri?cation method, Which enhance the
+
+(21) App1.No.:
+
+10/591,910
+
+(22) PCT Filed:
+
+Mar. 9,2005
+
+present invention relates to a simulation-based veri?cation
+
+(86)
+
+PCT/KR05/00668
+
+mal veri?cation, simulation acceleration, hardWare emula
+tion, and prototyping to achieve the high veri?cation perfor
+mance and ef?ciency for verifying a digital system containing
+
+Jul. 21, 2008
+
+at least million gates.
+
+simulation performance and ef?ciency greatly, for verifying a
+digital system containing at least million gates. Also, the
+apparatus and a veri?cation method used together With for
+
+PCT No.:
+
+§371(C)(1),
+(2), (4) Date:
+
+1) 1st simulation
+slmulatlun slate savlng points. or DUV design slate saving points. and TB stale s:
+
+X
+
+pains. if necessary
+
+*
+t.Fl"
+
+ii) Post- 1st simulation
+
+simiatiun time
+
+1 .
+--1
+
+1
+
+simulallnn slate re-slming paints, nr DUV design stale re
+
+t . storing points, and TB slate re-sloling pains. if pecessary
+1
+
+-
+
+/ total ' illallon period du'inu post-1 lslmulatlorqr
+
+l
+
+1
+
+l
+
+\\.
+
+t
+
+-_ _
+
+K.\
+con outer netwoltk
+
+1.
+
+l
+
+34_@
+
+a2.
+
+$2
+
+2
+
+2
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 1 0f 19
+
+US 2008/0306721 A1
+
+[116.1]
+84.
+
+82
+
+35
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 2 0f 19
+
+US 2008/0306721 A1
+
+[FIG 2]
+34
+
+35
+
+f\/
+32
+
+"
+
+cio'rrnpluiter
+___n_e_tw'ork-.
+
+'
+
+I
+
+_
+
+.
+
+.
+
+34
+
+34
+
+34
+
+34
+
+34
+
+w
+35
+
+w
+35
+
+(\l
+35
+
+w
+35
+
+35
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 3 0f 19
+
+US 2008/0306721 A1
+
+[Fla 8]
+i) 1st simulation
+
+simulationv state saving points. or DUU design siaie saving points. and TB siatelsaving
+‘ pains. if necessary
+
+'
+
+ii) Post- i st simulation
+
+Si-l
+
+Si
+
+simuztinn time
+15-:
+
+Ii
+
+simulation siaie re-sioring points, or DUV design state re-storing points. and TB siai
+storing pains. if necessary
+
+~
+
+'
+
+'
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 4 0f 19
+
+US 2008/0306721 A1
+
+[FIG 4]
+i) 1st simulation
+X simulation stale saving points. or DUV design stale saving points. and TB stale saving
+pains. ii necessary
+
+5.
+
+SI
+
+55.3
+
+I ' ~
+
+\ * *
+
+n
+
+lH
+
+t i-lil
+
+55.1
+
+Si
+
+x * simuigion time
+
+‘i-lo!
+
+' 'I-Z
+
+t‘|
+
+‘i
+
+> i) Post-1st simulation '_
+v . simulation slate re-sioririg paints. or DUV design state re-sloring paints. and TB slate re? storing poi'ns. it necessary
+
+~
+
+'
+
+‘
+
+‘
+
+I,
+
+simula ion time
+li-a
+
+ti-m
+
+t 5-..1
+
+ta-z
+
+i i-!
+
+Total simulation period during post-1st
+simulation
+
+li
+
+'
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 5 0f 19
+
+[Pro 5 (all
+
+US 2008/0306721 A1
+
+design code
+
+i
+lnslmment the additional code to the original
+design code so that s'mulation states, design states
+of one or more design objects in DUV and TB
+
+‘
+
+states, or design states of one or more design
+
+objects in DUV are stored at the regular interval or
+speci?c points during 151 simulation in automatic
+
+\f\
+100
+
+way
+i
+
+l
+
+Select the state saving period or saving points
+
+J\ 102
+
+1
+
+Save the stateinfonnationldurtng list simulation nin J\ ‘104
+L
+w
+
+i
+
+l
+
+Select the simulation period for probing (ts, te)
+
+J\ 105
+
+1
+
+Probing in a post-l st simulation run by using state
+information saved at 1st simulation run
+
+J\ 108
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 6 0f 19
+
+US 2008/0306721 A1
+
+[no 5 (on
+design code
+
+F 200
+Generate two or more design blocks by paitjtining the design
+code
+
+instrument the addtional code for probing and saving
+the values on all inputs and inouts of each design
+blocks during lst simulation run
+
+5 ‘202
+
+Generate one or'more simulation excutable fries after ‘ .
+
+saving the probing information into ?les and compile.
+'. them‘wlth corresponding des'gn'blocks
+
+.
+
+I
+204
+
+' l
+
+Select signals-or variables needed for probing
+
+J\ 206
+
+l
+
+Probe the signals and variables during the simulation
+
+after generating simulation binary ?les after compiling
+one or more des‘gn ?les that contain des'gn blocks
+
+needed tor probing
+
+Identity and remove bug?
+
+210
+
+212
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 7 0f 19
+
+US 2008/0306721 A1
+
+[FIG 6(a)]
+1) 1st simulation
+slmulation state saving points. or DUV design slate saving points. and TB state 52
+
+pains. it necessary
+
+5.
+
+51
+
+si--
+
+si-nc‘l
+
+l
+0
+
+Si-pcl
+
+‘5 i-:
+
+s i-I
+
+5i
+
+\l/
+Ir
+t
+
+t i--
+
+li-IQI
+
+ii) POS‘t- 1st simulation
+
+sim Iation time
+
+i-lb!
+
+t i-ll
+
+t i-I
+
+t i
+
+simulation state re-stnring points, or DUV design state re
+t . storing points, and TB state re-storing pains. ii {mcessary
+a
+
+5
+
+5+.
+
+.
+
+--
+
+‘
+
+‘
+
+_
+
+si--<I
+
+----'
+
+-
+
+‘
+
+I
+
+i
+
+:
+
+.
+
+'
+
+5%-,‘
+
+i
+
+_
+
+’
+
+t'r-n
+
+|_
+
+I
+
+t i-nol
+
+."
+
+85.,
+
+'
+
+'
+
+-
+
+'
+
+I
+
+'
+
+i__g
+
+sirn
+
+t 5.}
+
+'
+
+si
+
+-
+
+'_
+
+‘
+
+-
+
+.'
+
+-
+
+\a'tiontime'i-F,
+
+~
+
+-'
+
+i
+
+.J
+
+.1 slmulattorq
+
+con outer netwottk
+
+35
+
+'
+
+35
+
+35
+
+»
+
+$- -----
+
+I
+
+I
+
+Y
+
+-
+
+‘‘
+
+_
+
+I
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 8 0f 19
+
+US 2008/0306721 A1
+
+[FIG 6 (b)]
+i) 1st RTL simulation
+X Design state saving points for one or more design obiects in DUV, which need visibility
+‘Fm: period for saving of values on all inputs and innuts in input mode at one or more design obiects in
+"' ' _ ' b- ' '_>
+
+DUV in event bv event. cvclc bv cvcle. or transaction bv transaction
+
+Ii) Post- 1 st gate-ievei slmulatlon
+2
+
+ts
+
+. Design state re-storing points ior one or more design obiects in DUV. which need visibilitv
+
+Time ueriod when the values stored in I) are asserted to the inputs and inuuts in in ut
+_ _ _ __ I
+
+.
+
+_ _ _>‘
+
+mode at one- o‘r'mo-rc design oblecis In D-UVin parallel
+
+-
+
+5-2-
+
+.
+
+I ‘
+
+Igi-I
+
+:
+
+t
+
+"LI
+
+Total si uiation pfiod run irfparallel during post-i si simulatioi‘
+
+‘
+.........
+
+Eng
+
+1i
+
+\.'i
+
+l
+
+comkauter HGtWO
+
+2% 2%“
+
+\_
+
+E1
+
+@l'l
+$2 N
+35
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 9 0f 19
+
+US 2008/0306721 A1
+
+[FIG 6 (0)]
+i) let cycle-based simulation
+X
+
+Design state saving points for one or more design obiects in DUV. which need visibilitv
+
+_ _ _ _
+
+_
+
+Time period for sevinq of values on all inouts and inou's in inout mode of one or more design obiecis in
+
+I
+
+DUV in event bv event, cvole bv cvcle, or transaction bv transaction
+
+ii) Post- 1 st event-driven simulation
+:
+
+‘a
+
+. Design state re-storing points for one or more design obiects in DUV. which need visibililv
+Time period when the values stored in i) are esserled in the inputs and inouts in input
+_ . . _ *- , _ ,'
+
+mode of one or more design obiects in DUVin parallel
+
+Total si ulation p i0d_ run iiylparallel duringipost-lsi sirnulatio|\|
+'
+
+[E],
+
+35
+
+-
+
+i
+
+‘
+
+l
+
+.......... .-
+
+'
+
+l
+
+i
+
+l
+
+5
+
+IE
+
+l
+
+\
+
+corn uter netwonf
+
+.
+
+i
+
+TL
+
+E @
+
+3%]
+
+3%) .
+
+$5]
+
+3%}
+
+(\l‘
+
+N
+
+35
+
+35
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 10 0f 19
+
+US 2008/0306721 A1
+
+[no.6 (d)]
+i) 1st simulation
+simulation state saving points. or DUV design slate saving points. and TB stale saw
+
+X
+
+polns. If necessary
+
+'8.
+
+3‘
+
+85-.
+
+3H"
+
+8;»:
+
+9 5-8
+
+5 i-I
+
+8i
+
+l
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I simjlation time
+
+0
+
+‘a
+
+l b--
+
+‘6-00!
+
+'a-u:
+
+‘ 5-;
+
+‘ a-u
+
+M
+
+ii) First parallel simulation after 1st simulation
+
+"
+
+. simulation
+state m-storing points, or DUV dislqn state
+storing points. and TB slate te-storlng poins ll necess
+85--
+
+I
+
+I
+
+l
+
+|_
+
+si-lol
+
+55-»:
+
+s 5-1
+
+i
+
++
+
+i
+
+t 5-“:
+
+i 5-:
+
+i a-
+
+a
+
+\ total si
+
+86-!
+
+8i
+
+>
+
+slm atlon tlma
+5-’
+
+l
+
+lation period
+
+I
+
+7]
+
+35
+C0 outer net Oi‘k
+
+i-l
+l?l
+
+w
+
+E2713 .... .. @l
+
+3.1-
+
+-----------
+
+1%
+
+---- ~-
+
+lT-i
+
+l-T-l
+
+I\J
+
+[\J
+
+l\)
+
+i\]
+
+l\l
+
+l\)
+
+35
+
+85
+
+35
+
+85
+
+35
+
+35
+
+iii) Second parallel simulation after 1st simulation
+comouter HGtWOI'K
+
+1!
+
+_;_
+
+I!
+
+I!
+
+2:23
+
+3:33
+
+:32‘.
+
+3'32
+
+i f
+
+i 4
+
+‘I’Sfoli
+
+Tiled
+
+N
+
+34
+
+a?
+
+""'
+
+34
+
+1 1
+
+i1
+
+"bl-
+
+Wlovo
+
+a?
+
+‘34
+
+a?
+
+--------:55“;
+""" "
+
+i 4
+Blew:
+
+34
+
+3'3;
+
+3%‘
+
+Titan:
+
+'34-—“i4
+
+a?
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 11 0f 19
+
+US 2008/0306721 A1
+
+[FIG 7]
+computer
+
+85
+
+35
+
+85
+
+‘ Hes-VET T i 7 ' T L: I T
+44 A
+
+44
+
+9 34/6- 34 -
+
+44
+
+44
+
+44
+
+42" v.y42§Yf=3i
+
+44
+
+44
+
+44
+
+F 4,30‘ vQ4297 -28- '
+
+36
+
+37
+
+38
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 12 0f 19
+
+US 2008/0306721 A1
+
+FIG 8]
+34
+
+I"
+
+27
+
+35
+
+'7" I
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 13 0f 19
+
+US 2008/0306721 A1
+
+[FIG 3]
+34
+
+35
+
+N
+82
+
+computer
+
+I 341vnietwc'mrk
+34 r‘
+
+35
+
+35
+
+-
+
+_
+
+,i
+
+.
+
+34.
+T r " _. ~ 34
+T
+
+N
+
+35
+
+_____________ __
+
+517W“
+35
+27
+
+35
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 14 0f 19
+
+US 2008/0306721 A1
+
+FIG. 10
+35
+
+32
+
+~27
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 15 0f 19
+
+US 2008/0306721 A1
+
+[FIG 11]
+s10
+
+Read TB and ouv
+
+N
+
+‘4
+
++
+
+512
+
+Instrument the additional code 1:0
+
+(own-B)
+
+;
+
+Compile ((DUWTB?dIJditionatCode} 2
+
+‘
+Loading into veri? cation
+
+nlattonn
+
+Z
+
+Dvnarhic Information of design obiects
+
+s14
+516
+
+s13
+
+collected and saved during one or
+more verification runs on the
+veri?cation plattorm
+
+_
+
+~
+
+,
+_'
+
+t
+
+‘r
+
+'
+
+"
+
+'
+
+_'
+
+7
+
+.
+»‘
+
+~
+
+'
+
+_ ‘
+
+~
+
+'
+
+_
+
+'
+
+All design obiects
+‘
+
+changed
+
+1322
+Partial design change?
+
+Design changed nartiallv
+
+t
+instrument additional code
+
+All designobiects ohongc
+
+BY
+
+‘
+recorrinile
+
+‘
+
+Veri?cation Don:
+
+328
+
+s30
+
+2
+s32
+
+He-toacting to veri?cation palttorm
+
+i
+
+s34
+
+Pertorm the verification run ontv with
+the modified design obiect and re
+execution input untlltm
+
++
+Switch to the verification run tor entire
+
+desiun obiects aHm
+
+i
+
+Perform the verification run for entire
+design oblects from tm. and collect the
+
+dmamic information of design obiects
+during the run
+
++
+Merge all dvnamic information coltectec
+and update
+
+$36
+
+22
+Z
+
+s38
+
+$40
+
+s24
+
+N
+
+Y.
+
+,
+
+Patent Application Publication
+
+Dec. 11, 2008 Sheet 16 0f 19
+
+US 2008/0306721 A1
+
+[FIG l2]
+$50
+Read TB and DUV
+l4
+
+Instrument lhe additional code lo
+
+(DUVPTB)
+
+i
+Comoilo ((DUWTB)‘ oddilionalCode)
+
+r
+Loading into simulator
+
+l
+
+'~
+
+’
+
+i
+
+22
+
+552
+
+s54
+
+$56
+
+.-
+
+558:.
+
+Dwemi‘ciniormaiion of design obie‘cls
+collected
+
+and
+
+saved
+
+during
+
+one or more
+
+v
+>'
+
+_
+
+'
+
+‘
+
+-
+
+'
+
+"
+
+-
+
+simulation runs on' he simulaim'
+7
+
+-
+
+.
+
+,
+
+i
+
+-
+
+'
+
+'-
+
+~
+
+.
+
+‘
+
+_
+.
+
+.
+
+--
+
+>
+_
+
+. ,'
+--
+
+‘
+
+866
+
+N
+
+i
+
+368
+
+Instrument additional code
+
+i
+recompile
+
+s70
+
+i N
+
+l
+Flo-loaning ho simulator
+
+N
+
+Perform me simulaiion run onlv wi’m ind
+modi?ed design obieci and re
+axe cuiion in out unlil tm
+
+2
+
++
+Swilnh lo the simulalion run for entire
+
+dasiun obiocts at lm
+
+Perform lhe simulaiion run for en?re
+
+design oolecis from im, and collect ihe
+dvnamic information of design obiects
+during the run
+
+Merge all dwamic iniormaiion colleciec
+and update
+
+____J
+
+Verification Don -
+
+N
+
+5'36
+
+Z2
+
+s78
+
+.l
+
+864
+
+..
+
+‘
+
+changed
+
+All design obieols change
+
+Design changed pariiailv
+
+,
+
+v
+
+v
+
+_ A“ deg-“n 0mg?“
+
+'
+
+s52
+
+F'al'llal dESlF-il'l Change’?
+
+.
+
+'
+
+-
+
+I
+
+Patent Application Publication
+
+[FIG 13]
+
+Dec. 11, 2008 Sheet 17 0f 19
+
+US 2008/0306721 A1
+
+12
+
+’ DEO(B1)
+
+DOI(TB)
+
+01%)(541
+
+f
+
+modllled
+
+Ni22.
+
+00(82)
+
+00(541)
+
+_
+,
+
+,
+
+i
+
+v'
+
+wnlmwo DO(TB)
+
+7
+
+I
+
+am c
+
+"1'
+
+'
+
+times)
+bowuv)
+Dlli
+
+541
+mad
+
+1 00(52)
+
+ma|mwa DOUB)
+
+00(83)
+
+5;
+
+DO(DUV)
+
+0 2mb
+
+

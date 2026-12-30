@@ -1,0 +1,165 @@
+US 8,674,721 B2
+
+43
+
+Tn some embodiments, the configuration data sets that con-
+trol the storage elements of FIG. 30 come at least partly from
+configuration data storage of the IC. In some embodiments
+(e.g., some embodiments that are not runtime reconfig-
+urable), the configuration data storage stores one configura-
+tion data set (e.g., one bit or more than one bit) for all clock
+cycles. In other embodiments (e.g., some embodiments that
+are runtime reconfigurable and have runtime reconfigurable
+circuits), the configuration data storage stores multiple con-
+figuration data sets, with each set defining the operation of the
+storage elements during differing clock cycles. These ditffer-
+ing clock cycles might be different user design clock cycles,
+or different sub-cycles of a user design clock cycle or some
+other clock cycle.
+
+As shown in FIG. 30, the routing operations of the routing
+circuit 3040 are controlled by configuration data. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), this configuration data is one configuration
+data set for all clock cycles. However, in other embodiments
+(e.g., some embodiments that are runtime reconfigurable cir-
+cuits), the configuration data includes multiple configuration
+data sets, each set for defining the operation of the routing
+circuit 3040 during different clock cycles. The different clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle. U.S. patent application Ser. No. 11/081,859, now
+issued as U.S. Pat. No. 7,342,415, discloses circuitry for
+retrieving configuration data sets from configuration data
+storage in order to control the operation of interconnects and
+storage elements.
+
+FIG. 30 is illustrated with a single path output from the
+multiplexer 3040, though some embodiments of the circuit
+3040 produce the parallel paths directly from the circuit 3040.
+A first output of the parallel output path directly connects to
+storage element 3005 and a second output of the parallel
+output path directly connects to the storage element 3030. An
+implementation of such a multiplexer 3040 includes in some
+embodiments, the multiplexer 2510 of FIG. 25 where the
+second pair of parallel outputs 2555 and 2557 are directly
+connected to the second storage element 2590. However, in
+an implementation consistent with FIG. 30, the outputs from
+the second storage element 2590 would be directly connected
+a second destination instead of feeding back into the multi-
+plexer 2510. Moreover, in some embodiments of FIG. 30, the
+storage elements 3005 and 3030 are built into the output stage
+of the multiplexer 3040 similar to the storage elements 2580
+and 2590 of FIG. 27 without feeding back into the multiplexer
+3040.
+
+FIG. 31 conceptually illustrates how some embodiments of
+the invention use uncongested areas within the routing fabric
+to store data and to route data to desired destinations. Some
+embodiments use the feedback path 3120 to provide values
+from the multiplexer 3140 to the storage element 3130. How-
+ever, the different destinations 3160 and 3165 may need dif-
+ferent values to be stored within the storage element 3130. For
+instance, at a first clock cycle, the output from source 3140
+may need to be stored for three subsequent clock cycles
+before arriving at destination 3165, therefore the value is
+stored in the storage element 3130 located within the feed-
+back path. During a second clock cycle, the output from
+source 3140 needs to be stored for two subsequent clock
+cycles before arriving at destination 3160. However, the first
+output is currently being stored within the storage element
+3130.
+
+In order to free the storage element 3130, but nevertheless
+provide long term storage for the first output, some embodi-
+ments of FIG. 31 pass the first stored value within the storage
+
+=
+ca
+
+BR
+on
+
+N
+on
+
+30
+
+we
+oa
+
+44
+
+element 3130 to an unused storage element 3170 located
+elsewhere within the routing fabric. In this manner, the stor-
+age element 3130 is now available to store the signal output
+from the multiplexer 3140 at the second clock cycle. So long
+as neither storage element 3130 or 3170 is needed during the
+third clock cycle, these storage elements continue storing
+their respective values. Then at the fourth clock cycle, the
+signal stored within storage element 3170 is released and
+routed to destination 3165 and the signal stored within stor-
+age element 3130 is released and routed to destination
+
+However, if the storage elements 3130 or 3170 are used for
+storing other signals or the wire segments upon which the
+storage elements are located are used for routing other sig-
+nals, then the storage elements 3130 or 3170 may first pass the
+stored values to other unused storage elements elsewhere
+within the routing fabric. In this manner, the storage element
+and the wiring path on which the storage element is located is
+freed and storage is provided for at another unused storage
+element within the routing fabric.
+
+In some embodiments, one or more of the connections
+between the various circuits illustrated in FIG. 31 are contig-
+urable connections. However, in some embodiments, the con-
+nections between the storage element 3105 and the destina-
+tion 3160, between the routing circuit 3140 and the storage
+element 3130, between the storage element 3130 and the
+routing circuit 3140, and between the storage element 3130
+and the storage element 3170 are direct connections. Addi-
+tionally, in some embodiments, one or more of these direct
+connections are long offset direct connections. Such connec-
+tions are further described below.
+
+As indicated above, the connections between storage ele-
+ments 3130 and 3170 in FIG. 31 allow data to be stored while
+being routed to desired locations through uncongested areas
+of the routing fabric. FIG. 32 conceptually illustrates an
+example of such storage and passing of a stored signal from
+one storage element to another unused storage element in
+order to free the storage element or the routing path on which
+the storage element is located for use by other circuits of the
+IC. For instance, at a first clock cycle, a signal is passed from
+a source circuit element 3140 to a storage element 3130 for
+long term storage until a fourth clock cycle at which point the
+signal is to arrive at a destination circuit element 3165. How-
+ever, because the storage element 3130 is required to store the
+value passed from an alternate circuit element during a sec-
+ond clock cycle, the storage element 3130 releases the previ-
+ously stored value and routes the value to a second unused
+storage element 3170. The storage element 3130 is now avail-
+able to provide storage at the second clock cycle for the
+alternate circuit element.
+
+At the third clock cycle, the wiring path on which the
+second storage element 3170 is located is required to route
+signals from other circuits of the IC. Therefore, the second
+storage element 3170 releases the stored value to a third
+unused storage element 3180 to provide storage for the pre-
+viously stored value during the third clock cycle. With the
+second storage element 3170 no longer providing storage, the
+path is clear for a signal to be routed from other circuits within
+the IC. At the fourth clock cycle, the stored value is routed
+from the third storage element 3180 to the destination circuit
+3165.
+
+Such operations maximize the usage of the existing storage
+elements within the routing fabric without requiring addi-
+tional storage elements and also without congesting wiring
+paths which in some embodiments may be required for rout-
+ing other signals from other circuits of the configurable IC.
+Moreover, the circuit elements of the IC can continue to
+perform routing operations irrespective of whether storage
+

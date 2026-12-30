@@ -1,0 +1,1927 @@
+lIIIIIIIIIIIIIIIIIIIIIIIIIIIllllllllllllllllllllllllIIIIIIIIIIIIIIIIIIIIIII
+USOO5586328A
+United States Patent [19]
+
+[11] Patent Number:
+
+Caron et al.
+
+[45]
+
+[54]
+
+MODULE DEPENDENCY BASED
+
+Dec. 17, 1996
+
+5,367,683 11/1994 Brett ...................................... .. 395/700
+
+INCREMENTAL COMPILER AND METHOD
+_
+
+Date of Patent:
+
+5,586,328
+
+_
+
+[75] Inventors‘ Han G’ Caron’ Redmonfi’ Alan W‘
+
+Carter, Bellevue, Dennis M. Canady,
+Redmond, all of Wash; Tom Corbett,
+
+Prim” Examiner_Kevin A_ Kriess
+Assistant Examiner-Kakali Chaki
+
+Attorney, Agent, or Firm—Klarquist Sparkman Campbell
+Lei h & Whinston
+g
+
+Eugene, Oreg.; Rajiv Kumar,
+
+[57]
+
+Redmond’ wash‘
+
+A compiler and compiling method minimizes recompilation
+
+[73] Assignee: Microsoft Corporation, Redmond,
+Wash‘
+
+ABSTRACT
+
+0? a CPmP‘HBT program after an edit‘ The program is.orga'
+mzed 1n plural program umts, such as modules. The umts are
+
+each compiled through a sequence of compilation states,
+including lural intermediate compilation states. In com i1
+
+[21] Appl‘ No‘: 328’171
+[22]
+
+Filed;
+
+ing each oil; the program units, dependencies between urliits
+
+Oct 21, 1994
+
+are recorded in a table. When an edit to a program unit is
+
+[52]
+
+U-SInt- Cl-6
+Cl- ...................................................... ..
+
+395/705
+
+later attempted, the edited unit is decompiled to one of
+performed.
+various intemlediate
+Units dependent
+compilation
+of the
+States
+edited
+according
+unit are
+to decom—
+the
+
+[58]
+
+Field of Search ............................. .. 395/700; 371/16,
+
+piled to one of various intermediate compilation states
+
+371/19
+
+according to the dependency of the dependent unit on the
+edited unit. When next compiling the program, the units are
+
+[56]
+
+References Cited
+
+compiled from their respective intermediate compilation
+
+Us. PATENT DOCUMENTS
+
+state: Units also can he ‘saved in yarious intermediate com
+pilation states to mimrmze compllmg when the program 1s
+
+5,005,152
+
+4/1991 Knutsen ....................... .. 364/900
+
+5,204,960
+
+4/1993
+
+5,325,531
+
+6/1994 McKeeman et a1. ................. .. 395/700
+
+Smith et a1.
+
+.. ... ..
+
+. . . ,.
+
+again loaded.
+
+395/700
+
+19 Claims, 13 Drawing Sheets
+
+START DECOMPILE
+METHOD ON THIS MODULE
+FOR THIS CHANGE
+
+DECOMPILE
+THIS MODULE
+TO
+UNDECLARED
+
+THIS MODULE'S
+
+LAYOUT?
+
+258
+
+\
+THIS MODULE'S
+FRAMES?
+
+DECOMPILE
+THIS MODULE
+TO DECLARED
+
+262
+
+\
+DECOMPILE
+THIS MODULE
+TO
+REGENERATE
+
+‘7
+
+END DECOMPILE
+METHOD
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 2 0f 13
+
+2
+MODULE M1
+62
+
+.
+
+DIM x AS Box
+
+72 _,
+
+CALL ReadPe|( )
+
+64\ TYPE OrderPair
+x AS INT
+
+LAYOUT
+
+Y AS INT
+
+DEPENDENCY f END TYPE
+54
+
+70 \ SUB GetMap( )
+6O \
+
+MODULE M2
+74
+
+“\EJIM x AS OrderPair
+
+5,586,328
+
+E-N-D SUB
+
+76
+f 52
+
+MODULE M3
+66 —~\_
+
+FRAME
+
+TYPE Box
+
+END TYPE
+
+DEPENDENCY56 f
+
+50 /
+MODULE M4
+
+78
+
+68 \FUB
+ReadPe|( )
+E
+
+DEPENDENCY
+
+ND SUB
+
+58/
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 3 of 13
+
+5,586,328
+
+/ Ml Symbol Table
+
+FIG. 3
+
+X
+
+OrderPair
+
+GetMap( )
+
+Procedure
+J- 80
+
+Ml Import Table
+
+OrderPaiI
+M2
+Box
+
+Layout
+Layout
+Frame
+
+M3
+
+Frame
+
+ReadPel( )
+
+Code
+
+M4
+
+COdC
+
+f 82
+
+Ml Op-Code Table
+<OpDim> <X> <IT Pointer>
+_/— 84v
+
+Ml Ex-Code Table
+
+<ExCall> <h__ReadPel( )>
+J- 86
+
+US. Patent
+
+90
+
+Dec. 17, 1996
+
+Sheet 4 of 13
+
+SOURCE CODE
+
+5,586,328
+
+4
+
+l
+UNDECLARED
+92f
+
+LAYOUT
+
+DEPENDENCY
+Y
+
+SEMl-DECLARED
+94f
+
+l
+96f
+
+FRAME
+DEPENDENCY
+
+DECLARED
+
+¢
+
+REGENERATE
+98 -/~—
+
++
+100-’
+
+102—/'
+
+COMPILED
+
+ADDRESSABLE
+
+f
+
+104
+
+RUNABLE
+
+<--‘
+
+CODE
+DEPENDENCY
+
+US. Patent
+
+Dec. 17, 1996
+
+C
+FIG. 5
+
+Sheet 5 of 13
+
+START
+l
+
+5,586,328
+
+D
+
+USER INVOKES
+112 .f'
+
+110
+
+l
+
+/
+
+113 _, COMPILE EACH MODULE TO SEMI
+
+DECLARED
+
+l
+114 f
+
+LOCATE "CURRENT" MODULE
+
+WHERE PROCEDURE IS DEFINED
+
+l
+COMPILE CURRENT MODULE TO
+RUNNABLE
+
+l
+COMPILE MODULES ON WHICH
+116 J‘ CURRENT MODULE DEPENDS TO
+
+RUNNABLE
+
+l
+117/
+
+EXECUTE PROCEDURE
+
+1
+C
+
+END
+
+3
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 6 of 13
+
+5,586,328
+
+START COMPILE
+
+MODULE To RUNNABLE
+
+FIG, 6
+
+COMPILE MODULE
+TO
+
+ADDRESSABLE
+
+MEMBERS
+
+COMPILE
+PROVIDER
+
+IMPORTED?
+
+MODULE(S) TO
+
+126
+
+ADDRESSABLE
+
+NO +
+
+FIX REFERENCES
+130 J»
+
+TO OTHER
+
+MODULES
+
+l
+END COMPILE MODULE
+TO RUNNABLE
+
+|
+
+US. Patent
+
+Dec. 17, 1996
+
+START COMPILE TO
+
+Sheet 7 of 13
+
+5,586,328
+
+-
+
+ADDRESSABLE
+
+FIG. 7
+
+140
+
+\
+142
+
+IS
+MODULE IN
+
+COMPILE MODULE
+
+COMPILED
+
+TO COMPILED
+
+STATE?
+144 f
+
+YES ‘
+146 /
+
+ALLOCATE
+
+STORAGE FOR
+MODULE'S DATA
+MEMBERS
+
+I
+148 f
+
+CREATE NATIVE
+ENTRY POINT FOR
+EACH OF MODULE'S
+PROCEDURE
+MEMBERS
+
+END COMPILE TO
+
+ADDRESSABLE
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 8 of 13
+
+5,586,328
+
+START COMPILE TO
+
+C COMPILED STATE )
+
+8
+
+150
+
+\
+
+IS
+MODULE IN
+
+COMPILE MODULE TO
+DECLARED
+
+DECLARED
+STATE?
+
+COMPILE PROVIDER
+MODULES TO
+
+DECLARED
+
+l
+RECORD FRAME AND
+CODE DEPENDENCIES
+i
+
+PERFORM SYNTAX
+ANALYSIS OF OP-CODE
+
+l
+GENERATE EX-CODE‘
+FROM OP-CODE
+SYNTAX STRUCTURES
+
+END COMPILE TO
+COMPILED STATE
+
+16°
+
+r162
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 9 0f 13
+
+START COMPILE TO
+
+5,586,328
+
+C DECLARED 3
+
+FIG. 9
+
+IS
+ODULE IN SEMI
+
+COMPILE MODULE TO
+
+170
+
+DECLARED
+
+SEMI-DECLARED
+
+STATE?
+172 f
+
+YES
+
+MEMBER TYPES
+
+COMPILE PROVIDER
+
+"\APORTEDp
+
+MODULE(S) TO
+
+'
+
+DECLARED
+
+179 I
+
+No
+
+RECORD LAYOUT
+
+DEPENDENCIES
+
+I.
+180 f
+
+BIND TYPES OF
+
+MODULE'S MEMBERS
+
+v
+
+END COMPILE TO
+
+DECLARED
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 10 0f 13
+
+FIG. 10
+TART COMPILE T
+
+SEMI-DECLARED
+
+190 \
+
+l
+
+192 .f" BIND NAMES
+
+OF MODULE'S
+MEMBERS
+
+1
+
+END COMPILE TO
+
+SEMI-DECLARED
+
+5,586,328
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 11 of 13
+
+START EDIT
+
+FIG_ 1 1
+
+USER
+PERFORMS
+
+NOTIFY USER
+
+AN EDIT
+
+5,586,328
+
+THAT EDIT
+
+PREVENTS
+CONTINUATION
+
+DETERMINE STATE
+
+:12
+
+FOR DECOMPILING
+EDITED MODULE
+QUERY USER
+
+l
+
+WHETHER TO
+PROCEED
+
+INVOKE CAN
+
+CHANGE METHOD
+ON EDITED MODULE
+FOR EDIT
+208
+
+210
+
+RESULT OF
+CAN CHANGE?
+
+CANCEL
+
+RESETAND
+
+EDIT
+
+RETRY EDIT
+
+J- 222
+
+IMPLEMENT EDIT
+
+\
+220
+
+CONTINUE
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 12 of 13
+
+5,586,328
+
+START CAN
+CHANGE METHOD ON
+
+THIS MODULE-FOR THIS
+
+FIG. 12
+
+CHANGE
+
+230
+
+THIS
+CHANGE
+AFFECTS
+THIS
+
+THIS
+
+YES
+
+MODULE HAS
+
+.
+
+EXISTING
+
+MODULE S
+LAYOUT?
+
+INSTANCE?
+232
+
+233
+
+-
+
+NO
+
+YES
+
+THIS
+CHANGE
+AFFECTS THIS
+MODULE'S
+
+YES
+
+FRAME?
+
+234
+
+ROCEDUR
+HAS EXISTING
+ACTIVATION?
+
+YES
+235
+
+NO
+
+NO
+238 \
+
+INVOKE CAN
+
+CHANGE METHOD
+ON EACH LOADED L
+
+MODULE FOR THIS
+
+MODULE'S CHANGE
+V
+
+INVOKE
+
+240
+
+DECOMPILE
+METHOD ON
+
+~ CAN CHANGE
+
+THIS MODULE
+FOR THIS
+
+RESULT’?
+
+CHANGE
+
+\ 242
+
+'@
+
+f 244
+
+236% RETURN NO )
+
+NO
+
+US. Patent
+
+Dec. 17, 1996
+
+Sheet 13 of 13
+
+5,586,328
+
+START DECOMPILE
+METHOD ON THIS MODULE
+
+FOR THIS CHANGE
+
+13
+250
+
+THIS
+HANGE AFFECT
+THIS MODULE'S
+LAYOUT?
+
+DECOMPILE
+THIS MODULE
+TO
+UN DECLARED
+
+258
+
+DECOMPILE
+
+THIS MODULE‘S
+
+lg'ggiiggg
+
+FRAMES?
+256
+
+262
+
+THIS
+HANGE AFFECT
+THIS MODULE'S
+CODE?
+
+YES
+
+DECOMPILE
+THIS MODULE
+TO
+REGENERATE
+
+260
+
+END DECOMPILE
+METHOD
+
+5,586,328
+1
+
+2
+
+MODULE DEPENDENCY BASED
+INCREMENTAL COMPILER AND METHOD
+
+piler repeats the compilation process from the beginning on
+the entire source code. As a result, the length of compile time
+for a program can be substantially the same regardless of
+whether a small change or many major modi?cations were
+made to the source code.
+
+FIELD OF THE INVENTION
+
+The Microsoft Visual Basic® version 3 language system
+includes a compiler which achieves shorter compile times
+
+The invention relates to compiling computer programs
+written in a high level programming language into execut
+able form, and, more particularly, relates to incrementally
+recompiling computer programs after an edit.
+
+for previously compiled programs by recompiling only a
+program unit which has been edited. In this language sys»
+10
+
+BACKGROUND OF THE INVENTION
+
+tem, the source code of a program is organized into program
+units referred to herein as modules. Each module contains
+
+procedures, type declarations, and data element declarations.
+When an edit is performed to a module which can affect only
+
+Computers operate under the control of a program con
+
+the compilation of that module, the Visual Basic® version 3
+
+sisting of coded instructions. Typically, programs are ?rst
+written in a high level programming language, such as
+BASIC, PASCAL, C, C-H-, or the like, which are more
+
+compiler recompiles only the edited module. Depending on
+the type of edit to the module, the compiler may only repeat
+a portion of the compilation process for the module. Also,
+
+readily understood by humans. These high level language
+
+when an edit to a procedure within a module scan a?’ect only
+
+statements of the program are then translated or compiled
+into coded instructions which are executable by the com
+
+the compilation of the procedure, only the edited procedure
+
+of the module is recompiled rather than the entire module.
+puter. Typically, a software program known as a compiler is 20 By recompiling only an edited program unit, the program
+used for this purpose. The terms, “source code” and “object
+may recompile in a shorter time than is required for a
+code,” are often used to describe the form of a program prior
+complete recompile of the entire source code.
+
+to and after compiling, respectively. Accordingly, the term
+
+A drawback to the approach in the Visual Basic® version
+
+“source code” generally refers to a program in its high level
+
+programming language forrn. “Object code,” on the other 25
+hand, generally refers to the program in the form of the
+coded instructions generated by the compiler which are
+
+3 language system is that many edits to a module or its
+procedures can affect the compilation of other modules and
+their procedures. In such a case, the Visual Basic® version
+
+3 language system recompiles all the modules of the pro~
+
+executable on a computer.
+
+gram, whether or not the edit would actually affect a
+
+Processes for compiling source code into executable
+object code are well known in the art. In a typical previous
+
+particular module.
+Yet another drawback of previous compilers is that pro
+
+compiler, the compiler initially performs lexical analysis on
+
+grams are generally saved to a mass storage device in either
+the source code to separate the source code into various
+uncompiled source code form, or in an executable object
+lexical structures of the programming language (generally
+code form. With a type of compiler sometimes referred to as
+known as tokens), such as keywords, identi?ers, operator
+an interpreter, programs typically are saved in source code
+symbols, punctuation, and the like. Then, through syntax 35 form. (The term compiler is used herein to refer to any
+analysis, the compiler groups the tokens into various syntax
+software program whose purpose is to translate program
+structures of the programming language, such as expres
+code whether typically categorized as a compiler or an
+sions, declaration statements, loop statements, procedure
+interpreter.) Each time the saved source code is loaded for
+
+calls, and the like. Finally, the compiler generates and
+
+execution, the compiler must additionally repeat the com
+
+optimizes code for each of these structures.
+The process of compiling source code to executable
+
+piling process anew (whether or not any edit is made to the
+
+program). Accordingly, loading programs saved as source
+code for execution is slow.
+
+object code is, for typical high level programming lan
+guages, a complex and time consuming task. Depending on
+the length of a prograrn’s source code and the complexity of
+
+the programming language, compiling a program may take
+from many seconds to many minutes. Lengthy compile
+times, however, are inconvenient and disruptive to pro gram
+
+Other compilers can save programs to a mass storage
+45
+
+mers. When developing a program, it is often necessary to
+repeat the compiling process many times to remove coding
+50
+and design errors, and to add further features as the program
+evolves from prototype to ?nished product. Additionally, as
+the program evolves, the length of the program’s source
+
+code and, consequently, the compile time generally increase.
+
+device in object code form. Whereas source code can
+generally be compiled to execute on any type of computer
+
+(assuming a suitable compiler is available), object code is
+generally executable on only a speci?c type of computer.
+(The form of a program which is speci?c to a particular
+computer type is herein referred to as native code.) For
+example, object code which is native to computers using an
+Intel 80x86 type microprocessor, will not execute on com
+
+puters using a Motorola 680><0 type microprocessor.
+
+Accordingly, programs saved as object code are generally
+The duration of compile times can be particularly incon 55 lacking in portability (not easily transferrable) to other types
+of computers.
+venient during the process of debugging source code. When
+debugging a compiled program, a programmer typically
+Another drawback of some previous compilers is that an
+makes a small change to the program’s source code, com
+entire program must be loaded, compiled and executed, even
+piles the program again, and tests its execution. Not uncom
+when it is desired to execute only a part of the program.
+monly, these steps are performed repeatedly until the last
+An object of the invention is to reduce the time for
+error in the program is corrected. As the programmer may be
+compiling a program after an edit. Another object of the
+left idle while the computer compiles, the time required for
+invention is to make the time for compiling a program after
+compiling can be an aggravating, as well as time consuming,
+
+part of the process.
+
+>
+
+an edit generally related to the extent of the edit. A further
+object is to reduce the compile time of programs which are
+
+With many previous compilers, the compiling process 65 loaded for execution. A further object is to recompile only
+begins anew each time a program is compiled. No part of the
+
+previously compiled object code is used. Instead, the com
+
+those portions of a program actually affected by an edit, and
+only to the extent each portion is affected by the edit.
+
+5,586,328
+3
+
+4
+
+SUMMARY OF THE INVENTION
+
+FIG. 4 is a compilation state diagram of a method
+according to a preferred embodiment of the invention for
+
+The present invention provides a compiler and method
+which corrects these and other shortcomings of prior art
+compiling techniques. According to the invention, a pro
+gram’s source code is written in a high level language
+organized in a plurality of program units. A compiler com
+piles each of the program’s units through a sequence of
+plural compilation states. While compiling a program, the
+compiler creates an import table for each constituent unit of 1O
+the program in which it records data relating to dependen
+cies of the unit’s source code on that of another unit, and the
+
+types of the dependencies. Alternatively, the compiler can
+record data in a unit’s import table related to dependencies
+of the unit’ s source code on members of another unit, and the
+
+types of the dependencies.
+After the program’s source code is edited, the compiler
+utilizes the import table in again compiling the program, to
+determine which units to recompile and the amount of
+recompilation needed. Edited units are recompiled. The
+
+compiler also recompiles units having a dependency alfected
+
+compiling the exemplary source code of FIG. 2 and using
+the tables of FIG. 3.
+FIG. 5 is a ?ow chart of a method for compiling source
+
+code through the compilation states illustrated in FIG. 4
+according to a preferred embodiment of the invention;
+FIG. 6 is a ?ow chart of a portion of the method of FIG.
+5 for compiling to a runable state;
+FIG. 7 is a ?ow chart of a portion of the method of FIG.
+5 for compiling to an addressable state;
+FIG. Sis a ?ow chart of a portion of the method of FIG.
+5 for compiling to a compiled state;
+FIG. 9 is ?ow chart of a portion of the method of FIG. 5
+for compiling to a declared state;
+FIG. 10 is a ?ow chart of a portion of the method of FIG.
+5 for compiling to a semi-declared state;
+FIG. 11 is a ?ow chart of a method for decompiling a
+program after an edit according to a preferred embodiment
+
+of the invention;
+
+by an edit. The edited units are decompiled to an interme
+
+diate compilation state according to the type of edit per
+
+FIG. 12 is a ?ow chart of a portion of the method of FIG.
+
+formed. Units that are dependent on an edited unit are
+
+11 for determining whether a currently executing program‘
+
+decompiled to an intermediate compilation state according 25
+to the types of their respective dependencies a?ected by the
+edit, then recompiled from their respective states. Accord
+ingly, with the compiler according to the invention, it is
+possible to again compile an edited program by only par
+tially recompiling portions of its source code. As a result,
+recompile time is minimized and generally related to the
+extent of program editing.
+According to a further aspect of the invention, the units of
+
+can be continued after an edit; and
+FIG. 13 is a ?ow chart of a portion of the method of FIG.
+11 for decompiling a module to a particular one of the
+
+compilation states illustrated in FIG. 4 according to the the
+
+of the module’s dependency.
+DETAILED DESCRIPTION OF A PREFERRED
+EMBODIMENT
+
+a program are saved to a mass storage device in any of one
+FIG. 1 is a block diagram of a computer system 20 which
+or more of the intermediate compilation states. When later 35 is used to implement a method and apparatus embodying the
+loaded from the mass storage device, the program units need
+invention. Computer system 20 includes as its basic ele
+
+only be partially compiled from their respective intermediate
+ments a computer 22, input device 24 and output device 26.
+compilation states. Thus, the program may load faster than
+Computer 22 generally includes a central processing unit
+with previous compilers in which programs are saved as
+(CPU) 28 and a memory system 30 that communicate
+source code. Further, in their intermediate compilation 40 through a bus structure 32. CPU 28 includes an arithmetic
+states, the program units are in an intermediate form of code
+
+logic unit (ALU) 33 for performing computations, registers
+
+(“pseudo-code”) designed to be executed by a “virtual
+machine” engine which emulates instructions of such inter
+
+34 for temporary storage of data and instructions and a
+
+control unit 36 for controlling the operation of computer
+
+mediate code. At run time, the program code in the ?nal
+
+system 20 in response to instructions from a computer
+
+compilation state is executed by the virtual machine engine 45 program such as an application program or an operating
+which implemented in the native code of a particular type of
+system.
+computer. Virtual machine engines may be provided for each
+Memory system 30 generally includes high-speed main
+of various types of computers. Accordingly, the programs
+memory 38 in the form of a medium such as random access
+
+saved in intermediate compilation states also are more easily
+
+ported to other computer types.
+50
+Additional features and advantages of the invention will
+be made apparent from the following detailed description of
+a preferred embodiment which proceeds with reference to
+
+memory (RAM) and read only memory (ROM) semicon
+ductor devices and secondary storage 40 in the form of a
+
+medium such as ?oppy disks, hard disks, tape, CD-ROM,
+etc. and other devices that use optical or magnetic recording
+material. Main memory 38 stores programs such as a com
+
+the accompanying drawings.
+55
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+FIG. 1 is a block diagram of a computer system that may
+be used to implement a method and apparatus embodying
+the invention for recompilation after an edit;
+FIG. 2 is a block diagram of modules in an exemplary
+
+program’s source code having interrnodule dependencies;
+FIG. 3 is a block diagram of a symbol table, an import
+table, an opcode table, and an excode table generated by a
+compiler according to a preferred embodiment of the inven 65
+tion for compiling of a module in the exemplary source code
+of FIG. 2;
+
+puter’s operating system and currently running application
+programs. Main memory 38 also includes video display
+
+memory for displaying images through a display device.
+Input device 24 and output device 26 are typically periph
+eral devices connected by bus structure 32 to computer 22.
+
+Input device 24 may be a keyboard, modern, pointing
+device, pen, or other device for providing input data to the
+computer. Output device 26 may be a display device, printer,
+sound device or other device for providing output data from
+the computer.
+It should be understood that FIG. 1 is a block diagram
+illustrating the basic elements of a general purpose computer
+system; the ?gure is not intended to illustrate a speci?c
+
+5,586,328
+5
+architecture for a computer system 20. For example, no
+particular bus structure is shown because various bus struc
+tures known in the ?eld of computer design may be used to
+interconnect the elements of the computer system in a
+number of ways, as desired. CPU 28 may be comprised of
+a discrete ALU 33, registers 34 and control unit 36 or may
+be a single device in which these parts of the CPU are
+integrated together, such as in a microprocessor. Moreover,
+the number and arrangement of the elements of the computer
+system may be varied from what is shown and described in
+ways known in the art (i.e., multiple CPUs, client-server
+
+Dim anInt As Integer
+
+(5)
+
+which appear within a procedure statement such as the
+
+following:
+
+Sub foo (i As Integer)
+End Sub
+
+(6)
+
+In the preferred programming language, statements in one
+module of the source code 50 may make reference to
+
+systems, computer networking, etc.).
+
+members of another module. For example, the declaration
+
+With reference to FIG. 2, an exemplary source code 50 for
+statement of the data member 62 in the module 52 makes
+compiling by the invention into executable code of a com
+reference to the type member 64 of the module 54. A
+puter program includes statements in a high level program 15 declaration of a local variable “x” 70 in the procedure 60 of
+ming language which are grouped into a plurality of pro
+the module 52 refers to the type member 66 of the module
+
+gram units. In the preferred embodiment of the invention,
+the source code 50 is written according to a syntax of
+
+Microsoft’s Visual Basic for Applications (trn) language
+system. The principles of the invention are, however, appli 20
+cable to compilers for source code written in other high level
+
+programming languages. Also, in the preferred embodiment,
+
+56. The procedure 60 also includes a “ReadPel” procedure
+call 72 which references the procedure member 68 of the
+module 58. Such statements which reference another mod
+ule’s members can create dependencies for compiling pur
+poses. In other words, the compiled form of a module can
+become dependent on the source code of another module by
+
+the program units into which the source code 50 is organized
+
+including a statement which references one of the other
+
+are modules 52, 54, 56, and 58. The principles of the
+
+module’s members. (The module containing the statement
+
+invention, however, also are applicable to source code 25 which refers to another module’s member is called a “depen
+organized in various other program units, such as objects,
+dent” module, while the module whose member is refer
+classes, blocks, ?les, procedures, and etc.
+enced by the statement is called a “provider” module.)
+
+A module in the preferred programming language is a
+container for related procedures, types, and data (referred to
+as module “members”). In the source code 50, for example,
+the module 52 contains as members: a “GetMap ( )” pro
+cedure member 60, and an “x” data member 62. The module
+54 contains an “OrderPair” type member 64. The module 56
+
+In the preferred embodiment of the invention, three dif~
+ferent types of interrnodule dependencies are considered:
+layout, frame, and code. A module has a layout dependency
+if its layout in object code (i.e. the size of storage allocated
+for each instance of the module at compile time and, in
+
+contains a “Box” type member 66. The module 58 contains
+
+on one or more statements in another module. Layout
+
+addition, the offset of members within the instance) depends
+35
+
+a “ReadPel ( )” procedure member 68.
+Data members of a module can be constants, variables, or
+records, and are typically declared in statements such as the
+
+dependencies are commonly created by statements declaring
+static data members (i.e. data members whose storage is
+
+allocated at compile time) of a module. The declaration
+statement for the data member “x” 62 of the module M1 52,
+following:
+for example, creates a layout dependency 74 for the module
+Public anInt As Integer
+(2) 40 M1 52 because its layout size can vary depending on the
+de?nition of the “OrderPair” type member 64 of the module
+Private aNum As Double
+(3)
+M2 54. When the type member “Order Pair” 64 is de?ned as
+illustrated in FIG. 2, the data member “x” 62 is a record
+Type members are record declarations, such as the follow
+having two integer variables, x and y (which, in the preferred
+ing:
+45 embodiment are 2-bytes each). However, if the de?nition of
+the type member “Ordered Pair” 64 is changed, such as to
+Type bar
+x As Integer
+
+y As Single
+
+End Type
+
+(4) 50
+
+Constants, variables, and arrays of constants and/or vari
+ables are intrinsic (i.e. language de?ned) data elements of
+the programming language. Records are data elements
+
+a record having two S-byte ?oating-point variables, the size
+of the layout of the module M1 52 in object code changes
+correspondingly. The offsets of members (e.g. 60, 62) also
+may change.
+Frame dependencies are commonly created by statements
+declaring local variables of a procedure. The declaration
+
+statement for local variable 70 (“X”) in the module M1 52
+which references the type member 66 (“Box”) in the module
+de?ned by a type as a collection of intrinsic data elements, 55 M3 56, for example, creates a frame dependency of the
+and/or other records.
+module M1 52 on the module M3 56. With a dependency of
+Procedures in the preferred programming language are
+this type, a change to the de?nition of a member of another
+groups of statements for performing one or more operations.
+module doesn’t affect the layout of a module, but may aifect
+(The preferred programming language refers to procedures
+the frame of a procedure member of the module. A frame is
+which return a value as a “function.” For expository con~ 60 a block of storage allocated dynamically (i.e. at run time) out
+venience, the term “procedure” is used herein to refer to both
+of stack memory for each activation of a procedure. (The
+procedures and functions.) The statements include language
+stack memory may be a portion of the main memory 38 of
+de?ned operations on intrinsic data elements, calls to other
+the computer system 20 which is set aside by the operating
+procedures, and the like. Procedures may also include dec
+system for accessing data in a last-in, ?rst~out order, such as
+larations of local variables used within the procedure. For 65 by push and pop operations.) Storage for the local variables
+example, local variables in procedures are declared in state
+of a procedure, for example, is provided in the procedure’s
+ments such as the following:
+frame. Therefore, a change to the source code in another
+
+5,586,328
+7
+
+8
+
+module may alter the amount of storage to be allocated at
+
+applied in the compiler of this invention. The tokenized form
+
+run time for the procedure and the offsets of the procedure’s
+local variables, and not the layout of the module.
+
+of the program (which is herein referred to as opcode) is
+
+Code dependencies are commonly created by procedure
+calls, and other statements for which the amount of static or
+
+dynamic storage of the module is not altered by a change to
+
+stored in the opcode table 84 (FIG. 3). For example, the
+opcode form of the declaration statement for the data
+member 62 of the module 52 (FIG. 2) is shown in its opcode
+form in the table 84 of FIG. 3. After lexical analysis is
+
+another module, but for which a static address may be
+
+performed, and the opcode tables generated, the program is
+
+altered. For example, the “ReadPel( )” procedure call 72 in
+
+in the undeclared state 92 (FIG. 4).
+In the preferred embodiment of the invention, programs
+
+the module M1 52 creates a code dependency on the
+
+procedure member “ReadPel( )” 68 of the module M4 58. In
+
+are represented in source code form only at the user interface
+
+the object code for the module M1 52, storage is statically
+
+level. More speci?cally, while programs are initially input in
+source code form, the compiler automatically converts the
+program into op-code for purposes of its internal represen
+
+allocated for an address of the procedure member “ReadPel(
+)” 68 of the module M4 58. A change in the source code of
+the module M4 58 may alter the address of the procedure
+member 68, but not the size of storage required for the
+address in the procedure call 72 if the module M1 52.
+
+tation. The op-code is then the initial state in which the
+program is stored in the main memory 38 (FIG. 1) of the
+computer system 20. For display to the user on the output
+
+device 26 (FIG. 1), the compiler converts the portion of the
+compiled, according to the invention, through a sequence of
+program being viewed back to its source code form. The
+compilation states 90-104 into executable object code. The
+source code of the program, however, is not stored by the
+compiling is performed on a module basis. More speci? 20 compiler in the preferred embodiment.
+cally, each module 52, 54, 56, and 58 of the source code is
+The compiler also performs a process known in the art as
+brought separately through the sequence of compilation
+binding of names and types. Processes for performing bind
+states (as described in more detail below with reference to
+ing are known in the art, and can be suitably applied to this
+FIGS. 5—10). Preferably, the compiling is performed by a
+invention. In the binding process, the compiler analyzes
+software program known as a compiler (not shown) running 25 declaration statements in the source code 50, such as the
+on the computer system 20. In the preferred embodiment of
+declaration statements of the type and data members 62, 64,
+the invention, the compiler is combined with a text editor
+and 66 (FIG. 2), which assign a name (by which it can be
+With reference to FIGS. 3-5, the source code 50 is
+
+and other development tools in a software program referred
+to as an integrated development environment.
+
+referenced by other statements of the source code) to a
+
+Referring particularly to FIG. 3, while compiling a mod
+
+the like) and a type (i.e., integer, ?oating point, program
+de?ned record, or etc.). From this analysis, the compiler
+
+ule, such as the module 52 of the source code 50, the
+
+program element (i.e. module members, local variables, or
+
+compiler generates a symbol table 80, an import table 82, an
+opcode table 84, and an excode table 86. In the preferred
+embodiment, a separate set of these tables is generated for
+
+determines the name and type assigned to a program ele
+
+plural modules can be combined into a single set of tables.
+
+elements are available in a particular module.
+
+ment, and stores data indicative of the name and type in the
+
+symbol table 80 (FIG. 3). The data stored in the symbol table
+each module being compiled. Alternatively, the tables for 35 is later used by the compiler to determine which program
+In the symbol table 80, the compiler stores data indicative
+
+The symbol tables 80 are built when the compiler brings
+
+of the names and attributes of the members of the module,
+and of the local variables of its procedure members. In the
+
+the program from the undeclared state 92, to the semi
+declared and declared compilation states 94 and 96. In the
+
+import table 82, the compiler stores data related to depen
+
+undeclared state, the symbol tables 80 for the program’s
+
+dencies on other modules. The compiler stores a form of the
+
+modules have not yet been built. In bringing modules of the
+program to the semi-declared state 94, the compiler enters
+data into each module’s symbol table 80 indicative of the
+names of its members. For example, to bring the module M1
+
+program referred to herein as opcode in the opcode table 84,
+and a form of the program herein referred to as excode in the
+
+excode table 86. In the preferred embodiment, the symbol
+
+and import tables 80, 82 are each implemented with an array 45 52 to the semi-declared state 94, data indicative of the names
+and hash table. However, other conventional data structures,
+assigned to the data member 62 and procedure member 60
+such as trees, lists, etc. can be suitably used to implement the
+of the module M1 52 (e.g. the names “x” and “GetMap” are
+tables 80, 82, 84, and 86.
+entered into the symbol table 80 (FIG. 3) for the module M1.
+Referring again to FIGS. 3 and 4, the initial state of the
+Therefore, when a module is in the semi-declared state, the
+program is referred to herein as its source code state 90 (FIG.
+4). This is the state in which a program is input by a user into
+
+names of its program elements have been stored in its
+
+the computer system 20 (FIG. 1). Preferably, the text or
+source code 10 is entered using the text editor of the
+
+the compiler can detemiine if a particular name has been
+declared for a program element in the module M1 52.
+
+integrated development environment of the preferred
+
+To then get to the declared state 96 (FIG. 4) of a module,
+
+symbol table. With this information in the symbol table 80,
+
+embodiment using the input device 24 (FIG. 1). This is also 55 the compile r also determines the types of its program
+the state in which the program is displayed to the user on the
+
+elements from their declaration statements, and stores data
+
+output device 26 (FIG. 1). In this state, the program is in the
+form of text written in a high level programming language.
+None of the tables 80, 82, 84, or 86 (FIG. 3) have yet been
+
+indicative of such types in the symbol table 80 (FIG. 3). For
+example, in compiling the module 12 (FIG. 2) to the state 96,
+
+generated.
+
+60, 62 in the symbol table 80 (e.g. data identifying the
+
+the compiler stores data related to the types of its members
+
+As the user inputs the source code, the compiler performs
+
+members as being of the types “OrderPair” and “Proce
+
+lexical analysis on the source code to group characters of the
+source code into lexical constructs (also known as “tokens”)
+
+dure”). With the type information in the symbol table 80, the
+compiler can determine the amount of storage required for
+the members of the module being compiled, and hence the
+size of the module’s layout and the offsets of members
+
+of the programming language, including identi?ers, key
+words, operators, literals, comments, and the like. Processes 65
+for lexical analysis of source code are well known in the art.
+
+Such conventional lexical analysis processes can be suitably
+
+within the module. This type information determines offsets
+of the module’s members within its excode, which infor
+
+5,586,328
+9
+
+10
+
+mation can be made available in compiling other modules.
+The values of constants declared in the module also are
+evaluated in the transition to the declared state 96.
+In a transition to the next or compiled state 100 (FIG. 4),
+
+preferred embodiment of the invention, this data indicates
+the type member and other module on which the data
+member’s declaration depends, as well as indicating that the
+
+dependency is a layout dependency. For example, for the
+
+the compiler performs syntax analysis to group the op-code
+in the op-code table 84 (FIG. 3) into various syntax struc—
+
+dependency created by the reference in the statement 62 in
+the module M1 52 to the “OrderPair” type member 64 of the
+module M2 54, the compiler stores data in the import table
+82 (FIG. 3) of the module M1 52 indicating a layout
+dependency of that module on the “OrderPair” type member
+64 of the module M2 54.
+
+tures, and generates excode corresponding to the syntax
+structures. Processes for syntax analysis, as well as code
+generation and optimization are known in the art, and can be
+
+suitably applied to the generation of the excode in the
+invention. The compiler stores the excode it generates in the
+
+Frame and code dependencies (e.g. dependencies 76, 78
+
+in FIG. 2) are detected by the compiler in the transition of
+excode table 86. However, in the compiled state 100, storage
+a module to the compiled state 100 (FIG. 4). As described
+for the module in memory is not yet allocated. Accordingly,
+above, declaring a local variable in a module’s procedure to
+addresses of the modules members have not yet been
+be of a type de?ned by a type member of another module
+assigned.
+15
+creates a frame dependency (such as the frame dependency
+From the compiled state 100, a module is brought to the
+76 created by the local variable declaration 70 in the module
+addressable state 102 by allocating storage for the module in
+M1 52 of FIG. 2). Additionally, a procedure call within a
+memory. This assigns addresses for each of the module’s
+module’s procedure member which invokes a procedure
+members by which the members can be referenced by the
+de?ned by another module’s procedure member creates a
+ex-code of other modules. However, in this state, any
+code dependency (such as the code dependency 78 created
+references in the module’s excode to another module or its
+by the procedure call 72 of the module M1 52). Such frame
+members are not still incomplete. The compiler ?nally
+and code dependencies also are recorded by the compiler in
+brings a module to the runable state 104 by providing
+a module’s import table with data indicating the module,
+addresses in its excode for all references to another module’ s
+module member, and type of the dependency. For example,
+members. These other modules must already have been 25 for the frame dependency 76 created by the local variable
+compiled to the addressable state 102 for such addresses to
+declaration 70, the compiler records data in the module M1’s
+be available.
+import table 82 (FIG. 3) indicating a frame dependency on
+In the preferred embodiment, the excode is in the form of
+the “Box” type member 66 of the module M3 56. As another
+a virtual machine code. Speci?cally, the excode is in the
+example, for the code dependency 78 created by the proce
+form of coded instructions for a “virtual” machine, and not
+dure call 72, the compiler records data in the module Ml’s
+coded instruction in the machine language of the actual
+import table 82 indicating a code dependency on the “Read
+computer on which the code is to be run. To run the excode
+Pel( )” procedure member 68 of the module M4 58.
+on an actual computer, an interpreter program or virtual
+In the preferred embodiment of the invention, when a
+machine engine written in machine code speci?c to the
+module has more than one dependency on a respective other
+computer system 20 (FIG. 1) is used which performs each 35 module, the compiler records only the dependency having
+excode operation. By compiling programs to ex-code
+the highest precedence. The order of precedence is accord
+executable on a virtual machine, the preferred embodiment
+ing to the amount of recompilation that is performed after an
+of the invention provides portability of the compiled code
+edit affecting the dependency. Layout dependencies require
+between various types of computers. Only a minimal addi
+the greater amount of recompilation of a dependent module
+tional cost of emulating the virtual machine on a speci?c
+
+after an edit, and therefore are highest in the order of
+precedence. Frame dependencies are next in the order of
+
+computer system is imposed. Accordingly, the preferred
+embodiment provides the bene?ts of both speed and port
+
+precedence, followed by code dependencies which require
+
+ability.
+
+the least recompilation of the dependent module. Accord
+
+Referring to FIGS. 2 and 3, according to the invention, the
+ingly, if a dependent module has a frame and a layout
+compiler additionally generates an import table 82 for each 45 dependency on a provider module, only the layout depen
+module being compiled. As described above, the module M1
+dency is recorded in the dependent module’s import table.
+52 includes various statements 62, 70 and 72 which refer
+Referring to FIGS. 5-10, the compiler in the preferred
+ence members 64, 66 and 68 of other modules M2 54, M3
+56, and M4 58 and thereby create dependencies on those
+
+modules. While performing type binding and code genera
+tion in the transitions to declared and compiled states 96, 98
+(FIG. 4), the compiler determines that statements of one
+module reference members de?ned by another module by
+searching the symbol tables of each module in the source
+
+embodiment of the invention utilizes a method 110 to
+50
+
+compile a program through the series of compilation states
+90-104 (FIG. 4) described above. As indicated at a step 112
+
+of the method 110 (FIG. 5), compilation is initiated by the
+user invoking a procedure of the program for execution on
+
+the computer system 20 (FIG. 1). In the preferred embodi~
+ment, a user selects and invokes the procedure through
+
+code 50. When a statement references members of another 55 commands (such as a menu selection) provided in the user
+
+module, the compiler also determines the type of the depen
+dency created by the statement.
+Any layout dependencies of a module are detected by the
+compiler while performing type binding in the transition of
+
+interface of the integrated development environment. The
+compiler then proceeds to compile the program through a
+sequence of steps 113-117 to bring the program to a state
+where the procedure can be run on the computer system 20.
+
+the module from the semi declared state 94 (FIG. 4) to the 60
+First, at step 113-114, the compiler determines which of
+declared state 96. As described above, statements which
+the modules in the program has the invoked procedure as a
+declare a data member of a module to be of a type de?ned
+member. To make this determination, the compiler ?rst
+by a type member of another module create a layout depen
+compiles each of the modules in the program to the semi
+
+dency (such as layout dependency 74 created by the state
+
+declared state 94 (FIG. 4). (At this point, the modules
+
+ment 62 in the module M1 52 of FIG. 2). To record the 65 already are in the undeclared state 92 since the conversion
+existence of such layout dependencies, the compiler stores
+to undeclared is performed automatically as the source code
+
+data in the import table of the dependent module. In the
+
+is entered into the computer system 20.)
+
+5,586,328
+11
+
+12
+
+FIG. 10 shows a method 190 by which the compiler
+compiles each module to the semi-declared state 94. As
+indicated at step 192 of the method 190, modules are
+compiled to the semi-declared state 94 by binding the names
+of the module’s members. As described above with refer
+
+such member’s type is imported from another module. At
+step 178, the compiler then searches the symbol tables of
+other modules to determine which module is the provider
+module of the imported type, and performs the method 170
+to compile that provider module to its declared state 96. (The
+provider module must also be compiled to the declared state
+96 to bind the type being imported.) As described previ
+ously, data member declarations (e. g. statement 62 in FIG.
+2) which import types create a layout dependency. Accord
+ingly, at step 179, the compiler also records the layout
+
+ence to FIG. 4, in binding the module member’s names, the
+
+compiler generates a symbol table for the module (e.g.
+symbol table 80 in FIG. 3 for module M1 52) in which the
+names declared for each of the module’s members are
+
+recorded.
+
+lo
+
+Referring again to FIG. 5, at step 114 after symbol tables
+for the modules of the program have been generated, the
+compiler searches the symbol tables to ?nd the name of the
+procedure which was invoked by the user in step 112. The
+module whose symbol table contains this name is the
+module (referred to hereafter as the “current module”)
+having the invoked procedure as a member (i.e. the module
+in which the invoked procedure is de?ned).
+At a next step 115, the compiler proceeds to compile the
+
+dependency created by the statement importing the type.
+Finally, at step 180, the compiler completes type binding for
+the module’s members by recording the type information in
+the module’s symbol table (e.g. symbol table 80 of FIG. 3).
+Referring now to FIG. 8, after compilation to the declared
+state 96 at step 154 using the method 170 (FIG. 9), the
+compiler can proceed with the module’s compilation to the
+compiled state 100. To make the transition to the compiled
+
+state 100, the compiler performs syntax analysis (step 160)
+and generates excode (step 162) for the module’s ex-code
+
+module having the invoked procedure as a member to the 20 table as described above with reference to FIG. 4. To
+generate ex-code for statements in the module which declare
+
+runable state 104. The compiler performs the compilation to
+the runable state by applying methods 120, 140, 150, and
+170 illustrated in FIGS. 6—9. In step 116, the compiler also
+
+performs the compilation to runable for each module on
+which the current module depends. With each of these 25
+modules in the runable state, the invoked procedure is ready
+for execution on the computer system 20 in step 117.
+Referring now to FIGS. 6-9, to compile a module to the
+runable state 104 (FIG. 4), the module must ?rst be compiled
+
+local variables as types imported from other provider mod
+ules, or call procedures imported from other provider mod
+ules, the provider modules must ?rst be compiled to the
+declared state 96s. Accordingly, at step 156, whenever a
+statement is encountered which declares a local variable of
+a procedure as a non-intrinsic type not de?ned in the module
+or which calls a procedure not de?ned in the module, the
+
+compiler determines that such local variable type or called
+
+through each of the preceding compilation states 90-102 30 procedure is imported from another module. At step 158, the
+(FIG. 4) in sequence. Accordingly, as a ?rst step 122 of the
+compiler then searches the symbol tables of other modules
+method 120 for compiling a module to the runable state 104,
+
+to determine which module is the provider module of the
+
+the compiler determines whether the module has previously
+
+imported type or procedure, and performs the method 170 to
+compile that provider module to its declared state 96. (The
+
+been compiled to the addressable compilation state 102
+
+which immediately precedes the runable compilation state. 35 provider module must be compiled to the declared state 96
+If not, the compiler performs the method 140 of FIG. 7 for
+to bind the type or procedure being imported.) As described
+compiling the module to the addressable state 102 as illus
+previously, local variable declarations (e.g. statement 70 in
+trated at step 124. The methods 140, 150, and 170 also
+FIG. 2) which import types create a frame dependency.
+include as their initial steps a determination of whether the
+
+Additionally, statements calling an imported procedure (e.g.
+
+module has yet been compiled to the immediately preceding
+
+statement 72) create a code dependency. Accordingly, at step
+159, the compiler also records the frame or code dependency
+created by the statement importing the type or procedure,
+
+compilation state, and a compiling to that state if it has not
+
+been. Accordingly, for a module which is being compiled for
+the ?rst time to the runable state 104 (and is therefore in the
+semi-declared state 94 from the step 113 of FIG. 5), the
+compiler will determine that the module is not in the 45
+addressable state 102 at step 122 (FIG. 6), and at step 124
+
+respectively. Finally, at steps 160, 162, the compiler com
+pletes syntax analysis and ex-code generation for the module
+which is recorded in the module’s ex-code table (e.g.
+ex-code table 86 of FIG. 3).
+
+begin performing the method 140. In the method 140 (FIG.
+Referring now to FIG. 7, after compilation to the com
+7), the compiler will likewise determine at step 142 that the
+piled state 100 at step 144 using the method 150 (FIG. 8), the
+module is not in the compiled state 100, and perform the
+compiler can proceed with the module’s compilation to the
+method 150 at step 144. In the method 150 (FIG. 8), the 50 addressable state 102. In going to the addressable state 102,
+compiler determines that the module is not in the declared
+the compiler at step 146 allocates storage in the memory 38
+state 96 (step 152) and jumps to the method 170 at step 154.
+of the computer system 22 for the module’s data members.
+In the method 170 (FIG. 9), however, the compiler will
+As an example, for the “X” data member of the module M1
+determine at step 172 that the module has already been
+52 (FIG. 2) which is declared to be of the type “OrderPair”
+compiled to the semi-declared state 94, and can therefore 55 consisting of two integers (2 bytes each), the compiler
+
+proceed directly with the compilation to the declared state
+
+allocates four bytes of storage. At step 148, the compiler also
+
+96 (skipping the step 174).
+Referring now to FIG. 9, in compiling a module to the
+
+generates an ex-code sequence for activating each of the
+module’s procedure-members. Such ex-code constitutes a
+
+declared state 96 (FIG. 4), the compiler performs type
+
+“native-entry point” for that procedure member which
+
+binding (step 180) as described above with reference to FIG. 60 allows the procedure member to be called from within the
+4. To bind the types of module members declared to be of
+ex-code for another procedure. The addresses of the storage
+types imported from (i.e. declared in) other (“provider”)
+allocated for data members and of the native entry point
+modules, the provider modules must ?rst be compiled to the
+generated for procedure members can be used by other
+declared state 96. Accordingly, at step 176, whenever a data
+procedures within the module or other modules to access the
+member of the module being compiled is declared to be of 65 members.
+a type which is not either an intrinsic data element or a type
+Referring now to FIG. 6, after compiling to the address
+de?ned in the same module, the compiler determines that
+able state 102 (FIG. 4) at the step 124 using the method 140
+
+

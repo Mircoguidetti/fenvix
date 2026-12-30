@@ -1,0 +1,168 @@
+US 7,512,728 B2
+
+143
+
+The LASTL and LASTH signals are input to AND gate
+1241 via lines 1256 and 1257, respectively. AND gate 1241
+provides an open drain. The output of the AND gate 1241
+generates the DONE signal on line 1259, which is provided to
+the computing system and the MEMFSM 1240. Thus, only
+when both the LASTL and LASTH signals are logic high to
+indicate the end of the shifted out chain process will the AND
+gate output a logic high.
+
+The MEMFSM 1240 generates a start signal on line 1261
+to the EVAL counter 1242. As the name implies, the start
+signal triggers the start ofthe EVAL counter 1242 and is sent
+after the completion of the DMA data transfer period. The
+start signal is generated upon the detection of a high to low (1
+to 0) transition of the DATAXSFR signal. The EVAL counter
+1242 is a programmable counter that counts a predetermined
+number of clock cycles. The duration of the programmed
+counts in the EVAL counter 1242 determines the duration of
+the evaluation period. The output of the EVAL counter 1242
+online 1274 is either a logic level 1 or 0 depending on whether
+the counter is counting or not. When the EVAL counter 1242
+is counting, the output on line 1274 is at logic 1, which is
+provided to each FPGA logic device 1201-1204 via EVALF-
+SMx 1248. When EVAL=1, the FPGA logic devices 1201-
+1204 perform inter FPGA communication to evaluate data in
+the user’s design. The output of the EVAL counter 1242 is
+also fed back on line 1262 to the MEMFSM unit 1240 for its
+own tracking purposes. At the end of the programmed counts,
+the EVAL counter 1242 generates a logic 0 signal on lines
+1274 and 1262 to indicate the end of the evaluation period.
+
+If memory access is not desired, the MEM_EN signal on
+line 1272 is asserted at logic 0 and provided to the MEMFSM
+unit 1240, in which case the memory Simulation system waits
+for another DMA data transfer period. If memory access is
+desired, the MEM_EN signal on line 1272 is asserted at logic
+1. Inessence, the MEM_EN signal isa control signal from the
+CPU to enable the on-board SRAM memory device for
+accessing the FPGA logic devices. Here, the MEMFSM unit
+1240 waits for the FPGA logic devices 1201-1204 to place the
+address and control signals on the FPGA bus, FD[63:32] and
+FD[31:0].
+
+The remainder of the functional units and their associated
+control signals and lines are for providing address/control
+information to the SRAM memory devices for writing and
+reading data. These units include the memory address/control
+latch 1243 for the low bank, the address control mux 1244 for
+the low bank, the memory address/control latch 1247 for the
+high bank, the address control mux 1246 for the high bank,
+and the address counter 1245.
+
+The memory address/control latch 1243 for the low bank
+receives address and control signals from the FPGA bus
+FD[31:0] 1275, which coincides with bus 1213, and a latch
+signal on line 1263. The latch 1243 generates mem_wr_L
+signal on line 1264 and provides the incoming address/con-
+trol signals from FPGA bus FD[31:0] to the address/control
+mux 1244 via bus 1266. This mem_wr signal is the same as
+the chip select write signal.
+
+The address/control mux 1244 receives as inputs the
+address and control information on bus 1266 and the address
+information from address counter 1245 via bus 1268. As
+output, it sends address/control information on bus 1276 to
+the low bank SRAM memory device 1205. The select signal
+on line 1265 provides the proper selection signal from the
+MEMFSM unit 1240. The address/control information on bus
+1276 corresponds to the MA[18:2] and chip select read/write
+signals on buses 1229 and 1216 in FIG. 56.
+
+The address counter 1245 receives information from
+SPACE4 and SPACES via bus 1267. SPACE4 includes the
+
+N
+on
+
+w
+ca
+
+40
+
+bh
+vn
+
+w
+2
+
+65
+
+144
+
+DMA write transfer information. SPACES includes the DMA
+read transfer information. Thus, these DMA transfers occur
+between the computing system (cache/main memory via the
+workstation CPU) and the Simulation system (SRAM
+memory devices 1205, 1206) across the PCI bus. The address
+counter 1245 provides its output to bus 1288 and 1268 to
+address/control muxes 1244 and 1246. With the appropriate
+select signal on line 1265 for the low bank, the address/
+control mux 1244 places on bus 1276 either the address/
+control information on bus 1266 for write/read memory
+access between the SRAM devices 1205 and the FPGA logic
+devices 1203, 1204, or alternatively, the DMA write/read
+transfer data from SPACE4 or SPACES on bus 1267.
+During the memory access period, the MEMFSM unit
+1240 provides the latch signal on line 1263 to the memory
+address/control latch 1243 to fetch the inputs from the FPGA
+bus FD[31:0]. The MEMFSM unit 1240 extracts the mem_
+wr_H control information from the address/control signals on
+FD{[31:0] for further control. If the mem_wr_H signal on line
+1264 is a logic 1, a write operation is desired and the appro-
+priate select signal on line 1265 is generated by the MEM-
+FSM unit 1240 to the address/control mux 1244 so that the
+address and control signals on bus 1266 are sent to the low
+bank SRAM on bus 1276. Thereafter, a write data transfer
+occurs from the FPGA logic devices to the SRAM memory
+devices. If the mem_wr_H signal on line 1264 is a logic 0, a
+read operation is desired so the Simulation system waits for
+data on the FPGA bus FD[31:0] placed there by the SRAM
+memory device. As soonas data is ready, the read data transfer
+occurs from the SRAM memory devices to the FPGA logic
+devices.
+
+A similar configuration and operation for the high bank are
+provided. The memory address/control latch 1247 for the
+high bank receives address and control signals from the
+FPGA bus FD[63:32] 1278, which coincides with bus 1212,
+and a latch signal on line 1270. The latch 1270 generates
+mem_wr_H signal on line 1271 and provides the incoming
+address/control signals from FPGA bus FD[63:32] to the
+address/control mux 1246 via bus 1239.
+
+The address/control mux 1246 receives as inputs the
+address and control information on bus 1239 and the address
+information from address counter 1245 via bus 1268. As
+output, it sends address/control information on bus 1277 to
+the high bank SRAM memory device 1206. The select signal
+on line 1269 provides the proper selection signal from the
+MEMESM unit 1240. The address/control information on bus
+1277 corresponds to the MA[18:2] and chip select read/write
+signals on buses 1214 and 1215 in FIG. 56.
+
+The address counter 1245 receives information from
+SPACE4 and SPACES via bus 1267 as mentioned above for
+DMA write and read transfers. The address counter 1245
+provides its output to bus 1288 and 1268 to address/control
+muxes 1244 and 1246. With the appropriate select signal on
+line 1269 for the high bank, the address/control mux 1246
+places on bus 1277 either the address/control information on
+bus 1239 for write/read memory access between the SRAM
+devices 1206 and the FPGA logic devices 1201, 1202, or
+alternatively, the DMA write/read transfer data from SPACE4
+or SPACES on bus 1267.
+
+During the memory access period, the MEMFSM unit
+1240 provides the latch signal on line 1270 to the memory
+address/control latch 1247 to fetch the inputs from the FPGA.
+bus FD[63:32]. The MEMFSM unit 1240 extracts the mem_
+wr_H control information from the address/control signals on
+FD[63:32] for further control. If the mem_wr_H signal on
+line 1271 is a logic 1, a write operation is desired and the
+appropriate select signal on line 1269 is generated by the
+

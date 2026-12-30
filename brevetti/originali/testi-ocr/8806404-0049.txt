@@ -1,0 +1,157 @@
+US 8,806,404 B2
+
+25
+
+another configuration, once there is one planned change of a
+particular bit of a configurable circuit, the “cost” of subse-
+quent changes of that particular bit in configurations to be
+placed in remaining sub-cycles may decrease. For example, if
+a configuration value for a particular bit ofa particular recon-
+figurable circuit is defined in the layout as “1” in sub-cycle 2
+and no configuration value is defined for that bit in any other
+sub-cycle, then the placement and routing processes of some
+embodiments increase the cost of defining a “0” value for the
+corresponding bit in all other sub-cycles. If, despite this
+increase in cost, a value of “O” is defined in another sub-cycle
+(e.g., sub-cycle 5), the “0” value in sub-cycle 5 would make at
+least one bit toggle (in some sub-cycle between sub-cycle 2
+and sub-cycle 5) inevitable. Accordingly, the cost of defining
+a “0” configuration value for the corresponding bit in other
+sub-cycles (e.g., sub-cycle 3) may decrease as a result of the
+placement of the “0” value. The reason for the cost decrease
+is that a placement ofa “1” for that particular bit in sub-cycle
+3 would make that particular bit match in sub-cycles 2 and 3,
+but would not avoid the inevitable bit toggling somewhere
+between sub-cycles 2 and 5. However, the placement and
+routing processes of some embodiments would not decrease
+the cost of defining a “0” for the particular bit in sub-cycle 3
+enough to completely eliminate the previous cost increase.
+Some of the previous cost increase would still remain because
+sub-cycle 3 is closer to sub-cycle 2 than to sub-cycle 5 and
+thus is more influenced by the configuration value of sub-
+cycle 2 than the configuration value of sub-cycle 5.
+
+The placement process of some embodiments increases the
+costs of changing a configuration only for subsequent sub-
+cycles. However the placement process of some embodi-
+ments increases the cost of changing a configuration only for
+the preceding sub-cycles. The placement process of some
+embodiments imposes a higher increase in cost from “zero
+bits changed” to “one bit changed” than from “n bits
+changed” to “n+1 bits changed” where n is greater than (or
+equal to) one.
+
+The process 1500 then determines (at 1530) whether more
+configurations for the LUTs need to be placed. If more con-
+figurations of the LUTs need to be placed, the process 1500
+returns to operation 1510 to place more configurations of the
+LUTs. The placement of these configurations of the LUTs
+takes into account the “cost” increases of previous iterations
+of operation 1520.
+
+In some cases a configurable circuit will be completely
+unused. That is, according to the layout, the LUT will be
+unused in every sub-cycle. Ifno more LUT configurations are
+required, the process defines (at 1540) the configuration val-
+ues (in the layout) to default values for all sub-cycles of any
+completely unused LUTs (LUTs that are not used in any
+sub-cycle). The placement process of some embodiments
+uses a default value of zero. In other embodiments the place-
+ment process uses a default value of one. The placement
+process of still other embodiments uses different default val-
+ues for different configurable circuits.
+
+In some cases, after all LUTs of a user design have been
+placed; there will be some LUTs that are partly unused (i.e.
+“don’t care”). That is, according to the layout, the LUTs are
+used in some sub-cycles, but not used in other sub-cycles. In
+some embodiments, the process then defines (at 1550) (or
+“fills in’) the configuration values in the unused sub-cycles of
+the partly unused LUTs to the same configuration values that
+the LUTs have in the adjacent sub-cycles. Defining the con-
+figuration values to match the configuration values of the
+same reconfigurable circuits in other sub-cycles reduces the
+number of configuration bits changed and the corresponding
+energy consumption. There will be two transitions from one
+
+5
+
+35
+
+fon
+3
+
+26
+
+configuration to another for any reconfigurable circuit with
+different configurations in any two cyclical sub-cycles. That
+is, there will be a transition from configuration A to configu-
+ration B, and a transition from configuration B to configura-
+tion A. These transitions can be defined to occur in any sub-
+cycles between the sub-cycle in which configuration A is used
+and the sub-cycle in which configuration B is used. In some
+embodiments, the placement and routing processes provide
+fill-ins for “don’t care” configurations to minimize configu-
+ration changes in configurable circuits with unused sub-
+cycles. FIG. 17, described below, illustrates various configu-
+rations “filled-in’’. Once the placement process 1500 finishes
+setting (at 1550) the configurations for the unused sub-cycles
+of each configurable circuit, the process 1500 ends.
+
+FIG. 16 conceptually illustrates a routing process that gives
+preference to similar configurations in successive sub-cycles.
+One of ordinary skill in the art will understand that this
+process is only one example of such a process and that many
+other factors go into routing than the factors described herein.
+The figure demonstrates how the routing process of some
+embodiments weight the routing in favor of fewer configura-
+tion bit changes in order to decrease the number of flipped
+configuration bits and thus decrease the power consumption
+(energy consumed per sub-cycle) of the reconfigurable cir-
+cuits. The description refers to RMUXs, however, in the ICs
+of other embodiments; other types of configurable routing
+circuits could be used instead of or in addition to RMUXs.
+
+The process 1600 begins with routing (at 1610) an RMUX.
+The routing defines the configuration of an RMUX in the
+layout in order to route signals (when the layout is imple-
+mented). The RMUX could be configured to route signals
+between LUTs (or IMUXs) that have already been placed in
+alayout by a placement process, or between other RMUXs, or
+between RMUXs and LUTs (or IMUXs), or between other
+types of circuits. In some embodiments, the process 1600
+increases (at 1620) the cost of defining a changed configura-
+tion for an RMUX. In such embodiments, when a signal could
+be routed through any one of multiple RMUXs, the process
+prefers to route the signal through an RMUX that requires the
+fewest configuration changes from one sub-cycle to the next.
+However, the routing process of some embodiments skips
+operation 1620 and routes without regard to changes in con-
+figuration bits of RMUXs.
+
+The process 1600 determines (at 1630) whether more con-
+figurations of RMUXs are required. If more routing configu-
+rations are required, the process returns to operation 1610. If
+no more routing configurations are required, the process
+defines (at 1640) the configuration values (in the layout) to be
+default values for all sub-cycles of any completely unused
+RMUXs. An completely unused RMUX is a RMUX that is
+unused in every reconfiguration cycle. In the routing process
+of some embodiments, the default value for an unused RMUX
+is zero; in the routing process of other embodiments the
+default value is one. In the routing process of still other
+embodiments, the default value is different for different
+RMUxXs.
+
+In some cases, after all RMUXs of a user design have been
+routed, there will be some RMUXs that are partly unused.
+That is, according to the layout, the RMUXs are used in some
+sub-cycles, but not used in other sub-cycles. In some embodi-
+ments, the process then defines (at 1650) the configuration
+values in the unused sub-cycles of the partly unused RMUXs
+to the same configuration values that the RMUXs have in the
+adjacent sub-cycles. This reduces the number of configura-
+tion bits changed and the corresponding energy consumption.
+However, because of the cyclical nature of the reconfigura-
+tions, for any RMUX with different configurations in any two
+

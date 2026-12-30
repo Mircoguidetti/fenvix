@@ -1,0 +1,968 @@
+US007509602B2
+
+(12) Ulllted States Patent
+
+(10) Patent N0.:
+
+Ganesan et a].
+(54)
+
+US 7,509,602 B2
+
+(45) Date of Patent:
+
+COMPACT PROCESSOR ELEMENT FORA
+
+(58)
+
+SCALABLE DIGITAL LOGIC VERIFICATION
+
+Field of Classi?cation Search ................... .. 716/4;
+
+712/ 10, 22, 223
+See application ?le for complete search history.
+
+AND EMULATION SYSTEM
+
+(75) Inventors: Subbu Ganesan, Saratoga, CA (U S);
+
+Mar. 24, 2009
+
+(56)
+
+References Cited
+
+Leonid Alexander Broukhis, Fremont,
+
+Us PATENT DOCUMENTS
+
+CA (U S); Ramesh NarayanasWamy,
+P2110 Alto, CA (Us); [an Michael Nixon,
+
+4,306,286 A *
+
+12/1981
+
+Sunnyvale CA
+
+5,526,278 A *
+
+6/1996 Powell ........ ..
+
+Thomas Hanni
+
+’
+
+’
+
+2003/0037305
+
+Spencer’ Sunnyvale’ CA (US)
+(73)
+
+Assigneez Eve s-A" Pare Gutenberg’ Palaiseau
+
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 3 5
+
+U.S.C. 154(1)) by 165 days.
+
+(22)
+
+_
+
+national Conference on Computer-aided Design, 11-17.*
+ChrZanoWska-Jeske, M. (1993), Architecture and Technology of
+
+FPGAsian overview, Northcon/93 Conference Record, 82-86.*
+
+Prior Publication Data
+
+US 2006/0277234 A1
+
+* cited by examiner
+
+Dec. 7, 2006
+
+Primary Examinerijack Chiang
+
+_
+
+Assistant ExamineriAric Lin
+
+_
+
+Related U's' Appheatlon Data
+(60) Provisional application No. 60/595,057, ?led on Jun.
+2, 2005'
+
+(52)
+
+716/4
+
+708/209
+
+IEEE Standards Board (1993), IEEE Standard Multivalue Logic
+System forVHDL Model Interoperability( Stdilogicill64), IEEE
+
+standards~*
+
+Jan‘ 25’ 2006
+
+(65)
+
+(51)
+
+. . . . ..
+
+S1ngh, K. J ., Subrahmanyam, P. A. (1995), Extractlng RTL Models
+
+_
+
+Flled'
+
+716/16
+
+.....
+
+7/2003 Sebot et a1.
+
+from Transistor Netlists, Proceedings of the 1995 IEEE/ACM Inter
+
+Appl' NO" 11/307,130
+.
+
+Chen et a1.
+
+. . . .. 703/15
+
+OTHER PUBLICATIONS
+
+.
+
+(21)
+
+2/2003
+
+......
+
+2004/0237004 Al * 11/2004 Adklsson ................... .. 714/47
+
+(FR)
+(*)
+
+A1*
+
+2003/0131030 A1*
+
+Cooke et a1.
+
+Int_ CL
+G06F 17/50
+G06F 15/80
+G06F 7/38
+
+(74) Attorney, Agent, or FirmiPatentry
+
+(57)
+
+ABSTRACT
+
+A logic simulation acceleration processor optimized for
+multi-value logic level simulation of electronic systems
+described in hardware description languages.
+
+(200601)
+(200601)
+(2006.01)
+
+US. Cl. ............................ .. 716/4; 712/22; 712/223
+
+3 Claims, 12 Drawing Sheets
+
+11111111
+MU LTI VALUE OPERANDS
+
+MULTIVALUE
+
+EQUATION
+SOLVER
+
+EVALUATION PROCESSOR OUT
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 1 0f 12
+
+US 7,509,602 B2
+
+UUUUUUUU
+i;
+MULTI VALUE OPERANDS
+
+PARAMETER
+
+MASK
+
+INSTRUCTION
+
+MULTIVALUE
+
+EQUATION
+SOLVER
+
+FIG 1
+
+EVALUATION PROCESSOR OUT
+
+US. Patent
+
+Mar. 24, 2009
+
+DB:
+
+XOR(ABCD)
+
+Sheet 2 0f 12
+
+00
+
+01
+
+CA:
+
+Z
+X
+
+X X
+X
+
+X
+
+FIG. 2
+
+OX
+
+US 7,509,602 B2
+
+OZ
+
+10
+
+1 1
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 3 0f 12
+
+US 7,509,602 B2
+
+// an Octal wide shift operation
+
+// Shifts a 64-bit value 'old' (in fact needs only 63 bits)
+// right by ' shift' (< 32) and returns the low 32 bits.
+// Unconditionally ORs the result with replicated 'xout'
+
+module widevarshift(out, old, shift, xout);
+output[31:0] out;
+input[63:0] old;
+input[4:0] shift;
+
+inputxout;
+assign out = (old >> shift) I {32{xout}};
+endmodule
+
+FIG. 3A
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 5 0f 12
+
+US 7,509,602 B2
+
+// Octal wide replace range operation:
+// Conditionally (based on ’enable’) replaces some part of 'old'
+// with lower 'width'+1 bits of ‘new’ shifted left (if enable[0] is true)
+// or right (otherwise) by ‘shift’ or 32 minus ‘shift’ respectively, and
+// unconditionally ORs the result with replicated 'xout’
+
+module replacerange(out, old, new, width, shift, enable, xout);
+output[31:0] out;
+
+reg[31:0] out;
+input[31:0] old, new;
+
+input[4:O] width;
+input[4:O] shift;
+input xout;
+input[1:0] enable; // can never be 2'b11
+// width is offset by 1, because width == 0 does not make sense
+
+FIG. 4A
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 8 0f 12
+
+US 7,509,602 B2
+
+rot = enab|e[0] ? new << shift : new >> rshamt;
+
+// rshamt == 0 really means rshamt == 32, Le. shift
+
+everything away
+rmask = enab|e[0] ? mask << shift : enab|e[1] &
+
+|rshamt ? mask >> rshamt : 32'b0;
+
+out = (old & ~rmask) | (rot & rmask) | {32{xout}};
+end
+
+FIG. 4D
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 9 0f 12
+
+US 7,509,602 B2
+
+.UE(m
+
+A
+
+A
+
+A
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 10 0f 12
+
+US 7,509,602 B2
+
+.UEmm
+
+A
+
+A
+
+A
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 11 0f 12
+
+US 7,509,602 B2
+
+US. Patent
+
+Mar. 24, 2009
+
+Sheet 12 0f 12
+
+US 7,509,602 B2
+
+US 7,509,602 B2
+1
+
+2
+
+COMPACT PROCESSOR ELEMENT FORA
+SCALABLE DIGITAL LOGIC VERIFICATION
+AND EMULATION SYSTEM
+
+circuit does not provide the desired functionality or contains
+errors of timing or inadequate performance prior to the
+
+expense of fabricating the design in semiconductor manufac
+turing facilities. As a result electronic designers can bring a
+novel product to market sooner and at loWer cost.
+
+CROSS-REFERENCE TO RELATED
+APPLICATIONS
+
+A BRIEF DESCRIPTION OF DRAWINGS
+
+The present application claims the bene?t of priority under
+35 USC .sctn. 119(e) from US. provisional patent application
+60/595,057 ?ling date Jun. 2, 2005 ?rst named inventor Gane
+san, titled: “Massively parallel platform for accelerated veri
+
+FIG. 1 is a block diagram of an evaluation processor.
+FIG. 2 is a portion of a truth table illustrating a 4 input 4
+value XOR processor instruction.
+FIG. 3 is an embodiment in Verilog HDL of the Wide
+
+?cation of hardware and software.”
+
+variable shift processor apparatus.
+FIG. 4 is an embodiment in Verilog HDL of the replace
+range processor apparatus.
+
+FIELD OF THE INVENTION
+
+FIG. SA-D are ?oWcharts of methods disclosed in the
+
+The present invention relates to the electronic design of
+integrated circuits, and more speci?cally to a method for the
+
+application.
+
+functional veri?cation of a target integrated circuit design.
+DETAILED DESCRIPTION
+RELATED ART
+20
+
+Functional veri?cation is one of the steps in the design of
+
+integrated circuits. Functional veri?cation generally refers to
+determining Whether a design representing an integrated cir
+cuit performs a function it is designed for. The inventors have
+
+A processor is disclosed, for evaluating circuit signal val
+ues of an electronic design, comprising operand inputting
+ports for reading four or more operands, instruction input
+ports for reading one or more processor instructions, and
+encoding circuit drivers for encoding four or more circuit
+
+previously disclosed functional veri?cation systems (US. 25 signal values onto a plurality of output bits.
+The processor further has a number of inputs for reading
+Pat. Nos. 6,691,287, 6,629,297, 6,629,296, 6,625,786, 6,480,
+one or more instruction parameters, the parameter compris
+988, 6,470,480, and 6,138,266) in Which a target design is
+ing a speci?cation of the operands to Which the instruction
+partitioned into many combinational logic blocks connected
+applies. In an embodiment the processor can operate on up to
+by sequential elements. The state tables corresponding to the
+logic blocks are evaluated and stored in multiple random 30 8 circuit signal values as inputs to a single instruction. Con
+
+access storage devices (RASDs). Such an approach may have
+
+ventional simulators operate on the ?rst tWo values and then
+
+several disadvantages. For example, evaluation of 4 state
+
+operate on a third value With the result of the prior binary
+operation, as a result taking 7 cycles to accomplish the evalu
+ation on 8 circuit signal values.
+
+logic may require multiple cycles. Some target designs may
+
+contain neW language constructs such as provided by Verilog
+2000. Accordingly, the embodiments of previous patents may
+The processor further has decoding circuits for decoding
+not fully addresses the issues of ever larger, faster, and more 35 four or more circuit signal values encoded in each operand,
+complex electronic system emulation and simulation.
+the values comprising UNKNOWN, TRUE, FALSE, and
+Thus it can be appreciated that What is needed is a hardWare
+HIGH-IMPEDANCE Whereby a logic circuit design can be
+acceleration chip that provides circuit evaluation instruction
+veri?ed for errors in functionality or timing Within four value
+
+logic simulation.
+
+processing in a manner that reduces the amount of time to
+
+simulate or emulate a large and complex system.
+
+40
+
+The processor further has logic AND electronic devices
+
+and circuitry for encoding the folloWing circuit signal values
+SUMMARY OF THE INVENTION
+
+The present invention is an apparatus for processing logic
+evaluation instructions compiled from a high level abstract 45
+description of an electronic design. Typically Written in a
+
+hardWare description language suitable for synthesis, these
+designs are targeted for fabrication in a large number semi
+
+conductor devices With de?ned functionality, performance,
+testability, and manufacturability in a rapid design cycle. The
+processor is a component of a scalable simulation system of 50
+
+high speed and capacity.
+
+When the instruction is AND:
+TRUE, on the condition that all of the circuit signal values
+
+of the operands speci?ed by the parameter are TRUE,
+FALSE, on the condition that any of the circuit signal
+
+values of the operands speci?ed by the parameter are
+
+FALSE,
+UNKNOWN, on the condition that any of the circuit signal
+
+values of the operands speci?ed by the parameter are
+TRUE, UNKNOWN or HIGH-IMPEDANCE but not all
+TRUE.
+
+The processor further has logic NAND electronic devices
+
+Conceptually the present invention comprises electronic
+devices and circuitry for reading parameteriZed instructions,
+
+and circuitry for encoding the folloWing circuit signal values
+
+electronic devices and circuitry for reading a variable plural
+
+ity of operands encoding digital circuit signal values of 55
+
+When the instruction is NAND:
+TRUE, on the condition that any of the circuit signal values
+
+greater than tWo states, and electronic devices and circuitry
+for setting a plurality of output bits to the evaluated digital
+
+FALSE, on the condition that all of the circuit signal values
+
+circuit signal value according to the parameteriZed instruc
+tion applied to certain operands, Wherein the default value of
+output bits at initialiZation is set to the encoding denoted as
+UNKNOWN just as a simulator de?nes all Wires prior to the 60
+beginning of a simulation.
+
+The present invention addresses the groWth in siZe and
+
+complexity of electronic products Which exceed the capacity
+or useful performance of conventional logic simulators. With
+
+of the operands speci?ed by the parameter are FALSE,
+of the operands speci?ed by the parameter are TRUE,
+UNKNOWN, on the condition that any of the circuit signal
+
+values of the operands speci?ed by the parameter are
+TRUE, UNKNOWN or HIGH-IMPEDANCE but not all
+TRUE.
+
+The processor further has logic OR electronic devices and
+
+circuitry for encoding the folloWing circuit signal values
+
+arrays of the processors, a scalable system may contain and 65 When the instruction is OR:
+TRUE, on the condition that any of the circuit signal values
+e?iciently evaluate circuit signal values. Designers may
+determine in a timely manner if the design of a complex
+of the operands speci?ed by the parameter are TRUE,
+
+US 7,509,602 B2
+3
+
+4
+
+FALSE, on the condition that all of the circuit signal values
+
+vector NEW, a circuit tree for translating a decimal value of
+WIDTH to a binary mask, a multiplexor for assigning a
+replacement mask from a left shifted mask on the condition
+
+of the operands speci?ed by the parameter are FALSE,
+UNKNOWN, on all other combinations of circuit signal
+
+values of the operands speci?ed by the parameter.
+The processor further has logic NOR electronic devices
+
+and circuitry for encoding the folloWing circuit signal values
+When the instruction is NOR:
+TRUE, on the condition that all of the circuit signal values
+
+of the operands speci?ed by the parameter are FALSE,
+FALSE, on the condition that any of the circuit signal
+
+values of the operands speci?ed by the parameter are
+
+TRUE,
+UNKNOWN, on all other combinations of circuit signal
+
+values of the operands speci?ed by the parameter.
+The processor further has logic XOR electronic devices
+
+and circuitry for encoding the folloWing circuit signal values
+
+that the 0 bit of ENABLE is true, assigning from a right
+shifted mask if the 1 bit of ENABLE is true and the right shift
+amount RSHAMT is non Zero, and assigning all bits to be
+Zero if otherWise, means for replacing some part of OLD With
+
+loWer “WIDTH” plus 1 vector members of NEW shifted left
+if 0th bit of enable is true or shifted right by 32 minus shift if
+
+0th bit of enable is false and bit-Wise OR’ing the resulting
+combination of OLD and NEW With the result of replicated
+XOUT.
+
+In the event that inputs require greater than 64 bit inputs the
+embodiment of the processor uses a method, the method
+
+comprising: generating a plurality of Wide variable shift
+instructions and a plurality of replace range instructions, pad
+
+ding the most signi?cant input bits With Zeros to ?t the avail
+able input Width, applying the instructions to overlapping or
+to contiguous members of the circuit signal value vectors,
+signal values of the operands speci?ed by the parameter
+assigning the instructions to a plurality of processors, storing
+are TRUE and the rest FALSE,
+intermediate
+values and ORing the results.
+20
+FALSE, on the condition that all of the circuit signal values
+Such processors disclosed in the present invention may be
+custom designed electronic devices but for economies are
+of the operands speci?ed by the parameter are FALSE,
+more likely programmed onto an existing array of logic cells
+FALSE, on the condition that an even number circuit signal
+or logic gates. Thus the interconnection among an underlay
+values of the operands speci?ed by the parameter are
+ment of logic gates may be read from a computer readable
+TRUE and the rest FALSE,
+25 medium and device programmed in a variety of Ways. These
+UNKNOWN, on all other combinations of circuit signal
+methods of programming an electronic device to perform
+
+When the instruction is XOR:
+TRUE, on the condition that an odd number of the circuit
+
+values of the operands speci?ed by the parameter.
+
+In an embodiment instructions are offered for AND,
+
+evaluation processor operations comprises one or more of the
+
+folloWing steps: making fuses or anti-fuses conductive or
+
+NAND, NOR, OR, and XOR for up to 8 inputs but more or
+non-conductive, injecting charge to ?oating gates, storing a
+feWer instruction may be offered and more inputs can be 30 binary pattern on a computer readable medium, applying
+accommodated in another embodiment of the same invention.
+current or voltage to a memory controlling a pass transistor,
+In an embodiment, only tWo bits are utiliZed to encode the
+and recording a tape to de?ne an image of conductive or
+four values but more bits may be optionally utiliZed and more
+non-conductive traces or polygons in a mask, the method
+values can be optionally accommodated in another embodi
+further comprises but is not limited to the steps of con?guring
+ment of the present invention.
+an electronic device to read one or more instructions selected
+35
+The default value encoded on the output bits corresponds to
+from the group of instructions folloWing: AND, OR, NAND,
+the circuit signal value of UNKNOWN, just as a logic simu
+NOR, XOR; con?guring an electronic device to read a plu
+lator prior to the beginning of simulated time or initialization
+rality of operands Which represent input circuit signal values
+has all of its nets set to UNKNOWN.
+
+In addition to pure logic evaluation instructions, the pro
+
+selected from the group folloWing: UNKNOWN, TRUE,
+FALSE, HIGH-IMPEDANCE; con?guring an electronic
+
+cessor supports in native form certain instructions such as 40 device to encode on a plurality of output bits the circuit signal
+Wide variable shift available in hardWare description lan
+values Which result from applying said instruction to said
+guages such as Verilog. Rather than performing the atomic
+plurality of operands, Wherein the plurality of operands
+steps in shifting data through a register, the processor has
+simultaneously read and evaluated in one step are four or
+electronic devices and circuitry means for reading an input
+more, and Wherein the plurality of circuit signal values read or
+vector OLD, electronic devices and circuitry means for read
+encoded in one step are four or more.
+ing a plurality of scalars SHIFT, XOUT, executing means for
+An article of manufacture is disclosed comprising a com
+executing a Wide variable shift instruction comprising elec
+puter readable medium on Which is encoded the computer
+tronic devices and circuitry means for replicating the scalar
+implementable steps for programming an electronic device to
+XOUT to the Width of the processor output vector OUT;
+perform evaluation processor operations, the steps compris
+electronic devices and circuitry means for shifting the input
+ing the method of the present invention. A computer program
+vector OLD to the right according to the binary value SHIFT; 50 product is disclosed for producing masks, fuse maps, charge
+electronic devices and circuitry means forbit-Wise OR opera
+storage or ?les for con?guring gate arrays, programmable
+tion of the shifted OLD vector With the replicated XOUT
+logic devices, or semicustom integrated circuits Which per
+vector, electronic devices and circuitry means for assigning
+form the present invention.
+the result of the vector OR operation to the processor output
+vector OUT.
+What is claimed is:
+55
+Another such instruction is Replace-Range. The processor
+1. A processor, for evaluating circuit signal values of an
+further has input port electronic devices and circuitry means
+electronic design, comprising operand inputting electronic
+for reading an input vector NEW, electronic devices and
+devices and circuitry for reading four or more operands,
+circuitry means for reading a plurality of input scalars
+instruction input electronic devices and circuitry for reading
+ENABLE, WIDTH, and scratchpad storage for storing a vari 60 one or more processor instructions, and encoding electronic
+able RSHAMT, and shift register or multiplexor circuits to
+devices and circuitry for encoding four or more circuit signal
+execute a replace range instruction by shifting the input vec
+values onto a plurality of output bits, the processor further
+tor NEW to the left according to the decimal value SHIFT on
+comprising electronic devices and circuitry for reading an
+the condition that bit 0 of ENABLE is true; shift register or
+input vector OLD, electronic devices and circuitry for reading
+multiplexor circuits to shift the input vector NEW to the right
+according to the decimal value RSHAMT assigned to be 32 65 a plurality of scalars SHIFT, XOUT, executing electronic
+devices and circuitry for executing a Wide variable shift
+minus SHIFT; multiplexor means for replacing some part of
+instruction comprising electronic devices and circuitry for
+OLD With loWer “WIDTH” plus 1 vector members of shifted
+
+US 7,509,602 B2
+6
+
+5
+
+right shift amount RSHAMT is non-Zero, and assign
+ing all bits to be Zero if otherWise,
+replace some part of OLD With loWer “WIDTH” plus 1
+vector members of NEW shifted left if 0”’ bit of enable
+is true or shifted right by 32 minus SHIFT if 0”’ bit of
+ENABLE is false and bit-Wise OR the resulting com
+bination of OLD and NEW With the result of repli
+
+replicating the scalar XOUT to the Width of the processor
+output vector OUT; electronic devices and circuitry for shift
+
+ing the input vector OLD to the right according to the binary
+value SHIFT; electronic devices and circuitry for bit-Wise OR
+operation of the shifted OLD vector With the replicated
+XOUT vector, electronic devices and circuitry for assigning
+the result of the vector OR operation to the processor output
+vector OUT further comprising electronic devices and cir
+cuitry for reading an input vector NEW, electronic devices
+
+cated XOUT
+and to read at least one instruction selected from the group
+
+and circuitry for reading a plurality of input scalars ENABLE,
+WIDTH, and storing electronic devices and circuitry for stor
+ing a variable RSHAMT, executing electronic devices and
+
+of instructions folloWing: AND, OR, NAND, NOR,
+XOR;
+con?guring an electronic device to read a plurality of oper
+
+circuitry for executing a replace range instruction by shifting
+
+ands Which represent input circuit signal values selected
+from the group folloWing: UNKNOWN, TRUE,
+
+the input vector NEW to the left according to the decimal
+value SHIFT on the condition that bit 0 of ENABLE is true;
+
+FALSE, HIGH-IMPEDANCE;
+
+electronic devices and circuitry for shifting the input vector
+
+con?guring an electronic device to encode on a plurality of
+
+NEW to the right according to the decimal value RSHAMT
+assigned to be 32 minus SHIFT; electronic devices and cir
+cuitry for replacing some part of OLD With loWer “WIDTH”
+plus 1 vector members of shifted vector NEW, electronic 20
+devices and circuitry for translating a decimal value of
+WIDTH to a binary mask, electronic devices and circuitry for
+
+Wherein the plurality of operands simultaneously read and
+
+assigning a replacement mask from a left shifted mask on the
+condition that the 0 bit of ENABLE is true, assigning from a
+
+3. An article of manufacture comprising a program product
+
+output bits the circuit signal values Which result from
+applying said instruction to said plurality of operands,
+evaluated in one step are four or more, and Wherein the
+
+plurality of circuit signal values read or encoded in one
+step are four or more.
+
+right shifted mask if the 1 bit of ENABLE is true and the right 25 tangibly embodied on a computer readable medium to effect
+the programming of an electronic device to perform evalua
+shift amount RSHAMT is non Zero, and assigning all bits to
+
+tion processor operations, the steps comprising:
+be Zero if otherWise, electronic devices and circuitry for
+con?guring an electronic device to
+replacing some part of OLD With loWer “WIDTH” plus 1
+read an input vector OLD,
+vector members of NEW shifted left if 0th bit of enable is true
+or shifted right by 32 minus shift if 0th bit of enable is false 30
+read a plurality of scalars SHIFT, XOUT,
+and bit-Wise OR’ing the resulting combination of OLD and
+execute a Wide variable shift instruction,
+NEW With the result of replicated XOUT.
+replicate the scalar XOUT to the Width of the processor
+2. A method of programming an electronic device to per
+
+form evaluation processor operations Wherein programming
+comprises one or more of the steps comprising the group:
+making fuses or anti-fuses conductive or non-conductive,
+
+35
+
+output vector OUT;
+shift the input vector OLD to the right according to the
+
+binary shift value SHIFT;
+bit-Wise OR operation of the shifted OLD vector With the
+
+injecting charge to ?oating gates, storing a binary pattern on
+
+replicated XOUT vector,
+
+a computer readable medium, applying current or voltage to a
+memory controlling a pass transistor, and recording a tape to
+de?ne an image of conductive or non-conductive traces or 40
+
+assign the result of the vector OR operation to the processor
+output vector OUT, and
+
+polygons in a mask, the method comprising the steps of
+
+read a plurality of input scalars ENABLE, WIDTH, and
+store a variable RSHAMT,
+
+con?guring an electronic device to
+read an input vector OLD,
+
+execute a replace range instruction by shifting the input
+
+read a plurality of scalars SHIFT, XOUT,
+execute a Wide variable shift instruction,
+
+45
+
+replicate the scalar XOUT to the Width of the processor
+
+output vector OUT;
+shift the input vector OLD to the right according to the
+
+binary shift value SHIFT;
+bit-Wise OR operation of the shifted OLD vector With 50
+
+the replicated XOUT vector,
+assign the result of the vector OR operation to the pro
+cessor output vector OUT, and
+
+vector NEW to the left according to the decimal value
+SHIFT on the condition that bit 0 of ENABLE is true;
+
+shift the input vector NEW to the right according to the
+decimal value RSHAMT assigned to be 32 minus
+
+SHIFT;
+replace some part of OLD With loWer “WIDTH” plus 1
+vector members of shifted vector NEW,
+translate a decimal value of WIDTH to a binary mask,
+assign a replacement mask from a left shifted mask on
+the condition that the 0 bit of ENABLE is true and the
+
+read a plurality of input scalars ENABLE, WIDTH, and 55
+
+right shift amount RSHAMT is non-Zero, and assigning
+
+execute a replace range instruction by shifting the input
+
+replace some part of OLD With loWer “WIDTH” plus 1
+vector members of NEW shifted left if 0”’ bit of enable is
+true or shifted right by 32 minus SHIFT if 0”’ bit of
+ENABLE is false and bit-Wise OR the resulting combi
+nation of OLD and NEW With the result of replicated
+
+store a variable RSHAMT,
+
+vector NEW to the left according to the decimal value
+SHIFT on the condition that bit 0 of ENABLE is true;
+
+shift the input vector NEW to the right according to the 60
+decimal value RSHAMT assigned to be 32 minus
+
+SHIFT;
+replace some part of OLD With loWer “WIDTH” plus 1
+vector members of shifted vector NEW,
+translate a decimal value of WIDTH to a binary mask, 65
+assign a replacement mask from a left shifted mask on
+the condition that the 0 bit of ENABLE is true and the
+
+all bits to be Zero if otherWise,
+
+XOUT
+and to read one or more instructions selected from the
+
+group of instructions folloWing: AND, OR, NAND,
+
+NOR, XOR;
+con?guring an electronic device to read a plurality of oper
+
+ands Which represent input circuit signal values selected
+
+US 7,509,602 B2
+7
+
+8
+
+from the group following: UNKNOWN, TRUE,
+FALSE, HIGH-IMPEDANCE;
+con? urin
+
+an electronic device to encode on a
+
+luralit
+
+of
+
+g
+g
+p
+y
+output
+hits
+the circuit signal Value Which result
+from
+
+applying said instruction to said plurality of operands,
+
+wherein the plurality of operands simultaneously read and
+evaluated in one step are four or more, and Wherein the
+plurality of_ circuit signal Values
+read_ or encoded in one
+_ _
+step comprise four or more d1st1ngu1shable Values.
+*
+
+*
+
+*
+
+*
+
+*
+
+

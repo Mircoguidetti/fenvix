@@ -1,0 +1,156 @@
+US 8,781,808 B2
+
+33
+
+racy by a modification of s-DCP, to increase the accuracy of
+s-DCP obtained from a RTL simulation or RTL/GL mixed
+simulation for a distributed-processing-based parallel gate-
+level timing simulation with a GL model, s-DCP can be
+modified by the annotation of an exact delay information (for
+example, clock skew delay of flipflop, clock-to-Q(high_t-
+o_low) delay and clock-to-Q(low_to_high) delay of positive-
+edge sensitive flipflop, clock-to-Q(high_to_low) delay and
+clock-to-Q(low_to_high) delay of negative-edge sensitive
+flipflop, asynchronous-set_to_Q delay, asynchronous-reset_
+to_Q delay, etc) on specific signals (for example, clock sig-
+nals, output signals of flipflops contributing the input infor-
+mation of each local simulation, etc) in some design objects,
+which can come from analyzing SDF or delay parameters of
+cells in a library, performing a GL timing simulation for a
+short period or a static timing analysis, or doing any combi-
+nations of these (For the above example of a gate-level timing
+simulation, the efficient partition ofa model for each of local
+simulations is a partition such that every outputs of each local
+design objects are the outputs of flipflops).
+
+As an another specific example for obtaining s-DCP with
+high accuracy by a modification of s-DCP, to increase the
+accuracy of s-DCP obtained from an ESL simulation or ESL/
+RTL mixed simulation for a distributed-processing-based
+parallel simulation with a RTL, model, s-DCP can be modified
+by the annotation of exact timing information (for example,
+clock-to-Q delay of flipflop, phase difference among asyn-
+chronous clocks, etc) on specific signals in some design
+objects, which can come from performing a RTL timing
+simulation for a short period.
+
+Also, such modification of s-DCP obtaining can be done
+statically, but also dynamically during the execution of dis-
+tributed parallel simulation. As a specific example of the
+dynamic modification of's-DCP and its use for expected input
+or expected output, in the case of a distributed-processing-
+based event-driven parallel simulation at RTL, as a back-end
+simulation, which uses expected input and expected output
+collected from a front-end simulation performed at ca-trans-
+action level, at the early stage of the simulation the distrib-
+uted-processing-based parallel simulation at RTL is per-
+formed with expected inputs and expected output obtained
+from less accurate s-DCP, which is produced from the less
+accurate dynamic information. But, as the progress of the
+distributed-processing-based parallel simulation is made,
+said less accurate s-DCP becomes accurate s-DCP by reflect-
+ing the simulation result dynamically (for a specitic example,
+ifa clock-to-Q delay modeling is made at RTL, e.g. 1 nsec (#1
+in Verilog syntax), which is not modeled at ca-transaction
+level, this delay is detected at the early stage of RTL simula-
+tion and used for dynamically modifying less accurate s-DCP
+collected the front-end simulation at ca-transaction level into
+accurate s-DCP) so that the distributed-processing-based par-
+allel simulation can be performed with expected inputs and
+expected output obtained from said accurate s-DCP after the
+early stage of the simulation (Therefore, in this scheme, at the
+early stage of the simulation the simulation performance
+could be low as the simulation with actual inputs and actual
+outputs is expected, but after the early stage of the simulation,
+its performance will be high because the simulation with
+accurate expected inputs and outputs are possible, thanks to
+the dynamic modification of s-DCP). Such a technique can
+also be used in a distributed-processing-based parallel timing
+simulation at GL. In this case, a back-end simulation at GL
+uses expected input and expected output collected from a
+front-end simulation performed at RTL, at the early stage of
+the simulation the distributed-processing-based parallel tim-
+ing simulation at GL is performed with expected inputs and
+
+20
+
+30
+
+we
+oa
+
+a
+on
+
+34
+
+expected output obtained from less accurate s-DCP, which is
+produced from the less accurate dynamic information. But, as
+the progress of the distributed-processing-based parallel tim-
+ing simulation is made, said less accurate s-DCP becomes
+accurate s-DCP by reflecting the simulation result dynami-
+cally so that the distributed-processing-based parallel simu-
+lation can be performed with expected inputs and expected
+output obtained from said accurate s-DCP after the early
+stage of the simulation.
+
+Therefore, in this present invention, we will call any of
+processes, which increase the accuracy of s-DCP, a process
+for s-DCP with enhanced accuracy. But, if original s-DCP is
+not the dynamic information collected during the earlier
+simulation, but a model at higher level of abstraction, said
+process for s-DCP with enhanced accuracy is a process in the
+simulation, which enhances the accuracy of dynamic infor-
+mation collected during the simulation with original s-DCP,
+ie. a model at higher level of abstraction. Especially, any o
+processes for increasing the accuracy of s-DCP dynamically
+during the execution of back-end simulation from origina
+less accurate s-DCP, which could be the simulation result of
+earlier front-end simulation, a model at higher level of
+abstraction, or an optimized model for faster simulation, is
+called a “process for s-DCP accuracy enhancement by
+dynamic learning”.
+
+There are more examples for enhancing s-DCP accuracy.
+One of them is to get s-DCP (2nd s-DCP) with enhanced
+accuracy by performing one or more parallel simulation with
+design objects in DUV, or DUV at lower level of abstraction
+with original s-DCP or t-DCP (1st s-DCP or t-DCP), which is
+obtained from the simulation with a model at higher level of
+abstraction (these two models has partial hierarchy matching
+relation so that said design objects at lower level of abstrac-
+tion have corresponding design objects at higher level of
+abstraction). For more detail, the simulations for each of said
+design objects with 1st s-DCP as the input (such simulations
+can be totally independent with each other) can produce the
+outputs from each of said design objects, and 2nd s-DCP can
+be obtained from those outputs and it has higher accuracy. For
+another specific example, a simulation with a model at lower
+level of abstraction using Ist t-DCP obtained from earlier
+simulation with a model at higher level of abstraction is
+performed in temporally parallel by divided simulation time
+slices (TPE-based parallel simulation), and input values and
+output values of each design objects in DUV are collected to
+produce 2nd s-DCP with enhanced accuracy. For another
+example for s-DCP accuracy enhancement, s-DCP with
+enhanced accuracy can be obtained from the time alignment
+of two or more dynamic informations of design objects,
+whose union forms a model at lower level of abstraction,
+collected during two or more simulations with two or more
+models at mixed level of abstraction run in parallel s-DCP
+(The time alignment of dynamic informations means to align
+every dynamic informations in time because each of dynamic
+informations gathered may be skewed with other due to the
+model inaccuracy at higher level of abstraction. This time
+alignment can be done efficiently at transaction level, because
+the beginning of a specific transaction could be a reference
+point). For another example for s-DCP accuracy enhance-
+ment, the comparisons between expected inputs and actual
+inputs, or expected outputs and actual outputs in local simu-
+lation of distributed-processing-based parallel simulation are
+done at transaction level. Comparing actual values with
+expected values at transaction level can easily detect any
+on-chip protocol violation of expected values so that they can
+be corrected accordingly (For a specific example of compari-
+son, the comparison can be done in the unit of transaction
+

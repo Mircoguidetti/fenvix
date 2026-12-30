@@ -1,0 +1,152 @@
+US 7,257,802 B2
+
+15
+
+For non-blocking assignments in the behavioral modules,
+extra time stopping states are inserted. Non-blocking assign-
+ments are suspended until the GIAN 500 is ready to advance
+simulation time based on the control flow. Deferred values
+of non-blockingly assigned signals are stored in temporary
+registers. The temporary values are assigned to the actual
+register just before the next simulation cycle. This is illus-
+tratively shown in FIG. 16, and may be implemented by
+creating a temporary register for each register that has been
+assigned non-blockingly. The temporary registers hold any
+values scheduled to be assigned to the associated registers.
+Any non-blocking assignment to a register would thus
+actually immediately assign to its associated temporary
+register to keep the value to be assigned. Special logic is
+maintained by the GTAN 500 to keep track of exactly when
+to mature all non-blocking assignments.
+
+When there are no event/wait statements maturing in the
+system anywhere, the GTAN 500 asserts a special signal
+mature_non_block. Each non-blockingly assigned register
+has special driving logic for it that keeps the register’s value
+unchanged until this special signal is asserted after which it
+assigns the relevant temporary onto the register. Thus, after
+the assertion of this signal all non-blocking assignments
+pending in the current cycle are matured. At this point the
+GTAN 500 would again check if there are event/wait that
+need to be matured in the system. If not, the GTAN 500 will
+advance simulation time to the next simulation cycle.
+
+$Time and Time Variables
+
+Each time variable may be converted into a 64-bit (or
+other size) register. Since the GIAN FSM maintains the
+simulation time, $time is also available to the user. However,
+if there are many time variables and arithmetic operations on
+these variables, there may be significant compile time and a
+gate count penalty.
+
+Multiple Driver Resolution
+
+Tn case a register has multiple procedural assignments on
+it, the Verilog semantic is to use the last assigned value. This
+occurs irrespective of whether the different assignments
+were from the same procedural block or not. Although the
+use of multiple assignments on a register is rare in RTL
+designs, it is often used in testbenches. Where the assign-
+ment comes from multiple blocks at different simulation
+times, then the simulation results are well defined and are
+un-ambiguous. However, if these assignments occur during
+the same simulation time, then the simulation results would
+be ambiguous because the order in which the two assign-
+ments would be executed would not be defined. In this
+situation, special logic may be used to.
+
+Traditionally, RTL synthesis tools have attempted to solve
+some special cases of this problem by using a special macro
+model using flip flops and XOR gates that can use two
+clocks and two data inputs and provide one output (herein-
+after referred to as multi-clock macro), as shown for
+example in FIG. 8A. The behavior of this multi-clock macro
+is such that it can transfer data to the output when the
+associated clock arrives. And example of a multi-clock
+macro that can handle multiple procedural assignments is
+shown below.
+
+always @(posedge clk1)
+begin
+
+if(C1) register = inl;
+end
+always @(posedge clk2)
+
+35
+
+60
+
+65
+
+-continued
+begin
+if(c2) register = in2;
+end
+
+A limitation with this approach is that it does not
+adequately handle cases where the two clock signals arrive
+at the same time, which may happen if the two clock signals
+are from the same clock. The results may not necessarily be
+ambiguous, however, because the two conditions cl, c2 may
+not be active at the same time.
+
+Thus, newer techniques may be needed to solve the
+problem in general. These techniques may be employed at
+the back-end stages of the transformation where all pro-
+cesses have already been converted into CDFGs and then are
+being allocated into gates. The advantage of doing this is that
+no pre-processing is required before CDFG creation for such
+registers. The typical cases in multiple assignments are
+explained as follows.
+
+CASE 1: two synchronous processes using different
+clocks. This case may be resolved using the multi-clock
+macro discussed above.
+
+CASE 2: two synchronous processes using same clock.
+As discussed earlier, such cases are un-ambiguous only ifthe
+assignments don’t occur at the same simulation time. Thus,
+a special circuit may be used that produces correct results
+when the assignments are mutually exclusive in time. To
+explain the circuit, every process assumes that it is the only
+driver for a register and sends out the next cycle value for
+that register to a flip flop. In case there are two such
+processes, two next cycle values are being sent to this
+circuit. The circuit chooses the value that is different from
+the current value of the register. This works because if the
+next value is different from the current one it has to be due
+to an assignment from that process. FIG. 8B illustrates this
+arrangement.
+
+CASE 3: two non-RTL processes. Recall that non-RTL
+processes are nothing but RTL processes synchronous with
+the behavioral clock. Thus, the solution applied to CASE 2
+works in this case as well.
+
+Zero Delay Cycles
+
+In Verilog, special meaning has been assigned to the #0
+statement (i.e., a zero delay cycles statement). Assignments
+that are scheduled non-blockingly cannot mature at #0.
+Thus, a #0 statement is a special zero delay cycle, which is
+similar to blocking zero delay cycles.
+
+During a #0, the global minimum time advance may take
+a zero value. For this reason, a non-blocking maturity global
+signal also depends on the global minimum being non-zero
+to assert itself, thus ensuring that non-blocking zero delay
+cycles are deferred when #0 is being executed.
+
+System Tasks/Functions
+
+As mentioned earlier, system tasks/fimctions are imple-
+mented as remote procedural calls. The actual execution of
+these tasks may take place in the workstation 204. The
+procedural blocks view the system task call as any other
+behavioral task call. During such calls, all the activity in
+hardware may be suspended. A SCE-MI compliant transport
+mechanism may be used to enable these tasks. Special
+transactors (e.g., HDL at the reconfigurable hardware plat-
+form 201, and C at the workstation 204) may be created for

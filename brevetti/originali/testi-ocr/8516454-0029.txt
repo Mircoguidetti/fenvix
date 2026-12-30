@@ -1,0 +1,151 @@
+US 8,516,454 B2
+
+31
+tion dependencies, can be parallelized and executed effi-
+ciently using the disclosed techniques. The description that
+follows outlines several example types of dependency prob-
+lems. The disclosed techniques are in no way limited to these
+examples, however, and can be used to solve any other suit-
+able type of dependency problem.
+
+In some embodiments, the dependency problem solved by
+system 20 comprises a task of verifying a hardware design by
+simulation. This application is addressed in detail in PCT
+Application PCT/IL2009/000330, cited above. In a typical
+design verification application, server 24 of FIG. 1 accepts
+from a user, e.g., a verification engineer, a definition of the
+design to be simulated. The design is typically accepted as
+one or more files that are written in a Hardware Description
+Language (HDL) such as VHDL or Verilog. The server also
+accepts test-bench definitions, which specify the verification
+environment of the design. The test-bench specifies external
+asynchronous events (e.g., clock signals, reset signals and
+various inputs) that are to be applied to the design. The test-
+bench also specifies tests that are to be applied to the simu-
+lated design. The test bench typically comprises software
+written in C, Verilog, or in a verification-specific language
+such as E or System- Verilog.
+
+The compiler running on CPU 28 compiles the test-bench
+and design to produce simulation code, and then runs the
+simulation code on CPU 28 and GPUs 32. In particular, the
+compiler represents the design and test-bench into a depen-
+dency graph having PEs and dependencies, extracts a-cyclic
+sub-graphs from the dependency graph, and generates a SID
+for each sub-graph. The GPU is then invoked to execute the
+different SIDs, so as to produce simulation results. The simu-
+lation results (e.g., reports as to which tests have passed and
+which failed, suspected faults, fault locations, and/or any
+other information that may assist the user in verifying the
+design) are provided to the user.
+
+Alternatively, the methods and systems described herein
+can be used to perform computing tasks encountered in appli-
+cations such as real-time video processing, image processing,
+Software-Defined Radio (SDR), packet processing in various
+communication applications and error correction coding. All
+of these applications typically involve complex computing
+tasks that can be represented as dependency problems, such
+as, for example, digital filtering and Fast Fourier Transform
+(FFT) computation. Such tasks lend themselves naturally to
+parallelization and solving using the methods and systems
+described herein. Specific examples of representing a digital
+filter and an FFT computation element using a dependency
+graph are shown in FIGS. 18 and 19 below. Once a given
+computational task (e.g., the examples given herein or any
+other task) is represented as a dependency graph, it can be
+parallelized and solved using the methods and systems
+described herein. As noted above, the dependency graph can
+be converted to a set of sub-graphs, each sub-graph is com-
+piled to produce a SID, and the GPU executes the SIDs to
+produce a result.
+
+FIG. 18 is a diagram that schematically illustrates a depen-
+dency graph 400 representing a Finite Impulse response
+(FIR) digital filter, in accordance with an embodiment of the
+present invention. The digital filter represented by graph 400
+filters an input signal x[n] by a set N of filter coefficients
+denoted ao, ..., ay_,, to produce a filtered output signal y[n].
+
+25
+
+30
+
+35
+
+60
+
+32
+
+The filter operation is given by
+
+N-1
+
+ylal = S7 aixfe-i]
+
+i=0
+
+FIR filters of this sort are common in many signal process-
+ing applications, such as in communication receivers and
+transmitters, image processing applications and medical
+imaging applications.
+
+Graph 400 comprises several types of PEs, e.g., flip-flop
+PEs 410 that are synchronized to a common clock signal,
+multiplier PEs 414 and an adder PE 418. The execution
+dependencies are shown as arrows in the figure. For example,
+ina given clock cycle, a given multiplier PE 414 can multiply
+the output of a given flip-flop PE 410 by the corresponding
+filter coefficient only after the flip-flop PE completed execu-
+tion and its output is valid. Other kinds of digital filters, such
+as Infinite Impulse Response (IIR) filters, can also be repre-
+sented as dependency graphs in a similar manner.
+
+FIG. 19 is a diagram that schematically illustrates a depen-
+dency graph 420 representing a Fast Fourier Transform (FFT)
+computation element, in accordance with an embodiment of
+the present invention. FFT computation, as is well-known in
+the art, can be performed efficiently by a set of basic compu-
+tation elements, sometimes referred to as “butterflies.” depen-
+dency graph 420 represents a single computation element. In
+a typical FFT application, multiple such elements are con-
+nected in series and/or in parallel. Dependency graph 420
+comprises adder/multiplier PEs 424. Each PE 424 accepts
+two inputs. When a certain PE input is marked with a weight
+W,*, the PE multiplies the input by the weight before adding
+it to the other input. For example, the PE at the top left of the
+figures produces an output given by v[O]+v[1]-W.°. W,* is
+given by W,*=e@"*, Ina typical implementation of N=4,
+the weights are given by W.°=1, W,'=i, W.?=-1 and W.?=-i.
+Alternatively, any other suitable weight values can be used.
+FFT computation elements of this sort are common in a wide
+range of applications, such as frequency-domain signal pro-
+cessing and Error Correction Coding (ECC).
+
+Additional Embodiments and Variations
+
+In some embodiments, the compiler applies a process that
+attempts to merge PEs into PEGs. The output of this process
+is a graph comprising vertices (representing the PEGs) and
+edges (representing inter-PEG dependencies). The process
+typically attempts to group the PEs into PEGs in a way that
+minimizes the number of inter-PEG dependencies. A group-
+ing of this sort typically results in a SID having less inter-
+sequence SYNCs. An example merging process is described
+in section 5.5.1 of U.S. Provisional Patent Application
+61/110,676, cited above.
+
+In some embodiments, the compiler attempts to build the
+SID iteratively, progressing along the PE execution time. In
+this process, the compiler places the PEs having long Forward
+Phases (FP) first, and places them in less-populated execution
+sequences. Moreover, the compiler gives higher priority to
+placing a PE in a sequence in which it does not require
+addition of a SYNC. An example SID generation process is
+described in section 6.3.6 of U.S. Provisional Patent Appli-
+cation 61/110,676, cited above. Generally, the compiler may
+place the PEs in the execution sequences based on any other
+criterion or heuristic that considers the FP lengths of the PEs,
+the occupancy levels of the execution sequences and/or the
+possible addition of SYNCs.
+

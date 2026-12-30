@@ -1,0 +1,156 @@
+US 10,990,730 B2
+
+9
+
+possible. In stage i, module a 1118, module d 1120 and
+module ¢ 1122 are being compiled, while module b 1116 and
+module e 1124 are already in hardware. Stage ii shows the
+case in which module ¢ 1122, module d 1120, and module
+e 1124 have been moved into hardware after completion of
+their compilation for SoC device 1132. Stage iii shows the
+case in which module c 1122, module d 1120 and module e
+1124 have been joined together (i.e., in-lined or fused) to
+become a single entity 1402. Stage iv shows the case in
+which module a 1118 and module b 1116 have been joined
+to each other and together with portion 1402, portion 1404
+now being fully in-lined in hardware. Stage v shows the case
+in which all of the modules are in-lined and are operational
+as a stand-alone system 1406, that is, without the aid of
+communication via runtime 1102. To reach stage v, dis-
+patcher 458 instructs hardware compiler 478 to compile the
+entire set of modules to a bitstream for the target repro-
+grammable fabric. Modules in the reprogrammable fabric,
+however, are configured to respond to a get_state( ) request
+so that some or all of the modules can be moved back into
+software or one or more modules can be updated. In one
+embodiment, the logic to handle a get_state( ) request is
+embedded in the target reprogrammable fabric by including
+it in the bitstream which programs the target reprogram-
+mable fabric.
+
+FIG. 15 depicts a flow chart 1500 of a procedure for
+in-lining (fusing) modules executed in one or more engines.
+In step 1502, runtime 1102 determines the target engine, i.e.,
+the engine into which one or more source engines are to be
+in-lined. In step 1504, runtime 1102 determines the set of
+source engines, i.e., the one or more engines to be in-lined
+or fused into modules in the target engine. In step 1506,
+runtime 1102 sends a get_state( ) request to the target engine.
+In step 1508, runtime 1102 receives the requested state from
+the target engine. This state reflects the state of one or more
+modules being executed by the target engine, the state
+comprising any auxiliary software, such as call backs, and
+state data identifying the module or modules therein, and
+which the runtime uses to communicate with the module or
+modules. In step 1510, runtime 1102 releases (i.e., deletes)
+the runtime state of the target engine and in step 1512, stops
+the target engine. Next, as specified by iterator 1514, run-
+time 1102 executes steps 1516-1522 for each source engine
+in the set determined in step 1504. In step 1516, runtime
+1102 sends the get_state( ) request to the current source
+engine and in step 1518 receives the requested state (i.e., the
+state of all of the stateful elements) for the current source
+engine. In step 1520, runtime 1102 stops the current source
+engine and in step 1522 releases the runtime state of the
+current source engine. After performing steps 1516-1522 for
+each source engine in the set, runtime 1102 in step 1524
+creates content of a new engine by combining the content of
+source engines in the set with the content of target engine.
+For example, if the source set includes module a and module
+b, and the target engine has module 1402, as in stage iii of
+FIG. 14, then runtime combines module a and module b with
+that of module 1402, as in stage iv of FIG. 14. In step 1526,
+runtime 1102 recompiles the new engine (now containing
+module 1404 in FIG. 14) and in step 1528 sends the
+set_state( ) request to the new engine. In step 1530, runtime
+1102 starts the new engine, which now contains the com-
+bined modules, i.e., module 1404, of the source engines and
+the target engine.
+
+Certain embodiments as described above involve a hard-
+ware abstraction layer on top of a host computer. The
+hardware abstraction layer allows multiple contexts to share
+the hardware resource. In one embodiment, these contexts
+
+5
+
+°
+
+25
+
+45
+
+10
+
+are isolated from each other, each having at least a user
+application running therein. The hardware abstraction layer
+thus provides benefits of resource isolation and allocation
+among the contexts. In the foregoing embodiments, virtual
+machines are used as an example for the contexts and
+hypervisors as an example for the hardware abstraction
+layer. As described above, each virtual machine includes a
+guest operation system in which at least one application
+runs. It should be noted that these embodiments may also
+apply to other examples of contexts, such as containers not
+including a guest operation system, referred to herein as
+“OS-less containers” (see, e.g., www.docker.com). OS-less
+containers implement operating system—level virtualiza-
+tion, wherein an abstraction layer is provided on top of the
+kernel of an operating system on a host computer. The
+abstraction layer supports multiple OS-less containers each
+including an application and its dependencies. Each OS-less
+container runs as an isolated process in user space on the
+host operating system and shares the kernel with other
+containers. The OS-less container relies on the kernel’s
+functionality to make use of resource isolation (CPU,
+memory, block I/O, network, etc.) and separate namespaces
+and to completely isolate the application’s view of the
+operating environments. By using OS-less containers,
+resources can be isolated, services restricted, and processes
+provisioned to have a private view of the operating system
+with their own process ID space, file system structure, and
+network interfaces. Multiple containers can share the same
+kernel, but each container can be constrained to only use a
+defined amount of resources such as CPU, memory and I/O.
+
+The various embodiments described herein may be prac-
+ticed with other computer system configurations including
+hand-held devices, microprocessor systems, microproces-
+sor-based or programmable consumer electronics, minicom-
+puters, mainframe computers, and the like.
+
+One or more embodiments of the present invention may
+be implemented as one or more computer programs or as one
+or more computer program modules embodied in one or
+more computer readable media. The term computer readable
+medium refers to any data storage device that can store data
+which can thereafter be input to a computer system. Com-
+puter readable media may be based on any existing or
+subsequently developed technology for embodying com-
+puter programs in a manner that enables them to be read by
+a computer. Examples of a computer readable medium
+include a hard drive, network attached storage (NAS),
+read-only memory, random-access memory (e.g., a flash
+memory device), a CD (Compact Dises)-CD-ROM, a CD-R,
+or a CD-RW, a DVD (Digital Versatile Disc), a magnetic
+tape, and other optical and non-optical data storage devices.
+The computer readable medium can also be distributed over
+a network coupled computer system so that the computer
+readable code is stored and executed in a distributed fashion.
+
+Although one or more embodiments of the present inven-
+tion have been described in some detail for clarity of
+understanding, it will be apparent that certain changes and
+modifications may be made within the scope of the claims.
+Accordingly, the described embodiments are to be consid-
+ered as illustrative and not restrictive, and the scope of the
+claims is not to be limited to details given herein, but may
+be modified within the scope and equivalents of the claims.
+In the claims, elements and/or steps do not imply any
+particular order of operation, unless explicitly stated in the
+claims.
+
+Plural instances may be provided for components, opera-
+tions or structures described herein as a single instance.
+Finally, boundaries between various components, operations
+

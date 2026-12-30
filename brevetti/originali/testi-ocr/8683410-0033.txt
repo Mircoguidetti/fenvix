@@ -1,0 +1,152 @@
+US 8,683,410 B2
+
+7
+
+logic circuit 705 performs on its input data. The core logic
+circuit 705 then outputs the result of this function on the
+output terminal set 745.
+
+Any number of known logic circuits (also called logic
+blocks) can be used in conjunction with the invention.
+Examples of such known logic circuits include look-up tables
+(LUT’s), universal logic modules (ULM’s), sub-ULM’s,
+multiplexers, and PAL/PLA. In addition, logic circuits can be
+complex logic circuit formed by multiple logic and intercon-
+nect circuits. Examples of simple and complex logic circuits
+can be found in Architecture and CAD for Deep-Submicron
+FPGAs, Betz, et al., ISBN 0792384601, 1999; and in Design
+of Interconnection Networks for Programmable Logic,
+Lemieux, et al., ISBN 1-4020-7700-9, 2003. Other examples
+of reconfigurable logic circuits are provided in U-S. patent
+application Ser. No. 10/882,583, entitled “Configurable Cir-
+cuits, IC’s, and Systems,” filed on Jun. 30, 2004. This Appli-
+cation is incorporated in the present application by reference.
+
+FIG. 8 illustrates an example of a reconfigurable intercon-
+nect circuit 800. This interconnect circuit includes a core
+interconnect circuit 805 that connects input data terminals
+810 to an output data terminal set 815 based on a configura-
+tion data set 820 that it receives from a switching circuit 825,
+which in this example is formed by two four-to-one multi-
+plexers 840. The switching circuit 825 receives a larger set of
+configuration data bits 830 that, in some embodiments, are
+stored in a set of storage elements 835 (e.g., a set of memory
+cells, such as SRAM cells). This switching circuit is con-
+trolled by a two-bit reconfiguration signal » through two
+select lines 855. Whenever the reconfiguration signal
+changes, the switching circuit supplies a different set of two
+configuration data bits to the core interconnect circuit 805.
+The configuration data bits then determine the connection
+scheme that the interconnect circuit 805 uses to connect the
+input and output terminals 810 and 815.
+
+Any number of known interconnect circuits (also called
+interconnects or programmable interconnects) can be used in
+conjunction with the invention. Examples of such intercon-
+nect circuits include switch boxes, connection boxes, switch-
+ing or routing matrices, full- or partial-cross bars, etc. Such
+interconnects can be implemented using a variety of known
+techniques and structures. Examples of interconnect circuits
+can be found in Architecture and CAD for Deep-Submicron
+FPGAs, Betz, et al., ISBN 0792384601, 1999, and in Design
+of Interconnection Networks for Programmable Logic,
+Lemieux, et al., ISBN 1-4020-7700-9, 2003. Other examples
+of reconfigurable interconnect circuits are provided in the
+USS. patent application Ser. No. 10/882,583.
+
+As mentioned above, the logic and interconnect circuits
+700 and 800 each receive a reconfiguration signal @. In some
+embodiments, this signal is a sub-cycle signal that allows the
+circuits 700 and 800 to reconfigure on a sub-cycle basis, i.e.,
+to reconfigure one or more times within a cycle of a primary
+clock. The primary clock might be a design clock for which
+the user specifies a design. For instance, when the design is a
+Register Transfer Level (RTL) design, the design clock rate
+can be the clock rate for which the user specifies his or her
+design in a hardware description language (HDL), such as
+VHDL or Verilog. Alternatively, the primary clock might be
+an interface clock that defines the rate of input to and/or
+output from the IC (e.g., the rate that the fastest interface
+circuit of the IC passes signals to and/or receives signals from
+circuits outside of the IC).
+
+Several novel techniques for distributing reconfiguration
+signals spare described in U.S. patent application entitled
+“Configurable IC with Interconnect Circuits that also Per-
+form Storage Operations”, which is filed concurrently with
+
+35
+
+8
+
+the present application, with Ser. No. 11/081,859. In conjunc-
+tion with these clock distribution techniques, this application
+discloses several novel circuits for supplying configuration
+data to configurable circuits on a sub-cycle basis, based on the
+distributed clock signals.
+
+D. Sub-Cycle Reconfigurable IC
+
+FIG. 9 conceptually illustrates an example of a sub-cycle
+recontigurable IC. Specifically, in its top left hand corner, this
+figure illustrates an IC design 905 that operates at a clock
+speed of X MHz. Typically, an IC design is initially specified
+in a hardware description language (HDL), and a synthesis
+operation is used to convert this HDL representation into a
+circuit representation. After the synthesis operation, the IC
+design includes numerous electronic circuits, which are
+referred to below as “components.”
+
+As further illustrated in FIG. 9, the operations performed
+by the components in the IC design 905 can be partitioned
+into four sets of operations 910-925, with each set of opera-
+tions being performed at a clock speed of X MHz. FIG. 9 then
+illustrates that these four sets of operations 910-925 can be
+performed by one sub-cycle reconfigurable IC 930 that oper-
+ates at 4X MHz. In some embodiments, four cycles of the 4X
+MHz clock correspond to four sub-cycles within a cycle of the
+X MHz clock. Accordingly, this figure illustrates the recon-
+figurable IC 930 reconfiguring four times during four cycles
+of the 4X MHz clock (i.e., during four sub-cycles of the X
+MHz clock). During each of these reconfigurations (i.e., dur-
+ing each sub-cycle), the reconfigurable IC 930 performs one
+of the identified four sets of operations. In other words, the
+faster operational speed of the reconfigurable IC 930 allows
+this IC to reconfigure four times during each cycle of the X
+MHz clock, in order to perform the four sets of operations
+sequentially at a 4X MHz rate instead of performing the four
+sets of operations in parallel at an X MHz rate.
+
+Sub-cycle configurability has many advantages. One
+advantage is that it allows a larger, slower IC design to be
+implemented by a smaller, faster IC design. FIGS. 10-15
+present an example that illustrates this benefit. FIG. 10 illus-
+trates a set of Boolean gates that compute two functions G3
+and P3 based on a set of inputs AO, BO, Al, B1, A2, and B2.
+The set of Boolean gates has to compute these two functions
+based on the received input set in one design cycle. In this
+example, one design cycle lasts 10 ns, as the design clock’s
+frequency is 100 MHz. However, in this example, each gate
+can operate at 400 MHz. Hence, each design cycle can be
+broken down into 4 sub-cycles of 2.5 ns duration, in order to
+meet the design clock frequency of 100 MHz.
+
+FIG. 11 illustrates the design 1000 of FIG. 10 after its gates
+have been placed into four groups. These gates have been
+placed into four groups in order to break down the design
+1000 into four separate groups of gates that can be configured
+and executed in four sub-cycles by a smaller group of gates.
+The groupings illustrated in FIG. 11 are designed to separate
+out the computation of different sets of gates while respecting
+the operational dependencies of other gates. For instance,
+gates 1005, 1010, and 1015 are defined as a separate group
+from gates 1020, 1025, and 1030, as these two sets of gates
+have no operational dependencies (i.e., the output of the gates
+in one set is not dependent on the output of the gates in the
+other set). As these two sets of gates have no operational
+dependencies, one set is selected for computation during the
+first sub-cycle (i.e., during phase 1), while the other set is
+selected for computation during the second sub-cycle (i.e.,
+during phase 2). On the other hand, gates 1035, 1040, and
+1045 are dependent on the outputs of the first two sets of
+

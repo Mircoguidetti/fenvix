@@ -1,0 +1,183 @@
+US 8,305,110 B2
+
+21
+
+5. The IC of claim 1, wherein the duration of the particular
+time interval and the duration of the different time interval are
+equal to a duration of a period of a primary cycle of the IC.
+
+6. The IC of claim 1, wherein the reconfiguration signal is
+for selecting a configuration data set from among a plurality
+of configuration data sets, wherein each configuration data set
+specifies an operation from among the plurality of operations.
+
+7. The IC of claim 6 further comprising a storage for storing
+the plurality of configuration data sets.
+
+8. The IC of claim 6 further comprising a via program-
+mable array for providing the configuration data sets, wherein
+the reconfiguration signal selects a configuration data set
+from among the plurality of configuration data sets provided
+by the via programmable array.
+
+9. A method of implementing an integrated circuit (IC)
+design in an IC comprising at least one reconfigurable circuit
+for configurably performing a plurality of operations, the
+method comprising:
+
+generating a reconfiguration signal for selecting an opera-
+
+tion from among the plurality of operations; and
+
+each time a value of the reconfiguration signal changes,
+
+reconfiguring the reconfigurable circuit to perform the
+operation selected by the reconfiguration signal,
+
+wherein said generated reconfiguration signal assumes N
+
+unique values during a particular time interval and
+assumes M unique values during a different time inter-
+val, wherein the particular time interval and the different
+time interval have a same duration, wherein N and M are
+positive integers and N is less than M.
+
+10. The method of claim 9, wherein the reconfiguration
+signal assumes fewer unique values during the particular time
+interval than during the different time interval by assuming a
+particular value during at least two reconfiguration intervals
+within the particular time interval while assuming the particu-
+lar value during only one reconfiguration interval within the
+different time interval.
+
+11. The method of claim 9, wherein said generating is
+based on at least one programming signal.
+
+12. The method of claim 9, wherein the reconfiguration
+signal comprises a plurality of bits for encoding the recon-
+figuration signal using a Gray code encoding scheme.
+
+13. The method of claim 9, wherein the reconfiguration
+signal comprises a plurality of bits for encoding the recon-
+figuration signal using a one-hot encoding scheme.
+
+14. The method of claim 9, wherein the duration of the
+particular time interval and the duration of the different time
+interval are equal to a duration of a period of a primary cycle
+of the IC design.
+
+15. The method of claim 9, wherein the reconfiguration
+signal is for selecting a configuration data set from among a
+plurality of configuration data sets, wherein each configura-
+tion data set specifies an operation from among the plurality
+of operations.
+
+16. The method of claim 15, wherein the IC further com-
+prises a storage for storing the configuration data sets.
+
+17. The method of claim 15, wherein the IC further com-
+prises a via programmable array for providing the configura-
+tion data sets, wherein the reconfiguration signal selects a
+configuration data set from among the plurality of configura-
+tion data sets provided by the via programmable array.
+
+18. An electronic device comprising:
+
+amemory device for providing configuration data; and
+
+an integrated circuit (“IC”) comprising:
+
+at least one reconfigurable circuit for configurably per-
+forming a plurality of operations based on the pro-
+
+5
+
+20
+
+35
+
+60
+
+22
+
+vided configuration data, each operation selected by a
+reconfiguration signal; and
+
+areconfiguration signal generator for generating a value
+of the reconfiguration signal,
+
+wherein said reconfiguration signal generator generates
+N unique values of the reconfiguration signal during a
+particular time interval and M unique values during a
+different time interval, wherein a duration of the par-
+ticular time interval is equal to a duration of the dif-
+ferent time interval, wherein N and M are positive
+integers and N is less than M.
+
+19. The electronic device of claim 18, wherein the recon-
+figuration signal assumes fewer unique values during the
+particular time interval than during the different time interval
+by assuming a particular value during at least two reconfigu-
+ration intervals within the particular time interval while
+assuming the particular value during only one reconfiguration
+interval within the different time interval.
+
+20. The electronic device of claim 18, wherein the recon-
+figuration signal generator generates the value of the recon-
+figuration signal based on at least one programming signal.
+
+21. The electronic device of claim 18, wherein the recon-
+figuration signal comprises a plurality of bits for encoding the
+reconfiguration signal using a Gray code encoding scheme.
+
+22. The electronic device of claim 18, wherein the recon-
+figuration signal comprises a plurality of bits for encoding the
+reconfiguration signal using a one-hot encoding scheme.
+
+23. The electronic device of claim 18, wherein the duration
+of the particular time interval and the duration of the different
+time interval are equal to a duration of a period of a clock
+cycle of a circuit design.
+
+24. The electronic device of claim 18, wherein the recon-
+figuration signal is for selecting a configuration data set from
+among a plurality of configuration data sets stored in the
+memory device, wherein each configuration data set specities
+an operation from among the plurality of operations.
+
+25. The electronic device of claim 24 further comprising a
+via programmable array for providing the configuration data
+sets, wherein the reconfiguration signal selects a configura-
+tion data set from among the plurality of configuration data
+sets provided by the via programmable array.
+
+26. An integrated circuit IC) comprising:
+
+at least one reconfigurable circuit for configurably per-
+
+forming a plurality of operations; and
+
+a reconfiguration signal generator for generating a recon-
+
+figuration signal for selecting an operation from among
+the plurality of operations, said reconfiguration signal
+comprising K phases for each of a plurality of time
+intervals of equal duration,
+
+wherein each of the K phases assumes one of N unique
+
+values during a first time interval and one of M unique
+values during a second time interval, wherein N and M
+are positive integers and N is less than M.
+
+27. The IC of claim 26, wherein K is less than N and each
+of the K phases of the first time interval assumes a different
+unique value.
+
+28. The IC of claim 26, wherein K is greater than M,
+wherein at least two of the K phases in the first time interval
+assume a same unique value.
+
+29. The IC of claim 26, wherein K is greater than N,
+wherein at least two of the K phases in the second time
+interval assume a same unique value.

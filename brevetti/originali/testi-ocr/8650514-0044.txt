@@ -1,0 +1,156 @@
+US 8,650,514 B2
+
+25
+
+received at 2020. The process next performs (at 2040) the
+rescaling operation on the set of circuits that have been iden-
+tified as the set of circuits to be rescaled. In some embodi-
+ments, this rescaling operation is similar to the process 800, as
+described above by reference to FIG. 8.
+
+For some embodiments that perform elaboration, the pro-
+cess first identifies the set of circuits to be rescaled in the
+elaborated design and then performs rescaling on the identi-
+fied set of circuits. For some embodiments that receive an
+original design in which some or all of the circuits are
+described by a lower level description (such as a netlist), the
+identifying step of 2030 can include express identification of
+components and interconnections in the netlist, and the res-
+caling step of 2040 is then performed based on the identified
+components and interconnections. The rescaling operation in
+some embodiments produces a description of the IC design in
+which the identified set of circuits has been rescaled. This
+description of the IC design produced after the rescaling
+operation can be in the form of an elaborated design, a high
+level description, a netlist, or another representation of the IC.
+The process next performs (at 2050) logic synthesis on the
+description of the IC design. Logic synthesis is an operation
+by which the physical design tool transforms higher level
+descriptions (e.g., HDL or elaborated design) of the IC design
+into lower level descriptions of the IC design (e.g., netlist) by
+transforming the higher level description of the rescaled IC
+design (e.g., HDL or elaborated design) into a lower level
+description of the IC design (e.g., netlist). In some embodi-
+ments, the synthesis operation also performs logical, timing,
+or area optimizations before producing a synthesized netlist
+that includes the rescaled set of circuits.
+
+Next, the process 2000 performs (at 2060) place and route
+using the synthesized netlist. In some embodiments, this
+operation includes placing transistors and/or gates in the IC
+and routing interconnections among the transistors and/or
+gates. For embodiments that apply resealing to circuits with
+configurable circuits, this operation includes mapping gates
+and interconnections to configurable logic circuits and con-
+figurable interconnect circuits. For some of these embodi-
+ments in which some or all of the configurable circuits are
+real-time reconfigurable circuits, the placement and route
+operation may include mapping the rescaled set of circuits at
+different phases of the clock to different configuration data
+entries, as discussed above by reference to FIG. 13.
+
+The process next generates (at 2070) a description of the
+physical design of the IC. In some embodiments, the gener-
+ated description of the physical design includes the location,
+the layer identification, and the dimensions of conducting
+(e.g., metallic wires) and semiconducting (e.g., n-wells and
+p-wells) materials. For some embodiments that include con-
+figurable or reconfigurable circuits, this operation generates a
+set of configuration data for configuring or reconfiguring the
+configurable circuits, as described above in Section II.
+
+One of ordinary skill would recognize that a physical
+design process for performing rescaling would not need to be
+performed in the order of the steps illustrated in FIG. 20. For
+example, the steps 2030 (identification) and 2040 (rescaling)
+could be performed after 2050 (synthesis). In some of these
+embodiments, the synthesis step 2050 is performed first in
+order to produce a synthesized netlist, and the rescaling step
+2040 is performed on the synthesized netlist.
+
+VI. Configurable IC and System
+
+Some embodiments described above are implemented in
+configurable ICs that can compute configurable combina-
+tional digital logic functions on signals that are presented on
+the inputs of the configurable ICs. In some embodiments,
+such computations are stateless computations (i.e., do not
+
+N
+on
+
+26
+
+depend on a value of a previous state). Some embodiments
+described above are implemented in configurable ICs that can
+perform a continuous function. In these embodiments, the
+configurable IC can receive a continuous function at its input,
+and in response, provide a continuous output at one of its
+outputs.
+
+FIG. 21 illustrates a portion of a configurable IC 2100 of
+some embodiments of the invention. As shown in this figure,
+this IC has a configurable circuit arrangement 2105 and I/O
+circuitry 2110. The configurable circuit arrangement 2105
+can include any of the above described circuits, storage ele-
+ments, and routing fabric of some embodiments of the inven-
+tion. The I/O circuitry 2110 is responsible for routing data
+between the configurable nodes 2115 of the configurable
+circuit arrangement 2105 and circuits outside of this arrange-
+ment (.e., circuits outside of the IC, or within the IC bu
+outside of the configurable circuit arrangement 2105). As
+further described below, such data includes data that needs to
+be processed or passed along by the configurable nodes.
+
+The data also includes, in some embodiments, a set o
+configuration data for configuring the nodes to perform par-
+ticular operations. FIG. 22 illustrates a detailed example of
+this. Specifically, this figure illustrates a configuration data
+pool 2205 for the configurable IC 2200. This pool includes N
+configuration data sets (“CDS”). As shown in FIG. 22, the I/O
+circuitry 2210 of the configurable IC 2200 routes differen
+configuration data sets to different configurable nodes of the
+IC 2200. For instance, FIG. 22 illustrates configurable node
+2245 receiving configuration data sets 1, 3, and J, through the
+VO circuitry, while configurable node 2250 receives configu-
+ration data sets 3, K, and N-1, through the I/O circuitry. In
+some embodiments, the configuration data sets are stored
+within each configurable node. Also, in some embodiments, a
+configurable node can store multiple configuration data sets
+for a configurable circuit so that the circuit can reconfigure
+quickly by changing to another configuration data set for a
+configurable circuit. In some embodiments, some config-
+urable nodes store only one configuration data set, while other
+configurable nodes store multiple configuration data sets for
+a configurable circuit.
+
+A configurable IC of the invention can also include circuits
+other than a configurable circuit arrangement and I/O cir-
+cuitry. For instance, FIG. 23 illustrates a system on a chip
+(“SoC”) implementation of a configurable IC 2300. This IC
+has a configurable block 2350, which includes a configurable
+circuit arrangement 2305 and I/O circuitry 2310 for this
+arrangement. It also includes a processor 2315 outside of the
+configurable circuit arrangement, a memory 2320, and a bus
+2325, which conceptually represents all conductive paths
+between the processor 2315, memory 2320, and the config-
+urable block 2350. As shown in FIG. 23, the IC 2300 couples
+to a bus 2330, which communicatively couples the IC to other
+circuits, such as an off-chip memory 2335. Bus 2330 concep-
+tually represents all conductive paths between the system
+components.
+
+The processor 2315 can read and write instructions and/or
+data from an on-chip memory 2320 or an off-chip memory
+2335. The processor 2315 can also communicate with the
+configurable block 2350 through memory 2320 and/or 2335
+through buses 2325 and/or 2330. Similarly, the configurable
+block can retrieve data from and supply data to memories
+2320 and 2335 through buses 2325 and 2330.
+
+Instead of, or in conjunction with, the system on a chip
+(“SoC”) implementation for a configurable IC, some embodi-
+ments might employ a system in a package (“SiP”) imple-
+mentation for a configurable IC. FIG. 24 illustrates one such
+SiP 2400. As shown in this figure, SiP 2400 includes four ICs
+

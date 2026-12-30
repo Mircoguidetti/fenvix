@@ -1,0 +1,163 @@
+US 7,825,685 B2
+
+15
+
+transistors n5 and n6, the storage nodes are isolated from the
+bit lines and cannot be corrupted.
+
+The column 600 arrangement and storage cell 610 may be
+used with any of the variations of the context switcher
+described below. In addition, one of ordinary skill in the art
+will recognize that the column of storage cells 600 may be
+implemented using different embodiments. For example, the
+storage cell 610 could be made single port by eliminating
+transistors n3, n4, n5 and n6.
+
+FIG. 6B illustrates the timing diagram for the column 600
+of storage cells described in reference to FIG. 6A above. As
+shown, the timing diagram includes the signals CLK, WR1,
+WL1, IN and BL. When WR1 is brought to a logic high, the
+cell is enabled to perform a write operation as described
+above in reference to FIG. 6A. When a write operation is
+performed, the value on IN is stored in the cross coupled
+inverters 630 and 640 of the storage cell 610. When WLI is
+brought to a logic high, the cell is enabled to perform a read
+operation as described above in reference to FIG. 6A. When
+a read operation is performed, the value stored by the cross-
+coupled inverters 630 and 640 is provided at the outputs (BL
+and its complement). Other storage cells 610 in the column
+600 are read from or written to by activating other write
+enables (e.g. WR2 for the second cell in the column, etc.) or
+other word lines (e.g. WL2 for the second cell in the column,
+ete.).
+
+B. Six Transistor Single Port SRAM with Bit Line Pre-
+Charge
+
+FIG. 7A illustrates a column 700 of six transistor (6-T)
+single port SRAM storage cells 750 of some embodiments
+which pre-charges the bit lines. As shown, the column 700
+includes a read/write port 710, two controllable pull-up tran-
+sistors p1 and p2, two cross-coupled sense transistors p3 and
+p4. a pre-charge control input (PRE), multiple storage cells
+750, and a pair of complementary bit line inputs/outputs (BL
+and its complement). As shown, each 6-T storage element 750
+within the column 700 includes two cross-coupled inverters
+720 and 730, two controllable pass transistors nl and n2, and
+a word line control input (e.g. WL1).
+
+Some embodiments store a column 700 of configuration
+data for part of the configuration circuitry of some embodi-
+ments. Specifically, one column 700 of storage cells 750 may
+be arranged so that the column shares a read/write port 710,
+and input sensing and pre-charge circuitry 740. FIG. 7A
+shows two storage cells 750 within the column, but other
+embodiments may use more or fewer storage cells.
+
+The 6-T storage cell 750 uses a smaller area than the 10-T
+embodiment 610, allowing greater density of storage cells.
+Because there is no second port, both read and write opera-
+tions are performed through the same port 710. As shown in
+FIG. 7A, the bit lines are connected to the read/write port 710
+which may be connected to a context switcher in some
+embodiments. The context switcher may use any one of the
+embodiments described above with reference to FIG. 3, or
+another embodiment of the context switcher.
+
+In order to avoid corrupting the contents of the storage cell
+(or the contents of the cell driving the storage cell during a
+write operation) by pulling either inverter’s input to a logic
+low, before a read or write operation the bit lines are pre-
+charged. Pre-charging is accomplished by holding PRE in a
+logic low state. This turns on transistors p1 and p2, pulling the
+bit lines toward a logic high value. When PRE is held at a logic
+high state, transistors p1 and p2 are turned off, leaving the bit
+lines in a pre-charged state until one is discharged.
+
+During a write operation, the complementary value being
+written is placed on BL and its complement, while WL is held
+at a logic high state. By holding WL at logic high, both nl and
+
+w
+
+0
+
+35
+
+16
+
+n2 are turned on, passing the values being driven at BL and its
+complement to the inputs of cross-coupled inverters 720 and
+730. During storage, WL is held at logic low, thus turning of
+transistors nl and n2, and inducing reinforcing feedback
+between inverters 720 and 730 as described above.
+
+During a read operation, WL is held at logic high, and
+transistors nl and n2 are turned on. When n1 and n2 are turned
+on, the values at the outputs of the inverters 720 and 730 are
+shorted to the BL and its complement. If a logic low is held a
+the output of the inverter 730, for instance, BL is driven to a
+logic low by inverter 730, while a logic high at the output of
+inverter 720 leaves BL’s complement at its pre-charged logic
+high. In this example, when BL is driven to logic low, tran-
+sistor p4 turns on and pulls-up BL’s complement to reinforce
+its logic high.
+
+The column 700 of storage cells 750 may be used with any
+of the latches described below. In addition, one of ordinary
+skill in the art will recognize that the column 700 of storage
+cells 750 may be implemented using different embodiments.
+For example, the column 700 could be implemented without
+pre-charge.
+
+FIG. 7B illustrates the timing diagram for the column 700
+of storage cells described in reference to FIG. 7A above. As
+shown, the timing diagram includes the signals CLK, PRE,
+WL1, BL and BL’s complement. The signal PRE follows the
+CLK signal. When PRE is brought to a logic low, the bit lines
+of the storage cell column 700 are pre-charged. When WL1 is
+brought to a logic high, the cell is enabled to perform a read or
+write operation as described above in reference to FIG. 7A.
+When a write operation is performed, the value on BL and its
+complement is stored in the cross coupled inverters 720 and
+730 of the storage cell 750. When a read operation is per-
+formed, the value stored by the cross-coupled inverters 720
+and 730 is provided at the outputs (BL and its complement).
+Other storage cells 750 in the column 700 are read from or
+written to by activating other word lines (e.g. WL2 for the
+second cell in the column, etc.).
+
+C. Six Transistor SRAM with Bit Line Equalization
+
+FIG. 8A illustrates a column 800 of 6-T single port SRAM
+storage cells 850 using equalization of the bit lines. As shown,
+column 800 includes a read/write port 810, a controllable
+pull-up transistor p1, a pair of cross-coupled pull-up transis-
+tors p2 and p3, a charge sharing transistor nl, two pass tran-
+sistors n2 and n3, an equalization control input (EQ), a refer-
+ence voltage input (Vp,-), multiple storage cells 850 and a
+pair of complementary bit line outputs (BL and its comple-
+ment). As shown, the 6-T storage element 850 with equaliza-
+ion includes two cross-coupled inverters 820 and 830, two
+pass transistors n4 and n5, and a word line input (e.g. WL1).
+Some embodiments store a column 800 of configuration
+data for part of the configuration circuitry of some embodi-
+ments. Specifically, one column 800 of storage cells 850 may
+be arranged so that the column shares a read/write port 810,
+and input sensing and equalization circuitry 840. FIG. 8A
+shows two storage cells 850 within the column, but other
+embodiments may use more or fewer storage cells.
+
+Bit line equalization uses less power than pre-charging
+because dynamic power varies with the square of the voltage
+change, all else being equal. As shown in FIG. 8A, the bit lines
+are connected to a read/write port 810 which may be con-
+nected to a context switcher which will capture and re-time
+the data provided on the bit lines. This context switcher may
+use any one of the embodiments described above with refer-
+ence to FIG. 3, or another embodiment of the context
+switcher.
+
+In order to avoid corrupting the contents of the storage cell
+(or the contents of the cell driving the storage cell during a
+

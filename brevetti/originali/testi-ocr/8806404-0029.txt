@@ -1,0 +1,27 @@
+U.S. Patent Aug. 12, 2014 Sheet 25 of 32 US 8,806,404 B2
+
+2610 RMUX
+
+LUT
+
+LUT
+
+2620——>
+
+2612
+
+RMUX
+
+LUT
+
+LUT
+
+RMUX
+
+RMUX
+
+LUT
+
+LUT
+
+Figure 26

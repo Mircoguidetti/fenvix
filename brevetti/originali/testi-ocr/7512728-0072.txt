@@ -1,0 +1,11 @@
+U.S. Patent Mar. 31, 2009 Sheet 71 of 102 US 7,512,728 B2
+
+CO-VERIFICATION WITHOUT EXTERNAL I/O
+
+Reconfigurable
+RCC Computing System Computing (RCC) Array
+(with Software Model)
+
+oe a -2102
+
+FIG. 68

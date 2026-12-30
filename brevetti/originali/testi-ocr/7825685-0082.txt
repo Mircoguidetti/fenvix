@@ -1,0 +1,156 @@
+US 7,825,685 B2
+
+13
+
+the first stage storage elements 410 pre-fetch the next encoded
+configuration data bits from the storage element and the con-
+figuration decoder 420 decodes the read encoded configura-
+tion data. In this manner, the context switcher 400 permits
+configurable circuits of the IC to configure while decoding of
+the next set of configuration data occurs within a different
+section of the same circuit 400.
+
+FIG. 5 presents a timing diagram 500 that demonstrates the
+operation of the various components (e.g., first stage storage
+elements, configuration decoder, and second stage storage
+elements) of the context switcher 400 of FIG. 4 in relation to
+a sub-cycle clock of a configurable IC. The timing diagram
+500 illustrates the values of the clock signals 510, the pre-
+charge and word line control signals 515, the values 520 at the
+inputs of the first stage storage elements, inputs 530 of the
+configuration decoder, and inputs 540 of the second stage
+storage elements in relation to a clock signal 510 of a config-
+urable IC.
+
+The pre-charge and word line control signals 515 control
+the pre-charge and read operations every clock cycle. When
+WLO is logic high, a read of the storage elements 405 is
+enabled. When PRE is at a logic high, the bit lines of the
+storage elements are pre-charged to a logic high value.
+
+The inputs of the first stage storage elements 520 receive
+the two bit lines and their complements from the configura-
+tion data RAM (i.e., storage elements 110). In some embodi-
+ments, the bit lines provide the encoded configuration data as
+they are read from the RAM. As described above, the first
+stage storage elements stabilize and hold the values appearing
+on the bit lines so that the values can be passed to the con-
+figuration decoder. Therefore, the inputs of the first stage
+storage elements 520 appear with a slight delay at the inputs
+of the configuration data 530. Using the pair of first stage
+output signals and the complements of the first stage output
+signals, the configuration decoder produces a set of decoded
+configuration signals illustrated in the timing diagram 500 as
+signals 540. For instance, the configuration decoder 420 in
+some embodiments determines the value for DEC0 (i.e., the
+first decoded output) as the Boolean NAND result of the
+complemented lines of the first stage storage elements 410
+(i.e., inverse of the MLO and ML1 lines). Similarly, to pro-
+duce the second decoded output line, DEC1, the configura-
+tion decoder takes the Boolean NAND result from the
+complement output of the first first stage and the non-comple-
+ment output of the second first stage. It should be apparent to
+one ordinary skill in the art that the decoder may be imple-
+mented in some embodiments via alternative decoding
+means.
+
+Since the configuration decoder 420 includes only pass
+through logic, the outputs of the configuration decoder 540
+(.e., the decoded signals) are created as the inputs 530 to the
+configuration decoder 420 are provided. The decoded signals
+540 are then passed to the second stage storage elements 430.
+The second stage storage elements 430 hold the decoded
+values for one sub-cycle before the complementary values of
+the inputs appear as the output signals 550. For instance, the
+complementary values for the inputs of the second stage
+storage elements 430 (DEC0, DEC1, DEC2, and DEC3)
+appear with a half sub-cycle delay as the outputs QO, Q1, Q2,
+and Q3. Holding the values in this manner allows the first
+stage storage elements 410 to pre-fetch the next set of con-
+figuration data and feed the values to the decoder for decod-
+ing. During the pre-fetching of the next set of configuration
+data on the next subcycle, the second stage storage elements
+will continue to hold and output the current decoded values on
+the output lines 550. This allows the desired configurable ICs
+sufficient time to receive the configuration data and configure
+
+5
+
+a
+on
+
+14
+
+accordingly. Once the next set of configuration data is
+decoded and made available on the input lines 540 of the
+second stage storage elements 430, the second stage storage
+elements 430 will release the values and store the newly
+decoded values. Therefore, in one subcycle an encoded con-
+figuration data set is decoded while an already decoded set of
+configuration data is output from the context switcher into the
+configurable tile logic of the IC.
+
+II. Configuration Data Storage Elements
+
+The configuration data storage elements hold the contigu-
+ration data for the configurable circuits of the IC. In some
+embodiments, the storage elements act as the first stage of the
+context switcher. In other embodiments, the storage elements
+pass the data to the first stage of the context switcher. In the
+subsections below, several variations of the storage cell and
+columns of storage cells are described.
+
+A. Dual Port SRAM without Bit Line Pre-Charge
+
+FIG. 6A illustrates a column 600 of 10-transistor (10-T),
+dual port SRAM storage cells 610 with no bit line pre-charge.
+As shown, the column 600 includes multiple 10-T storage
+cells 610, a write port 615, a read port 620, two cross-coupled
+pmos transistors pl and p2, and a pair of complementary bi
+line outputs (BL and its complement). As shown, each 10-T
+storage cell includes two cross-coupled inverters 630 and
+640, four controllable pass transistors n1, n2, n3 and n4, two
+pull-down transistors n5 and n6, a word line control inpw
+e.g. WL1), and a write control input (e.g. WR1). Some
+embodiments store a column of configuration data for part o
+the configuration circuitry of some embodiments. Specifi-
+cally, one column 600 of storage cells 610 may be arranged so
+hat the column shares a write port 615, a read port 620, and
+input sensing circuit 660. FIG. 6A shows two storage cells
+610 within the column, but other embodiments may use more
+or fewer storage cells.
+
+This embodiment of SRAM uses more area than some of
+the embodiments that follow. However, it eliminates the need
+to pre-charge the bit lines, which saves large amounts o
+power since one or the other bit line is being pre-charged
+every read cycle. The write port 615 of the memory cell,
+which is typically used to initially load the configuration data
+of the user design, may be connected to some alternative
+access point than the read port 620. During a write operation,
+the write port is accessed when the WR line is held at logic
+high, turning transistors nl and n2 on, and the inputs of the
+cross-coupled inverters 630 and 640 are connected to the
+write port 615.
+
+During storage, both WR and WL are held at logic low, thus
+turning off transistors n1, n2, n3, and n4. When these transis-
+tors are in the off state, inverters 630 and 640 hold whatever
+value has been written to them. Because there is no connec-
+tion to either inverter’s input except the output of the other
+inverter, the inverters constantly drive the other inverter to
+output the opposite value, providing positive feedback at its
+own input.
+
+During a read operation, WL is held at logic high, and
+transistors n3 and n4 are turned on. When n3 and n4 are turned
+on, the drains of transistors n5 and n6 are shorted to BL and its
+complement. Ifa logic high is held at the output of the inverter
+640, for instance, n5 is tured on, and BL is shorted to ground
+through n3 and n5. Once BL is pulled below p2’s gate thresh-
+old, p2 is turned on, and BL’s complement is driven to a logic
+high. No pre-charge is needed before a read operation
+because the inputs of the inverters 630 and 640 are not con-
+nected directly to the bit lines. But connecting the inputs and
+outputs of the inverters 630 and 640 to the gates of nmos
+

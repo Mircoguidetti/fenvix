@@ -1,0 +1,57 @@
+U.S. Patent Apr. 27, 2021 Sheet 18 of 18 US 10,990,730 B2
+
+2
+XQ v
+
+engine to in-line
+
+determine target engine [into
+
+1504 v set of engines to
+
+. determine set of source engines + be in-lined into
+
+target engine
+
+1506 v eas
+
+. send get_state() to target engine 1500
+1508 v Fea
+
+\ receive state of target engine
+
+1540 ¥
+release run time state of target engine
+
+1512 v
+a stop target engine
+1514 v
+for each source engine in set
+1516 v
+send get_state() to source engine
+1518 v
+\ receive state from source engine
+1520 v
+stop source engine
+1522 v
+release runtime state of source engine
+1514 Vv
+
+for each source engine in set
+
+create content of new engine by combining
+
+\ content of source engines into content of
+
+target engine
+
+1526 v
+\ recompile new engine
+
+1528 v
+send set_state() to new engine
+
+Vv
+run new engine
+
+2 FIG. 15

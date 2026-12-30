@@ -1,0 +1,27 @@
+U.S. Patent Oct. 13, 1998 Sheet 21 of 46 5,822,564
+
+64 BITS
+
+188 \
+
+SCANIN (SIN)
+
+189
+63 BITS
+———
+
+180
+
+L188
+
+( 180
+189 '
+
+189
+
+180
+
+SCANOUT (SOUT)
+189
+
+FIG. 25

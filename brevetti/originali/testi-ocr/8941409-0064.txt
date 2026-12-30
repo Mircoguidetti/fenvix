@@ -1,0 +1,51 @@
+6100
+
+User Signal
+6130
+
+Logic Circuit
+
+6150 6140
+
+Logic Circuits
+6155
+
+6125
+
+Control Circuit
+
+6170
+
+Row Configuration Consort
+Controller
+
+6160
+
+—P
+
+6130
+
+S819
+
+GND e Logic Circuit
+
+6150 6140
+
+Logic Circuits
+6155
+
+S89
+
+-” 6125
+
+6180
+
+Figure 61
+
+U.S. Patent
+
+Jan. 27, 2015
+
+Sheet 61 of 70
+
+US 8,941,409 B2

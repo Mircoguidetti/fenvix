@@ -1,0 +1,64 @@
+US 2008/0306721 Al
+
+acceleration run), after at least one design object has been
+modified, is executed with all the design objects from the
+time, when the verification result of at least one design object
+changed for debugging differs from the verification result of
+the said design object before the change, to the time when the
+verification result of at least one design object changed for
+debugging becomes same as the verification result of the said
+design object before the change in an automatic way.
+
+142. A design verification method according to claim 137,
+wherein the verification run(simulation run or simulation
+acceleration run) after at least one design object has been
+modified is executed only with the said at least one design
+object changed for debugging and its re-execution input stim-
+uliGinput information for replay) at least to the first verifica-
+tion time when the verification result of at least one design
+object changed for debugging differs from the verification
+result of the said design object before the change from the
+verification time 0 and after the first verification time of
+different results the verification run(simulation run or simu-
+lation acceleration run) is automatically switched to the veri-
+fication execution with the entire design.
+
+143. A design verification method according to claim 140,
+or claim 142, wherein the verification run(simulation run or
+simulation acceleration run) with all the design objects at the
+said first verification time of different results, the restoring
+design states for the unchanged design objects occurs with the
+design state information saved during the verification runs
+(simulation runs or simulation acceleration runs) before the
+
+Dec. 11, 2008
+
+modification for debugging at the particular design check-
+point, which is no later than the said first verification time of
+different results.
+
+144. A design verification method according to claim 140,
+or claim 142, wherein the verification run(simulation run or
+simulation acceleration run) with all the design objects at the
+said first verification time of different results, the restoring
+design states for the unchanged design objects occurs with the
+design state information saved during the verification runs
+(simulation runs or simulation acceleration runs) before the
+modification for debugging at the particular design check-
+point, which is no later than the said first verification time of
+different results and be the closest one to the said first verifi-
+cation time of different results.
+
+145. A design verification method according to claim 142,
+wherein the verification run(simulation run or simulation
+acceleration run) after design code modification, the said
+alignment of the dynamic information of design objects
+unmodified and modified at the said switching time during the
+verification run(simulation run or simulation acceleration
+run) after design code modification, or the said verification
+run(simulation run or simulation acceleration run) with all
+design objects after the said switching time after design code
+modification, is automatically determined by the instru-
+mented code, which is added to the design object, during the
+verification run(simulation run or simulation acceleration
+run).

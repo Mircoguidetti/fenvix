@@ -1,0 +1,145 @@
+US 2013/0179142 Al
+
+Sdumpall, $readmemb, or $readmemh or a user-defined sys-
+tem task may be used in a Verilog simulator or the like. The
+dynamic information may be stored in a VCD, SHM, VCD+
+or FSDB format, or a user-defined binary or text format, or
+other format readily known to those of ordinary skill in the art.
+[0180] The state information of a design object can include
+dynamic information containing all signal values or variables
+dictating a flip-flop output, a latch output, memory, or a
+combinational feedback loop in the design object at a specific
+simulation time or during a specific simulation period.
+[0181] The input information of a design object includes
+the values of all inputs of the design object during a specific
+simulation period, for example, an entire simulation period.
+The output information of a design object includes values of
+all outputs of the design object during a specific simulation
+period, for example, an entire simulation period. The input/
+output information of a design object includes values of all
+inputs and outputs of the design object during a specific
+simulation period, for example, an entire simulation period.
+[0182] As described above, according to some embodi-
+ments of the inventive concept, a simulation using a model at
+a certain abstraction level may be executed in parallel or
+partially using a result of a simulation previously executed
+using a model at the certain abstraction level in a progressive
+refinement process, so that simulation speed is increased.
+Also, a simulation using a model at a high abstraction level
+may be executed in parallel or executed partially using a result
+of a previously executed simulation using a model at a low
+abstraction level ina progressive refinement process. Accord-
+ingly, the simulation speed can be increased.
+
+[0183] Ina simulation method according to some embodi-
+ments of the inventive concept, the speed of a local simulation
+fora model at a low abstraction level is increased by executing
+a parallel or partial simulation of the model at the low abstrac-
+tion level using a result of simulation of a model at a high
+abstraction level in a progressive refinement process, or by
+using an expected input and an expected output of the local
+simulation for the model at the low abstraction level, which
+can be obtained by running both the model at a high abstrac-
+tion level and the model at a high abstraction level in the local
+simulation.
+[0184] In other words, simulation using a model M(LOW)
+at a low abstraction level is quickly executed by using a result
+ofa simulation executed before any design object is changed
+due to a debugging or specification change, by using a result
+ofa simulation using a model M(HIGH) at a high abstraction
+level, or by using the model MCHIGH) at the high abstraction
+level together with the model M(LOW) at the low abstraction
+level.
+
+[0185] Accordingly, a method for quick simulation using
+the model M(HIGH) at the high abstraction level according to
+some embodiments of the inventive concept may be carried
+out by using a result of simulation using a model
+M(HIGHER) at a higher abstraction level than the model
+M(HIGH), at this time, MCHIGHER) corresponds to a model
+at a high abstraction level and M(HIGH) corresponds to a
+model at a low abstraction level, in a sequential operation of
+the method, by applying a distributed parallel simulation, or
+by applying a single simulation.
+
+[0186] In the inventive concept, parallel simulation using a
+model at a specific abstraction level includes both distributed-
+processing-based parallel execution, hereinafter, referred to
+as DPE, and time-sliced parallel execution, hereinafter
+referred to as TPE. Thus, parallel simulation using DPE and
+
+Jul. 11, 2013
+
+parallel simulation using TPE indicate new simulation meth-
+ods proposed by the inventive concept.
+
+[0187] Atemporal design check point (t-DCP) and a spatial
+design check point (s-DCP) will be defined first. The t-DCP is
+defined as the dynamic information of DUV or at least one
+design object in the DUV, which is necessary to start a simu-
+lation for the DUV or the at least one design object in the
+DUV at a specific simulation time Ta other than a simulation
+time 0.
+
+[0188] The dynamic information of a design object may be
+at least one signal in the design object, a logic value ofa signa.
+line, or a constant of at least one variable in the design objec
+at a specific simulation time or for a specific simulation
+period, for example, an entire simulation period, during simu-
+lation. Accordingly, the state information of a design objec
+may include an example of a t-DCP.
+
+[0189] A model for simulation must include both DUV and
+TB. Theretore, to start the simulation at the specific simula-
+tion time Ta other than the simulation time 0, both DUV and
+TB need to be considered. At least one of three or more
+methods can be performed.
+
+[0190] In the first method, TB is executed from the simu-
+lation time 0 and DUV from the simulation time Ta. In detail,
+when TB is reactive, TB alone is executed from the simulation
+time 0 to Ta using the output information of DUV, which
+needs to be obtained at a previous simulation. Both DUV and
+TBare simulated together from the simulation time Ta. When
+TB is non-reactive, TB alone is executed from the simulation
+time 0 to Ta. Both TB and DUV are executed together from
+the simulation time ‘Ta.
+
+[0191] In the second method, TB is saved and restarted so
+that TB is started at the simulation time Ta. In detail, a TB
+state, which includes the values of all variables and constants
+at a specific simulation time or period in TB, or a simulation
+state is saved and reset, so that TB is restarted.
+
+[0192] However, unlike DUV which includes a hardware
+model, TB is a test environment model. Accordingly, to
+restart the execution the TB state at a specific simulation time,
+the description style of TB needs to be confined, for example,
+to a synthesizable style, or an additional manual operation is
+needed.
+
+[0193] Inthe third method, an algorithmic-based input gen-
+eration subcomponent in TB is replaced with a pattern-based
+input generation subcomponent. An input generation sub-
+component provides an input stimulus for DUV. While it is
+difficult to start to provide an input for DUV at the specific
+simulation time ‘Ta instead of the simulation time 0 in algo-
+rithmic-based input generation, it is easy to start to provide
+the input for DUV at the specific simulation time Ta using a
+pattern pointer or the like in pattern-based input generation.
+
+[0194] ‘To use the pattern-based input generation subcom-
+ponent, input information, which is generated in original TB
+and then applied to DUV in a previous simulation, is probed
+throughout an entire simulation period and saved as at least
+one file. Thereafter, the input information saved as the at least
+one file may be used ina simulation to start TB at the specific
+simulation time Ta.
+
+[0195] Such TB using pattern-based input generation is
+usually used in a regression test. In order to use one of the
+methods, it is necessary to add extra code to a model under
+simulation or a simulation environment. The extra code may
+be automatically added using verification software in some
+embodiments of the inventive concept.
+

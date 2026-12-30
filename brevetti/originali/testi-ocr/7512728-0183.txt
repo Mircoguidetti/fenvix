@@ -1,0 +1,156 @@
+US 7,512,728 B2
+
+159
+
+sends a write address strobe WPLX ADS N signal to the PCI
+controller (e.g., PLX PCI9080) to initiate the DMA read
+transfer. In about 24 clock cycles from time 1420, the PCI
+controller will start the DMA read transfer process and the
+DONE signal is also generated. At time 1421, prior to the start
+of the DMA read process by the PCI controller, the RD_X-
+SFR signal is activated to enable the DMA read transfer.
+Some PLX overhead data is transmitted and processed first.
+At time 1422, during the time that this overhead data is
+processed, the DMA read data is placed on the FPGA bus
+FD[63:0] and the local bus LD[31:0]. At the end of the 24
+clock cycles at time 1424, the PCI controller processes the
+DMA read data by transporting the data from the FPGA bus
+FD[63:0] and the local bus LD[31:0] to the host computer
+system. The remainder of the timing diagram is equivalent to
+that of FIG. 62.
+
+Thus, the RD_XSFR signal in FIG. 63 is activated later
+than in FIG. 62. The RD_XSFER signal in FIG. 63 follows the
+near completion of the EVAL period so that the DMA read
+operation is delayed. The RD_XSFR signal in FIG. 62 fol-
+lows the detection of the CLK_EN signal after the completion
+of the DMA write transfer.
+
+Tn the above embodiment, the verification system mapped
+memory blocks that were in the FPGA chips into the on-board
+SRAMs on the FD bus. Referring to FIG. 56, for example,
+memory block A in FPGA chip 1203 and memory block B in
+FPGA chip 1201 are mapped into SRAMs 1205 and 1206,
+respectively. In accordance with another embodiment of the
+present invention, the verification system can map memory
+blocks into any memory device or storage that the computer
+system can access. This includes main memory, PCI] expan-
+sion memory, DRAM, SRAM, ROM, and the like. For
+example, referring now to FIGS. 46 and 56, assume that
+memory block A is in FPGA chip 1203, memory block B is in
+FPGA chip 1201, and memory blocks C and D are in FPGA
+chip 1202.
+
+Accordingly, to use the above example, one embodiment of
+the present invention can map these memory blocks from the
+FPGA chips into the SRAMs, as well as RAM 15 and
+memory in PCI device 54 (see FIG. 46). Thus, memory block
+Ais mapped into SRAM 1205, memory block B is mapped
+into SRAM 1206, memory block C is mapped into main
+memory 15 (see FIG. 46), and memory block D is mapped
+into memory in PCI device 54 (see FIG. 46). Usually, this
+scheme is employed when the capacities of the SRAMs 1205
+and 1206 are too small. Alternatively, this scheme is
+employed when the memory block that needs to be mapped is
+larger than the on-board SRAM, or the memory block is
+shared by other software models and test benches. Mapping
+these memory blocks is important since the CPU needs to
+dump and manipulate memory data very often during simu-
+lation.
+
+In order to accomplish this memory mapping into external
+memory, the CPU performs the equivalent memory access
+function of memory control blocks as CTRL_FPGA 1200
+(see FIG. 56 and associated discussion) and the evaluation
+logic in the logic device which contains the memory blocks.
+The equivalent connection between memory blocks and the
+external memory devices are also provided.
+
+Implementing this system is analogous to the embodiment
+above. For the bus driver of the external memory, the first mux
+input (see mux 1249 in FIG. 57) is connected to the user
+memory interface and memory write data (DMA RD space
+2). In the SRAM memory mapping embodiment (see FIG.
+57), the third mux input is connected to the user memory
+interface and the fourth mux input is connected to the memory
+write data.
+
+=
+ca
+
+160
+
+For the memory block interface, the same memory con-
+verter from the previous embodiment (see memory model
+1252 in FIG. 57) is used. The external memory read data are
+sent to hardware by DMA WR space 0. In the previous
+embodiment, the memory block interface includes the
+memory converter and the double buffer (for the memory read
+data).
+
+For the evaluation logic, the signals of shiftin and shiftout
+for on-board SRAM access are not used. In the previous
+on-board SRAM memory mapping embodiment, the signals
+of eval, shiftin, and shiftout are used.
+
+For memory initialization and dumping, the previous on-
+board SRAM embodiment used DMA space 4 and 5 through
+the CTRL_FPGA 1200 unit. In the external memory embodi-
+ment, memory access is by the CPU.
+
+For memory access during simulation, the previous on-
+board SRAM embodiment located memory blocks in the
+FPGA chips which sent address and read/write signals to the
+bus controller in the CTRL_FPGA unit through the FD bus.
+These signals are then converted and sent to the on-board
+SRAM. The memory write or read data are placed on the FD
+bus by a memory block interface or memory devices depend-
+ing on the write or read operation. The read data are fetched
+by the memory block interface at the end of the evaluation
+sequence. In the external memory embodiment, the write
+data, address, and read/write signals from the memory blocks
+are sent to the computer system through DMA RD space 2.
+Then, the CPU performs memory access to the mapped
+memory location. The memory read data are sent to the driven
+logic located in the FPGA chips through DMA WR space 0.
+Essentially, space 2 is used to read the data, then evaluation
+occurs, and then the system uses space 0 to put the read data
+in the appropriate logic.
+
+IX. Coverification System
+
+The coverification system of the present invention can
+accelerate the design/development cycle by providing
+designers with the flexibility of software simulation and the
+faster speed derived from using a hardware model. Both the
+hardware and software portions of a design can be verified
+prior to ASIC fabrication and without the limitations of an
+emulator-based coverification tool. The debugging feature is
+enhanced and overall debug time can be significantly
+reduced.
+
+Conventional Coverification Tool with ASIC as the Device-
+Under-Test
+
+FIG. 64 shows a typical final design embodied as a PCI
+add-on card, such as a video, multimedia, Ethernet, or SCSI
+card. This card 2000 includes a direct interface connector
+2002 that allows communication with other peripheral
+devices. The connector 2002 is coupled to bus 2001 to trans-
+port video signals from a VCR, camera, or television tuner;
+video and audio outputs to a monitor or speaker; and signals
+to communication or disk drive interface. Depending on the
+user’s design, one ordinarily skilled in the art can anticipate
+other interface requirements. The bulk of the functionality of
+the design is in chip 2004 which is coupled to the interface
+connector 2002 via bus 2003, local oscillator 2005 via bus
+2007 for generating a local clock signal, and memory 2006
+via bus 2008. The add-on card 2000 also includes a PCI
+connector 2009 for coupling with a PCI bus 2010.
+
+Prior to implementing the design as an add-on card as
+shown in FIG. 64, the design is reduced to ASIC form for
+testing purposes. A conventional hardware/software coveri-
+fication tool is shown in FIG. 65. The user’s design is embod-
+ied in the form ofan ASIC labeled as the device-under-test (or
+“DUT’”) 2024 in FIG. 65. To obtain stimulus from a variety of

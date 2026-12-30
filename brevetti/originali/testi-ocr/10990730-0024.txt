@@ -1,0 +1,152 @@
+US 10,990,730 B2
+
+5
+
+any message from hardware compiler 480 in step 622, it
+forwards in step 624 the message to the user via the user
+terminal 416. These messages inform the user of any errors
+detected by dispatcher 458 or hardware compiler 478 and
+which require user correction.
+
+FIG. 6C depicts a flow chart 640 of yet another aspect of
+dispatcher 458 of runtime system 452 in FIG. 4B according
+to an embodiment. In FIG. 6C, when dispatcher 458 receives
+notice of completion from hardware compiler 478 in step
+642, dispatcher 458 transfers the component in step 644 to
+one of the available hardware engines 486, 488, 490.
+
+FIG. 6D depicts a flow chart 660 of yet another aspect of
+dispatcher 458 of runtime system 452 in FIG. 4B according
+to an embodiment. In FIG. 6D, when dispatcher 458 dis-
+covers that all of the components of a sub-tree of the design
+in FIG, 2 have meet a stability test in step 662, dispatcher
+458 sends in step 664 a fuse message to generator 456. In
+one embodiment, the stability test determines that the com-
+ponents of a given sub-tree, say for example, components
+104, 112, 114 in FIG. 2, have been running for a certain
+amount of time without requiring correction by the user and
+thus represent a stable design. The fuse message requests
+that generator 456 fuse the components of the sub-tree
+together to become a single component. This initiates a
+storage of the updated design as described in reference to
+FIG. 5A.
+
+FIG. 6E depicts the distributed system 680 of FIG. 3 after
+
+fusions have occurred. In the figure, components 112 and
+114 have been running for a predetermined amount of time
+without requiring correction by the user and thus meet a
+criterion for a stable design. So, components 112 and 114 are
+fused into component 104, which is now treated a single
+component. Similarly, components 116 and 118 have been
+fused into component 106 and component 120 is fused onto
+108. Eventually, the entire design will be fused into a single
+component.
+FIG. 7A depicts a flow chart 700 of an aspect of hardware
+compiler in runtime system 452 of FIG. 4B according to an
+embodiment. When the hardware compiler receives a com-
+ponent from dispatcher 458 in step 702, hardware compiler
+478 performs a place and route in step 704, and a timing
+analysis in step 706 of the component. In one embodiment,
+the place and route and timing analysis conform to design
+flow of Quartus®. Also, in some embodiments, pre-com-
+piled components are added to the component for commu-
+nicating with the communication memory in the runtime and
+for interacting with any external devices, such as buttons,
+switches and transducers. In step 708, hardware compiler
+478 compiles the component so that it can run on a hardware
+engine and in step 710, performs checks to ensure that the
+design of the component will operate in a target FPGA
+according to the constraints imposed by the particular
+FPGA. In step 712, hardware compiler 478 generates an
+appropriate bitstream for programming the targeted FPGA.
+The steps 704-712 are repeated for each component received
+from dispatcher 458.
+
+FIG. 7B depicts a flow chart 750 of another aspect of the
+hardware compiler in the runtime system of FIG. 4B accord-
+ing to an embodiment. In FIG. 7B, when hardware compiler
+478 completes a compilation of a component in step 752,
+hardware compiler 478 sends the previously generated bit-
+stream for the component to the FPGA interface in step 754
+and sets up an available hardware engine to execute the
+component in step 756. In step 758, hardware compiler 478
+sends notice of completion to dispatcher 458 via path 480 in
+FIG. 4B.
+
+10
+
+40
+
+6
+
+FIG. 8 depicts a flow chart 800 of a hardware engine in
+runtime system 452 of FIG. 4B according to an embodiment.
+Upon transfer of a component to one of the hardware
+engines 486, 488, 490 in step 802, the hardware engine
+begins simulation of the component in step 804. If, in step
+806, the hardware engine receives a stop notice from hard-
+ware compiler 458 via path 484, then the hardware engine
+ends execution of the component in step 810. Otherwise, it
+continues executing the component in step 808.
+
+FIG. 9 depicts a flow chart 900 of one of the software
+engines 466, 468, 470 in runtime system 452 of FIG. 4B
+according to an embodiment. In step 902, when the software
+engine receives a component from dispatcher 458 or a stop
+notice from dispatcher 458 via path 486, it stops simulation
+of any current component it is simulating in step 904 If a
+new component was received, the software engine starts
+simulation of the just received component in step 906. While
+continuing simulation in step 912, it receives massages from
+communication memory in step 908 and sends messages to
+communications memory in step 920. This continues until
+dispatcher 458 sends a new component in step 902 for
+simulation.
+
+FIG. 10 depicts a time line in one embodiment for the
+activities of generator 456, dispatcher 458, hardware com-
+piler 478, one of the software engines 466, 468, 470, one of
+the hardware engines 486, 488, 490 and engine monitors 462
+of FIG. 4B. At time tl, generator 456 generates components
+of a design or modified design in accordance with the steps
+of FIGS. 5A, 5B. At time t2, generator 456 stores the design
+or modified design in storage. At time 3, dispatcher 458
+receives the modified design and at time t4 sends a modified
+component to the hardware compiler 478, to one of the
+software engines 466, 468, 470 and a notice to stop one of
+the hardware engines 486, 488, 490 currently simulating the
+component in accordance with the steps of FIG. 6A. A time
+t5, during the simulation of the component, one of the
+software engines 466, 468, 470 sends communication mes-
+sages to one of the engine monitors 462 to communicate
+with other components of the design. At time t6, hardware
+compiler 478 indicates that the compilation of the compo-
+nent is completed. At time t7, hardware compiler 478 sends
+the bitstream for the component to FPGA interface 418 so
+that it can be downloaded into one or more FPGAs. At time
+t8, FPGA interface 418 sends messages to one of the
+monitoring engines 462 so that one or more of the FPGAs
+can communicate with other components of the design. At
+time t9, hardware compiler 478 notifies dispatcher 458 that
+the compilation of the component is complete. At time t10,
+dispatcher 458 sends the component to one of the available
+hardware engines 466, 468, 470 and, at time 111, stops
+simulation of the component in the software engine. At time
+12, one of the hardware engines 486, 488, 490 running the
+component sends messages to one of the engine monitors
+462 to communicate with the other components of the
+design. At time t13, dispatcher 458 notifies the user of a
+stable set of components and a request to fuse the set of
+components into a single component and, at time t14, sends
+the modified design to storage 414. The process then repeats
+until the entire design is fused into a single component.
+
+Several advantages arise from the above described sys-
+tem. First, because components of the design can reside in
+either hardware engines or software engines, the design can
+be moved to a different set of hardware and software engines
+residing on a runtime of a different computer system.
+Second, because the hardware compiler can be configured to
+generate bit streams for any target FPGA, not all of the
+FPGAs need to be of the same type. Mixing of different

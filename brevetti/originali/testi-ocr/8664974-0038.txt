@@ -1,0 +1,177 @@
+US 8,664,974 B2
+
+15
+
+Three issues need to be considered in performing this com-
+putation and determination. The first issue is whether the
+computed cost expresses a delta cost associated with a poten-
+tial move, or whether the computed cost expresses the overall
+cost of the design (e.g., the overall cost of the placement in
+some embodiments, or the placement and routing in other
+embodiments). In other words, the computed cost expresses
+different costs in different embodiments of the invention.
+
+In some embodiments, the computed cost is a delta cost
+associated with the potential move. In some of these embodi-
+ments, this delta cost can be a positive or negative cost, where,
+in some embodiments, a negative cost implies an improve-
+ment in the design (e.g., in a temporal or physical placement
+and/or routing in the design), while a positive cost implies
+deterioration in the design.
+
+In other embodiments, the computed cost is the overall cost
+of the design when the selected circuit is placed at the newly
+identified operational circuit site, which, as mentioned above,
+might entail the movement of another circuit to the selected
+circuit’s current operational site. In yet other embodiments,
+the computed cost expresses a combination of a delta cost and
+an overall cost.
+
+The second issue is whether the computed cost expressly
+accounts for a physical-location reassignment, a sub-cycle
+reassignment, or both. A physical-location reassignment is a
+reassignment to a new operational circuit site that is at a
+different physical circuit site than the current operational
+circuit site of the circuit. Some embodiments compute a cost
+for a new potential physical location for the selected circuit
+based on traditional metrics that account for the change in the
+expected wire length and/or congestion that might result ifthe
+selected circuit is moved to the identified operational circuit
+site (1.e., the site identified at 2015). When this move entails
+swapping the physical location of the selected circuit with the
+physical location of another circuit, the cost of the physical-
+location reassignment accounts for the movement of the other
+circuit as well (e.g., accounts for the change in the expected
+wire length and/or congestion due to the movement of the
+other circuit).
+
+Asub-cycle reassignment is a reassignment of the selected
+circuit to a new sub-cycle (i.e., from one operational circuit
+site that is in one sub-cycle to another operational circuit site
+that is in another sub-cycle). Some embodiments compute a
+cost for a new sub-cycle assignment based on a metric that
+accounts for change in the congestion (e.g., forthe increase or
+decrease in the congestion of all the paths or of one or more
+paths that include the selected circuit) in the current and
+potentially future sub-cycle of the selected circuit. When the
+move entails swapping the sub-cycle assignment of the
+selected circuit with the sub-cycle assignment of another
+circuit, the cost of the sub-cycle reassignment accounts for
+the movement of the other circuit as well (e.g., accounts for
+the change in the expected sub-cycle congestion due to the
+movement of the other circuit).
+
+Some embodiments do not expressly account for potential
+sub-cycle reassignments, and instead only expressly account
+for potential reassignments in physical location. For instance,
+when costing a move of the selected circuit between two
+operational circuit sites that occupy the same physical circuit
+site in two different sub-cycles, some embodiments do not
+expressly assign a cost for the change, so long as the move
+does not create a timing violation.
+
+However, even some of these embodiments implicitly
+account for potential sub-cycle reassignments. For instance,
+some embodiments do not allow the selected circuit to be
+moved to a new sub-cycle when such a move would cause a
+timing violation in one or more sub-cycles. One example ofa
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+16
+
+timing violation would occur when the assignment of the
+selected circuit to the new sub-cycle would cause the selected
+circuit’s path to exceed the available time period for operation
+in the new sub-cycle. For instance, assume that the identified
+move reassigns the fourth circuit 2205 in the first path 2200 in
+FIG. 22 from the second sub-cycle to the third sub-cycle, as
+illustrated in parts (a) and (b) of FIG. 24. Such a move might
+result in a timing violation as the operation of the fourth, fifth,
+and sixth circuits 2205-2215 of the path 2200 might exceed
+the allotted time period for the third sub-cycle (e.g., the signal
+transit through the fourth, fifth, and sixth circuits might take
+longer than the X number of picoseconds that represents the
+time period for the third sub-cycle).
+
+On the other hand, whenever feasible, some embodiments
+allow a move to a new sub-cycle even when such a move
+causes a path (e.g., a path containing the selected circuit or
+containing a circuit that swapped with the selected circuit) to
+exceed the duration of one or more sub-cycles. In some
+embodiments, the process 2000 allow such moves if the tim-
+ing violations can be rectified through “retiming,” or can be
+ameliorated through “operational time extension.”
+
+Incertain situations, retiming can rectify a timing violation
+that occurs when a move causes a path to exceed its duration
+in one or more sub-cycles. For instance, in some embodi-
+ments, retiming assigns one or more circuits from a congested
+sub-cycle to another sub-cycle to reduce the path’s duration in
+the congested sub-cycle. Part (c) of FIG. 24 illustrates an
+example of such a retiming. Specifically, this part illustrates
+the reassignment of the circuit 2215 from the third to the
+fourth sub-cycle. This retiming reduces the duration of the
+path 2200 in the third sub-cycle below its assigned sub-cycle
+duration, and thereby alleviates the over congestion in this
+path during the third sub-cycle that resulted from the move of
+the circuit 2205 to the third sub-cycle. As shown in part (c)
+FIG. 24, the retiming requires the state element 2405 to be
+placed before the circuit 2215 instead of being placed after
+this circuit.
+
+It might not always be possible to rectify a timing violation
+through retiming. In certain situations, the process 2000 can
+address a timing violation in a sub-cycle through operational
+time extension, i.e., by allowing the operations of one or more
+of the circuits to spill over to the previous or subsequent
+sub-cycles. Such time-extension moves might not always be
+possible, but whenever such moves are possible, they are
+penalized in some embodiments in order to bias the optimizer
+not to make too many of such moves. Accordingly, instead of
+prohibiting sub-cycle reassignments that result in the opera-
+ions of the circuits in a path to exceed the duration(s) of one
+or more sub-cycles, some embodiments allow the optimiza-
+tion process 2000 to consider such reassignments whenever
+possible but require the process to assess a penalty cost for
+making such a reassignment. Operational time extension will
+be further described below in Section V.
+
+It should be noted that timing violations might occur even
+when the identified move is within the same sub-cycle (i.e.,
+even when the identified move is between two operational
+circuit sites in the same sub-cycle). For instance, a physical
+location reassignment of the selected circuit might result in
+the operations of the circuits in a path to exceed the dura-
+tion(s) of one or more sub-cycles. Again, some embodiments
+prohibit such timing violations, while other embodiments
+allow such timing violations so long as they can be rectified
+through retiming or operational time extension, which is
+penalized as mentioned above.
+
+The third issue to consider in performing the computation
+and determination operations at 2020 is how the determina-
+tion is made once the cost is computed. How this determina-
+

@@ -1,0 +1,151 @@
+US 7,257,802 B2
+
+7
+
+the behavioral clock. Each simulation time state controlling
+a group of statements (such as #, @, or wait) represents a
+state in the FSM and is referred to as a time advancing state.
+When delta cycles (i.e., cycles that do not advance the
+simulation time) need to be executed (for zero delay loops
+or event chains, or for non-blocking assignments maturing
+etc.) the corresponding FSM enters in a simulation time
+stopping state.
+
+When an FSM is in a time advancing state, the FSM
+contributes a non-zero delay value to the GTAN. During the
+simulation cycles, if more than one FSM in the system is in
+a time advancing state, then the GITAN calculates the
+minimum delay from all the contributing concurrent proce-
+dural blocks and advances the simulation time by the
+minimum delay value. When an FSM is in a time stopping
+state, that FSM contributes zero delay value to the GTAN,
+thus stopping the time advance across the system. When a
+zero delay loop is encountered, additional behavioral clock
+cycles are consumed by the GTAN without any advance-
+ment of the simulation time.
+
+A design may typically have few zero delay blocks, few
+finite delay blocks and few unknown delay blocks (such as
+a block that is waiting for some event to occur). All zero
+delay blocks may be executed in delta time without spending
+any simulation time. This means that simulation time may be
+stopped while zero delay blocks are executed. A time
+advance enable signal may be used to control the start/stop
+of simulation time. This time advance enable signal may be
+an input to all of the blocks that are waiting for completion
+of some finite time. The time advance enable signal would
+be true in any of the following conditions:
+
+If execution is waiting for maturity of some finite delay
+(delay construct);
+
+If execution is waiting for some event on a signal (@
+
+construct);
+
+If execution is waiting on a signal that is zero (wait
+
+construct); or
+
+If execution is at the end of an initial block.
+
+All of the blocks that are waiting for the completion of
+some finite delay (delay primitive) will spend simulation
+time only if both the conditions mentioned below are true:
+
+Local execution control is given to the finite delay state-
+
+ment in question; and
+
+The time advance enable signal is set to indicate that no
+
+zero delay block is getting executed anywhere.
+
+Thus, the time advance enable signal is a global input
+running across the hierarchies whose job is to synchronize
+the various procedural blocks.
+
+FIG. 5 shows how an illustrative GIAN 500 controls the
+execution of the FSMs of the concurrent blocks with respect
+to the simulation time. In this example, FSMs 502, 503, 504
+of concurrent procedural blocks, as well as a GTAN time
+advance algorithm FSM 501, are timed using, and respon-
+sive to, a behavioral clock 505. The FSMs 502, 503, 504
+inform the time advance algorithm FSM 501 about their
+respective delay states via communication paths 506,
+thereby contributing to the time queue maintained by the
+GTAN 500. The GTAN 500, and in particular the time
+advance algorithm FSM 501, calculates the global minimum
+delay of the network and advances the simulation time by
+
+15
+
+35
+
+45
+
+8
+that value. The time advance algorithm FSM 501 then
+communicates the determined global minimum delay to all
+the concurrent blocks via communication paths 507. This
+would cause those states with no more than the minimum
+time remaining for their maturity to transition to their next
+respective states.
+
+A simulation cycle may be expected to include a time
+advance cycle followed by zero or more zero-delay cycles.
+These zero-delay cycles may be blocking, non-blocking or
+internal cycles. The GTAN 500 may create a blocking cycle
+when wait/event-control statements mature as a result of
+signal value changes. When no more blocking cycles are
+required, the GTAN 500 may create a non-blocking cycle.
+Whether or not a non-blocking cycle is created would
+depend on whether there were any non-blocking assign-
+ments during the blocking activity. An internal cycle may be
+created when a concurrent procedural block requires a
+special state, e.g., a breaking state for a zero-delay data
+dependent loop. During internal cycles, wait/event-control
+state transitions may be suspended. FIG. 6 shows a timing
+diagram for an illustrative simulation cycle.
+
+As previously mentioned, behavioral testbenches may be
+converted into RTL, which then may be mapped to a
+reconfigurable hardware platform using standard RTL syn-
+thesis and optimization techniques. Described below are
+examples of transformations from behavioral level to the
+RTL level of abstraction that may be implemented.
+
+EXAMPLE
+
+The following is an illustrative description of how a
+simple DUT-testbench pair might be created in accordance
+with various aspects of the present invention, and how a
+behavioral model may be transformed into a format suitable
+for being implemented on a reconfigurable hardware plat-
+form. In this example, the design being modeled is a simple
+switching system that is often used to control lights from the
+bottom and top of a staircase in a home. In particular, such
+a design has two switches that control the same light. If
+either of the switches is operated—that is, if the state of
+either switch changes—then the light also changes state.
+Thus, there are two inputs in this design, which are called
+herein switch] and switch2. There is also one output, which
+will be called herein bulb_on. A Boolean logic expression
+that captures this design would be:
+
+bulb_on=(switch1 is on AND switch2 is off) OR
+(switchl is off AND switch?2 is on).
+
+This logical expression is shown in terms of logic gates in
+FIG. 13, which shows two AND gates 1301, 1302 coupled
+to an OR gate 1303. The AND gates 1301, 1302 each receive
+the switch] and switch2 inputs and output their results to the
+OR gate 1303. If either of the outputs of the AND gates
+1301, 1302 is true, then the output of the OR gate 1303 is
+also true, meaning that bulb_on would be true (which means
+that the light would be in an on state).
+
+The testbench in this example would be designed to
+generate all possible combinations of the two inputs,
+switch] and switch2, and for each combination the output
+bulb_on would be checked to ensure that bulb_on is in the

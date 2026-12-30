@@ -1,0 +1,165 @@
+US 2008/0306721 Al
+
+[0015] FIG. 5(a) is a schematic view showing a verification
+process in the verification using the apparatus showing in
+FIG. 1 or FIG. 2;
+
+[0016] FIG. 5(4) is a schematic view showing another veri-
+fication process in the verification using the apparatus show-
+ing in FIG. 1 or FIG. 2;
+
+[0017] FIG. 6(a) is a schematic view showing a verification
+process in which the post-1*’ simulations as the back-stage
+simulation are executed in parallel, using the verification
+apparatus in FIG. 2;
+
+[0018] FIG. 6(4) is a schematic view showing another veri-
+fication process, in which the post-1° simulations as the back-
+stage simulation are executed in parallel, using the verifica-
+tion apparatus in FIG. 2;
+
+[0019] FIG. 6(c) is a schematic view showing another veri-
+fication process, in which the post-1* simulations as the back-
+stage simulation are executed in parallel, using the verifica-
+tion apparatus in FIG. 2;
+
+[0020] FIG. 6(d) is a schematic view showing another veri-
+fication process, in which the post-1° simulations as the back-
+stage simulation are executed in parallel, using the verifica-
+tion apparatus in FIG. 2;
+
+[0021] FIG. 7 is another example of the schematic view of
+the design verification apparatus in accordance with the
+present invention;
+
+[0022] FIG. 8 is an example of the schematic view of the
+design verification apparatus in accordance with the present
+invention which consists of verification software of the
+present invention, at least one computer having at least one
+simulator, and at least one hardware-assisted verification plat-
+form;
+[0023] FIG. 9 is an example of the schematic view of the
+design verification apparatus in, accordance with the present
+invention which consists of verification software of the
+present invention, at least two computers having at least two
+simulators, at least one hardware-assisted verification plat-
+form, and a computer network which connects among them;
+
+[0024] FIG. 10 is an another example of the schematic view
+of the design verification apparatus in accordance with the
+present invention which consists of verification software of
+the present invention, at least one computer having at least
+one simulator, and at least one hardware-assisted verification
+platform;
+[0025] FIG. 11 is an example of the schematic view show-
+ing the reuse of the previous verification results in the veriti-
+cation using the apparatus in FIG. 8;
+
+[0026] FIG. 12 is an example of the schematic view show-
+ing the reuse of the previous simulation results in the verifi-
+cation using the apparatus in FIG. 1;
+
+[0027] FIG. 13 is an example of the schematic view show-
+ing the fast execution of verification process by re-using the
+verification results of any design objects unaltered on an
+arbitrary verification platform after some design objects are
+modified;
+
+[0028] FIG. 14 is an example of the schematic view show-
+ing the fast execution of verification process by re-using the
+verification results of any design objects unaltered on an
+arbitrary hardware-assisted verification platform after some
+design objects are moditied;
+
+[0029] FIG. 15 is an example of the schematic view show-
+ing the fast execution of simulation process by re-using the
+
+Dec. 11, 2008
+
+simulation results of any design objects unaltered on a simu-
+lator after some design objects are modified;
+
+EXPLANATION OF SYMBOLS IN FIGURES
+
+[0030] 12: Test bench design object
+
+[0031] 14: DUV design object
+
+[0032] 15: Input information for replay
+
+[0033] 16: Design block design object
+
+[0034] 20: Design object modified
+
+[0035] 22: Partial dynamic information collected before the
+
+design change
+
+[0036] 27: Hardware-assisted verification platform
+
+[0037] 28: A system software component in a prototyping
+system
+
+[0038] 29: A system software component in a simulation
+
+accelerator
+
+[0039] 30: A system software component in a hardware
+emulator
+[0040] 31: Thesoftware module in the verification software
+
+which instruments either the additional code or the addi-
+tional circuit to either a design code or a synthesized net-
+list in an automatic way
+
+[0041] 32: Verification software
+
+[0042] 34: Simulator
+
+[0043] 35: Computer
+
+[0044] 36: A hardware component in a hardware emulator
+platform
+
+[0045] 37: A hardware component in a simulation accelera-
+
+tor platform
+
+[0046] 38: A hardware component in a prototyping system
+platform
+
+[0047] 42: Model checker or property checker
+
+[0048] 44: The software module in the verification software
+which is in charge of transferring files or data among more
+than one computers during the verification, executing the
+1°, verification run, preparing the post-1* verification runs,
+and executing the post-1” verification runs.
+
+DETAILED DESCRIPTION OF THE PREFERRED
+EMBODIMENT
+
+[0049] To achieve the above mentioned objectives, the
+design verification apparatus of the present invention pro-
+vides a verification software, one or more computer installed
+one or more verification platform (simulators, for example).
+The verification software is executed in a computer, and if
+there are more than one computer ina said design verification
+apparatus, those computers can transfer the files among them
+as they are connected in a computer network. Said one or
+more verification platform could be simulators, simulation
+accelerators, formal verification tools such as model checkers
+or property checkers, hardware emulators, or prototyping
+systems, but from now on they are meant simulator otherwise
+specifically mentioned.
+
+[0050] If said one or more verification platform is(are)
+simulator(s), then they could be event-driven simulators,
+event-driven simulators and cycle-based simulators, cycle-
+based simulators, cycle-based simulators and transaction-
+based simulators, or event-driven simulators and cycle-based
+simulators and transaction-based simulators. The verification
+apparatus and verification method proposed in the present
+invention can be used both the gate-level verification using
+synthesized net-lists, the and timing verification using timing
+information back-annotated from the placement and routing

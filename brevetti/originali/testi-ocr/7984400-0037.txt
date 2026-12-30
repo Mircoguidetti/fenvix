@@ -1,0 +1,157 @@
+US 7,984,400 B2
+
+25
+
+out of multiplexer 634 have a frequency of transitions
+between data cells that is twice that of the signals output from
+registers 624 and FIFO 628. Demultiplexer 642 passes sig-
+nals (Tlout, T2out, ete.) from logic 638 to registers 644
+during, for example, odd clock cycles and passes signals
+(nvalid, DT1out, DT2out, etc.) from logic 638 to registers
+648 during even clock cycles. Generally, registers 644 and
+648 cannot be clocked at the same time, and thus one needs to
+be clocked off negative edge of the clock. As can be seen in
+FIG. 29, the signals coming out of demultiplexer 642 have a
+cell length that is twice that of signals in coming into demul-
+tiplexer 642. The output of registers 644 can be provided for
+various purposes depending on the implementation. In
+response to a trigger signal, FIFO 628 and registers 648
+freeze. The contents of registers 648 can be used as initial
+condition signals Tdos1 and the contents of FIFO 628 can be
+used as input signals Tdos2 for a simulator through, for
+example, a JTAG interface. Depending on the implementa-
+tion, it may take only one clock period for data to pass from
+multiplexer 634 through logic 638 to a demultiplexer 642. In
+other embodiments, it may take more than one clock period.
+In some embodiments, there may be a one or two cycle delay
+before the trigger signal is applied to registers 648. That delay
+can be considered in deciding which signals are the initial
+condition signals.
+
+The details of FIGS. 28 and 29 are not required for all
+embodiments. For example, in some embodiments, logic 638,
+which typically does contain any registers or state informa-
+tion, is able to handle data rates equivalent to a 2x clock. In
+some embodiments, multiplexer 634 and/or demultiplexer
+642 also are clocked by the 2x clock. Depending on the
+implementation, other components may also receive the
+higher frequency clock. Double or quad data rate signaling
+may be used.
+
+FIG. 30 provides a timing diagram for one of the various
+implementations of FIG. 28 in which a 2x clock 1 signal is
+used for clocking. In FIG. 30, the T1/, T2/ etc. and invalid,
+DT1i, DT2i, ete. signal cells have a length equal to the clock
+1 period. Multiplexer 634 provides signals T1i, invalid, T2i,
+invalid, T3i, DT1, T4?, DT2i, etc. wherein the cells have a
+length equal to the one period of 2x clock 1. The T1 out,
+T2out, etc. and invalid, invalid, DT lout, DT2out signals have
+cells with a length equal to the period of clock 1. In some
+embodiments, the signals of FIGS. 29 and 30 do not techni-
+cally include cells, but the figures still schematically illustrate
+time between possible transitions
+
+FIG. 31 illustrates both time division multiplexer circuitry
+650 clocked by clock 1 and second time division multiplexer
+circuitry 652 clocked by a clock 2. Clocks 1 and 2 may be
+asynchronous and have different frequencies. Alternatively,
+clocks 1 and 2 may be identical or have different frequencies
+where one is an integer multiple of the other. Circuitry 650 is
+the same as circuitry 620 in FIG. 28 but registers 630 are
+added which respond to the falling edge. Registers 630 are
+optional and just illustrate yet another alternative. Circuitry
+652 includes registers 654, FIFO 658 that receive input sig-
+nals 2 (data in), and (in some embodiments) registers 660.
+Multiplexer 664 multiplex signals from registers 654 and
+from registers 660 and provides them to logic 668. Demulti-
+plexer 672 receives output signals from logic 668 and demul-
+tiplexes them to provide signals to registers 674 and 678.
+When a trigger signal is asserted in response to a trigger
+condition, FIFO 658 and registers 678 are frozen and provide
+input data and initial conditions for a simulator program. As
+noted in connection with FIG. 28, different components of
+time division multiplexer circuitry 620 may be clocked by
+
+35
+
+w
+2
+
+fon
+3
+
+26
+
+clocks with different frequencies. Likewise, time division
+multiplexer circuitry 650 and 652 may be clocked by clocks
+with different frequencies.
+
+FIG. 32 illustrates another embodiment of time division
+multiplexer circuitry. A flip-flop register 714, logic 720, and
+register 730 are part of design circuitry. The additional cir-
+cuitry of FIG. 32 is provided to gather initial condition and
+input signals associated with a trigger condition. In some
+embodiments, the additional circuitry of FIG. 32 (and the
+other figures) is automatically designed by a program(s). In
+different implementations, there is different circuit designer
+involvement in this process.
+
+FIG. 33 is a timing diagram for the circuitry of FIG. 32.
+Referring to FIGS. 32 and 33, input signals (data in) T1, T2,
+T3, T4, etc. are received by a multiplexer 710 and by a FIFO
+704 which provides delayed data in signals TD1, TD2, TD3,
+TD4 etc. to multiplexer 710. FIFO 704 has a width to receive
+multiple parallel data in signals. Flip-flops registers 712 and
+714 are clocked by a 2x clock signal. A 1x clock signal is
+derived by divide by 2 circuit 706. (Alternatively, the 2x clock
+could be generated by multiplying the 1x clock by 2.) The 1x
+clock signal clocks FIFO 704, multiplexer 710, and demulti-
+plexer 724. In a preferred embodiment, logic Logic 720 may
+be clocked by the 2x clock, but in other embodiments it is
+clocked by the 1x clock. Registers 730 and 732 may be
+clocked by the 1x clock (or in other implementations the 2x
+clock). As an example, in every odd cycle, the data is multi-
+plexed in, while every even cycle, the delayed data is multi-
+plexed in. The output of multiplexer 710 (T1, TD1, T2, TD2,
+T3, TD3) is provided to registers 712 (Q1) to delay the output
+by one period of the 2x clock and provide it to register 714
+which likewise delays it by another period of the 2x clock. At
+any one time, the pipelined registers 712 and 714 contain data
+from both data in and delayed data in inputs to multiplexer
+710.
+
+Logic 720 may provide an output (T1d¢, TD1d, 124, TD2d,
+etc.) of the same frequency, but further delayed. Demulti-
+plexer 724 may provide the data out signal (T1d, T2d, T3d,
+etc.), and the delay data out signal (TD1d, TD2d, TD34¢, etc.)
+at half the frequency, which are provided to registers 730 and
+registers 732, respectively. The circuitry of FIG. 32 is allowed
+to run until a trigger condition is detected. At that time, FIFO
+704 and registers 732 are frozen and provide the input signals
+and initial conditions for the simulation/debug. The time divi-
+sion multiplexer circuitry of FIG. 32 may be modified in
+various ways.
+
+With time division multiplexing, the same design logic (for
+example, logic 638 or logic 720) may be used for determining
+the next state for both the real time registers and the delayed
+registers. Twice as much data is processed through the com-
+mon elements within a design using the TDM approach ver-
+sus the original design. If propagation delays through the
+common elements are significant, the clock speeds may be
+reduced to make sure the circuit functions properly. The TDM
+solutions may be used in connection with the features men-
+tioned in section III.
+
+VI. Additional Information and Embodiments
+
+The inventions are not restricted to any particular type of
+signaling. The input and clock signals can be single ended or
+differential. The clocks may include “eyes.” The clocking can
+be single data rate, double data rate, quad data rate, ete. In
+double data rate, a rising or falling edge of a single clock
+signal may be used, or two out of phase clocks may be used.
+The signals may be packetized or non-packetized. The clock
+signal(s) may originate internally or externally to the chip. It
+may always be separate from the data signals or be embedded
+in the data signals and recovered there from.

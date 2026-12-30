@@ -1,0 +1,87 @@
+US 6,341,262 B1
+
+13
+
+acquiring any dependency on the new incarnation. This
+blocking is a great improvement over the original blocking
+if the number of LPs (and hence acknowledgments) is large
+but the message activity is not too high.
+
+Asecond alternative embodiment of the present invention
+addresses the other aspect of reducing the size of the
+simulation vectors (SVs). Global Virtual Time (GVT) is the
+virtual time at a given point in simulation such that no LP
+will ever roll back to a time earlier than GVT. It is the
+minimum of the virtual times of all LPs and all the messages
+in transit at the given instant. Algorithms to compute GVT
+are known in the art. To reduce the size of simulation
+vectors, any entry that has a timestamp less than the GVT
+can be set to NULL, and NULL entries need not be trans-
+mitted with the message. This does not affect the correctness
+of simulation because: (1) the virtual time of any message
+must be greater than or equal to the GVT, and so timestamps
+less than the GVT are never useful for detecting stragglers;
+and (2) the virtual time contained in any rollback announce-
+ment must be greater than or equal to the GVT, and so
+timestamps less than the GVT are never useful for detecting
+orphans. Since most of the SV entries are initialized to -1
+which must be less than GVT, this optimization allows a
+simulation to start with very small vectors, and is particu-
+larly effective if there is high locality in message activities.
+
+Another approach in this second embodiment of the
+present invention to reduce the size of the SV is to divide the
+LPs into clusters. A few of the possible designs are
+described. If the interaction inside a cluster is optimistic,
+while inter-cluster messages are sent conservatively, inde-
+pendent SV’s can be used inside each cluster, involving only
+the LPs in the cluster. If intra-cluster execution is sequential,
+
+10
+
+15
+
+20
+
+25
+
+30
+
+14
+
+while inter-cluster execution is optimistic, SV’s can be used
+for inter-cluster messages with one entry per cluster.
+Similarly, one can use a scheme where inter-cluster and
+intra-cluster executions are both optimistic but employ dif-
+ferent simulation vectors. This can be further generalized to
+a hierarchy of clusters and simulation vectors. In general,
+however, inter-cluster simulation vectors introduce false
+dependencies which may result in unnecessary roll backs. It
+is therefore a trade-off between the size of the simulation
+vectors and unnecessary roll backs.
+
+What is claimed is:
+
+1. A method for performing event driven simulation
+comprising:
+
+exchanging messages between logical processes to
+advance a simulation state;
+
+maintaining a log at each said logical process, the log
+including past rollback information on each logical
+process; and
+
+appending rollback information from the log to each of
+the messages.
+
+2. The method of claim 1 further comprising identifying
+a message as a straggler message by comparing a timestamp
+appended to an incoming message and a virtual time of a
+receiving logical process.
+
+3. The method of claim 1 further comprising identifying
+a message as an orphan message by comparing an incarna-
+tion number attached to a rollback message and an incar-
+nation oumber of a logical process sending the orphan
+message.

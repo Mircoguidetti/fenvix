@@ -1,0 +1,135 @@
+US 2013/0179142 Al
+
+[0204] When a roll-forward is necessary, a current local
+simulation is run using an expected input and an expected
+output. The roll-forward is needed in the current local simu-
+lation when there is a mismatch between an actual output and
+an expected output in another local simulation at a simulation
+time t_d and the simulation time t_dcomes later than a current
+simulation time t_c of the current local simulation. Therefore,
+the current local simulation needs to be executed to the simu-
+lation time t_d. However, when there is a mismatch between
+an actual output and an expected output in the current local
+simulation at a simulation time t_b between the simulation
+times t_c and t_d, the current local simulation needs to stop
+temporally at the simulation time t_b and inform other local
+simulations of a new rollback time t_b, and the possibility of
+a rollback. Therefore, the roll-forward is no different than a
+run using an expected input/output. Thus, it is not necessary
+to be specially treated for the current local simulation. The
+rollback is performed when a rollback is necessary, and con-
+ventional distributed parallel simulation is run with an actual
+input and output. The run with an actual input and output can
+include a mode in which transfer of data, i.e., inputs from
+other local simulations or output to other local simulations,
+among local simulations is actually performed in distributed
+parallel simulation and either optimistic or pessimistic syn-
+chronization is performed for the transfer. A data transfer
+interval and a synchronization interval may include a smallest
+simulation precision unit, a minimum simulation time, a
+cycle, a transaction, or the like. Accordingly, both conven-
+tional conservative distributed parallel simulation and con-
+ventional optimistic distributed parallel simulation can be run
+with the actual input and output. The above-described method
+needs to support a rollback used in conventional optimistic
+distributed parallel simulation.
+
+[0205] Variables of a local design object can be reset to
+include design state information without repeating simula-
+tion compiling at each rollback by reading the design state
+information from a file using acc_set_value() in VPI/PLI at a
+specific simulation time or in a specific simulation period,
+setting the variables to the design state information, and
+dynamically changing the file before each rollback so that the
+content of the file including the design state information has
+variables of the local design object at the specific simulation
+time corresponding to a simulation restart time or in the
+specific simulation period corresponding to a simulation
+restart period.
+
+[0206] Consequently, in a distributed parallel simulation
+environment, local design objects are independently simu-
+lated by respective local simulators using an expected input,
+which is obtained from an s-DCP according to an extra code
+added for DPE of the inventive concept, to obtain an actual
+output of each local design object. The actual output is com-
+pared with an expected output obtained from the s-DCP.
+When the actual output is the same as the expected output,
+communication and synchronization among the local simu-
+lators can be omitted completely or as much as possible and
+each local simulation is run forward. Such operation is
+referred to as a run-with-expected input/output mode. As a
+result, simulation speed can be dramatically increased.
+
+[0207] Only when the actual output is different from the
+expected output obtained from the s-DCP, referring to a
+“point of mismatch between expected output and actual out-
+put”, is communication and synchronization among the local
+simulators performed in a distributed parallel simulation.
+
+Jul. 11, 2013
+
+[0208] Even after the simulation switches to a run-with-
+actual input/output mode in which the communication and
+synchronization among the local simulators is performed.
+This switching time is referred to as an “application point o
+run-with-actual input/output mode”. The application point o
+run-with-actual input/output mode may be a time t_lock,
+which is the earliest point of mismatch between expected
+output and actual output among those of local simulations in
+a distributed parallel simulation or a time t_advance_lock
+earlier than the time t_lock. However, for the optimization o
+simulation performance, the application point of run-with-
+actual input/output mode needs to be as close to the time
+t_lock as much as possible. Therefore, when a mismatch
+between expected output and actual output occurs in each
+local simulation using the run-with-expected input/output
+mode, the run-with-expected input/output mode is stopped
+and a point of mismatch between the expected output and an
+actual output is broadcast to other local simulations. To roll
+back to the time t_lock or t_advance_lock, each local simu-
+lation need to save its simulation state (The simulation state is
+a run-time image of a simulation process at a specific simu-
+lation time, which is saved as a checkpoint. Most of commer-
+cial simulators have such checkpoint feature, e.g., save/restart
+feature in VCS from Synopsys, NC-Verilog from, Cadence
+Design Systems, or ModelSim from Mentor, or the state
+information of at least one local design object in the local
+simulation periodically at the time t_lock or t_advance_lock
+or non-periodically when predetermined conditions are met,
+actual inputs produced, for example, from one or more other
+local simulations in the run-with-actual input/output mode
+under the distributed parallel simulation environment, during
+the simulation are continuously compared with expected
+inputs obtained from the s-DCP or the actual outputs pro-
+duced during the simulation are continuously compared with
+expected outputs obtained from the s-DCP. For the efficiency
+of comparison, an expected value, i.e., an expected output or
+an expected input, may be compared with an actual value, i.e.,
+an actual output or an actual input, at an aligned abstraction
+level. A module can align an abstraction level of the expected
+value with that of the actual value is referred to as an adaptor
+ora transactor. For instance, when an expected value is com-
+pared with an actual value in a distributed parallel simulation
+at an RTL, the abstraction level of the actual value may be
+raised to a ca-transaction level the same as the level of the
+expected value, or both the RTL of the expected value and the
+ca-transaction level of the actual value may be raised to a
+timed-transaction level. When a certain number, which may
+be set as an input before the simulation and may be adaptively
+changed as well during the simulation, of matches occurs
+during the comparison, from this point, referred to as a “can-
+cellation point of run-with-actual input/output mode”, the
+local simulators can be released from the run-with-actual
+input/output mode so that communication overhead and syn-
+chronization overhead is again eliminated. In this case, each
+local simulation in the distributed parallel simulation can be
+independently run without communication and synchroniza-
+tion with other local simulations, so that the local simulation
+is performed very quickly. As compared to the run-with-
+actual input/output mode, an independent run ofa local simu-
+lation without communication and synchronization with
+other local simulations is referred to as the run-with-expected
+input/output mode in the inventive concept. When distributed
+parallel simulation is executed alternatively in the run-with-
+

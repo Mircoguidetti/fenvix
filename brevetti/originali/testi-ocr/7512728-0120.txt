@@ -1,0 +1,158 @@
+US 7,512,728 B2
+
+33
+
+and 977 is controlled by a common clock source. At any given
+instant in time, only one of the enable inputs 981 or 982 is a
+logic “1.” The other is at logic “0.” Thus, after each clock
+edge, the logic “1” shifts between enable input 981 and output
+982. This in turn “selects” either the signal on wire 979 or
+wire 980. Thus, the data on wire 978 from circuit 960 is
+appropriately coupled to circuit 973 via either wire 985 or
+wire 986.
+
+‘The address pointer in accordance with one embodiment of
+the present invention, as discussed briefly with respect to FIG.
+4, will now be discussed in greater detail with respect to FIG.
+10. To reiterate, several address pointers are located in each
+FPGA chip in the hardware model. Generally, the primary
+purpose for implementing the address pointers is to enable the
+system to deliver data between the software model 315 and
+the specific FPGA chip in the hardware model 325 via the
+32-bit PCI bus 328 (refer to FIG. 10). More specifically, the
+primary purpose of the address pointer is to selectively con-
+trol the data delivery between each of the address spaces (i.e.,
+REG, S2H, H28, and CLK) in the software/hardware bound-
+ary and each FPGA chip among the banks 326a-326d of
+FPGA chips in light of the bandwidth limitations of the 32-bit
+PCI bus. Even if a 64-bit PCI bus is implemented, these
+address pointers are still needed to control the data delivery.
+Thus, if the software model has 5 address spaces (i.e., REG
+read, REG write, $2H read, H2S write, and CLK write), each
+FPGA chip has 5 address pointers corresponding to these 5
+address spaces. Each FPGA needs these 5 address pointers
+because the particular selected word in the selected address
+space being processed may reside in any one or more of the
+FPGA chips.
+
+The FPGA I/O controller 381 selects the particular address
+space (i.e., REG, S2H, H28, and CLK) corresponding to the
+software/hardware boundary by using a SPACE index. Once
+the address space is selected, the particular address pointer
+corresponding to the selected address space in each FPGA
+chip selects the particular word corresponding to the same
+word in the selected address space. The maximum sizes of the
+address spaces in the software/hardware boundary and the
+address pointers in each FPGA chip depend on the memory/
+word capacity of the selected FPGA chip. For example, one
+embodiment of the present invention uses the Altera FLEX
+10K family of FPGA chips. Accordingly, estimated maxi-
+mum sizes for each address space are: REG, 3,000 words;
+CLK, 1 word; S2H, 10 words; and H2S, 10 words. Each
+FPGA chip is capable of holding approximately 100 words.
+
+The SEmulator system also has the feature of allowing the
+user to start, stop, assert input values, and inspect values at
+any time in the SEmulation process. To provide the flexibility
+ofa simulator, the SEmulator must also make all the compo-
+nents visible to the user regardless of whether the internal
+realization of a component is in software or hardware. In
+software, combinational components are modeled and values
+are computed during the simulation process. Thus, these val-
+ues are clearly “visible” for the user to access at any time
+during the simulation process.
+
+However, combinational component values in the hard-
+ware model are not so directly “visible.” Although registers
+are readily and directly accessible (i.e., read/write) by the
+software kernel, combinational components are more diffi-
+cult to determine. In FPGAs, most combinational compo-
+nents are modeled as look-up tables in order to achieve high
+gate utilization. As a result, the look-up table mapping pro-
+vides efficient hardware modeling but loses visibility of most
+of the combinational logic signals.
+
+Despite these problems with lack of visibility of combina-
+tional components, the SEmulation system can rebuild or
+
+=
+ca
+
+w
+2
+
+65
+
+34
+
+regenerate combinational components for inspection by the
+user after the hardware acceleration mode. Ifa user’s circuit
+design has only combinational and register components, the
+values of all the combinational components can be derived
+from the register components. That is, combinational com-
+ponents are constructed from or contain registers in various
+arrangements in accordance with the specific logic function
+required by the circuit design. The SEmulator has hardware
+models of register and combinational components only, and
+as a result, the SEmulator will read all the register values from
+the hardware model and then rebuild or regenerate all the
+combinational components. Because of the overhead
+required to perform this regeneration process, combinational
+component regeneration is not performed all the time; rather,
+itis performed only upon request by the user. Indeed, one of
+the benefits of using the hardware model is to accelerate the
+simulation process. Determining combinational component
+values at every cycle (or even most cycles) further decreases
+the speed of simulation. In any event, inspection of register
+values alone should be sufficient for most simulation analy-
+ses.
+
+The process of regenerating combinational component val-
+ues from register values assumes that the SEmulation system
+was in the hardware acceleration mode or ICE mode. Other-
+wise, software simulation already provides combinational
+component values to the user. The SEmulation system main-
+tains combinational component values as well as register
+values that were resident in the software model prior to the
+onset of hardware acceleration. These values remain in the
+software model until further over-writing action by the sys-
+tem. Because the software model already has register values
+and combinational component values from the time period
+immediately before the onset of the hardware acceleration
+run, the combinational component regeneration process
+involves updating some or all of these values in the software
+model in response to updated input register values.
+
+The combinational component regeneration process is as
+follows: First, if requested by the user, the software kernel
+reads all the output values of the hardware register compo-
+nents from the FPGA chips into the REG buffer. This process
+involves a DMA transfer of register values in the FPGA chips
+via the chain of address pointers to the REG address space.
+Placing register values that were in the hardware model into
+the REG buffer, which is in the software/hardware boundary,
+allows the software model to access data for further process-
+ing.
+
+Second, the software kernel compares the register values
+before the hardware acceleration run and after the hardware
+acceleration run. If the register values before the hardware
+acceleration run are the same as the values after the hardware
+acceleration run, the values in the combinational components
+have not changed. Instead of expending time and resources to
+regenerating combinational components, these values can be
+read from the software model, which already has combina-
+tional component values stored therein from the time imme-
+diately before the hardware acceleration run. On the other
+hand, if one or more of these register values have changed,
+one or more combinational components that depend on the
+changed register values may also change values. These com-
+binational components must be regenerated through the fol-
+lowing third step.
+
+Third, for registers with different values from the before-
+acceleration and after-acceleration comparison, the software
+kernel schedules their fan-out combinational components
+into the event queue. Here, those registers that changed values
+during this acceleration run have detected an event. More than
+likely, these combinational components that depend on these

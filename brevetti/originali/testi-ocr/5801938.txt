@@ -1,0 +1,1729 @@
+USOO580193 8A
+
+United States Patent 1191
+Kalantery
+[54] DATA PROCESSING METHOD AND
+APPARATUS FOR PARALLEL DISCRETE
+EVENT SIMULATION
+
+[75] Inventor: Nasser Kalantcry, 100 Roseberry
+Gardens, London N4 1.1L, United
+
+Kingdom
+
+Date of Patent:
+
+Sep. 1, 1998
+
+FOREIGN PATENT DOCUMENTS
+0445954A2
+A20445954
+
+2/1991
+9/1991
+
+European Pat. O?‘. .
+European Pat. 01f. .
+
+Jevans Daj Optimistic Multi-Processor Ray Tracing.
+Tenth Annual Int. Phoenix Conf on Computers and Com
+
+munications published 1991, IEEE, pp. 183-189, Chung Y
+
+Oct. 3, 1995
+
+Foreign Application Priority Data
+United Kingdom
+
+9419892
+
+[51] Int. 01°
+
+G06!‘ 9/46; G06F 9/44
+
+[52] us. c1.
+
+364/131; 364/230; 395/553;
+395/676
+
+[58] Field of smut
+364/131, 578,
+364/DIG. 1, 22 230,242.94, 280, 284.3,
+284, DIG. 2; 395/182.13, 200.1, 200.5,
+
+200.6, 354, 182.07, 733, 736, 739, 553~557
+[56]
+
+[45]
+
+et a1. Time Warp for Ef?cient Parallel Logic Simula?on, Etc.
+Primary Examiner-Emanuel T. Voeltz
+Assistant Examiner-Bryan Bui
+Attorney Agent, or Fima-Cesari and McKenna, LLP
+
+[21] Appl. No.: 538,248
+
+Oct. 3, 1994 [GB]
+
+5,801,938
+
+“89” published 1989, Springer-Verlag, pp. 507-522, et a1.
+
+[73] Assignee: Nasser Kalantery, London, United
+
+[30]
+
+Patent Number:
+
+OTHER PUBLICATIONS
+New Advances in Computer Graphics. Proc. of International
+
+Kingdom
+
+[22] Filed:
+
+[11]
+
+References Cited
+
+[57]
+
+ABSTRACT
+
+Data processing apparatus comprises distributed processors
+for the parallel discrete event simulation of physical pro
+cesses by the parallel execution of virtual-time-stamped
+logical processes scheduled by the transmission of virtual
+time-stamped messages on logical channels between the
+processors. Each processor has a clock representing virtual
+
+time and orclm'ing forward processing, and a memory for
+storing a state queue, representative'of the physical state at
+di?'erent times of the system upon which the physical
+processes operate. Each processor is pro
+
+U.S. PATENT DOCUMENTS
+
+with an
+
+operating system supporting optimistic time warp manage
+
+4,901,260
+
+2/1990 Lubaehevsky
+
+364/578
+
+4,914,612
+
+4/1990 Beeceetal. .
+
+.. 364/578
+
+ment of the message scheduling and message transmission
+and of the state queue, allowing interruption of forward
+processing for local rollback to an earlier virtual time and to
+earlier states and allowing cancellation of messages upon
+recognition by the processor of a sequence error in messages
+
+.. 364/578
+
+received at that or another processor.
+
+4,636,967
+
+l/1987 Bhatt et a1. ........................ .. 364/550
+
+4,751,637
+
+6/1988
+
+4,866,605
+
+9/1989 Nakauoet al.
+
+4,942,615
+
+7/1990
+
+5,375,074
+
+12/1994
+
+5,596,742
+
+1/1997
+
+Catlin
+
+.. ....... ... ...
+
+. . a ..
+
+364/200
+
+.. 364/200
+
+. ..
+
+...... 364/578
+
+. 395/500
+
+14 Claims, 5 Drawing Sheets
+
+EEFEIEHEED
+
+P1 -P2 channel event set
+before rollback
+
+@
+individual cancellation messages
+
+Pl-PZ channel event set
+after rollback
+
+US. Patent
+
+Sep. 1, 1998
+
+ww2e.; arm
+
+701
+
+5,801,938
+
+Sheet 1 of s
+
+IN.»
+
+25 ml
+
+cozm5u3.5e
+
+@
+T»
+2:
+
+2.;:5Z.
+at m.
+
+;S
+
+@
+
+Emm3.52|.3»2;.
+
+132 :.3
+
+NE3.n25T»6.E: .h3i29m.
+Na
+as;
+
+06:.w:
+2.5
+
+3EE 52:1.“05:
+E
+
+US. Patent
+
+Sep. 1, 1998
+
+4m02.xzhuZkm0:
+
+Sheet 2 of 5
+
+E923é58?
+
+o3Ea606n; Vv2:
+
+~61
+
+w<m 2
+
+5,801,938
+
+US. Patent
+
+Sep. 1, 1998
+
+5,801,938
+
+mdI
+
+25: 6
+
+“2:.3526
+
+Sheet 3 of s
+
+“ unuoa
+mu
+
+zwmuuGS325.3265
+
+In’
+
+2 &25
+
+US. Patent
+
+S
+
+m
+5.
+
+4.0;
+
+m6:55c<:5
+
+35a2a:35%5. 5
+
+l uumu
+
+8 Hon
+.4 IIUIIN
+U
+
+Q
+
+m
+. 58 9:“.
+Sad55s
+
+v
+2
+.
+3
+"
+£
+6
+5
+8
+0@$5.025
+1,“0to3a1-.25 .
+
+118101
+ulna:
+nuunoa
+
+5,801,938
+
+4
+
+a»VEZJB
+
+US. Patent
+
+Sep. 1, 1998
+
+Sheet 5 of 5
+
+5,801,938
+
+event ordering cost
+m‘ cro secs
+
+6,5
+
+1200—
+
+“001000—
+
+Classic time warp
+event ordering cost
+
+900-
+
+‘
+
+800
+
+"°°'
+600-
+
+rec
+event ordering cost
+
+S00——
+
+hoo_
+
+200 channels
+..... --l
+
+300—~
+20°‘
+1
+
+____________ --
+
+n __________
+‘fr
+
+32 channels
+'
+@- ,
+
+00
+
+“Q”?
+
+Bchannels
+‘0
+
+2'0
+
+3‘0 120 5‘0' ‘ ' 'ibo
+
+zbo .
+
+‘
+
+1.60 sbo' ' ' ‘1600
+
+number of pending events
+
+event cancellation cost
+micro secs
+
+FIG.6
+Classic time warp
+event cancellation cost
+
+TGC
+event cancellation cost
+A
+I?
+
+10
+
+I
+
+20
+
+I
+
+I
+
+I
+
+I
+
+I
+
+30 (I0 50 B0
+
+I
+
+I
+
+l
+
+I
+
+H
+I
+
+|
+
+I
+
+I
+I
+
+'1
+
+I
+
+I
+
+100
+200
+400 S00
+1000
+number of past and future events
+
+5,801,938
+1
+
+2
+
+DATA PROCESSING ll/[ETHOD AND
+APPARATUS FOR PARALLEL DISCRETE
+EVENT SIMULATION
+
+because it is certain that there will be no violation of the
+
+proposed for conservative mechanisms, but all are limited
+
+This invention relates to data processing apparatus for
+parallel discrete event simulation, sometimes referred to as
+distributed simulation, i.e. to the execution of a single
+
+by the e?iciency of looking ahead to predict the safety of
+processing events. (In this speci?cation, the term “event” is
+used interchangeably with “message" since they are essen
+tially equivalent in the context of simulation.) Depending on
+
+local causality constraint. Various algorithms have been
+
+discrete event simulation program on a parallel computer. In
+
+the e?iciency of lookahead, the speedup achievable by
+
+particular, the parallel computer most suited to parallel
+linked by channels for the passage of communications.
+By way of background information on parallel
+
+parallelisation can be positive or even negative; generally,
+the conclusion has been that optimistic mechanisms will be
+superior to conservative mechanisms for PDES.
+Optimistic mechanisms are also introduced in [FUJ90].
+Optimistic methods detect and recover from causality errors,
+
+computing, distributed-memory parallel programming is
+
+instead of strictly avoiding them. Consequently, they do not
+
+discrete event simulation is the distributed-memory
+
+computer, consisting of separate distributed processors
+
+described in "Introduction to Parallel Computing” by Ted G. 15 need to look ahead to determine when it is safe to execute
+Lewis and Hesham El-Rewini, 1992, Prentice-Hall, Inc.
+messages: instead, they detect when causality errors have
+Distributed memory computers are better than shared
+
+occurred, and then invoke a recovery procedure. This more
+
+memory computers for massive parallelism, but it is still the
+subject of intensive research to
+the inherent prob
+lems of low machine e?iciency due to interprocessor
+communication, and the di?iarlty of programming. It is
+
+?exible mechanism exploits further the bene?ts of
+
+important to
+
+the overheads, ie the cost in com
+
+putational speed associated with communications; to maxi
+mise load balancing between the processors; and to optimize
+processor scheduling, ensuring that tasks are not allocated to
+
+the wrong processors thereby increasing communication
+costs and introducing load balancing problems.
+Parallel discrete event simulation (PDES) is described in
+Fujimoto R. M.: “Parallel Discrete Event Simulation”, Com
+munications of the ACM, October 1990, Volume 33, No. 10,
+
+parallelism, and generally improves on speedup.
+Possibly the best known optimistic mechanism is known
+as ‘Time Warp”. In ‘Time Warp”, a causality error is
+assumed to have occurred whenever a message (event)
+received at a processor contains a time stamp smaller than
+that of the local clock, which would be set at the time stamp
+of the most recently processed message at that processor.
+Such a message, received out of sequence, is known as a
+
+“straggler”. Recovery is then
+by a procedure lmown
+as “rollback”, which undoes the etfects, throughout the
+simulation engine, of all the messages that have been
+processed prematurely as a consequence of the straggler, i.e.
+
+pages 30-50, referred to in this document as “[FUJ901”.
+PDES has attracted considm'able interest in recent years,
+because there is a tremendous demand for large simulations
+
+all those processed events which have time stamps larger '
+
+a set of state-variables or states, all of which are subject to
+change as a result of “processes”. A subset of the states can
+be stored at each of a multiplicity of processors, in local
+memory. Events or tasks are scheduled for execution at each
+
+states in rollback.
+
+than that of the straggler. Rollback may well have to spread
+ova- several processors, using messages. This is because
+in engineering, computer science, economics and military
+states may have changed as a result of premature processing
+applications. Such simulations consume huge periods of 35 at several processors, and rolling back has to undo those
+time on conventional sequential machines. Parallel simula
+changes of state both at the straggler-receiving processor
+tion is the obvious solution, but simulation is paradoxically
+and at othu' destination processors. An essential part of Time
+surprisingly di?'rurlt to parallelize in practice.
+Warp therefore is the storing of the state-variables in a
+A physical system can be simulated by representing it as
+sequence in memory, so as to be able to revert to previous
+The classic ‘Time Warp” mechanism is disclosed for
+example in Je?'erson D. R: “Virtual Time”, ACM Trans.
+
+Prog. Lang. and Syst. 7, 3, July 1985, pages 404-425
+
+processor, under the control of its local operating system.
+(referred to here as “[JEF851”; Fujimotc R. M., “Perfor
+The assumption that processors can satisfactrn-ily operate 45 mance ofTime Warp under synthetic workloads", In Proc. of
+on just a subset of the states representative of the entire
+the SCS Multiconf. on Dist. Simul. 22, 1, Jan. 1990, pp
+physical system underlies PDES. The simulation model
+23-28, referred to here as “[FUl90b]”); in Berry 0., “Pa
+changes from one state to another upon the occurrence of an
+formance Evaluation of the Time Warp distributed simula
+event, and these discrete events are at completely irregular
+tion mechanism”, Ph.D. thesis, University of Southern
+intervals. Typical events include the arrival of a message at
+an arbitrary node in a network; the forwarding of a message
+to another node; and the failure of an electronic component
+in the system. The system is asynchronous, so each local
+processor has its own clock. It is however essential to ensure
+that the parallel exeurtion avoids errors of causality as a
+consequence of dependency. Therefore there has to be some
+form of global clock or sequencing, which has the e?'ect of
+
+time-stamping each logical process in the entire simulation.
+[FUJ90] describes conservative mechanisms for PDES,
+
+California, May 1986 (“[BER86]”); Gafni A, “Rollback
+mechanism for optimistic distributed simulation systems”,
+Proc. of the SCS Multiconference on Distributed Simulation
+
+19, 3 (July 1988), pp. 61-67 (“[GAF881"); Ronngren R.
+Ayani R, Fujimoto R M and Das S R, “E?icient Implemen
+tation of Event Sets in Time Warp”, Proc. 7th Workshop on
+Par. & Dist. Sim. (PADS93), May 1993 (“[RON93]”) and
+West, D. “Optimising Time Warp: Lazy rollback and lazy
+reevalutaion”, M. S. thesis, University of Calgary, Jan 1988
+
+(“[WES88]”).
+
+which determine when it is safe to process an event without
+causing any causality error. If a process contains an unproc
+essed event with a particular time stamp, and no other
+process with a smaller time stamp, i.e. one relating to an
+earlier time, and if that process can determine that it is
+
+Thus the Time Warp mechanism for PDES uses global
+time stamping of messages to indicate theirproper sequence:
+this V'u'tual Time paradigm ensures correct sequencing, and
+is not necessarily indicative of actual real-time intervals
+between events. In classic Time Warp, each processor which
+
+impossible for it subsequently to receive an event, i.e. a
+message, with a smaller time stamp ?'om anywhere, then
+that process can safely process the unprocessed event
+
+transmits a message keeps in its memory a con'esponding
+“anti-message”, which is a potential cancellation message
+for the original message. This is used in rollback, in which
+
+5,801,938
+3
+
+4
+
+the processor transmits the anti-message which then
+“chases” the original message ultimately to cancel it when a
+local processor has received both the message and the
+
+allowing interruption of forward processing for local roll
+back to an earlier virtual time and to earlier states and
+
+anti-message.
+
+processor of a sequence error in messages received at that or
+
+allowing cancellation of messages upon recognition by the
+another processor; wherein the memory of each processor
+maintains a hierarchical list of time-stamped messages
+which have been received and bu?'ered, and the processor is
+programmed, in response to a message on a given input
+channel indicative that rollback to a speci?ed virtual time is
+required, to cancel as a group every message in its hierar
+
+As previously mentioned. time stamping is the imple
+mentation of a global virtual time (GVT); in the PDES, GVT
+is the smallest time stamp of all unprocessed messages. No
+event with a time stamp smaller than GVT will ever be rolled
+back i.e. cancelled, so the system can safely erase such old
+events, and can erase saved states with such time stamps.
+
+chical list which is associated with that given input channel
+
+This erasing of old messages and states is important for
+freeing memory, and is known as “fossil collection”.
+Further, irrevocable operations such as input and output
+from the simulation engine are prevented until their simu
+lated time is less than GVT: the pu'formance of such
+operations goes hand in hand with fossil collection.
+Although rollback always occurs when a straggler is
+received, it is recognised that it may not always be necessary
+
+and whose virtual time is coincident with or after the
+speci?ed virtual time; to rollback its clock to that earlier
+virtual time and to adjust the state queue accordingly; and to
+output a group cancellation mes sage, indicative that rollback
+is required to a time corresponding to its new virtual time,
+to any destination to which the processor has already sent a
+
+message since that new virtual time, tha'eby propagating the
+rollback to othu' processors which may have been atfected.
+
+to undo events and cancel messages, because the computa
+tion may not have been altered su?iciently for this to be
+
+The invention also provides data processing apparatus
+comprising distributed processors for the parallel discrete
+event simulation of physical processes by the parallel execu
+and employ “aggressive cancellation”, always sending anti
+tion of virtual-time-stamped logical processes scheduled by
+messages. There is however an algorithm known as “lazy
+the transmission of virtual-time-stamped messages on logi
+cancellation” which recognizes that the sending of anti
+messages may not always be necessary. In lazy cancellation, 25 cal channels between the processors, each processor having
+a clock representing virtual time and ordering forward
+the opu'ating system waits to see if the reexecution of the
+
+necessary. Some Time Warp systems ignore this possibility,
+
+processing, and a memory for storing a state queue, rqn'e
+sentative of the physical state at di?erent times of the system
+upon which the physical processes operate, and each pro
+
+computation regenerates the same messages: if so, message
+cancellation is determined to be unnecessary. An anti
+message is therefore only sent once the processor's local
+clock has swept past the simulated time at which the
+
+cessor being programmed with an operating system support
+ing optimistic time warp
+nt of the message sched
+uling and message transmission and of the state queue,
+
+anti-message was treated, without the regeneration of the
+same message.
+
+allowing interruption of forward processing for local roll
+backtoanearliervirmaltimeandtoearlierstatesand
+an inverse e?’ect on the speedup. In an optimistic execution 35 allowing cancellation of messages upon recognition by the
+
+For a given distributed processor architecture, the ratio of
+message communication time to local computation time has
+
+processor of a sequence en'or in messages received at that or
+
+[FUJ90] two basic sources of message transmission can be
+distinguished. The ?rst cause of message transmission, as in
+
+anothu' processor; wherein the memory of each processor
+maintains a hierarchical list of time-stamped messages
+which have been received and bu?a'ed, the hierarchical list
+
+all parallel computation, is the physical separation of execu
+tion locations, and it can be controlled by clustering multiple
+logical processes onto each processor. These processes
+
+comprising: for each input channel a bulfer for storing input
+
+could communicate with each other in the same way that
+
+messages in time-stamp order of receipt, and a combined
+
+input queue in time-stamp 0rd: of the input messages of all
+the input channels which have been processed in the pro
+cessor and not cancelled; the processor maintaining an input
+requirements of optimistic synchronization, where cancel 45 channelliststm'ingintime-stamporder?re names ofthe
+input channels and the time-stamp of the oldest bulfered
+lation messages must be transmitted to annihilate the erro
+input message of each of the input channels; and the
+neous outputs. The classic time warp implementation, which
+processor being programmed to roll back the combined
+does not assume an orda'ed point to point message passing
+input queue to a speci?ed time-stamp in response to an
+facility [IEFSS], as previously mentioned, requires an anti
+indication that local rollback is required, to maintain the
+message for each individual rolled back output.
+timestamp order ofthe input channel list to adjust for any
+The purpose of the present invention is to improve the
+straggler input messages, and to feed the combined input
+e?iciency of time warp implementation by avoiding the need
+queue with messages taken from the input channel butters in
+for so many cancellation messages, and thereby to improve
+the time-stamp order indicated by the input drannel list.
+speedup in PDES.
+The invention also provides a method of simulating
+The invention provides data processing apparatus com 55
+physical processes performed on a physical system by the
+prising distributed processors for the parallel discrete event
+parallel execution of virmal-tirne-stamped logical processes
+simulation of physical processes by the parallel execution of
+scheduled by the transmission of virmal-time-stamped mes
+virtual-time-stamped logical processes scheduled by the
+sages on logical channels between distributed processors,
+transmission of virtual-time-stamped messages on logical
+each processor being arranged for forward processing and
+channels between the processors, each processor having a
+having time warp management for interrupting forward
+clock representing virtual time and ordering forward
+they communicate with remote processcrs, the ditference
+being that communication time is shorter,
+A second cause of message transmission is the particular
+
+processing to rollback to a previous virtual time, and in
+
+processing, and a memory for storing a state queue, repre
+sentative of the physical state at di?’erent times of the system
+
+upon which the physical processes operate, and each pro
+cessor being pro
+with an operating system support
+ing optimistic time warp management of the message sched
+uling and message transmission and of the state queue,
+
+which, upon recognition of the need for rollback, the pro
+cessor revu'ts to the
+65
+
+earlier virtual time and
+
+correspondingly to the appropriate earlier states, allowing
+cancellation of messages transmitted or received since that
+earlier virtual time; wherein, at each processor, a hierarchi
+
+5,801,938
+5
+
+6
+
+cal list is maintained of time-stamped messages which have
+
+Thus, it is a preferred feature of the invention that the
+group cancellation on rollback is tentative, each processor
+being progammed to store those messages which have been
+
+been received; wherein, during secondary rollback initiated
+by a message on a given input channel, those messages in the
+hierarchical list which are associated with that given input
+channel and whose virtual time is coincident with or after the
+
+cancelled as a group, to determine whether the re-execution
+of the processes as a result of the rollback leads to the
+
+said earlier virtual time are cancelled as a group; and
+generation of messages different from those tentatively
+wherein a group cancellation message is output by the
+cancelled, and, if not, to send a restore-previous-group
+processor to other processors, indicative that rollback is
+message to the said destinations to cause restoration of the
+required to a time corresponding to the said earlier virtual
+time, the group cancellation message being sent to all 10 cancelled messages in the input of the destination processor
+
+destinations to which the processor has already sent a
+
+message since that earlier virtual time, thereby propagating
+the rollback to other processes which may have been
+a?’ected.
+
+The invention also provides a method of simulating
+physical processes performed on a physical system by the
+
+parallel execution of virtual-time-stamped logical processes
+scheduled by the transmission of virmal-time-stamped mes
+
+or processors.
+
+The experience of optimistic simulation has highlighted
+a number of algorithmic factors which have a signi?cant
+
+impact on the perfonnance of the mechanism. These algo
+rithmic factors can be grouped into three distinct but inter
+
+related classes: a) event set handling structures; b) rollback
+propagation procedures; and c) error detection/correction
+strategies. In the following subsections these factors are
+
+sages on logical channels between distributed processors,
+
+discussed in more detail.
+
+each processor being arranged for forward processing and
+having time warp management for interrupting forward
+
+Etfects of event set handling structures
+
+processing to rollback to a previous virtual time, and in
+which, upon recognition of the need for rollback, the pro
+cessor reverts to the appropriate earlier virtual time and
+
+correspondingly to the appropriate earlier states, allowing
+
+The comparative study of conservative and optimistic
+simulations using synthetic workloads in [FUJ90b] pointed
+to an interesting contrast between the performance charac
+teristics of the optimistic and conservative methods. The
+study found that in a simulation of a given system the
+
+cancellation of messages transmitted or received since that 25 work-load density, represented by message population, i.e.
+earlier virtual time; wherein, at each processor, a hierarchi
+the number of messages ?owing in the system at each point
+cal list is maintained of time-stamped messages which have
+of time, a?ects the performance of the simulator such that
+
+been received; the method comprising bu?‘ering the mes
+the performance of an optimistic simulator degrades but in
+sages input on each individual input channel in time-stamp
+contrast the performance of a conservative simulator sig
+order, maintaining a list of the input channels in the order of 30 ni?cantly improves.
+the time-stamp of the earliest message buttered in each
+The behaviour of an optimistic method is explained as
+
+respetxive channel thereby adjusting for any straggler input
+messages, and feeding to a combined input queue messages
+in the time-stamp order from the input channels as indicated
+
+by the input channel list; and rolling back the combined
+input queue to a speci?ed time-stamp in response to an
+indication that rollback is required.
+By avoiding the need for so many cancellation messages;
+
+reducing rollback propagation times; reducing event cancel
+lation overheads; and reducing event scheduling overheads;
+the invention can signi?cantly improve the e?iciency of time
+warp implementation and the degree of speedup in PDES.
+
+follows: the classic optimistic system is based on a linear
+
+event list structure. The cost of scheduling and cancelling
+events into linear event lists is proportional to the size of the
+event list. ‘Thus, as in sequential simulation, the overall event
+handling costs increase proportionally to the event set size.
+
+However, in the context of optimistic simulation, this has yet
+another, more signi?cant side e?iect: the dependency of the
+event handling costs on the size of each local event set
+
+implies that the slowest process (in simulated time), tending
+to accumulate a larger backlog of pending events, is made
+progressively slower. Thus the work load imbalance is
+
+Most modern parallel and distributed architectures pro
+further aggravated, which in tm'n leads to a greater number
+vide ordered point to point communication, and the inven
+of rollbacks within the system This eifea was empirically
+tion exploits the common availability of this facility. With 45 demonstrated by Ronngren et. al. [RON93], where it was
+the invention, a group of messages at a given destination can
+
+beaunihilatedbyasourceprocessviaasinglegroup
+
+shown that the impact of event set implementation on the
+performance of the optimistic simulation can far exceed the
+improvement accounted for by a simple reduction in list
+
+cancellation message. This requires two basic assumptions:
+?rstly, that at model implementation level each logical
+management time. Particularly for asymmetric workloads,
+channel is the representation of a single sequential physical 50 by more e?icient input queue implementation the number
+channel; and secondly that, at each logical process, mes
+and extent of rollbacks were reduced such that, as a result,
+sages t'rom distinct input channels are maintained separately
+aspeedupimprovementofanorderofmagnimdewas
+from each other.
+demonstrated. The “skew heap” event handling structure of
+For example, the ?rst assumption requires that if there
+[RON93], provided a faster mechanism for the ordering of
+exist multiple parallel links from physical process PM to 55 future events. A skew heap is an ordered binary tree which
+physical process PP). then LP], the logical representation of
+exhibits an 0(log(N)) performance characteristic. In this
+PPI within the simulation, should also have an equivalent
+implementation, a message is transferred from the future
+number of logical output channels to LP2, the logical
+part to the linear list part whenever an event is processed.
+representation of PPZ. This, in conjunction with the second
+Handling of past events and message annihilation are still
+assumption ensures that the arrival order of messages at the
+carried out through the linear list.
+receiving end of each channel corresponds to the non
+The E?ect of Rollback Propagation Procedures
+decreasing order of their time stamps.
+Another signi?cant factor in achieving higher perfor
+The group cancellation method saves on the required
+mance from optimistic simulation is to ensure speedy propa
+number of cancellation messages and also provides the basis
+gation of rollbacks once an error is detected. A number of
+for a novel Tentative Group Cancelation (TGC) algorithm 65 experimental studies have indicated the crucial impact of
+which integrates a number of other performance optimizing
+prompt rollback propagation on the system performance.
+features.
+Delayed rollback propagation means that the errors will
+
+5,801,938
+7
+
+8
+
+in?ltrate deeper into the system and thus the required
+number and extent of rollback operations will increase. In
+
+consecutive forward execution periods are separated by
+
+extreme cases, this may lead to thrashing behaviour where
+a larger part of the execution time is spent in rolling back
+erroneous operations than is spent on forward computations.
+
+At the destination end of a channel, messages arriving over
+the channel are ?rst bu?ered separately, in ?rst-in-?rst-out
+
+Error detection/correction strategies
+
+buffering of messages received over a given channel corre
+
+Event execution in a strictly non-decreasing order of time
+stamps is a su?icient but not always necessary requirement
+for causality maintenance. Therefore, even when an ordering
+error is detected, it may still be possible to avoid cancella
+tions. As previously mentioned, to that end lazy cancellation
+[B3286] , [GAF88] and lazy reevaluation [WES88] schemes
+have been proposed. However, in both cases it has been
+observed that the advantage of avoiding unnecessary can
+cellations is offset by the negative elfect of the delay in
+
+rollback operations-will have non-decreasing time stamps.
+(FIFO) order. On the assumptions made above, the FIFO
+
+sponds to their bu?ering in increasing time stamp order.
+As shown in FIG. 2, messages are stamped with four
+values: communication channel name (CCN), message type
+
+(MT), Virtual Receive Time (VKI‘) which is equivalent to
+the message time-stamp, and virtual send time (VST). Thus
+the message format can be represented as: <CCN, MT, VRT,
+VST, CON'I'EN'I‘>. CCN is a unique value which is used to
+identify the channel of communication and to deliver mes
+sages from source to destination in the sent order. In this
+
+rollback propagation which is required by these two strat
+
+?gure, the shaded part represents the adual message as
+
+egies. In both cases, the transmission of cancellation mes
+
+received, and the unshaded part represents the pointers
+
+sages (ie. rollback propagation) is delayed by the need to
+
+which are used to insert the message in various TGC
+
+check whether cancellation is necessary, during which time
+the errors spread deeper into the system.
+A preferred embodiment of the invention will now be
+described, by way of example only, with reference to the
+
+structures. An example of this method of message delivery
+is interval routing in the virtual channel mechanism of
+T9000 networks as disclosed in INMOS Limited, ‘The
+
+accompanying drawings, in which:
+FIG. 1 is a diagram illustrating the group cancellation of
+
+T9000 Transputer”, INMOS databook series, 1991, pp
+35-43 [INM91].
+At the destination, messages arriving over a given channel
+
+messages in accordance with the invention, on a one-way 25 are ?rst bu?‘u'ed in the bidirectional FIFO buffer belonging
+to that channel. In addition to a FIFO bu?’er, each channel
+channel from process P1 to process P2, messages being
+has a clock associated with it which indicates the time stamp
+represented as boxes with timestamps;
+of the message at the front of the channel bu?er. The FIFO
+FIG. 2is adiagramofamessage formatfor useinTGC
+bulfer of each channel represents the set of events which
+in PDES embodying the invention;
+have been received over that channel. The complete event
+FIG. 3 is a diagram of the basic component data structures
+set at each node consists of the set of the channel-event-sets.
+of a processor programmed for TGC;
+FIG. 4 is a more detailed diagram of the structure of one
+
+The algorithm maintains a clock-ordered list of input chan
+
+nels (ICL) which is an e?icient embodiment of the combined
+of the input channels of FIG. 3;
+set of all recent events received by the process. Each time a
+FIG. 5 is a graph showing the event ordering costs, in
+microseconds, in classic Time Warp compared with those in 35 channel clock is updated, the position of the channel in the
+ICL is readjusted such that the channel with the smallest
+TGC in embodiments of the invention, representing event
+channel clock value is always at the head of the ICL. Thus,
+at each Next-Event-Selection point, the process can ?nd the
+smallest time stamped unprocessed event at the front of the
+and
+FIG. 6 is a graph showing the event cancellation costs, in 40 FIFO bulfer of the channel which is at the head of the ICL.
+Selected events are not removed from the FIFO bu?’ers.
+microseconds, in classic Time Warp compared with those in
+Only the FIFO front pointer is advanced forward. Thus FIFO
+TGC, as a function of the numbe- of past and future events.
+buffers provide a short cut route for rollbacks and, on arrival
+Group cancellation is illustrated in FIG. 1, for processes
+of a group cancellation message over a given channel, the
+P1 and P2. Cancellation is indicated by the crossing-out of
+boxes representing time-stamped messages-the time 45 speci?ed cancellations can be realized without the need to
+stampsarethe numeralswithintheboxes,invi1tualtime search through the whole combined input set. The next
+selected event is inserted in a secondary data structure which
+order.
+maintains the Combined Input Queue (CIQ) of the local
+In the light of the above mentioned factors atfecting the
+process. To allow random deletion of cancelled events, the
+performance of optimistic simulators, a so-called Tentative
+ordering cost as a function of the number of pending events
+
+respectively for TGC with 8, 32 and 200 channel processors;
+
+Group Cancellation (TGC) algorithm is proposed. TGC
+relates to the local control mechanism of the optimistic
+simulation. The global control mechanism is assumed to
+remain the same as that of the classic Time Warp machine.
+The TGC mechanism assumes a message-passing process
+
+CIQ is implemented as doubly-linked linear list. The role of
+the CIQ is to facilitate rollbacks and reexecutions after each
+rollback. A group cancellation message received over chan
+nel CHAN with a virtual send time of VSTSC results in four
+
+basic operations: 1) by searching the CHAN butfer, the
+
+orientated environment, where communication among pro 55 virtual receive time of the group cancellation, VIII“, is
+established; 2) all output channels with output channel
+cesses takes place by the exchange of messages over inter
+clocks greater than VRI‘F transmit a group cancellation
+process communication channels. Also, at the model
+message with VST=VRT8C; 3) all the messages with CCN=
+implementation level, it is assumed that multiple links
+CHAN and VRT>VRT8C are removed from the event set; 4)
+between two physical processes of a simulated system are
+represented by an equivalent number of logical channels. 60 the state with process-clock<=VRI‘8c is reinstated.
+After a group cancellation, the CIQ may contain event
+These assumptions are akin to those of the conservative
+messages which have time stamps greater than the process
+dead-lock avoidance algorithm disclosed in Chandy K M,
+clock. This is primarily due to the fact that messages insa'ted
+and Misra J, “Distributed Simulation: A case study in design
+in the CIQ with CCN<>CHAN (not equal to CHAN) are not
+and veri?cation of distributed programs”, IEEE Trans. on
+Softw. Eng., SE5 5, Sep. 1979, pp 440-452 [CHA79]. On 65 annihilated. Thus these messages must be reprocessed. On
+the other hand, while reprocessing of the CIQ is in progress,
+these assumptions, simulation messages sent over a logical
+the process may receive new messages, which may have
+channel within each forward execution period—note that
+
+5,801,938
+9
+
+10
+
+time stamps smaller than those in the CIQ. Thus to ensure
+that the next selected event is the event with the smallest
+time stamp in the whole event set structure, at each Next
+Event-Selection point, a comparison is made between the
+possible next events from CIQ and ICL and the structure
+with the smallest next-event-time is selected for input.
+
+input handler are therefore uninterruptable (atomic). Three
+distinct types of messsage are communicated within the
+
+system:
+a) simulation event (SE) messages, b) Tentative Group
+Cancellation (TGC) messages, and c) Restore Previous
+Group (RPG) messages. Whenever a message arrives at a
+
+processing element, its type is checked. Depending on the
+Thus, a process within the proposed TGC system requires
+type
+of the message. one of three scenarios may occur. In the
+the following components, illustrated in FIG. 3:
+following pseudo code these scenarios are described in a
+l—A process clock (PC).
+topdown fashion:
+2—An ordered list of input channels (ICL) with each 10
+channel containing its own FIFO bulfer and associated
+handle-input ( message)
+variables.
+(
+3—A combined input queue (CIQ).
+switch (message.TYPE) of
+
+4—An ordered list of output channels (OCL).
+5—A state queue (SQ).
+FIG. 3 illustrates the outline of the TGC process with its
+
+SE:
+
+basic data structures. A more detailed description of the data
+
+structures representing the above components and how they
+are managed by the process is given below.
+Process-Clock (PC) holds the VHF value of the currently
+processed message. When the next message is selected for
+processing, the Process-Clock gets updated to the VRI‘ of
+that message. If both CIQ and ICL are empty the process
+clock is set to in?nity.
+Input-Channel-List (ICL) is the ordered linear linked list
+
+of Input-channel-Headers.
+Input-Channel-Header (ICH) is a record consisting of the
+name of the input channel, back and front pointers to the
+FIFO buffer associated with the channel, the Tentatively
+
+Cancelled Group Store pointer (TCG store) and the Input
+
+ICL_FIND_VKI( message );
+if( mecsage.VRI‘ < PC ) then
+
+0UT_'DGC (messagevkl');
+IIL'IUC ( Mae);
+RPG:
+
+ICL_1NSER'I‘(),
+
+IN TGCO
+and Restore_Group() are subroutines which
+are tbscribed (in pseudccode) below.
+
+ICL_.D(ISERT( mange )
+CHAN : =mrssage.CCN;
+
+Ifnnsaage.VKI‘<CHAN.clockthen
+updateCl-lANelock;
+recdjustCHANpositiminlCL?' ICLis
+
+Channel-Clock.
+
+IrputChannelList‘l
+
+TCG store is a pointer which holds the address of the most
+
+recently cancelled group of messages from that butfer.
+Input-Channel-Clock (ICC) holds the VRI‘ value of the
+
+Resme_Group( message.CCN );
+)
+OUT_'IGC(), I(L_P]ND__VRI'(),
+
+tlpdateICl£2;/' K118 isKZLclock'l
+
+imeItmessagemCHAN-FIFO;
+
+)
+message at the front of the channel FIFO buifer. When a 35 ICL_F:ND_VKI( mesmge )
+
+FlFO bu?’er becomes empty, then its ICC is set to in?nity.
+The ICL, the Input-Channel-List, is ordered in the
+increasing order of ICC's and owns its own clock ICLC, the
+Input-Channel-List-Clock, which re?ects the value of the
+
+CHAN : = niessage.CCN;ARGUMENT : =memge.VS'l‘,
+
+measageNKI‘tahesthevalue ofVRTofthe
+entry inCHANFlFO with
+
+smallestVSI'geater?mnARGUMEN'l".
+
+smallest ICC in the ICL.
+
+Combined-Input-Queue (CIQ) is a bidirectional linked
+
+list of recently input messages processed (and not
+
+?orallnmnbemofOCLwithOCC>timeD0
+
+cancelled). The CIQ, the Combined-Input-Queue, provides
+
+aeud'KiCmecsagewithVSI'=ti1m;
+
+an e?icient facility to rollback to the required virtual time in
+the past. Once side effect annihilation has been accom
+plished (i.e. local rollback and TGC transmission has been
+completed) then forward processing will resume from the
+point in time to which the process has rolled back, i.e. by
+
+lN_'IG(C(mesaage)
+CHAN:=message.0CN;
+
+reprocessing the new input and the ensuing inputs now in
+the CIQ. While messages from CIQ are reprocessed, at each
+
+uiesaage.VKI‘,
+
+)
+
+withCllANtb:
+
+discardprevbuscontentsof'lCGM;
+removeentrieswithVR'I‘gleatm-tlm
+smtemwedenn-ygroupm'lmm
+ifmesaapNRI<PCthen
+mmrestatewithstntiePCcmessageyRl‘,
+diaeardmessage;
+
+message selection point, the V!!!‘ of the next message from
+the CIQ is checked against the ICLC value. If the ICLC is
+
+smaller, the message from the ICL is seleded for processing
+(and is inserted in the CIQ at the back of the next message
+
+from the CIQ).
+Output-Channel-Iist (OCL) is the ordeal linked list of 55
+
+Output-Channel-Headers.
+
+Output-Channel-Header (OCH) is the record consisting of
+the name of the output channel, the Output-Channel-Clock,
+
+)
+ForwardExeeution:
+
+(
+SAVEatate;
+
+I'inSHSthte-Queue'l
+
+mnextinpmlist; I‘ ICLor CIQ ‘I
+ifKlLselectedthen
+
+and the pointer to the next OCH in the OCL.
+
+KL-COP?message);
+CIQ-INSERIImet-ieage);
+
+Output-Channel-Clock (OCC) holds the VS!‘ value of the
+last message transmitted over that channel.
+
+)
+
+State-Queue (SQ) holds the list of all states saved in
+recent simulation time in the increasing order of their
+Process-Clock. Recent simulation time refers to the period
+
+PC: = meaaage.VR'I‘,
+
+(in simulation time) from the last fossil collection time to the
+
+'IU-AMICATION(message);
+
+present.
+The input handler of the TGC controller is an interrupt
+
+driven (preemptive) high priority process. Operations of the
+
+else CIQ-COPY(message); 1* message is
+already in CIQ ‘I
+
+5,801,938
+12
+
+11
+The output handling procedure
+In classic optimistic algorithms, the output handler main
+tains a copy of every recently sent message in a VST ordered
+list. These messages are marked as negative- or anti
+
+messages of the original output and at rollback points they
+are released to chase and annihilate their positive counter
+
+parts. In the TGC algorithm a di?m'ent method is used. TGC
+does not keep a copy of the output messages. Instead, for
+
+RESTORE-PREVIOUS-GROUP (RPG) message. An RPG
+will simply present the messages in the channel-store to the
+input handler as other simulation messages. The tentative
+
+cancellation scheme combines the advantages of aggressive
+and lazy cancellation in that it does not postpone propaga
+tion of rollbacks and hence does not allow them to spread
+during output or state evaluation. However, it allows the
+process to jump forward and avoid unnecessary
+re-computations, if and when, they can be avoided.
+
+each output channel, an Output-Channel-Clock (OCC) is
+maintained. The OCC of each output channel represents the 10 Cost comparison with classic Time Warp:
+VS!‘ of the last message which was sent over that channel.
+When a rollback occurs, each output channel with an OCC
+
+A close comparison of the proposed optimistic algorithm
+with the classic Time Warp reveals the advantages of the
+TGC method. As previously stated, TGC tends to produce
+fewer communication overheads than the classic approach.
+
+greater than the new virtual local time transmits a single
+TGC message to its destination. The VH1‘ of the TGC
+message is determined at the destination end of the channel.
+
+The following considerations, supported by experimental
+
+The source process only provides the virtual send time VST
+
+results, indicate that TGC is also more e?icient in rollback
+
+for its TGC transmissions which indicates the new local time
+
+propagation, event holding and event annihilation.
+
+of the source process.
+
+Rollback propagation delay
+
+At the destination end, not the VST but the VKI‘ of the
+
+When arrival of a straggler causes a rollback (primary
+
+TGC message is required. This is determined by searching
+
+rollback), the classic Time Warp mechanism needs to search
+the input queue to ascertain whether the anti-message of the
+straggler has already been received or not. This is necessary
+
+through the FIFO bu?'ers at destination end of the channel.
+'Iraversing from the back of the FIFO, i. e. from entries with
+greatest VST in the direction of smaller VST the entry is
+
+because if an anti-message is available then no rollback is
+
+issued. The search for an anti-straggler involves combined
+TGC message. Entries with equal or smaller VST are safe 25 input from all sources through the linear list and the time
+cost is proportional to the number of recently processed
+and should not be cancelled. Thus the search ends when ?rst
+events which are revisited. In secondary rollbacks, due to the
+safe entry is encountered. The VH1‘ of the entry immediately
+arrival of anti-messages, again the input queue must be
+“behind” the ?rst safe entry is assigned to the VRI‘ of the
+searched, in this case to ascertain whether the positive
+TGC message. TGC messages propagated ova appropriate
+version of the anti-message has been received. If the positive
+output channels carry this value as their VSI‘ stamp and the
+version has not yet been received, rollback does not occur.
+group of entries thus found is removed from the event set
+Thus, the classic method requires a sea-ch with 0(n) cost
+structure of the process.
+characteristics before it can propagate the primary or sec
+The advantage of this procedure, apart from optimization
+ondary rollbacks (where n is the mean number of recently
+on message transmission costs, is that the need for main
+processed events which must be revisited at each rollback).
+taining a large output queue is eliminated and hence a more
+In contrast, a primary rollback at a TGC process does not
+et?cient utilization of memory space is made possible.
+require any search of the past events before rollback is
+The rollback procedure
+propagated. Thus a primary rollback is propagated almost
+The ?rst step in the rollback operation is to propagate
+
+searchedforwith an cqualorasmallm'VS'I‘thanthatofthe
+
+Tentative Group Cancellation messages to those
+
+immediately and secondary rollbacks require only the search
+
+output channels which may have been atfeaed, with mini
+
+of the culprit input channel butfu' rather than the combined
+input of all channels. Thus the {re-propagation search time
+
+'
+
+mum delay. If the rollback is a consequence of a straggler
+
+message (i.e. primary rollback), then all output channels
+with output clocks greater than the VRI‘ of the stragglu'
+receive a TGC message whose VST is equal to the stragglcr
+
+is reduced.
+Mean event holding cost
+Event holding time refers to the mean time which is spent
+
+VRI‘ value. However, if the rollback is due to the arrival of 45 in carrying out an insert plus a remove operation on the
+event holding structure. In the evaluation of event set
+a TGC message over an input channel (i.e. secondary
+structures this is the de facto standard benchmark operation
+rollback), then the VKI‘ of the TGC message must ?rst be
+The event holding cost of the Time Warp linear list is 0(N, ,
+established, so that TGC messages can be propagated over
+where N‘ refers to the number of events held by the
+those output channels which have greater output clocks.
+
+'lhenalltheinputswithasmallerVKl‘inthe ehannelFlFO
+are removed from the event set structure. The removed
+
+structure. The event holding time of the TGC is O(Nc) where
+Nc is the number of non-empty channels in the ICL list.
+
+Since each non-empty channel will at least hold one event
+message group replaces the previous stored group in the
+within it, Nc<=N, always holds true and the costs of TGC
+channel structure. After a rollback the culprit input channel
+event holding procedure will always be smaller than that of
+becomes empty and the channel clock becomes +in?nity.
+Hence the position of the channel within the ICL must be 55 the linear list of events. For most practical simulations, such
+as simulation of queueing networks with medium to high
+readjusted.
+workloads, each input channel is likely to be responsible for
+The second step in the rollback is to check whether the
+the queueing of many event messages at each point in time.
+cancellations wu'e necessary. If it is found that cancellations
+In such circumstances Nc<<Ne and the cost of event holding
+could have been avoided then RPG messages are sent to
+through the ICL of TGC can become proportionally smaller
+restore the previously cancelled messages; else forward
+than that of the linear event list.
+processing continues by searching the state queue and
+Event annihilation cost
+?nding the state with a process clodr value smaller than or
+Event annihilation in both methods requires the searching
+equal to the time of the rollback. That state is restored and
+of
+the event set structure. However the search in classic
+forward execution proceeds from there onwards.
+Time Warp, again, involves the combined set of events from
+Tentative Cancellation vs lazy or aggressive cancellation
+all input sources while the TGC method limits the search to
+Messages cancelled by TGC are kept in a special store
+the event set received from a single source and hence saves
+owned by the channel, and they can be reclaimed by a
+
+5,801,938
+13
+
+14
+
+on the searching costs. Additionally, annihilation of a group
+
+2. Apparatus according to claim 1, in which the group
+cancellation on rollback is tentative, each processor being
+
+of N messages in TGC requires one search operation only.
+The classic method, in contrast, dictates N search opera
+tions.
+The PDES apparatus has a global operating system which
+includes input/output, to input the states of the physical
+system, and to output various items of information. Outputs
+would include the performance of the system, including the
+speed of computation; the number of messages sent between
+which nodes; and the extent of use of each node; useful in
+
+progammed to store those messages which have been can
+celled as a group, to determine whether the re-execution of
+the processes as a result of the rollback leads to the genera
+
+tion of messages different from those tentatively cancelled,
+and, if not, to send a restore-previous-g'oup message to the
+said destinations to cause restoration of the cancelled mes
+
+sages in the input of the destination processor or processors.
+
+3. Apparatus according to claim 1, in which each proces
+sor is programmed to maintain, for each input channel, a
+
+analysing the physical system. Outputs could also include
+
+FIFO butter for storing the messages in time-stamp
+
+the state-variables, either just at the end of processing or at
+intermediate stages as welL
+The PDES with TGC can be implemented on any distrib
+uted memory architecmre such as the hypercubes, the
+nCUBE Caltech Mark II], and i P802, and the Wavetracer
+which is a 3-D mesh. PDES of a telephony network has been
+demonstrated using speci?c network models such as lTN,
+
+Although a PDES system has been described with tenta
+tive cancellation, group cancellation in accordance with the
+invention am he performed without the TGC algorithm
+Further, the invention can be implemented in other ways
+
+sequence.
+4. Apparatus according to claim 3, in which each proces
+sor is programmed to maintain a list of all its input channels
+in order of the time-stamp of the earliest time-stamped
+message of each channel, so ?iat the next unprocessed
+message intended for processing is at the front of the bu?’er
+of the channel which is at the front of the input channel list.
+5. Apparatus according to claim 3, in which each proces
+sor is programmed to keep in the FIFO bu?‘er even those
+messages which have been selected for processing, and to
+advance the FIFO front pointer to indicate ?le position of ?re
+messages which have been processed yet not fossil
+collected.
+6. Apparatus according to claim 1, in which each proces
+sor is programmed to maintain a combined input queue of
+messages from all the input channels already selected for
+processing, and which have not yet been fossil-collected.
+7. Apparatus according to claim 6, in which the combined
+input queue is a bidirectional, doubly-linked linear list.
+8. Data processing apparatus comprising distributed pro
+cesstxs for the parallel discrete event simulation of physical
+
+whid1willocun'to?1ereader,whilstwithinthe scopeof?ie
+
+processes by the parallel execution of virtual-time-stamped
+
+TN'M and SS7 (Signalling System 7), with proprietary Time
+Warp software of Jade Simulations International Corpora
+tion.
+This Jade Time Warp Software rests on Unix and CH- at
+
+the lowest level; beneath a Virtual OS Kernel. It comprises,
+at the next level, a Sequential Executive as well as the Time
+
+Warp System. Over that, software comprising Run Time and
+Performance Analysis Tools; Parallel 1/0; C, CH- and
+Sim-H- Library programs are provided. At the highest level,
+
+operation is controlled by speci?c Simulation Programs.
+
+claims.
+I claim:
+
+1. Data processing apparatus comprising distributed pro
+cessors for ?re parallel discrete event simulation of physical
+
+processes by the parallel execution of virtual-time-stamped
+logical processes scheduled by the transmission of virtual
+time-stamped messages on logical channels between the
+processors, each processor having a clock representing vir
+
+35
+
+logical processes scheduled by the transmission of virtual
+time-stamped messages on logical channels between the
+processors, each processcr having a clock representing vir
+tual time and ordering forward processing, and a memory for
+storing a state queue, representative of the physical state at
+ditferent times of the system upon which the physical
+processes operate, and each processor being programmed
+
+withanoperatingsystemsupportingoptimislictimewarp
+
+tualtimeand ordering forward processing, and amemory fa"
+management of the message scheduling and message trans
+storing a state queue, representative of the physical state at
+mission and of the state queue, allowing interruption of
+ditferent times of the system upon which the physical
+forward processing for local rollback to an earlier virtual
+processes operate, and each processor being programmed 45 time and to earlier states and allowing cancellation of
+with an operating system supporting optimistic time warp
+messages upon recognition by the processor of a sequence
+management of the message scheduling and message trans
+error in messages received at that or another processor;
+mission and of the state queue, allowing interruption of
+wherein ?re memory of each processor maintains a hiu'ar
+forward processing for local rollback to an earlier virtual
+chical list of time-stamped messages which have been
+time and to earlier states and allowing cancellation of
+received and bu?'ered, the hierarchical list comprising: for
+messages upon recognition by the processor of a sequence
+each input channel a buifer for storing input messages in
+error in messages received at that or another processor;
+time-stamp order of receipt, and a combined input queue in
+wherein the memory of each processor maintains a hierar
+time-stamp order of ?re input messages of all the input
+chical list of time-stamped messages which have been
+channels which have been processed in the processor and
+received and bu?’a'cd, and ?re processor is programmed, in 55 not cancelled; the processor maintaining an input channel
+response to a message on a given input channel indicative
+list storing in time-stamp order the names of the input
+that rollbackto a speci?ed virtual time is required, to cancel
+channels and the time-stamp of ?le oldest buttered input
+as a group every message in its hierarchical list which is
+message of each of the input channels; and the processor
+associated with that given input channel and whose virtual
+being programmed to roll back ?re combined input queue to
+time is coincident with or after the speci?ed virtual time; to
+a speci?ed time-stamp in response to an indication that local
+rollback its clock to that earlier virtual time and to adjust the
+rollback is required, to maintain the time~starnp order of the
+state queue accordingly; and to output a group cancellation
+input channel list to adjust for any straggler input messages,
+message, indicative that rollback is required to a time
+and to feed the combined input queue with messages taken
+corresponding to its new virtual time, to any destination to
+from the input channel buffers in the time-stamp order
+which the processor has already sent a message since that 65 indicated by the input channel list.
+new virtual time, thereby propagating the rollback to other
+9. Apparatus according to claim 1, in which each proces
+processors which may have been aifected.
+sor is programmed to maintain a list of its output channels
+
+5,801,938
+15
+
+16
+
+in order of the time stamp of the most recently-transmitted
+
+earlier states, allowing cancellation of messages transmitted
+
+message of each channel. so that the channel with the most
+
+or received since that earlier virtual time; wherein, at each
+processor, a hierarchical list is maintained of time-stamped
+messages which have been received; wherein, during sec
+ondary rollback initiated by a message on a given input
+channel, those messages in the hierarchical list which are
+
+recently-transmitted message is at the front of the the output
+channel list.
+10. Apparatus according to claim 1, in which each pro
+cessor is programmed to maintain a record of the virtual time
+
+of the last message transmitted from each of its output
+associated with that given input channel and whose virtual
+channels.
+time is coincident with or after the said earlier virtual time
+11. Apparatus according to claim 8, in which each pro
+are cancelled as a group; and wherein a group cancellation
+cessor is prograrmned to maintain a list of its output chan
+message is output by the processor to other processors,
+nels in order of the time stamp of the most recently
+indicative that rollback is required to a time corresponding
+transmilted message of each channel, so that the channel
+to the said earlier virtual time, the group cancellation mes
+with the most recently-transmitted message is at the front of
+sage being sent to all destinations to which the processor has
+the the output channel list.
+already
+sent a message since that earlier virtual time, thereby
+15
+12. Apparatus according to claim 8, in which each pro
+propagating the rollback to other processes which may have
+cessor is programmed to maintain arecord of the virtual time
+been alfected.
+of the last message transmitted from each of its output
+14. A method according to claim 13, in which the group
+channels.
+cancellation
+on rollback is tentative, and the processor stores
+13. A method of simulating physical processes performed
+those messages which have been mnoelled as a group, to
+on a physical system by the parallel execution of virtual
+
+time-stamped logical processes scheduled by the transmis'
+sion of virtual-time-stamped messages on logical channels
+between distributed processors, each processor being
+arranged for forward processing and having time warp
+management for intarupting forward processing to rollback
+to a previous virtual time, and in which, upon recognition of
+the need for rollback, the processor reverts to the appropriate
+earlier virtual time and correspondingly to the appropriate
+
+determine whetha' rc-exeultion of the processes as a result
+
+of the rollback leads to the generation of messages di?erent
+from those tentatively cancelled and, if not, to send a
+restorerprevious-group message to the said destinations to
+cause restoration of the cancelled messages in the processor
+or processors at the destination or destinations.
+
+

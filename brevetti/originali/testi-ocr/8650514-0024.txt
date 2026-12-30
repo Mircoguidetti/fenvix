@@ -1,0 +1,30 @@
+U.S. Patent Feb. 11, 2014 Sheet 22 of 29 US 8,650,514 B2
+
+1801
+
+Logic region data rate = 400MHz
+
+8 loopered
+
+Required
+Frequency = 3200 MHz
+
+user specified design
+
+1802 {
+
+Frequency = 1600 MHz
+
+Copy 0 of logic region | data rate = 200MHz
+
+data rate = 400MHz
+8 loopered
+
+Copy 1 of logic region | data rate = 200MHz
+8 loopered
+
+Frequency = 1600 MHz
+
+rescaled design
+
+Figure 18

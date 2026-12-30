@@ -1,0 +1,100 @@
+US 8,928,352 B2
+
+63
+
+figured to perform different operations by different con-
+figuration data sets at different reconfiguration cycles;
+
+for a particular reconfigurable circuit that provides an out-
+put to a destination circuit through a particular reconfig-
+urable storage circuit, identifying a reconfiguration
+cycle during which the output of the particular reconfig-
+urable circuit is not used by the destination circuit; and
+
+for the identified reconfiguration cycle, defining a particu-
+lar configuration data set for configuring the particular
+reconfigurable storage circuit to close and hold a value
+that transparently passed through the particular recon-
+figurable storage circuit to the destination circuit in a
+prior reconfiguration cycle.
+
+9. The method of claim 8, wherein the particular reconfig-
+urable storage circuit has an input that is directly connected to
+an output of the particular reconfigurable circuit.
+
+10. The method of claim 8, wherein the particular configu-
+ration data set is a first configuration data set, wherein the
+particular reconfigurable storage circuit transparently passes
+said value during the prior reconfiguration cycle when con-
+figured by a second configuration data set.
+
+11. The method of claim 8, wherein the particular recon-
+figurable circuit comprises the particular reconfigurable stor-
+age circuit.
+
+12. The method of claim 8, wherein the plurality of recon-
+figurable circuits comprises a plurality of reconfigurable
+interconnect circuits, wherein the particular reconfigurable
+circuit is a reconfigurable interconnect circuit.
+
+13. The method of claim 8, wherein holding the value at the
+particular configurable storage at the identified reconfigura-
+tion cycle is for preventing unnecessary transitions from
+reaching the destination circuit.
+
+14. The method of claim 8, wherein each of the plurality of
+reconfigurable interconnect circuits comprises a set of inputs,
+at least one output, and a set of select lines to select an input
+from the set of inputs for connecting to said output.
+
+N
+on
+
+35
+
+64
+
+15. An electronic device comprising:
+
+a memory for storing sets of configuration data; and
+
+an integrated circuit (‘IC’) comprising:
+
+aplurality of configurable logic circuits for configurably
+performing computations; and
+
+a plurality of configurable interconnect circuits for con-
+figurably passing signals to and from said plurality o
+configurable logic circuits,
+
+wherein each configurable interconnect circuit com-
+prises (i) a selection circuit for selecting from a plu-
+rality of inputs to the configurable interconnect circut
+as an output and (ii) a plurality of configurable storage
+elements for configurably storing signals from the
+output of the selection circuit, each of the plurality o
+configurable storage elements having a direct connec-
+tion from the output of the selection circuit withow
+any intervening configurable circuit.
+
+16. The electronic device of claim 15, wherein each of the
+plurality of configurable storage elements is configured inde-
+pendently from other configurable storage elements of the
+configurable interconnect circuit.
+
+17. The electronic device of claim 15, wherein at least one
+of the plurality of configurable storage elements is configured
+to pass the signal received from the selection circuit.
+
+18. The electronic device of claim 17, wherein at least one
+of the plurality of configurable storage elements is configured
+to store a previously selected signal from the selection circuit.
+
+19. The electronic device of claim 15, wherein the selection
+circuit is tightly coupled with the plurality of configurable
+storage elements within the configurable interconnect circuit.
+
+20. The electronic device of claim 15, wherein each con-
+figurable storage element in the configurable interconnect
+circuit is a latch.
+

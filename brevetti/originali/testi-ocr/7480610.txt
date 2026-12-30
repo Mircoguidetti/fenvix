@@ -1,0 +1,711 @@
+US007480610B2
+
+(12) Unlted States Patent
+
+(10) Patent N0.2
+
+Scott et a].
+(54)
+
+US 7,480,610 B2
+
+(45) Date of Patent:
+
+SOFTWARE STATE REPLAY
+
+Inventors: Charles
+David (:IW-Scott’
+Selvidge’
+Santa Wellesley,
+Clara’ MA
+_
+
+~
+
+Jan. 20, 2009
+
+5,680,583 A
+
+10/1997 Kuijsten
+
+5,754,827 A *
+
+5/1998
+
+Barbier et al.
+
+.............. .. 703/14
+
+3333’??? Ai i* 15/1333 Eire?
+Barbier “311
+et al.
+
+"Gig/3133
+
+6,061,511
+,
+,
+A *
+
+5/2000
+
+’
+
+6,265,894 B1*
+6,817,001 B1 *
+
+7/2001 Reblewski et al.
+11/2004 Kudlugi et al.
+
+326/39
+.... .. 716/6
+
+7,035,787 B2 *
+
+4/2006
+
+.
+
+(73)
+
+Asslgneei Mentor Graphics Corporation,
+Wilsonville, OR (Us)
+
+2004/0044510 A1 *
+2004/0078187 A1 *
+
+3/2004 Zolotov et al. .
+4/2004 Reblewski
+
+2004/0093541 A1 *
+
+5/2004
+
+(*)
+
+Notice:
+
+’
+
+(FR)
+_
+
+Subject to any disclaimer, the term of this
+
+(22)
+
+Filed;
+
+703/28
+
+703/ 14
+703/28
+
+................. .. 714/724
+
+OTHER PUBLICATIONS
+Kudlugi et al., “Static Scheduling of Multidomain Circuits for Fast
+Functional Veri?cation” Computer-Aided Design of Integrated Cir
+cuits and Systems. Nov. 2002, vol. 21, Issue 11, pp. 1253-1268.*
+
+JUL 12, 2005
+
+(65)
+
+Jain et al.
+
+.
+
+(Connnued)
+
+U-S-C- 154(b) by 0 daysAppl. No.: 11/181,036
+
+Reblewski
+
+703/28
+
+_
+
+patent is extended or adjusted under 35
+(21)
+
+Maranltgz
+ev1 eea....
+et al.
+
+Prior Publication Data
+
+(Connnued)
+
+Primary ExamineriKandasamy Thangavelu
+Us 2006/0074622 A1
+(60)
+
+(58)
+
+(74) Attorney, Agent, or FirmiBanner & Witcoff, Ltd.
+
+Related U.S. Appllcatlon Data
+Provisional application No. 60/587,757, ?led on Jul.
+12, 2004_
+
+(51) Int. Cl.
+G06F 9/455
+(52)
+
+Apr' 6’ 2006
+
+(57)
+
+ABSTRACT
+
+A tool for emulation systems that obtains the state values for
+only discrete partitions of a circuit design. When a partition is
+
+(2006.01)
+
+being emulated, the emulation system obtains the input val
+ues for the speci?ed partition at each clock cycle and the state
+
+us. Cl. ........................... .. 703/23; 703/14; 703/28;
+
+values for the speei?ed Partition at intervals- Using the State
+
+703/18; 716/1; 716/7; 716/4; 716/5
+
+and input values with a software model of the speci?ed circuit
+
+Field of Classi?cation Search ................. .. 703/14,
+703/23 28 18- 716/1 7 4 5- 702/181
+
+design Partition, the teel ealeulates the State values fer the
+partition at every clock cycle. The software model may cor
+
+702/1327.s 712/724. ’71’3/4’00’. 370/389’
+
+respondto the partitioning informationusedto implementthe
+
+See application ?le forscomplete ssearch histsory
+
+circuit design across multiple con?gurable logic element
+
+References Cited
+
+devices, such as FPGAs. Thus, each software model may
+correspond to the portion of a circuit design emulated on a
+
+(56)
+
+discrete FPGA integrated circuit.
+
+US. PATENT DOCUMENTS
+5,649,176 A
+
+22 Claims, 24 Drawing Sheets
+
+7/1997 Selvidge et al.
+
+EMULATOR
+
+MODEL
+CREATION
+MODULE
+
+SOFTWARE STATE
+REPLAY TOOL
+
+DATA SAMPLING
+MODULE
+
+303
+
+305
+
+SOFTWARE
+STATE REPLAY ./307
+MODELS
+
+1
+DATA OUTPUT INTERFACE TOOL
+
+309
+
+/
+
+US 7,480,610 B2
+Page 2
+Kudlugi et al. “Static Scheduling of Multi-Domain Memories for
+
+US. PATENT DOCUMENTS
+
+Functional Veri?cation” IEEE/ACM Int’l Conf. on CAD. 2001. pp.
+2004/0093571 A1*
+
+5/2004
+
+2004/0216063 A1*
+2004/0221249 A1*
+
+10/2004 Dickey et al. ..
+11/2004 Lahner et al. ..
+
+Jain et al.
+
+.................... .. 716/5
+
+2004/0243376 A1*
+
+12/2004
+
+2004/0267489 A1 *
+2005/0068949 A1*
+
+12/2004 Reblewski et al.
+3/2005 Diehl et al. ..... ..
+
+Karunaratne .... ..
+
+716/7
+716/4
+..
+
+703/18
+
+2-9.*
+Kudlugi et al. “A Transaction-Based Uni?ed Simulation/Emulation
+Architecture for Functional Veri?cation.” Proc. Design Automation
+Conf. 2001, pp. 623-628.*
+
+. 702/127
+370/389
+
+Foltin, M. et al. “Ef?cient Stimulus Independent Timing Abstraction
+
+2005/0228616 A1* 10/2005 Huang et al.
+
+702/181
+
+2006/0117274 A1*
+
+. 716/1
+
+Proc. 39th Design Automation Conference (DAC). 2002. pp. 158
+163.*
+
+6/2006 Tseng et al.
+
+Model Based on a New Concept of Circuit Block Transparency.”
+
+Singla et al., “Bipartitioning for Hybrid FPGA-software simulation”,
+OTHER PUBLICATIONS
+
+Kudlugi, M. et al. “Static Scheduling of Multiple Asynchronous
+Domains for Function Veri?cation” Proc. Design Automation Conf.
+
+(DAC 2001). Jun. 18-22, 2001. pp. 647-652.*
+
+Selvidge et al. “TIERS: Topology Independent Pipelined Routing
+and Scheduling for VirtualWireTM Compilation” Proc. of the 3rd Int’l
+ACM Symp. on FPGAs. 1995. pp. 25-31.*
+
+IEEE 1995*
+
+Tessier et al., “Incrermental Compilation for parallel logic veri?ca
+tion systems”, IEEE 2002.*
+Kutler et al., “Architecture driven partitioning”, IEEE 2001.*
+
+Terrill, R., “50,000 gate ASIC prototyping PLD using four Flex 8000
+devices and a programmable interconnect”, IEEE 1994.*
+
+* cited by examiner
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 1 0f 24
+
+US 7,480,610 B2
+
+101
+
+/
+EMULATION BOARD
+TO/FROM
+
+|
+
+OTHER
+EMULATION
+
+1010/
+
+EMULAT'ON '6
+
+<
+
+RECONFIGURABLE
+
+_
+
+INTERCONNECT 1c
+
+\
+
+II
+112
+
+108\
+
+3
+
+106
+
+BOARD BUS
+
+ON-BOARD TRACE
+MEMORY
+
+ON-BOARD DATA
+
+PROCESSING RESOURCES /
+
+A0
+/A
+
+100
+
+A
+
+TO/FROM i;
+
+CONTROL
+WORKSTATION
+
+FIG. 1
+
+102
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 3 0f 24
+
+US 7,480,610 B2
+
+100
+
+EIVIULATOR
+301
+v
+
+V
+
+Cg?
+
+SOFTWARE STATE
+
+DATA SAMPLING
+
+MODULE
+
+REPLAY TOOL
+
+MODULE
+
+303/ \
+
+/
+
+SOFTWARE
+
+STATE REPLAY /307
+MODELS
+309
+
+v
+DATA OUTPUT INTERFACE TOOL
+
+FIG. 3
+
+/
+
+\305
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 4 0f 24
+
+FIG. 4
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 5 0f 24
+
+US 7,480,610 B2
+
+WT
+MODIFIED
+LOGIC
+
+CIk
+
+FIG. 5
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 6 0f 24
+
+US 7,480,610 B2
+
+COMBINATIONAL FEED-THROUGH:
+_
+
+\
+
+NO NEED FOR SSR TO COMPUTE
+
+COMBINATIONAL LOGIC
+DRIVES OUTPUT ONLY:
+. ___ NO NEEDTO COMPUTE
+
+>
+
+O
+\
+
+/
+gQE/ISLNAHONAL LOGIC DRIVES > —( 3
+SSR MUST COMPUTE
+
+FIG. 6
+
+)
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 7 0f 24
+
+US 7,480,610 B2
+
+IF PATHS OF DIFFERENT LENGTHS H1 AND 2
+
+NOTE THAT PATH LENGTHS
+
+FOLLOW FROM THE CROSS-DOMAI INPU ,“PREVIOUS"
+VALUES TO REPRODUCE THE RACE RESULTS MAY
+DERIVE FORM DIFFERENT SAMPLES:
+-PATH LENGTH p2 REQUIRES SAMPLES FROM TIME t1
+-PATH LENGTH p1 REQUIRES SAMPLES FROM TIME t2
+
+AND SAMPLE TIMES ARE
+BOTH MEASURED IN VCYCLES
+
+.
+
+ItI
+
+f
+SAMPLES ATT'IIES "1 t2, t3
+IN SOME OTHER DOMAIN 2
+
+<_P2—>
+
+SAMPLEATT|MEt4|NDOMA|N1
+
+.
+
+D1
+
+)r/sANE DOMAIN AS SSR
+
+It2
+
+It3
+
+t4
+
+(MODEL)
+'
+
+O—>O
+SAMPLES TAKEN AT TIME t3 ARE
+NORMALLY PRESENTED TO SSR BASED
+ON CURRENT VALUEAT TIME t4
+
+FIG. 7
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 8 0f 24
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 9 0f 24
+
+US 7,480,610 B2
+
+F2.1
+FPGA INPUT SAMPLED WITH NEW VALUE,
+{h BUT FZFLOP STILL SAMPLES OLD VALUE
+
+FIG. 9
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 10 0f 24
+
+FIG. 10
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+(AVJ) U
+
+Sheet 11 0124
+
+Q
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 12 0f 24
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 13 0f 24
+
+FIG. 13
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 14 0f 24
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 15 0f 24
+
+FIG. 15
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 16 0f 24
+
+FIG. 16
+
+US 7,480,610 B2
+
+US. Patent
+
+Jan. 20, 2009
+
+Sheet 17 0f 24
+
+US 7,480,610 B2
+
+REPETITIVE SCHEDULING OF C
+
+AND FOLLOWING TINIESLICE(S)
+
+CIkI
+
+CIkITIMESLICES: I I IAI I I
+CIk2
+
+‘~_ __------- ___.__-____ ~_
+
+_
+
+CIk2 TIIVIESLICES:
+
+FIG. 17
+
+US. Patent
+
+Jan. 20, 2009
+
+C|k1
+
+I ‘IA
+
+C|k2
+
+‘\\\
+
+(I:
+
+Sheet 18 0f 24
+
+\\ ' I A
+
+US 7,480,610 B2
+
+(I: \\
+
+I I I,’ \\\\ I—I—I,'I-I—I—
+I
+I!
+‘\\~
+
+[I
+
+\\\~B "’I’
+
+CASE
+CANNOT
+1 ' TRAN‘STTIONON
+BE SEEN ON NEXT EDGE
+EDGE
+
+INTERLEAVED WELL: B PRECEDES C.
+
+OF CIkI BECAUSE TRANSPORT OF B
+FOLLOWS TRANSPORT OF C.
+
+BUT PREVIOUS TRANSITION ON B IS
+MISSED ENTIRELYI
+
+FIG. 18
+
+

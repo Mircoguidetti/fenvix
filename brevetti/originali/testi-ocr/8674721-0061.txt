@@ -1,0 +1,175 @@
+US 8,674,721 B2
+
+11
+
+FIG. 33 illustrates an alternative placement and use of
+multiple storage elements within the routing fabric to provide
+long term storage of some embodiments.
+
+FIG. 34A illustrates different examples of clock and con-
+figuration data signals 3400 that may be used to drive circuits
+of the IC.
+
+FIG. 34B provides an illustrative embodiment of the func-
+tionality provided by placing clocked storage elements within
+the routing fabric of a contigurable IC of some embodiments.
+
+FIG. 35 illustrates placement of a clocked storage element
+within the routing fabric of a configurable IC of some
+embodiments.
+
+FIG. 36 illustrates alternative embodiments of clocked
+storage elements placed within the routing fabric of a config-
+urable IC of some embodiments.
+
+FIG. 37 illustrates a circuit representation of a configurable
+clocked storage element of some embodiments.
+
+FIG. 38A illustrates a transparent storage element placed
+between a first circuit’s output and a second circuit’s input of
+some embodiments.
+
+FIG. 38B illustrates the operation of the circuit from FIG.
+38A where the output is latched and unlatched in alternating
+reconfiguration cycles of some embodiments.
+
+FIG. 38C illustrates the operation of the circuit from FIG.
+38A where the output is latched for multiple reconfiguration
+cycles of some embodiments.
+
+FIG. 39 illustrates the timing of the circuit from FIG. 384
+under the operating conditions described by FIG. 38B of
+some embodiments.
+
+FIG. 40 illustrates the timing of the circuit from FIG. 38A
+under the operating conditions described by FIG. 38C of
+some embodiments.
+
+FIG. 41A illustrates a clocked storage element placed
+between a first circuit’s output and a second circuit’s input of
+some embodiments.
+
+FIG. 41B illustrates the operation of the circuit from FIG.
+41A of some embodiments.
+
+FIG. 42 illustrates the timing using different embodiments
+of the circuit from FIG. 41A of some embodiments.
+
+FIG. 43 illustrates a configurable clocked storage element
+placed between a first circuit’s output and a second circuit’s
+input of some embodiments.
+
+FIG. 44 illustrates the timing of the circuit from FIG. 43
+using different configuration data of some embodiments.
+
+FIG. 45 illustrates alternative placements of storage ele-
+ments within the routing fabric or within the reconfigurable
+tile structure of some embodiments.
+
+FIG. 46 illustrates the use of several storage elements over
+multiple reconfiguration cycles of some embodiments.
+
+FIG. 47A illustrates a process for using the storage element
+of FIG. 15 to prevent bit flicker at the output of the storage
+element.
+
+FIG. 47B illustrates a process for using the storage element
+of FIG. 15 to prevent bit flicker at the output of a reconfig-
+urable interconnect circuit associated with the storage ele-
+ment.
+
+FIG. 48 illustrates a portion of a configurable IC of some
+embodiments of the invention of some embodiments.
+
+FIG. 49 illustrates a more detailed example of data between
+a configurable node and a configurable circuit arrangement
+that includes configuration data that configure the nodes to
+perform particular operations of some embodiments.
+
+FIG. 50 illustrates a system on chip (“SoC”) implementa-
+tion of a configurable IC of some embodiments.
+
+FIG. 51 illustrates an embodiment that employs asystem in
+package (“SiP”) implementation for a configurable IC of
+some embodiments.
+
+15
+
+20
+
+35
+
+12
+
+FIG. 52 conceptually illustrates a more detailed example of
+a computing system that has an IC, which includes one of the
+invention’s configurable circuit arrangements of some
+embodiments.
+
+DETAILED DESCRIPTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+I. Overview
+
+Some embodiments provide a configurable integrated cir-
+cuit (“IC”) that includes a configurable routing fabric with
+storage elements. Examples of such storage elements include
+transparent storage elements (e.g. latches) and non-transpar-
+ent storage elements (e.g. registers). A latch is a storage
+element that can operate transparently, not needing, for
+example, a clock signal. Specifically, based on an enable
+signal, a latch either holds its output constant (i.e., is closed)
+or passes its input to its output (i.e., is open). For instance, a
+latch (1) might pass a signal on its input terminal to its output
+terminal when the enable signal is not active (e.g., when the
+signal on the enable terminal is logic low) and (2) might store
+a value and hold its output constant at this value when the
+enable signal is active (e.g., when the signal is logic high).
+Such a latch typically stores the value that it was receiving
+when the enable signal transitions from its inactive state (e.¢.,
+low) to its active state (e.g., high). Some latches do not
+include a separate enable signal, instead the input signal (or
+combination of input signals) to the latch acts as an enable
+signal.
+
+A register is a storage element that cannot operate trans-
+parently. For instance, some registers operate based on a
+control signal (e.g., a periodic clock signal) received on the
+control terminal. Based on this signal, the register either holds
+its output constant or passes its input to its output. For
+instance, when the control signal makes a transition (e.g.,
+goes from logic low to logic high), the register samples its
+input. Next, when the control signal is constant or makes the
+other transition, the register provides at its output the value
+that it most recently sampled at its input. In a register, the
+input data typically must be present a particular time interval
+before and after the active clock transition. A register is often
+operated by a clock signal that causes the register to pass a
+value every clock cycle, while a latch is often controlled by a
+control signal and may pass or hold its value irrespective of
+the control signal’s relationship to any clock signal. However,
+in other cases, a latch may be directly controlled by a clock
+signal while a register is controlled by another, non-periodic,
+control signal.
+
+The IC of some embodiments also includes other config-
+urable circuits for configurably performing operations (e.g.,
+logic operations). In some of these embodiments, the config-
+urable circuits of the IC are arranged in a particular manner,
+¢.g., in groups of the circuits (or “tiles’’) that include multiple
+inputs and outputs. In some embodiments, the configurable
+circuits and/or storage elements are sub-cycle reconfigurable
+circuits and/or storage elements that may receive different
+configuration data in different sub-cycles. A sub-cycle in
+some embodiments may be a division of a clock cycle (i.e.,
+

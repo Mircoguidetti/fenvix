@@ -1,0 +1,37 @@
+U.S. Patent Jun. 4, 2013 Sheet 38 of 52 US 8,456,190 B2
+
+3800
+3810 TV,
+OPx P| IPy
+Config
+Data
+
+Figure 38A
+
+3820
+
+New Data only
+available to next
+input every other
+subcycle (at best)
+
+TV Latched, Unable
+to store new data
+
+Space
+
+Figure 38B
+
+.
+
+Sub-cycle 4 OPxg —>
+
+Data available to
+next input every
+subcycle after
+latched (until
+released)
+
+Space
+
+Figure 38C

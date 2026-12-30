@@ -1,0 +1,177 @@
+US 7,512,728 B2
+
+185
+
+binational component S7 (not shown in FIG. 31) is just the
+output q3 of the register S3. The sigin, sigout, and software
+clock 920 are also modeled.
+
+Once the hardware model has been determined, the system
+can then map, place, and route the model into one or more
+chips. This particular example can actually be implemented
+ona single Altera FLEX 10K chip, but for pedagogic pur-
+poses, this example will assume that two chips will be
+required to implement this hardware model. FIG. 32 shows
+one particular hardware model-to-chip partition result for this
+example.
+
+Tn FIG. 32, the complete model (except for the I/O and
+clock edge register) is shown with the chip boundary repre-
+sented by the dotted line. This result is produced by the
+SEmulation system’s compiler before the final configuration
+file is generated. Thus, the hardware model requires at least
+three wires between these two chips for wire lines 921, 922,
+and 923. To minimize the number of pins/wires needed
+between these two chips (chip 1 and chip 2), either another
+model-to-chip partition should be generated or a multiplexing
+scheme should be used.
+
+Analyzing this particular partition result shown in FIG. 32,
+the number of wires between these two chips can be reduced
+to two by moving the sigin wire line 923 from chip 2 to chip
+1. Indeed, FIG. 33 illustrates this partition. Although the
+particular partition in FIG. 33 appears to be a better partition
+than the partition in FIG. 32 based solely on the number of
+wires, this example will assume that the SEmulator system
+has selected the partition of FIG. 32 after the mapping, place-
+ment, and routing operations have been performed. The par-
+tition result of FIG. 32 will be used as the basis for generating
+the configuration file.
+
+FIG. 34 shows the logic patching operation for the same
+hypothetical example, in which the final realization in two
+chips is shown. The system used the partition result of FIG. 32
+to generate the configuration files. The address pointers are
+not shown, however, for simplicity purposes. Two FPGA
+chips 930 and 940 are shown. Chip 930 includes, among other
+elements, a partitioned portion of the user’s circuit design, a
+TDM unit 931 (receiver side), the software clock 932, and I/O
+bus 933. Chip 940 includes, among other elements, a parti-
+tioned portion of the user’s circuit design, a TDM unit 941 for
+the transmission side, the software clock 942, and I/O bus
+943. The TDM units 931 and 941 were discussed with respect
+to FIGS. 9(A), 9(B), and 9(C).
+
+These chips 930 and 940 have two interconnect wires 944
+and 945 that couple the hardware model together. These two
+interconnect wires are part of the interconnections shown in
+FIG. 8. Referring to FIG. 8, one such interconnection is
+interconnection 611 located between chip F32 and F33. In
+one embodiment, the maximum number of wires/pins for
+each interconnection is 44. In FIG. 34, the modeled circuit
+needs only two wires/pins between chips 930 and 940.
+
+These chips 930 and 940 are coupled to the bank bus 950.
+Because only two chips are implemented, both chips are in
+the same bank or each is residing in a different bank. Opti-
+mally, one chip is coupled to one bank bus and the other chip
+is coupled to another bank bus to ensure that the throughput at
+the FPGA interface is the same as the throughput at the PCI
+interface.
+
+The foregoing description of a preferred embodiment of
+the invention has been presented for purposes of illustration
+and description. It is not intended to be exhaustive or to limit
+the invention to the precise forms disclosed. Obviously, many
+modifications and variations will be apparent to practitioners
+skilled in this art. One skilled in the art will readily appreciate
+that other applications may be substituted for those set forth
+
+5
+
+Ne
+
+0
+
+25
+
+45
+
+65
+
+186
+
+herein without departing from the spirit and scope of the
+present invention. Accordingly, the invention should only be
+limited by the claims included below.
+
+I claim:
+
+1. An apparatus for inter-chip communication in a logic
+verification system, comprising:
+
+a reconfigurable hardware accelerator configured to evalu-
+atea hardware model ofa user design, the reconfigurable
+hardware accelerator including a first chip configured
+with a first portion of the hardware model and a second
+chip configured with a second portion of the hardware
+model, the first and second chips being coupled through
+an M-bit wide conductive element;
+
+event detection logic in the first chip for detecting at leas
+one changed N-bit signal group of a plurality of N-bi
+signal groups that changed in value in the first portion o
+the hardware model and at least one idle N-bit signa’
+group of the plurality of N-bit signal groups that did no
+change in value in the first portion of the hardware
+model;
+
+transmission logic in the first chip for transmitting, M bits
+at atime across the M-bit conductive element, only thea
+least one changed N-bit signal group to the exclusion o
+the at least one idle N-bit signal group; and
+
+reception logic in the second chip for receiving the at leas
+one changed N-bit signal group to the second portion o
+the hardware model.
+
+2. The apparatus of claim 1, wherein N>M and the trans-
+mission logic is configured to divide the N-bit signal group
+into M-bit data groups, and wherein the transmission logic
+further comprises:
+
+scan-out logic for selecting the M-bit data groups for trans-
+mission across the M-bit conductive element.
+
+3. The apparatus of claim 1, wherein each N-bit signal
+group is associated with an identifying header, the reception
+logic further comprising:
+
+header decode unit for receiving the M-bit data groups and
+determining to which N-bit signal group these M-bit
+data groups belong.
+
+4. The apparatus of claim 1, wherein N>M and the trans-
+mission logic is configured to divide the N-bit signal group
+into M-bit data groups, and wherein the packet scheduler
+transmits its M-bit data groups when it holds a token.
+
+5. The apparatus of claim 4, wherein the packet scheduler
+holds a token when it receives the token and an event indica-
+tion.
+
+6. The apparatus of claim 4, wherein the packet scheduler
+passes a token when it receives the token and no event indi-
+cation has been received.
+
+7. A data transmission communication system, in a logic
+verification system evaluating a hardware model of a user
+design, for the transmission of a plurality of N-bit signal
+groups from a first portion of the hardware model configured
+in a first chip to a second portion of the hardware model
+configured in a second chip, the first and second chips being
+coupled together through an M-bit wide conductive element,
+comprising:
+
+an event detector network for detecting a change in value
+among the N-bit signal groups generated by the first
+portion of the hardware model and providing an event
+indication identifying the particular signal group that
+changed in value; and
+
+a scheduler for selecting only the N-bit signal group that
+changed in value to the exclusion of unchanged ones of
+the N-bit signal groups and scheduling its transmission
+from the first chip to the second portion of the hardware
+model in the second chip.
+

@@ -1,0 +1,17 @@
+U.S. Patent Nov. 2, 2010 Sheet 44 of 69 US 7,825,685 B2
+
+Storage Elemont / Storage Element /
+1* Stage 1* Stage
+
+BL 2730 BL 2730
+
+2° Stage 2710 }
+
+INO
+
+Decoder
+
+Configurable Circuits
+2740
+
+Figure 27

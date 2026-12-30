@@ -1,0 +1,33 @@
+U.S. Patent Mar. 31, 2009 Sheet 74 of 102 US 7,512,728 B2
+
+CONTROL OF DATA-OUT CYCLE
+
+2329
+
+Ext_out_er
+look up table
+\
+
+\
+
+4
+
+L
+
+\
+<— For GHIPO
+
+f— For CH\Pm1
+
+\
+\
+\
+
+H2S_PTR[4:0]
+(for both H2S data
+bg and H2X data)
+
+Pointer State
+machine
+
+FIG. 71

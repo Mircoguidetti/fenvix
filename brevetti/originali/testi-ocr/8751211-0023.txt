@@ -1,0 +1,125 @@
+US 8,751,211 B2
+
+27
+
+Processing Elements (PEs) having execution dependen-
+cies, each execution dependency specifying that a
+respective first PE is to be executed before a respective
+second PE, to compute an order for executing the PEs on
+a multiprocessor device, which comprises a second plu-
+rality of processors operating in parallel and schedules
+the PEs for execution by the processors according to a
+built-in scheduling policy of the microprocessor device,
+such that each second PE depending on a first PE is
+located in the order at least a predetermined number of
+slots after the respective first PE so that the order induces
+concurrent execution of the PEs by different ones of the
+processors without violating the execution dependen-
+cies irrespective of the scheduling policy of the multi-
+processor device, and to cause the processors to execute
+the PEs in accordance with the computed order and the
+scheduling policy so as to simulate the design,
+
+wherein the CPU is arranged to evaluate simulation state
+values at respective time intervals, and to store the simu-
+lation state values in at least one operational mode
+selected from a group of modes consisting of a continu-
+ous mode in which the simulation state values are stored
+continuously, and a snapshot mode in which only
+selected snapshots of the simulation state values are
+stored.
+
+61. Apparatus for design simulation, comprising:
+
+amultiprocessor device, which comprises multiple proces-
+sors configured to operate in parallel and schedules
+execution by the processors according to a built-in
+scheduling policy; and
+
+a Central Processing Unit (CPU), which is arranged to
+partition the definition of a verification task of a design
+into a plurality of atomic Processing Elements (PEs)
+having execution dependencies, each execution depen-
+dency specifying that a first respective PE is to be
+executed before a second respective PE, to compute an
+order for executing the PEs on the multiple processors of
+the multiprocessor device, such that each second PE
+depending on a first PE is located in the order at least a
+predetermined number of slots after the respective first
+PE so that the order induces concurrent execution of the
+PEs by different ones of the processors without violating
+the execution dependencies irrespective of the schedul-
+ing policy of the multiprocessor device, and to cause the
+processors to execute the PEs in accordance with the
+computed order and the scheduling policy so as to simu-
+late the design,
+
+wherein the CPU is arranged to preserve the execution
+dependencies by inserting dummy PEs into the order.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+28
+62. A computing apparatus, comprising:
+an interface, which is coupled to accept a definition of
+computing task; and
+a Central Processing Unit (CPU), which is arranged to
+partition the definition into a first plurality of atomic
+Processing Elements (PEs) having execution dependen-
+cies, each execution dependency specifying that a
+respective first PE is to be executed before a respective
+second PE, to compute an order for executing the PEs on
+a multiprocessor device, which comprises a second plu-
+rality of processors operating in parallel and schedules
+the PEs for execution by the processors according to a
+built-in scheduling policy of the microprocessor device,
+such that each second PE depending on a first PE is
+located in the order at least a predetermined number of
+slots after the respective first PE so that the order induces
+concurrent execution of the PEs by different ones of the
+processors without violating the execution dependen-
+cies irrespective of the scheduling policy of the multi-
+processor device, and to cause the processors to execute
+the PEs in accordance with the computed order and the
+scheduling policy so as to produce a result of the com-
+puting task,
+wherein the CPU is arranged to preserve the execution
+dependencies by inserting dummy PEs into the order.
+63.A computer software product for design simulation, the
+product comprising a non-transitory computer-readable
+medium, in which program instructions are stored, which
+instructions, when read by a computer, cause the computer to
+partition a definition of a verification task of a design into a
+first plurality of atomic Processing Elements (PEs) having
+execution dependencies, each execution dependency speci-
+fying that a first respective PE is to be executed before a
+second respective PE, to compute an order for executing the
+PEs on a multiprocessor device, which comprises a second
+plurality of processors operating in parallel and schedules the
+PEs for execution by the processors according to a built-in
+scheduling policy of the microprocessor device, such that
+each second PE depending on a first PE is located in the order
+at least a predetermined number of slots after the respective
+first PE so that the order induces concurrent execution of the
+PEs by different ones of the processors without violating the
+execution dependencies irrespective of the scheduling policy
+of the multiprocessor device, and to cause the processors to
+execute the PEs in accordance with the computed order and
+the scheduling policy so as to simulate the design,
+wherein the program instructions are arranged to preserve
+the execution dependencies by inserting dummy PEs
+into the order.

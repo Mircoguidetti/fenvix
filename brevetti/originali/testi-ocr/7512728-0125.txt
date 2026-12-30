@@ -1,0 +1,150 @@
+US 7,512,728 B2
+
+43
+
+ments, the RCC System does not compress the primary inputs
+for recording into the input history file.
+
+Why does the RCC Computing System 2600 deliver the
+primary inputs to the RCC Hardware Accelerator for evalu-
+ation when these outputs will not be saved at all during the fast
+simulation period? The RCC System needs to save the hard-
+ware states of the design based on its evaluation of the pri-
+mary inputs from the beginning of the simulation to simula-
+tion time t3. An accurate snapshot of the hardware model
+states cannot be obtained at simulation time t3 unless the
+hardware model has evaluated the entire history of primary
+inputs from the beginning to this point t3, not the inputs from
+just simulation time t3. Logic circuits have memory attributes
+that will affect the results of the evaluation based on the order
+of the inputs. Thus, if the primary inputs from just simulation
+time 3 (or the simulation time immediately prior to simula-
+tion time 3) are fed to the hardware model for evaluation, the
+hardware model will probably exhibit the wrong states at this
+simulation time t3.
+
+Why is the hardware model states saved for simulation
+time t3? A large design with over a million gates and over a
+million simulation time steps cannot be debugged in a rela-
+tively short period of time. The user needs multiple simula-
+tion sessions to debug this design. To quickly move from one
+simulation session to the next, the RCC System saves the
+hardware states (along with the compressed primary inputs)
+from simulation time t3 so that the user can debug the next
+simulation session range which begins at simulation time 3.
+With the saved hardware model states, the user need not
+simulate from the very beginning of the simulation; rather, the
+user can quickly and conveniently return to simulation time t3
+after debugging the design from simulation time t0 to simu-
+lation time t3. The hardware model states at stimulation time
+13, saved in the simulation history file, represent the correct
+snapshot of his design that is a reflection of the entire history
+of primary inputs up to that point.
+
+The hardware model in the RCC Hardware Accelerator
+2620 provides internal hardware states on line 2611 to the
+RCC Computing System 2600, so that the RCC Computing
+System 2600 can build or regenerate the various logic ele-
+ments (e.g., combinational logic) in the software model, if
+necessary and desired by the user. But, as noted above, the
+user is not concerned with observing the software simulation
+during the fast simulation of the simulation session range.
+Accordingly, these internal hardware states from the RCC
+Hardware Accelerator are not saved in the system disk, since
+the internal hardware states will not be examined by the user
+for bugs for now.
+
+At simulation time 13, or at the end of the simulation
+session range, this particular fast simulation operation ceases.
+The evaluation results or primary outputs (e.g., register val-
+ues) from the design’s hardware model in the RCC Hardware
+Accelerator 2620 corresponding to simulation time t3 are
+saved in the simulation history file. This is done so that when
+the user has debugged the design from simulation time t0 to
+simulation time t3, he can then proceed straight to simulation
+time t3 for further debugging as necessary. The user need not
+rerun the simulation from simulation time t0 to debug his
+design at some point beyond simulation time t3.
+
+Tn sum, from simulation time t0 to simulation time 13 (i.e.,
+simulation session range), the user is essentially accelerating
+the design by feeding the RCC Hardware Accelerator 2620
+with the primary inputs from the test bench process 2603 on
+line 2610 while at the same time compressing the same pri-
+mary inputs and saving them into system disk for future
+reference. The RCC Computing System 2600 needs to save
+the primary inputs (compressed or otherwise) in the input
+
+44
+
+history file to reproduce the debug session. The compression
+operation also occurs in parallel with the data evaluation in
+the RCC Hardware Accelerator 2620. Finally, at simulation
+time t3 at the end of the simulation session range, the RCC
+System saves the state information of the hardware model
+into a simulation history file.
+
+In one embodiment of the present invention, all recorded
+compressed primary inputs from the simulation session range
+are part of the same file that will be modified later for the
+hardware state information from simulation time 3. In
+another embodiment, the saved information from the simula-
+tion session range and the hardware state information from
+simulation time t3 are each saved as distinct files in system
+disk. Similarly, any of the above described files may be modi-
+fied with the VCD on-demand information that is created later
+for the simulation target range. Alternatively, the VCD on-
+demand information may be saved in a distinct VCD file in
+system disk that is separate from the compressed primary
+input file and the simulation time t3 hardware state informa-
+tion file. In other words, in accordance with one embodiment
+of the present invention, the input history file, the simulation
+history file, and the VCD file may be incorporated together in
+one file. In another embodiment, the input history file, the
+simulation history file, and the VCD file may be separate files.
+Also, the input history file and the simulation history file may
+be incorporated in one file that is separate from the VCD file.
+
+The compression scheme will now be discussed. In accor-
+dance with one embodiment of the present invention, the
+RCC System’s compression logic allows for a compression
+ratio of 20x for the primary input events with 10% input
+events per simulation time step. Thus, a large ASIC design
+having over a million gates may require 200 primary input
+events. For 10% input events per simulation time step,
+approximately 20 inputs need to be compressed and recorded.
+If each input signal is 2 bytes long, 20 input signals results in
+40 bytes of data need to be processed at the primary inputs per
+simulation time step. For a compression ratio of 20x, the 40
+bytes of data can be compressed to 2 bytes of data per simu-
+lation time step. Thus, for a design that requires about 1
+million simulation time steps, the RCC System compresses
+the primary inputs to 2 Mega bytes of data. A file of this size
+can be easily managed by any computing file system and the
+waveform viewer. In one embodiment, ZIP compression is
+used.
+
+In accordance with one embodiment, the primary input
+compression is performed in parallel with the primary input
+evaluation by the RCC Hardware Accelerator 2620; input
+history file generation occurs concurrently with the primary
+input evaluation. Accordingly, the compression scheme pro-
+vides no direct negative impact on the RCC System’s perfor-
+mance. The only possible bottleneck is the process of record-
+ing the compressed primary inputs into the system disk.
+However, since the data is highly compressed, the RCC Sys-
+tem experiences less than 5% slowdown for most designs
+running at 50,000 simulation time steps per second.
+
+As for the specific manner in which recording is controlled
+in the RCC System, the user must first use the $rec(record)
+command to initialize the RCC recording feature in accor-
+dance with one embodiment of the present invention:
+
+$rec(record, name, <disk space>, <checkpoint con-
+trol>);
+
+An explanation of the arguments name, <disk space>, and
+<checkpoint control> will now be discussed. The “name”
+argument is the record name for the current simulation ses-
+sion range. Different names are required to distinguish dif-

@@ -1,0 +1,38 @@
+U.S. Patent
+
+Aug. 12, 2014 Sheet 23 of 32
+LUT ROW LAYOUT
+Sco
+SCl
+SC2
+S$C3
+2410
+
+CONFIGURATION DATA STORED
+
+CONFIGURATION DATA
+
+US 8,806,404 B2
+
+IN CONFIGURATION STORAGE PRESENTED TO LUTS
+CELLS DURING RUNTIME DURING RUNTIME
+sco [AT@[u[e[ele] sco [ATeTu[e[e]<]
+scl A ] D u u u
+S$C2 u u u u u u
+S8c3 F]F]F] FF] FYE 8c3 Fl] FF FF
+2420 2430
+SELECT LINE TIMING DIAGRAM
+| sco scl | sCc2 | $C3
+sELoO | |
+Os a
+| | |
+SFLI on
+off |
+| | |
+SEL2 on| | |
+Cl
+| | |
+SEL3 _ |
+off 2440
+
+Figure 24

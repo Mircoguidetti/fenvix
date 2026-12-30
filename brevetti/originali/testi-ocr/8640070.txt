@@ -1,0 +1,2173 @@
+US008640070B2
+
+(12) United States Patent
+Asaad et a].
+(54)
+
+6,484,280 B1
+7,323,771 B2
+7,424,416 B1
+
+METHOD AND INFRASTRUCTURE FOR
+CYCLE-REPRODUCIBLE SIMULATION ON
+LARGE SCALE DIGITAL CIRCUITS ON A
+COORDINATED SET OF
+FIELD-PROGRAMMABLE GATE ARRAYS
+
+Inventors: Sameh W Asaad, Briarcliff Manor, NY
+
+WO
+
+WO20060l2335
+
+(US); Ralph E Bellofatto, Ridge?eld,
+(US); Mohit Kapur, Sleepy Hollow, NY
+(US); Benjamin D Parker, Peekskill,
+NY (US); Thomas Roewer, Danbury,
+CT (US); JoseA Tierno, Stamford, CT
+
+(Us)
+
+5/2006
+
+OTHER PUBLICATIONS
+Dietmar Tutsch, et al., “CINSim-A Component based Interconnec
+
+tion network simulator for Modeling Dynamic Recon?guration”,
+Proceedings 12th Intern’t Conference ASMTA 2005.
+Primary Examiner * Thuan Do
+Assistant Examiner * Mohammed Alam
+
+(74) Attorney, Agent, or Firm * Anne V. Dougherty;
+
+(73) Assignee: International Business Machines
+Notice:
+
+ll/2002 Moberly
+l/2008 Fujita
+9/2008 Cavanagh
+
+FOREIGN PATENT DOCUMENTS
+
+CT (US); Bernard Brezzo, Somers, NY
+(US); Charles L Haymes, Fair Lawn, NJ
+
+(*)
+
+Jan. 28, 2014
+
+(Continued)
+
+(FPGAS)
+(75)
+
+US 8,640,070 B2
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Corporation, Armonk, NY (US)
+
+Otterstedt, Ellenbogen & Kammer, LLP
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+(57)
+
+U.S.C. l54(b) by 507 days.
+
+A plurality of target ?eld programmable gate arrays are inter
+
+ABSTRACT
+
+connected in accordance with a connection topology and map
+portions of a target system. A control module is coupled to the
+
+(21) App1.No.: 12/941,834
+
+plurality of target ?eld programmable gate arrays. A balanced
+(22) Filed:
+
+Nov. 8, 2010
+
+(65)
+
+clock distribution network is con?gured to distribute a refer
+ence clock signal, and a balanced reset distribution network is
+
+Prior Publication Data
+US 2012/0117413 A1
+
+(51)
+(52)
+
+coupled to the control module and con?gured to distribute a
+
+reset signal to the plurality of target ?eld programmable gate
+
+May 10, 2012
+
+arrays. The control module and the balanced reset distribution
+network are cooperatively con?gured to initiate and control a
+
+Int. Cl.
+G06F 17/50
+US. Cl.
+
+(2006.01)
+
+USPC .......................... .. 716/116; 716/106; 716/117
+
+(58)
+
+simulation of the target system with the plurality of target
+?eld programmable gate arrays. A plurality of local clock
+control state machines reside in the target ?eld programmable
+gate arrays. The local clock control state machines are
+
+Field of Classi?cation Search
+USPC ........................................ .. 716/106, 116, 117
+
+coupled to the balanced clock distribution network and obtain
+
+See application ?le for complete search history.
+
+the reference clock signal therefrom. The plurality of local
+
+References Cited
+
+of synchronized free-running and stoppable clocks to main
+tain cycle-accurate and cycle-reproducible execution of the
+simulation of the target system. A method is also provided.
+
+clock control state machines are con?gured to generate a set
+
+(56)
+
+U.S. PATENT DOCUMENTS
+5,550,839 A
+
+8/l996 Buch
+
+6,421,251 B1
+
+7/2002 Lin
+
+20 Claims, 8 Drawing Sheets
+
+ssi‘ll’lfifil'lllfglii
+BALANCED
+
+we
+
+1°°\
+
+199
+
+102
+
+CLOCK many, -_\ BALANCED
+
+GLOQC” I,"
+CLOCK
+
+I
+
+SOURCE
+
+‘
+
+\CmTCRKA/CESET
+
+couuumcmou BETWEEN
+
+s
+
+mmnouzu DUI MACROS
+
+mm
+
+X
+
+couneummu rm
+
+,
+
+INTERFACE
+
+‘\
+
+G0
+\
+
+'99
+BITWISE CONTROL SIGNALS
+‘CK LOCAL HOST
+
+INTERFACE
+
+8
+
+CONFIGURATION
+INTERFACE
+
+11a
+
+S H
+
+\>m
+
+"1
+1oz
+
+men
+rm
+
+mum ,m
+rm
+
+GLOBAL
+
+MT
+
+.112
+
+INTERFACE
+
+-
+
+LOCAL HOST
+
+'
+
+mmznc:
+
+[I02
+
+\
+
+>1"
+
+men
+councunmou
+
+"5
+
+HOST CONTROL couPlmR
+
+INTERFACE
+
+rm
+
+—
+
+US 8,640,070 B2
+Page 2
+(56)
+
+References Cited
+US. PATENT DOCUMENTS
+
+2004/0078179 A1
+
+4/2004
+
+Fuji
+
+2005/0131670 A1 *
+
+6/2005 Wang et a1. ................... .. 703/23
+
+2005/0289485 A1
+
+12/2005 Willis
+
+2006/0117274 A1*
+
+6/2006
+
+2007/0164785 A1
+
+7/2007 He
+
+2012/0117413 A1*
+_
+_
+
+5/2012
+
+* clted by examlner
+
+Tseng et a1. .................... .. 716/1
+Asaad et a1. ................ .. 713/501
+
+US. Patent
+
+Jan. 28, 2014
+
+x1
+
+3FIG.
+
+Sheet 3 of8
+
+x4
+
+FRE-UNIG
+
+X2CLOCKS
+
+co
+
+ScoYNC’D
+
+US 8,640,070 B2
+
+US. Patent
+
+Jan. 28, 2014
+
+Sheet 6 of8
+
+US 8,640,070 B2
+
+u
+
+US. Patent
+
+Jan. 28, 2014
+
+Sheet 7 of8
+
+US 8,640,070 B2
+
+FIG. 7
+
+[712
+/
+702w
+
+PROCESSOR
+
+71o
+
+714
+
+NETWORK I/F
+
+TO/FROM
+‘
+
+3
+704w
+
+MEMORY
+
+700wl
+
+DISPLAY
+
+NETWORK
+MEDIA I/F
+
+F____l____j
+l
+
+l- _______ ___l
+
+702ML KEYBOARD _!
+
+V COMPUTER
+
+\716
+
+‘
+
+MEDIA
+
+\718
+
+US. Patent
+
+Jan. 28, 2014
+
+Sheet 8 of8
+
+US 8,640,070 B2
+
+FIG. 8
+| PROGRAM TARGET FPGAS |~/~804
+
+| PROGRAM CONTROL FPGAS P806
+| INITIALIZE STATE MACHINES |~/~808
+| TRAIN COMMUNICATION LINKS T» 810
+
+I
+
+LOAD TEST CODE
+
+P812
+
+RECEIVE ACOMMAND
+
+, 814
+
+To START SIMULATON
+
+| TRANSLATEA COMMAND P816
+SIMULATE
+
+CYCLES ELAPSED
+FOR SNAPSHOT
+
+NOTE LAST 0K SNAPSHOT AND
+FIRST POST-PROBLEM SNAPSHOT
+TO RE-RUN AT FINER GRANULARITY
+
+818
+
+904
+
+US 8,640,070 B2
+1
+
+2
+
+METHOD AND INFRASTRUCTURE FOR
+CYCLE-REPRODUCIBLE sIMULATIoN 0N
+LARGE SCALE DIGITAL CIRCUITS ON A
+COORDINATED sET OF
+FIELD-PROGRAMMABLE GATE ARRAYS
+
+grammable gate arrays in accordance With a connection
+
+topology, such that the links are free-running and synchro
+nized, and con?gured to guarantee transfer of a neW sample of
+multiplexed target system signals betWeen tWo communicat
+ing ones of the plurality of target ?eld programmable gate
+arrays in one target system clock cycle. Additional steps
+include loading test code for conducting a simulation of the
+
+(FPGAS)
+STATEMENT REGARDING FEDERALLY
+SPONSORED RESEARCH OR DEVELOPMENT
+
+target system into at least one external memory device acces
+
+This invention Was made With Government support under
+
+?eld programmable gate arrays, in a cycle-reproducible man
+ner, under control of the test code.
+
+sible to the plurality of target ?eld programmable gate arrays;
+and simulating the target system With the plurality of target
+
+Contract No. BS 5433 l awarded by the Department of Energy.
+The Government has certain rights in this invention.
+
+As used herein, “facilitating” an action includes perform
+ing the action, making the action easier, helping to carry the
+action out, or causing the action to be performed. Thus, by
+
+FIELD OF THE INVENTION
+
+Way of example and not limitation, instructions executing on
+one processor might facilitate an action carried out by instruc
+
+The present invention relates to the electrical, electronic
+and computer arts, and, more particularly, to circuit simula
+tion and the like.
+
+tions executing on a remote processor, by sending appropriate
+20
+
+data or commands to cause or aid the action to be performed.
+For the avoidance of doubt, Where an actor facilitates an
+
+BACKGROUND OF THE INVENTION
+
+action by other than performing the action, the action is
+
+Electronic circuits can be simulated using mathematical
+
+nevertheless performed by some entity or combination of
+entities.
+
+One or more embodiments of the invention or elements
+techniques. Because of the complexity and high tooling costs
+associated With integrated circuits (ICs), simulation is Widely 25 thereof can be implemented in the form of a computer pro
+used in IC design. Current digital simulators include those
+gram product including a computer readable storage medium
+With computer readable program code con?gured to perform
+based on the Verilog hardWare description language (HDL)
+and the VHDL (VHSIC hardWare description language;
+the method steps indicated. Furthermore, one or more
+
+VHSIC: very-high-speed integrated circuit) hardWare
+
+description language.
+
+embodiments of the invention or elements thereof can be
+30
+
+Field-Programmable Gate Arrays (FPGAs) are often used
+to simulate digital circuits. The VHDL and/or Verilog code
+that describes the digital logic can be synthesized for an
+
+implemented in the form of a system (or apparatus) including
+a memory, and at least one processor that is coupled to the
+
+memory and operative to perform exemplary method steps.
+Yet further, in another aspect, one or more embodiments of
+
+the invention or elements thereof can be implemented in the
+FPGA platform, and then run for a very large number of
+35 form of means for carrying out one or more of the method
+cycles to observe its behavior.
+steps described herein; the means can include (i) hardWare
+SUMMARY OF THE INVENTION
+module(s), (ii) softWare module(s), or (iii) a combination of
+
+Principles of the invention provide techniques for cycle
+
+hardWare and softWare modules; any of (i)-(iii) implement the
+speci?c techniques set forth herein, and the softWare modules
+
+reproducible simulation on large scale digital circuits on a 40 are stored in a computer readable storage medium (or mul
+coordinated set of FPGAs. In one aspect, an exemplary appa
+tiple such media).
+ratus includes a plurality of target ?eld programmable gate
+Some embodiments of the invention are directed to design
+arrays interconnected in accordance With a connection topol
+structures for circuits used in simulation of integrated circuit
+ogy and mapping portions of a target system; a control mod
+designs and/or to the circuit designs.
+
+ule coupled to the plurality of target ?eld programmable gate 45
+arrays; a balanced clock distribution netWork con?gured to
+distribute a reference clock signal; and a balanced reset dis
+
+Techniques of the present invention can provide substantial
+bene?cial technical effects. For example, one or more
+
+embodiments provide high-speed, cycle-accurate simulation.
+
+tribution netWork coupled to the control module and con?g
+
+These and other features and advantages of the present
+invention Will become apparent from the folloWing detailed
+programmable gate arrays. The control module and the bal 50 description of illustrative embodiments thereof, Which is to
+anced reset distribution netWork are cooperatively con?gured
+be read in connection With the accompanying draWings.
+ured to distribute a reset signal to the plurality of target ?eld
+
+to initiate and control a simulation of the target system With
+
+the plurality of target ?eld programmable gate arrays. A plu
+rality of local clock control state machines reside in the target
+?eld programmable gate arrays. The local clock control state 55
+machines are coupled to the balanced clock distribution net
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 depicts an exemplary system, according to an aspect
+of the invention;
+FIG. 2 depicts an exemplary target FPGA architecture,
+according to an aspect of the invention;
+FIG. 3 shoWs exemplary cycle-reproducible execution
+
+Work and obtain the reference clock signal therefrom. The
+plurality of local clock control state machines are con?gured
+to generate a set of synchronized free-running and stoppable
+clocks to maintain cycle-accurate and cycle-reproducible 60 control using free-running (infrastructure) and stoppable
+execution of the simulation of the target system.
+(DUT) clocks, according to an aspect of the invention;
+FIG. 4 shoWs exemplary cycle-reproducible communica
+In another aspect, an exemplary method includes pro gram
+tion and/or synchronization betWeen an FPGA system con
+ming a plurality of target ?eld programmable gate arrays to
+map portions of a target system; initializing a plurality of
+taining a DUT and an external, variable-latency system,
+local clock control state machines residing in the target ?eld 65 according to an aspect of the invention;
+
+programmable gate arrays; and training serial communica
+
+FIG. 5 shoWs exemplary cycle-reproducible communica
+
+tion links Which interconnect the plurality of target ?eld pro
+
+tion and/or synchronization betWeen an FPGA system con
+
+US 8,640,070 B2
+3
+
+4
+
+taining a DUT and an external, variable-latency system, in a
+case With multiple target FPGAs, according to an aspect of the
+
+cycles” is inappropriate. It is often desirable to single step,
+create traces, modify register values, and/ or carry out any one,
+some, or all of the other operations that are common in a
+
+invention;
+
+modern simulation environment.
+
+FIG. 6 is a How diagram ofa design process used in semi
+
+A simulator implemented using a large number of FPGAs
+typically requires that all of these FPGAs are coordinated in
+such a Way that the different parts of the digital circuit under
+test are in lockstep, and remain in lockstep even When asyn
+chronous simulation events might be occurring: a request for
+attention from one FPGA, for example, needs to propagate to
+all of the FPGAs in the simulator by the end of the current
+cycle, so that cycle-accurate information is preserved and can
+be scanned (or otherWise read) out of the simulator. This
+represents one manner in Which assertion, print statements,
+
+conductor design, manufacture, and/or test;
+FIG. 7 depicts a computer system that may be useful in
+implementing one or more aspects and/or elements of the
+
+invention; and
+FIGS. 8 and 9 are How charts illustrating exemplary
+method steps of aspects of the invention.
+DETAILED DESCRIPTION OF PREFERRED
+EMBODIMENTS
+
+Simulation of large digital circuits can be ef?ciently imple
+mented With “cycle simulators,” in Which only events at latch
+boundaries are computed. Even though cycle simulators are
+usually implemented in software, there are many types of
+hardWare accelerators that signi?cantly increase the perfor
+mance of the simulator.
+
+and single stepping, among other features, can be imple
+mented in the simulator.
+Because FPGAs typically have a very limited amount of
+
+input-output (I/O) relative to What Would be available
+betWeen tWo sub-circuits implemented on the same chip, the
+20 simulator infrastructure has to make up for this de?ciency; for
+
+Accelerating the simulation may be desirable for a number
+of reasons. The number of simulations to be performed to
+
+validate a large digital chip is very large. To complete those
+
+example, by time-multiplexing the available I/O to What is
+necessary to implement the full connectivity required by the
+design. Many arrangements are possible, but the basic prop
+erties of cycle-reproducibility and single-cycle reaction time
+
+simulations in a reasonable time, a large number of computers
+have to be employed, With the corresponding associated cost. 25 to simulator events are preferably guaranteed.
+One or more embodiments include a number of circuits and
+An accelerated simulator reduces this number. Furthermore,
+synchronization protocols to be implemented in an FPGA
+it is often necessary to simulate a circuit for a very long time
+before getting to the point of interest. This long simulation is
+simulator infrastructure, Which alloW a large number of
+a sequential process that may take several days for a softWare
+FPGAs to synchronize on a cycle-by-cycle basis, alloW for
+implementation, and cannot be sped up by just using more 30 single stepping, alloW any FPGA in the system to stop the
+simulation by the end of the current cycle, and/or guarantee
+computers. One or more embodiments reduce this latency to
+
+the point of interest (that is, the latency is loW enough such
+that the simulation speed is high enough to compare favorably
+
+cycle-reproducibility of the simulation independently of hoW
+it is being run.
+In one or more instances, the circuits used for synchroni
+
+With alternatives). By Way of explanation, in a cycle-accurate
+system, added latency results in a penalty in cycle time. Since 35 zation can be broken up into the folloWing categories; namely,
+cycle accuracy is desired, information should be propagated
+high-speed clock, startup circuits, continuously running cir
+everyWhere, and the longer the information takes to get every
+cuits, and circuits running only during simulation. Startup
+Where, the sloWer the system should be run.
+
+circuits create a global synchronous state at the beginning of
+
+the simulation. They include global reset synchronization,
+One signi?cant aspect of cycle simulators is “Cycle Repro
+ducibility.” Every time that the simulation is performed With 40 global clock synchronization, serial link bring-up, and the
+like. Continuously running circuits start running after the
+exactly the same stimulus, exactly the same results should be
+start-up circuits have ?nished initial synchronization, and
+obtained by the simulator. In some instances, for example, the
+keep running Whether the simulation is advancing or not.
+system might be running the simulation at different levels of
+optimization. At the highest level of optimization, the simu
+These circuits include the serial links themselves, clock hand
+lation runs very fast, and is used to check that nothing is 45 shake sampling, simulation command processing, and the
+like. Circuits running only during simulation are active only
+Wrong. If something is Wrong, though, and the optimized
+While the simulation is active. They include all of the func
+simulation ?ags it, it is desirable to reproduce this simulation
+at a loWer level of optimization that leaves a good trace for
+tional stoppable clocks, simulation counters, and the like.
+circuit debugging. The tWo simulations should behave
+High Speed Clock: A high speed clock is used pervasively
+exactly the same, or it Would not be feasible to debug the 50 in one or more embodiments of the simulator. This high speed
+
+circuit in this manner. Even though this cycle reproducibility
+property is usually easy to ensure in softWare implementa
+tions of the simulator, it becomes a signi?cant issue When the
+softWare technique is replaced With a hardWare accelerator
+technique. In one or more cases, this aspect is one of the more 55
+
+severe limitations on hoW much it is possible to speed-up the
+simulation of a digital circuit.
+FPGAs are often used to simulate digital circuits. The
+
+VHDL and/or Verilog code (or other similar code) that
+
+clock is centrally generated and propagated to all FPGAs in
+the system. Global signals are synchronized to this clock.
+Serial links use this clock as the highest available clock rate in
+
+the system.
+Start-up circuits: In one or more embodiments, a global
+
+reset signal is sent to every FPGA in the system. This global
+
+reset signal is synchronized With the High Speed Clock. No
+assumption is made as to Whether all FPGAs receive this
+signal at the same time. An alloWance is made for plus/minus
+
+describes the digital logic can be synthesized for an FPGA 60 one High Speed clock cycle, to eliminate the dependency of
+platform, and then run for a very large number of cycles to
+the system on global synchrony. This global reset signal resets
+observe its behavior. In one or more cases, this requires sig
+and starts the start-up infrastructure: divided doWn clocks,
+ni?cant Work and infrastructure. Large digital circuits are
+serial links, and the like. From this reset signal, it is knoWn
+that all systems in the simulator have started Within plus/
+typically much larger than that Which can be implemented
+into a single FPGA, requiring anyWhere between 10 and 100 65 minus one high-speed clock cycle. Serial link bring-up can
+of the largest FPGAs available in current technology. Further
+occur at this point. In one or more embodiments, the serial
+more, in one or more cases, “just running a large number of
+
+link protocol Will contain enough elasticity to account for that
+
+US 8,640,070 B2
+5
+
+6
+
+clock cycle of uncertainty. All divided doWn clocks are syn
+chronized across FPGAs to Within plus/minus one high speed
+clock cycle as Well, and the serial links absorb the difference.
+Continuously Running Circuits: The nature of the continu
+
+In some instances, router FPGA 104 can also be used to
+
+map portions of the DUT, i.e., router FPGA 104, in at least
+some instances, need not be used exclusively for through
+
+channel routing. Through-channel routing using router
+FPGA 104 maintains the cycle-accurate behavior of the sys
+
+ously running circuits is varied, but it includes everything that
+cannot be stopped. Serial links, after they have been brought
+
+tem Without performance degradation by avoiding the neces
+sity to de-multiplex the signals doWn to the ?nal (sloW) DUT
+
+up, typically have to stay up. If the simulator has memory
+links as Well, those typically also need to be continuously
+
+clock rates.
+
+Balanced (loW skeW) clock and reset netWorks 106, 108
+
+maintained (for link alignment, refresh, and other similar
+issues). Other continuously running circuits include the clock
+
+help achieve a high performance cycle-accurate and cycle
+reproducible system. In one or more embodiments, cycle
+
+handshake circuits, and the simulation commands circuits.
+Clock handshake starts and stops the global clock from every
+
+reproducible execution control is provided using a global
+controller such as Global Control FPGA 110 and a set of
+
+FPGA. Because of their very nature, in one or more embodi
+
+control and/or status signals (e.g., go/nack).
+
+ments, they are alWays active. In at least some instances, there
+
+simulation cycle, a signal is generated in every FPGA indi
+
+FIG. 2 depicts an exemplary architecture of a “target”
+FPGA device 102. The DUT (here, DUT partition 220) can be
+stopped at any DUT clock cycle, While the infrastructure
+
+cating Whether any event happened that requires stopping the
+
+logic (discussed elseWhere herein) is free-running. The DUT
+
+are tWo parts to the clock handshake. At the end of every
+
+simulation clock. If no event happened, the simulation clock
+resumes When the same relationship (state) of clock Wave
+remains under central control. If some event happened, all of 20 forms repeats. In one or more embodiments, lock-step, free
+
+the clocks are stopped, and, depending on implementation,
+softWare control may be necessary to service that particular
+
+running, external interfaces are synchronized using Wait
+states. Wait states (con?gurable) are proportional to the Worst
+case skeW in the system clock and reset netWorks 106, 108.
+
+event.
+
+Circuits Running During Simulation Only: The device
+
+Fully asynchronous external interfaces are synchronized
+
+under test (DUT) typically requires that a number of clock 25 using ?rst-in-?rst-out (FIFO) structures 222. Assuming that
+external interfaces run at a much higher frequency, the data is
+ready in 1 DUT clock. The architecture can also be employed
+
+signals be generated, in the same Way as a cycle simulator Will
+generate clock signals based on the simulation clock. These
+signals are active only When the simulation is active. To keep
+
+With loWer external frequencies by adding enough Wait states
+to guarantee cycle-reproducible behavior (sacri?cing cycle
+
+track of the simulation state, counters are used to count the
+
+number of cycles that have already occurred. Simulation con 30 accuracy). In addition to the target FPGA devices 102, the
+exemplary system also includes a set of point-to-point free
+trol alloWs these cycles to progress one by one (single step) or
+running serial communication links 112 and 113 that connect
+free running. In one or more embodiments, because all of
+the target FPGA devices 102 With each other according to an
+these cycles are interlocked, and because no cycles are unac
+counted for, the state of the simulation is dependent exclu
+appropriate topology. Ideally, the connection topology mim
+sively on the cycle counter, as there is no non-determinism 35 ics that of the DUT architecture, but this is not a requirement.
+left in the system.
+In some instances, optional free running external memory
+One or more embodiments thus alloW for cycle-reproduc
+(e.g. SRAM or DRAM) and/or I/O devices 224 and/or inter
+ible simulation of very large digital circuits on a multi-FPGA
+face(s) 223 to external memory and/or I/O devices are pro
+based system, Which is scalable and controllable on a cycle
+vided. Note that, in the example, memory controller 223 is
+by-cycle basis. Furthermore, one or more embodiments pro 40 betWeen FIFO-based sync logic 222 and external memory
+
+vide a simulating environment including FPGAs and having
+cycle-accurate and cycle-reproducible behavior for a large set
+
+devices 224, Within an asynchronous, high-speed, free-run
+ning clock domain. Execution control block 225 interacts
+With a corresponding local host control FPGA 114 and is
+con?gured to return the nack signal thereto. Execution con
+
+of FPGAs for mapping a target system. In addition, one or
+
+more embodiments advantageously alloW softWare develop
+ers to verify designs prior to construction of a computing 45 trol block 225 also carries out memory initialization via
+memory controller 223.
+machine, such as a massively parallel supercomputer or the
+like.
+Additional exemplary details regarding data links 112, 113
+are provided at the right-hand side of FIG. 2. Note the serial
+Further, one or more embodiments provide cycle-repro
+ducible simulation of digital circuits using an FPGA-based
+clock out, as Well as the serial data out resulting from multi
+hardWare accelerator, With reduced poWer consumption, 50 plexer 281 and serializer 283. Note also the serial data in and
+the serial clock in from a remote target FPGA 102. The serial
+reduced cost, and/or enhanced speed (up to several orders of
+data in is provided to deserializer 285 and synchronizer
+magnitude) as compared to current techniques. Advanta
+geously, one or more instances alloW for controllable and
+demultiplexer 287. Note that the serial clock in can be input to
+a divider block 289 to obtain derived clocks With loWer fre
+observable ef?cient simulation of a large digital system by
+
+partitioning the circuit among multiple FPGAs, and provid
+
+55
+
+ing an infrastructure that alloWs for the synchronization of a
+very large group of FPGAs and that removes non-determin
+ism of the system.
+Reference should noW be had to FIG. 1, Which depicts an
+
+exemplary system 100, according to an aspect of the inven
+tion. One or more embodiments achieve cycle-accurate and
+cycle-reproducible behavior on a large set of FPGA devices.
+As seen in FIG. 1, the exemplary system 100 includes a
+
+quencies.
+As noted, in some cases, optional FPGA devices in the
+system act as “router” devices 104, to increase routability
+
+beyond direct point-to-point links 112 (as indicated at 113,
+source synchronous serial data links for communication
+60
+
+betWeen partitioned DUT macros). Single stage and/or mul
+tiple routing stages can be employed, providing a trade-off
+betWeen routing ?exibility and system performance.
+In one or more embodiments, a hierarchical netWork of
+
+“control” FPGA devices is provided for controlling the con
+number of “target” FPGA devices 102 (discussed further
+beloW in connection With FIG. 2) for mapping partitions of 65 ?guration and execution of the system. The control hierarchy
+has a single global control device (e.g., global control FPGA
+the simulated device-under-test (DUT), i.e., the target sys
+tem.
+110 interfacing With host control computer 116 through glo
+
+US 8,640,070 B2
+7
+
+8
+
+bal host interface 118) and one or more local control devices
+114. In one or more instances, the global control device 110 is
+
+(as compared to x l )) are produced by dropping pulses, rather
+than keeping a 50% duty cycle. The advantage of this scheme
+
+the central point of system control functions, including start
+ing, stopping, and single-stepping the simulation under host
+softWare control (e.g., softWare running on host 116). Global
+
+is to guarantee time periods When all clocks are inactive
+
+control device 110 also receives and aggregates service
+request events (nack) from all local control devices 114 to
+stop simulation for various service and/or error reporting
+events coming from the target FPGA devices 102. The local
+control FPGA devices 114 are responsible for direct control
+of the subset of target FPGA devices 102 they are connected
+
+to, including doWnloading target FPGA con?guration,
+memory image initialization, and forWarding system control
+commands from and to the global control device 110. Note
+that local control FPGAs 114 can, in some cases, control more
+than one target FPGA 102.
+One or more embodiments also include a balanced clock
+
+(loW), Which serve as opportune WindoWs in time to start
+and/or stop the clock state machine in a glitch-free manner.
+In addition to the global go signal, unit 226 also receives a
+ref clock signal from 106, 107 and can receive a reset signal
+from 108.
+In one or more instances, a signi?cant purpose of the state
+
+machines 226 is to generate a set of synchroniZed free-run
+
+ning and stoppable clocks 227, 229 to maintain cycle-accu
+rate and cycle-reproducible execution of the target simula
+
+tion, as shoWn in FIG. 4, Which depicts exemplary cycle
+reproducible communication and/ or synchronization
+betWeen an FPGA system containing a DUT and an external,
+
+variable-latency system, according to an aspect of the inven
+
+tion. Note that elements to the left of line 340 represent
+distribution netWork that distributes a reference clock (e.g.,
+variable latency and/or asynchronous execution, While ele
+global clock source 107) to all FPGA devices in the system
+With a loW skeW. This reference clock can either be the highest 20 ments to the right of line 340 represent cycle-reproducible
+execution (e.g., in DUT partition 220). In one or more
+clock frequency in the system, or a reference to generate the
+highest clock frequency in the system using phase-locked
+embodiments, one aspect involves sending data from DUT
+loop (PLL) units in each FPGA device as the ?rst stage of
+220 to host 116. DUT 220 saves the data in output mailbox
+local clock generation. Note balanced clock tree 106 With
+342. DUT 220 asserts nack to clock controller 226. Clock
+balanced clock/reset traces to local control FPGA 114 and 25 controller 226 stops the DUT clock. Note that the number of
+target FPGA 102. In one or more instances, a balanced reset
+DUT clock cycles needed from the assertion of the DUT nack
+distribution netWork is provided, Which distributes a level
+to stopping the DUT clock depends on the system implemen
+sensitive reset signal to all FPGA devices in the system With
+tation, but should be ?xed and reproducible. The clock con
+a loW skeW. Note balanced reset tree 108 With balanced clock/
+troller 226 can typically only proceed to alert the host system
+reset traces to local control FPGA 114 and target FPGA 102 30 after the DUT clock has stopped, to avoid any potential race
+(to avoid cluttering the draWing, some traces are shoWn ema
+condition.
+
+nating from 108 and some from 106). Note also clock gen
+
+Clock controller 226 signals alert to host 116 by setting a
+
+eration unit 226 in FIG. 2, Which can include the aforemen
+host readable status bit in Host interface (UP) 118. Host 116
+tioned PLL, numbered as 279.
+reads
+data from output mailbox 342 asynchronously. Host
+Still With reference to FIG. 1, note that in the illustrative 35
+116
+issues
+a “go” command to Host UP 118. Host UP 118
+embodiment, global host interface 118 is provided With a
+raises a “go” signal to clock controller 226 to resume DUT
+parallel bus interface to global control FPGA 110, and also
+operation. Clock controller 226 resumes clock to DUT 220 in
+provides bitWise control signals thereto. Host control com
+a cycle-reproducible manner as described before.
+puter 116 is coupled to local host interfaces 119; for example,
+In one or more embodiments, another aspect involves send
+via a Gigabit Ethernet netWork. Furthermore, each local host 40
+
+ing data from host 116 to DUT 220. Host 116 puts the FPGA
+simulator in an idle state. Note that the FPGA system is under
+Wise control signals thereto. Each local control FPGA 114 is
+the control of the host system 116 from the ?rst cycle. The
+host therefore has full knowledge of the current cycle count of
+provided With a con?guration interface to the corresponding
+target FPGA 102, and can send the go signal thereto and 45 the simulated DUT clock at any time and can interrogate the
+interface 199 is provided With a parallel interface to the cor
+
+responding local control FPGA 114, and also provides bit
+
+receive the nack signal therefrom.
+
+status of the FPGA system by reading the appropriate status
+registers in the host UP 118 of the FPGA system. The go
+signal is de-asserted from host UP 118 to clock controller 226.
+machines 226 reside in the target FPGA devices 102. These
+are identical circuits distributed one in each target FPGA.
+The host sends data to input mailbox 344 asynchronously.
+FIG. 3 shoWs synchroniZing free-running clock signals With 50 Host 116 sends control commands instructing infrastructure
+logic 490 to use the data. Infrastructure logic 490 resides in
+stoppable clock signals. As seen therein, clock phases are
+generated using a synchronous state machine controller 226
+the FPGA system to handle the incoming ho st data according
+to the system needs. Host 116 asserts the “go” command to
+so they all run in lockstep (simpli?ed version With four states
+resume DUT operation.
+S1, S2, S3, S4 shoWn for clarity). In one or more instances,
+A non-limiting exemplary sequence of operation Will noW
+state machine controller 226 is quite ?exible, enabling the 55
+generation of any rational set of clock frequencies While
+be described. Upon system poWer-on, the host control soft
+Ware in host 116 doWnloads the con?guration of the global
+maintaining phase. In at least some cases, the “go” signal
+from the global controller 110 can be asserted and/or de
+control FPGA device 110, folloWed by that of the local con
+asserted at any time to start and/or stop the execution of the
+trol FPGA devices 114, and ?nally the target FPGA devices
+In some cases, as seen in FIG. 2, local clock control state
+
+simulation. As seen at D1 in FIG. 3, internal to the clock 60 102. The host control softWare then sends a hardWare reset
+command that gets propagated as a level sensitive signal on
+the reset netWork to all FPGA devices in the system. This
+?rst inactive portion (loW) of the clock, avoiding potential
+hardWare reset is used to initialiZe all clock control state
+clock pulse glitches. Furthermore, as also seen in FIG. 3, the
+
+controller, the de-assertion of the go signal is delayed to the
+
+rising edge of the go signal is delayed by D2 to alloW the
+
+machines, start the training sequence of all serial communi
+
+stoppable clocks to resume at the correct state. In this ?gure, 65 cation links in the system, and the initialiZation of external
+DRAM interfaces. The completion of the link initialiZation
+clocks stopped after S2 and can only be resumed to continue
+With S3. Derived clocks With loWer frequencies (e.g. x2, x4
+sequence and the DRAM subsystem initialiZation is commu
+
+US 8,640,070 B2
+10
+nicated back to the host controller by setting corresponding
+
+the printf occurs and in Which cycle (occurs in same cycle).
+
+status bits readable by the host control softWare in a polling
+fashion.
+
+Note the alert in FIG. 4, Which can be used to synchroniZe the
+
+output mailbox 342. When a printf output operation occurs,
+
+Upon successful completion of the initialiZation sequence,
+all links are free-running and synchronized, guaranteeing the
+
+an alert is generated, and no other processing occurs until the
+
+printf is handled, thus achieving cycle reproducibility.
+
+All DUT clocks are stopped (in idle state) aWaiting further
+
+Cycle-reproducible JTAG communication betWeen host
+and DUT: JTAG is part of the DUT; When simulating the
+DUT, JTAG should also be simulated. In some instances, the
+
+commands from the host. External DRAM interfaces are
+initialiZed and ready for use.
+The ho st control softWare then typically doWnloads the test
+code onto the external DRAM, using a back door accessible
+
+to program itself.
+It should be noted that a replay of the same test under the
+same initial conditions should result in an identical execution
+
+transfer of a neW sample of multiplexed DUT signals betWeen
+tWo communicating target FPGAs in one DUT clock cycle.
+
+J TAG link is used to program the DUT; i.e., use the simulator
+
+through the netWork of control FPGAs. Upon completion of
+
+trace by the system. This is achieved by removing all uncer
+tainties from the clocking and external stimuli from the sys
+
+this step, the host control softWare sends commands to start
+the simulation execution of the target system, eg “Run 1000
+
+tem, Which is a signi?cant aspect of one or more embodi
+
+cycles.” The global control FPGA translates this command to
+a “go” pulse that has a duration of 1000 DUT clock cycles.
+The local control FPGAs perform the ?ne grain timing to
+
+ments. Cycle-reproducible behavior is an important feature
+
+for debugging subtle bugs in the target DUT, Whereby the
+system can re-run the same test and collect Waveform trace
+
+samples at varying granularity. Typically, one Would collect
+carry this command through in a cycle-reproducible manner
+20 short snapshots at regular intervals in the beginning to help
+as explained in the text accompanying FIG. 3.
+narroW doWn the period Where the fault originates. When the
+While the FPGA system is running, the host control soft
+Ware can read the current status at any time. This includes
+region of interest has been identi?ed, a more complete Wave
+
+form trace in this (short) region is generated by another
+
+information on the current cycle of execution, as Well as status
+on the proper operation of the links. If an exception occurs in
+
+replay. This is then used to uncover the bug. In the absence of
+
+the target system resulting in a “nack” signal being asserted, 25 cycle reproducible operation, this replay Would not be pos
+the DUT clocks stop and the appropriate status bits arc set to
+sible, rendering the debug of the DUT much harder. A brute
+force complete Waveform generation of the Whole simulation
+inform the host controller. Again, this happens in a cycle
+is impractical because of the reduced execution While gener
+ating Waveforms.
+panying text.
+In this regard, FIG. 5 shoWs exemplary cycle-reproducible 30
+As noted, one or more embodiments provide high-speed,
+
+reproducible manner as detailed in FIGS. 4 and 5 and accom
+
+communication and/or synchronization betWeen an FPGA
+
+cycle-accurate simulation. For example, in the case of a
+microprocessor, actual software can be run (such as booting
+an operating system or simulating execution of a large piece
+system, in a case With multiple target FPGAs, according to an
+aspect of the invention. In one or more embodiments, there
+of code). Heretofore, these types of functions could not be
+are one or more changes relative to a single target FPGA case. 35 performed in a cycle-accurate manner. Typically, quite a
+Inparticular, different DUT partitions 555. 557 are mapped to
+number of cycles occur before a program begins to carry out
+
+system containing a DUT and an external, variable-latency
+
+instructions of interest, but prior techniques have typically
+
+different target FPGA devices. The partitions are in commu
+
+involved conducting only a very short simulation. Embodi
+nication With mailboxes 342, 344 via data netWork 559. Any
+DUT partition can raise “nack” to request service (e.g.,
+ments of the invention have, in experiments, successfully
+nack1, nack2). Nacks from target FPGA devices are routed to 40 simulated booting of the Linux® operating system (regis
+the host UP 118, Which merges all nack sources. The merged
+tered mark of Linus Torvalds) on a microprocessor.
+nack is used to stop all local clock controllers by de-asser‘ting
+Given the discussion thus far, it Will be appreciated that, in
+the go signal betWeen the host UP 118 and local controllers
+general terms, an exemplary apparatus, according to an aspect
+of the invention, includes a plurality of target ?eld program
+551, 553.
+45 mable gate arrays 102 interconnected in accordance With a
+Various exemplary applications Will noW be discussed.
+
+connection topology and mapping portions of a target system,
+
+Run for N cycles: Host system 116 sends a command to
+global execution controller 110 to run for N cycles. Global
+
+as Well as a control module coupled to the plurality of target
+
+execution controller Will raise the “go” signal for the speci?ed
+
+?eld programmable gate arrays. In a non-limiting example,
+
+number of DUT cycles, then de-assert go. Local clock con
+the control module includes a host control computer 116
+trollers 551, 553 Will start and/ or stop the clocks to the DUT 50 executing host control softWare, a global control ?eld pro
+synchronously to achieve the desired N clock cycles of execu
+grammable gate array 110 coupled to the host control com
+tion.
+puter, and at least a ?rst local control ?eld programmable gate
+
+Single-step: Single step can be implemented, for example,
+
+array 114 coupled to the global control ?eld programmable
+gate array and at least a ?rst portion of the plurality of target
+Breakpoint: Host controller 116 programs infrastructure 55 ?eld programmable gate arrays 102. Additional elements
+
+as “Run for 1 cycle.”
+
+logic With the conditions that the system should break on.
+
+Infrastructure logic, discussed elseWhere herein, implements
+
+include a balanced clock distribution netWork 106 con?gured
+to distribute a reference clock signal 107, and a balanced reset
+
+a state machine controller that raises “nack” to global clock
+control When the break condition is met.
+
+distribution netWork 108 coupled to the control module and
+con?gured to distribute a reset signal to the plurality of target
+
+Cycle-reproducible “printf”: Printing from a CPU model 60 ?eld programmable gate arrays.
+The control module and the balanced reset distribution
+netWork are cooperatively con?gured to initiate and control a
+
+running as DUT on the FPGA platform uses the mailbox to
+
+store the print data in the output mailbox 342, and then raise
+“nack” to alert the host system. During a printf, an asynchro
+nous communication takes place; in a real system, the same is
+not cycle-reproducible. HoWever, in one or more embodi
+
+ments, cycle-reproducibility With respect to a printf is pos
+sible, as Whenever the machine is stopped, it is knoWn When
+
+simulation of the target system With the plurality of target
+?eld programmable gate arrays.
+65
+
+Also included are a plurality of local clock control state
+
+machines 226 residing in the target ?eld programmable gate
+arrays 102. The local clock control state machines are
+
+US 8,640,070 B2
+11
+
+12
+
+coupled to the balanced clock distribution network and
+
+Some embodiments include at least one external memory
+
+obtaining the reference clock signal therefrom. The plurality
+erate a set of synchronized free-running and stoppable clocks
+
+device 224 accessible to the plurality of target ?eld program
+mable gate arrays 1 02 and containing test code for conducting
+the simulation of the target system.
+
+227, 229 to maintain cycle-accurate and cycle-reproducible
+execution of the simulation of the target system.
+
+mable gate array 104 interconnecting at least a portion of the
+
+of local clock control state machines are con?gured to gen
+
+In some cases, the apparatus further includes a set of point
+
+to-point free running serial communication links 112. The set
+of point-to-point free running serial communication links
+
+interconnect the plurality of target ?eld programmable gate
+arrays 102 in accordance With the connection topology.
+In some embodiments, the connection topology mimics
+that of the target system.
+As noted, in some cases, the control module in turn
+
+includes a host control computer 116 executing host control
+
+software, a global control ?eld programmable gate array 110
+coupled to the host control computer, and at least a ?rst local
+
+Some instances include at least one router ?eld program
+
+target ?eld programmable gate arrays 102.
+Furthermore, reference should noW be had to the How chart
+
+of FIG. 8, Which begins in step 802. Given the discussion thus
+
+far, it Will be appreciated that, in general terms, an exemplary
+method, according to another aspect of the invention,
+includes the step 804 of programming a plurality of target
+?eld programmable gate arrays 102 to map portions of a
+target system; the step 808 of initialiZing a plurality of local
+clock control state machines 226 residing in the target ?eld
+programmable gate arrays, and the step 810 of training serial
+communication links 112 Which interconnect the plurality of
+target ?eld programmable gate arrays in accordance With a
+
+control ?eld programmable gate array 114 coupled to the
+connection topology.
+global control ?eld programmable gate array and at least a 20
+The links 112 are free-running and synchronized, and con
+?rst portion of the plurality of target ?eld programmable gate
+?gured to guarantee transfer of a neW sample of multiplexed
+target system signals betWeen tWo communicating ones of the
+arrays. In at least some such cases, the global control ?eld
+target ?eld programmable gate arrays 102 in one target sys
+programmable gate array 110 is con?gured to initiate, stop,
+tem clock cycle.
+and single-step the simulation of the target system under
+control of the host control softWare, and the at least ?rst local 25
+Additional steps include step 812, loading test code for
+conducting a simulation of the target system into at least one
+control ?eld programmable gate array 114 is con?gured to
+directly control the at least ?rst portion of the plurality of
+external memory device 224 accessible to the plurality of
+target ?eld programmable gate arrays and to forWard system
+target ?eld programmable gate arrays; and step 818, simulat
+control commands from and to the global control ?eld pro
+ing the target system With the plurality of target ?eld pro
+30 grammable gate arrays 102, in a cycle-reproducible manner,
+grammable gate array.
+In some cases, there are tWo or more local control ?eld
+
+under control of the test code. Processing continues at 8120
+
+programmable gate arrays 114 coupled to the global control
+
+An optional additional step 806 includes programming a
+global control ?eld programmable gate array 110 and at least
+a ?rst local control ?eld programmable gate array 114. The
+least some such cases, the global control ?eld programmable 35 global control ?eld programmable gate array is coupled to a
+host control computer 116, and the at least ?rst local control
+gate array 110 is further con?gured to receive and aggregate
+service request events from the local control ?eld program
+?eld programmable gate array 114 is coupled to the global
+
+?eld programmable gate array 110; each can control one or
+more of the target ?eld programmable gate arrays 102. In at
+
+mable gate arrays, and to stop simulation for at least one of
+
+control ?eld programmable gate array and at least a ?rst
+
+service and error reporting events emanating from the plural
+portion of the plurality of target ?eld programmable gate
+ity of target ?eld programmable gate arrays, and the local 40 arrays. Other optional additional steps include step 814,
+receiving, at the global control ?eld programmable gate array
+control ?eld programmable gate arrays are responsible for
+110, from the host control computer 116, a command to start
+direct control of corresponding portions (one or more) of the
+
+plurality of target ?eld programmable gate arrays.
+In at least some cases, direct control of the corresponding
+
+the simulating step by running a predetermined number of
+clock cycles; and step 816, translating the command to start
+
+portions of the plurality of target ?eld programmable gate 45 the simulating step to a “go” pulse that has a duration corre
+sponding to the predetermined number of clock cycles, using
+arrays by the local control ?eld programmable gate arrays
+the global control ?eld programmable gate array 110.
+includes doWnloading target ?eld programmable gate array
+In one or more instances: (i) the programming of the plu
+con?guration and memory image initialiZation.
+rality of target ?eld programmable gate arrays, and (ii) the
+In one or more embodiments, the balanced clock distribu
+tion netWork 106 distributes the reference clock signal 107 50 programming of the global control ?eld programmable gate
+With a loW skeW, and the balanced reset distribution netWork
+108 distributes the reset signal With a loW skeW; the reset
+
+array and the at least ?rst local control ?eld programmable
+
+gate array, include doWnloading (programming instructions
+
+or the like) from the host control computer.
+signal. As used, herein, “loW skeW” is relative to the reference
+In some instances, the simulating includes collecting short
+clock signal, such that the total skeW of the balanced reset 55 snap shots at regular intervals to identify a period Where a fault
+originates, and obtaining a more complete Waveform trace in
+distribution netWork 108, from the earliest arriving to the
+latest arriving, is small relative to the cycle time of the refer
+the identi?ed period Where the fault occurs, via a simulation
+ence clock signal, so that it can be guaranteed that it arrives
+replay at a ?ner granularity. For example, instead of taking a
+everyWhere in more or less the same reference clock cycle.
+complete trace of the simulation, Which takes a long time,
+In some instances, the reference clock signal 107 is the 60 take a snapshot every predetermined number of cycles (e. g.,
+highest clock frequency in the apparatus; in other instances,
+several thousand). Then, ?nd the ?rst snap shot Where the fault
+the reference clock signal 107 is a reference to generate a
+occurs, and conduct a complete trace (cycle-by-cycle snap
+highest clock frequency in the apparatus. In the latter
+shots) betWeen the last snapshot Where everything Was OK
+and the ?rst snapshot Where the fault Was noted. Without
+instances, the apparatus further includes a plurality of phase
+signal is, in one or more instances, a level-sensitive reset
+
+locked loops 279 in the plurality of target ?eld programmable 65 cycle-reproducible simulation, this technique is not feasible.
+gate arrays 102; the plurality of phase-locked loops generate
+Refer to FIG. 9. As at 902, run the simulation, and check
+the highest clock frequency from the reference.
+
+periodically, as per decision block 904, Whether suf?cient
+
+US 8,640,070 B2
+13
+
+14
+
+cycles have passed such that a snapshot is to be taken. If not,
+
+senting functional and/or structural design features, design
+
+as per the NO arrow, continue to run. IfYES, take the snapshot
+in step 906. In 908, check and see if a problem has occurred
+since the last snapshot; if not, as per the NO arroW, continue
+to run, Whereas if there has been a problem, in 910, note the
+
+structure 620 may be generated using electronic computer
+aided design (ECAD) such as implemented by a core devel
+transmission, gate array, or storage medium, design structure
+
+last snapshot before the fault and the ?rst snapshot after the
+fault to alloW the simulation replay at ?ner granularity.
+Techniques described herein can be used in the design
+
+and/or softWare modules Within design process 610 to simu
+late or otherWise functionally represent an electronic compo
+
+and/or simulation of integrated circuit chips. The resulting
+
+nent, circuit, electronic or logic module, apparatus, device, or
+
+integrated circuit chips can be distributed by the fabricator in
+raW Wafer form (that is, as a single Wafer that has multiple
+
+system such as those shoWn in FIGS. 1-5 (and/or circuits
+
+oper/designer. When encoded on a machine-readable data
+
+620 may be accessed and processed by one or more hardWare
+
+simulated using techniques described With respect to FIGS.
+1-5). As such, design structure 620 may comprise ?les or
+other data structures including human and/or machine-read
+latter case the chip is mounted in a single chip package (such
+as a plastic carrier, With leads that are a?ixed to a motherboard
+able source code, compiled structures, and computer-execut
+able code structures that When processed by a design or simu
+or other higher level carrier) or in a multichip package (such
+as a ceramic carrier that has either or both surface intercon
+lation data processing system, functionally simulate or
+otherWise represent circuits or other levels of hardWare logic
+nections or buried interconnections). In any case the chip is
+design. Such data structures may include hardWare-descrip
+then integrated With other chips, discrete circuit elements,
+and/ or other signal processing devices as part of either (a) an
+tion language (HDL) design entities or other data structures
+intermediate product, such as a motherboard, or (b) an end 20 conforming to and/or compatible With loWer-level HDL
+product. The end product can be any product that includes
+design languages such as Verilog and VHDL, and/or higher
+
+unpackaged chips), as a bare die, or in a packaged form. In the
+
+integrated circuit chips, ranging from toys and other loW-end
+applications to advanced computer products having a display,
+
+level design languages such as C or C++.
+
+Design process 610 preferably employs and incorporates
+
+hardWare and/ or softWare modules for synthesiZing, translat
+a keyboard or other input device, and a central processor.
+FIG. 6 shoWs a block diagram of an exemplary design How 25 ing, or otherWise processing a design/ simulation functional
+
+600 used for example, in semiconductor IC logic design,
+simulation, test, layout, and manufacture. Design How 600
+includes processes, machines and/ or mechanisms for pro
+
+equivalent of the components, circuits, devices, or logic struc
+tures shoWn in FIGS. 1-5 (and/or circuits simulated using
+techniques described With respect to FIGS. 1-5) to generate a
+
+cessing design structures or devices to generate logically or
+
+Netlist 680 Which may contain design structures such as
+
+otherWise functionally equivalent representations of the 30 design structure 620. Netlist 680 may comprise, for example,
+compiled or otherWise processed data structures representing
+a list of Wires, discrete components, logic gates, control cir
+cuits. I/O devices, models, etc. that describes the connections
+
+design structures and/or devices described above and shoWn
+
+in FIGS. 1-5 (and/ or circuits simulated using techniques
+described With respect to FIGS. 1-5). The design structures
+processed and/or generated by design How 600 may be
+
+to other elements and circuits in an integrated circuit design.
+
+encoded on machine-readable transmission or storage media 35 Netlist 680 may be synthesiZed using an iterative process in
+to include data and/or instructions that When executed or
+Which netlist 680 is resynthesiZed one or more times depend
+
+logically, structurally, mechanically, or otherWise function
+
+ing on design speci?cations and parameters for the device. As
+With other design structure types described herein, netlist 680
+
+ally equivalent representation of hardWare components, cir
+
+may be recorded on a machine-readable data storage medium
+
+otherWise processed on a data processing system generate a
+
+cuits, devices, or systems. Machines include, but are not 40 or programmed into a programmable gate array. The medium
+may be a non-volatile storage medium such as a magnetic or
+limited to, any machine used in an IC design process, such as
+designing, manufacturing, or simulating a circuit, compo
+optical disk drive, a programmable gate array, a compact
+?ash, or other ?ash memory. Additionally, or in the altema
+nent, device, or system. For example, machines may include:
+tive, the medium may be a system or cache memory, buffer
+lithography machines, machines and/or equipment for gen
+erating masks (e. g. e-beam Writers), computers or equipment 45 space, or electrically or optically conductive devices and
+materials on Which data packets may be transmitted and inter
+for simulating design structures, any apparatus used in the
+manufacturing or test process, or any machines for program
+
+mediately stored via the Internet, or other netWorking suitable
+
+ming functionally equivalent representations of the design
+
+means.
+
+structures into any medium (eg a machine for programming
+
+a programmable gate array).
+Design How 600 may vary depending on the type of rep
+
+resentation being designed. For example, a design How 600
+for building an application speci?c IC (ASIC) may differ
+
+50
+
+Design process 610 may include hardWare and softWare
+modules for processing a variety of input data structure types
+including Netlist 680. Such data structure types may reside,
+for example, Within library elements 630 and include a set of
+
+commonly used elements, circuits, and devices, including
+
+from a design How 600 for designing a standard component or
+models, layouts, and symbolic representations, for a given
+from a design How 600 for instantiating the design into a 55 manufacturing technology (e.g., different technology nodes,
+programmable array, for example a programmable gate array
+32 nm, 45 nm, 90 nm, etc.). The data structure types may
+
+(PGA) or a ?eld programmable gate array (FPGA) offered by
+
+further include design speci?cations 640, characteriZation
+
+data 650, veri?cation data 660, design rules 670, and test data
+design structures including an input design structure 620 that
+?les 685 Which may include input test patterns, output test
+is preferably processed by a design process 610. Design struc 60 results, and other testing information. Design process 610
+ture 620 may be a logical simulation design structure gener
+may further include, for example, standard mechanical
+design processes such as stress analysis, thermal analysis,
+ated and processed by design process 610 to produce a logi
+cally equivalent functional representation of a hardWare
+mechanical event simulation, process simulation for opera
+device. Design structure 620 may also or alternatively com
+tions such as casting, molding, and die press forming, etc.
+prise data and/or program instructions that When processed 65 One of ordinary skill in the art of mechanical design can
+appreciate the extent of possible mechanical design tools and
+by design process 61 0, generate a functional representation of
+the physical structure of a hardWare device. Whether repre
+applications used in design process 610 Without deviating
+Altera® Inc. or Xilinx® Inc. FIG. 6 illustrates multiple such
+
+US 8,640,070 B2
+15
+
+16
+
+from the scope and spirit of the invention. Design process 610
+may also include modules for performing standard circuit
+
+output interface formed, for example, by a display 706 and a
+keyboard 708. The term “processor” as used herein is
+intended to include any processing device, such as, for
+example, one that includes a CPU (central processing unit)
+and/or other forms of processing circuitry. Further, the term
+
+design processes such as timing analysis, veri?cation, design
+rule checking, place and route operations, etc.
+
+Design process 610 employs and incorporates logic and
+physical design tools such as HDL compilers and simulation
+model build tools to process design structure 620 together
+With some or all of the depicted supporting data structures
+
+along With any additional mechanical design or data (if appli
+cable), to generate a second design structure 690. Design
+structure 690 resides on a storage medium or programmable
+
+gate array in a data format used for the exchange of data of
+mechanical devices and structures (e.g.
+information stored in an IGES, DXF, Parasolid XT, JT.
+DRG, or any other suitable format for storing or rendering
+
+“processor” may refer to more than one individual processor.
+
+The term “memory” is intended to include memory associ
+ated With a processor or CPU, such as, for example, RAM
+
+(random access memory), ROM (read only memory), a ?xed
+memory device (for example, hard drive), a removable
+memory device (for example, diskette), a ?ash memory and
+the like. In addition, the phrase “input/output interface” as
+used herein, is intended to include, for example, one or more
+
+mechanisms for inputting data to the processing unit (for
+example, mouse), and one or more mechanisms for providing
+
+ture 620, design structure 690 preferably comprises one or
+
+results associated With the processing unit (for example,
+printer). The processor 702, memory 704, and input/output
+
+more ?les, data structures, or other computer-encoded data or
+instructions that reside on transmission or data storage media
+
+interface such as display 706 and keyboard 708 can be inter
+connected, for example, via bus 710 as part of a data process
+
+such mechanical design structures). Similar to design struc
+
+and that When processed by an ECAD system generate a 20 ing unit 712. Suitable interconnections, for example via bus
+logically or otherWise functionally equivalent form of one or
+710, can also be provided to a netWork interface 714, such as
+more of the embodiments of the invention shoWn in FIGS. 1-5
+
+(and/or circuits simulated using techniques described With
+respect to FIGS. 1-5). In one embodiment, design structure
+690 may comprise a compiled, executable HDL simulation 25
+model that functionally simulates the devices shoWn in FIGS.
+
+1-5 (and/or circuits simulated using techniques described
+
+a netWork card, Which can be provided to interface With a
+computer netWork, and to a media interface 716, such as a
+diskette or CD-ROM drive, Which can be provided to inter
+face With media 718.
+
+Accordingly, computer softWare including instructions or
+code for performing the methodologies of the invention, as
+
+described herein, may be stored in one or more of the asso
+With respect to FIGS. 1-5).
+Design structure 690 may also employ a data format used
+ciated memory devices (for example, ROM, ?xed or remov
+for the exchange of layout data of integrated circuits and/or 30 able memory) and, When ready to be utiliZed, loaded in part or
+symbolic data format (eg information stored in a GDSII
+in Whole (for example, into RAM) and implemented by a
+CPU. Such software could include, but is not limited to,
+(GDS2), GL1, OASIS, map ?les, or any other suitable format
+for storing such design data structures). Design structure 690
+?rmWare, resident softWare, microcode, and the like.
+A data processing system suitable for storing and/or
+may comprise information such as, for example, symbolic
+data, map ?les, test data ?les, design content ?les, manufac 35 executing program code Will include at least one processor
+702 coupled directly or indirectly to memory elements 704
+turing data, layout parameters, Wires, levels of metal, vias,
+
+shapes, data for routing through the manufacturing line, and
+
+through a system bus 710. The memory elements can include
+
+any other data required by a manufacturer or other designer/
+
+local memory employed during actual implementation of the
+
+developer to produce a device or structure as described above
+
+program code, bulk storage, and cache memories Which pro
+
+and shoWn in FIGS. 1-5 (and/or circuits simulated using 40 vide temporary storage of at least some program code in order
+to reduce the number of times code must be retrieved from
+techniques described With respect to FIGS. 1-5). Design
+structure 690 may then proceed to a stage 695 Where, for
+
+bulk storage during implementation.
+
+example, design structure 690: proceeds to tape-out, is
+
+Input/output or I/O devices (including but not limited to
+released to manufacturing, is released to a mask house, is sent
+keyboards 708, displays 706, pointing devices, and the like)
+45 can be coupled to the system either directly (such as via bus
+to another design house, is sent back to the customer, etc.
+
+Exemplary System and Article of Manufacture Details
+As Will be appreciated by one skilled in the art, aspects of
+
+710) or through intervening I/ O controllers (omitted for clar
+
+ity).
+
+the present invention may be embodied as a system, method
+
+NetWork adapters such as netWork interface 714 may also
+
+or computer program product. Furthermore, aspects of the
+
+be coupled to the system to enable the data processing system
+
+present invention may take the form of a computer program 50 to become coupled to other data processing systems or remote
+product embodied in one or more computer readable
+
+medium(s) having computer readable program code embod
+
+printers or storage devices through intervening private or
+public netWorks. Modems, cable modem and Ethernet cards
+
+are just a feW of the currently available types of netWork
+ied thereon. In some instances, softWare resides on computer
+116 and translates the simulation commands from the user
+adapters.
+into the simulator commands, as Well as programming the 55
+As used herein, including the claims, Z “server” includes a
+
+various FPGAs in the system, interpretation of the input and
+output mailboxes, and scanning and generation of the snap
+shots.
+One or more embodiments of the invention, or elements
+
+physical data processing system (for example, system 712 as
+shoWn in FIG. 7) running a server program. It Will be under
+stood that such a physical server may or may not include a
+
+display and keyboard.
+
+thereof, can be implemented in the form of an apparatus 60
+As noted, aspects of the present invention may take the
+form of a computer program product embodied in one or more
+including a memory and at least one processor that is coupled
+
+to the memory and operative to perform exemplary method
+
+computer readable medium(s) having computer readable pro
+
+steps.
+
+gram code embodied thereon. Any combination of one or
+
+One or more embodiments can make use of softWare run
+more computer readable medium(s) may be utiliZed. The
+ning on a general purpose computer or Workstation. With 65 computer readable medium may be a computer readable sig
+nal medium or a computer readable storage medium. A com
+reference to FIG. 7, such an implementation might employ,
+puter readable storage medium may be, for example, but not
+for example, a processor 702, a memory 704, and an input/
+
+US 8,640,070 B2
+17
+
+18
+
+limited to, an electronic, magnetic, optical, electromagnetic,
+
+tus or other devices to produce a computer implemented
+
+infrared, or semiconductor system, apparatus, or device, or
+
+process such that the instructions which execute on the com
+
+any suitable combination of the foregoing. Media block 718
+
+puter or other programmable apparatus provide processes for
+implementing the functions/acts speci?ed in the ?owchart
+
+is a non-limiting example. More speci?c examples (a non
+exhaustive list) of the computer readable storage medium
+
+and/or block diagram block or blocks.
+
+would include the following: an electrical connection having
+
+The ?owchart and block diagrams in the Figures illustrate
+
+one or more wires, a portable computer diskette, a hard disk,
+a random access memory (RAM), a read-only memory
+
+the architecture, functionality, and operation of possible
+
+(ROM), an erasable programmable read-only memory
+
+implementations of systems, methods and computer program
+products according to various embodiments of the present
+
+(EPROM or Flash memory), an optical ?ber, a portable com
+
+invention. In this regard, each block in the ?owchart or block
+
+pact disc read-only memory (CD-ROM), an optical storage
+
+diagrams may represent a module, segment, or portion of
+
+device, a magnetic storage device, or any suitable combina
+tion of the foregoing. In the context of this document, a
+computer readable storage medium may be any tangible
+
+for implementing the speci?ed logical function(s). It should
+
+medium that can contain, or store a program for use by or in
+
+functions noted in the block may occur out of the order noted
+
+connection with an instruction execution system, apparatus,
+
+in the ?gures. For example, two blocks shown in succession
+may, in fact, be executed substantially concurrently, or the
+
+or device.
+
+Program code embodied on a computer readable medium
+
+code, which comprises one or more executable instructions
+
+also be noted that, in some alternative implementations, the
+
+blocks may sometimes be executed in the reverse order,
+
+depending upon the functionality involved. It will also be
+may be transmitted using any appropriate medium, including
+but not limited to wireless, wireline, optical ?ber cable, RF, 20 noted that each block of the block diagrams and/or ?owchart
+etc. or any suitable combination of the foregoing.
+
+Computer program code for carrying out operations for
+aspects of the present invention may be written in any com
+bination of one or more programming languages, including
+
+illustration, and combinations of blocks in the block diagrams
+and/or ?owchart illustration, can be implemented by special
+purpose hardware-based systems that perform the speci?ed
+functions or acts, or combinations of special purpose hard
+
+an object oriented programming language such as Java, 25 ware and computer instructions.
+It should be noted that any of the methods described herein
+Smalltalk, C++ or the like and conventional procedural pro
+
+gramming languages, such as the “C” programming language
+or similar programming languages. One or more embodi
+
+can include an additional step of providing a system compris
+ing distinct software modules embodied on a computer read
+
+ments employ a hardware description language such as Ver
+able storage medium; the modules can include, for example,
+ilog orVHDL. The program code may execute entirely on the 30 any or all of the elements depicted in the block diagrams
+user’s computer, partly on the user’s computer, as a stand
+
+alone software package, partly on the user’s computer and
+
+and/or described herein; by way of example and not limita
+tion, an input command interpretation module, a network
+
+interface module, a data upload module, a data download
+module, and a command execution module. The method steps
+may be connected to the user’s computer through any type of 35 can then be carried out using the distinct software modules
+and/or sub-modules of the system, as described above,
+network, including a local area network (LAN) or a wide area
+partly on a remote computer or entirely on the remote com
+
+puter or server. In the latter scenario, the remote computer
+
+network (WAN), or the connection may be made to an exter
+
+executing on one or more hardware processors 702. Further,
+
+nal computer (for example, through the Internet using an
+Internet Service Provider).
+
+a computer program product can include a computer-readable
+
+mented by computer program instructions. These computer
+
+tion of the snapshots.
+
+storage medium with code adapted to be implemented to
+Aspects of the present invention are described herein with 40 carry out one or more method steps described herein, includ
+reference to ?owchart illustrations and/ or block diagrams of
+ing the provision of the system with the distinct software
+modules. In some instances, the distinct software modules
+methods, apparatus (systems) and/or computer program
+products according to embodiments of the invention. It will
+reside on computer 116 and translate the simulation com
+be understood that each block of the ?owchart illustrations
+mands from the user into the simulator commands, as well as
+and/or block diagrams, and combinations of blocks in the 45 programming the various FPGAs in the system, interpreting
+?owchart illustrations and/or block diagrams, can be imple
+of the input and output mailboxes, and scanning and genera
+program instructions may be provided to a processor of a
+
+In any case, it should be understood that the components
+
+illustrated herein may be implemented in various forms of
+general purpose computer, special purpose computer, or other
+programmable data processing apparatus to produce a 50 hardware, software, or combinations thereof; for example,
+machine, such that the instructions, which execute via the
+application speci?c integrated circuit(s) (ASICS), functional
+circuitry, one or more appropriately programmed general pur
+processor of the computer or other programmable data pro
+cessing apparatus, create means for implementing the func
+pose digital computers with associated memory, and the like.
+tions/acts speci?ed in the ?owchart and/or block diagram
+Given the teachings of the invention provided herein, one of
+block or blocks.
+55 ordinary skill in the related art will be able to contemplate
+other implementations of the components of the invention.
+These computer program instructions may also be stored in
+a computer readable medium that can direct a computer, other
+The terminology used herein is for the purpose of describ
+ing particular embodiments only and is not intended to be
+programmable data processing apparatus, or other devices to
+limiting of the invention. As used herein, the singular forms
+function in a particular manner, such that the instructions
+stored in the computer readable medium produce an article of 60 “a”, “an” and “the” are intended to include the plural forms as
+manufacture including instructions which implement the
+well, unless the context clearly indicates otherwise. It will be
+further understood that the terms “comprises” and/or “com
+function/act speci?ed in the ?owchart and/or block diagram
+block or blocks.
+prising,” when used in this speci?cation, specify the presence
+The computer program instructions may also be loaded
+of stated features, integers, steps, operations, elements, and/
+onto a computer, other programmable data processing appa 65 or components, but do not preclude the presence or addition
+ratus, or other devices to cause a series of operational steps to
+
+be performed on the computer, other programmable appara
+
+of one or more other features, integers, steps, operations,
+elements, components, and/ or groups thereof.
+
+US 8,640,070 B2
+19
+
+20
+
+The corresponding structures, materials, acts, and equiva
+
+gate arrays and to forWard system control commands
+
+lents of all means or step plus function elements in the claims
+
+from and to said global control ?eld programmable gate
+
+beloW are intended to include any structure, material, or act
+
+array.
+
+for performing the function in combination With other
+claimed elements as speci?cally claimed. The description of
+the present invention has been presented for purposes of
+illustration and description, but is not intended to be exhaus
+
+5. The apparatus of claim 4, further comprising at least a
+
+second local control ?eld programmable gate array coupled
+to said global control ?eld programmable gate array and at
+least a secondportion of saidplurality of target ?eld program
+mable gate arrays, Wherein:
+
+tive or limited to the invention in the form disclosed. Many
+modi?cations and variations Will be apparent to those of
+ordinary skill in the art Without departing from the scope and
+spirit of the invention. The embodiment Was chosen and
+described in order to best explain the principles of the inven
+tion and the practical application, and to enable others of
+ordinary skill in the art to understand the invention for various
+
+said global control ?eld programmable gate array is further
+con?gured to receive and aggregate service request
+events from said at least ?rst and second local control
+
+?eld programmable gate arrays, and to stop simulation
+for at least one of service and error reporting events
+
+emanating from said plurality of target ?eld program
+mable gate arrays; and
+said at least ?rst and second local control ?eld program
+mable gate arrays are responsible for direct control of
+
+embodiments With various modi?cations as are suited to the
+
+particular use contemplated.
+What is claimed is:
+
+said ?rst and second portions of said plurality of target
+
+1. An apparatus comprising:
+a plurality of target ?eld programmable gate arrays inter
+
+?eld programmable gate arrays, respectively.
+
+connected in accordance With a connection topology and 20
+
+mapping portions of a target system;
+a control module coupled to said plurality of target ?eld
+
+programmable gate arrays;
+a balanced clock distribution netWork con?gured to dis
+tribute a reference clock signal;
+
+6. The apparatus of claim 5, Wherein said direct control of
+said ?rst and second portions of said plurality of target ?eld
+programmable gate arrays by said at least ?rst and second
+local control ?eld programmable gate arrays comprises
+
+doWnloading target ?eld programmable gate array con?gu
+25
+
+a balanced reset distribution netWork coupled to said con
+
+trol module and con?gured to distribute a reset signal to
+
+ration and memory image initialiZation.
+7. The apparatus of claim 4, Wherein said host control
+softWare comprises distinct softWare modules, each of said
+
+said plurality of target ?eld programmable gate arrays,
+
+distinct softWare modules being embodied on a computer
+
+said control module and said balanced reset distribution
+
+readable storage medium, and Wherein said distinct softWare
+
+netWork being cooperatively con?gured to initiate and 30 modules comprise an input command interpretation module,
+control a simulation of said target system With said plu
+
+a netWork interface module, a data upload module, a data
+
+rality of target ?eld programmable gate arrays; and
+
+download module, and a command execution module.
+8. The apparatus of claim 2, Wherein: said balanced clock
+distribution netWork distributes said reference clock signal
+said target ?eld programmable gate arrays, said local
+clock control state machines being coupled to said bal 35 With a loW skeW; and
+said balanced reset distribution netWork distributes said
+anced clock distribution netWork and obtaining said ref
+reset signal With a loW skeW, said reset signal comprising
+erence clock signal therefrom, said plurality of local
+a level-sensitive reset signal.
+clock control state machines being con?gured to gener
+ate a set of stoppable clocks and a set of free-running
+9. The apparatus of claim 8, Wherein said reference clock
+clocks synchronized to the stoppable clocks to maintain 40 signal comprises a highest clock frequency in said apparatus.
+10. The apparatus of claim 8, Wherein said reference clock
+cycle-accurate and cycle-reproducible execution of said
+signal comprises a reference to generate a highest clock fre
+simulation of said target system.
+2. The apparatus of claim 1, further comprising a set of
+quency in said apparatus, further comprising a plurality of
+a plurality of local clock control state machines residing in
+
+point-to-point free running serial communication links,
+
+phase-locked loops in said plurality of target ?eld program
+
+Wherein said set of point-to-point free running serial commu 45 mable gate arrays, said plurality of phase-locked loops gen
+erating said highest clock frequency from said reference.
+nication links interconnect said plurality of target ?eld pro
+grammable gate arrays in accordance With said connection
+11. The apparatus of claim 2, further comprising at least
+one external memory device accessible to said plurality of
+topology.
+3. The apparatus of claim 2, Wherein said connection topol
+target ?eld programmable gate arrays and containing test
+50 code for conducting said simulation of said target system.
+ogy mimics that of said target system.
+4. The apparatus of claim 2, Wherein said control module in
+12. The apparatus of claim 2, further comprising at least
+turn comprises:
+one router ?eld programmable gate array interconnecting at
+least a portion of said target ?eld programmable gate arrays.
+a host control computer executing host control softWare;
+13. A method comprising:
+a global control ?eld programmable gate array coupled to
+55
+said host control computer; and
+programming, by a processor, a plurality of target ?eld
+at least a ?rst local control ?eld programmable gate array
+programmable gate arrays to map portions of a target
+
+coupled to said global control ?eld programmable gate
+
+system;
+initialiZing a plurality of local clock control state machines
+
+array and at least a ?rst portion of said plurality of target
+
+residing in said target ?eld programmable gate arrays;
+
+?eld programmable gate arrays;
+Wherein:
+said global control ?eld programmable gate array is con
+
+60
+
+?gured to initiate, stop, and single-step said simulation
+
+training serial communication links Which interconnect
+said plurality of target ?eld programmable gate arrays in
+accordance With a connection topology, such that said
+
+of said target system under control of said host control
+
+links are free-running and synchronized, and con?gured
+
+softWare; and
+
+to guarantee transfer of a neW sample of multiplexed
+
+said at least ?rst local control ?eld programmable gate 65
+array is con?gured to directly control said at least ?rst
+
+portion of said plurality of target ?eld programmable
+
+target system signals betWeen tWo communicating ones
+of said plurality of target ?eld programmable gate arrays
+in one target system clock cycle;
+
+

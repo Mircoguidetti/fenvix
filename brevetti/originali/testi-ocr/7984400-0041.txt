@@ -1,0 +1,44 @@
+US 7,984,400 B2
+
+33
+
+35. The apparatus of claim 32, wherein the design memory
+and the replicated memory are part of a single integrated
+circuit chip.
+
+36. The apparatus of claim 32, wherein the replicated
+memory and registers are in configured field programmable
+logic arrays (FPGAs) and the initial condition and input sig-
+nals are provided through a JTAG interface.
+
+37. The apparatus of claim 32, wherein the additional reg-
+isters to receive snapshots of the design register content com-
+prises registers forming one or more level deep.
+
+38. The apparatus of claim 32, wherein the snapshot reg-
+isters forming one-level deep include a group of additional
+registers to receive snapshots from the design registers.
+
+39. The apparatus of claim 32, wherein the snapshot reg-
+isters forming two or more levels deep comprise a first level
+
+5
+
+10
+
+34
+
+group of additional registers to receive snapshots from the
+design registers and one or more level groups of additional
+registers to receive the snapshots from the previous level
+group of additional registers.
+
+40. The apparatus of claim 39, wherein the design circuitry
+further includes a design memory to receive memory input
+signals, and the additional descriptions include descriptions
+ofa replicated memory to receive at least some of the memory
+input signals after they are delayed, and wherein the addi-
+tional descriptions include descriptions of a control circuitry
+to cause the contents of the replicated memory to clock for-
+ward to match the snapshot timing of the first level group of
+additional registers.

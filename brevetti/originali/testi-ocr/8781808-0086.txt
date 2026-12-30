@@ -1,0 +1,184 @@
+US 8,781,808 B2
+
+57
+
+cial simulators (such as NC-Verilog, VCS, Mode Sim, etc) is
+used for driving said design state information and input infor-
+mation. For simulation, if necessary, by using SDF which has
+an exact timing information about DIN, said simulation could
+be a timing simulation so that a debugging for timing error is
+even possible.
+
+What is claimed is:
+
+1. A distributed parallel simulation method for a predeter-
+
+mined model at a specific abstraction level comprising:
+
+(a) obtaining expected inputs and expected outputs for at
+least one local simulation among a plurality of local
+simulations in the distributed parallel simulation for the
+predetermined model, wherein the local simulation is
+defined as each of simulations for local design objects in
+case of executing a parallel simulation by spatially
+dividing the predetermined model into a plurality of
+local design objects; and
+
+(b) for at least one part of entire simulation time period,
+executing said at least one local simulation in the distri-
+bution parallel simulation for the predetermined model
+by using the expected inputs and the expected outputs,
+
+wherein the expected inputs and the expected outputs for
+the at least one local simulation of the step (a) is obtained
+by:
+
+(al) while executing the distributed parallel simulation for
+the predetermined model at the specific abstraction
+level,
+
+in said at least one local simulation, simultaneously simu-
+lating a first model and a local design object correspond-
+ing to the local simulation, wherein the first model is
+same to the predetermined model except that an abstrac-
+tion level of the first model is higher than an abstraction
+level of the predetermined model, and
+
+the step (b) comprises:
+
+(b1) determining whether actual outputs match with the
+expected outputs obtained in the step (a), wherein the
+actual outputs are outputs obtained from an execution in
+which said at least one local simulation among the plu-
+rality of local simulations is executed independently
+with other local simulations by using the expected inputs
+as inputs of simulation for local design object corre-
+sponding to the local simulation while not performing a
+communication and a synchronization, which maintains
+causality relationship between the plurality of local
+simulations, with other local simulations;
+
+(b2) if it is determined that the actual outputs do not match
+with the expected outputs in the step (b1), executing at
+least one local simulation among the plurality of local
+simulations by using actual inputs as inputs of simula-
+tion for local design object corresponding to the local
+simulation, wherein the actual inputs are inputs obtained
+from an execution in which the at least one local simu-
+lation is executed while performing the communication
+and the synchronization with other local simulations;
+
+(b3) while executing the at least one local simulation
+according to the step (b2), determining whether actual
+outputs match with the expected outputs obtained in the
+step (a), wherein the actual outputs are outputs obtained
+from an execution in which the at least one local simu-
+lation among the plurality of local simulations is
+executed by using the actual inputs, which is obtained
+through the communication and the synchronization
+with other local simulations, as inputs of simulation for
+local design object corresponding to the local simula-
+tion; and
+
+(b4) if it is determined that, in the step (b3), the actual
+outputs match with the expected outputs at least for a
+
+10
+
+15
+
+we
+
+5
+
+40
+
+w
+
+0
+
+60
+
+65
+
+58
+
+predetermined times in a specific time point, executing
+the at least one local simulation among the plurality of
+local simulations by using again the expected inputs and
+the expected outputs of the step (a) from the specific time
+point while not performing the communication and the
+synchronization with other local simulations.
+
+2. The distributed parallel simulation method of claim 1,
+wherein, through the step (b), at least one local simulation
+among said plurality of local simulations is executed while
+performing at least one checkpoint, the checkpoint being
+performed for a roll-back which can happen in a future,
+
+wherein the step (b2) comprises:
+
+(cl) if the actual outputs do not match with the expected
+outputs in the step (b1), informing other local simula-
+tions of an occurrence of mismatch and a corresponding
+simulation time at which the mismatch occurred,
+
+(c2) in each of the local simulations, determining whether
+the roll-back is needed by comparing the corresponding
+simulation time informed by the local simulation in
+which the mismatch occurred in the step (c1) to a curren’
+simulation time, and performing the roll-back if it is
+determined that the roll-back is needed, and.
+
+(c3) executing at least one local simulation among said
+plurality of local simulations by using actual inputs as
+inputs of simulation for local design object correspond-
+ing to the local simulation, wherein the actual inputs are
+inputs obtained from an execution in which the at leas
+one local simulation is executed while performing the
+communication and the synchronization with other loca’
+simulations, at the same time, output of the local design
+object corresponding to the local simulation is being
+compared with the expected output for returning to the
+local simulation with the expected input, which could
+eliminate the communication and the synchronization
+with other local simulations.
+
+3. The distributed parallel simulation method of claim 1,
+wherein, through the step (b), at least one local simulation
+among said plurality of local simulations is executed while
+performing at least one checkpoint, the checkpoint being
+performed for a roll-back which can happen in a future,
+
+wherein the step (b2) comprises:
+
+(d1) if the actual outputs do not match with the expected
+outputs in the step (b1), informing other local simula-
+tions of an occurrence of mismatch and a simulation
+time t_d, wherein the simulation time t_d is a time at
+which the mismatch occurred,
+
+(d2) in each of the local simulations, comparing the simu-
+lation time t_d, which is informed by the local simula-
+tion in which the mismatch occurred in the step (d1), to
+a simulation time t_c of each of local simulations,
+wherein the simulation time t_c is a current simulation
+time of the each of local simulations,
+
+(d3) setting the current simulation time of every local simu-
+lation identical by either determining that a roll-back is
+needed if the simulation time t_c is later than the simu-
+lation time t_d (i.e., t_c>t_d) and performing a roll-back,
+or determining that a roll-forward is needed if the simu-
+lation time t_c is earlier than the simulation time t_d
+(i.e., t_c<t_d) and performing a roll-forward, and
+
+(d4) executing said every local simulation by using actual
+inputs as inputs of simulation for local design object
+corresponding to the local simulation, wherein the
+actual inputs are inputs obtained from an execution in
+which said every local simulation is executed while per-
+forming the communication and the synchronization
+with other local simulations, at the same time, output of
+the local design object corresponding to the local simu-
+

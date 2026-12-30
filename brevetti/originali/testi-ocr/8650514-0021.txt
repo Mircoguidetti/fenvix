@@ -1,0 +1,29 @@
+U.S. Patent Feb. 11, 2014 Sheet 19 of 29 US 8,650,514 B2
+
+input data rate = R; output data rate = Ro
+
+Logic region
+
+Data source
+
+1520
+
+Clock at
+Frequency = F
+
+Figure 15a
+
+input data rate = N*R; output data rate = N*Ro
+
+Logic region
+
+Data source
+
+1520
+
+Clock at
+Frequency = N*F
+
+1500
+
+Figure 15b

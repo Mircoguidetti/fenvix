@@ -1,0 +1,153 @@
+US 7,512,728 B2
+
+161
+
+sources with which it is designed to interface, the device-
+under-test 2024 is placed in the target system 2020, which is
+a combination of the central computing system 2021 on the
+motherboard and several peripherals. The target system 2020
+includes a central computing system 2021 which includes a
+CPU and memory, and operates under some operating system
+such as Microsoft Windows or Sun MicroSystem’s Solaris to
+run a number of applications. As known to those ordinarily
+skilled in the art, Sun MicroSystem’s Solaris is an operating
+environment and set of software products which support
+Internet, Intranet and enterprise-wide computing. The Solaris
+operating environment is based on industry standard UNIX
+System V Release 4, and designed for client-server applica-
+tions in a distributed networking environment, provide the
+appropriate resources for smaller workgroups, and provide
+the WebTone that is required for electronic commerce.
+
+The device driver 2022 for the device-under-test 2024 is
+included in the central computing system 2021 to enable
+communication between the operating system (and any appli-
+cations) and the device-under-test 2024. As known to those
+ordinarily skilled in the art, a device driver is a particular
+software to control a hardware component or peripheral
+device of a computer system. A device driver is responsible
+for accessing the hardware registers of the device and often
+includes an interrupt handler to service interrupts generated
+by the device. Device drivers often form part of the lowest
+level of the operating system kernel, with which they are
+linked when the kernel is built. Some more recent systems
+have loadable device drivers which can be installed from files
+after the operating system is running.
+
+The device-under-test 2024 and the central computing sys-
+tem 2021 are coupled to a PC] bus 2023. Other peripherals in
+the target system 2020 include an Ethernet PCI add-on card
+2025 used to couple the target system to a network 2030 via
+bus 2034, a SCSI PCI add-on card 2026 coupled to SCSI
+drives 2027 and 2031 via buses 2036 and 2035, a VCR 2028
+coupled to the device-under-test 2024 via bus 2032 (if neces-
+sary for the design in the device-under-test 2024), and a
+monitor and/or speaker 2029 coupled to the device-under-test
+2024 via bus 2033 (if necessary for the design in the device-
+under-test 2024). As known to those ordinarily skilled in the
+art, “SCSI” stands for “Small Computer Systems Interface,” a
+processor-independent standard for system-level interfacing
+between a computer and intelligent devices such as hard
+disks, floppy disks, CD-ROM, printers, scanners and many
+more.
+
+In this target system environment, the device-under-test
+2024 can be examined with a variety of stimuli from the
+central computing system (i.e., operating system, applica-
+tions) and the peripheral devices. If time is not a concern and
+the designers are only seeking a simple pass/fail test, this
+coverification tool should be adequate to fulfill their needs.
+However, in most situations, a design project is strictly bud-
+geted and scheduled prior to release as a product. As
+explained above, this particular ASIC-based coverification
+tool is unsatisfactory because its debug feature is nonexistent
+(the designer cannot isolate the cause of a “failed” test with-
+out sophisticated techniques, and the number of “fixes” for
+every bug detected cannot be predicted at the outset of a
+project and thus makes scheduling and budgeting unpredict-
+able.
+
+Conventional Coverification Tool with an Emulator as the
+Device-Under-Test
+
+FIG. 66 illustrates a conventional coverification tool with
+an emulator. Unlike the set-up illustrated in FIG. 64 and
+described above, the device-under-test is programmed in an
+
+30
+
+162
+
+emulator 2048 coupled to the target system 2040 and some
+peripheral devices and a test workstation 2052. The emulator
+2048 includes an emulation clock 2066 and the device-under-
+test which was programmed in the emulator.
+
+The emulator 2048 is coupled to the target system 2040 via
+a PCI bus bridge 2044 and PCI bus 2057 and control lines
+2056. The target system 2040 includes a combination of the
+central computing system 2041 on the motherboard and sev-
+eral peripherals. The target system 2040 includes a central
+computing system 2041 which includes a CPU and memory,
+and operates under some operating system such as Microsoft
+Windows or Sun MicroSystem’s Solaris to run a number of
+applications. The device driver 2042 for the device-under-test
+is included in the central computing system 2041 to enable
+communication between the operating system (and any appli-
+cations) and the device-under-test in the emulator 2048. To
+communicate with the emulator 2048 as well as other devices
+which are part of this computing environment, the central
+computing system 2041 is coupled to the PCI bus 2043. Other
+peripherals in the target system 2040 include an Ethernet PCI
+add-on card 2045 used to couple the target system to a net-
+work 2049 via bus 2058, and a SCSI PCI add-on card 2046
+coupled to SCSI drives 2047 and 2050 via buses 2060 and
+2059.
+
+The emulator 2048 is also coupled to the test workstation
+2052 via bus 2062. The test workstation 2052 includes a CPU
+and memory to perform its functions. The test workstation
+2052 may also include test cases 2061 and device models
+2068 for other devices that are modeled but not physically
+coupled to the emulator 2048.
+
+Finally, the emulator 2048 is coupled to some other periph-
+eral devices such as a frame buffer or data stream record/play
+system 2051 via bus 2061. This frame buffer or data stream
+record/play system 2051 may also be coupled to a communi-
+cation device or channel 2053 via bus 2063, a VCR 2054 via
+bus 2064, and a monitor and/or speaker 2055 via bus 2065.
+
+As known to those ordinarily skilled in the art, the emula-
+tion clock operates at a speed much slower than the actual
+target system speed. Thus, that portion of FIG. 66 that is
+shaded is running at emulation speed while the other
+unshaded portions are running at actual target system speed.
+
+As described above, this coverification tool with the emu-
+lator has several limitations. When using a logic analyzer ora
+sample-and-hold device to get internal state information of
+the device-under-test, the designer must compile his design
+so that the relevant signals he is interested in examining for
+debug purposes are provided on the output pins for sampling.
+If the designer wants to debug a different part of the design, he
+must make sure that that part has output signals that can be
+sampled by the logic analyzer or the sample-and-hold device
+or else he must re-compile his design in the emulator 2048 so
+that these signals can be presented on the output pins for
+sampling purposes. These re-compile times may take days or
+weeks, which may be too lengthy of a delay for a time-
+sensitive design/development schedule. Furthermore,
+because this coverification tool uses signals, sophisticated
+circuitry must be provided to either convert these signals to
+data or to provide some signal-to-signal timing control.
+Moreover, the necessity of using numerous wires 2061 and
+2062 necessary for each signal desired for sampling increases
+the debug set-up burden and time.
+
+Simulation with Reconfigurable Computing Array
+
+As a brief review, FIG. 67 illustrates a high level configu-
+ration of the single-engine reconfigurable computing (RCC)
+array system of the present invention which was previously
+described above in this patent specification. This single-en-

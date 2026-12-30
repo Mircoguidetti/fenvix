@@ -1,0 +1,34 @@
+US 7,480,610 B2
+
+27
+
+determining a predetermined partition of a circuit design;
+
+sampling an emulator emulating the predetermined parti-
+tion of the circuit design to obtain:
+
+each cycle ofa clock signal being provided to the emulated
+circuit design partition during a defined analysis period;
+
+each input value provided to the emulated circuit design
+partition at every cycle during the defined analysis
+period; and
+
+one or more state values produced by the emulated circuit
+
+design partition at specified state value sample times 10
+
+over the defined analysis period;
+
+28
+
+using the obtained input values, clock signals and one or
+more sampled state values to execute a software model
+that describes the operation of the circuit design parti-
+tion, so as to calculate state values produced by the
+circuit design partition during intervals between the
+specified state value sample times over the defined
+analysis period; and
+
+registering at least the calculated state values in a tangible
+medium.

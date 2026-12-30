@@ -1,0 +1,21 @@
+U.S. Patent Jan. 27, 2015 Sheet 32 of 70 US 8,941,409 B2
+
+3100
+a
+
+New Data only
+available to next
+input every other
+subcycle (at best)
+
+3150
+
+Data available to
+next input every
+subcycle after
+latched (until
+released)
+
+Space
+
+Figure 31C

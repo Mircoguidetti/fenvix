@@ -1,0 +1,152 @@
+US 8,093,922 B2
+
+17
+
+allows the output stage of the routing circuit 1310 to remain
+free to perform routing operations in subsequent clock cycles
+while storage occurs.
+
+Some embodiments require the second parallel path of a
+PDP to reach (i.e., connect) to every destination that the first
+parallel path of the PDP reaches (1.e., connects). Some of
+these embodiments allow, however, the second parallel path
+to reach (i.e., to connect) destinations that are not reached
+(.e., that are not connected to) by the first parallel path. FIG.
+13B illustrates an example of this concept.
+
+In FIG. 13B, the first path 1320 and the second path 1325
+of the PDP connect to the destination 1340. Additionally, the
+second path 1325 connects (e.g., directly connects in some
+embodiments while configurably connecting in other
+embodiments) to an alternate destination 1350. This addi-
+tional connection to the destination 1350 permits the storage
+element 1305 within the second path 1325 to provide storage
+for multiple destination circuits 1340 and 1350 without
+restricting the functionality of the source circuit 1310 or the
+multiple destination circuits 1340 and 1350. Moreover, the
+stored signal can be distributed to multiple destination cir-
+cuits at different clock cycles without having to re-store the
+signal or store the signal at a different location. For example,
+path 1325 of FIG. 13B routes the signal within storage ele-
+ment 1305 to destinations 1340 and 1350 at a first clock cycle.
+During this first clock cycle, destination 1340 may elect to
+receive the signal while destination 1350 ignores the input
+from path 1325 until it is ready to process the signal at a
+second clock cycle. The storage element 1305 can neverthe-
+less continue storing the signal until the second clock cycle at
+which time the destination 1350 receives the signal.
+
+The controllable storage elements 1305 of FIGS. 13.A and
+13B controllably store the value output from the routing
+circuit 1310. When the storage element 1305 is enabled (e.g.,
+receives a high enable signal) by the set of configuration data
+1330, the storage element 1305 stores the output of the rout-
+ing circuit 1310. Storage may occur for multiple subsequent
+clock cycles as determined by the set of configuration data
+1330. During storage, the output path of the routing circuit
+1310 remains unrestricted, therefore permitting the routing
+fabric section 1300 to simultaneously perform routing and
+storage operations. For instance, at a first clock cycle, the
+configuration data sets of the circuits 1305 and 1310 cause the
+routing circuit 1310 to output one of its inputs and cause the
+storage element 1305 to store this output of the routing circuit
+1310. At a second clock cycle, the set of configuration data
+1330 can cause the routing circuit 1310 to output another
+value from the same or different input than the input used in
+the first clock cycle, while the storage element 1305 continues
+storing the previous output. The output of the routing circuit
+1310 generated during the second clock cycle is then routed to
+the destination 1340 via the first output path 1320.
+
+In some embodiments, the configuration data set 1330 for
+the storage element 1305 come at least partly from configu-
+ration data storage of the IC. In some embodiments (e.g.,
+some embodiments that are not runtime reconfigurable), the
+configuration data storage stores one configuration data set
+(e.g., one bit or more than one bit) for all clock cycles. In other
+embodiments (e.g., embodiments that are runtime reconfig-
+urable and have runtime reconfigurable circuits), the configu-
+ration data storage 1330 stores multiple configuration data
+sets, with each set defining the operation of the storage ele-
+ment during differing clock cycles. These differing clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle.
+
+10
+
+18
+
+As shown in FIGS. 13A and 13B, the routing operations of
+the routing circuit 1310 are controlled by configuration data.
+In some embodiments (e.g., some embodiments that are not
+runtime reconfigurable), this configuration data is one con-
+figuration data set for all clock cycles. However, in other
+embodiments (e.g., some embodiments that are runtime
+reconfigurable circuits), the configuration data includes mul-
+tiple configuration data sets, each set for defining the opera-
+tion of the routing circuit 1310 during different clock cycles.
+The different clock cycles might be different user design
+clock cycles, or different sub-cycles of a user design clock
+cycle or some other clock cycle. U.S. patent application Ser.
+No. 11/081,859 discloses circuitry for retrieving configura-
+tion data sets from configuration data storage in order to
+control the operation of interconnects and storage elements.
+
+FIGS. 14 and 15 present an implementation of the routing
+fabric section 1300 with the direct connections of the paralle:
+distributed path of some embodiments. As shown in FIG. 14,
+the parallel distributed output paths 1320 and 1325 from the
+routing circuit 1310 are generated by first passing the outpu
+of the routing circuit 1310 through a series of inverters. In
+some embodiments, some or all of these inverters 1410 and
+1420 are separate from the routing circuit 1310. Alternatively,
+in some embodiments, some or all these inverters 1410 and
+1420 are part of the routing circuit 1310 (e.g., are part of the
+output stage of the routing circuit 1310).
+
+In FIG. 14, the first path of the parallel distributed outpu
+1320 is generated from the value of the second inverter 1420
+which is subsequently routed to a destination. By passing the
+output of the routing circuit 1310 through a pair of inverters
+1410 and 1420, the destination receives the same output value
+it would have directly received had the output of the routing
+circuit 1310 been directly routed to the destination. The sec-
+ond path of the parallel distributed output 1325 is generated
+from the output of the first inverter 1410. In this manner, the
+storage element 1305 receives the inverted output of the rout-
+ing circuit 1310.
+
+In some embodiments of the routing fabric section 1300 of
+FIGS. 13A and 13B, the storage element 1305 may be imple-
+mented with any traditional storage element such as flip-
+flops, registers, latches, ete. However, in conjunction with
+FIG. 14, some embodiments must couple an inverter to the
+storage element 1305 to restore the original output value of
+the routing circuit 1310 when outputting to the destination or
+other destinations through the second parallel path 1325. In
+other embodiments of the routing fabric section 1300, instead
+of using traditional latches for the storage elements, some
+embodiments implement the storage elements using the CPL
+cross-coupling transistor implementation of FIG. 11 or alter-
+natively through a CMOS implementation.
+
+FIGS. 15 and 16 illustrate one such CMOS implementation
+of the storage element 1305 of FIG. 14. The storage element
+1500 receives as input the signal 1430 passing through the
+directly connected parallel path 1325 with a source compo-
+nent and outputs the signal 1440 to the second path directly
+connected to a destination component. The storage element
+1305 includes a pair of CMOS inverters 1520 and 1530 and a
+pair of tri-state inverters 1510 and 1540, which, as further
+described below by reference to FIGS. 16A and 16B, are
+controlled by an enable signal and its complement.
+
+Inverters 1510, 1520, and 1530 are connected in series.
+When the enable signal is high, the series of inverters 1510,
+1520, and 1530 pass through and invert the input from the
+parallel path 1325 after the input has passed through the
+inverter 1410 above. Upon output at the third inverter 1530,
+the original value of the multiplexer 1310 will have been
+restored. As shown in FIG. 134A, this restored original value
+

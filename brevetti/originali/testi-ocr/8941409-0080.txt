@@ -1,0 +1,158 @@
+US 8,941,409 B2
+
+13
+
+I]. Reconfigurable IC Architecture
+
+Some embodiments of the invention can be implemented in
+a reconfigurable integrated circuit that has reconfigurable
+circuits that reconfigure (i.e., base their operation on different
+sets of configuration data) one or more times during the
+operation of the IC. Specifically, reconfigurable ICs are con-
+figurable ICs that can reconfigure during runtime. A recon-
+figurable IC typically includes reconfigurable logic circuits
+and/or reconfigurable interconnect circuits, where the recon-
+figurable logic and/or interconnect circuits are configurable
+logic and/or interconnect circuits that can “reconfigure” more
+than once at runtime. A configurable logic or interconnect
+circuit reconfigures when it bases its operation on a different
+set of configuration data.
+
+A reconfigurable circuit of some embodiments that oper-
+ates on four sets of configuration data receives its four con-
+figuration data sets sequentially in an order that loops from
+the first configuration data set to the last configuration data
+set. Such a sequential reconfiguration scheme is referred to as
+a 4 “loopered” scheme. Other embodiments, however, might
+be implemented as six or eight loopered sub-cycle recontig-
+urable circuits. In a six or eight loopered reconfigurable cir-
+cuit, a reconfigurable circuit receives six or eight configura-
+tion data sets in an order that loops from the last configuration
+data set to the first configuration data set.
+
+FIG. 7 conceptually illustrates an example of a sub-cycle
+reconfigurable IC (i.e., an IC that is reconfigurable on a sub-
+cycle basis). In this example, the sub-cycle reconfigurable IC
+implements an IC design 705 that operates at a clock speed of
+X MHz. The operations performed by the components in the
+IC design 705 can be partitioned into four sets of operations
+720-735, with each set of operations being performed at a
+clock speed of X MHz.
+
+FIG. 7 then illustrates that these four sets of operations
+720-735 can be performed by one sub-cycle reconfigurable
+IC 710 that operates at 4x MHz. In some embodiments, four
+cycles of the 4x MHz clock correspond to four sub-cycles
+within a cycle of the X MHz clock. Accordingly, this figure
+illustrates the reconfigurable IC 710 reconfiguring four times
+during four cycles of the 4x MHz clock (i.e., during four
+sub-cycles of the X MHz clock). During each of these recon-
+figurations (i.e., during each sub-cycle), the reconfigurable IC
+710 performs one of the identified four sets of operations. In
+other words, the faster operational speed of the reconfigurable
+IC 710 allows this IC to reconfigure four times during each
+cycle ofthe X MHz clock, in order to perform the four sets of
+operations sequentially at a 4x MHz rate instead of perform-
+ing the four sets of operations in parallel at an X MHz rate.
+
+Some embodiments use configuration retrieval circuits to
+retrieve configuration data for the reconfigurable circuits. In
+some embodiments, configuration retrieval circuit includes
+multiplexers that include an “init” input that is tied to a fixed
+polarity (e.g., ground). When the “init” input is selected, a
+row of configurable circuits is forced into a known initial
+state, since the configuration data retrieved by the configura-
+tion retrieval circuit is forced to zero. Some embodiments
+select such an “init” inputs at these multiplexers to force
+configurable circuits into a known initial state prior to the IC
+being configured. Some embodiments also selects the “init”
+input during operation of the IC to minimize power consump-
+tion. For some embodiments, FIGS. 8, 9, 10, and 11 illustrates
+multiplexers with init inputs in configuration retrieval cir-
+cuits.
+
+FIG. 8 illustrates two multiplexers 810 and 850 for retriev-
+ing configuration data in some embodiments. As shown in the
+figure, the circuit 810 includes a set of NMOS pass gate
+transistors 815, a pull-up PMOS transistor 820, and several
+
+25
+
+we
+oa
+
+14
+
+inverting buffers 825 and 835. The circuit 850 includes two
+sets 855 and 885 of NMOS pass gate transistors, a set of
+CMOS pass gate transistors 870, two pull-up PMOS transis-
+tors 860 and 865, and several inverting buffers 875-879.
+
+The circuit 810 is a ten-to-one multiplexer that receives
+nine input signals from a set of configuration storage ele-
+ments (not shown) and one input signal that is tied to ground
+830 to provide an “init” input. The “init” inputs of configu-
+ration retrieval multiplexers such as the multiplexer 810 keep
+storage elements in the routing fabric at a known state before
+the chip is configured. The set of NMOS pass gate transistors
+815 receives a set of “one-hot” enable bits s0-s8, where only
+one of enable bits s0-s8 is “hot” (active) while the other eight
+configuration bits are “cold” (inactive). As a result, one of the
+nine input signals is selected and passed on as the output of
+the multiplexer 810. When the configuration bit s9 is asserted,
+the multiplexer 810 will output zero. In some embodiments,
+the zero output of the multiplexers 810 is used to force a row
+of configurable circuits into sleep at the same time to save
+power, as described in detail below by reference to FIGS.
+58-64.
+
+Because NMOS pass gate transistors pass the value “1”
+slower than passing the value “0”, there can be recontigura-
+tion skews in the output of the multiplexer 810. Some
+embodiments therefore include the pull-up PMOS transistor
+820 to quickly pull-up the output of the multiplexer 810 and
+to regenerate the voltage levels at the output that have been
+degenerated by the NMOS threshold drops. In other words,
+the pull-up PMOS transistor 820 is used because the NMOS
+pass transistors are slower than PMOS transistors in pulling
+an output signal to a high voltage.
+
+The inverting buffers 825 are used to isolate the circuit 810
+from its load. These buffers include more than one inverter in
+some embodiments. The outputs of these buffers are the final
+output of the multiplexer 810. In some embodiments, the
+output buffers 825 are followed by multiple inverters.
+
+The circuit 850 is an eleven-to-one multiplexer that
+receives ten input signals from a set of configuration storage
+elements (not shown) and one input signal that is tied to
+ground 880 to provide an “init” input. The init inputs of
+configuration retrieval multiplexers keep storage elements in
+the routing fabric at a known state before the chip is config-
+ured. Each of the two sets of NMOS pass gate transistors 855
+and 885 receives a set of “one-hot” enable bits. Specifically,
+the first set of NMOS pass gate transistors 855 receives “one-
+hot” enable bits s0, s2, s4, s6, and s8, while the second set of
+NMOS pass gate transistors 885 receives “‘one-hot” enable
+bits s1, 83, s5, s7, and s9. As a result, two of the ten input
+signals are selected and provided as inputs to the set of CMOS
+pass gate transistors 870. The CMOS pass gate transistors 870
+are controlled by a “stage-2” selection signal. At any given
+time, only one of the CMOS pass gate transistors 870 is
+enabled to pass the signal it receives to the output of the
+multiplexer 850.
+
+When the init input (i.e., the grounded input) is selected,
+the multiplexer 850 will output zero. In some embodiments,
+the zero outputs of multiplexers 850 are used to force a row of
+configurable circuits into sleep at the same time to save
+power, as described in detail below by reference to FIGS.
+58-64. Because the CMOS pass gate transistors 870 pass the
+value “1” with the same delay as passing the value “0”, there
+are less reconfiguration skews in the output of the multiplexer
+850 than the multiplexer 810.
+
+The pull-up PMOS transistors 860 and 865 are used to
+quickly pull-up the outputs of the two groups of NMOS pass
+gate transistors and to regenerate the voltage levels at the
+output of the two groups of NMOS pass gate transistors that

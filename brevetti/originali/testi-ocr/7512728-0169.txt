@@ -1,0 +1,153 @@
+US 7,512,728 B2
+
+131
+
+in only the stored simulation state for the simulation session.
+However, if multiple users are simulating multiple designs,
+the job swapper loads in the design first before swapping in
+the simulation state. Here, the device driver also communi-
+cates with the reconfigurable hardware unit to swap jobs.
+
+In one embodiment, the job swapping mechanism
+enhances the performance of the time-sharing embodiment of
+the present invention because the job swapping need only be
+done for reconfigurable hardware unit access. So, if one user
+needs software simulation for some time period, the server
+swaps in another job for another user so that this other user
+can access the reconfigurable hardware unit for hardware
+acceleration. For example, assume that two users, user 1 and
+user 2, are coupled to the Simulation server for access to the
+reconfigurable hardware unit. At one time, user 1 has access
+to the system so that debugging can be performed for his/her
+user design. Ifuser 1 is debugging in software mode only, the
+server can release the reconfigurable hardware unit so that
+user 2 can access it. The server swaps in the job for user 2 and
+user 2 can then either software simulate or hardware acceler-
+ate the model. Depending on the priorities between user 1 and
+user 2, user 2 can continue accessing the reconfigurable hard-
+ware unit for some predetermined time or, if user 1 needs the
+reconfigurable hardware unit for acceleration, the server can
+preempt the job for user 2 so that the job for user 1 can be
+swapped in for hardware acceleration using the reconfig-
+urable hardware unit. The predetermined time refers to the
+pre-emption of simulator jobs based on multiple requests of
+the same priority. In one embodiment, the default time is 5
+minutes although this time is user settable. This 5 minute
+setting represents one form of a time-out timer. The Simula-
+tion system of the present invention uses the time-out timer to
+stop the execution of the current simulation job because it is
+excessively time consuming and the system decides that other
+pending jobs of equal priority should gain access to the recon-
+figurable hardware model.
+
+Upon the completion of the job swapping step in step 1164,
+the device driver in the server locks the reconfigurable hard-
+ware unit so that only the currently scheduled user or process
+can simulate and use the hardware model. The locking and
+simulation step occurs at step 1165.
+
+At the occurrence of either the completion of simulation or
+a pause in the currently simulating session at event 1166, the
+server returns to the priority sorter step 1163 to determine
+priority of pending simulation jobs and later swap simulation
+jobs if necessary. Similarly, the server may preempt the run-
+ning of the currently active simulation job at event 1167 to
+return the server to the priority sorter state 1163. The preemp-
+tion occurs only under certain conditions. One such condition
+is when a higher priority task or job is pending. Another such
+condition is when the system is currently running a compu-
+tationally intensive simulation task, in which case the sched-
+uler can be programmed to preempt the currently running job
+to schedule a task or job with equal priority by utilizing a
+time-out timer. In one embodiment, the time-out timer is set at
+5 minutes and if the current job executes for 5 minutes, the
+system preempts the current job and swaps in the pending job
+even though it is at the same priority level.
+
+FIG. 50 shows a flow diagram of the job swapping process.
+The job swapping function is performed in step 1164 of FIG.
+49 and is shown in the Simulation server hardware as job
+swapper 1144 in FIG. 48. In FIG. 50, when a simulation job
+needs to be swapped with another simulation job, the job
+swapper sends an interrupt to the reconfigurable hardware
+unit at step 1180. If the reconfigurable hardware unit is not
+currently running any jobs (i.e., the system is idle or the user
+is operating in software simulation mode only without any
+
+60
+
+132
+
+hardware acceleration intervention), the interrupt immedi-
+ately prepares the reconfigurable hardware unit for job swap-
+ping. However, if the reconfigurable hardware unit is cur-
+rently running a job and in the midst of executing an
+instruction or processing data, the interrupt signal is recog-
+nized but the reconfigurable unit continues to execute the
+currently pending instruction and process the data for the
+current job. If the reconfigurable hardware unit receives the
+interrupt signal while the current simulation job is not in the
+middle of executing an instruction or processing data, then
+the interrupt signal essentially terminates the operation of the
+reconfigurable hardware unit immediately.
+
+At step 1181, the Simulation system saves the curren’
+simulation image (i.e., hardware and software states). By
+saving this image, users can later restore the simulation run
+without re-running the whole simulation up to that saved
+point.
+
+At step 1182, the Simulation system configures the recon-
+figurable hardware unit with the new user design. This con-
+figuration step is only necessary if the new job is associated
+with a different user design than the one already configured
+and loaded in the reconfigurable hardware unit and whose
+execution has just been interrupted. After configuration, the
+saved hardware simulation image is reloaded at step 1183 and
+the saved software simulation image is reloaded at step 1184.
+If the new simulation job is associated with the same design,
+then no additional configuration is needed. For the same
+design, the Simulation system loads the desired hardware
+simulation image associated with the new simulation job for
+that same design at step 1183 because the simulation image
+for the new job is probably different from the simulation
+image for the just interrupted job. The details of the configu-
+ration step are provided herein in this patent specification.
+Thereafter, the associated software simulation image is
+reloaded at step 1184. After reloading of the hardware and
+software simulation images, the simulation can begin at step
+1185 for this new job, while the previous interrupted job can
+only proceed in software simulation mode only because it has
+no access to the reconfigurable hardware unit for the moment.
+
+FIG. 51 shows the signals between the device driver and the
+reconfigurable hardware unit. The device driver 1171 pro-
+vides the interface between the scheduler 1170 and the recon-
+figurable hardware unit 1172. The device driver 1171 also
+provides the interface between the entire computing environ-
+ment (i.e., workstation(s), PCI bus, PCI devices) and the
+reconfigurable hardware unit 1172 as shown in FIGS. 45 and
+46, but FIG. 51 shows the Simulation server portion only. The
+signals between the device driver and the reconfigurable
+hardware unit includes the bidirectional communication
+handshake signals, the unidirectional design configuration
+information from the computing environment via the sched-
+uler to the reconfigurable hardware unit, the swapped in simu-
+lation state information, the swapped out simulation state
+information, and the interrupt signal from the device driver to
+the reconfigurable hardware unit so that the simulation jobs
+can be swapped.
+
+Line 1173 carries the bidirectional communication hand-
+shake signals. These signals and the handshake protocol will
+be discussed further with respect to FIGS. 53 and 54.
+
+Line 1174 carries the unidirectional design configuration
+information from the computing environment via the sched-
+uler 1170 to the reconfigurable hardware unit 1172. Initial
+configuration information can be transmitted to the reconfig-
+urable hardware unit 1172 for modeling purposes on this line
+1170. Additionally, when users are modeling and simulating
+different user designs, the configuration information must be
+sent to the reconfigurable hardware unit 1172 during a time
+

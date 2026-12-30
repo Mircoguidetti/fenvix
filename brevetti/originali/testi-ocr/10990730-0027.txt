@@ -1,0 +1,202 @@
+US 10,990,730 B2
+
+11
+
+and data stores are somewhat arbitrary, and particular opera-
+tions are illustrated in the context of specific illustrative
+configurations. Other allocations of functionality are envi-
+sioned and may fall within the scope of the invention(s). In
+general, structures and functionality presented as separate
+components in exemplary configurations may be imple-
+mented as a combined structure or component. Similarly,
+structures and functionality presented as a single component
+may be implemented as separate components. These and
+other variations, modifications, additions, and improve-
+ments may fall within the scope of the appended claim(s).
+
+What is claimed is:
+
+1. A method for executing runtime software on one or
+more processors to implement a distributed hardware sys-
+tem, comprising:
+
+retrieving from storage a hardware design described in a
+
+hardware description language, wherein the hardware
+design includes a plurality of modules;
+
+sending each module of the plurality of modules to one of
+
+a plurality of software engines to simulate the module,
+wherein the runtime software manages an update queue
+and an evaluate queue for each module such that each
+software engine simulating one of the modules runs
+concurrently with other software engines simulating
+another one of the modules; and
+
+wherein the update queue contains update events and the
+
+evaluate queue contains evaluate events, each update
+event specifying a change to stateful objects in the
+module and each evaluate event specifying a change to
+stateless objects in the module; and
+
+monitoring communication by each of the software
+
+engines so that each software engine can interact with
+the other modules in the other software engines.
+2. The method of claim 1,
+wherein the simulation of a module includes one or more
+time steps in carrying out the simulation; and
+
+wherein a user interacts with the runtime software via an
+interrupt queue such that interactions occur between the
+time steps.
+
+3. The method of claim 1,
+
+wherein the one or more processors are coupled to a
+
+device containing a programmable fabric; and
+wherein the one or more processors send modules to the
+programmable runtime fabric.
+
+4. The method of claim 1, wherein the update events cause
+any evaluate events resulting from the update events to be
+enqueued on the evaluate queue for the module.
+
+5. The method of claim 1, wherein the evaluate events
+cause any update events resulting from the evaluate events
+to be enqueued on the update queue for the module.
+
+6. The method of claim 1,
+
+wherein each module includes an application binary inter-
+
+face; and
+
+wherein the application binary interface includes inter-
+
+faces for specifying updating and evaluating the mod-
+ule.
+
+7. A non-transitory computer-readable storage medium
+storing instructions that, when executed by one or more
+processors, cause the one or more processors to perform a
+method for implementing a distributed hardware system, the
+method comprising:
+
+retrieving from storage a hardware design described in a
+
+hardware description language, wherein the hardware
+design includes a plurality of modules;
+
+sending each module of the plurality of modules to one of
+
+a plurality of software engines to simulate the module,
+wherein runtime software manages an update queue
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+12
+
+and an evaluate queue for each module such that each
+software engine simulating one of the modules runs
+concurrently with other software engines simulating
+another one of the modules; and
+wherein the update queue contains update events and the
+evaluate queue contains evaluate events, each update
+event specifying a change to stateful objects in the
+module and each evaluate event specifying a change to
+stateless objects in the module; and
+monitoring communication by each of the software
+engines so that each software engine can interact with
+the other modules in the other software engines.
+8. The non-transitory computer-readable storage medium
+of claim 7,
+wherein the simulation of a module includes one or more
+time steps in carrying out the simulation; and
+wherein a user interacts with the runtime software via an
+interrupt queue such that interactions occur between the
+time steps.
+9. The non-transitory computer-readable storage medium
+of claim 7,
+wherein the one or more processors are coupled to a
+device containing a programmable fabric; and
+wherein the one or more processors send modules to the
+programmable runtime fabric.
+10. The non-transitory computer-readable storage
+medium of claim 7, wherein the update events cause any
+
+evaluate events resulting from the update events to be
+enqueued on the evaluate queue for the module.
+11. The non-transitory computer-readable — storage
+
+medium of claim 7, wherein the evaluate events cause any
+
+update events resulting from the evaluate events to be
+enqueued on the update queue for the module.
+12. The non-transitory computer-readable storage
+
+medium of claim 7,
+
+wherein each module includes an application binary inter-
+face; and
+
+wherein the application binary interface includes inter-
+faces for specifying updating and evaluating the mod-
+ule.
+
+13. A computing system for implementing a distributed
+
+hardware system, the system comprising:
+
+storage storing a hardware design described in a hardware
+description language;
+
+one or more processors coupled to the storage; and
+
+a memory coupled to the one or more processors and.
+containing runtime software, wherein the runtime soft-
+ware, when executed by the one or more processors,
+causes the one or more processors to carry out the steps
+of:
+
+retrieving from the storage the hardware design described
+in the hardware description language, wherein the
+hardware design includes a plurality of modules;
+
+sending each module of the plurality of modules to one of
+a plurality of software engines to simulate the module,
+wherein the runtime software manages an update queue
+and an evaluate queue for each module such that each
+software engine simulating one of the modules runs
+concurrently with other software engines simulating
+another one of the modules, and
+
+wherein the update queue contains update events and the
+evaluate queue contains evaluate events, each update
+event specifying a change to stateful objects in the
+module and each evaluate event specifying a change to
+stateless objects in the module; and
+

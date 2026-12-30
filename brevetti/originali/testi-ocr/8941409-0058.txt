@@ -1,0 +1,43 @@
+U.S. Patent Jan. 27, 2015 Sheet 55 of 70 US 8,941,409 B2
+
+5500
+
+\
+
+Receive user design that includes multiple user operations
+
+5505
+
+Assign the user operations to multiple reconfigurable circuits for
+
+multiple reconfiguration cycles
+5510
+Identify a list of reconfigurable circuits whose outputs are not
+examined during one or more reconfiguration cycles and that are
+associated with one or more reconfigurable storage circuits
+5515
+Retrieve next identified reconfigurable circuit from list
+
+5520
+
+Identify a reconfigurable storage circuit that is associated with the
+identified reconfigurable circuit
+5525
+circuit to hold its output value
+5530
+
+Storage circuit at the output
+of reconfigurable circuit?
+
+5535
+
+No
+Define the configuration of the reconfigurable circuit to select its
+input connected to the identified reconfigurable storage circuit
+Other reconfigurable Yes
+circuits in list?
+5545
+No
+End
+
+Figure 55

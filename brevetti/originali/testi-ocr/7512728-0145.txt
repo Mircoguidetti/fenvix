@@ -1,0 +1,76 @@
+US 7,512,728 B2
+
+TABLE E TABLE E-continued
+LOCAL BUS CONNECTORS - 13, 14 LOCAL BUS CONNECTORS - J3,J4
+5 \ .
+Pin Number Signal Name vo Pin Number Signal Name vo
+
+3_CLK for 3B,
+4_CLK for J4 10
+
+15
+
+20
+
+LD13 /O
+
+LDIS /O 25
+
+LD17 /O
+
+LD19 /O
+
+LD21 /O
+
+LD22 /O 30
+
+LD24 VO
+
+LD26 /O
+
+D28 oO V/O direction is for Board1.
+
+LD30 /O 35  FIG.43showsa legend of the connectors J1 to J28 in FIGS.
+
+41(A) to 41(F) and 42. In general, the clear filled blocks
+indicate surface mount, whereas the gray filled blocks repre-
+sent the through hole types. Also, the solid outline block
+VCC3V PWR represents the connectors located on the component side. The
+40 dotted outline block represents the connectors located on the
+
+ADSN v0 solder side. Thus, the block 1840 with the clear fill and the
+DEN_N oT solid outline represents a 2x30 header, surface mount and
+LA31
+
+ie) located on the component side. Block 1841 with the clear fill
+
+LA29 O and the dotted outline represents a 2x30 receptacle, surface
+LATO ray 4s mount and located on the solder side of the board. Block 1842
+with the gray fill and solid outline represents a 2x30 or 2x45
+
+© header, through hole and located on the component side.
+
+LA4 o Block 1843 with the gray fill and the dotted outline represents
+LA2 fe) a 2x45 or 2x30 receptacle, through hole and located on the
+VOC5V PWR 50 Solder side. In one embodiment, the Simulation system uses
+Samtec’s SFM and TFM series of 2x30 or 2x45 micro strip
+connectors for both surface mount and through hole types.
+Block 1844 with the cross-hatched fill and the solid outline is
+an R-pack, surface mount and located on the component side
+
+LA6
+
+0 ss. of the board. Block 1845 with the cross-hatched fill and the
+PWR dotted outline is an R-pack, surface mount and located on the
+ie) solder side. The Samtec specification from Samtec’s catalog
+/O on their website is incorporated by reference herein. Return-
+TO ing to FIG. 42, connectors J3 to J28 are the type as indicated
+60 in the legend of FIG. 43.
+0 FIGS. 41(A) to 41(F) show top views of each board and
+JO their respective connectors. FIG. 41(A) shows the connectors
+/O for board6. Thus, board 1660 contains connectors 1661 to
+PWR 1681 along with motherboard connector 1682. FIG. 41(B)
+77) 65 Shows the connectors for board5. Thus, board 1690 contains
+
+connectors 1691 to 1708 along with motherboard connector
+1709. FIG. 41(C) shows the connectors for board4. Thus,

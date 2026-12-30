@@ -1,0 +1,2267 @@
+US007260794B2
+
+(12) United States Patent
+Butts
+(54)
+
+(75)
+
+LOGIC MULTIPROCESSOR FOR FPGA
+
+5,960,191 A
+
+9/1999 Sample et al.
+
+IMPLEMENTATION
+
+6,035,117 A
+6,051,030 A
+
+3/2000 Beausoleil et a1.
+4/2000 Beausoleil et a1.
+
+Inventor:
+
+6,223,272 B1*
+
+4/2001 Coehlo et al.
+
+6,230,303
+
+B1*
+
+5/2001
+
+6,466,898
+
+B1*
+
+10/2002
+
+-
+
+(73)
+
+(10) Patent N0.:
+US 7,260,794 B2
+(45) Date of Patent:
+Aug. 21, 2007
+
+Michael R_ Butts’ Portland, OR (Us)
+_
+
+.
+
+.
+
+Asslgnee' gulckctgfalggeslgn systems’ Inc" San
+osei
+.
+
+(*)
+
+.
+
+Nome:
+
+.
+
+.
+
+.
+
+Dave
+
+. . . . . . . . . . . . .
+
+712/1
+. . . . ..
+
+Chan ......................... ..
+
+716/7
+
+703/17
+
+6,567,962 B2*
+
+5/2003 Baumgartner et al. ....... .. 716/6
+
+6,654,934 B1*
+
+11/2003
+
+6,681,353
+
+Nemecek et a1. ............ .. 716/4
+
+B1*
+
+1/2004
+
+sublectlo any dlsclalmerithetenn Ofthls
+
+6,779,170 B1*
+
+8/2004
+
+P211811t 15 extended Or adlusted under 35
+U.S.C. 154(b) by 304 days.
+
+6,832,185 B1* 12/2004 Musselman et al. ..
+703/23
+6,842,879 B1* 1/2005 Jochym et a1. ........... .. 716/1
+6,978,234 B1*
+
+12/2005
+
+B
+
+.... ..
+
+714/725
+
+................. .. 716/7
+Battaline et al. ............ .. 703/28
+
+(21) Appl. No.: 10/669,095
+_
+
+(22) F1led:
+
+(Continued)
+
+Sep. 23, 2003
+
+OTHER PUBLICATIONS
+
+(65)
+
+Pnor Pubhcatlon Data
+US 2004/0123258 A1
+
+PlatZner et al., “A distributed computer architecture for qualitative
+
+Jun 24, 2004
+
+simulation based on a multi-DSP and FPGAs”, Jan. 25-27, 1995,
+Parallel and Distributed Processing, 1995. Proceedings. Euromicro
+Workshop 011, PP 311-318~*
+
+Related US. Application Data
+
+(60)
+
+Provisional application No. 60/435,385, ?led on Dec.
+20, 2002'
+
+(51)
+
+Int. Cl.
+G06F 17/50
+
+P1’imary Examineripaul Dinh
+Assistant ExamineriHelen Rossoshek
+
+(74) Attorney, Agent, or Firm4Orrick, Herrington &
+(52)
+
+SutcliiTe LLP
+
+(2006.01)
+
+us. Cl. ..................... .. 716/4; 716/5; 716/6; 716/7;
+
+(57)
+
+ABSTRACT
+
+716/18; 703/13; 703/14; 703/17
+(58)
+
+Field of Classi?cation Search .............. .. 716/447;
+
+A design veri?cation System utilizing programmable logic
+
+703/13, 17; 713/193; 714/725; 712/1
+See application ?le for Complete Search history
+
+devices having varying numbers of logic processors, macro
+processors, memory processors and general purpose proces
+
+_
+
+(56)
+
+sors programmed therein is disclosed. These various pro
+
+References Clted
+
+cessors can execute Boolean functions, macro operations,
+
+U.S. PATENT DOCUMENTS
+
+memory operations, and other computer instructions. This
+
+4,306,286 A
+4,656,580 A
+4,914,612 A
+5,036,473 A
+
+12/1981
+4/1987
+4/1990
+7/1991
+
+5,109,353 A
+5,475,830 A
+5,551,013 A
+
+4/1992 Sample et al.
+12/1995 Chen et al.
+8/1996 Beausoleil et a1.
+
+avoids either the need to implement logic or the need to
+
+compile the design into many gate-level Boolean logic
+operations for logic processors. Improved ef?ciency in the
+
+Butts et al.
+Hitchcock, Sr. et al.
+Beece et a1.
+Butts et al.
+
+form of loWer cost, loWer poWer and/ or higher speeds are the
+
+result When verifying certain types of designs.
+8 Claims, 7 Drawing Sheets
+
+10
+
+RA INSTRUCTION ROM - 256x52 (4"(8+1)+16)
+
+14
+
+LOGIC
+
+18
+
+UNIT
+
+16
+
+RA
+Q
+INPUT REGS
+DP RAM
+WA
+D
+
+RA
+Q
+LOCAL REGS
+2sex1 DP RAM
+WA
+
+163
+
+INPUT/OUTPUT
+
+26
+
+REGISTER
+FILE
+
+WA
+16b
+
+ADDR INPUT
+PC
+FROM INTERCONNECT OUTPUTS
+
+(OPTIONAL )
+PC
+OUTPUT
+TO INTERCONNECT INPUTS
+
+Logic Processor for programming into FPGAs
+(All memories and registers are synchronously clocked by the common system clock.)
+
+US 7,260,794 B2
+Page 2
+US. PATENT DOCUMENTS
+2001/0025363 A1*
+
+9/2001
+
+2002/0133325 A1*
+
+9/2002 Hoare et a1.
+
+2003/0093254 A1*
+
+5/2003 Frankel et a1. .............. .. 703/13
+
+2004/0133794 A1 *
+
+7/2004
+
+Kocher et a1. ............ .. 713/193
+
+2006/0229856 A1*
+
+10/2006
+
+Burrus et a1. ............... .. 703/11
+
+Ussery et a1. ................ .. 716/1
+
+703/17
+* cited by examiner
+
+U.S. Patent
+
+Aug. 21, 2007
+
+S.oaEgom
+.SQAPDO
+
+Sheet 2 0f 7
+
+T
+P
+3
+E
+9
+O
+5
+Q
+0
+mAlo < .5A950
+
+US 7,260,794 B2
+
+.Amla,? SnEbO
+5:
+
+2m
+.QEN
+
+1
+
+‘I
+
+<>><mAI
+w
+\
+
+D08:05%:M <E<>>Al
+
+ha22%_>_<E0E2:2;
+
+a:Q0:2;,
+
+ha22%SE E25%:F
+
+Qo5:1:27:
+
+<>><1Al
+
+2%2568A#2E25%:
+
+22
+
+US 7,260,794 B2
+1
+
+2
+
+LOGIC MULTIPROCESSOR FOR FPGA
+IMPLEMENTATION
+
+4,914,612, 5,551,013, 6,035,117, 6,051,030. US. Pat. Nos.
+
+4,306,286, 4,656,580, 4,914,612, 5,551,013, 6,035,117,
+6,051,030 are incorporated herein by reference.
+
+RELATED APPLICATIONS
+
+In processor based acceleration or emulation systems,
+
+massively parallel multiprocessors are used for accelerating
+the simulation of or emulating logic designs. Frequently,
+these logic designs are expressed at the register-transfer
+
+This application claims the bene?t of US. Provisional
+Application Ser. No. 60/435,385, ?led on Dec. 20, 2002. The
+contents of US. Provisional Application Ser. No. 60/435,
+385 are incorporated herein by reference in their entirety.
+
+level and are not limited to gate-level Boolean logic. These
+designs also include macro operations such as multi-bit
+
+addition, multiplication and selection. Accelerated logic
+FIELD OF THE INVENTION
+
+simulation is needed since softWare logic simulation, the
+most common form of functional veri?cation, is not fast
+enough to execute softWare or process large datasets on
+
+The present invention relates to functional veri?cation of
+integrated circuit designs, and more particularly, relates to a
+structure and apparatus for implementing a processor based
+
+designs With 500K gates and above. For example, prior
+event-based gate-level simulation accelerators such as NSim
+
+logic acceleration system or logic emulation system With
+
+operate at the gate level With full timing simulation, Which
+
+?eld programmable gate arrays (FPGAs).
+
+prevents enough performance to be meaningful.
+Thus, there is a need for a design veri?cation system that
+can ?exibly implement various different types of processors
+
+BACKGROUND OF THE INVENTION
+20
+
+depending upon the design being veri?ed.
+
+HardWare logic emulation systems and acceleration sys
+tems are used for functional veri?cation of integrated circuit
+
+SUMMARY OF THE INVENTION
+
+designs. A logic emulator is typically used With the testing
+environment provided through an in-circuit connection to
+In the various embodiments disclosed herein, logic pro
+other hardWare, While an accelerator is typically used With 25 cessors, macro processors, memory processors and general
+or like a softWare simulator, With the testing environment
+purpose processors are programmed into programmable
+provided through softWare testbenches or test vectors. Often
+logic devices. These various processors can execute Boolean
+the same core machine is used in either application. Hard
+Ware logic emulators and accelerators are knoWn devices
+
+logic functions, macro operations, memory operations, and
+
+other computer instructions. This avoids the need to imple
+that implement a user’s design in a plurality of program 30 ment logic, as in prior art FPGA based emulation systems,
+and also avoids the need to compile the design to be veri?ed
+mable integrated circuits. Such logic emulators and accel
+into many gate-level Boolean logic operations for logic
+erators are available from various vendors, including
+processors as in the existing processor based acceleration
+Cadence Design Systems, Inc., San Jose, Calif., United
+and emulation systems. Improved e?iciency in the form of
+States of America, and others. Typical systems utiliZe either
+programmable logic chips, Which are programmably inter 35 loWer cost, loWer poWer and/or higher speed result When
+connected or a system of special-purpose processor chips.
+verifying certain types of designs. While, for clarity, this
+disclosure discusses a preferred logic accelerator embodi
+In programmable logic chip (e.g., ?eld programmable
+ment, it is understood that just as With prior art processor
+gate array, or FPGA) based systems, the logic contained in
+based accelerators, the embodiments disclosed herein may
+the user’s design (referred to herein as the “design under
+veri?cation”, or “DUV”) is modeled directly in program 40 be operated in-circuit as a logic emulator as Well.
+
+mable logic form. Examples of hardWare logic emulation
+systems using programmable logic devices can be seen in,
+
+In one aspect of the various embodiments disclosed
+
+herein, a design veri?cation system for verifying function
+
+ality of electronic designs is taught. The design veri?cation
+e.g., US. Pat. Nos. 5,109,353, 5,036,473, 5,475,830 and
+system of this aspect comprises at least one programmable
+5,960,191. US. Pat. Nos. 5,109,353, 5,036,473, 5,475,830
+and 5,960,191 are incorporated herein by reference. FPGA 45 logic device. These programmable logic device(s) comprise
+based emulators and accelerators require FPGA placement
+a plurality of logic elements that can be placed in electrical
+communication With one another. The design veri?cation
+and routing, may suffer from timing-induced errors, can
+system also comprises at least one logic processor pro
+present dif?cult modeling problems for complex memories,
+and suffer from loW performance due to insufficient FPGA
+grammed into the programmable logic device(s). The logic
+package pins.
+50 processor(s) utiliZe at least one of the plurality of logic
+elements of a programmable logic device. The logic pro
+In processor-based emulation and acceleration systems,
+cessor(s) comprising a logic functional unit that executes
+the user’s design is processed so that its functionality
+Boolean instructions. The design veri?cation system also
+appears to be created in the processors by calculating the
+comprises at least one macro processor programmed into the
+outputs of the design. The logic itself is not implemented in
+a processor-based emulation system, meaning that the DUV 55 programmable logic device(s). The macro processor(s) uti
+liZe at least one the of logic elements of the programmable
+does not take actual operating form in the processors.
+logic device(s). The macro processors comprise a macro
+Exemplary processor-based accelerators have been built in
+
+large-scale multi-million-gate ASIC-based implementations.
+These machines are very poWerful, but can be too large and
+
+functional unit that executes macro instructions. The design
+veri?cation system of this aspect also includes an an inter
+
+expensive for many designs. Further, due to their ASIC 60 connect architecture that is programmed into the program
+mable logic device(s). The interconnect architecture places
+implementation of the processor modules, such machines
+each of the logic processor(s) and the macro processor(s) in
+cannot alloW macro-level function processors, general-pur
+communication With every other of the logic processors and
+pose (CPU-based) processors and other specialiZed func
+macro processors.
+tions since the required mix among different types varies
+Widely from design to design. Examples of hardWare logic 65 In another aspect of the embodiments disclosed herein,
+emulation and acceleration systems using processor chips
+the design veri?cation system comprises memory processor
+can be seen in, e.g., US. Pat. Nos. 4,306,286, 4,656,580,
+
+(s) programmed into the programmable logic device. The
+
+US 7,260,794 B2
+3
+
+4
+
+memory processor(s) comprise a memory functional unit
+
+In another aspect of the embodiments disclosed herein,
+processor types comprise logic processors, macro proces
+sors, memory processors and general purpose processors.
+In another aspect of the embodiments disclosed herein,
+
+that can store data. The memory processor communicates
+
+With the logic processor(s) and the macro processor(s)
+through the interconnect architecture.
+In another aspect of the embodiments disclosed herein,
+the memory processor comprises an instruction memory and
+a register ?le that is controlled by the instruction memory.
+
+The register ?le has outputs selectively in communication
+the memory functional unit. The register ?le comprises input
+
+registers and local registers. The input registers communi
+cate With the interconnect architecture While the local reg
+isters in communicate With output from the memory func
+tional unit.
+In another aspect of the embodiments disclosed herein,
+
+the design veri?cation system comprises a general purpose
+processor. The general purpose processor comprises a cen
+
+the memory processor comprises an instruction memory and
+a memory functional unit that can store data. The memory
+
+processor also comprises a register ?le controlled by the
+instruction memory. The register ?le has outputs selectively
+in communication the memory functional unit. The register
+
+?le comprises input registers and local registers. The local
+registers communicate With output from the memory func
+tional unit.
+In another aspect of the embodiments disclosed herein the
+
+general purpose processors comprise a central processing
+unit that executes computer instructions.
+In another aspect of the embodiments disclosed herein the
+logic processors comprise an instruction memory, a logic
+functional unit that executes Boolean logic instructions and
+a register ?le controlled by the instruction memory. The
+
+tral processing unit that executes computer instructions. The
+general purpose processor communicates With the logic
+processor(s) and the macro processor(s) through the inter 20 register ?le has outputs selectively in communication With
+connect architecture.
+
+In another aspect of the embodiments disclosed herein,
+the logic processor comprises an instruction memory and a
+
+the logic functional unit. The register ?le comprises input
+registers and local registers. The local registers communi
+cate With output from the logic functional unit.
+In another aspect of the embodiments disclosed herein,
+
+register ?le controlled by the instruction memory. The
+register ?le has outputs selectively in communication With 25 the macro processors comprise an instruction memory, a
+
+the logic functional unit. The register ?le comprises input
+registers and local registers. The input registers communi
+
+macro processor executes macro instructions and a register
+
+?le controlled by the instruction memory. The register ?le
+has outputs selectively in communication the macro func
+
+cate With the interconnect architecture. The local registers
+tional unit. The register ?le comprises input registers and
+communicate With output from the logic functional unit.
+30 local registers. The local registers communicate With output
+In another aspect of the embodiments disclosed herein,
+from the macro functional unit.
+
+the macro processor comprises an instruction memory and a
+In yet another aspect of the embodiments disclosed
+register ?le controlled by the instruction memory. The
+herein, partitioning step comprises consulting a program
+register ?le has outputs selectively in communication the
+mable logic device library that has a preprogrammed mix of
+macro functional unit. The register ?le comprises input 35 processor types and selecting an appropriate prepro
+registers and local registers. The input registers communi
+grammed mix of processor types for the operations for
+cate With the interconnect architecture. The local registers
+execution.
+communicate With output from the macro functional unit.
+In another aspect of the embodiments disclosed herein,
+In another aspect of the embodiments disclosed herein,
+the scheduling step comprises creating a program for
+
+the interconnect architecture comprises an instruction 40 instruction memories Within each of the processor types and
+memory. The interconnect also comprises a plurality of
+creating programming ?les for each programmable logic
+buffers Wherein the number of buffers is equal to the sum of
+device used for verifying the user design.
+the number of logic processors added to the number of
+In another aspect of the embodiments disclosed herein the
+macro processors added to the number of memory proces
+program is loaded into each of the instruction memories.
+sors. Each of the plurality of buffers has an output that is 45
+In another aspect of the embodiments disclosed herein a
+selected by the instruction memory. In the various embodi
+method for verifying functionality of an electronic design is
+ments disclosed, the interconnect architecture also com
+disclosed Where the electronic design includes Boolean logic
+prises a plurality of selectors Wherein the number of selec
+gates, at least one macro function and at least one memory
+tors is equal to the number of buffers. Each of the selectors
+circuit. The method comprises compiling the electronic
+communicates With each of the buffers so that data stored in 50 design into logic processors that execute the Boolean logic
+any of the plurality of buffers can be transmitted to any of
+gates, at least one macro processor that executes the at least
+
+the selectors. Each of the selectors is controlled by the
+instruction memory. The interconnect architecture also com
+
+one macro function, at least one memory processor that
+executes the at least one memory circuit, and an interconnect
+
+prises a plurality of output ports. Each of the output ports
+
+architecture that interconnects the logic processors, the
+
+correspond to one of the selectors.
+55 macro processor(s) and the memory processor(s) to one
+In another aspect of the various embodiments disclosed
+another. In the various aspects disclosed herein, the method
+
+herein, a method for implementing a design veri?cation
+system into at least one programmable logic device so that
+
+also comprises programming the logic processors, the macro
+processor(s) and the memory processor(s) into at least one
+
+a user design to be veri?ed can be implemented therein can
+programmable logic device. In the various aspects disclosed
+comprise mapping the user design into operations for execu 60 herein, the methods also comprise applying stimulus to the
+logic processors programmed into the programmable logic
+tion, partitioning each of the operations into processor types
+suitable for each of the operations, ordering each of the
+device(s), the macro processor(s) programmed into the pro
+processor types according to connectivity of each of the
+grammable logic device(s) and the memory processor(s)
+processor types, scheduling communications betWeen each
+programmed into the programmable logic device(s) such
+of the processor types, and programming each of the at least 65 that the logic processors execute the Boolean logic gates, the
+one programmable logic device With each of the processor
+macro processor(s) execute the macro function(s) and the
+types.
+memory processor(s) execute the memory circuit(s). In the
+
+US 7,260,794 B2
+5
+
+6
+
+various aspects disclosed herein, the method also comprises
+
+faster than reducing each macro function to many gate-level
+
+collecting output responses generated by the logic proces
+
+logic primitives, as is typically done in prior art processor
+based design veri?cation. Electronic designs, hoWever, have
+a Widely varying proportion of macros to gate-level logic.
+
+sors, the macro processor(s) and the memory processor(s).
+The above and other preferred features of the invention,
+including various novel details of implementation and com
+bination of elements Will noW be more particularly described
+
+With reference to the accompanying draWings and pointed
+out in the claims. It Will be understood that the particular
+methods and circuits embodying the invention are shoWn by
+Way of illustration only and not as limitations of the inven
+tion. As Will be understood by those skilled in the art, the
+principles and features of this invention may be employed in
+various and numerous embodiments Without departing from
+the scope of the invention.
+
+An accelerator implemented in ASIC processor form as in
+prior art processor-based emulators must have a ?xed allo
+
+cation of resources, making macro-level acceleration prob
+lematic, since there Would usually be too many macro-level
+processors, Wasting capacity, or too feW, Wasting accelera
+
+tion opportunity.
+Since the various embodiments disclosed herein are
+
+implemented in FPGAs, many different forms of the accel
+erator are pre-designed and pre-compiled into a library of
+FPGA programs. This library makes it possible to have more
+than one accelerator available, each one With a different
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+proportion allocated to macro-level versus gate-level logic
+
+function processors. At run time, the form of accelerator
+Which best suits the mix of macros and logic in the design
+Which are shoWn illustrative embodiments of aspects of the
+to be accelerated may be selected and the precompiled
+invention, from Which novel features and advantages Will be 20 FPGA programs for this form are programmed into each of
+apparent.
+its FPGAs. Because the EPGA programs are precompiled,
+FIG. 1 is a logic diagram ofa logic processor that can be
+no FPGA compilation at run time is required. This principle
+programmed into an EPGA.
+is also extended to other specialiZed processors, such as
+FIG. 2 is a logic diagram of an embodiment of an
+memory processors and general-purpose processors.
+interconnect architecture that interconnects logic processors 25
+A design veri?cation system using the concepts disclosed
+and other processors programmed into FPGAs to each other.
+herein can have a number of logic processors, macro pro
+FIG. 3 is a logic diagram of a macro processor that can be
+cessors, memory processors, general purpose processors
+programmed into an EPGA.
+and/or interface units programmed into the FPGAs compris
+FIG. 4 is a logic diagram of a memory processor that can
+ing the accelerator. These various types of processors com
+be programmed into an EPGA.
+30 municate through an interconnect. Each processor that can
+FIG. 5 is a logic diagram of a general purpose processor
+be programmed into the FPGAs can have a Wide, shalloW
+that can be programmed into an FPGA.
+instruction memory. A global program counter (sometimes
+
+Reference is made to the accompanying draWings in
+
+FIG. 6 is a logic diagram of an interface unit that can be
+
+referred to as “PC”) makes them act as a single ultra-Wide
+
+used in the apparatus disclosed herein.
+instruction Word processor. An input/output bus 524 (see
+FIG. 7 is a block diagram shoWing hoW the FPGAs used 35 FIG. 6) connects interface units 500 and capture registers in
+to construct the apparatus can be interconnected together.
+the processors to softWare running on a host computer (not
+DETAILED DESCRIPTION OF THE DRAWINGS
+
+shoWn).
+A netlist of combinational logic, macro functions, memo
+
+ries, and registers, Where all registers have a common clock,
+Turning to the ?gures, the presently preferred apparatus 40 can be compiled into instructions for the processors pro
+and methods of the present invention Will noW be described.
+grammed into the FPGAs, such that a single pass through the
+The various embodiments disclosed herein are based on
+
+program executes one clock cycle in the netlist. Each such
+
+the technology and general architecture of the processor
+single pass through the program is called a major cycle. See,
+based emulators sold by Cadence Design Systems, Inc. As is
+e.g., US. Pat. Nos. 4,306,286, 4,656,580, 4,914,612, 5,551,
+Well-knoWn, processor-based emulators are fundamentally 45 013, 6,035,117, 6,051,030. Note that the compiler softWare
+different in structure, operation and design than emulators
+maps any synthesiZable logic design, including multiple
+based on ?eld programmable gate arrays (“FPGAs”). The
+asynchronous clock domains, gated clocks, latches and
+embodiments disclosed herein extend the processor based
+asynchronous feedback loops, onto such a netlist.
+emulator architecture in Ways enabled by FPGA implemen
+The embodiments disclosed herein are ideal for imple
+tation. HoWever, it is important to note that the various 50 mentation With memory-intensive FPGAs like the Virtex-II
+embodiments disclosed herein are not an EPGA-based emu
+family of FPGAs available from Xilinx, Inc., San Jose,
+lator like those available from Cadence (e.g., Quickturn),
+Calif., USA. The concepts disclosed herein can be imple
+Mentor Graphics, IKOS, Axis and others. In EPGA-based
+mented With FPGAs providing Wide memories for instruc
+emulators, each FPGA’s programming is compiled differ
+tion storage and small dual-ported register ?les for tempo
+ently, at time of use, to emulate each emulated design. The 55 rary data storage. Virtex-II FPGAs include a number of
+various embodiments disclosed herein are a processor-based
+dual-ported RAM blocks, Which Xilinx calls BlockRAMs.
+accelerator implemented in FPGAs rather than dedicated
+Presently available Virtex-II FPGAs have 18-kilobit Block
+ASIC processors, like the previously available processor
+RAMs. Each of these BlockRAM structures may be con
+based accelerators. In the embodiments described herein,
+?gured for data as Wide as thirty-six (36) bits. When both
+each FPGA’s programming is pre-compiled, to implement 60 ports are ganged together, a 72-bit-Wide single-ported RAM
+all or part of the processor based accelerator’s standard
+is made available. Currently available Virtex-II FPGAs also
+
+functions.
+Designs to be accelerated are normally Written in register
+
+alloW any logic block lookup table to be con?gured as a
+
+“multiply”, “multiplex” etc. These can be accelerated in
+macro-level function form much more economically and
+
+never in the ?eld, this accelerator’s system clock can run at
+
+small sixteen (16) bit dual-ported RAM register ?le. Since
+each stage is pipelined and globally synchronous, and the
+transfer logic (“RTL”) form (e.g., Verilog or VHDL) con
+taining macro-level functions like “add”, “increment”, 65 FPGAs used are preferably compiled once at the factory,
+125 to 200 MHZ. In addition, Virtex-II Pro FPGAs include
+
+US 7,260,794 B2
+7
+
+8
+
+up to four 300 MHZ PoWerPC CPUs, Which can act as
+
+being limiting in any fashion. During operation instruction
+
+general purpose processors, running C functions, SystemC
+
+memory 14 is addressed by the program counter PC 12. Of
+
+and behavioral HDL, very tightly coupled With other pro
+
+course, the number of instructions can increase or decrease
+
+cessors through the interconnect. Of course other FPGAs
+
+depending upon the FPGA used.
+Logic functional unit 18 is a multiplexer With a registered
+output that executes a logic function. Four l-bit data inputs
+
+besides the Xilinx Virtex-II may be used to implement these
+embodiments.
+Turning noW to FIG. 1, a preferable logic processor 10
+Will noW be described. Each logic processor 10 that can be
+programmed into the FPGAs has a program counter (“PC”)
+
+12, instruction memory 14, a register ?le 16 and a logic
+functional unit 18, and connections With the interconnect
+100 (described beloW). These connections With the inter
+connect 100 place the logic processor 10 in communication
+With interconnect inputs and interconnect outputs of other
+processors in the accelerator system.
+The register ?le 16 has a region for storing functional unit
+outputs, referred to as Local Registers 16a. As is seen in
+FIG. 1, the output of functional unit 18 is sent to the
+
+from local registers 1611 and/or input registers, selected by
+multiplexers 20a, 20b, 20c and 20d, drive the four select
+inputs of the logic functional unit 18 multiplexer. These
+select inputs choose one of sixteen (l 6) bits in the truth table
+?eld of the current instruction to be registered on the logic
+
+functional unit 18 output. Thus, the sixteen (16) bit truth
+table instruction ?eld from instruction memory 14 selected
+With the logic functional unit 18 multiplexer acts as a lookup
+
+table, implementing any four input logic function of the data
+
+inputs.
+An instruction operation Will noW be described. Each
+
+cycle of the accelerator system clock (i.e., the clock driving
+
+interconnect 100 and also to the local registers 1611. Register
+the accelerator, not the clock from the DUV) executes one
+?le 16 also comprises a region for storing inputs from the 20 instruction, Which then advances the program counter PC
+12. The program counter PC 12 starts from Zero at the
+interconnect, referred to as input registers 16b. Local reg
+isters 16a and input registers 16b preferably have the same
+beginning of each major cycle. For each instruction, the
+interconnect Writes an input into one of the input registers
+number of entries (for example, tWo hundred ?fty six (256)
+16b. The interconnect carries addresses for each input so that
+in the example shoWn in FIG. 1) as the instruction memory
+14, although the Word length may dilfer. This ensures that 25 the input data can be stored at a speci?c location Within the
+every result from the functional unit 18 for each instruction
+input register ?le 16b. Each instruction can perform a four
+and every input from the interconnect 100 has its oWn
+(4) input logic function on the input registers 1611 and/or
+
+location in the register ?le 16. Local registers 16a and input
+registers 16b preferably have four sets of dual-ported lookup
+
+local registers 16b. As shoWn in FIG. 1, registers 16,
+instruction memory 10, and logic functional unit 18 are
+
+table RAMs that Will provide four read ports and one Write 30 preferably all synchronously clocked by the system clock
+
+port. Local registers 16a and input registers 16b are prefer
+ably dual ported to alloW data from the interconnect and
+
+(not shoWn). This pipelining spreads the operation of each
+instruction across several system clock cycles, in pipelined
+fashion, Which is a Well-known processor design technique
+
+from functional unit outputs to be Written in the same
+instruction cycle as inputs to the functional unit are read.
+to improve performance. All other resources of this accel
+Instruction memory 14 stores a set of instructions, and 35 erator system described beloW are preferably pipelined in
+this fashion.
+presents the one addressed by the program counter (“PC”)
+The instruction memory 14 controls Which data is input to
+12 the output of the instruction memory 14. Each instruction
+has a set of instruction ?elds that control the functions of the
+the functional unit 18 because the instruction memory 14 has
+
+elements in the logic processor. In the embodiment shoWn in
+outputs driving multiplexers 20a, 20b, 20c and 20d. Multi
+FIG. 1, each instruction preferably has these ?elds: a) four 40 plexers 20a, 20b, 20c and 20d have ?rst inputs receiving
+outputs from one of the dual-ported lookup table RAMs
+9-bit address ?elds, one for each read port of both local
+comprising input registers 16b. Multiplexers 20a, 20b, 20c
+registers 16a and input registers 16b in common, b) four
+and 20d have second inputs receiving outputs from one of
+l-bit selects controlling multiplexers 20a, 20b, 20c and 20d,
+
+the dual-ported lookup table RAMs comprising local regis
+input register 16b read port for each logic functional unit 18 45 ters 16a. The outputs of multiplexers 20a, 20b, 20c and 20d
+are input to logic functional unit 18. The bits output from
+input, and c) a l6-bit ?eld Which speci?es the logic function
+to be executed by the logic functional unit 18.
+multiplexers 20a, 20b, 20c and 20d select one of sixteen bits
+
+Which choose either the local register 1611 read port or the
+
+from the truth table instruction ?eld. Because the functional
+As shoWn in FIG. 1, the instruction memory 14 has tWo
+unit 18 stores its result in the local register 16a in addition
+hundred and ?fty six (256) instructions. The reason this is
+presently so is that the Widest, shortest form of V1rtex-II 50 to placing the result on the interconnect, the result of a logic
+function is available for input into the next logic function or
+BlockRAMs currently available is 256 Words by 72 bits.
+Each Virtex-II FPGA presently available from Xilinx has
+any other logic function Which executes afterWards in the
+512 Word by 36 bit BlockRAMs With tWo ports A and B.
+major cycle. Because the result is placed onto the intercon
+When used in instruction memory 14, each BlockRAM is
+nect, it is also available to other processors on the same
+used as 256 Words by 72 bits With one port: port A’s address 55 FPGA or elseWhere in the accelerator system.
+Presently Preferred Logic Processor Instruction Fields
+lsb:0, port B’s address lsb:l, port A and port B 36-bit data
+in and out are concatenated to 72 bits, and all other address
+
+(256 Instruction Form):
+
+Register Input A: 0 to 511 (9 bits)
+common. The host Workstation Writes instructions into
+Register Input B: 0 to 511 (9 bits)
+instruction memory 14 only When processors are stopped 60 Register Input C: 0 to 511 (9 bits)
+(through a Write data path not shoWn). Correspondingly the
+Register Input D: 0 to 511 (9 bits)
+
+bits, clock and Write enable inputs are tied together in
+
+input register 16b and local register 1611 are each tWo
+
+hundred ?fty-six (256) Words by one (1) bit. Together they
+
+Truth Table: 16 bits
+
+With tWo hundred and ?fty six (256) instructions, each
+capable of one four-input logic operation and one register
+in the presently available V1rtex-II FPGA. Note that as 65 bit, Which is typically equivalent to eight gates in ASIC
+FPGA technology advances, these speci?cations may
+form, logic processor 10 can typically process up to 2K
+improve. Thus, this discussion should not be construed as
+(256*8I2048) equivalent ASIC gates. Rent’s Rule is a
+
+require the use of tWo hundred ?fty six (256) logic elements
+
+US 7,260,794 B2
+10
+Well-knoWn empirical rule for estimating the number of
+interconnects signals needed to satisfy the input/output
+connections of a given number of logic functions. Rent’s
+
+of the other resources programmed into the same FPGA,
+
+e.g., another logic processor 10, during each accelerator
+system clock. Many forms of interconnect can satisfy this
+requirement. The presently preferred interconnect 100 is
+
+Rule Was ?rst published in a paper by B. S. Landman and R.
+
+L. Russo, “On a pin versus block relationship for partitions
+of logic graphs,” IEEE Transactions on Computing, vol.
+C-20, pp. 1469-1479, 1971. A very generous set of Rent’s
+Rule coef?cients (pins:3 * gateso'6) indicates the need for
+tWo hundred and ninety one (291) signals for 2K gates. In
+this logic processor, each instruction can receive the value of
+one input signal and send the value of one output signal.
+Thus, this logic processor can support up to ?ve hundred
+
+number of selectors 118a, 118b, . . . 11811. Selectors 118a,
+
+tWelve (512) signals, tWo hundred and ?fty six (256) input
+signals and tWo hundred and ?fty six (256) output signals,
+
+buffers 116a, 116b, . . . 11611. Each selector 118a, 118b, . .
+
+shoWn in FIG. 2. Interconnect 100 uses program counter PC
+12 and has an instruction memory 114. Interconnect 100 also
+comprises a plurality of buffers 116a, 116b, . . . 11611. Buffers
+116a, 116b, . . . 11611 can comprise dual-ported RAMs 116a,
+116b, . . . 11611. There is preferably one bulfer 116a, 116b,
+. . . 11611 for each output bit from each resource programmed
+
+into the FPGA, e.g., logic processor 10, and the same
+118b, . . . 11811 have the same number of inputs as there are
+
+in its major cycle. Instruction and communication schedul
+
+. 11811 is in communication With every bulfer 116a, 116b, .
+
+ing constraints may or may not ?nd this suf?cient. More
+
+.
+
+input signals could be added by accepting tWo inputs per
+instruction and doubling the Input Registers.
+
+Interconnect 100 routes data from the accelerator’s
+resource outputs to its resource inputs. Its bulfers 116a,
+
+All processors running in the same major cycle clock
+domain share a common program counter (PC 12) address
+
+20
+
+.
+
+11611.
+
+116b, . . . 11611 permit slack, i.e. delay, betWeen sending and
+receiving, so a receiving resource may accept data on any
+
+system clock cycle after the sending resource makes it
+
+ing their instruction memories. The value of the program
+counter PC 12 is incremented through the instruction
+memory addresses containing instructions to be executed,
+from start to ?nish once for each major cycle. If intercon
+
+available, Which alloWs ?exibility in scheduling the
+resources’ instructions. The manner in Which interconnect
+
+100 functions is as folloWs. On every system clock cycle,
+
+nected processors are programmed into more than one group 25 each output of each resource programmed into the FPGA,
+
+for multiple major cycle clock domains, e.g., groups of
+
+e.g., logic processor 10, is stored in a location in the buffer
+
+processors driven by different program counters PC, a
+program counter PC is provided for each group, and the
+
+116a, 116b, . . . 11611 associated With that resource. At the
+
+major cycle, one bulfer (e.g., buffer 22a) captures every
+functional unit 18 result. During the next major cycle, ?rst
+by a host computer through the input/output bus 26 through 55
+
+FPGA (e.g., logic processors 10). Each input port 0, 1, . . .
+n comprises an input signal from one of the resources
+programmed into the FPGAs such as a logic processor, and
+has an address ?eld from the instruction memory 114.
+
+a bus interface 24. While ?rst bulfer 22a is reading out its
+contents, second bulfer 22a can capture the next functional
+
+LikeWise, each output port 0, 1, . . . n comprises an output
+signal from selectors 118a, 118b, . . . 11811 and has an
+
+same time (i.e., also on every system clock cycle), any input
+instruction memory is split up accordingly.
+on each resource programmed into the FPGA, e.g., logic
+Logic processor 10 can loop sequentially through its 30 processor 10, can read from any location of any bulfer 116a,
+instruction memory once per major cycle. Because of the
+116b, . . . 11611 through selectors 118a, 118b, . . . 11811.
+Instruction memory 114, Which is addressed by program
+programmable nature of FPGAs, logic processor 10 can
+counter PC 12, controls the manner in Which data is trans
+modi?ed to be fully generaliZed if desired by adding an
+instruction ?eld for Writing logic unit output to any local
+ferred into and out of the buffers 116a, 116b, . . . 11611 and
+register 1611, not just the one addressed by the PC 12, and/or 35 into the selectors 118a, 118b, . . . 11811. As is shoWn in FIG.
+adding an instruction ?eld for conditional branch off of the
+2, instruction memory 114 has output ?elds that are input to
+output of the functional logic unit 18.
+each buffer 116a, 116b, . . . 11611, Which provides addressing
+to each. This addressing controls Which addresses should be
+An important feature of any functional veri?cation system
+is the ability to debug the DUV. In order to fully debug a
+output to the selectors 118a, 118b, . . . 11811. The PC 12
+DUV, users of emulators, accelerators and simulators need 40 controls Which address Within bulfer 116a, 116b, . . . 11611
+to be able to vieW the results of each logic operation so that
+should store data input thereto. At the same time, additional
+they can determine if their design is functioning as they
+instruction memory 114 ?elds control Which input on selec
+desire. In other Words, users of functional veri?cation sys
+tors 118a, 118b, . . . 11811 (i.e., the output from Which
+tems Would like to vieW the state of any signal in their design
+particular bulfer 116a, 116b, . . . 11611) Will be output
+at any time. To alloW for this feature, capture registers 22 45 therefrom. These ?elds are each m bits Wide, Where m equals
+the log base 2 of the number of output ports n, rounded up
+(see FIG. 1) may optionally be added to give full visibility
+into the operation of the DUV to the user of the accelerator.
+to the next largest integer.
+Interconnect architecture 100 has a number of input ports
+TWo copies of a tWo hundred ?fty six by one (256 Words by
+and a number of output ports. Preferably there Will be n input
+1 bit) single-ported RAM 2211 and 22b are operated as a
+double buffer, sWitching betWeen read and Write on each 50 ports and n output ports, Where n is equal to the number of
+input bits and output bits of resources programmed into the
+major cycle (so they only need one read/Write port). On one
+bulfer 22a is stable and may be read out directly or indirectly
+
+unit 18 result. Alternatively, the output of functional unit 18
+address ?eld provided by instruction memory 114. These
+signals are in electrical communication With a corresponding
+can be stored in a large trace buffer memory (not shoWn).
+Other processors may have capture registers like this as Well. 60 one of the input registers 16b in logic processor 10 (or input
+Logic processors 10 like that shoWn in FIG. 1 commu
+nicate to other resources, such as processors and interfaces,
+
+structures on another resource programmed into the FPGA,
+such as the macro processor described beloW).
+
+either on the same FPGA or on other FPGAs through an
+
+A problem in interconnecting accelerator resources is
+
+interconnect. For an interconnect to be rich enough for this
+
+scheduling data transfer at times that are available to both
+
+application, interconnect must accept one or more output
+
+bits from each resource programmed into the FPGA, e.g.,
+logic processor 10, and send one or more input bits to each
+
+65
+
+sending and receiving resources. Providing slack through
+the use of buffers at both ends solves this problem. These
+buffers alloW the transfer to occur at any time after the data
+
+US 7,260,794 B2
+11
+
+12
+
+is available from the sender and before the receiver needs it.
+
+unit 218 is sent to the interconnect and also to the registers
+21611. The output of macro functional unit 218 can comprise
+
+The buffer 116a, 116b, . . . 11611 and the input registers 16b
+
+in each logic processor 10 provide slack in scheduling
+sending processor 10 is available for communication, the
+
+a Word having multiple bits, e. g., eight bits. Register ?le 216
+also comprises a region for storing inputs from the inter
+connect 100, referred to as input registers 21619. Local
+
+data output therefrom is stored in a buffer 116a, 116b, . . .
+
+registers 216a and input registers 216!) preferably have the
+
+11611 in the interconnect 100. When the selector 118 for the
+receiving processor 10 is available this data can be read out
+
+214. This ensures that every result from the macro functional
+
+interprocessor communications. As soon as the output on a
+
+same number of entries (i.e., 256) as the instruction memory
+
+unit 218 for each instruction and every input from the
+interconnect 100 has its oWn location in the register ?le 216.
+
+of the buffer 116a, 116b, . . . 11611 and stored in the input
+
+registers 16b of the receiving processor 10.
+Interconnect input ports 0, 1 . . . n and output ports 0, 1
+
+Local registers 216a and input registers 216!) preferably
+
+. . . n of interconnect 100 may also be connected to FPGA
+
+have three sets of dual-ported lookup table RAMs that Will
+provide three read ports and one Write port. Local registers
+216a and input registers 21619 are dual ported to alloW data
+
+external input/output pins to alloW interconnection of
+resources in one FPGA With resources in other FPGAs. In
+
+communicate to one or more of output ports 0, 1 . . . n in one
+
+from the interconnect 100 and from the output of macro
+functional unit 218 to be Written in the same instruction
+cycle as inputs to the macro functional unit 218 are read.
+
+or more instances of interconnect 100 in one or more other
+
+Input register 216!) preferably has one-bit connections in
+
+particular, one or more of interconnect input ports 0, 1 . . .
+
+n of an instance of interconnect 100 in one FPGA may
+
+and out of the interconnect that serially streams input bits
+FPGAs, and vice versa, to alloW data to How betWeen
+resources programmed into different FPGAs. In such an 20 from interconnect 100 into the dual-ported lookup table
+
+arrangement, the externally connected interconnect input
+ports 0, 1 . . .n and output ports 0, 1 . . .n may be connected
+
+RAMs. It has as many one-bit connections as the number of
+bits in the multi-bit data Width of macro processor 200. In
+
+either directly or through additional higher-level intercon
+
+FIG. 3 this data Width is eight bits, shoWn as input bits 0, 1,
+
+nect. This Would be useful in larger multi-FPGA accelera
+
+tion systems.
+
+2, . . . 7, rendered in narroW lines signifying one-bit Width,
+25
+
+Because of the programmable nature of FPGAs, resources
+other than logic processors 10 can be programmed therein.
+
+busing together into the single eight-bit input register 216!)
+input, rendered as a thicker line signifying a multi-bit bus.
+
+Local registers 216a preferably has multi-bit connections
+
+One such resource that Would be useful in an acceleration
+With the macro functional unit. Entire data paths are com
+system is a macro processor 200 like that shoWn in FIG. 3.
+piled into a single macro processor, only going to bit-Wide
+A macro processor 200 is similar to a logic processor. 30 form for non-macro interconnections.
+
+HoWever, instead of solving single-bit Boolean equations, a
+macro processor 200 directly executes multi-bit combina
+tional macro functions, examples of Which are “add”, “mul
+tiply”, and “multiplex”. Note that this list of macro functions
+is not exhaustive. One having ordinary skill in the art Would 35
+recogniZe many other macro functions that can be evaluated
+using a macro processor 200.
+Using macro processors 200 can lead to more ef?cient and
+
+The instruction memory 214 controls Which data is input
+to the macro functional unit 218 because the instruction
+
+memory 214 has output ?elds addressing local registers
+216a and input registers 2161) both in common, and con
+
+trolling multiplexers 220a, 2201) and 2200 to select betWeen
+the tWo. Multiplexers 220a, 2201) and 2200 have ?rst inputs
+receiving outputs from one of the dual-ported lookup table
+
+RAMs comprising input registers 216b. Multiplexers 220a,
+
+2201) and 2200 have second inputs receiving outputs from
+10. The reason for this is that breaking doWn such macro 40 one of the dual-ported lookup table RAMs comprising local
+functions into gate-level functions is time consuming, uses
+registers 21611. The outputs of multiplexers 220a, 2201) and
+
+faster acceleration than through the use of logic processors
+
+up logic processor 10 resources that could be used for
+
+2200 are input to macro functional unit 218. The manner of
+
+non-macro functions, and could require solving multiple
+
+operation of the macro instruction unit 218 is discussed
+beloW. Because output of macro functional unit 218 is stored
+in the local register 21611 in addition to being placed on the
+interconnect, the result of a macro function calculation is
+available for input into a subsequent macro instruction. In
+
+Boolean equations just to calculate the result of one macro.
+
+Since each Boolean equation is solved during one cycle of 45
+the program counter PC 12, it could take several such cycles
+to calculate the result of one macro function, Which results
+
+in reduced capacity and sloWer acceleration. For example, a
+addition, because the result is placed onto the interconnect,
+it is also available to other resources on the FPGA or
+thirty tWo (32) bit adder can be executed by a one (1) thirty
+tWo (32) bit macro processor instruction or four (4) eight (8) 50 elseWhere in the accelerator.
+An instruction operation Will noW be described. Each
+bit macro processor instructions. In contrast, calculating the
+cycle of the accelerator system clock executes one instruc
+same result using a logic processor 10 Would require thirty
+tion, Which then advances the program counter PC 12. The
+tWo (32) logic processor instructions. Since instruction
+program counter PC 12 starts from Zero at the beginning of
+
+space is a capacity-limiting resource, macro processors
+
+could greatly improve capacity.
+Turning to FIG. 3, a preferred macro processor 200 Will
+be described. Each macro processor 200 that can be pro
+
+55
+
+each major cycle. In each instruction, three operands are
+read from any of the local registers 216a and/or input
+registers 216b, one of 64 possible macro operations is
+performed by macro functional unit 218, and the result is
+stored in local registers 216a and made available on outputs
+
+grammed into the FPGAs uses program counter PC 12, and
+has an instruction memory 214, a register ?le 216 and a
+macro functional unit 218. Macro processor 200 also has 60 to the interconnect. Macro functional unit 218’s multi-bit
+
+connections With the interconnect (described beloW). These
+
+bussed output is split into multiple one-bit outputs for the
+
+connections With the interconnect place the macro processor
+200 in communication With interconnect inputs and inter
+connect outputs.
+
+interconnect. Macro functional unit 218 can perform multi
+bit macro operations, such as addition, subtraction, multi
+
+21611. As is seen in FIG. 3, the output of macro functional
+
+or any other such operation as is Well knoWn in processor
+
+plication, bit shifting or rotation, bit ?eld masking and/or
+The register ?le 216 has a region for storing the outputs 65 merging, multiplexing (one of tWo inputs is selected by the
+of macro functional unit 218, referred to as local registers
+value of the third input), multi-bit Boolean logic functions,
+
+US 7,260,794 B2
+13
+
+14
+
+design. The choice of 64 operations and three inputs is
+arbitrary, feWer or more operations or feWer or more inputs
+
+cause data to read from another memory location and place
+it onto the interconnect 100. Multiport memories are imple
+
+may be implemented according to the needs of designs to be
+
+mented by successive instructions reading or Writing the
+
+accelerated. Operations that are de?ned as primitives in
+
+same array address space.
+
+hardWare description languages such as Verilog and VHDL
+are preferred for accelerating designs expressed in those
+
+languages.
+Preferred Macro Processor Instruction Fields (256
+
+Many memories in a DUV can be mapped into different
+parts of the address space of the memory array 31811. The
+
+select units 318a and 3180 make it possible for multiple
+
+Instruction Form):
+Register Input A: 0 to 511 (9 bits)
+Register Input B: 0 to 511 (9 bits)
+Register Input C: 0 to 511 (9 bits)
+Opcode: one of 64 macro operations (6 bits)
+
+DUV memories, including those With narroWer or Wider data
+Width than that of memory array 31811, to be ef?ciently
+stored in the memory array 318a. Addresses for memory
+array 31811 are formed in each Write address/ select unit 318a
+and read address/select unit 3180 by adding a base value
+
+In addition to logic processors 10 and macro processors
+200, memory processors 300 can be programmed into the
+FPGAs. A presently preferred memory processor 300 is
+shoWn in FIG. 4 and Will noW be described. Memory
+
+314 to an offset from an address register, Which is loaded
+from one or more input registers 31611. The base sets the
+origin in the memory array 31811 of a region for a memory
+
+from the instruction ?eld provided by instruction memory
+
+in the DUV, While the offset is the address input to that
+memory in the DUV. The address registers may be Wider
+example, medium-siZed on-chip memories like the Block 20 than the data path Width When the siZe of the memory array
+RAMs found in the Virtex-II FPGAs from Xilinx can be
+318a demands.
+used for the memory array 31811. In an alternative embodi
+The presently preferred memory processor 300 shoWn in
+ment, larger off-chip synchronous SRAMs or DRAMs can
+FIG. 4 has the folloWing details. The memory functional unit
+be used for the memory array 318.
+318 has a 16K Word by eight (8)-bit dual-ported memory
+Memory functional unit 318 also comprises a Write 25 array, With a port each for reads and Writes. The Write port
+processor 300 has a memory functional unit 318 With a
+
+memory array 31811 that alloW the storage of data. For
+
+address/ select unit 3181) and a read address/ select unit 3180.
+
+has a Write address/select unit 318a and the read port has a
+
+Write address/select unit 318!) receives address inputs from
+read address/select unit 3180. The output of the memory
+a register ?le 316 (discussed beloW) and select inputs from
+functional unit 318 preferably feeds the interconnect 100
+an instruction memory 314 (also discussed beloW). Instruc
+directly. Local registers are not needed since memory opera
+tion memory 314 contains instructions stored therein that 30 tions usually do not generally have intermediate results to
+When input to the Write address/select unit 318a and read
+store. The register ?le 316 presently comprises a plurality of
+address/ select unit 318b can effectively divide the memory
+tWo hundred ?fty six (256) eight (8) bit input registers 31611,
+array 318a into multiple memories to implement the memo
+With a Write port from the interconnect 100 and three read
+ries in the DUV.
+ports for memory Write addresses, Write data and read
+As seen in FIG. 4, memory processor 300 has a register 35 addresses. Of course, these speci?cations are subject to
+?le 316 for storing input signals from the interconnect 100.
+change based upon system requirements and technological
+Input registers 316a preferably have the same number of
+advancements in memory capacities, etc.
+entries (e.g., 256) as the instruction memory 314. Input
+Most memory data paths in the DUV are as Wide or Wider
+
+registers 316a preferably have three sets of dual-ported
+than memory array 31811 in the memory processor 300.
+lookup table RAMs that Will provide three read ports and 40 HoWever, in some cases the data paths may not be as Wide.
+one Write port.
+
+Each address/select unit 318a, 3180 has logic to map Writes
+and reads into subsets of the full Width. For read operations,
+into and out of the interconnect, since its datapaths are
+the memory read address offset from its read address register
+multi-bit as in the macro processor 200. These connections
+(RAR) may be split. LoW-order bits of the RAR select a ?eld
+carry input bits from interconnect 100 into the input registers 45 from the memory Word, and the rest are right-justi?ed and
+316a and carry outputs from the memory functional unit 318
+added to the memory read base address from an instruction
+
+Memory processor 300 has multiple one-bit connections
+
+into the interconnect 100. Internally (e.g., from the input
+
+registers 31611 to the memory functional unit 318), memory
+
+processor 300 has multi-bit data paths. The input registers
+
+?eld. The selected data is shifted into the least-signi?cant
+position among the memory processor’s outputs to the
+interconnect, according to an instruction ?eld that preferably
+
+316 and the memory array 318a preferably have the same 50 selects among these address/olfset/ select choices:
+
+data path Width. As discussed, input registers 316 receive
+
+data from interconnect 100, Which acts as a buffer, and
+
+provide Write addresses to the Write address/ select unit 318b,
+Write data to the memory array 318a, and read addresses to
+the read address/ select unit 3180 of memory functional unit 55
+318.
+
+Instruction memory 314 have similar composition and
+function as the instruction memories of other processors.
+The program counter PC 12 drives instruction memory 314.
+
+An output ?eld from the instruction memory 314 provides 60
+
+read address signals, Which address input registers 31611 of
+
+Oifset to RA adder
+
+Select from data
+
+1.
+2.
+
+RAR bits 13:0
+RAR bits 13:1
+
+alWays data bits 7:0
+RAR bit 0 selects data
+
+3.
+
+RAR bits 13:2
+
+RAR bits 1:0 select data
+
+4.
+
+RAR bits 13:3
+
+RAR bits 2:0 select data
+
+bits 7:4 or 3:0
+
+bits 7:6, 5:4, 3:2, or 1:0
+
+bit 7, 6, 5, 4, 3, 2, 1 or 0.
+
+the register ?le 316. Another output ?eld from the instruc
+For Write operations it can be assumed that data narroWer
+tion memory 314 provides select signals to the Write
+address/ select unit 318a and read address/ select unit 3180.
+than the data path Width of memory processor 300 is at the
+By providing such instructions, instruction memory 314 can 65 least signi?cant end of the input register Word. Thus, for
+cause data from an input register to be Written into one
+memory location. Likewise, instruction memory 314 can
+
+Write operations, the Write address register (WAR) of the
+memory functional unit 318 must direct the narroW data
+
+US 7,260,794 B2
+15
+
+16
+
+from the least signi?cant end into the correct position in the
+memory Word, and enable the Write to only those bits.
+
+multiple one-bit data connections for connection to inter
+connect 100, as in macro processor 200.
+
+The 300 MHZ PoWerPC CPU core in presently available
+
+Xilinx Virtex-II Pro is capable of self-contained operation
+using its cache and/or FPGA BlockRAMs for memory.
+Offset to WA adder
+
+Shift and enable Write of data
+
+1.
+2.
+
+WAR bits 13:0
+WAR bits 13:1
+
+always data bits 7:0
+
+3.
+
+WAR bits 13:2
+
+4.
+
+WAR bits 13:3
+
+Alternately a small 32-bit soft IP CPU core, for example the
+100 MIPS Xilinx MicroblaZe, programmed into the FPGA
+fabric, may be used. Separate data memory 432 and instruc
+tion memory 414 are shoWn but they could also be a
+common memory. These memories may be small enough for
+
+WAR bit 0 directs data Write
+into bits 7:4 or 3:0
+
+WAR bits 1:0 direct data Write
+into bits 7:6, 5:4, 3:2, or 1:0
+WAR bits 2:0 direct data Write
+
+on-chip BlockRAM implementation or may be off-chip
+SRAMs or DRAMs.
+
+into bit 7, 6, 5, 4, 3, 2, 1 or 0.
+
+Turning to FIG. 6, an interface unit 500 Will noW be
+
+disclosed. The DUV has inputs and outputs Which the
+The high and loW half of each address register (RAR,
+WAR) may be loaded from its eight (8) bit input register 15 accelerator receives from and sends to a host computer (not
+shoWn). Typically these inputs and outputs are interfaced
+port, controlled by a 2-bit instruction ?eld.
+With softWare running on the host computer, such as a
+Instruction Fields:
+testbench program, a softWare-based simulator, or a vector
+Input Register Read Ports: 3*8 bits
+stimulus and collection system. The interface unit 500
+Read Address/ Select Unit:
+20 facilitates communication betWeen the apparatus disclosed
+Address offset: 14 bits,
+herein and the host. Interface unit 500 has a register ?le 516
+Address/OlTset/Select: 2 bits,
+for the data being transferred betWeen the ho st computer and
+RAR load: 2 bits
+Write Address/ Select Unit:
+Address offset: 14 bits,
+
+Address/OlTset/Select: 2 bits,
+WAR load: 2 bits
+
+the accelerator disclosed herein. Register ?le 516 is com
+
+prised of an output registers 516a, input registers 51619 and
+25
+
+a bus interface 5160. Output register ?le 516a and input
+register ?le 516!) preferably comprise one or more dual
+ported RAMs as in macro processor register ?les 216. The
+
+Memory Write Enable: 1 bit.
+
+outputs of the interconnect 100 supply an address input and
+
+Another processor that can be implemented in the FPGAs
+
+data to the input register 5161). Likewise, the output register
+
+used in this type of design veri?cation system is a general 30 51611, which is driven by the program counter PC 12,
+purpose processor. A general purpose processor 400 like that
+supplies data to the interconnect 100. In both cases, the data
+shown in FIG. 5 has a functional unit 418 comprised of
+is broken into multiple one-bit data connections for connec
+several subcomponents, including a data memory 432, a
+tion to interconnect 100, as in macro processor 200.
+central processing unit (CPU) 430 and an instruction
+Output register ?le 516a and input register ?le 51619 are
+memory 414. Together, these structures execute softWare 35 preferably double-bu?fered. By double buffering the data
+such as C programs, SystemC and behavioral HDL. Data
+stored in the output register ?les 516a and input register ?les
+memory 432, CPU 430 and instruction memory 414 com
+516b, the stored data is available to the interconnect 100
+municate With each other through a local bus 420. Local bus
+over the connections for interconnect inputs and outputs and
+420 is in communication With a bus interface 4160 in the
+also available to the host Workstation over the input/output
+register ?le 416. The CPU 430 and instruction memory 414 40 bus 524. Input/output bus 524 is in communication With the
+
+may communicate With the host computer (not shoWn)
+through a bridge 422 to the input/output bus 424. Bridge 422
+
+output registers 516a and input registers 51619 through bus
+interface 5160. Thus, data from the host passes through the
+
+sends and receives data over the local bus 420. In certain
+input/output bus 524, through bus interface 5160, and into
+applications, the CPU 430 may run a complete real-time
+the output registers 51611 to the DUV. LikeWise, data from
+operating system, or only a thin set of library functions, as 45 the DUV passes from the interconnect 100, into the input
+appropriate to its use, and Would communicate With the host
+registers 516b, through the bus interface 5160, and to the
+computer for ?le access, etc. In other applications, the CPU
+input/output bus 524 to the host.
+430 can execute a small self-contained logic function Written
+A dedicated control unit (not shoWn) interfaces the
+in behavioral softWare form.
+instruction memories and processor controls of the apparatus
+General purpose processor 400 exchanges data With the 50 disclosed herein to a host Workstation. The host can Write
+
+rest of the apparatus through a register ?le 416 comprised of
+
+output register ?le 416a, input register ?le 41619 and bus
+
+processor instruction memories 14, 114, 214, 314, set pro
+gram counter PC 12 starting and ending addresses, start
+
+interface 4160, although bus interface 4160, as discussed is
+processors and stop processors, etc. It also enables the host
+used for transferring data betWeen the register ?le 416 and
+computer to program the FPGAs before operation With the
+the general purpose functional unit 418 Within the general 55 precompiled FPGA program bitstreams for the particular
+purpose processor 400. The program counter PC 12 prefer
+
+instance of acceleration system that is chosen to run the
+
+DUV.
+ably drives bus interface 416c. Output register ?le 416a and
+When many processors are implemented on a single
+input register ?le 41619 are in communication, through
+recon?gurable chip, choosing the right proportion betWeen
+interconnect 100, With the other processors implemented in
+the FPGAs in the system. Output register ?le 416a and input 60 gate-level processors and macro processors to build into the
+register ?le 416!) preferably comprise one or more dual
+chip may be difficult. Since logic designs vary in their
+
+gate-level/macro-level proportions, a chip With a ?xed pro
+outputs of the interconnect 100 supply an address input and
+portion of processors Will often leave some logic or macro
+processors unused. In certain embodiments disclosed herein,
+data to the input register ?le 4161). Likewise, the output
+register ?le 41611, which is driven by the program counter 65 the multiprocessor accelerator is implemented With one or
+more ?eld-recon?gurable chips such as FPGAs. Many dif
+PC 12, supplies data to the interconnect 100. In both cases,
+the bussed multi-bit data in this processor is broken into
+ferent implementations of the multiprocessor, each With a
+ported RAMs as in macro processor register ?les 216. The
+
+US 7,260,794 B2
+17
+
+18
+
+different proportion of logic processors and macro proces
+sors, are designed and precompiled for the ?eld-recon?g
+
+is similar to the compilation done for a DUV When using the
+
+PalladiumTM design veri?cation system from Cadence
+Design Systems, Inc., San Jose, Calif., United States of
+America. In particular, macro-level operations that can be
+
+urable chips. The implementation best suited for the gate
+level/macro proportions of the particular design to be
+accelerated or emulated is selected and programmed into the
+
+executed on macro processors are preserved in the netlist,
+
+?eld-recon?gurable chip.
+
+not reduced to Boolean logic form. For example if the RTL
+
+For example, a preferred embodiment uses the Xilinx
+Virtex-ll XC2V6000 FPGAs. This chip has 144 Block
+
+design has an add operation betWeen tWenty three (23) bit
+quantities, a single primitive for a tWenty three (23)-bit
+adder appears in the netlist. Likewise operations and mod
+
+RAMs available, Which are used as instruction memories 14,
+
+114, 214, 314, in the tWo hundred ?fty six (256) Word by
+seventy (72) bit con?guration discussed above, addressed by
+
+ules that are meant to be executed in the memory or
+
+general-purpose processors are preserved in the netlist. The
+compiler translates this input netlist into processor and
+
+a common program counter PC 12. Preferred embodiments
+
+interconnect instructions using folloWing method:
+discussed above use ?fty-tWo bits in a logic processor
+instruction memory 14, thirty-three bits in a macro processor
+First, the netlist of Boolean logic functions, macro func
+tions, registers, and memories is mapped into the operations
+instruction memory 214, and sixty-one bits in a memory
+that are directly executed by the accelerator’s processors.
+processor instruction memory 314. The number of bits used
+in the interconnect instruction memory 114 depends on hoW
+For example, a thirty tWo bit by thirty tWo (32x32) bit
+multiplication is broken up into a series of eight bit by eight
+many processors are being interconnected. BlockRAMs are
+also used as data memory 31811 in memory processors 300.
+(8x8) bit macro operations, since macro processor 200 can
+Consider tWo cases of designs to be accelerated as 20 execute them in a single instruction. Also, Boolean logic
+examples. The ?rst case is a design With feW macro opera
+equations are mapped into four (4) input lookup table
+operations, using technology mapping techniques Well
+tions and little memory, such as an encryption/decryption
+processor, Which is dominated by logic operations. This ?rst
+design’s siZe is 200K equivalent gates and 100K bits of
+
+knoWn in the prior accelerator art. A primitive netlist results
+
+from this mapping.
+
+memory. A single XC2V6000 FPGA programmed With a 25
+Next, the operations in the primitive netlist are partitioned
+across the available types of processors, and across groups
+?rst form of accelerator, Which has one hundred tWenty logic
+of processors that Will run in different FPGA chips (in
+processors 10, one memory processor 300, and an intercon
+nect 100, can handle over 200K gates of logic and 130K bits
+multi-chip cases). Partitioning is done to suit the capacity of
+each processor and to minimize the nets that pass betWeen
+
+of memory, so it Will accelerate this ?rst case design.
+
+The second case is a design such as a media processor, 30 processors and betWeen chips, since their data must pass
+through one or more interconnect structures. To determine
+With thirty tWo bit multiplication macro operations for signal
+
+the capacity of each processor in each FPGA, the partitioner
+
+processing and 500K bits of memory for data buffers, and
+100K equivalent gates of logic. This second design’s siZe is
+320K equivalent gates and 500K bits of memory, Which Will
+
+consults the library of available forms of accelerator FPGAs,
+to choose the form for each FPGA that has the best mix of
+
+not ?t in the ?rst form of accelerator. The same XC2V6000 35 processor types to suit the operations in the primitive netlist.
+FPGA can be programmed With a second form of accelera
+Then, each processor’s operations are ordered according
+
+to their connectivity, as is done in prior-art processor-based
+accelerators, and translated into instructions.
+Next, interconnect operations are scheduled to satisfy
+
+tor, Which has seventy tWo (72) logic processors 10, four
+macro processors 200, four memory processors 300, and an
+interconnect 100. FeWer BlockRAMs and other resources
+
+are used for logic, by loWering the number of logic proces
+
+40
+
+inter-processor communications. Null operation instructions
+
+are inserted into each processor’s code as needed. The end
+result of this step is programs for each instruction memory
+memory processors 300. This second form can handle 130K
+14, 114, 214, 314, 414 for each processor, as Well as a list
+of the precompiled FPGA programming ?les to be used to
+gates of logic, 1000 eight-bit macro operations, including
+eight-bit multiplication, and 500K bits of memory. Macro 45 program the FPGAs at run time. This completes compila
+tion.
+processor can execute a single eight bit by eight (8x8) bit
+At run time each FPGA in the accelerator hardWare is
+multiplication With sixteen bit result as tWo macro operation
+programmed With the precompiled programming ?les
+instructions, one for each eight bits of the result. Each thirty
+according to the list generated by compilation. Once each
+(32) bit multiplier in the second design can be executed as
+50 FPGA is programmed to implement the various processors,
+thirty tWo (32) of these macro operation instructions.
+Even though one form of accelerator cannot handle both
+the programs for each instruction memory 14, 114, 214, 314,
+designs, by choosing the one of these tWo forms of accel
+414 for each processor are loaded into the processors. Then
+erator that suits the design, and loading the FPGA With
+accelerated simulation proceeds, With the host sending input
+stimulus and collecting output response to/from the accel
+programming for the appropriate format run time, either
+design can be handled by the same accelerator hardWare. 55 erated DUV. The host computer through interface unit 500
+Aspects of the compiler used for the apparatus Will noW
+manages all these run time programming and control opera
+tions.
+be discussed. In general, the compiler takes the DUV in the
+The apparatus disclosed herein can be implemented With
+form provided by user, and converts the design into a form
+that Will be executable on the apparatus. The compiler
+one or more FPGAs and could be built on plug-in PCI cards,
+targets a library of precompiled forms of accelerator FPGAs. 60 or on one or more larger motherboards. PC-type chassis,
+poWer and cooling may be used, With fans on the FPGAs if
+As illustrated above, many different forms of the accelerator,
+Which have different numbers of each type of processor, are
+necessary. For example, FIG. 7 shoWs an exemplary system
+utiliZing the teachings herein. The apparatus 1000 comprises
+designed and precompiled into a library of FPGA program
+
+sors 10 from 120 in the ?rst form to 72 in the second form,
+
+Which makes room for more macro processors 200 and
+
+ming ?les.
+
+a circuit board 1003 and at least one FPGA 1005a. Multiple
+
+A presently preferred compiler operates as folloWs. First 65 FPGAs 1005a-1005n are shoWn in FIG. 7. FPGAs 1005a
+1005n can be interconnected using various methods. For
+the design that the user Wishes to verify (i.e., the DUV) is
+example, FPGAs 1005a-1005n can be interconnected such
+compiled into a netlist With a single major clock cycle. This
+
+US 7,260,794 B2
+19
+
+20
+
+that the FPGAs are only interconnected to those FPGAs that
+
+comprised of input registers and local registers, said
+
+are adjacent one another. This is often referred to as a nearest
+
+local registers in communication With output from said
+logic functional unit.
+2. The method of claim 1 Wherein said partitioning step
+
+neighbor architecture. Alternatively, the FPGAs 1005a
+1005n can be interconnected to one another through a bus.
+
+comprises:
+
+Yet another interconnect architecture Would be through the
+use of interconnect chips (not shoWn). Such interconnect
+
+consulting a programmable logic device library that has a
+preprogrammed mix of said processor types; and
+selecting an appropriate preprogrammed mix of said
+processor types for said operations for execution.
+3. The method of claim 1 Wherein said scheduling step
+
+chips can be used in a hierarchical manner if desired. In
+
+addition, the crossbar architectures can be used. Intercon
+nects 100 in each FPGA are organiZed and programmed
+
+accordingly.
+A small system using only a single FPGA could be used
+
+comprises:
+
+as a component, such as on a platform development board,
+
+creating a program for instruction memories Within each
+of said processor types; and
+
+just as FPGAs are used today for prototyping design blocks
+connected to the platform’s bus. While a hardWare design
+
+creating programming ?les for each programmable logic
+
+Would run sloWer in a system like that disclosed herein than
+
+device used for verifying the user design.
+4. The method of claim 1 further comprising loading said
+
+in FPGA prototype form, it may be compiled and revised
+much faster and Would offer full visibility, like softWare
+
+program into each of said instruction memories.
+5. A method for implementing a design veri?cation sys
+
+simulation.
+The various embodiments disclosed herein are a multi
+
+processor computer architecture for Boolean logic, Well 20 tem into at least one programmable logic device so that a
+user design to be veri?ed can be implemented therein,
+
+suited for FPGA implementation as a LoW Cost hardWare
+
+comprising:
+
+accelerator. Preferably, netlists generated by existing accel
+
+mapping the user design into operations for execution;
+partitioning each of said operations into processor types
+
+eration system compilers can also be compiled into pro
+grams that can be run on the multiprocessor computer
+
+disclosed herein. A variety of processor-based engines may 25
+be built With the architecture disclosed herein, and may be
+combined With FPGA CPU cores for very tight coupling
+With behavioral HDL and C code.
+Thus, various inventive concepts have been described
+With reference to speci?c embodiments. It Will, hoWever, be 30
+evident that various modi?cations and changes may be made
+
+thereto Without departing from the broader spirit and scope
+
+suitable for each of said operations, Wherein the pro
+cessor types comprise logic processors, macro proces
+sors, memory processors and general purpose proces
+sors;
+
+ordering each of said processor types according to con
+nectivity of each of said processor types;
+scheduling communications betWeen each of said proces
+sor types; and
+
+of the inventive concepts disclosed herein. For example, the
+reader is to understand that the speci?c ordering and com
+bination of process actions described herein is merely illus 35
+trative, and the inventive concepts can be performed using
+different or additional process actions, or a different com
+
+bination or ordering of process actions. The speci?cation
+and draWings are, accordingly, to be regarded in an illus
+
+programming said at least one programmable logic device
+to implement said processor types;
+Wherein said macro processors comprise:
+an instruction memory;
+a macro processor executes macro instructions; and
+
+a register ?le controlled by said instruction memory, said
+
+trative rather than restrictive sense, and the inventive con 40
+cepts are not to be restricted or limited except in accordance
+
+With the folloWing claims and their legal equivalents.
+
+register ?le having outputs selectively in communica
+tion said macro functional unit, said register ?le com
+
+prised of input registers and local registers, said local
+registers in communication With output from said
+
+I claim:
+macro functional unit.
+1. A method for implementing a design veri?cation sys 45
+6. A method for verifying functionality of an electronic
+tem into at least one programmable logic device so that a
+design, the electronic design including Boolean logic gates,
+user design to be veri?ed can be implemented therein,
+at least one macro function and at least one memory circuit,
+
+comprising:
+
+comprising;
+
+mapping the user design into operations for execution;
+partitioning each of said operations into processor types 50
+suitable for each of said operations, Wherein the pro
+cessor types comprise logic processors, macro proces
+sors, memory processors and general purpose proces
+
+execute the Boolean logic gates, at least one macro
+processor that executes the at least one macro function,
+at least one memory processor that executes the at least
+one memory circuit, and an interconnect architecture
+
+that interconnects said logic processors, said at least
+
+sors;
+
+ordering each of said processor types according to con
+nectivity of each of said processor types;
+scheduling communications betWeen each of said proces
+
+compiling the electronic design into logic processors that
+
+55
+
+sor types; and
+
+programming said at least one programmable logic device
+to implement said processor types;
+60
+
+Wherein said logic processors comprise:
+
+one macro processor and said at least one memory
+
+processor to one another;
+
+programming said at least one programmable logic device
+to implement said logic processors, said at least one
+macro processor and said at least one memory proces
+sor;
+
+applying stimulus to said logic processors, said at least
+
+an instruction memory;
+
+one macro processor and said at least one memory
+
+a logic functional unit that executes Boolean logic instruc
+
+processor such that said logic processors execute the
+
+tions; and
+a register ?le controlled by said instruction memory, said 65
+
+Boolean logic gates, said at least one macro processor
+
+register ?le having outputs selectively in communica
+
+executes the at least one macro function and said at
+least one memory processor executes the at least one
+
+tion With said logic functional unit, said register ?le
+
+memory circuit; and
+
+US 7,260,794 B2
+21
+
+22
+
+collecting output responses generated by said logic pro
+
+Wherein said logic processors comprise:
+
+cessors, said at least one macro processor programmed
+and said at least one memory processor;
+
+an instruction memory;
+
+a register ?le controlled by said instruction memory, said
+
+Wherein said interconnect architecture further comprises:
+
+register ?le having outputs selectively in communica
+
+an instruction memory;
+
+tion said logic functional unit, said register ?le com
+
+a plurality of buffers, Wherein the number of said plurality
+
+prised of input registers and local registers, said input
+
+bulfers is equal to a sum of the number of said logic
+
+registers in communication With said interconnect
+architecture, said local registers in communication With
+output from said logic functional unit.
+8. A method for verifying functionality of an electronic
+
+processors added to a number of said at least one macro
+processor added to a number of at least one said
+
+memory processor, each of said plurality of buffers
+having an output that is selected by said instruction
+
+design, the electronic design including Boolean logic gates,
+
+memory;
+
+at least one macro function and at least one memory circuit,
+
+a plurality of selectors, Wherein the number of said
+plurality of selectors is equal to the number of said
+
+comprising:
+compiling the electronic design into logic processors that
+
+plurality of buffers, each of said plurality of selectors in
+
+execute the Boolean logic gates, at least one macro
+processor that executes the at least one macro function,
+at least one memory processor that executes the at least
+one memory circuit, and an interconnect architecture
+
+communication With each of said plurality of buffers so
+that data stored in any of said plurality of buffers can be
+transmitted to any of said plurality of selectors, each of
+
+said plurality of selectors controlled by said instruction
+memory; and
+
+that interconnects said logic processors, said at least
+20
+
+a plurality of output ports, each of said plurality of output
+ports corresponding to one of said plurality of selectors.
+7. A method for verifying functionality of an electronic
+
+one macro processor and said at least one memory
+
+processor to one another;
+
+programming said at least one programmable logic device
+to implement said logic processors, said at least one
+
+design, the electronic design including Boolean logic gates,
+at least one macro function and at least one memory circuit, 25
+
+comprising:
+
+macro processor and said at least one memory proces
+sor;
+
+applying stimulus to said logic processors, said at least
+
+compiling the electronic design into logic processors that
+execute the Boolean logic gates, at least one macro
+processor that executes the at least one macro function,
+at least one memory processor that executes the at least 30
+one memory circuit, and an interconnect architecture
+
+that interconnects said logic processors, said at least
+
+one macro processor and said at least one memory
+
+processor such that said logic processors execute the
+Boolean logic gates, said at least one macro processor
+executes the at least one macro function and said at
+least one memory processor executes the at least one
+
+memory circuit; and
+
+one macro processor and said at least one memory
+
+collecting output responses generated by said logic pro
+
+processor to one another;
+
+programming said at least one programmable logic device 35
+to implement said logic processors, said at least one
+
+cessors, said at least one macro processor programmed
+
+and said at least one memory processor programmed
+
+into said at least one programmable logic device;
+
+macro processor and said at least one memory proces
+sor;
+
+Wherein said at least one macro processor comprises:
+an instruction memory; and
+
+applying stimulus to said logic processors, said at least
+one macro processor and said at least one memory 40
+
+a register ?le controlled by said instruction memory, said
+
+register ?le having outputs selectively in communica
+
+processor such that said logic processors execute the
+Boolean logic gates, said at least one macro processor
+
+tion said macro functional unit, said register ?le com
+
+executes the at least one macro function and said at
+least one memory processor executes the at least one
+
+prised of input registers and local registers, said input
+
+memory circuit; and
+
+collecting output responses generated by said logic pro
+cessors, said at least one macro processor programmed
+and said at least one memory processor;
+
+45
+
+registers in communication With said interconnect
+architecture, said local registers in communication With
+output from said macro functional unit.
+
+

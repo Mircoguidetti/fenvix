@@ -1,0 +1,163 @@
+US 11,003,471 B2
+
+1
+JUST-IN-TIME HARDWARE FOR FIELD
+PROGRAMMABLE GATE ARRAYS
+
+CROSS-REFERENCE TO RELATED
+APPLICATION(S)
+
+This application is a continuation-in-part of U.S. appli-
+cation Ser. No. 16/030,551, filed on Jul. 9, 2018, which is a
+continuation-in-part application of U.S. application Ser. No.
+15/881,654, filed Jan. 26, 2018. This application further
+claims the benefit of U.S. Provisional Application 62/715,
+170, filed Aug. 6, 2018. The contents of each of these
+applications are hereby expressly incorporated by reference
+in their entirety.
+
+BACKGROUND
+
+As the semiconductor industry makes improvements in
+the size of a transistor, the number of transistors available on
+a semiconductor device of a given die area increases.
+However, the improved transistor density of the semicon-
+ductor device encounters a problem. As the transistor den-
+sity increases, the device consumes more power and ulti-
+mately exceeds safe thermal limits for the given die area.
+Because the power consumed by the die is a direct function
+of clock speed, the power limit acts as a barrier that
+constrains the maximum clock speed and computing per-
+formance available from a single-threaded, general purpose
+processor. In response to this power barrier, processor archi-
+tectures have incorporated parallelism in the form of mul-
+tiple core processors. However, the power consumption
+problem remains even with multi-core processors, regard-
+less of the multi-core architecture. In addition, the degree of
+parallelism achievable by multi-core architectures is limited,
+and this limitation along with the power barrier becomes a
+significant source of “dark silicon,” i.e., unpowered silicon.
+In one study, the speedup of the system increased only by
+about a factor of eight although improved transistor density
+offered a potential performance increase by a factor of more
+than 32.
+
+Clearly, the performance that is potentially available from
+improved transistor technology is not being realized by
+today’s processing architectures. To extract more perfor-
+mance, alternatives to current processing architectures are
+needed. One alternative is the use of field programmable
+gate arrays (FPGAs). The performance of FPGA-imple-
+mented tasks or functions can easily exceed the performance
+of a general purpose processor by several orders of magni-
+tude. However, design of an FPGA is a difficult and lengthy
+process. The process involves writing a design in a hardware
+description language (HDL), such as Verilog or VHDL,
+simulating the design, synthesizing the HDL design to a
+register transfer language (RTL), and then placing and
+routing the design for a specific type of FPGA. This process
+can take hours or even days. In addition, if and when the
+design is loaded onto the FPGA and the result does not
+function as expected or has an error, the entire process must
+be repeated to find the error.
+
+This design flow impedes the adoption of FPGA designs
+because the debug cycle is too long and the design is targeted
+to a specific type of FPGA. The long design cycles make the
+use of different FPGAs difficult and almost rules out opti-
+mizing the design, as the optimization would take even more
+design cycles. Therefore, an improved design process,
+
+20
+
+35
+
+40
+
+uw
+
+5
+
+2
+
+including an improved simulation process, is desirable to
+make FPGA development easier.
+
+SUMMARY
+
+One embodiment is a method for executing a hardware
+component of a design that includes a plurality of compo-
+nents executable in a plurality of software or hardware
+engines. The method includes compiling the hardware com-
+ponent to run in an available hardware engine, where
+compiling includes adding code to support an ‘open_loop
+(n)’ function and where invoking the ‘open_loop(n)’ func-
+tion requests that the hardware engine execute a number of
+steps before the hardware component communicates with a
+component in a different hardware or software engine,
+transferring the compiled hardware component to the avail-
+able hardware engine for execution under the control of a
+scheduler, and then invoking the ‘open_loop(n)’ function of
+the transferred component.
+
+Further embodiments of the present invention include a
+non-transitory computer-readable storage medium compris-
+ing instructions that cause a computer system to carry out
+one or more aspects of the above method, and a computer
+system configured to carry out one or more aspects of the
+above method.
+
+An advantage of the system and method for executing a
+hardware component is that the portion of the design in the
+hardware engines can execute at a speed that is close to
+native speeds of the target programmable hardware fabric.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 depicts a design of a number of functional modules
+be loaded and executed on hardware such as an FPGA.
+FIG. 2 depicts a parsing of the design in FIG. 1 to capture
+the hierarchy of functional modules in the design.
+
+FIG. 3 depicts a physical distributed system that imple-
+ments the hierarchical set of functional modules in the
+design of FIG. 2.
+
+FIG. 4A depicts a system in which embodiments
+described herein may be practiced.
+
+FIG. 4B depicts processing modules in a system used to
+develop and implement the design of FIG. 1 in one embodi-
+ment.
+
+FIG. 5A depicts a flowchart of operations for processing
+a design change in one embodiment.
+
+FIG. 5B depicts a flowchart of operations performed by
+the ParseCheck function in one embodiment.
+
+FIG. 6A depicts a flowchart of operations performed by an
+aspect of the dispatcher of the runtime system in FIG. 4B
+according to an embodiment.
+
+FIG. 6B depicts a flowchart of operations performed by
+another aspect of the dispatcher of the runtime system in
+FIG. 4B according to an embodiment.
+
+FIG. 6C depicts a flowchart of operations performed by
+yet another aspect of the dispatcher of the runtime system in
+FIG. 4B according to an embodiment.
+
+FIG. 6D depicts a flowchart of operations performed by
+yet another aspect of the dispatcher of the runtime system in
+FIG. 4B according to an embodiment.
+
+FIG. 6E depicts the distributed system of FIG. 3 after
+fusions have occurred.
+
+FIG. 7A depicts a flowchart of an aspect of the hardware
+compiler in the runtime system of FIG. 4B according to an
+embodiment.
+
+to
+

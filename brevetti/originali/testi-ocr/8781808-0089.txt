@@ -1,0 +1,37 @@
+US 8,781,808 B2
+
+63
+
+wherein the simulation time t_c is a current simulation
+time of the each of local simulations,
+
+(d3) setting the current simulation time of every local simu-
+lation identical by either determining that a roll-back is
+needed if the simulation time t_c is later than the simu-
+lation time t_d (i.e., t_c>t_d) and performing a roll-back,
+or determining that a roll-forward is needed if the simu-
+lation time t_c is earlier than the simulation time t_d
+(.e., t_c<t_d) and performing a roll-forward, and
+
+(d4) executing said every local simulation by using actual
+inputs as inputs of simulation for local design object
+corresponding to the local simulation, wherein the
+actual inputs are inputs obtained from an execution in
+which said every local simulation is executed while per-
+forming the communication and the synchronization
+with other local simulations, at the same time, output of
+the local design object corresponding to the local simu-
+lation is being compared with the expected output for
+returning to the local simulation with the expected input,
+which could eliminate the communication and the syn-
+chronization with other local simulations.
+
+* * * * *
+
+10
+
+15
+
+20
+
+64

@@ -1,0 +1,29 @@
+U.S. Patent Nov. 2, 2010 Sheet 48 of 69 US 7,825,685 B2
+
+3000
+
+Veer}
+
+WL
+
+3010a
+
+—— a
+
+————
+i
+
+a ee ee
+
+Storage Element /
+i 1* Stage
+
+b caclescecensecenecsececsssesobnensesereneaseeecnctebed # 3010b
+
+H 2™ Stage /
+lo-mid CLK } 4 Second
+i H Stage
+
+hi-mid CLK }
+
+3040 Figure 30A

@@ -1,0 +1,1812 @@
+US007555424B2
+
+(12) Ulllted States Patent
+
+(10) Patent N0.:
+
+K?r et a].
+(54)
+
+(75)
+
+US 7,555,424 B2
+
+(45) Date of Patent:
+
+Jun. 30, 2009
+
+METHOD AND APPARATUS FOR
+
+4,758,985 A
+
+7/1988 Carter ....................... .. 365/94
+
+REWINDING EMULATED MEMORY
+
+4,782,440 A
+
+11/1988 NomiZu et a1. ............ .. 364/200
+
+CIRCUITS
+
+4,862,347 A
+
+8/1989 Rudy ....................... .. 364/200
+
+4,879,646 A
+
+ll/l989
+
+4,899,273 A
+4,901,259 A
+
+2/1990 Omoda et a1. ............. .. 364/200
+2/1990 Watkins .................... .. 364/578
+
+Inventor S1 A10“ K?n San Jose’ CA (Us); Plato“
+Beletsky’ San Jose’ CA (Us)
+
+IWasaki et a1. ............ .. 364/200
+
+(73) Assignee: Quickturn Design Systems, Inc., San
+Jose, CA (U S)
+( * ) Notice:
+
+Subject to any disclaimer, the term of this
+
+(Commued)
+
+patent is extended or adjusted under 35
+
+OTHER PUBLICATIONS
+
+U.S.C. 154(b) by 583 days.
+Bob Janssens et al., “The Performance of Cache-Based Error Recov
+
+(21)
+
+Appl. No.: 11/377,762
+
+ery in Multiprocessors”, Oct. 1994, IEEE Transactions on Parallel
+and Distributed Systems, vol. 5, No. 10, pp. 1033-1043.
+
+(22)
+
+Filed:
+
+(65)
+
+Pnor Pubhcatlon Data
+US 2007/0219772 A1
+Sep_ 20, 2007
+
+(51)
+
+Int. Cl.
+G06F 9/455
+G06F 11/16
+
+Mar. 16, 2006
+
+_
+
+(Cont1nued)
+Primary ExamineriThai Phan
+(74) Attorney, Agent, or Firm4Orrick, Herrington &
+Sutcliffe, LLP
+
+(2006.01)
+(2006.01)
+
+(57)
+
+ABSTRACT
+
+(52)
+
+US. Cl. ............................. .. 703/24; 703/27; 710/8;
+
+711/6
+
+Methods and apparatus, including computer program prod
+
+(58)
+
+Field of Classi?cation Search ................. .. 703/13,
+
+new, for emulating a memory Circuit in a 19819 emulation
+
+703/24’ 27; 710/8; 711/6
+See application ?le for Complete Search history
+
+system. The system includes at least one log memory associ
+ated With the emulated memory. Each log memory location is
+
+(56)
+
+marked invalid at a predetermined time. The system receives
+one or more memory Write requests after the predetermined
+time, each memory Write request specifying neW data to be
+Written to a speci?ed memory location. If a log memory
+
+References Cited
+U.S. PATENT DOCUMENTS
+
+4,306,286
+4,488,354
+4,510,602
+4,583,169
+4,587,625
+4,656,580
+4,675,832
+4,695,968
+4,697,241
+4,706,216
+4,725,971
+4,744,084
+
+>
+
+12/1981
+12/1984
+4/1985
+4/1986
+5/1986
+4/1987
+6/1987
+9/1987
+9/1987
+11/1987
+2/1988
+5/1988
+
+Cocke et al.
+
+.............. .. 364/200
+
+Chan et al. .... ..
+
+29/830
+
+Engdahlet a1.
+Cooledge
+
+. . . . . . . . . . .
+
+371/21
+. . . ..
+
+364/300
+
+Marino, Jr. et al. ........ .. 364/578
+
+Hitchcock, Sr. et al.
+Robinson et al.
+
+364/200
+364/521
+
+Sullivan, 11 et al. .
+
+364/578
+
+Lavi ..................... .. 364/488
+Carter
+
+....................... ..
+
+365/94
+
+location corresponding to the speci?ed memory location is
+marked invalid, a pre-Write content of the speci?ed memory
+location is copied to the corresponding log memory location
+and the corresponding log memory location is marked as
+valid, prior to Writing the neW data at the speci?ed memory
+location in the emulated memory. The emulated memory is
+restored to the predetermined time by copying a content of
+each log memory location marked valid to the emulated
+memory.
+
+Doshi et al. ............... .. 364/578
+
+15 Claims, 6 Drawing Sheets
+
+Beck et al. .................. .. 371/23
+
+Emlllile CWCIIH design
+in a time emulation system
+
+1
+mark by memory locations
+invalid at a pieameimmeu ?ms
+
+£11!
+
+1
+Renews memmy writ! i'BqliBSl
+im a speci?ed melmiy Imitation
+
+cnrlsspnnding
+log memory imam"
+valid’:
+
+Copy pie-Wm! content
+at
+iieamemmy
+lncatinntn mm owing
+lngmemcryl ‘on
+and mark it valid
+Write new data spani?sd
+msmuly lnixlinn
+
+Receive requesltn iewimi
+
+Q5
+Remimi emulated memory
+
+m
+
+US 7,555,424 B2
+Page 2
+US. PATENT DOCUMENTS
+
+5,920,712 A
+
+7/1999 Kuijsten ................... .. 395/500
+
+5,923,865 A
+
+7/1999 Chilton et al.
+
+-------------- -- 364/578
+
+5,943,490 A
+
+8/1999
+
+Sample ..................... .. 395/500
+
+-Devin ....................... .. 365/201
+
+5,960,191 A
+6,035,117 A
+
+9/1999
+3/2000
+
+Sample etal. ............ .. 395/500
+Beausoleilet a1‘ _ _ 395/500‘46
+
+4,914,612 A
+
+4/1990
+
+B9999 eta1~
+
+4,937,827 A
+
+6/1990 Becketal
+
+4,958,324 A
+
+9/1990
+
+395/500
+
+5,036,473 A
+
+7/1991 Butts er a1~
+
+6,051,030 A
+
+4/2000 Beausoleil et a1.
+
+5,068,812 A
+
+11/1991
+
+6,061,511 A
+
+5/2000
+
+5,109,353 A
+
+4/1992 Sample et a1.
+
+364/580
+
+6,088,773 A
+
+7/2000 Kano et a1‘ __
+
+5,126,966 A
+5,329,471 A
+
+6/1992 Hafeman etal- 7/1994 Swobodaetal
+
+364/500
+
+6,148,416 A
+
+11/2000
+
+5,339,262 A
+
+8/1994 Rostoker et a1.
+
+364/578
+364/578
+
+6,446,249 B1
+6,622,263 B1
+
+9/2002 Wang etal. ................. .. 716/17
+9/2003 Stif?er et a1‘
+__ 714/13
+
+395/575
+371/23
+
+6,640,278 B1*
+6,694,385 B1*
+
+10/2003 Nolan et a1. ................. .. 711/6
+2/2004 Fuoco et a1. ................. .. 710/8
+
+Schaefer etal. ........... .. 364/578
+
+395/500.44
+
+Mamntz etal‘ ______ __ 395/500‘49
+
+711/161
+
+Masubuchi ................ .. 714/15
+
+5,386,550 A
+
+V1995 Yumioka eta1~ -
+
+5,425,036 A
+
+6/1995
+
+5,448,496 A
+
+9/1995 Butts et a1. ..
+
+364/489
+
+6,766,428 B2
+
+7/2004 Saulsbury et al‘
+
+5452239 A
+
+9/1995
+
+Dai er a1- ----- -
+
+364/578
+
+6,850,916 B1*
+
+2/2005
+
+5,455,929 A
+
+10/1995 Bosshart eta1~
+
+5,475,830 A
+
+12/1995
+
+Chen ----------- -
+
+395/500
+395/500
+
+7,058,849 B2
+7,440,884 B2*
+
+6/2006 Erstad ......................... .. 714/5
+10/2008 Beletsky etal. ............. .. 703/24
+
+Liu eta1~ -------- -
+
+711/154
+
+Wang ........................ .. 705/64
+
+5,530,958 A
+
+6/1996 Agarwal et a1-
+
+- 395/403
+
+2002/0170015 A1
+
+5546562 A
+
+8/1996
+
+~395/500
+
+2003/0163763 A1
+
+8/2003
+
+5,551,013 A
+5,568,380 A
+
+8/1996 Beausolell
+10/1996 Brodnax et a1.
+
+~395/500
+. 364/184
+
+2004/0148153 A1*
+
+7/2004 Beletsky etal. ............. .. 703/27
+
+5,574,388
+
+A
+
+11/1996
+
+Barbier et a1.
+
+5,588,113 A
+
+12/1996
+
+Johnson ....... ..
+
+Patel
+
+------ --
+
+....
+
+. . . . .. 326/41
+
+395/182.13
+
+11/2002 Hornung et a1.
+DeLano ....................... .. 714/5
+
+OTHER PUBLICATIONS
+
+_
+
+“
+
+5,596,742 A
+
+V1997 Agarwal et a1‘
+
+3957500
+
+NlfIhOlaS S. Bowen et a1, Tirocessor-and Memory-Based Check
+
+5,604,889 A
+i
+
+2/1997 Pickens et a1. .
+12233; gulls.“ """ "
+
+395/500
+395/500
+
+£01m 3nd Rggbgik ReCOVerY ’Feb~ 1993’ IEEE Computer/V0126’
+Mar. 23, 2006, Of?ceAction for U.S.Appl. No. 10/373,558.
+
+,
+
+,
+
+5 777 489 A
+’
+
+..
+
+arb1ereta1.
+
+............ ..
+
+7/1998 Barbier et a1. .............. .. 326/40
+
+’
+
+ssue
+
+,pp.
+
+-
+
+.
+
+395/500
+
+_
+
+5,790,832 A
+
+8/1998 Ba1b1eretal. ............ .. 395/500
+
+5,819,065 A
+
+10/1998
+
+5,822,564 A
+
+10/1998 Chilton et a1. ............ .. 395/500
+
+.
+
+Jul‘ 21’ 2006’ Of?ce Acno.“ forU's'Appl' No‘ 10673558‘
+Aug. 20, 2007, Of?ce Act10n for US. Appl. No. 10/373,558.
+
+Mann, 2008, Of?CeACtiOn fOrU‘S‘ APPLNO‘ 10673558
+
+Ch1lt0n e131. ............ .. 395/500
+
+* cited by examiner
+
+US. Patent
+
+Jun. 30, 2009
+
+Sheet 1 of6
+
+US 7,555,424 B2
+
+.QE
+P
+
+E@2Q 5E a
+
+mgFEQ E a @SNroams m1:
+
+>30 m2
+
+:QGEm 6:2 8
+
+a
+
+m3E865
+
+m|:
+
+US. Patent
+
+Jun. 30, 2009
+
+Sheet 2 of6
+
+US 7,555,424 B2
+
+F|G.
+2
+
+/1 s
+
+\
+
+215
+
+US. Patent
+
+Jun. 30, 2009
+
+Sheet 3 of6
+
+US 7,555,424 B2
+
+Emulate circuit design
+
+300
+
+in a logic emulation system
+
+;
+
+i0_5
+Mark log memory locations
+invalid at a predetermined time
+
+m
+
+Receive memory write request
+for a speci?ed memory location
+
+m
+
+l
+ls
+
+corresponding
+log memory location
+
+No
+
+valid?
+
+Q
+Copy pre-write content
+Yes
+
+of speci?ed memory
+location to corresponding
+log memory location
+and mark it valid
+
+Write new data specified
+
+memory location
+
+32—5
+
+.3_3_0
+Receive request to rewind
+
+3i
+Restore emulated memory
+
+w
+
+FIG. 3
+
+US. Patent
+
+Jun. 30, 2009
+
+Sheet 4 0f 6
+
+US 7,555,424 B2
+
+400
+
+Receive memory write
+
+2
+
+request during a
+current time segment
+
+Identify active log memory
+associated with the current
+
+time segment
+
+5119
+
+Update active log memory
+with emulated memory
+state information
+
+41_5
+
+Complete memory
+write request
+
+FIG. 4
+
+US. Patent
+
+Jun. 30, 2009
+
+Sheet 5 of6
+
+US 7,555,424 B2
+
+500
+
+2
+Receive request to rewind the
+emulation to a start time of
+
+a target time segment
+
+E
+
+identify log memories
+associated with ali
+
+intervening time segments
+
+Restore emulated memory to
+start time of each time segment in
+reverse time order starting from
+
+the current time segment and
+ending at the older time segment
+15
+
+FIG. 5
+
+US 7,555,424 B2
+1
+
+2
+
+METHOD AND APPARATUS FOR
+REWINDING EMULATED MEMORY
+CIRCUITS
+
+transition and/or Which con?uence of eventsisometimes
+referred to as a trigger). These tWo issues impose serious
+challenges to simulation and emulation tools. First, circuit
+
+FIELD
+
+designs are typically very large (e.g., in the order of million
+gates). Second, the number of signals the designer Would like
+to observe is proportionally large. Third, since the time Win
+
+The present disclosure relates generally to hardware logic
+emulation systems used for veri?cation of integrated circuit
+
+doW in Which design signals need to be observed (referred to
+herein as the “trace WindoW”) is hard to predict prior to
+simulation or emulation, the designer Who is debugging a
+design Would prefer the trace WindoW to be as large as pos
+sible.
+In order to handle these issues, circuit designers have used
+various approaches. One such approach is to run the DUV in
+a softWare simulator. With this approach, progress of simula
+
+and electronic system designs and more particularly to a
+
+method and apparatus for reWinding emulated memory cir
+cuits.
+BACKGROUND
+
+HardWare logic emulation systems are knoWn devices that
+implement a user’s design in a plurality of programmable
+integrated circuits. Such logic emulation systems are avail
+
+tion is controlled by designer in interactive operation.
+
+able from various vendors, including Cadence Design Sys
+tems, Inc., San Jose, Calif., United States of America, and
+
+tinue, and repeat the process. When simulation stops, design
+
+others. Typical emulation systems utiliZe either program
+mable logic chips or processor chips Which are programma
+
+Designers can run simulation, stop and observe signals, con
+20
+
+bly interconnected. Examples of hardWare logic emulation
+
+ers can check the state of any signal in the design. A second
+
+approach is to perform free running simulation With signal
+dump. With the “free running” approach, simulation is
+
+systems using programmable logic devices can be seen in,
+executed freely Without user intervention, and signals to be
+e.g., US. Pat. Nos. 5,109,353, 5,036,473, 5,475,830 and
+observed during simulation are dumped out during simula
+5,960,191. US. Pat. Nos. 5,109,353, 5,036,473, 5,475,830 25 tion. It is important to note that the signals to be dumped out
+and 5,960,191 are incorporated herein by reference.
+
+must be speci?ed before the simulation starts. These simula
+tion approaches, While effective, are very sloW. A third
+approach is to emulate the DUV using an emulator that alloWs
+6,035,117 and 6,051,030. US. Pat. Nos. 5,551,013, 6,035,
+1 17 and 6,051,030 are incorporated herein by reference.
+30 full visibility for a ?xed siZe of trace WindoW. In this
+
+Examples of hardWare logic emulation systems using proces
+
+sor chips can be seen in, e.g., US. Pat. Nos. 5,551,013,
+
+The design under veri?cation (“DUV”) is usually provided
+
+approach, the emulator is running freely, and enough data
+
+in the form of a netlist description of the design. The netlist
+
+from the DUV is saved for a certain period of time that alloWs
+later to reconstruct any desired signal in the DUV. Another
+
+may have been derived from many sources, including from a
+
+hardWare description language. A netlist description (or
+
+approach is to emulate the DUV With an emulator that pro
+“netlist”, as it is often referred to by those of ordinary skill in 35 vides for limited visibility. With this approach, limited infor
+the art) is a description of the circuit’s components and elec
+mation is saved during emulation. Designers might need to
+trical interconnections betWeen the components. The compo
+run emulation a feW times in order to get su?icient informa
+nents include all those circuit elements necessary for imple
+
+menting a logic circuit, such as combinational logic (e.g.,
+
+gates) and sequential logic (e.g., ?ip-?ops and latches). In 40
+
+tion for analysis.
+The design veri?cation industry has struggled for many
+
+prior art emulation systems such as those manufactured and
+
+years to provide visibility into DUVs. Prior art emulation
+systems provided some functionality in this area. Most prior
+such that it is placed in a form that can be used by the
+art emulators provided various different methods for “prob
+emulation system. In an FPGA-based emulator, the DUV is
+ing” various nodes in the DUV so that the signals at that node
+compiled into a form that alloWs the logic gates (both sequen 45
+Were observable. For example, in US. Pat. No. 5,425,036 to
+tial and combinational) to be implemented in the FPGAs. In a
+Liu et al, a method Was taught that alloWed signals to be
+processor-based emulation system, the DUV is compiled into
+
+sold by Cadence Design Systems, Inc., the netlist is compiled
+
+probed utiliZing the “readback” function present in many
+a series of statements that Will be executed by the processors
+FPGAs. In US. Pat. No. 5,777,489 to Barbier et al, the FPGA
+on the processor chips.
+One of the main uses for hardWare logic emulation systems 50 had scan chains fabricated onto the FPGA that alloWed for
+tracing all the state elements on the FPGA. Yet another
+is to debug the DUV so that the user’s design, once fabricated
+in actual silicon, contains no functional errors. Circuit design
+method is described in US. Pat. No. 5,943,490, Which pro
+ers have used emulators for many years noW to perform such
+grammed scan chains into the FPGA to alloW tracing of
+debugging because the alternative, simulation, is much
+selected subsets of state elements. In US. Pat. No. 6,446,249
+sloWer than emulation. Simulation is a softWare based 55 to Wang et al, each of the logic elements (Which implement
+approach, in Which design and testbench are compiled into
+
+machine executable model and executed in Workstation or
+PC. The testbench in an emulator is often represented as a
+
+target board, Which interacts With the DUV directly.
+
+the logic in the DUV) has a corresponding probe ?ip-?op,
+Which can be randomly accessed by a probe sequence
+memory, the contents of Which are read out in probe streams.
+
+Alternative approaches are proposed in US. Pat. No. 6,061,
+In order to debug a DUV, the designer needs to look into 60
+511 to MarantZ et al (and speci?cally, Col. 6, Lines 21-30),
+activities of design signals over time. The reason for this is
+and US. patent application Ser. No. 10/373,558 to Beletsky et
+that digital circuits are driven by one or more clocks, and
+al.
+errors can occur at various transitions of the clocks driving the
+Because memories are an important part of any DUV, there
+design, i.e., the DUV. The designer faces at least tWo issues
+When evaluating design signals over time. One issue is Which 65 is a need for a debugging method that alloWs an emulator to
+restore all the data stored in any location of the memories in
+signal to observe (i.e., Which node in the DUV to observe). A
+the DUV. There is also a need for a debugging environment
+second issue is When to observe the signals (i.e., at What clock
+
+US 7,555,424 B2
+3
+
+4
+
+that does not require interruption or sloW-doWn of the veri?
+
+lated memory to a predetermined time comprises copying the
+log memory locations marked valid to the emulated memory
+in reverse time order, starting from the log memory associated
+With the current time segment and going backWards to the log
+memory associated With the predetermined time.
+
+cation process for storing periodic snapshots.
+SUMMARY
+
+The present invention provides methods and apparatus,
+
+Implementations of the techniques can include one or more
+
+including computer program products, that implement tech
+niques for reWinding emulated memory circuits.
+
+of the folloWing features. Each log memory can have a ?rst
+Write port and a second Write port, Where the ?rst Write port is
+used to copy the pre-Write content of the speci?ed memory
+
+In one general aspect, the techniques feature emulating a
+circuit design in a logic emulation system, receiving one or
+more memory Write requests at the logic emulation system
+subsequent to a predetermined time, receiving a request to
+reWind the emulation of the circuit design at the logic emu
+lation system, and restoring the emulated memory to the
+predetermined time in response to the reWind request. The
+emulated circuit design has logic gates and at least one emu
+lated memory having a plurality of memory locations. The
+logic emulation system having at least one log memory asso
+ciated With the emulated memory. The log memory has a
+
+plurality of log memory locations and each log memory loca
+
+location to the corresponding active log memory location and
+mark the corresponding log memory location as valid. The
+second Write port is used to copy the content of each emulated
+
+memory location to the corresponding log memory location,
+if the corresponding log memory location is marked as being
+invalid, and the corresponding log memory location is subse
+quently marked as being valid. A log memory location
+marked as being valid during a current time segment is con
+sidered to be marked invalid during a subsequent time seg
+ment. Restoring the emulated memory to a predetermined
+20
+
+time comprises copying the log memory associated With the
+
+tion is marked invalid at a predetermined time. Each memory
+predetermined time to the emulated memory.
+Write request speci?es neW data to be Written to a speci?ed
+Implementations of the techniques can further include one
+memory location of the plurality of memory locations in the
+or more of the folloWing features. Receiving the request to
+emulated memory. If a log memory location corresponding to
+reWind the emulation to a target time preceding the current
+the speci?ed memory location is marked invalid, a pre Write 25
+
+content of the speci?ed memory location is copied to the
+
+corresponding log memory location. The corresponding log
+
+time segment, and restoring the emulated memory further
+includes identifying a target log memory associated With the
+target time segment, and copying a content of each target log
+
+memory location is marked as valid, prior to Writing the neW
+memory location marked valid to the emulated memory. The
+data at the speci?ed memory location in response to the
+time segments have either an equal number or an unequal
+memory Write request. The emulated memory is restored by 30
+number of cycles. Each log memory location of the plurality
+copying a content of each log memory location marked valid
+of lo g memory location can have one or more associated valid
+to the emulated memory.
+bits that are set to a predetermined value to mark the log
+Implementations of the techniques can include one or more
+
+memory location as being valid, and that are set to an alter
+
+of the following features. Emulating the circuit design can
+native predetermined value to mark the log memory location
+include emulating the circuit design during an emulation time 35 as being invalid.
+
+interval that is divided into a sequence of time segments. Each
+time segment has a segment start time and a segment end
+
+In another aspect, the techniques feature a logic emulation
+system for emulating a circuit design that includes a memory
+time, and the emulation system has a log memory associated
+circuit having a plurality of memory locations. The system
+With each time segment. Copying the pre Write content
+includes identifying an active log memory associated With 40 includes one or more log memories associated With the emu
+lated memory, and an emulation controller that receives
+each memory Write request during a current time segment of
+memory Write requests. The system emulates the circuit
+the sequence of time segments. Copying the pre Write content
+design for an emulation time interval comprising one or more
+further includes copying a pre Write content of the speci?ed
+emulation time segments, and each log memory corresponds
+memory location to the corresponding active log memory
+location, if the memory location is not already marked as 45 to an emulation time segment in the emulation time interval.
+Each memory Write request speci?es neW data to be Written to
+valid. The corresponding active log memory location is
+a speci?ed memory location of the plurality of memory loca
+marked as valid, prior to Writing the neW data at the speci?ed
+tions. A memory Write request is received during an active
+memory location in response to the memory Write request.
+time segment that has a corresponding active log memory. For
+Receiving the request to reWind the emulation includes
+receiving a request to reWind the emulation to a start time of 50 each memory Write request, the emulation controller copies a
+pre-Write content of the speci?ed memory location to a cor
+the current time segment, and restoring the emulated memory
+responding active log memory location of the active log
+includes copying a content of each active log memory loca
+memory if the active log memory location is marked invalid,
+tion marked valid to the emulated memory.
+and marks the corresponding active log memory location as
+Implementations of the techniques can include one or more
+of the folloWing features. Each log memory location can have 55 valid if the active log memory location is marked invalid.
+an associated ?rst and second valid bits, the ?rst valid bit
+
+Implementations of the invention include one or more of
+
+the folloWing features. The emulation controller copies a
+being used and the second valid bit being unused during a
+content of each log memory location marked valid to the
+current time segment during Which the log memory is active,
+emulated memory in response to receiving a request to reWind
+Wherein the ?rst valid bit is unused and the second valid bit is
+used during a subsequent time segment during Which the log 60 the emulated memory to a start time of the active emulation
+time segment.
+memory is active. During the current time segment the ?rst
+The invention can be implemented to realiZe one or more of
+valid bit is used to mark a corresponding active log memory
+location as being valid, and each of the second valid bits is
+the folloWing advantages. The logic emulation system can
+reWind the emulated memories to restore the data in the
+unused. The second valid bit is reset during a time segment
+subsequent to the current time segment in Which the log 65 emulated memories to a predetermined time in the past. The
+memory is inactive. The second valid bits can be reset at a rate
+memory requirements of the logic emulation system are pro
+of one or more bits for each clock cycle. Restoring the emu
+portional to the siZe of the emulated memories, and are not
+
+US 7,555,424 B2
+5
+
+6
+
+dependent on the amount of time that needs to be reWound or
+on the number of Write ports of the emulated memories.
+
+cussed, the emulation system includes at least one log
+memory 115 associated With the memory circuit. The log
+memory 115 has a plurality of log memory locations 205,
+Where each log memory location 205 is marked as being
+invalid at a predetermined time (step 310). In one implemen
+tation, each log memory location 205 has an associated valid
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+Reference is made to the accompanying drawings in Which
+are shoWn illustrative embodiments of aspects of the inven
+
+tag 210 that is used to mark the location as being valid or
+invalid. The emulation system 100 receives a memory Write
+request to Write neW data to a speci?ed memory location (step
+
+tion, from Which novel features and advantages Will be appar
+ent.
+
+FIG. 1 is a block diagram of an emulation system for a
+
+3 15), and in response, determines Whether the corresponding
+log memory location 205 is invalid prior to Writing the neW
+data to the speci?ed memory location (step 320). If the cor
+responding log memory location 205 is valid (“yes” branch of
+decision step 320), the neW data is Written to the speci?ed
+
+design under veri?cation (“DUV”).
+FIG. 2 illustrates one embodiment of the log memory.
+FIG. 3 illustrates a method for capturing and restoring
+emulated memory contents using one log memory.
+FIG. 4 illustrates a method for capturing emulated memory
+
+memory location (step 330). If the corresponding log memory
+
+contents for multiple time segments using multiple log
+
+location is invalid (“no” branch of decision step 320), a pre
+Write content of the speci?ed memory location is copied from
+the emulated memory to the log memory location 205 and the
+
+memories.
+FIG. 5 illustrates a method for restoring emulated memory
+
+contents using multiple log memories.
+
+log memory location is marked valid (step 325) prior to
+FIG. 6 is a timeline illustrating capturing and restoring 20 Writing the neW data to the speci?ed memory location, and
+emulated memory contents using tWo log memories.
+subsequently, the neW data is Written to the speci?ed memory
+location (step 330). Control is returned to step 315 for each
+DETAILED DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 is a block diagram of a logic emulation system 100 25
+for a design under veri?cation (“DUV”) 105. The DUV cor
+
+additional memory Write request that is received at the emu
+lation system 100. After the emulation system 100 receives a
+request to restore the emulated memory (step 335), the emu
+lated memory contents are restored to the predetermined time
+
+responds to a user’s design that is being emulated using the
+
+(step 340) by copying content of each log memory location
+
+emulation system. The DUV includes an emulated memory
+marked as being valid to the corresponding emulated memory
+110 that corresponds to a memory circuit in the user’ s design.
+location.
+The emulation system includes one or more log memories 30
+FIG. 4 illustrates a method 400 for capturing emulated
+115 that are associated With the emulated memory. The emu
+memory contents for multiple time segments using multiple
+lation system also includes an emulation controller 120 that
+log memories. The emulation time interval is divided into
+controls the operation of the emulated memory and log
+time segments, Where each time segment has a segment start
+memories to implement the operations performed by the
+time and a segment end time. Each time segment also has an
+
+emulation system.
+35 associated log memory 115 that is active during the time
+The emulation system implements tWo types of operations
+segment and stores information regarding the state of the
+With regard to the emulated memoryia capture operation,
+emulated memory during the time segment. All the memory
+and a restore operation. The capture operation is used to
+locations of the log memory that is active in a time segment
+capture emulated memory state at predetermined times dur
+are marked as being invalid at or before the beginning of the
+ing an emulation interval. The restore operation is used to 40 time segment. The emulation system 100 receives a memory
+restore the emulated memory contents to a predetermined
+
+Write request during a current time segment (step 405), and
+
+time during the emulation interval.
+
+identi?es an active log memory 115 associated With the cur
+
+FIG. 2 illustrates one embodiment of the log memory 115.
+
+rent time segment (step 410). The memory Write request
+
+The log memory 115 has a plurality of memory locations 205,
+speci?es neW data to be Written to a speci?ed location of the
+Where each log memory location 205 corresponds to a loca 45 emulated memory. The emulation system updates the active
+tion in the associated emulated memory 110. The log memory
+log memory 115 With emulated memory state information
+locations 205 are freely selectable using a log memory
+before Writing the neW data (step 415). In order to update the
+
+active log memory 115, the emulation system 100 determines
+Whether the log memory location 205 corresponding to the
+associated valid tag 210, that indicates Whether the log 50 speci?ed location is marked as being valid. If the correspond
+memory location 205 has valid data. In a typical implemen
+ing log memory location 205 is marked as being invalid, the
+tation, the valid tag 210 is implemented as either a one bit or
+emulation system copies the emulated memory contents for
+tWo bit value, although in alternative implementations, the
+the speci?ed location to the corresponding location in the
+valid tag 210 is implemented using a larger number of bits. A
+active log memory 115, and marks the corresponding log
+log memory location 205 is used to restore the contents of the 55 memory location 205 as being valid. If the corresponding log
+emulated memory 110 if the associated valid tag 210 indi
+memory location 205 is marked as being valid, the active log
+cates that the log memory location 205 has valid data. Log
+memory contents are not modi?ed. After the active log
+address 215. Each log memory location 205 can store one or
+
+more bits. In addition, each log memory location 205 has an
+
+memory locations 205 that are indicated as having invalid
+memory 205 has been updated, the neW data is Written to the
+data by their associated valid tag are not used to restore the
+speci?ed location in accordance With the memory Write
+emulated memory contents.
+60 request (step 420).
+FIG. 5 illustrates a method 500 for restoring emulated
+FIG. 3 illustrates a method 300 for capturing and restoring
+
+memory contents using multiple log memories. The emula
+
+a snapshot of the emulated memory contents using one log
+memory. The emulation system 100 emulates a user’s circuit
+
+design that includes logic gates and a memory circuit having
+a plurality of memory locations (step 305). The DUV emu
+lates the user’s circuit design and the emulated memory emu
+lates the memory circuit of the user’s circuit design. As dis
+
+65
+
+tion system 100 receives a request to reWind the emulated
+memory to a start time of a target time segment (step 505). A
+“reWind” is a request to reset the emulator such that state
+devices and memory locations have their states restored to
+values contained therein at a particular point in time. The
+
+US 7,555,424 B2
+7
+
+8
+
+rewind request is received at a current time Within a current
+
+emulated memory state information as described in step 415.
+
+time segment. In response to the request, the emulation sys
+tem 100 identi?es log memories associated With the current
+
+the contents of the emulated memory to the log memory, in a
+
+time segment, the target time segment, and all intervening
+
+predetermined (e.g. sequential) order. An emulated memory
+
+time segments betWeen the target time segment and the cur
+
+location is copied to a corresponding log memory location
+only if the log memory location is marked as being invalid
+(using the valid tag), and the valid tag for each log memory
+location is set to valid after the corresponding emulated
+memory location has been copied. If the time segment is long
+enough (number of clock cycles in the time segment is not less
+than the number of addressable log memory locations), then
+at the end of the time segment during Which the log memory
+is active, each log memory location contains valid data and
+the valid tag for each log memory location has been set to
+indicate that the log memory location is valid. In this imple
+mentation, the time segments are chosen such that they are
+longer than the depth of the deepest memory that needs to be
+
+rent time segment (step 510). The emulated memory is
+restored to the start time of the target time segment in reverse
+
+order, starting from the current time segment and ending at
+the target time segment (step 515). The emulated memory is
+?rst restored to the start time of the current time segment by
+copying all memory locations marked as being valid in the log
+memory associated With the current time segment to the emu
+
+late memory. Similarly, the log memory locations 205 marked
+as being valid for each intervening time segment are copied to
+the emulated memory, such that the emulated memory is
+restored to the start time of each intervening time segment in
+reverse order. Finally, the emulated memory is restored to the
+start time of the target time segment using the log memory
+associated With the target time segment.
+
+The second Write port of the log memory is used to copy all
+
+reWound, and the only case Where not all the memory contents
+
+A typical implementation of the emulation system 100 has 20 are copied to the log memory is When the emulator is stopped
+before the scheduled end of the segment. During a sub sequent
+a ?nite number of log memories 115 associated With the
+emulated memory, and the number of time segments that can
+time segment When the log memory is active again, the mean
+be restored is limited to the number of log memories 115
+
+ing of the valid tag is inverted, such that if a value of “1”
+
+associated With the emulated memory. FIG. 6 is a timeline
+indicated valid and a value of “0” indicated invalid during the
+illustrating the capture and restore of emulated memory con 25 previous time segment When the log memory Was active, a
+tents using tWo log memories LM1 and LM2. The timeline
+value of“ l ” indicates the log memory log memory location is
+illustrates four time segments. Segment 1 starts at time T1 and
+invalid and a value of “0” indicates the log memory location
+ends at or just before time T2, Segment 2 starts at time T2 and
+is valid during the current time segment.
+ends at or just before time T3, Segment 3 starts at time T3 and
+In a typical implementation of the emulation system 100,
+ends at or just before time T4, and Segment 4 starts at time T4 30
+each
+time segment (e.g., Segment 1 . . . Segment n) includes
+and ends at or just before time T5. Log memory LM1 is active
+
+during Segment 1 and Segment 3, and log memory LM2 is
+
+an equal number of emulation cycles. HoWever in other
+
+active during Segment 2 and Segment 4. A request to restore
+the emulated memory to time T3 is received during Segment
+
+implementations, the time segments can have different num
+
+subsequently restoring the emulated memory to time T3
+
+based on user input. If the DUV includes more than one
+
+ber of emulation cycles execute during each segment. The
+4. In response, the emulated memory is restored to time T3 by 35 number of emulation cycles in each time segment is deter
+mined by the emulation controller either automatically or
+?rst restoring it to time T4 using log memory LM2, and
+
+emulated memory, the emulation system includes log memo
+ries associated With each emulated memory of the DUV that
+implemented as a one bit tag for each addressable log memory 40 is to be captured and restored. In one implementation, the
+number of log memories associated With each DUV is differ
+location, Where all the valid tags for the log memory are reset
+ent for each DUV. The emulation system either uses the same
+before the log memory becomes active for an associated time
+time segments for capturing and restoring all the emulated
+segment. In an alternative embodiment, the log memory has
+memories in the DUV or it uses time segments having a
+only one Write port and each log memory location has tWo
+associated valid bits that represent the valid tag. A ?rst valid 45 different number of emulation cycles for each emulated
+memory. For example, one of the emulation memories can be
+bit is used as the valid tag during a particular time segment in
+captured and restored using time segments having feWer or
+Which the log memory is active. A second valid bit is reset to
+more
+emulation cycles than the time segments used for the
+invalid during a time segment in Which the log memory is
+other
+emulation
+memories in the DUV. The log memories 1 15
+inactive. The tWo valid bits sWitch roles at each time segment
+used to capture the state of the emulation memories are either
+50
+during Which the log memory is active, such that the valid bit
+physically separate memories or they are memory buffers that
+that Was unused during a previous time segment is used as the
+
+using log memory LM1.
+
+In one implementation of the log memory, the valid tag is
+
+valid bit during a current time segment, and the bit that Was
+
+are allocated from a common pool of memory that is available
+
+at the emulation system 100. The log memories 115 are either
+
+used during the previous time segment is unused and reset to
+part of the emulation system or they are implemented using
+invalid during time segments after the current time segment
+When the log memory is inactive. The unused valid bits are 55 memory circuits, such as DRAM, or SRAM memory circuits,
+that are controlled by the emulation system 100.
+reset at a rate of one or more unused bit for each clock cycle
+of the time segment. In this embodiment, in order to restore
+the emulated memory to a target time segment, the contents of
+
+the log memories associated With intervening time segments
+
+Also note that the methods described herein can also be
+
+used in other systems for simulating designs such as simula
+tion acceleration engines that use specialiZed hardWare, or
+
+betWeen the current time segment and the target time segment 60 softWare simulators. Some modi?cations may be necessary,
+hoWever. For example, When restoring the contents of the
+are copied to the emulated memory in reverse time order,
+memories in a softWare simulator, the memory restore
+starting from the current time segment and going backWards
+method can be done by a separate program that is not part of
+until the target time segment is reached.
+the simulator.
+In another implementation of the log memory, the log
+Thus, the various embodiments disclosed herein can be
+memory has tWo Write ports, and the valid tag is implemented 65
+as a single valid bit associated each addressable log memory
+used for either simulating or emulating a digital design. In
+location. The ?rst Write port of the log memory is used to store
+addition, the various embodiments disclosed herein are useful
+
+US 7,555,424 B2
+10
+When emulating a design using test vectors or When the emu
+
+as invalid prior to the segment start time of the time segment,
+
+lator is operating With a target system (i.e., during in circuit
+
+Wherein copying the pre-Write content further comprises:
+
+emulation).
+
+identifying an active log memory associated With each
+memory Write request, the memory Write request being
+received during a current time segment of the sequence
+
+The various embodiments disclosed herein may take the
+form of a computer program comprising a series of instruc
+tions. These instructions may be supplied on computer usable
+
+of time segments, the active log memory being the log
+
+media. Common forms of computer-usable media include,
+
+memory associated With the current time segment; and
+if an active log memory location corresponding to the
+
+for example: a ?oppy disk, ?exible disk, hard disk, magnetic
+tape, any other magnetic medium, CD-ROM, any other opti
+cal medium, punchcards, papertape, any other physical
+medium With patterns of holes, RAM, ROM, PROM (i.e.,
+programmable read only memory), EPROM (i.e., erasable
+
+speci?ed memory location is marked invalid, copying a
+pre-Write content of the speci?ed memory location to the
+
+corresponding active log memory location and marking
+the corresponding active log memory location as valid,
+prior to Writing the neW data at the speci?ed memory
+
+programmable read only memory), including FLASH
+EPROM, any other memory chip or cartridge, carrier Waves,
+or any other medium.
+
+15
+
+location in response to the memory Write request.
+3. The method of claim 2, Wherein each log memory loca
+
+Thus, various embodiments of the present invention have
+tion has an associated ?rst valid bit and a second valid bit, the
+been described With particular reference to speci?c embodi
+?rst valid bit being used during a current time segment asso
+ments. It Will, hoWever, be evident that various modi?cations
+ciated With the log memory, the second valid bit being unused
+and changes may be made thereto Without departing from the
+during the current time segment, Wherein copying the pre
+broader spirit and scope of the invention. For example, the 20 Write content further comprises:
+reader is to understand that the speci?c ordering and combi
+marking the corresponding active log memory location as
+nation of process actions shoWn in the process How diagrams
+valid by setting the ?rst valid bit to indicate a valid value;
+described herein is merely illustrative, and the invention can
+and
+be performed using different or additional process actions, or
+resetting each second valid bit to indicate an invalid value
+a different combination or ordering of process actions. The 25
+during a time segment subsequent to the current time
+speci?cation and draWings are, accordingly, to be regarded in
+segment, in Which the log memory is inactive;
+an illustrative rather than restrictive sense, and the invention
+Wherein during a subsequent time segment When the log
+is not to be restricted or limited except in accordance With the
+
+memory is active the second valid bit is used and the ?rst
+
+folloWing claims and their legal equivalents.
+
+valid bit is unused, and Wherein restoring the emulated
+
+What is claimed is:
+
+30
+memory to a predetermined time comprises copying a
+1. A method comprising:
+content of each log memory location marked valid to the
+emulating a circuit design in a logic emulation system, the
+emulated memory in reverse time order, starting from
+emulated circuit design comprising logic gates and an
+the log memory associated With the current time seg
+emulated memory having a plurality of memory loca
+ment and ending at a log memory associated With the
+tions, the logic emulation system having at least one log 35
+predetermined time.
+memory associated With the emulated memory, the log
+4. The method of claim 2, Wherein the log memory has a
+memory having a plurality of log memory locations,
+?rst Write port and a second Write port, Wherein copying the
+each of the plurality of log memory locations corre
+pre-Write content further comprises:
+sponding to a location of the associated emulated
+copying the pre-Write content of the speci?ed memory
+memory and being marked invalid at a predetermined 40
+location to the corresponding active log memory loca
+
+time;
+
+tion and marking the corresponding active log memory
+
+receiving one or more memory Write requests at the logic
+
+emulation system sub sequent to the predetermined time,
+each memory Write request of the one or more memory
+Write requests specifying neW data to be Written to a 45
+
+speci?ed memory location of the plurality of memory
+locations in the emulated memory;
+
+if a log memory location corresponding to the speci?ed
+memory location is marked invalid, copying a pre-Write
+content of the speci?ed memory location to the corre
+
+50
+
+sponding log memory location and marking the corre
+sponding log memory location as valid, prior to Writing
+the neW data at the speci?ed memory location of the
+emulated memory in response to the memory Write
+
+request;
+receiving a request to reWind the emulation of the circuit
+
+55
+
+location as valid using the ?rst Write port; and
+copying the content of each emulated memory location to
+
+the corresponding log memory locationusing the second
+Write port, if the corresponding log memory location is
+marked as being invalid, the corresponding log memory
+location being subsequently marked as being valid;
+Wherein a log memory location marked as being valid
+during a current time segment is considered as being
+
+marked invalid during a subsequent time segment When
+the log memory is active, and Wherein restoring the
+emulated memory to the predetermined time comprises
+identifying a log memory associated With the predeter
+mined time and copying the contents of the identi?ed log
+memory to the emulated memory.
+
+5. The method of claim 2, Wherein the time segments have
+an equal number of cycles.
+6. The method of claim 2, Wherein the time segments do not
+in response to the reWind request.
+2. The method of claim 1, Wherein emulating the circuit 60 have an equal number of cycles.
+7. The method of claim 1, Wherein receiving the request to
+design comprises emulating the circuit design during an emu
+reWind the emulation comprises receiving the request to
+lation time interval, the emulation time interval being divided
+reWind the emulation to a start time of a target time segment
+into a sequence of time segments, each time segment of the
+preceding the current time segment, Wherein restoring the
+sequence of time segments having a segment start time and a
+segment end time, the emulation system having a log memory 65 emulated memory further comprises:
+identifying a current log memory associated With the cur
+associated With each time segment, all memory locations of
+the log memory associated With a time segment being marked
+rent time segment;
+
+design at the logic emulation system; and
+restoring the emulated memory to the predetermined time
+
+US 7,555,424 B2
+11
+
+12
+
+copying a content of each current log memory location
+marked valid to the emulated memory;
+
+receive one or more memory Write requests at the logic
+
+identifying a log memory associated With each intervening
+time segment betWeen the current time segment and the
+target time segment;
+
+each memory Write request of the one or more memory
+Write requests specifying neW data to be Written to a
+
+copying a content of each log memory location marked
+valid to the emulated memory for each identi?ed log
+
+locations in the emulated memory;
+
+emulation system sub sequent to the predetermined time,
+speci?ed memory location of the plurality of memory
+if a log memory location corresponding to the speci?ed
+memory location is marked invalid, copy a pre-Write
+
+memory, the copying being performed in reverse time
+order of the identi?ed log memories;
+identifying a target log memory associated With the target
+time segment; and
+copying a content of each target log memory location
+
+content of the speci?ed memory location to the corre
+
+sponding log memory location and marking the corre
+sponding log memory location as valid, prior to Writing
+the neW data at the speci?ed memory location of the
+emulated memory in response to the memory Write
+
+marked valid to the emulated memory.
+
+8. The method of claim 1, Wherein each log memory loca
+
+request;
+
+tion of the plurality of log memory locations has one or more
+receive a request to reWind the emulation of the circuit
+associated valid bits, the associated valid bits being set to a
+design at the logic emulation system; and
+predetermined value to mark the log memory location as
+restore the emulated memory to the predetermined time in
+valid, and the associated valid bits being set to an alternative
+response to the reWind request.
+predetermined value to mark the log memory location as
+11. The computer program product of claim 10, Wherein
+invalid.
+20 the instructions for emulating the circuit design comprise
+
+9. A logic emulation system for emulating a circuit design
+comprising a memory circuit, the logic emulation system
+
+instructions operable to emulate the circuit design during an
+emulation time interval, the emulation time interval being
+
+comprising:
+
+divided into a sequence of time segments, each time segment
+an emulated memory corresponding to the memory circuit,
+of the sequence of time segments having a segment start time
+the emulated memory having a plurality of memory 25 and a segment end time, the emulation system having a log
+locations, each of the plurality of memory locations of
+memory associated With each time segment, Wherein the
+the emulated memory corresponding to a location of the
+instructions for copying the pre-Write content further com
+emulated memory;
+prise instructions operable to cause the data processing equip
+one or more log memories associated With the emulated
+ment to:
+memory, each log memory of the one or more log memo 30
+identify an active log memory associated With each
+ries corresponding to an emulation time segment of one
+
+memory Write request, the memory Write request being
+
+or more emulation time segments, the logic emulation
+system emulating the circuit design for an emulation
+
+received during a current time segment of the sequence
+
+of time segments, the active log memory being the log
+
+time interval comprising the one or more emulation time
+
+memory associated With the current time segment; and
+if an active log memory location corresponding to the
+speci?ed memory location is marked invalid, copy a
+pre-Write content of the speci?ed memory location to the
+
+35
+segments; and
+an emulation controller, the emulation controller receiving
+
+one or more memory Write requests, each memory Write
+
+request of the one or more memory Write requests speci
+fying neW data to be Written to a speci?ed memory
+
+corresponding active log memory location and marking
+the corresponding active log memory location as valid,
+prior to Writing the neW data at the speci?ed memory
+
+location of the plurality of memory locations, the emu 40
+lation controller copying a pre-Write content of the
+location in response to the memory Write request.
+speci?ed memory location to a corresponding active log
+12.
+The method of claim 11, Wherein each log memory
+memory location if the active log memory location is
+location
+has an associated ?rst valid bit and a second valid bit,
+marked invalid, the emulation controller further mark
+ing the corresponding active log memory location as 45 the ?rst valid bit being used during a current time segment
+associated With the log memory, the second valid bit being
+valid if the active log memory location is marked invalid;
+unused during the current time segment, Wherein the instruc
+Wherein the memory Write request is received during an
+
+tions for copying the pre-Write content further comprise
+instructions operable to cause the data processing equipment
+
+active emulation time segment of the one or more emu
+
+lation time segments, the active emulation time segment
+
+having a corresponding active log memory of the one or 50 to:
+
+more log memories, the active log memory location
+being one of a plurality of log memory locations in the
+active log memory.
+10. A computer program product tangibly embodied in a
+
+mark the corresponding active log memory location as
+valid by setting the ?rst valid bit to indicate a valid value;
+and
+
+computer readable medium, the computer program product 55
+
+during a time segment subsequent to the current time
+
+comprising instructions operable to cause a data processing
+
+segment, in Which the log memory is inactive;
+Wherein during a subsequent time segment When the log
+
+reset each second valid bit to indicate an invalid value
+
+equipment to:
+emulate a circuit design in a logic emulation system, the
+
+memory is active the second valid bit is used and the ?rst
+
+emulated circuit design comprising logic gates and an
+
+valid bit is unused, and Wherein restoring the emulated
+
+emulated memory having a plurality of memory loca
+
+60
+
+tions, the logic emulation system having at least one log
+memory associated With the emulated memory, the log
+memory having a plurality of log memory locations,
+each of the plurality of log memory locations corre
+sponding to a location of the associated emulated 65
+memory and being marked invalid at an predetermined
+
+time;
+
+memory to a predetermined time comprises copying a
+content of each log memory location marked valid to the
+emulated memory in reverse time order, starting from
+the log memory associated With the current time seg
+ment and ending at a log memory associated With the
+
+predetermined time.
+13. The method of claim 11, Wherein the log memory has a
+?rst Write port and a second Write port, Wherein the instruc
+
+US 7,555,424 B2
+13
+
+14
+
+tions for copying the pre-Write content further comprise
+instructions operable to cause the data processing equipment
+
+emulation to a start time of a target time segment preceding
+the current time segment, and Wherein the instructions for
+
+to:
+
+restoring the emulated memory further comprise instructions
+operable to cause the data processing equipment to:
+
+copy the pre-Write content of the speci?ed memory loca
+tion to the corresponding active log memory location
+
+and marking the corresponding active log memory loca
+tion as valid using the ?rst Write port; and
+copy the content of each emulated memory location to the
+
+corresponding log memory location using the second
+Write port, if the corresponding log memory location is
+marked as being invalid, the corresponding log memory
+location being subsequently marked as being valid;
+Wherein a log memory location marked as being valid
+during a current time segment is considered as being
+marked invalid during a sub sequent time segment When
+
+the log memory is active, and Wherein restoring the
+emulated memory to the predetermined time comprises
+identifying a log memory associated With the predeter
+mined time and copying the contents of the identi?ed log
+memory to the emulated memory.
+
+14. The method of claim 11, Wherein the instructions for
+
+receiving the request to reWind the emulation comprise
+instructions operable to receive the request to reWind the
+
+5
+
+identify a current log memory associated With the current
+
+time segment;
+copy a content of each current log memory location marked
+valid to the emulated memory;
+
+identify a log memory associated With each intervening
+time segment betWeen the current time segment and the
+target time segment;
+copy a content of each log memory location marked valid
+to the emulated memory for each identi?ed log memory,
+
+the copying being performed in reverse time order of the
+
+identi?ed log memories;
+identify a target log memory associated With the target time
+segment; and
+copy a content of each target log memory location marked
+valid to the emulated memory.
+20
+15. The method of claim 11, Wherein the time segments
+have an equal number of cycles or an unequal number of
+
+cycles.
+
+

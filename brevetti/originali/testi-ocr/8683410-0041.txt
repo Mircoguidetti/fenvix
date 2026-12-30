@@ -1,0 +1,167 @@
+US 8,683,410 B2
+
+23
+
+However, the timing violation illustrated in part (a) of FIG.
+29 can be addressed through time extending the operation of
+the circuit 2640 into the fourth sub-cycle, as shown in part (c)
+of this figure. This time extension is achieved by moving the
+circuit 2645 behind the circuit 2640. This move creates a path
+that meets the constraints mentioned above. Specifically, it
+results in:
+
+1. acombined signal path delay of 2000 ps from the input
+
+of the circuit 2635 to the input of the user register 2670
+(.e., a duration of 2000 ps for the circuits operating in
+the third and fourth sub-cycles), which does not exceed
+the 2000 ps allotted for the third and fourth sub-cycles;
+
+2. asignal path delay of 400 ps from the input of the circuit
+
+2635 to the input of the latch 2645 (i.e., a duration of 400
+ps for the operations of the circuits in the third sub-cycle
+before the latch 2645);
+
+. asignal path delay of 900 ps from the input of the circuit
+2650 (which is the first circuit after the last time extend-
+ing circuit 2640) to the input of the user register 2670.
+
+Tn the description above, the latch (e.g., latch 2645) that
+facilitates the time extension can be viewed as one of the time
+extending circuits. Whether the latch is one of the time
+extending circuits is an issue of nomenclature in the cases
+where the latch is moved from a sub-cycle boundary to a
+position behind the maintained circuits that are time
+extended. This is because in this situation the latch (e.g., latch
+2645) would have operated in the third and fourth sub-cycles
+even had it not been moved from the boundary of these two
+sub-cycles.
+
+Although time extension was described above by reference
+to numerous details, one of ordinary skill will realize that
+other embodiments might perform time extensions ditffer-
+ently. For instance, as mentioned above, some embodiments
+perform the optimization process 2000 as part of a routing
+operation that defines interconnect circuits (1.e., a routing
+circuit) for connecting the various circuits of a path that was
+placed previously to the routing operation or is being concur-
+rently placed with the routing operation. In such embodi-
+ments, the process can facilitate time extensions by moving a
+latch froma sub-cycle boundary to the back of the maintained
+circuit(s).
+
+Alternatively, if one of the circuits behind the maintained
+circuit(s) is an interconnect circuit, the process can also use
+this interconnect circuit as the latch that facilitates the time
+extension when this circuit is an interconnect/storage circuit.
+When this interconnect circuit is not an interconnect/storage
+circuit, the process can also replace this interconnect circuit
+with an interconnect/storage circuit that serves as a latch that
+facilitates the time extension. In these embodiments, whether
+the optimization process supports the time extension by mov-
+ing a latch from a sub-cycle boundary or utilizing an inter-
+connect/storage circuit before maintained circuit(s) depends
+on one or more factors, such as (1) the proximity of the
+interconnect/storage circuit from the maintained circuit(s),
+(2) the delay due to an extra latch that might be avoided by
+reusing an available interconnect/storage circuit, etc.
+
+w
+
+VI. RECONFIGURABLE ARCHITECTURES
+
+FIGS. 30-35 illustrate an example of a configurable tile
+arrangement architecture that is used in some embodiments
+of the invention. As shown in FIG. 30, this architecture is
+formed by numerous configurable tiles 3005 that are arranged
+in an array with multiple rows and columns. In FIGS. 30-35,
+each configurable tile includes a sub-cycle reconfigurable
+three-input look up table (LUT) 3010, three sub-cycle recon-
+figurable input-select multiplexers 3015, 3020, and 3025, and
+
+BR
+on
+
+Ne
+ca
+
+&
+oS
+
+fon
+3
+
+24
+
+two sub-cycle reconfigurable routing multiplexers 3030 and
+3035. Other configurable tiles can include other types of
+circuits, such as memory arrays instead of logic circuits.
+
+In FIGS. 30-35, an input-select multiplexer is an intercon-
+nect circuit associated with the LUT 3010 that is in the same
+tile as the input select multiplexer. One such input selec
+multiplexer receives several input signals for its associated
+LUT and passes one of these input signals to its associated
+LUT.
+
+In FIGS. 30-35, a routing multiplexer is an interconnec
+circuit that at a macro level connects other logic and/or inter-
+connect circuits. In other words, unlike an input select mul-
+tiplexer in these figures that only provides its output to a
+single logic circuit (i.e., that only has a fan out of one), a
+routing multiplexer in some embodiments either provides its
+output to several logic and/or interconnect circuits (i.e., has a
+fan out greater than one), or provides its output to other
+interconnect circuits.
+
+FIGS. 31-35 illustrate the connection scheme used to con-
+nect the multiplexers of one tile with the LUT’s and multi-
+plexers of other tiles. This connection scheme is further
+described in U.S. patent application entitled “Configurable IC
+with Routing Circuits with Offset Connections”, filed con-
+currently with this application with Ser. No. 11/082,193. This
+application is incorporated herein by reference.
+
+In the architecture illustrated in FIGS. 30-35, each tile
+includes one three-input LUT, three input-select multiplex-
+ers, and two routing multiplexers. Other embodiments, how-
+ever, might have a different number of LUT’s in each tile, a
+different number of inputs for each LUT, a different number
+of input-select multiplexers, and/or a different number of
+routing multiplexers. For instance, some embodiments might
+employ an architecture that has in each tile: one three-input
+LUT, three input-select multiplexers, and eight routing mul-
+tiplexers. Several such architectures are further described in
+the above-incorporated patent application.
+
+In some embodiments, the examples illustrated in FIGS.
+30-35 represent the actual physical architecture of a config-
+urable IC. However, in other embodiments, the examples
+illustrated in FIGS. 30-35 topologically illustrate the archi-
+tecture of a configurable IC (i.e., they show connections
+between circuits in the configurable IC, without specifying
+(1) a particular geometric layout for the wire segments that
+establish the connection, or even (2) a particular position of
+the circuits). In some embodiments, the position and orienta-
+tion of the circuits in the actual physical architecture of a
+configurable IC is different than the position and orientation
+of the circuits in the topological architecture of the config-
+urable IC. Accordingly, in these embodiments, the IC’s physi-
+cal architecture appears quite different than its topological
+architecture. For example, FIG. 36 provides one possible
+physical architecture of the configurable IC 3000 illustrated
+in FIG. 30. This and other architectures are further described
+in the above-incorporated patent application.
+
+VII. COMPUTER SYSTEM
+
+FIG. 37 presents a computer system with which one
+embodiment of the invention is implemented. Computer sys-
+tem 3700 includes a bus 3705, a processor 3710, a system
+memory 3715, a read-only memory 3720, a permanent stor-
+age device 3725, input devices 3730, and output devices
+3735. The bus 3705 collectively represents all system, periph-
+eral, and chipset buses that communicatively connect the
+numerous internal devices of the computer system 3700. For
+instance, the bus 3705 communicatively connects the proces-

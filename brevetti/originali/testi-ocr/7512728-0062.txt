@@ -1,0 +1,29 @@
+U.S. Patent Mar. 31, 2009 Sheet 61 of 102 US 7,512,728 B2
+
+MEMFSM - Memory
+DATAXSF Finite State Machine in
+CTRL_FPGA unit
+
+‘Wait one cycle for Wait one cycle for
+FPGaddr and ttikQEM_FPGaddr and
+‘athe eto pres oo Sono
+on
+
+contro!
+
+FD{31:0}. signetacnynrg3.32j7orwol
+
+1306 Generate latch signal Generate latch signal
+Mem_Addfto ctri_Latch to fetch Mem_Addio ctri_Latch to fetch
+
+from FD[31:0]. inputs from Eoye3:3), MP Uts
+Extract MEM_WR_L for further Extract MEM_WR_H for further
+
+con ontre
+
+Generate the select signal Generate the select signal
+Addr —etrl_fiytux to sand Addr —_ctr_fivtux to send
+
+/ address ambmory to / address aTairunytrois to
+controls L_SRAM. H_SRAM.
+

@@ -1,0 +1,158 @@
+US 8,456,190 B2
+
+55
+
+shifted internally within storage element 4310, and the data
+stored two sub-cycles earlier is presented at the output of the
+storage element to IP,.
+
+FIG. 44 further shows timing signals 4420 that illustrate
+the operation of storage element 3700 (i.e. element P2) using
+the second example configuration on data shown in FIG. 37
+(ie. configuration data is a 1 followed by all Os). During
+sub-cycle 1, the enable signal is high (i.e. the flip flops 3730
+are both enabled), and storage element 4310 stores the data
+presented to it at OPy. During sub-cycles 2-8, the enable
+signal is low (i.e. the flip flops 3730 are not enabled) and the
+storage element 4310 does not store new data or internally
+pass data.
+
+During sub-cycle 9, the enable bit is high, and storage
+element 4310 again stores the data presented to it at OP,,
+while also internally shifting the data stored during sub-cycle
+1. During sub-cycles 10-16, the enable signal is low (i.e. the
+flip flops 3730 are not enabled) and the storage element 4310
+does not store new data or internally pass data.
+
+During sub-cycle 17, the enable bit is high, and storage
+element 4310 again stores the data presented to it at OP,,
+while also internally shifting the data stored during sub-cycle
+9, and presenting the data stored during sub-cycle 1 at its
+output to IP,. The stored data from sub-cycle 1 is held at the
+output until sub-cycle 24. The steps of sub-cycle 17 are then
+repeated every eighth subsequent sub-cycle, while no data is
+stored or internally transferred during the intervening seven
+sub-cycles. Thus, new data is stored, the data stored during
+the previous enabled sub-cycle (i.e. eight sub-cycles earlier)
+is shifted internally within storage element 4310, and the data
+stored sixteen sub-cycles earlier is presented for eight sub-
+cycles at the output of the storage element to IP).
+
+FIG. 44 further shows timing signals 4430 that illustrate
+the operation of storage element 3700 (i.e. element P2) using
+the third example configuration data shown in FIG. 37 (ie.
+configuration data is a 1 followed by three 0s followed by a1
+followed by three 0s). During sub-cycle 1, the enable signal is
+high (i.e. the flip flops 3730 are both enabled), and storage
+element 4310 stores the data presented to it at OP,. During
+sub-cycles 2-4, the enable signal is low (i.e. the flip flops 3730
+are not enabled) and the storage element 4310 does not store
+new data or internally pass data.
+
+During sub-cycle 5, the enable bit is high, and storage
+element 4310 again stores the data presented to it at OP,,
+while also internally shifting the data stored during sub-cycle
+1. During sub-cycles 6-8, the enable signal is low (i.e. the flip
+flops 3730 are not enabled) and the storage element 4310 does
+not store new data or internally pass data.
+
+During sub-cycle 9, the enable bit is high, and storage
+element 4310 again stores the data presented to it at OP,,
+while also internally shifting the data stored during sub-cycle
+5, and presenting the data stored during sub-cycle 1 at its
+output to IP,. The stored data from sub-cycle 1 is held at the
+output until sub-cycle 12. The steps of sub-cycle 9 are then
+repeated every fourth subsequent sub-cycle, while no data is
+stored or internally transferred during the intervening 3 sub-
+cycles. Thus, new data is stored, the data stored during the
+previous enabled sub-cycle (ie. four sub-cycles earlier) is
+shifted internally within storage element 4310, and the data
+stored eight sub-cycles earlier is presented for four sub-cycles
+at the output of the storage element to IP,.
+
+FIG. 44 further shows timing signals 4440 that illustrate
+the operation of storage element 3700 (i.e. element P2) using
+another example set of configuration data. As shown, when
+the enable signal is active (i.e. high), storage element 3700
+stores the data at its input, internally passes data (if available)
+and presents the data at its output. When the enable signal is
+
+56
+
+inactive (i.e. low), storage element 3700 does not store the
+data at its input, does not internally pass data, and hold the
+value that was presented at its output during the previous
+sub-cycle.
+
+One of ordinary skill in the art will recognize that the
+examples given above are for illustrative purposes only. Other
+embodiments may include more or fewer flip flops than the
+two flip-flop circuit described in relation to FIGS. 37 and 44.
+Other embodiments may also use more or fewer configuration
+bits, or be implemented in a 4-loopered scheme, etc.
+
+D. Alternate Placement of Storage Elements
+
+FIG. 45 illustrates alternative placement of some embodi-
+ments of the storage elements described above. For instance,
+in some embodiments, clocked storage element 4510 may be
+placed within the routing fabric 4520 of the IC, or alterna-
+tively, within a configurable circuit or tile 4530 of the IC.
+Likewise, in some embodiments, unclocked storage element
+4540 may be placed within the routing fabric 4520 of the IC,
+or alternatively, within a configurable circuit or tile 4550 of
+the IC. In some embodiments, unclocked storage element
+4560 may be placed within the routing fabric 4520 of the IC,
+or alternatively, within a configurable circuit or tile 4570 of
+the IC.
+
+Similarly, in some embodiments, unclocked storage ele-
+ment 4580 may be placed within the routing fabric 4520 of the
+IC, or alternatively, within a configurable circuit 4590 of the
+IC. In some embodiments, multiple storage elements may be
+placed within the routing fabric 4520 of the IC. In some
+embodiments, multiple types of storage elements may be
+placed within the routing fabric 4520 of the IC. In some
+embodiments, multiple storage elements may be placed
+within the configurable circuits of the IC. In some embodi-
+ments, multiple types of storage elements may be placed
+within the configurable circuits of the IC.
+
+In addition to alternative placement of storage elements,
+while many examples given above were shown with certain
+sub-elements (e.g., the flip-flops 3645 of storage elemen
+3640, or the cross-coupled inverters 1240 of storage element’
+1210, etc.), one of ordinary skill in the art will recognize tha
+other sub-elements may be used. For example, in other
+embodiments of storage element 3640, the flip-flops 3645
+could be replaced with storage elements that are controlled by
+configuration data, or in other embodiments of the storage
+element 1210 the cross-coupled inverters 1240 could be
+replaced by cross-coupled pull-down transistors.
+
+One of ordinary skill in the art will recognize that the
+examples given above are for illustrative purposes only. For
+example, other embodiments may place the storage elements
+in other locations within the IC (e.g. memory, at the inpu
+and/or output stages, etc.).
+
+E. Mixed Use of Storage Elements
+
+FIG. 46 illustrates the combined use of configurable,
+unclocked storage elements and non-configurable, clocked
+storage elements within the same signal path. FIG. 46 illus-
+trates a signal path 4600 between two user registers 4610 and
+4620. In this example, the signal path includes numerous
+reconfigurable circuits 4630, 4635, 4640, 4645, 4650, and
+4655. In different embodiments, these reconfigurable circuits
+may be logic circuits, routing circuits, etc. The signal path
+also includes an unclocked, configurable storage elemen’
+4660 and a clocked non-configurable storage element 4670.
+
+As shown, the operation of these circuits is divided into 8
+reconfiguration cycles. In reconfiguration cycle 1, data is
+passed from the user register 4610 to reconfigurable circuits
+4630 and 4645. After the data is processed by reconfigurable
+circuits 4630 and 4645, it is routed to other reconfigurable
+circuits 4635 and 4650, which in turn process the data and
+

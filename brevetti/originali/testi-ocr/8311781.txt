@@ -1,0 +1,1908 @@
+US008311781B2
+
+(12) United States Patent
+Greenberg et a].
+(54)
+
+(75)
+
+SELECTIVELY REDUCING THE NUMBER
+
+2003/0011500 A1
+
+OF CELL EVALUATIONS IN A HARDWARE
+
+2}
+
+NOV. 13, 2012
+
+1/2003 Takeuchi et al.
+
+$11G;
+t 1
+OS lIl'lUIa. e a .
+
+SIMULATION
+
+2003/0110462 A1
+
+6/2003 COhIl et a1.
+
+2003/0225562 A1
+
+12/2003 Singh
+
+Inventors: Steven S. Greenberg, Beaverton, OR
+(US); Du V. Nguyen, Tigard, OR (US);
+Joseph Rodriguez’ Gaston’ OR (Us)
+
+2004/00g0343 A1
+2004/0083442 A1
+2004/0103330 A1
+
+4/2004 Nicolaidjs
+4/2004 Arcidiacono et al.
+5/2004 Bonnett
+
+.
+
+_
+
+.
+
+.
+
+(73) Ass1gnee. Mentor ‘Graphics Corporation,
+Notice:
+
+2004/0153926 A1
+
+8/2004 Abdel-HafeZ et al.
+
+2005/0144580 A1
+
+6/2005
+
+2006/01 17274 A1
+
+WllSOnVllle/s OR (Us)
+
+(*)
+
+US 8,311,781 B2
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Berkram et al.
+
+600% Tseng et a1‘
+
+2006/0136849 A1 *
+
+6/2006 Greenberg et al. ............. .. 716/4
+
+2007/0157136 A1*
+
+7/2007
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+Greenberg et al. ............. .. 716/4
+
+OTHER PUBLICATIONS
+
+U.S.C. 154(b) by 607 days.
+RaZdan et a1., “Exploitation of Periodicity in Logic Simulation of
+
+(21) Appl. N0.: 12/480,497
+
+Synchronous Circuits.” Proceedings oftheInternational Conference
+
+_
+
+(22)
+
+on ComputerAided Design, 1990.
+
+Flled:
+
+Jun- 81 2009
+
+Takamine et al., “Clock Event Suppression Algorithm of VELVET
+
+_
+
+(65)
+
+_
+
+_
+
+and its Application to S-820 Development.” Proceedings of the 25th
+
+Pnor Pubhcatlon Data
+Us 2009/0248388 A1
+Oct 1, 2009
+
+ACM/IEEE Conference on Design Automation, Jun. 1988.
+Ulrich, “A Design Veri?cation Methodology Based on Concurrent
+Simulation and Clock Suppression.” Proceedings of the Twentieth
+Design Automation Conference, Jun. 1983.
+
+Related U_s_ Application Data
+_
+
+(60)
+
+_
+
+_
+
+_
+
+Ulrich et. a1., “Design Veri?cation forVery Large Networks Based on
+
+COmlnuaUOn Of appheatlon NO~ 1 1/677,044, ?led On
+Feb. 20, 2007, HOW Pat. NO. 7,555,417, WhiCh is a
+
+Concurrent Simulation and Clock Suppression.” IEEE International
+Conference on ComputerDesign (ICCD), Jun. 1983.
+
+division of application No. 11/015,491, ?led on Dec.
+
+_
+
+16, 2004, noW Pat. NO. 7,181,706.
+(51)
+
+d
+
+(Commue )
+
+Int. Cl.
+
+.
+
+.
+
+.
+
+G06F 17/50
+
+(200601)
+
+Primary Examiner * Tha1~ Phan
+
+G06F 13/00
+
+(2006 01)
+
+(74) Attorney, Agent, or Firm * Klarqu1st Sparkman, LLP
+
+(52)
+
+US. Cl. .................. .. 703/2; 703/14; 703/22; 716/4;
+
+(58)
+
+Field of Classi?cation Search .............. .. 703/2, 14,
+
+716/ 5
+
+(57)
+
+703/22; 716/4, 5
+
+'
+
+ABSTRACT
+
+An electrical circuit comprising a plurality of cells can be
+
+See application ?le for complete search history.
+
+simulated to produce simulation results by sorting cells
+between active status cells and inactive status cells and reduc
+
+(56)
+
+References Cited
+
+ing the processing of simulation results from inactive cells to
+thereby save simulation time.
+
+US. PATENT DOCUMENTS
+6,249,901 B1*
+
+6/2001
+
+6,389,379 B1
+
+5/2002 Lin et al.
+
+Yuan et al. ...................... .. 716/5
+
+22 Claims, 7 Drawing Sheets
+
+sci/‘l 502A
+600 “1
+
+1
+
+LSZOA
+Q1
+
+>
+
+506N
+
+Dnl 502N
+
+LSZON
+Qn
+
+504
+
+512
+
+CLK \ a»
+
+>
+
+US 8,311,781 B2
+Page 2
+OTHER PUBLICATIONS
+Ulrich, “Exclusive Simulation of Activity in Digital Networks.”
+
+Weber et al., “High Performance Simulation Techniques for Digital
+
+Communications oftheACM, vol. 12 Issue 2, Feb. 1969.
+
+tor.” Proceedings of the Conference on European Design Automa
+
+Ulrich and Hebert, “Speed and Accuracy in Digital Network Simu
+lation Based on Structural Modeling.” Proceedings oftheNineteenth
+Design Automation Conference, Jun. 1982.
+
+tion, Feb. 1991.
+
+Systems: Periodic Signal Suppression in a Concurrent Fault Simula
+
+* cited by examiner
+
+US. Patent
+
+Nov. 13, 2012
+
+US 8,311,781 B2
+
+Sheet 1 0f 7
+
+FIG. 1
+106A
+
+102A
+120A
+
+106N
+102N
+12ON
+
+104
+
+CLK \
+
+US. Patent
+
+Nov. 13, 2012
+
+Sheet 2 017
+
+US 8,311,781 B2
+
+FIG. 2
+
+202
+
+204
+
+US. Patent
+
+Nov. 13, 2012
+
+Sheet 3 017
+
+FIG. 3A
+
+US 8,311,781 B2
+
+FIG. 3B
+
+300w
+
+SOON
+302
+
+302
+
+304
+
+304
+
+FIG. 3C
+
+FIG. 3D
+
+302
+
+304
+
+302
+
+304
+
+US. Patent
+
+Nov. 13, 2012
+
+Sheet 4 0f 7
+
+FIG. 4A
+
+US 8,311,781 B2
+
+FIG. 4B
+
+400“
+
+400“
+
+410
+
+410
+402
+
+412
+
+402
+
+404
+
+404
+
+402
+
+402
+
+404
+
+404
+
+US. Patent
+
+NOV. 13, 2012
+
+US 8,311,781 B2
+
+Sheet 5 0f 7
+
+FIG. 5
+
+502A
+520A
+
+506N
+502M
+52ON
+
+Qn
+504
+
+CLK \
+
+51ONA
+
+US. Patent
+
+Nov. 13, 2012
+
+Sheet 6 017
+
+US 8,311,781 B2
+
+FIG. 6
+506A
+
+600 \i
+
+D1
+
+5
+
+502A
+f 520A
+Q1
+
+0
+
+Q
+
+I
+
+506N
+
+Dnl 502N
+
+: 520N
+Qn
+
+504 \ 512 ll
+CLK
+
+l/
+
+>
+
+US. Patent
+
+F
+
+—
+
+—
+
+Nov. 13, 2012
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+Sheet 7 017
+
+—
+
+—
+
+—
+
+—
+
+—
+
+l
+
+—
+
+US 8,311,781 B2
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+——-|
+
+I COMPUTING ENVIRONMENT 700
+
+COMMUNICATION
+
+|
+
+CONNECTION(S)
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+—
+
+770
+
+l
+l
+l
+l
+PROCESSING
+UNIT 710
+
+MEMORY
+720
+
+|
+
+l
+l
+l
+l
+I
+
+INPUT DEVICE(S)
+750
+
+OUTPUT DEVICE(S)
+760
+
+:'"": STORAGE
+
+L3...‘ 740
+
+SOFTWARE 780 FOR SIMULATION
+
+US 8,311,781 B2
+1
+
+2
+
+SELECTIVELY REDUCING THE NUMBER
+OF CELL EVALUATIONS IN A HARDWARE
+SIMULATION
+
+relative to signals from the potential clock. For example, a cell
+
+CROSS REFERENCE TO RELATED
+APPLICATIONS
+
+be identi?ed as active upon any occurrence of a change to an
+
+This is a continuation ofU.S. application Ser. No. 11/677,
+044, ?led Feb. 20, 2007 now US. Pat. No. 7,555,417, Which
+is a divisional of 11/015,491, ?led Dec. 16, 2004, now US.
+
+active are disclosed herein.
+In one speci?c example, a hardWare simulator includes an
+
+may be designated as inactive if there are no changes in an
+output or internal state of the cell for at least tWo edge tran
+
+sitions of the identi?ed potential clock signal, and a cell may
+
+input other than the potential clock signal.
+Various approaches for monitoring and tracking cell status
+and status changes from active to inactive and from inactive to
+
+array (e.g., a megacell) that comprises ?rst and second sub
+arrays and that desirably consists of tWo sub-arrays. One of
+the ?rst and second sub-arrays desirably contains pointers to
+
+Pat. No. 7,181,706, issued Feb. 20, 2007. Both applications
+are incorporated by reference herein in their entirety.
+
+cells in a hardWare con?guration under test that are deemed
+
+TECHNICAL FIELD
+
+active. Another of the ?rst and second sub-arrays desirably
+contains pointers to cells in the hardWare con?guration that
+
+The technical ?eld relates generally to simulation softWare
+and methods used to simulate hardWare such as integrated
+circuits.
+
+are deemed inactive. When one of the active cells becomes
+inactive, or When one of the inactive cells becomes active, the
+
+BACKGROUND
+
+array can, for example, be manipulated or changed (e. g.,
+placing the inactive cell in With a sub-array of active cells) to
+20 re?ect this change in the hardWare con?guration under test.
+Additionally, Where a common delay exists betWeen a sig
+
+Simulation has traditionally been the preferred means for
+validating a circuit. Simulation usually entails analyzing the
+
+nal (e.g., a clock signal) and tWo or more cells, the delay can
+
+be merged into a single delay.
+Application of the disclosed technology is bene?cial
+
+circuit response to a set of input stimuli over a certain time
+
+interval. Simulation can be performed at different levels. At 25 because it can speed up simulation and reduce or avoid
+the geometrical level of abstraction, circuits can be modeled
+memory cache misses by reducing the accessing or updating
+as an interconnection of electronic devices (e.g., transistors)
+of information about cells that do not need to be re-evaluated.
+and parasitics (e. g., resistance and capacitance). Circuit-level
+Any of the disclosed embodiments may be performed by a
+simulation corresponds to deriving the voltage levels at cer
+computer programmed With computer-executable instruc
+tain circuit nodes as a function of time. Logic -level simulation 30 tions stored on a computer-readable medium. In these
+
+is the analysis of the functionality of a circuit in terms of logic
+variables. Functional-level simulation corresponds to simu
+lating HDL or other models of digital circuits.
+
+embodiments, the computer-executable instructions cause
+the computer to perform any of the disclosed embodiments.
+Moreover, any of the disclosed embodiments can be used to
+update or modify circuit design information stored on a com
+
+A designer can simulate a model of a circuit under devel
+
+opment together With models of other previously designed (or 35 puter-readable medium. Accordingly, modi?ed design data
+off-the-shelf) circuits. In other Words, simulation alloWs a
+bases storing circuit designs retimed by the methods
+designer to validate a circuit in its environment. While there
+
+have been various breakthroughs in simulation technology
+
+described herein are also disclosed. Such methods can be
+performed, for instance, on a stand-alone Workstation or via a
+
+over the years, simulators usually operate With a great number
+
+netWork.
+
+of inef?ciencies. For example, hardWare simulators routinely 40
+execute the evaluation of many cells Whose outputs are not
+
+These and other features are set forth beloW With reference
+
+to the accompanying ?gures.
+
+going to change for a certain period of time. This unnecessary
+evaluation results in the Waste of large amounts of processing
+time. Furthermore, in large designs, the mere accessing or
+
+BRIEF DESCRIPTION OF THE FIGURES
+
+updating of information about a cell that does not need to be 45
+
+FIG. 1 is a block diagram shoWing an exemplary hardWare
+
+re-evaluated can cause memory cache misses. This also
+
+con?guration.
+
+results in the Waste of large amounts of processing time.
+Thus, there exists a need for improvements to simulation
+
+FIG. 2 is a block diagram shoWing an exemplary megacell.
+FIGS. 3A-D are block diagrams shoWing changes in an
+exemplary megacell corresponding to a cell changing status
+
+technology.
+50
+
+SUMMARY
+
+from inactive to active.
+
+FIGS. 4A-D are block diagrams shoWing changes in an
+
+exemplary megacell corresponding to a cell changing status
+Various exemplary methods for hardWare simulation are
+from active to inactive.
+disclosed together With related apparatus. The methods can
+FIG. 5 is a block diagram shoWing an exemplary arrange
+be used, for example, to simulate an integrated circuit for 55 ment of cells.
+testing purposes.
+FIG. 6 is a block diagram shoWing a revised arrangement of
+In one aspect, a hardWare simulator sorts cells into active
+the exemplary arrangement of FIG. 5.
+and inactive cells to reduce the evaluations made during a
+FIG. 7 shoWs a generaliZed example of a suitable comput
+simulation (e.g., evaluations of cells that are inactive can be
+ing environment in Which the described techniques can be
+
+eliminated).
+
+60
+
+implemented.
+
+In accordance With another aspect, a potential clock signal
+or source is identi?ed for a cell. Exemplary approaches are
+
+DETAILED DESCRIPTION
+
+disclosed for identifying the potential clock signal (Which is
+typically the actual fastest clock for the cell) from candidate
+potential clock signals. Cells may be sorted betWeen active 65
+
+OvervieW
+
+status and inactive status cells depending upon the occurrence
+
+Disclosed beloW are representative embodiments of meth
+ods for performing hardWare simulation. The disclosed meth
+
+of changes in outputs, inputs, or internal states of the cells
+
+US 8,311,781 B2
+3
+
+4
+
+ods should not be construed as limiting in any Way. Instead,
+the present disclosure is directed toward novel and non-obvi
+ous features and aspects of the various disclosed embodi
+ments, alone and in various combinations and sub-combina
+
+there are often high-frequency, high-fanout signals (e. g.,
+clock, reset, and preset signals) that are inputs to cells for
+
+tions With one another. The methods are not limited to any
+
+Which the data changes at a frequency that is much loWer than
+the clock frequency. In such circuits, once a data input change
+has been clocked to the output of a cell, the output Will usually
+
+speci?c aspect or feature or combinations thereof, nor do the
+disclosed methods require that any one or more speci?c
+
+not change again until there is a non-clock input change.
+Thus, there can be many changes in the clock input that Will
+
+advantages be present or problems be solved.
+Although the operations of some of the disclosed methods
+
+not cause a change in the output of the cell. It is therefore
+
+desirable to ignore (e. g., not take processing time to evaluate),
+on each change of the high frequency (e. g., clock) signal, cells
+
+are described in a particular, sequential order for convenient
+presentation, it should be understood that this manner of
+
+having internal states and outputs that do not change With the
+
+description encompasses rearrangement, unless a particular
+
+change of the clock signal. Ignoring such cells generally
+
+ordering is required by speci?c language set forth beloW. For
+
+results in the speeding up of the simulation. Such an increase
+
+example, operations described sequentially may in some
+cases be rearranged or performed concurrently. Moreover, for
+the sake of simplicity, the attached ?gures may not shoW the
+
+in simulation ef?ciency is usually dramatic.
+
+Simulation results can be processed differently for active
+cells
+than for inactive cells. For example, such processing can
+various Ways in Which the disclosed methods can be used in
+include updating simulation results from active cells of an
+conjunction With other methods. Additionally, the description
+active cell group While not updating simulation results from
+sometimes uses terms like “determine” and “evaluate” to
+describe the disclosed methods. These terms are high-level 20 inactive cells of an inactive cell group. Alternatively, such
+processing can include storing simulation results from active
+abstractions of the actual operations that are performed. The
+cells of an active cell group While not storing simulation
+actual operations that correspond to these terms Will vary
+results
+from inactive cells of an inactive cell group. In yet
+depending on the particular implementation and are readily
+another alternative, such processing can include replaying
+discernible by one of ordinary skill in the art.
+The disclosed embodiments can, for example, be applied to 25 simulation results from active cells of an active cell group
+While not replaying simulation results from inactive cells of
+a Wide variety of sequential integrated circuits. A sequential
+an inactive cell group.
+
+integrated circuit (or sequential circuit) is one Whose outputs
+
+FIG. 1 is a block diagram shoWing an exemplary hardWare
+con?guration
+100. The hardWare con?guration 100 is com
+sequence of inputs, possibly arbitrarily far back in time.
+Examples of sequential circuits include programmable logic 30 prised of an arrangement of cells 102A-102N. Each cell
+102A-102N in this example has tWo input signals and one
+devices (PLDs) such as ?eld programmable gate arrays (FP
+depend not only on its current inputs, but also on the past
+
+output signal (Q l-Qn) 120A-120N. One input signal is a clock
+(CLK) 104 signal. The second input signal (DI-D”) 106A
+
+GAs), application-speci?c integrated circuits (ASICs), and
+systems-on-a-chip (SoCs). A sequential circuit contains at
+least one sequential circuit element, such as a ?ip-?op, syn
+chronous RAM element, or latch. A sequential circuit ele
+
+35
+
+ment (or sequential element) generally refers to any circuit
+
+106N is a non-clock signal that usually changes much less
+frequently than the clock signal. The disclosed technology is
+not limited, hoWever, to devices With only tWo input signals
+and one output signal. The folloWing exemplary code can be
+used in connection With a speci?c form of the exemplary
+
+element Whose outputs state changes occur at times speci?ed
+
+by a free-running clock signal.
+Any of the disclosed methods can be performed using
+
+con?guration 100:
+
+softWare stored on a computer-readable medium and 40
+executed on a computer. Such softWare can comprise, for
+
+example, an electronic-design-automation (EDA) softWare
+tool used, for instance, for logical or physical synthesis. Such
+
+module Dff( D, clk, Q);
+input D;
+
+input clk;
+
+softWare can be executed on a single computer or on a net
+
+Worked computer (e. g., via the Internet, a Wide-area netWork, 45
+a local-area netWork, a client-server netWork, or other such
+
+assign Q = Qireg;
+
+netWork). For clarity, only certain selected aspects of the
+
+always @ (posedge clk) begin
+
+softWare-based implementations are described. Other details
+that are Well knoWn in the art are omitted. For example, it
+
+Qireg = D;
+
+should be understood that the disclosed technology is not 50
+limited to any speci?c computer language, program, or com
+
+end
+endmodule
+
+To better optimiZe simulation ef?ciency during simulation
+
+puter. For the same reason, computer hardWare is not
+described in detail.
+
+Exemplary Cells
+
+output Q;
+reg Qireg = 2'b0;
+
+of the exemplary con?guration 100, the alWays statement can
+55
+
+be modi?ed or eliminated. This can be done by implementing
+the disclosed technology, because a cell (e.g., 102A) need not
+be evaluated until a non-clock input signal (e.g., the second
+
+input signal 106A) changes. Evaluating the cell on every
+
+In the present application, the terms “cell” and “cells” are
+used throughout. Such terms can represent various compo
+nents of an integrated circuit. For example, a data storage
+
+positive clock edge is unnecessary and inef?cient in the
+example because this example involves a positive clock edge
+
+element can be considered a cell for purposes of the disclosed 60
+
+(posedge clk) triggered cell.
+
+technology.
+
+Exemplary Megacell
+Exemplary HardWare Con?gurations
+FIG. 2 is a block diagram shoWing an exemplary megacell
+
+During simulation, integrated circuits often have certain 65 200 that contains an array of pointers or indices to a collection
+properties that can be taken advantage of to eliminate unnec
+essary evaluations and memory cache misses. For example,
+
+ofcells (e.g., the cells 102A-102N ofFIG. 1 above), ofWhich
+some or all of the cells are connected to at least one high
+
+US 8,311,781 B2
+5
+
+6
+
+frequency, high-fanout signal (e.g., a clock signal). When
+simulating hardware con?gurations, it may be desirable to
+
+nated potential clock signal), the megacell can be changed to
+re?ect the neW potential activity of the cell. That is, in general,
+
+have one or more and desirably one megacell for each collec
+
+the active cell or cells are sorted to be grouped (e.g., by
+
+tion of cells. The megacell 200 canbe partitioned, such as into
+a ?rst sub-array 202 and a second sub-array 204. These sub
+arrays 202 and 204 may be the only tWo sub-arrays or they
+
+shifting their pointers or identi?ers) With the other active
+cells. In one speci?c exemplary approach, the position in the
+megacell associated With the cell that is becoming active can
+be sWapped With the position associated With the ?rst inactive
+
+may comprise a grouping of plural sub-arrays. One sub-array
+202 can track cells that are deemed active. Another sub -array
+204 can track cells that are deemed inactive. Again, more than
+
+cell, and the count of active cells can be incremented. For
+
+implementation of the disclosed technology may comprise
+
+example, FIGS. 3A-D shoW a megacell 300 partitioned into
+one section or sub-array containing pointers to active cells
+302 and another section or sub-array containing pointers to
+
+more than one such megacell. For example, an implementa
+
+inactive cells 304.
+
+tion may comprise one megacell for positive-edge (posedge)
+clock transitions and another megacell for negative-edge
+(negedge) clock transitions. Other megacells may also be
+
+deemed active (e.g., the cell has experienced an input change
+other than a change in a designated potential clock signal). In
+
+one sub-array may be used for each of these purposes. An
+
+FIG. 3A shoWs an inactive cell 310 that has noW been
+
+used for cells that can be grouped as inactive or active depend
+ing upon their response to a common input (e.g., one megacell
+
+FIG. 3B, the ?rst inactive cell 312 in the inactive section 304
+
+is identi?ed (e.g., using a pointer to the cell). In FIG. 3C, the
+positions of the pointer corresponding to the neWly activated
+
+for data elements triggered by signals from a ?rst clock and
+another megacell for data elements triggered by a separate
+20
+
+clock).
+When a clock signal (e.g., CLK 104 of FIG. 1 above)
+
+cell 310 and the ?rst inactive cell 312 have been sWapped. In
+effect, the pointer to neWly active cell 310 identi?es cell 310
+
+changes value betWeen 1 and 0, only a sub-array(s) tracking
+active cells (e.g., sub-array 202 of FIG. 2) are desirably
+
+as the ?rst cell in the inactive section. FIG. 3D shoWs the
+
+ing inactive cells (e.g., sub-array 204) need not be considered
+
+cells 302 is incremented by one and the count of inactive cells
+
+pointer to the activated cell 310 changing from the ?rst entry
+in the inactive section 304 into the last entry of the active
+accessed in one embodiment because active cells are gener
+ally the only cells that should be evaluated. Inactive cells can 25 section 302, While the other entry 312 stays in its neWly
+assigned position in the megacell 300. The count of active
+usually be ignored, Which means that the sub-array(s) track
+304 is decremented by one. If more than one cell becomes
+at this point. If the clock signal makes a transition involving
+the states X or Z, hoWever, then it may be desirable that all
+active from an inactive status at the same time, all of the neWly
+cells are evaluated (e.g., both active and inactive cells). In 30 active cells are desirably positioned in the active section
+some cases, an array of pointers (e.g., megacell 200) may be
+group, such as by adjusting their respective pointers.
+reset, Which means that all of its entries are set to inactive
+status.
+
+Exemplary Inactivation of an Active Cell
+
+Alternatively, a per-process enable/disable ?ag can be used
+
+in place of a partitioned array for certain clock suppression 35
+When an active cell becomes inactive (e.g., the cell has
+groups. In such cases, like triggered alWays blocks can be
+experienced a designated or predetermined number of con
+merged so as to minimiZe the number of processes. Such
+secutive clock cycles, transitions, or edges (e.g., at least tWo
+
+merging can reduce the number of ?ags to check on each
+edge transitions or at least one clock cycle) With no change in
+clock transition and reduce the cost of native code entry, but
+40 state or output variables), the megacell can be changed to
+increase the chance that a process Will be enabled.
+re?ect the neW inactivity of the cell. In general, the noW
+
+inactive cell(s) are sorted to be grouped (e.g., by shifting
+
+Exemplary Identi?cation of a Potential Clock
+
+pointers or identi?ers) With the other inactive cells. In one
+
+speci?c exemplary approach, the position in the megacell
+In one embodiment, an input is identi?ed as a potential
+clock. This can be done by the selection of at least one 45 associated With the cell that is becoming inactive can be
+sWapped With the position associated With the most-recently
+candidate potential clock from the various inputs to a cell
+active cell, and the count of active cells can be decremented.
+based, for example, on frequency and fanout. Generally, the
+For example, FIGS. 4A-D shoW a megacell 400 partitioned
+candidate potential clock With the highest frequency and
+into one section or sub-array containing pointers to active
+highest fanout is selected as the potential clock, but the
+selected potential clock may not alWays have the highest 50 cells 402 and another section or sub-array containing pointers
+to inactive cells 404.
+frequency or highest fanout.
+FIG. 4A shoWs an active cell 410 that has noW been deemed
+
+Exemplary Activity of a Cell
+
+As used in the present application, the term “active” (e.g., 55
+
+inactive (e.g., the cell has not experienced an output or inter
+nal state change for a certain number of clock transitions). In
+FIG. 4B, the last active cell 412 in the active section 402 is
+
+“active cell”) generally refers to a situation in Which a cell
+may or may not be actually active. In other Words, the cell can
+
+identi?ed. In FIG. 4C, the positions of the pointer correspond
+
+increased by processing potentially active cells and selec
+
+While the other entry 412 stays in its neWly assigned position
+
+tively not processing inactive cells during a simulation.
+
+in the megacell 400. The count of active cells 402 is decre
+mented by one and the count of inactive cells 404 is incre
+mented by one. If more than one cell becomes inactive from
+an active status at the same time, all of the neWly inactive cells
+
+ing to the neWly inactivated cell 410 and the last active cell
+412 have been sWapped. FIG. 4D shoWs the pointer to the
+be thought of as potentially active. The term “inactive” (e.g.,
+inactivated cell 410 changing from the last entry in the active
+“inactive cell”) generally refers to a situation in Which a cell
+is truly inactive. Simulation e?iciency can be signi?cantly 60 section 402 into the ?rst entry of the inactive section 404,
+
+Exemplary Activation of an Inactive Cell
+65
+
+When an inactive cell becomes active (e.g., the cell has
+experienced an input change other than a change in a desig
+
+are desirably positioned in the inactive section group by
+adjusting their pointers or identi?ers.
+
+US 8,311,781 B2
+7
+
+8
+
+Exemplary Identi?cation of a Cell as Active or
+
+arrangement 500 also includes delay elements 510A-510N of
+
+Inactive
+
+varying delay values between the system clock signal (CLK)
+
+Given a group of cells, each cell generally maintains a
+record of the time of the last transition on the clock input and
+the state of the clock. Such information can be used in imple
+
+with respect to compensation for any of the delay elements
+510A-510N could result in errors in the timing of awakening
+
+504 and the clock terminal of each cell 502A-502N. Inaction
+
+inactive cells in relation to the clock transition events.
+
+menting clock/data race determinacy, path delay, edge and
+level sensitivity, and timing constraint checks. For example,
+with respect to timing checks, such information might be
+
+Rearrangement of the model topology of arrangement 500
+can result in the revised arrangement 600, shown in FIG. 6. In
+
+the revised arrangement 600, cells (e.g., cells 502A-502N)
+
+needed when the simulator needs to verify that set-up or hold
+timing constraints are satis?ed. In an exemplary implemen
+tation of the disclosed technology, a single record is main
+
+that have a substantially similar (e.g., identical, common, or
+within a desirable or predetermined threshold) delay relative
+
+tained of the last clock transition time and the clock state in a
+
+to the CLK 504 can be grouped together (usually plural sub
+sets of elements 502A-502N being grouped in separate
+
+corresponding megacell. When a cell has a non-clock input
+change and switches from inactive to active, the clock tran
+sition time and clock state can be retrieved from the megacell.
+Thus, the cell would have su?icient data for the simulator to
+
+groups with each element of each subset having a common
+delay) and the common delay can be factored out into a single
+
+delay element 512. In the exemplary implementation, the
+
+verify the timing constraint while saving processing time.
+
+single delay element 512 is now closer (e.g., electronically, or
+physically) to the input signal (e.g., the source of the input
+evaluation routine is generally unnecessary. Knowledge of 20 signal) than either of the delay elements 510A-510N prior to
+only the result of the evaluation routine is usually suf?cient. A
+their merging into the single delay element 512. A suppres
+cell can be classi?ed as inactive by monitoring the behavior of
+sion algorithm, such as the exemplary clock suppression
+Knowledge of the inner workings of an individual cell’s
+
+an active data cell on a designated or predetermined number
+
+algorithm described below, can then be applied to the cells
+
+(e. g., at least two) of consecutive transitions of the clock
+
+502A-502N that fanout from the new common delayed ver
+
+signal. Sequences of clock transitions involving any unknown 25 sion of the CLK 504.
+
+clock signal values need not be considered in one desirable
+approach. If a cell does not change output or internal state on
+
+Exemplary Clock Suppression Algorithm
+
+two (or other) consecutive clock transitions, the cell can be
+deemed inactive. In one desirable approach, a cell is not
+
+classi?ed as inactive unless at least two (and desirably two) 30
+In one embodiment of the disclosed technology, an algo
+consecutive clock edge transitions (or one cycle) have
+rithm can be used to perform such functions as identifying a
+occurred without any change in any of the internal states of
+potential clock, creating and manipulating a megacell, iden
+
+the cell and in any of the outputs of the cell.
+tifying a cell as active or inactive, and changing a cell’s
+In one exemplary embodiment of the disclosed technology,
+classi?cation from active to inactive or from inactive to
+an identi?cation of a high-frequency, high-fanout signal can 35
+active. One skilled in the art can appreciate that the algorithm
+be made. One way to do this is to count the number of cells
+described herein is only one of many various types of algo
+driven by such a signal. Some signals (e.g., reset signals) that
+rithms
+that can be used to implement the disclosed technol
+have a high fanout, however, may not change value very
+ogy.
+frequently. Thus, a determination of a high-frequency signal
+can be detected either statically at model compilation time or 40
+In the pseudo-code below, references to “clock,” “actual
+dynamically at model simulation time. A dynamic determi
+clock,” etc. are references to a candidate potential clock or
+nation can involve observation of the simulation for a short
+potential clock and shouldnot be limited to an actual clock. In
+period of time. Generally, the high-fanout signal that makes a
+some embodiments, the potential clock is indeed an actual
+signi?cantly larger number of transitions relative to other
+clock signal, but such is not always the case. In some embodi
+high-fanout signals can be considered the clock signal. Some 45 ments, the potential clock is not an actual clock signal, but
+circuits may use more than one clock signal. In such cases, it
+
+rather another input signal with high frequency and high
+
+is often desirable to determine which clock signal is consid
+
+fanout.
+
+ered the primary clock signal.
+
+Described in this example is an exemplary clock suppres
+In some embodiments, inactive cells in a megacell do not
+need to be tracked. Rather, when a cell moves from an inactive 50 sion algorithm. Such an algorithm may be represented by the
+pseudo-code disclosed in this section, including the following
+state to an active state, a pointer to the cell is put at the end of
+embodiment of a ?rst routine ClockSuppression:
+
+the megacell and the count of active cells is incremented by
+one. Thus, pointers to the inactive cells do not need to be
+
+manipulated. Similarly, when moving a cell from active to
+inactive, the pointer to the last active cell swaps positions in 55
+the megacell with the pointer to the cell being deactivated and
+the count of active cells is decremented by one. Thus, the
+pointer to the cell that became inactive is of no importance in
+such embodiments. In alternative embodiments, active cells
+in a megacell do not need to be tracked.
+
+Exemplary Distributed Delay of Cells
+
+ClockSuppression( )
+
+{
+ClockSignal *clockSignalPointer =
+
+IdentifyHighFrequencyHighFanoutSignals( );
+if( clockSignalPointer ) {
+ConstructMegacellsOfDataStorageElements( );
+
+60
+
+}
+}
+
+FIG. 5 is a block diagram showing an exemplary arrange
+In the example, the routine ClockSuppression calls a sec
+ment 500 of cells 502A-502N, each having two input signals 65
+ond routine IdentifyHighFrequencyHighFanoutSignals, one
+(a clock signal 304 and a non-clock signal (DI-D”) 506A
+embodiment of which is as follows:
+506N) and an output signal (Ql-Qn) 520A-520N. The
+
+US 8,311,781 B2
+10
+The exemplary clock suppression algorithm also includes a
+fourth
+routine
+HandleMegacellMemberNonclock
+
+ClockSignal *IdentifyHighFrequencyHighFanoutSignals( )
+
+{
+
+InputChange, one embodiment of Which is as folloWs:
+
+ClockSignal *clockSignalPointer
+Determine the maximum number of fanouts for a single signal.
+Make a list of all signals With the maximum fanout.
+For each signal in the list, set its transition count to
+
+HandleMegacellMemberNonclockInputChange( )
+
+Zero.
+
+if( cell had been inactive ) {
+
+Simulate until one of the transition counts reaches a
+
+predetermined limit.
+
+Set the cell’s state;
+Put the pointer to the cell into the megacell’s array of
+pointers to active cells at one position past the last
+
+Find the signals in the list that have more transitions than a
+
+predetermined fraction of the predetermined limit.
+
+if( list contains only one signal ) {
+
+active cell;
+
+clockSignalPointer = pointer to the signal With transitions
+
+Increment the count of the number of active cells in the
+arrPly;
+
+equal to the predetermined limit
+
+Set the number of clock transitions left to count before
+
+deeming the process inactive to 2;
+if( cell is not sensitive to this edge ofthe clock) {
+Update the cell’s state;
+
+clockSignalPointer = NULL;
+
+}
+
+}
+else {
+
+In the example, the routine identi?es signals With high fanout, 20
+
+Evaluate the cell;
+
+sets up transition counters on the high fanout signals, simu
+
+if( cell’s output has changed ) {
+
+lates until one of the transition counters reaches a certain
+
+Queue the process for fanout evaluation;
+
+threshold or predetermined limit (e.g., 100), and uses the
+gathered transition counts to determine Which of the high
+
+Remember the process ’s neW output value;
+
+}
+
+fanout signals are of high frequency. Thus, signals With both 25 }
+high fanout and high frequency can be determined.
+
+}
+
+In the example, the routine ClockSuppression then calls a
+
+third routine ConstructMegacellsOfDataStorageElements,
+
+In the example, the routine handles a cell that had been
+
+one embodiment of Which is as follows:
+
+inactive, by setting the cell’s state, activating a cell, and
+30
+
+ConstructMegacellsOfDataStorageElements( )
+
+setting the number of clock transitions left to count before
+deeming the process inactive to a certain value (e.g., 2).
+Activating a cell can include establishing an association With
+the cell in the active part of an array and incrementing a count
+of active processes. In the example, the routine also handles a
+
+foreach simNet that has an optimized cell on its fanout {
+Compute the cell groups of all the fanouts on the simNet;
+Make the group triggers for the cell groups;
+Move the triggers from the fanout of the simNet to the
+
+35
+
+cell that is not sensitive to the particular clock edge, by setting
+the cell’ s state. The routine also handles a cell that is sensitive
+
+to the particular clock edge by evaluating the cell and han
+dling a cell Whose output value has changed. Such handling
+
+group;
+
+Add the group triggers to the simNet;
+
+can include queuing a process for fanout evaluation and
+40
+
+In the example, the routine computes cell groups and manipu
+
+remembering the process’s neW output value.
+The exemplary clock suppression algorithm also includes a
+
+lates (e.g., makes, moves, and adds) triggers corresponding to
+
+?fth
+
+the cell groups.
+
+putOfTheMegacell, one embodiment of Which is as folloWs:
+
+routine
+
+EvaluateTransitionOnClockIn
+
+EvaluateTransitionOnClockInputOfTheMegacell( )
+if ( We are in dynamic clock detection phase ) {
+Increment count of transitions on this candidate potential
+
+clock;
+if ( transition count has reached the threshold ) {
+Initialize the local flag to indicate that this is the
+
+clock;
+foreach ( process that fans out from this candidate
+
+potential clock
+
+){
+if( cell belongs to a megaCell and it is not this
+
+megaCell ) {
+Mark this megaCell as not being a mega-Clock cell;
+Set local flag that We are no longer counting
+
+transitions;
+Set local flag that We are not suppressing events;
+Set local flag to indicate that this is not the clock;
+
+Break out ofloop;
+
+}
+if( local flag indicates that this is the clock) {
+foreach (process that fans out from this candidate
+
+potential clock) {
+
+US 8,311,781 B2
+11
+
+12
+
+-continued
+Make the process’s megaClock pointer point to this
+
+clock;
+Set the number of clock transitions left to count
+
+before deeming the process inactive to 2;
+
+}
+Set the megaClock flag that indicates it is no longer in
+
+the dynamic clock detection phase;
+Set the megaClock flag that indicates that it is an
+actual clock group that suppresses events;
+Set local flag that We are no longer counting
+
+transitions;
+Set local flag that We are suppressing events;
+Set the siZe ofthe active portion ofthe process
+pointer array to be the complete set of processes
+fanning out from the clock
+
+if ( local flag indicates We are not suppressing events ) {
+foreach ( process that fans out from the clock) {
+if ( process’s megaClock pointer is set to an actual
+
+clock) {
+if ( process had been inactive ) {
+Set the cell’s state from the megaClock’s record of
+
+state;
+Put the pointer to the cell into the megacell’s
+array of pointers to active cells at one
+
+position past the last active cell;
+Increment the count of the number of active cells in
+the array;
+Set the number of clock transitions left to count
+
+before deeming the process inactive to 2;
+
+if( cell is not sensitive to this edge ofthe clock) {
+Update the cell’s state;
+
+else {
+Evaluate the cell;
+
+if( cell’s output has changed ) {
+Queue the process for fanout evaluation;
+Remember the process’s neW output value;
+
+else { /* local flag indicates We are suppressing events */
+foreach ( active process that fans out from this clock )
+
+if( cell is not sensitive to this edge ofthe clock) {
+Set the clock level in the cell’s state Word.
+
+else {
+Evaluate the cell;
+
+if( cell’s output has not changed ) {
+if( cell’s state has not changed and the clock is
+not in a transition relating to X or Z) {
+Decrement the cell’s count of the number of clock
+transitions left to count before deeming the
+
+process inactive;
+if ( number of clock transitions left to count has
+gone to Zero ) {
+/* Inactivate the cell */
+Decrement the megaClockCell’s count of active
+
+cells;
+if( cell is in the active part ofthe clock’s
+
+cell fanout array ) {
+Get the pointer to the last active cell in the
+array;
+
+Move that last active to the position of this
+cell that is being inactivated.
+Decrement the for loop’s index in order to
+handle the cell that We have just put into
+
+the inactive cell’s place.
+
+}
+}
+else {
+Set the number of clock transitions left to count
+
+US 8,311,781 B2
+14
+
+13
+-continued
+before deeming the process inactive to 2;
+Queue the process for fanout evaluation;
+Remember the process’s new output value;
+
+other software executing in the computing environment 700,
+
+In the example, the routine evaluates all active processes of
+the megacell. In evaluating an active process, the routine can
+handle an active process that is not sensitive to the particular
+
+and coordinates activities of the components of the comput
+
+ing environment 700.
+
+clock edge, by setting the process’s state, and it can also
+
+The storage 740 may be removable or non-removable, and
+
+handle an active process that is sensitive to the particular
+
+includes magnetic disks, magnetic tapes or cassettes, CD
+ROMs, CD-RWs, DVDs, or any other computer-readable
+
+clock edge by performing a cached evaluation of the process
+and handling processes whose pending values did or did not
+
+media which can be used to store information and which can
+
+change.
+
+be accessed within the computing environment 700. The stor
+
+In the example, handling processes whose pending value 20 age 740 can store software 780 containing instructions for a
+did not change can include handling a process whose internal
+state did not change and neither the current nor the old value
+
+simulation tool (e.g., a hardware simulator).
+The input device(s) 750 may be a touch input device such
+
+is X or Z, by decrementing the number of clock transitions (or
+cycles) left to count before deeming the process inactive. The
+
+a scanning device, or another device that provides input to the
+
+routine can also handle a process with no active states left by 25
+
+computing environment 700. For audio, the input device(s)
+
+inactivating the process. In the example, this can be done by
+decrementing the count of active processes, swapping the
+process out of the active part of the array of process pointers,
+
+input in analog or digital form, or a CD-ROM reader that
+
+and setting a process array index to work on the process just
+
+swapped into the current position in the active part of the
+
+as a keyboard, mouse, pen, or trackball, a voice input device,
+
+750 may be a sound card or similar device that accepts audio
+
+30
+
+provides audio samples to the computing environment. The
+output device(s) 760 may be a display, printer, speaker, CD
+writer, or another device that provides output from the com
+
+puting environment 700.
+
+array.
+
+In the example, handling processes whose pending value
+
+The communication connection(s) 770 enable communi
+
+did change can include setting the number of clock transitions
+
+cation over a communication medium to another computing
+
+left to count before deeming the process inactive to a certain 35 entity. The communication medium conveys information
+such as computer-executable instructions, audio/video or
+other media information, or other data in a modulated data
+signal. A modulated data signal is a signal that has one or
+
+value (e.g., 2), queuing the process for evaluation, and
+remembering the process’s pending value.
+
+Exemplary Computing Environment
+
+more of its characteristics set or changed in such a manner as
+40
+
+to encode information in the signal. By way of example, and
+
+FIG. 7 illustrates a generalized example of a suitable com
+
+not limitation, communication media include wired or wire
+
+puting environment 700 in which the described techniques
+
+less techniques implemented with an electrical, optical, RF,
+
+can be implemented. The computing environment 700 is not
+
+infrared, acoustic, or other carrier.
+Communication media can embody computer readable
+instructions, data structures, program modules or other data
+
+intended to suggest any limitation as to scope of use or func
+
+tionality of the disclosed technology, as the disclosed tech 45
+in a modulated data signal such as a carrier wave or other
+nology may be implemented in diverse general-purpose or
+special-purpose computing environments.
+transport mechanism and includes any information delivery
+media. The term “modulated data signal” means a signal that
+With reference to FIG. 7, the computing environment 700
+has one or more of its characteristics set or changed in such a
+includes at least one processing unit 710 and memory 720. In
+FIG. 7, this most basic con?guration 730 is included within a 50 manner as to encode information in the signal. Communica
+tion media include wired media such as a wired network or
+dashed line. The processing unit 710 executes computer
+executable instructions and may be a real or a virtual proces
+direct-wired connection, and wireless media such as acoustic,
+RF, infrared and other wireless media. Combinations of any
+sor. In a multi-processing system, multiple processing units
+of the above can also be included within the scope of com
+execute computer-executable instructions to increase pro
+cessing power. The memory 720 may be volatile memory 55 puter readable media.
+The techniques herein can be described in the general
+(e.g., registers, cache, RAM), non-volatile memory (e.g.,
+context of computer-executable instructions, such as those
+ROM, EEPROM, ?ash memory, etc.), or other computer
+
+included in program modules, being executed in a computing
+
+readable media. The memory 720 can store software 780
+
+implementing a simulation tool (e.g., a hardware simulator).
+A computing environment may have additional features.
+For example, the computing environment 700 includes stor
+age 740, one or more input devices 750, one or more output
+devices 760, and one or more communication connections
+
+environment on a target real or virtual processor. Generally,
+60
+
+program modules include routines, programs, libraries,
+objects, classes, components, data structures, etc. that per
+form particular tasks or implement particular abstract data
+types. The functionality of the program modules may be
+
+combined or split between program modules as desired in
+770. An interconnection mechanism (not shown) such as a
+bus, controller, or network interconnects the components of 65 various embodiments. Computer-executable instructions for
+
+the computing environment 700. Typically, operating system
+software (not shown) provides an operating environment for
+
+program modules may be executed within a local or distrib
+
+uted computing environment.
+
+US 8,311,781 B2
+15
+
+16
+
+The technologies from any one or more portions of the
+above description can be combined. In vieW of the many
+
+clock signal if the one of the plurality of signals coupled to
+
+possible embodiments to Which the principles of the dis
+closed technology may be applied, it should be recognized
+
+plurality of signals coupled to some of the cells.
+
+that the illustrated embodiments are examples of the dis
+
+thereon for executing a method of simulating an electrical
+
+some of the cells has a higher fanout than any other of the
+
+12. A computer-readable storage having instructions
+
+circuit, the method comprising:
+
+closed technology and should not be taken as a limitation on
+
+using a processing unit in a simulation computer to simu
+
+the scope of the disclosed technology. Rather, the scope of the
+disclosed technology includes What is covered by the folloW
+
+late cells, including memory cells;
+during the simulation, evaluating the cells to determine
+
+ing claims. We therefore claim as our invention all that comes
+
+Which of the cells have not had an output change or an
+
+Within the scope and spirit of these claims.
+The invention claimed is:
+1. A method of simulating an electrical circuit comprising:
+using a processing unit in a simulation computer to simu
+
+internal state change for a predetermined number of
+clock cycles and designating such cells as inactive;
+for each of the inactive cells, storing in memory of the
+simulation computer that the cell is inactive; and
+
+late cells, Wherein at least one cell is a data storage
+
+during simulation of the integrated circuit, bypassing simu
+
+element;
+
+lation for cells that are designated as inactive so that only
+
+during the simulation, evaluating the cells to determine
+
+active cells are simulated.
+
+Which of the cells have not had an output change or an
+
+13. The computer-readable storage of claim 12, Wherein
+
+internal state change for a predetermined number of
+storing in memory that the cell is inactive includes moving a
+clock cycles and designating such cells as inactive;
+pointer associated With the cell to a section of memory des
+for each of the inactive cells, storing in memory of the 20 ignated for inactive cells.
+simulation computer that the cell is inactive; and
+14. The computer-readable storage of claim 12, comprising
+during simulation of the integrated circuit, bypassing simu
+evaluating an activity classi?cation of cells during the simu
+lation for cells that are designated as inactive so that only
+lation and changing the activity classi?cation of the cells from
+active cells are simulated.
+
+active status to inactive status or from an inactive status to
+
+2. The method of claim 1, Wherein storing in memory that
+active status in response to changes in activity of the cells
+the cell is inactive includes moving a pointer associated With 25 during the simulation.
+the cell to a section of memory designated for inactive cells.
+15. The computer-readable storage of claim 12, Wherein
+3. A method according to claim 1, comprising evaluating
+storing in memory that the cell is inactive includes setting or
+an activity classi?cation of cells during the simulation and
+clearing an enable/ disable ?ag associated With the cell.
+changing the activity classi?cation of the cells from active
+16. The computer-readable storage of claim 12, Wherein
+
+status to inactive status or from an inactive status to active 30 there is at least one array corresponding to the cells, Wherein
+
+status in response to changes in activity of the cells during the
+simulation.
+4. A method according to claim 1, Wherein storing in
+
+the at least one array comprises a ?rst sub-array associated
+
+With a group of active cells and comprises a second sub-array
+associated With a group of inactive cells, and Wherein an
+association of each of the cells changes from an association
+With one of said ?rst and second sub-arrays to the other of said
+
+memory that the cell is inactive includes setting or clearing an
+
+enable/disable ?ag associated With the cell.
+35
+5. A method according to claim 1, Wherein there is at least
+?rst and second sub-arrays as the activity classi?cation of
+one array corresponding to the cells, Wherein the at least one
+each of the plurality of cells changes from active to inactive or
+array comprises a ?rst sub-array associated With a group of
+active cells and comprises a second sub-array associated With
+
+from inactive to active.
+
+17. The computer-readable storage of claim 12, Wherein
+
+a group of inactive cells, and Wherein an association of each
+the memory is a Random Access Memory.
+of the cells changes from an association With one of said ?rst 40
+18. The computer-readable storage of claim 12, Wherein
+and second sub-arrays to the other of said ?rst and second
+the memory is a hard drive.
+
+sub-arrays as the activity classi?cation of each of the plurality
+
+19. The computer-readable storage of claim 12, further
+
+of cells changes from active to inactive or from inactive to
+comprising assigning an inactive status to the cells if an
+active.
+output and a state of the cells do not change for at least tWo
+6. The method of claim 1, Wherein the memory is a Ran 45 edges of a clock signal and assigning an active status to the
+dom Access Memory.
+cells if at least one input to the cells changes.
+7. The method of claim 1, Wherein the memory is a hard
+20. The computer-readable storage of claim 12, further
+drive.
+including designating at least one input to the cells as a
+
+8. The method of claim 1, further comprising assigning an
+
+potential clock signal, such designating comprising:
+
+inactive status to the cells if an output and a state of the cells
+
+evaluating a frequency of each of plural candidate potential
+clock signals and designating one of the plural candidate
+
+do not change for at least tWo edges of a clock signal and
+assigning an active status to the cells if at least one input to the
+
+clock signals as the clock signal to use in determining
+active and inactive status.
+
+cells changes.
+9. The method of claim 1, further including designating at
+least one input to the cells as a potential clock signal, such
+
+designating comprising:
+evaluating a frequency of each of plural candidate potential
+clock signals and designating one of the plural candidate
+
+55
+
+21. The computer-readable storage of claim 20, Wherein
+the plural candidate potential clock signals are selected based
+upon fanout of signals to the cells.
+22. The computer-readable storage of claim 20 Wherein
+
+designating the at least one input to the cells as the potential
+clock signals as the clock signal to use in determining
+clock signal comprises analyZing a fanout characteristic of
+active and inactive status.
+each of a plurality of signals coupled to some of the cells and
+10. The method of claim 9, Wherein the plural candidate 60 designating one of the plurality of signals coupled to some of
+potential clock signals are selected based upon fanout of
+the cells as a potential clock signal if the one of the plurality
+signals to the cells.
+of signals coupled to some of the cells has a higher fanout than
+11. The method of claim 9, Wherein designating the at least
+any other of the plurality of signals coupled to some of the
+one input to the cells as the potential clock signal comprises
+cells.
+analyZing a fanout characteristic of each of a plurality of
+signals coupled to some of the cells and designating one of the
+plurality of signals coupled to some of the cells as a potential
+
+

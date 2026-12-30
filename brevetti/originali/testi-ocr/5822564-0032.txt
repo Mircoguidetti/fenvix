@@ -1,0 +1,17 @@
+U.S. Patent Oct. 13, 1998 Sheet 30 of 46 5,822,564
+
+Jo0e—
+bypass
+clk
+din{3:0] dout[3:0]
+load sout
+scan
+sin
+scan_cellx4
+FIG. 38
+
+scan_cellx2
+
+3902
+
+FIG. 39

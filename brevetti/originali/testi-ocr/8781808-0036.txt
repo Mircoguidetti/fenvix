@@ -1,0 +1,47 @@
+Figure 27 (continued)
+
+From $310 $312
+4 5300 Yes
+
+[Vy
+
+I-forwardis needed
+
+es
+
+f rol
+
+Execute roll-back No
+$318 (R)
+
+1.Pass 1ts actual output, that 1s the result of the simulation, to other
+
+local simulation which is the actual output as its input, and compare the
+actual input and the expected input.
+
+9.1f the present simulation time of local simulation is equal to the
+imulation end time, GOTO F
+
+Generate a checkpoint at S32!
+the present simulation Yes
+point
+
+he actual input and the-~
+expected input match predertermine
+
+Rol!-back is
+performed after
+determining the
+actual roll-back
+time
+
+. No
+roll-back is needed 3316 To $302
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 34 of 55
+
+US 8,781,808 B2

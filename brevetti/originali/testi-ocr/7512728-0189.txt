@@ -1,0 +1,159 @@
+US 7,512,728 B2
+
+171
+
+hardware array 2190. One by one, the pointers will latch these
+1/O data in during this cycle when the software clock was
+delivered to the external interface. When all data have been
+latched in, the RCC computing system can generate another
+software clock again to latch in more data at another software
+clock cycle, if desired. For data-out operations, the RCC
+computing system can deliver the software clock to the exter-
+nal interface and subsequently control the gating of data from
+the internal nodes of the hardware model in the RCC hard-
+ware array 2190 to the external interface with the aid of
+pointers. Again, one by one, the pointers will gate data from
+the internal nodes to the external interface. If more data needs
+to be delivered to the external interface, the RCC computing
+system can generate another software clock cycle and then
+activate selected pointers to gate data out to the external
+interface. The generation of the software clock is strictly
+controlled and thus allows the coverification system to syn-
+chronize data delivery and data evaluation between the cov-
+erification system and any external I/O devices are coupled to
+the external interface.
+
+Scan control line 2173 is used to allow the coverification
+system 2140 to scan the data buses 2132, 2136, 2137, and
+2138 for any data that may be present. The logic in the
+external I/O controller 2151 supporting the scan signal is a
+pointer logic where various inputs are provided as outputs for
+a specific time period before moving on to the next input via
+a MOVE signal. This logic is analogous to the scheme shown
+in FIG. 11. In effect, the scan signal functions like a select
+signal for a multiplexer except that it selects the various inputs
+to the multiplexer in round robin order. Thus, in one time
+period, the scan signal on scan control line 2173 samples data
+bus 2132 for data that may be coming from the target system
+2120. At the next time period, the scan signal on scan control
+line 2173 samples data bus 2136 for data that may be coming
+an external I/O device that may be coupled there. At the next
+time period, data bus 2137 is sampled, and so on, so that the
+coverification system 2140 can receive and process all pin-
+out data that originated from the target system 2120 or the
+external I/O devices during this debug session. Any data that
+is received by the coverification system 2140 from sampling
+the data buses 2132, 2136, 2137, and 2138 are transported to
+the external buffer 2154 via the external I/O controller 2152.
+
+Note that the configuration illustrated in FIG. 69 assumes
+that the target system 2120 contains the primary CPU and the
+user design is some peripheral device, such as a video con-
+troller, network adapter, graphics adapter, mouse, or some
+other support device, card, or logic. Thus, the target system
+2120 contains the target applications (including the operating
+system) coupled to the primary PCI bus 2129, and the cov-
+erification system 2140 contains the user design and is
+coupled to the secondary PCI bus 2132. The configuration
+may be quite different depending on the subject of the user
+design. For example, if the user design was a CPU, the target
+application would run in the RCC computing system 2141 of
+the coverification system 2140 while the target system 2120
+would no longer contain the central computing system 2121.
+Indeed, the bus 2132 would now be a primary PCI bus and bus
+2129 would be a secondary PCI bus. In effect, instead of the
+user design being one of the peripheral devices supporting the
+central computing system 2121, the user design is now the
+main computing center and all other peripheral devices are
+supporting the user design.
+
+The control logic for transporting data between the exter-
+nal interface (external I/O expander 2139) and the coverifi-
+cation system 2140 is found in each board 2145-2149. The
+primary portion of the control logic is found in the external
+V/O controller 2152 but other portions are found in the various
+
+=
+ca
+
+20
+
+we
+oa
+
+35
+
+172
+
+internal 1/O controllers (e.g., 2156 and 2158) and the recon-
+figurable logic elements (e.g., FPGA chips 2159 and 2165).
+For instructional purposes, it is necessary only to show some
+portion of this control logic instead of the same repetitive
+logic structure for all chips in all boards. The portion of the
+coverification system 2140 within the dotted line 2150 of
+FIG. 69 contains one subset of the control logic. This control
+logic will now be discussed in greater detail with respect to
+FIGS. 70-73.
+
+The components in this particular subset of the control
+logic include the external I/O controller 2152, the tri-state
+buffer 2179, internal I/O controller 2156 (CTRL 1), the
+reconfigurable logic element 2157 (chip0_1, which indicates
+chip 0 of board 1), and parts of various buses and control lines
+which are coupled to these components. Specitically, FIG. 70
+illustrates that portion of the control logic that is used for
+data-in cycles, where the data from the external interface
+(external I/O expander 2139) and the RCC computing system
+2141 are delivered to the RCC hardware array 2190. FIG. 72
+illustrates the timing diagram of the data-in cycles. FIG. 71
+illustrates that portion of the control logic that is used for
+data-out cycles, where data from the RCC hardware array
+2190 are delivered to the RCC computing system 2141 and
+the external interface (external I/O expander 2139). FIG. 73
+illustrates the timing diagram of the data-out cycles.
+
+Data-In
+
+The data-in control logic in accordance with one embodi-
+ment of the present invention is responsible for handling the
+data delivered from either the RCC computing system or the
+external interface to the RCC hardware array. One particular
+subset 2150 (see FIG. 69) of the data-in control logic is shown
+in FIG. 70 and includes the external I/O controller 2200,
+tri-state buffer 2202, internal I/O controller 2203, recontig-
+urable logic element 2204, and various buses and control lines
+to allow data transport therebetween. The external buffer
+2201 is also shown for this data-in embodiment. This subset
+illustrates the logic necessary for data-in operations, where
+the data from the external interface and the RCC computing
+system are delivered to the RCC hardware array. The data-in
+control logic of FIG. 70 and the data-in timing diagram of
+FIG. 72 will be discussed together.
+
+‘Two types of data cycles are used in this data-in embodi-
+ment of the present invention—a global cycle and a software-
+to-hardware (S2H) cycle. The global cycle is used for any data
+that is directed to all the chips in the RCC hardware array such
+as clocks, resets, and some other S2H data directed at many
+different nodes in the RCC hardware array. For these latter
+“global” S2H data, it is more feasible to send these data out
+via the global cycles than the sequential S2H data.
+
+The software-to-hardware cycle is used to send data from
+he test bench processes in the RCC computing system to the
+RCC hardware array sequentially from one chip to another in
+all the boards. Because the hardware model of the user design
+is distributed across several boards, the test bench data must
+be provided to every chip for data evaluation. Thus, the data is
+delivered sequentially to each internal node in each chip, one
+internal node at a time. The sequential delivery allows a
+particular data designated for a particular internal node to be
+processed by all the chips in the RCC hardware array since the
+hardware model is distributed among a plurality of chips.
+For this data evaluation, the coverification provides two
+address spaces—S2H and CLK. As described above, the S2H
+and CLK space are the primary input from the kernel to the
+hardware model. The hardware model holds substantially all
+the register components and the combinational components
+of the user’s circuit design. Furthermore, the software clock is
+

@@ -1,0 +1,980 @@
+USOO8781808B2
+
+(12) Unlted States Patent
+
+(10) Patent N0.2
+
+Yang
+(54)
+
+(45) Date of Patent:
+
+PREDICTION-BASED DISTRIBUTED
+
+(52)
+
+PARALLEL SIMULATION METHOD
+
+Inventor:
+
+Sei Yang Yang, Busan (KR)
+
+US. Cl.
+Field of Classi?cation Search
+CPC ................................................. .. G06F 17/5022
+USPC
+
+( * ) Notice:
+
+Jul. 15, 2014
+
+USPC .......................................................... .. 703/13
+
+(58)
+(76)
+
+US 8,781,808 B2
+
+Subject to any disclaimer, the term of this
+
+.......................................................... .. 703/ 13
+
+See application ?le for complete search history.
+
+patent is extended or adjusted under 35
+
+U.S.C. 154(b) by 434 days.
+
+(56)
+
+References Cited
+
+(21) Appl_ No; 12/987,481
+
+US. PATENT DOCUMENTS
+
+.
+
+(22)
+
+5,801,938 A
+
+Flled:
+
+Jan“ 10’ 2011
+
+(65)
+
+Prior Publication Data
+US 2011/0184713A1
+
+6,182,258 B1
+
+JUL 28, 2011
+
+Related US. Application Data
+
+(63)
+
+_
+
+_
+
+_
+
+9/1998 Kalante
+
+6,134,514 A * 10/2000 Liu et aly ....................... .. 703/17
+6,182,247 B1
+1/2001 Hermann et a1.
+
+_
+
+_
+
+Contlnuatlon-m-part of appllcatlon No. 12/089,665,
+
+1/2001 Hollander
+
+6,247,147 B1
+
+6/2001 Beenstra et al.
+
+6,286,114 B1
+6,345,240 B1
+
+9/2001 Veenstra et a1.
+2/2002 Havens
+
+6,389,558 B1
+
+5/2002 Hermann et a1.
+
+6,457,162 B1 *
+
+9/2002 Stanion ....................... .. 716/107
+
+6,460,148 B2
+
+10/2002
+
+?led as application NO. PCT/KR2006/004059 on Oct.
+
+(Commued)
+
+10’ 2006’ now abandoned
+
+(30)
+
+FOREIGN PATENT DOCUMENTS
+
+Foreign Application Priority Data
+
+Oct. 10, 2005
+
+(KR) ...................... .. 10-2005-0095803
+
+Oct. 18, 2005
+
+(KR)
+
+......
+
+. . . .. 10-2005-0098941
+
+D60. 12, 2005
+
+(KR)
+
+......
+
+. . . .. 10-2005-0122926
+
+Dec.
+Jan. 20,
+19, 2006
+
+(KR) ...................... .. 10-2006-0006079
+
+Mar. 1, 2006
+
+(KR)
+
+......
+
+Veenstra et a1.
+
+_
+
+. . . .. 10-2006-0019738
+
+Apr' 25 3 2006
+Apr. 27, 2006
+
+(KR) """"""""""" " 10'2006'0037412
+(KR) ...................... .. 10-2006-0038426
+
+JP
+
+2001256267
+
+9/2001
+
+KR
+
+1020010057800
+
+7/2001
+_
+(Commued)
+
+Primary Examiner i David Silver
+
+Angrrley) Age)”, 0r
+(57)
+
+i Cantor Colburn
+
+ABSTRACT
+
+The simulation consists of a front-end simulation and a back
+end Simulation The front_end Simulation can use an equiva_
+
+May 15, 2006
+
+(KR) - - - - - -
+
+- - - ~~ 10'2006'0043611
+
+lent model at different abstraction level, or a simulation
+
+May 29, 2006
+
+(KR) ~~~~~~~~~~~~~~~~~~~~~~ -- 10'2006'0048394
+
+model for the back-end simulation. The back-end simulation
+
+1111- 23, 2006
+
+(KR) ---------------------- -- 10-2006-0068811
+
+uses the simulation result of front-end simulation so that it can
+
+Sep. 22, 2006
+
+(KR) . . . . . .
+
+. . . .. 10-2006-0092573
+
+run one or more simulation runs sequentially or in parallel.
+
+Sep. 22, 2006
+
+(KR) ...................... .. 10-2006-0092574
+
+Alternatively, models at lower level of abstraction are simu
+
+(51)
+
+Illt- ClG06F 1 7/5 0
+
+G06F 7/62
+
+lated together with a model at higher level of abstraction in
+parallel using two or more simulators.
+
+(2006.01)
+(2006.01)
+
+13 Claims, 55 Drawing Sheets
+
+Computer Network
+
+US 8,781,808 B2
+Page 2
+
+(56)
+
+References Cited
+U.S. PATENT DOCUMENTS
+3/2004 Yang
+6,701,491 B1
+3/2004 Veenstra et a1.
+6,704,889 B2
+6,748,352 B1 * 6/2004 Yuen et a1. .................... .. 703/16
+7/2004 Sanchez et al.
+6,760,898 B1
+6,816,828 B1 * 11/2004 Ikegami ........................ .. 703/15
+6,826,717 B1 11/2004 Draper et a1.
+6,856,950 B1 * 2/2005 Abts et a1. ..................... .. 703/13
+7,020,722 B2 * 3/2006 Sivier et a1. ................. .. 709/248
+4/2006 Rally et a1.
+7,036,046 B2
+
+2002/0116694 A1
+
+8/2002 Fournier et a1.
+
+2002/0133325 A1* 9/2002 Hoare et a1. .................. .. 703/17
+2003/0093569 A1* 5/2003 Sivier et a1. ................. .. 709/248
+2006/0004862 A1
+1/2006 Fisher et a1.
+2006/0117274 A1
+6/2006 Tseng et a1.
+2008/0306721 A1* 12/2008 Yang ............................. .. 703/14
+
+FOREIGN PATENT DOCUMENTS
+KR
+KR
+WO
+
+1020040093310
+1020050116706
+2005093575
+
+* cited by examiner
+
+1/2006
+6/2006
+10/2005
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 1 0f55
+
+US 8,781,808 B2
+
+Figure 1
+
+34
+
+85
+
+82
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 2 0f55
+
+Figure 2
+
+84
+
+35
+
+/\/
+32
+
+computer
+
+US 8,781,808 B2
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 3 0f55
+
+US 8,781,808 B2
+
+Figure 3
+
+i) ESL model
+
+Ii) RTL model
+{_,
+
+.—
+
+?w
+
+~
+
+39
+
+FJ??gj
+L38 38¢ ;_ :?n
+
+[
+
+"
+
+.4732; “385
+
+F“ (3‘91
+
+@7
+3g X
+39
+
+F" ' I
+
+38 381 :32“- M
+
+__*_4 ‘384
+
+E135
+5g
+m m
+
+39
+
+(551
+1 @J35‘
+~-
+
+382 420
+
+I
+
+383
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 4 0f55
+
+US 8,781,808 B2
+
+Figure 4
+
+i) RTL model
+
+Ii) GL model
+
+,
+
+l
+
+WI
+
+,
+
+38 42
+
+L_,,__M_M.__ M _
+
+_ §8__
+
+.m,______ "8.3%,
+I
+
+.
+
+370
+
+887
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 5 0f55
+
+US 8,781,808 B2
+
+Figure 5
+
+843
+
+20
+
+TL‘LH/V1/85
+82
+computer network
+
+343
+
+343
+
+343
+
+H343
+
+880
+
+$381
+
+382
+
+H388
+
+(\J'
+
+(\J
+
+5 [\J'
+
+(\J
+
+35
+
+35
+
+35
+
+35
+
+5%
+
+35
+
+1343
+
+1 i
+
+1 __
+
+1
+
+384
+
+i
+
+US. Patent
+
+Jul. 15, 2014
+
+US 8,781,808 B2
+
+Sheet 6 0f 55
+
+52.3:86
+32m@E:_3
+
+3%__m>30685w8%5885$2?2;9“A;@E:2%29m..z»
+
+5Q562B_$BEG:@20m5E>L@,_e5E uw:9:928.5285%
+@23¢
+
+M»
+%
+x
+MW
+-i
+1
+gmaim22.?as”-5:2%+sz
+
+N
+_
+o
+
+4i.Al!1il.A,‘I:\i.|¢!‘
+
+I:
+15
+z
+NH
+L:E
+T:n
+
+c2665?CEon8smD5w3lgmGxs.2on?Ewm
+
+21%96mA8%9L2%Ii5av:wa
+
+.@$2596:m9
+
+5
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 8 0f 55
+
+US 8,781,808 B2
+
+Figure 8
+actuai input
+
+_>
+rolibachtime
+
+59
+
+50
+404
+possibility of
+run _ with_ex D ected ] data
+
+data
+
+possibie_roiiback_time
+
+4—
+actuai output
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 9 0f55
+
+US 8,781,808 B2
+
+Figure 9
+
+CLK
+
+;
+
+l
+
+.
+
+|
+
+Read
+
+Write
+
+-
+
+\
+
+\
+
+(B,
+
+5.
+
+D r
+
+aa
+
+a’
+
+L
+
+‘1 CE;
+-
+
+(a) Signal—level cycle—accurate data
+i
+
+(
+
+I
+
+3
+
+X
+V
+
+I
+
+LYCIE'
+
+(
+
+accurate
+
+Transaction
+
+aw
+Wait
+
+ReadO
+
+Wail
+
+Readl
+
+WritcO
+
+L
+
+J;
+
+Wn'leT
+
+1%
+
+Wai
+
+1
+
+'
+
+.
+
+:0
+
+(b) ca—transachon data
+l
+Cycle~
+appruximate
+Transaction
+
+I
+
+‘
+
+I
+}
+
+1 Write
+
+T
+
+_A
+
+(c) timed-transaction data
+
+E
+3
+
+,i
+
+l
+
+_.
+
+2g
+
+/H
+Wen /
+'
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 10 0f55
+
+US 8,781,808 B2
+
+Figure 10
+i) ESL model
+,
+
+_,
+
+(A?) DO1_esl
+88
+
+LMMWQ
+
+I
+
+_ _
+
+..M___
+
+005_esl
+
+ii) RTL model
+F “WWW?
+
+F WWW”,
+
+,
+
+I DOLesl , l
+
+r“
+
+“Ln, _
+
+3838
+
+T__.._.
+
+._
+
+006_esl
+
+L,
+
+001_m
+,__
+
+_,l
+
+4 002_m }
+_,,___,
+
+*38
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 11 0155
+
+Figure 11
+
+1) DO_t_mixed(1)
+
+2) DO_t_mi><ed(2)
+
+US 8,781,808 B2
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 13 0f55
+
+US 8,781,808 B2
+
+Figure 13
+
+ESL design
+
+RTL design
+
+_
+
+ESL
+
+verification
+
+an"
+
+verification
+
+GL
+
+‘ 6L des'gn
+
+timing verification
+
+end
+
+end
+
+US. Patent
+
+Jul. 15, 2014
+
+Sheet 14 0155
+
+Figure 14
+
+lGeavtel
+
+mixed RTLIG
+
+RTL
+
+Progressive refinement process
+
+US 8,781,808 B2
+
+US. Patent
+
+Jul. 15, 2014
+
+US 8,781,808 B2
+
+Sheet 15 0f 55
+
+“Ga
+
+“GamummooQuamun
+
+“Ga
+mun
+moo“Ga
+“Ga
+mg
+m8
+
+US. Patent
+
+Jul. 15, 2014
+
+US 8,781,808 B2
+
+Sheet 16 0f 55
+
+.238m:
+\mi28me5
+
+x6
+??u
+;
+x6
+m#n no
+
+EHDQUO“E 26@2 “HQQB Ho50RESu E£m32am
+
+;u
+H9
+
+new RE go n
+
+530 ? minoEwc
+
+5oB2lEm%# 8“;gEeSn, 62 ;. 0:850.
+
+no
+gm
+H2u
+
+ncm
+
+25b6.;
+
+A
+
+US. Patent
+
+Jul. 15, 2014
+
+@.m:3235:
+
+vAv.50?
+U@50:50.Son5E#2.23cz:0o85u:0J.
+
+US 8,781,808 B2
+
+Sheet 17 0f 55
+
+Sou“v:;Sou_w?mEsn|ouan AE;EonSou36560%o+nu
+
+"A#50.m2i5S:no8rn:3
+A.x62E3z6s8En
+:55LE i6:55
+
+B"5S“8o:c0
+
+2"5?8:
+
+"cESosewnvazm
+
+22?:Sonnou
+
+minoEucw
+
+:52um; 2639:
+
+8:63508: 5"S“9o:n0 3”:"S@2on
+
+gown
+
+vcw
+
+minoEcw
+
+US. Patent
+
+:
+$53
+
+Jul. 15, 2014
+
+.A“V58.V582c5:e6,r852i0g83o.i
+
+v26384.?BQEbDisgWjIwOédC:
+
+SH:“Avgov558:2%2.;58%is2;“H2
+
+“2?69;,2 2135;02%83
+2\m52:8%;,
+
+Q2 65
+
+Sheet 18 0f 55
+
+US 8,781,808 B2
+
+8&26$:SS“@69%0.@95@268229:
+EM:re..AB20.2a:56li832/6.% _B.2s_§E0389oQ:25%S8:3
+
+A
+N
+E
+2
+O
+£
+5
+3
+0
+1
+8
+6
+©
+8HaEQ"sOI,:EU
+
+5is593538"29H63820: u"632;X3QE:QE
+2:3F88%;, "568:so"E@2
+
+I283
+. .?EIV»1OEZOISO
+
+"2$25
+
+i
+
+568
+
+REE
+
+

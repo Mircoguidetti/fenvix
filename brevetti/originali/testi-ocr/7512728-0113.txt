@@ -1,0 +1,158 @@
+US 7,512,728 B2
+
+19
+
+tion time as indicated by process 225, the SEmulation system
+compiles the processed HDL file by performing component
+type analysis. The component type analysis classifies HDL
+components into combinational components, register compo-
+nents, clock components, memory components, and test-
+bench components. Essentially, the system partitions the user
+circuit design into control and evaluation components.
+
+The SEmulation compiler 210 essentially maps the control
+components of the simulation into software and the evalua-
+tion components into software and hardware. The compiler
+210 generates a software model for all HDL components. The
+software model is cast in code 215. Additionally, the SEmu-
+lation compiler 210 uses the component type information of
+the HDL file, selects or generates hardware logic blocks/
+elements from a library or module generator, and generates a
+hardware model for certain HDL components. The end result
+is a so-called “bitstream” configuration file 220.
+
+In preparation for run-time, the software model in code
+form is stored in main memory where the application pro-
+gram associated with the SEmulation program in accordance
+with one embodiment of the present invention is stored. This
+code is processed in the general purpose processor or work-
+station 240. Substantially concurrently, the configuration file
+220 for the hardware model is used to map the user circuit
+design into the reconfigurable hardware boards 250. Here,
+those portions of the circuit design that have been modeled in
+hardware are mapped and partitioned into the FPGA chips in
+the reconfigurable hardware boards 250.
+
+As explained above, user test-bench stimulus and test vec-
+tor data as well as other test-bench resources 235 are applied
+to the general purpose processor or workstation 240 for simu-
+lation purposes. Furthermore, the user can perform emulation
+of the circuit design via software control. The reconfigurable
+hardware boards 250 contain the user’s emulated circuit
+design. This SEmulation system has the ability to let the user
+selectively switch between software simulation and hardware
+emulation, as well as stop either the simulation or emulation
+process at any time, cycle-by-cycle, to inspect values from
+every component in the model, whether register or combina-
+tional. Thus, the SEmulation system passes data between the
+test-bench 235 and the processor/workstation 240 for simu-
+lation and the test-bench 235 and the reconfigurable hardware
+boards 250 via data bus 245 and processor/workstation 240
+for emulation. Ifa user target system 260 is involved, emula-
+tion data can pass between the reconfigurable hardware
+boards 250 and the target system 260 via the emulation inter-
+face 255 and data bus 245. The kernel is found in the software
+simulation model in the memory of the processor/workstation
+240 so data necessarily pass between the processor/worksta-
+tion 240 and the reconfigurable hardware boards 250 via data
+bus 245.
+
+FIG. 4 shows a flow chart of the compilation process in
+accordance with one embodiment of the present invention.
+The compilation process is represented as processes 205 and
+210 in FIG. 3. The compilation process in FIG. 4 starts at step
+300. Step 301 processes the front end information. Here, gate
+level HDL code is generated. The user has converted the
+initial circuit design into HDL form by directly handwriting
+the code or using some form of schematic or synthesis tool to
+generate the gate level HDL representations of the code. The
+SEmulation system parses the HDL file Gn ASCII format)
+into a binary format so that behavior level code, register
+transfer level (RTL) code, and gate level code can be reduced
+to an internal data structure form usable by the SEmulation
+system. The system generates a source design database con-
+taining the parsed HDL code.
+
+BR
+on
+
+20
+
+Step 302 performs component type analysis by classifying
+HDL components into combinational components, register
+components, clock components, memory components, and
+test-bench components as shown in component type resource
+303. The SEmulation system generates hardware models for
+register and combinational components, with some excep-
+tions as discussed below. Test-bench and memory compo-
+nents are mapped in software. Some clock components (e.g.,
+derived clocks) are modeled in hardware and others reside in
+the software/hardware boundary (e.g., software clocks).
+
+Combinational components are stateless logic components
+whose output values are a function of current input values and
+do not depend on the history of input values. Examples of
+combinational components include primitive gates (e.g.,
+AND, OR, XOR, NOT), selector, adder, multiplier, shifter,
+and bus drivers.
+
+Register components are simple storage components. The
+state transition of a register is controlled by a clock signal.
+One form of register is edge-triggered which may change
+states when an edge is detected. Another form of register is a
+latch, which is level triggered. Examples include flip-flops
+(D-type, JK-type) and level-sensitive latches.
+
+Clock components are components that deliver periodic
+signals to logic devices to control their behavior. Typically,
+clock signals control the update of registers. Primary clocks
+are generated from self-timed test-bench processes. For
+example, a typical test-bench process for clock generation in
+Verilog is as follows:
+
+always begin
+
+Clock=0;
+
+#5;
+
+Clock=1;
+
+#5;
+
+end;
+
+According to this code, the clock signal is initially at logic
+“0.” After 5 time units, the clock signal changes to logic “1.”
+After 5 time units, the clock signal reverts back to logic “0.”
+Usually, the primary clock signals are generated in software
+and only a few (ie., 1-10) primary clocks are found in a
+typical user circuit design. Derived or gated clocks are gen-
+erated from a network of combinational logic and registers
+that are in turn driven by the primary clocks. Many (i.e., 1,000
+or more) derived clocks are found in a typical user circuit
+design.
+
+Memory components are block storage components with
+address and control lines to access individual data in specific
+memory locations. Examples include ROM, asynchronous
+RAM, and synchronous RAM.
+
+Test-bench components are software processes used to
+control and monitor the simulation processes. Accordingly,
+these components are not part of the hardware circuit design
+under test. Test-bench components control the simulation by
+generating clock signals, initializing simulation data, and
+reading simulation test vector patterns from disk/memory.
+Test-bench components also monitor the simulation by
+checking for changes in value, performing value change
+dump, checking asserted constraints on signal value relations,
+writing output test vectors to disk/memory, and interfacing
+with various waveform viewers and debuggers.
+
+The SEmulation system performs component type analysis
+as follows. The system examines the binary source design
+database. Based on the source design database, the system
+can characterize or classify the elements as one of the above
+component types. Continuous assignment statements are
+classified as combinational components. Gate primitives are

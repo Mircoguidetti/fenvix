@@ -1,0 +1,174 @@
+US 8,751,211 B2
+
+23
+
+to maximize the sizes while minimizing the numbers of the
+inputs and a number of memory access operations performed
+by each of the PEGs.
+31. A method for design simulation, comprising:
+partitioning a logical verification task ofa design into a first
+plurality of atomic Processing Elements (PEs);
+determining execution dependencies between the PEs,
+each execution dependency specifying that a respective
+first PE is to be executed before a respective second PE;
+providing a multiprocessor device which comprises a sec-
+ond plurality of processors operating in parallel and
+schedules the PEs for execution by the processors
+according to a built-in scheduling policy of the micro-
+processor device;
+computing an order for executing the PEs on the multipro-
+cessor device, the order formed of a sequence of slots to
+which the PEs are assigned, such that each second PE
+depending on a first PE is located in the order at least a
+predetermined number of slots after the respective first
+PE such that the order induces concurrent execution of
+the PEs by different ones of the processors without vio-
+lating the execution dependencies irrespective of the
+scheduling policy of the multiprocessor device;
+providing the PEs and the computed order to the multipro-
+cessor device for execution according to the scheduling
+policy, so as to produce a simulation result; and
+verifying a performance of the design responsively to the
+simulation result,
+wherein executing the PEs comprises evaluating simula-
+tion state values at respective time intervals, and storing
+the simulation state values in at least one operational
+mode selected from a group of modes consisting of a
+continuous mode in which the simulation state values
+are stored continuously, and a snapshot mode in which
+only selected snapshots of the simulation state values are
+stored.
+32. A computing method, comprising:
+representing a computing task by a first plurality of atomic
+Processing Elements (PEs) having execution dependen-
+cies, each execution dependency specifying that a
+respective first PE is to be executed before a respective
+second PE;
+computing an order for executing the PEs on a multipro-
+cessor device, which comprises a second plurality of
+processors operating in parallel and schedules the PEs
+for execution by the processors according to a built-in
+scheduling policy of the multiprocessor device, such
+that each second PE depending on a first PE is located in
+the order at least a predetermined number of slots after
+the respective first PE so that the order induces concur-
+rent execution of the PEs by different ones of the pro-
+cessors without violating the execution dependencies
+irrespective of the scheduling policy of the multiproces-
+sor device; and
+executing the PEs on the processors in accordance with the
+computed order and the scheduling policy, to produce a
+result of the computing task,
+wherein computing the order comprises preserving the
+execution dependencies by inserting dummy PEs into
+the order.
+33. Apparatus for design simulation, comprising:
+an interface, which is coupled to accept a definition of a
+verification task of a design to be simulated; and
+a Central Processing Unit (CPU), which is arranged to
+partition the definition into a first plurality of atomic
+Processing Elements (PEs) having execution dependen-
+cies, each execution dependency specifying that a
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+24
+
+respective first PE is to be executed before a respective
+second PE, to compute an order for executing the PEs on
+a multiprocessor device, which comprises a second plu-
+rality of processors operating in parallel and schedules
+the PEs for execution by the processors according to a
+built-in scheduling policy of the microprocessor device,
+such that each second PE depending on a first PE is
+located in the order at least a predetermined number of
+slots after the respective first PE so that the order induces
+concurrent execution of the PEs by different ones of the
+processors without violating the execution dependen-
+cies irrespective of the scheduling policy of the multi-
+processor device, and to cause the processors to execute
+the PEs in accordance with the computed order and the
+scheduling policy so as to simulate the design,
+wherein the CPU is arranged to identify multiple subsets of
+the PEs, such that each subset comprises the PEs that are
+affected by a respective external event applied to the
+design, and to compute respective orders for executing
+the PEs within each of the subsets.
+
+34. The apparatus according to claim 33, wherein the mul-
+tiprocessor device comprises a Graphics Processing Unit
+(GPU).
+
+35. The apparatus according to claim 33, wherein the mul-
+tiprocessor device comprises at least one device type selected
+froma group of types consisting of a Digital Signal Processor
+and a multi-core Central Processing Unit (CPU).
+
+36. The apparatus according to claim 33, wherein the veri-
+fication task comprises at least one element selected from a
+group of elements consisting of the design and a test environ-
+ment for testing the design.
+
+37. The apparatus according to claim 33, wherein the CPU
+is arranged to compute the order by dividing the PEs into a
+sequence of execution phases that are to be executed in suc-
+cession so as to preserve the dependencies, and to cause the
+processors to execute the PEs in a given execution phase only
+after the PEs in a preceding execution phase in the sequence
+are fully executed.
+
+38. The apparatus according to claim 37, wherein the CPU
+is arranged to invoke the multiprocessor device to execute the
+preceding execution phase, and to invoke the multiprocessor
+device to execute the given execution phase after execution o
+the preceding execution phase is completed.
+
+39. The apparatus according to claim 33, wherein the CPU
+is arranged to order the PEs such that a time separation
+between the PEs specified in each execution dependency is
+not lower than a predefined minimum separation.
+
+40. The apparatus according to claim 39, wherein the CPU
+is arranged to identify a first subset of the PEs, which depend
+on PEs whose execution has not yet started, to identify a
+second subset of the PEs, which depend on PEs whose execu-
+tion has started but is not yet completed, and to give priority
+in the order to the PEs, which are ready for execution and
+which provide input to a longest path of dependent PEs.
+
+41. The apparatus according to claim 39, wherein the CPU
+is arranged to identify a first subset of the PEs, which depend
+on PEs whose execution has not yet started, to identify a
+second subset of the PEs, which depend on PEs whose execu-
+tion has started but is not yet completed, and to give priority
+in the order to the PEs that are ready for execution and whose
+execution would transition a highest number of the PEs from
+the first subset to the second subset.
+
+42. The apparatus according to claim 33, wherein the pro-
+cessors in the multiprocessor device are arranged in modules,
+such that the processors in each module access a device
+memory of the multiprocessor device jointly, and wherein the
+

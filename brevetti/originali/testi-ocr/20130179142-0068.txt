@@ -1,0 +1,95 @@
+US 2013/0179142 Al
+30
+
+comparing the first output with a second output generated
+at a second simulation time following the first simula-
+tion time in the current local simulation; and
+
+transmitting values of the second output and position infor-
+mation of the values from the current local simulation to
+at least one remaining local simulation among the plu-
+tality of local simulations in response to a determination
+of a mismatch between the first output and the second
+output.
+
+14. The method of claim 13, wherein the local simulations
+are performed by a plurality of design verification appara-
+tuses, respectively, connected to each other through a net-
+work.
+
+15. The method of claim 13, further comprising:
+
+generating an input required at the second simulation time
+
+using an input generated at the first simulation time, the
+values and the position information of the value in the at
+least one remaining local simulation; and
+
+executing the at least one remaining local simulation using
+
+the input generated for the second simulation time.
+
+16. A non-transitory computer readable recording medium
+for recording a computer program for executing the distrib-
+uted parallel simulation method of claim 13.
+
+17. A distributed parallel stmulation method, comprising:
+
+generating an actual output using a local design object in a
+
+current local simulation of a plurality of local simula-
+tions;
+
+comparing an expected output with the actual output;
+
+determining a mismatch between the actual output and the
+
+expected output; and
+
+Jul. 11, 2013
+
+transmitting one or more values of the actual output and
+position information of the one or more values from the
+current local simulation to a remaining local simulation
+of the plurality of local simulations in response to the
+determination of the mismatch.
+
+18. The method of claim 17, wherein the local design
+object is included in a model at a specific abstraction level.
+
+19. The method of claim 17, further comprising perform-
+ing the local simulations by a plurality of design veritication
+apparatuses connected to each other through a network.
+
+20. The method of claim 17, further comprising:
+
+generating one or more inputs from at least one of the
+
+expected input, the one or more values, and the position
+information of the one or more values; and
+
+executing the remaining local simulation using the one or
+
+more inputs.
+
+21. The method of claim 17, wherein generating the actual
+output comprises generating the actual output based on
+expected inputs used in a run-with-expected input/output
+mode or actual inputs used in a run-with-actual input/output
+mode.
+
+22. The method of claim 17, further comprising:
+
+detecting a number of matches between the expected input
+
+and the actual input while the current local simulation
+executes in a run-with-actual input/output mode using
+the actual input; and
+
+switching the current local simulation to a run-with-ex-
+
+pected input/output mode using the expected input
+based on a result generated in response to detecting the
+number of matches.
+
+* * * * %

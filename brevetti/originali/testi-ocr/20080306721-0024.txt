@@ -1,0 +1,133 @@
+US 2008/0306721 Al
+
+to the gate-level net-list as well as the functional verification
+using original design codes. However, the detailed descrip-
+tion is mainly focused on the functional verification because
+same techniques are easily applicable to gate-level verifica-
+tion or timing verification as well. Moreover, the functional
+verification can be done at RTL(Register Transfer Level), but
+also durable at behavioral-level or transaction-level which is
+even higher abstraction level than RTL. But, the detailed
+description is also assumed that the functional verification is
+at RTL mostly. Besides, the proposed method can be even
+applicable to the hybrid-level of verification which spans
+more than one design abstraction level. Said verification soft-
+ware instruments the additional code or circuit after reading
+the design codes in an automatic way. The instrumented code
+or circuit are basically additional HDL codes, SDL codes,
+HVL codes, C/C++ codes, simulation commands, or even
+more than one of those. During the simulation, they make
+possible to save either the simulation states or the states of
+design objects (to be explained later) which needs the visibil-
+ity in DU and even the states of TB in some cases at the regular
+interval or more than one discrete simulation times, and later
+to start re-simulations from those saved simulation states or
+design objects states when the visibility is required. If the
+design states of one or more design objects in DUV, which
+requires the visibility, are saved but the states of TB are not
+saved, then the values on all of inputs and bi-directional
+input/outs in input mode are saved during the entire simula-
+tion period. The saving could be by every event, every cycle,
+or every transaction. A simulation state is represented by all
+dynamic and static information of a simulator at the specific
+simulation time during the execution of simulation. This is
+pretty similar to the state information of a program(process or
+thread) that makes possible the context switching between
+wait and resume in the multi-programming environment. A
+design state of a design object is represented by the values of
+all signals and variables in the design object. The design states
+of a design object can be classified into a complete design
+state or an incomplete design state, and minimal design state
+is a special case of incomplete design state. A complete
+design state of a design object is defined by the values of all
+signals and variables at a specific simulation time in the
+design object, and an incomplete design state of a design
+object is defined by the value(s) of at least one signal or
+variable at a specitic simulation time in the design object.
+Also, a minimal design state in a design object is defined by
+the values ofall signals or variables in the design object which
+represent the outputs of storage elements (flipflops, latches,
+or memory cells), and if combinational feedback loops exist
+in the design object, any signals and variables on each loop. A
+TB state is defined by the values ofall variables and signals in
+TB at a specific simulation time. When the simulation is
+resumed from either one of the saved simulation states, or one
+of the saved design states of design objects in DUV and in
+some cases one of the saved TB states together (if the design
+states of the design objects in DUV are saved but the TB states
+are not saved, then the simulation should be resumed from
+one of the saved design states of design objects in DUV with
+the values of all inputs and all bi-directional input/outs in
+input mode saved in every event, every cycle, or every trans-
+action during the entire simulation period), the dumping on
+either all signals and variables or some specific signals or
+variables in the design codes can be carried out during the
+re-simulation. When using HDL simulators (for example,
+Verilog simulators, VHDL simulators or SystemVerilog
+
+Dec. 11, 2008
+
+simulators), an example of saving simulation states is to use a
+simulation system task, save (in case of NC-Verilog, Verilog-
+XL, or VCS) or checkpoint (in case of ModelSim) command,
+and an example of re-simulating with a specific simulation
+state is to use another simulation system task, restore (in case
+of NC-Verilog, Verilog-XL, or VCS) or restart (in case of
+ModelSim) command. Also, to re-simulate from a specific
+design state of one or more design objects previously saved as
+the initial state, the simulation should be started with said
+signals and variables in said design objects having said pre-
+viously saved values. ‘To do this, various methods in simula-
+tors, which provide controllability over the design, can be
+used. XMR(Cross Module Reference), force/release proce-
+dural statement, or some system tasks such as PLI/VPI/FLI
+are some of examples that can provide controllability. There-
+fore, the verification software in said verification apparatus of
+the present invention instruments the additional code or cir-
+cuit to the original code, and these instrumented codes or
+circuits are responsible for doing these explained above in an
+automatic way. Such simulation technique can increase the
+performance and efficiency of the verification with following
+reason. As mentioned already, it is inevitable to probe some
+specific signals or variables in the design code at some spe-
+cific period of simulation time to find and correct design
+errors. However, the problem lies in the fact that it is not
+possible to predict which specific signals or variables in the
+design are need to be probed at which specific period of
+simulation time prior to a simulation run. Therefore, it is
+possible to select some signals or variables to be probed only
+after a simulation is run at first and its result is evaluated.
+Then, while the 2”” simulation is executed from simulation
+time 0 until the time when the 1” simulation is terminated, the
+dump on those selected signals or variables is carried out
+during a specific simulation period. But, the design error
+cannot be located at the 2”” simulation, new signals or vari-
+ables must be selected for probe and another simulation run
+needs to be executed from the simulation time 0 again. This
+process must be repeated many times until the location of the
+design bug is finally identified. This repeated many simula-
+tion runs contribute very long overall verification time as
+every simulation run needs to start at the simulation time 0. To
+avoid these repeated simulations, the 1° simulation run
+should be executed while dumping all signals and variables in
+the design code after selecting all of them to be probed before
+starting the simulation run. However, the simulation time
+could be easily increased by the factor of 2 to 10 times or even
+more if the dumping over all signals and variables in the
+design code is carried out in the simulation than the simula-
+tion time without dumping. Moreover, the data size of simu-
+lation waveform dumped during entire the simulation time for
+all signals and variables in the design code could be easily
+exceeded to couples of tens to hundreds of giga-bytes. To save
+this huge simulation waveform data, a very large capacity of
+hard disk is required and the bring-up time of this data, which
+has stored in a specific format (for example, VWCD/extended-
+VCD in Verilog, FSDB from Novas, or simulator-vendor
+specific compressed file format such as SHM/VCD+) in a
+hard disk, to any waveform viewer takes a very long time. All
+of these also contribute the increase of total verification time.
+The simulation technique proposed in the present invention
+consists of a pair of simulation runs which are divided into
+front-stage simulation run and back-stage simulation runs.
+The front-stage simulation run is executed as fast as possible
+by not to dump all of signals and variables in the design code.

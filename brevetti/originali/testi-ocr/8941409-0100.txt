@@ -1,0 +1,166 @@
+US 8,941,409 B2
+
+53
+
+signal, a constant “0” value, a constant “1” value, and an
+additional input, e.g., the “init” input of the multiplexer 4410.
+
+The master latch 4510 operates at the rate of the sub-cycle
+clock. At each sub-cycle, the master latch 4510 saves a signal
+received from the source multiplexer 4405 and sends it to one
+of its slave latches. Each of the twelve slave latches 4520-
+4531 operates at the rate of the user clock, but at different
+phase. At each sub-cycle, one of the slave latches 4520 is
+enabled by its clock signal to saves the signal received from
+the shared master latch 4510 and holds it fora duration equals
+to one user clock cycle before providing the signal to the
+destination multiplexer 4410. In some embodiments, the
+slave latches 4520-4531 rotate and take turn at every sub-
+cycle to save the signal coming from the master latch 4510.
+The low power conduit 4500 of some embodiments allows
+using user signal to enable the slave latches 4520-4531 so that
+each of the slave latches can hold a value for more than one
+user clock cycle. In some embodiments, each slave latch has
+a feedback path to send its output back to its input in order to
+prevent bit flickering.
+
+The circuit 4500 can perform all the features of the circuit
+4400 described above. Moreover, because the low power
+sub-cycle reconfigurable conduit 4500 have a shared master
+latch 4510 for the twelve slave latches 4520, it saves space on
+the reconfigurable IC. In addition, because the slave latches
+4520-4531 operate at the rate of the user clock cycle, the low
+power sub-cycle reconfigurable conduit 4500 can efficiently
+hold a value for several sub-cycles while consuming very
+little power.
+V. Arithmetic Elements within the Routing Fabric
+
+In addition to having storage elements, the configurable
+routing fabric of some embodiments further includes arith-
+metic elements that can configurably perform arithmetic
+operations such as add and compare.
+
+FIG. 46 illustrates an arithmetic element 4600 that uses
+LUTs in the arithmetic operations. As illustrated in this fig-
+ure, the arithmetic element 4600 is a 4-bit adder that operates
+through LUTs 0-3. The circuit 4600 includes the LUT 0-3,
+four propagate/generate circuits 4625, 4630, 4635, and 4640,
+and four carry look-ahead logic blocks 4650, 4655, 4660, and
+4665. The propagate/generate circuits 4625, 4630, 4635, and
+4640 produces the propagate (p) and generate (g) values for
+propagating and generating carry signals. The carry look-
+ahead logic blocks 4650, 4655, 4660, and 4665 calculates
+carry input for each bit position without having to wait for
+carry bit to propagate from less significant bit positions. The
+LUTs 0-3 are used to compute the sum bits (s).
+
+The LUTs 0-3 receive inputs from IMUXs 4605, 4606,
+4607, and 4608, respectively. Each LUT receives three inputs
+a, b, and ¢ through its associated IMUX, where a and b are
+one-bit binary values from each operand and ¢ is a carry
+signal. The LUT then performs an add operation on a, b, and
+c, and generates a sum s, which is equal to a®b@c. Each of
+the four propagate/generate circuits 4625-4640 receives aand
+b as inputs and produces the propagate and generate values
+accordingly. Each carry look-ahead logic block 4650 calcu-
+late a carry signal for use by a LUT of the next more signifi-
+cant bit to calculate a sum s. Because the carry look-ahead
+logic blocks 4650 calculate its own carry bits without waiting
+for carry bits to propagate from less significant bits, the wait
+time to calculate the result of the larger value bits is reduced.
+
+Since LUTs are used for the arithmetic operations of the
+logic block 4600 (i.e., for generating sum bits s), the arith-
+metic operations have to go through the LUTs and their
+associated IMUXs. This requires the arithmetic element 4600
+to be placed near the LUTs involved in the arithmetic opera-
+tions in order to minimize propagation delay. Furthermore,
+
+20
+
+30
+
+50
+
+35
+
+60
+
+65
+
+54
+
+the LUTs, when configured to generate the sum bits, cannot
+perform other operations. In order to allow LUTs to freely
+perform other functions during the arithmetic operations and
+to place arithmetic elements in the routing fabric, some
+embodiment provides an arithmetic element that does not
+involve LUTs in its arithmetic operations and can be placed in
+the routing fabric.
+
+FIG. 47 illustrates an example ofa routing fabric 4710 that
+includes arithmetic elements 4765 and 4770 that do not
+involve LUTs in their arithmetic operations. Some embodi-
+ments refer to the arithmetic elements 4765 and 4770 as logic
+carry blocks (LCB). As illustrated, LCBs 4765 and 4770 are
+located in the routing fabric 4710 of a configurable IC. LCBs
+4765 and 4770 perform arithmetic operations without using
+LUTs.
+
+As illustrated in FIG. 47, the circuit elements 4720-4760
+include configurable logic circuits, which in some embodi-
+ments include LUTs and their associated IMUXs. The out-
+puts from the circuit elements 4720-4760 are routed through
+the routing fabric 4710 where the outputs can be stored within
+the storage elements of the routing fabric or be stored within
+the circuit elements 4720-4760. In some embodiments, the
+storage elements 4775-4780 can be transparent storage ele-
+ments, clocked storage elements, or hybrid storage elements
+described in previous sections.
+
+The LCBs 4765 and 4770 are located in the routing fabric
+4710 and can perform arithmetic operations without involv-
+ing any LUT. In some embodiments, the LCB 4765 is a 4-bit
+LCB that receives its inputs (i.e., operands) from multiple
+RMUXs such as RMUXs 4766 and 4767 and outputs the
+result of its arithmetic operation through RMUX 4768. The
+LCB 4770 is an 8-bit parallel prefix LCB that receives its
+inputs (i.e., operands) through multiple RMUXs such as
+RMUXs 4771 and 4772 and outputs the result of its arithmetic
+operation through RMUX 4773. In some embodiments, each
+bit of input to a LCB comes from a different RMUX.
+
+Because LUTs are not involved in the arithmetic opera-
+tions of the LCBs, the LCBs 4765 and 4770 do not have be
+closed coupled with any LUT. Furthermore, since LUTs are
+not involved in the arithmetic operations of the LCBs, the
+LUTsare free to perform other operations while the LCBs are
+performing the arithmetic operations. As illustrated in FIG.
+47, the LCB 4765 and the LCB 4770 are performing a par-
+ticular arithmetic operation, while the closest configurable
+logic circuits to these LCBs (the configurable logic circuits
+4735, 4740, 4745, 4750, 4755, and 4760) are performing
+operations that are independent of the arithmetic operations.
+This is because LUTs in configurable logic circuits are not
+required for arithmetic operation performed by the LCBs.
+
+A. Logic Carry Block (LCB)
+
+FIG. 48 illustrates an arithmetic element 4800 that does not
+involve LUTs in its arithmetic operations (i.e., an LCB). The
+arithmetic element 4800 is similar to the arithmetic element
+4600. The LCB 4800 is also a 4-bit adder that includes the
+four propagate/generate circuits 4625-4640 and the four carry
+look-ahead logic blocks 4650-4665. The propagate/generate
+circuits 4625, 4630, 4635, and 4640 produces the propagate
+(p) and generate (g) values for propagating and generating
+carry signals. The carry look-ahead logic blocks 4650, 4655,
+4660, and 4665 calculates carry input for each bit position
+without having to wait for carry bit to propagate from less
+significant bit positions. However, instead of LUTs, the LCB
+4800 includes four XOR gates 4805-4820 and four KMUXs
+4845-4860 for computing and producing sum bits s.
+
+Each XOR gate receives three inputs a, b, and c, where a
+and b are one-bit from each operand and c is a carry signal.
+Each XOR gate generates a sum s, which is equal to a®bGc.

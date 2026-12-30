@@ -1,0 +1,29 @@
+U.S. Patent Oct. 13, 1998
+
+EMULATION MEMORY 724g
+
+Sheet 23 of 46
+
+5,822,564
+
+. EMULATION MEMORY x | 4K32 RAM
+ain 32 2 DIN Woata Roara
+32:1 ADDRESS ;
+SELECTORS REGISTERS SCAN
+LOAD
+CLKEN | BYPASS
+
+i
+
+35:1
+SELECTOR
+
+nm
+
+if le le Me le le He I Me Ms
+
+32
+
+TO HLUs
+
+FIG. 27

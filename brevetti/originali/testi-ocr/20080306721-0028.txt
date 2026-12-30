@@ -1,0 +1,142 @@
+US 2008/0306721 Al
+
+absolutely necessary to align two verification times for the
+state information of modified design objects and that of
+unmodified design objects at tm, when two compared values
+become different and all design objects are simulated
+together. One of effective way for doing this is to save the state
+information of design objects one or more time regularly (for
+example, twenty saving in total) during a verification run
+before design modification, and to use them. One method to
+save the dynamic information will be explained in detail
+below.
+
+[0059] If the verification platform is a simulator, there are
+two ways. One is to save the simulation states one or more
+times before the design objects are modified, and use them
+later. This is because the simulation state has any design states
+information completely. There are many techniques to save
+simulation states. To most convenient one is to use a simula-
+tion state saving command (for example, save or checkpoint
+commands in HDL simulators) built in any simulators, or the
+snapshot for an arbitrary program. Second way is to save the
+design states one or more times before the design objects are
+modified during the verification run (for example, simulation
+or simulation acceleration), and use them later. This method is
+especially useful when a hardware-assisted verification plat-
+form is used. The reason is any hardware-assisted veritication
+platforms do not provide snapshot/restart capability unlike to
+simulators.
+
+[0060] A preferred embodiment of the present invention
+will be described below, with reference to the accompanying
+drawings.
+
+[0061] FIG. 1 is an example of the schematic view of the
+design verification apparatus in accordance with the present
+invention.
+[0062] FIG. 2 is another example of the schematic view of
+the design verification apparatus in accordance with the
+present invention.
+
+[0063] FIG. 3 is a schematic view of a simulation process
+by the method proposed in the present invention.
+
+[0064] FIG. 4 is a schematic view of a bug finding and
+removing process throughout the simulation proposed in the
+present invention, which consists of the 1° simulation as the
+front-stage simulation and the post-1° simulations as the
+back-stage simulation.
+
+[0065] FIG. 5(a) is a schematic view showing a verification
+process in the verification using the apparatus showing in
+FIG. 1 or FIG. 2.
+[0066] FIG. 5(4) is a schematic view showing another veri-
+fication process in the verification using the apparatus show-
+ing in FIG. 1 or FIG. 2.
+
+[0067] FIG. 6(a) is a schematic view showing a verification
+process in which the post-1° simulations as the back-stage
+simulation are executed in parallel, using the verification
+apparatus in FIG. 2.
+[0068] FIG. 6(4) is a schematic view showing another veri-
+fication process, in which the post-1° simulations as the back-
+stage simulation are executed in parallel, using the verifica-
+tion apparatus in FIG. 2.
+[0069] FIG. 6(c) is a schematic view showing another veri-
+fication process, in which the post-1° simulations as the back-
+stage simulation are executed in parallel, using the verifica-
+tion apparatus in FIG. 2.
+[0070] FIG. 6(d) is a schematic view showing another veri-
+fication process, in which the post-1° simulations as the back-
+stage simulation are executed in parallel, using the verifica-
+tion apparatus in FIG. 2.
+
+Dec. 11, 2008
+
+[0071] FIG. 7 is another example of the schematic view of
+the design verification apparatus in accordance with the
+present invention.
+[0072] FIG. 8 is an example of the schematic view of the
+design verification apparatus in accordance with the present
+invention which consists of verification software of the
+present invention, at least one computer having at least one
+simulator, and at least one hardware-assisted verification plat-
+form.
+[0073] FIG. 9 is an example of the schematic view of the
+design verification apparatus in accordance with the present
+invention which consists of verification software of the
+present invention, at least two computers having at least two
+simulators, at least one hardware-assisted verification plat-
+form, and a computer network which connects among them.
+[0074] FIG. 10 is an another example of the schematic view
+of the design verification apparatus in accordance with the
+present invention which consists of verification software of
+the present invention, at least one computer having at least
+one simulator, and at least one hardware-assisted verification
+platform.
+
+[0075] FIG. 11 is an example of the schematic view show-
+ing the reuse of the previous verification results in the verifi-
+cation using the apparatus in FIG. 8.
+[0076] FIG. 12 is an example of the schematic view show-
+ing the reuse of the previous simulation results in the veriti-
+cation using the apparatus in FIG, 1.
+[0077] FIG. 13 is an example of the schematic view show-
+ing the fast execution of verification process by re-using the
+verification results of any design objects unaltered on an
+arbitrary verification platform after some design objects are
+modified.
+[0078] FIG. 14 is an example of the schematic view show-
+ing the fast execution of verification process by re-using the
+verification results of any design objects unaltered on an
+arbitrary hardware-assisted verification platform after some
+design objects are modified.
+[0079] FIG. 15 is an example of the schematic view show-
+ing the fast execution of simulation process by re-using the
+simulation results of any design objects unaltered on a simu-
+lator after some design objects are modified.
+
+[0080] Asthe present invention may be embodied in several
+forms without departing from the spirit or essential charac-
+teristics thereof, it should also be understood that the above-
+described embodiments are not limited by any of the details of
+the foregoing description unless otherwise specified, but
+rather should be construed broadly within its spirit and scope
+as defined in the appended claims, and therefore all changes
+and modifications that fall within the meets and bounds of the
+claims, or equivalence of such meets and bounds, are there-
+fore intended to be embraced by the appended claims.
+
+1-121. (canceled)
+
+122. A design verification apparatus comprising: a verifi-
+cation software and one or more simulators, wherein the said
+verification software instruments an additional code or a cir-
+cuit into the design code or into the design net-list in an
+automatic way, so that the necessary information (with which
+one or more post-1st simulations that run as the back-stage
+simulation can be executed against one or more design
+objects in the said design code or in the design net-list) can be
+collected during the 1st simulation run, referred to as the
+front-stage simulation, and the said one or more post-1st

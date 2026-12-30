@@ -1,0 +1,27 @@
+U.S. Patent May 11, 2021 Sheet 26 of 27 US 11,003,471 B2
+
+Ce OU
+
+me Campile hardware component with code for |
+
+display function
+
+Le 4
+
+1804
+I Send(‘compiled hardware component’ to |
+| Hardware Engine) |
+
+1810 _
+ae Scheduler” S No
+x is between 2 renner
+— clocks 2
+
+., “a
+_ “
+NO “
+
+1812 Yes
+Dequeue ‘display(sy from Interrupt Queue
+
+FIG. 18A

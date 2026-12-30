@@ -1,0 +1,15 @@
+U.S. Patent Mar. 31, 2009 Sheet 84 of 102 US 7,512,728 B2
+
+TIGF DFF
+Original DFF
+©
+D Q
+CLK > “aon
+FIG, 81(A)
+
+TIGF DFF and Edge Detector__s491
+D
+
+Trigger
+
+Edge Detector FIG. 81(B)

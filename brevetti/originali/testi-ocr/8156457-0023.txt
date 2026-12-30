@@ -1,0 +1,27 @@
+US 8,156,457 B2
+
+15 16
+information that preserves behavioral and synthesiz- generating a data flow representation of the hardware,
+able characteristics of the HDL description during based on a hardware description language (HDL)
+simulation; description, the data flow representation describing a
+generate code from the data flow representation; and flow of data through various components of the hard-
+
+5 ware, the data flow representation including compatibil-
+ity information that preserves behavioral and synthesiz-
+able characteristics of the HDL description during
+simulation;
+
+generating code from the data flow representation; and
+
+executing the code concurrently.
+
+execute the code concurrently; and
+
+amemory coupled to the processor and configured to pro-
+
+vide the processor with instructions.
+
+26. A computer program product for simulating hardware,
+the computer program product being embodied in a non- ,
+transitory computer readable storage medium and comprising
+computer instructions for: a

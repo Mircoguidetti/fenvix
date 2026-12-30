@@ -1,0 +1,2238 @@
+US008516454B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Mizrachi et al.
+
+(54)
+
+(58)
+
+EFFICIENT PARALLEL COMPUTATION OF
+DEPENDENCY PROBLEMS
+
+US 8,516,454 B2
+Aug. 20, 2013
+
+Field of Classi?cation Search
+None
+
+See application ?le for complete search history.
+
+(75) Inventors: Shay Mizrachi, Hod-Hasharon (IL); Uri
+Tal, Netanya (IL); Tomer Ben-David,
+Yavne (IL)
+
+(56)
+
+U.S. PATENT DOCUMENTS
+6,144,932 A
+11/2000 Hachiya
+
+(73) Assignee: Rocketick Technologies Ltd., Ramat
+Gan (IL)
+(*)
+
+Notice:
+
+References Cited
+
+7,353,157 B2
+
+(Continued)
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+U.S.C. 154(b) by 350 days.
+
+(21) Appl. N0.:
+
+4/2008 WasyncZuk et a1.
+
+FOREIGN PATENT DOCUMENTS
+WO
+
+2010004474 A2
+
+1/2010
+
+OTHER PUBLICATIONS
+
+12/994,153
+
+(22)
+
+PCT Filed:
+
+Jun. 30, 2009
+
+(86)
+
+PCT No.:
+
+PCT/IB2009/052820
+
+§ 371 (O0)’
+(2), (4) Date:
+
+Nov. 23, 2010
+
+Cadambi et al., “A Fast, Inexpensive and Scalable Hardware Accel
+eration Technique for Functional Simulation”, Proceedings of the
+39th IEEE ACM Design Automation Conference (DAC 2002), pp.
+570-575, New Orleans, USA, Jun. 10-14, 2002.
+
+(Continued)
+Primary Examiner * Chuck Kendall
+
+(87)
+
+PCT Pub. No.: WO2010/004474
+
+(74) Attorney, Agent, orFirm * D. Kligler I.P. Services Ltd.
+
+PCT Pub. Date: Jan. 14, 2010
+
+(65)
+
+(57)
+
+US 2011/0067016A1
+
+ABSTRACT
+
+A computing method includes accepting a de?nition of a
+
+Prior Publication Data
+
+computing task (68), which includes multiple atomic Pro
+
+Mar. 17, 2011
+
+cessing Elements (PEsi76) having execution dependencies
+(80). Each execution dependency speci?es that a respective
+?rst PE is to be executed before a respective second PE. The
+computing task is compiled for concurrent execution on a
+
+Related US. Application Data
+
+(60)
+
+Provisional application No. 61/079,461, ?led on Jul.
+
+multiprocessor device (32), which includes multiple proces
+
+10, 2008, provisional application No. 61/086,803,
+
+sors (44) that are capable of executing a ?rst number of the
+
+?led on Aug. 7, 2008, provisional application No.
+61/110,676, ?led on Nov. 3, 2008, provisional
+application No. 61/185,589, ?led on Jun. 10, 2009,
+
+PEs simultaneously, by arranging the PEs, Without violating
+the execution dependencies, in an invocation data structure
+
+provisional application No. 61/ 185,609, ?led on Jun.
+10, 2009.
+
+that is greater than one but does not exceed the ?rst number.
+The multiprocessor device is invoked to run software code
+
+(51)
+
+Int. Cl.
+
+to the invocation data structure, so as to produce a result of the
+
+(52)
+
+US. Cl.
+
+(90) including a second number of execution sequences (98)
+that executes the execution sequences in parallel responsively
+
+G06F 9/45
+
+(2006.01)
+
+computing task.
+80 Claims, 11 Drawing Sheets
+
+USPC .......................... .. 717/140; 717/148; 717/153
+
+REPRESENT DEPENDENCY PROBLEM USING DEPENDENCY GRAPH I
+I
+
+PARTITION DEPENDENCY GRAPH INTO A-CYCLIC
+DIRECTED SUB-GRAPHS
+
+142
+FOR EACH
+SUB-GRAPH
+
+GROUP PEs IN PEGs
+
+13?
+
+ICONSTRUCT STATIC INVOCATION DATABASE (SID) |
+150
+
+INVOKE GPU TO EXECUTE SID
+
+146S
+
+S
+
+134
+
+US 8,516,454 B2
+Page 2
+References Cited
+
+EZudheen et al., “ParalleliZing SystemC Kernel for Fast Hardware
+
+U.S. PATENT DOCUMENTS
+
+Principles of Advanced and Distributed Simulation (PADS 2009),
+1087-4097/09, pp. 80-87, Lake Placid, USA, Jun. 22-25, 2009.
+Li et al., “Design and Implementation of Parallel Verilog Simulation:
+
+(56)
+
+Simulation on SMP Machines”, 23rd AClVUIEEE/SCS Workshop on
+
+7,409,656 B1
+7,444,276 B2
+7,856,347 B2
+
+8/2008
+10/2008
+12/2010
+4/2002
+4/2005
+10/2006
+
+2002/0049956 A1
+2005/0091025 A1
+2006/0242618 A1
+2007/0038987 A1* 2/2007
+2007/0073528 A1
+3/2007
+2007/0073999 A1
+3/ 2007
+2007/0074000 A1
+3/2007
+2007/0129924 A1
+6/2007
+2007/0129926 A1
+6/ 2007
+2007/0150702 A1
+6/ 2007
+2007/0206611 A1
+9/2007
+2007/0219771 A1
+9/ 2007
+2007/0250800 A1
+10/ 2007
+2008/0114937 A1
+5/2008
+2008/0208553 A1
+8/2008
+2009/0150136 A1
+6/2009
+2010/0274549 A1
+10/2010
+2010/0332202 A1
+12/2010
+
+2011/0184713 A1
+
+Ruehl
+Watt et al.
+Rich et a1.
+BoZkus et a1.
+Wilson et a1.
+Wang et a1.
+Ohara et al.
+
+PVSim”, Proceedings of the 17th International Conference on VLSI
+
+Design, pp. 329-334, Mumbai, India, Jan. 5-9, 2004.
+................ .. 717/151
+
+Watt et al.
+
+Verheyen et al.
+Colwill et al.
+
+Verheyen et al.
+Verheyen et al.
+Verheyen et al.
+Shokri et al.
+
+Verheyen et al.
+Keswick
+Reid et a1.
+Borah et al.
+
+Yang
+Tal et al.
+Nakhiaet al.
+
+7/2011 Yang
+
+OTHER PUBLICATIONS
+
+Karypis et al., “Multilevel Hypergraph Partitioning: Applications in
+VLSI Domain”, IEEE Transaction on Very Large Scale Integration
+(VLSI) Systems, vol. 7, No. 1, pp. 69-79, USA, Mar. 1999.
+NVIDIA Corporation, “Technical Brief, NVIDIA GeForce® GTX
+200 GPU Architectural Overview, Second-Generation Uni?ed GPU
+
+Architecture for Visual Computing”, May 2008.
+Gigabyte Technology Co., Ltd., “NVIDIA® GeForceTM GTX 285
+
+Graphics Accelerator”, User’s Manual, 2009.
+International Application PCT/ IL09/ 00330 Search Report dated Jul.
+14, 2009.
+International Application PCT/IB09/52820 Search Report dated Jan.
+14, 2010.
+Rubinstein, M., “Discrete Approaches to Content-Aware Image and
+
+Video Retargeting”, M.Sc .Dissertation, The Interdisciplinary Center,
+E? AraZi School of Computer Science, HerZlia, Israel, May 21, 2009.
+Cadambi et al., “SimPLE: An Inexpensive, Scalable & Fast Hardware
+Acceleration Technique for Functional Simulation”, C&C Research
+Laboratories, USA, Jun. 18, 2002.
+
+Nanjundappa, M., “Accelerating Hardware Simulation on Multi
+cores”, Master Thesis, Virginia Polytechnic Institute and State Uni
+
+versity, May 4, 2010.
+Flowmaster Group, Flowmaster Announcements 2008.
+Todesco et al., “Symphony: A Simulation Backplane for Parallel
+Mixed-Mode Co-Simulation of VLSI Systems”, Proceedings of the
+33rd Design Automation Conference, pp. 149-154, Las Vegas, USA,
+Jun. 3-7, 1996.
+US. Appl. No. 13/084,574 Of?ce Action dated May 17, 2012.
+Ottoni et al., “Automatic Thread Extraction with Decoupled Software
+Pipelining”, 38th Annual IEEE/ACM International Symposium on
+
+Microarchitecture (MICRO-3 8), pp. 105-116, Barcelona, Spain,
+Nov. 12-16, 2005.
+Ottoni et al., “Global Multi-Threaded Instruction Scheduling”, 40th
+Annual IEEE/ACM International Symposium on Microarchitecture
+
+(MICRO-2007), pp. 56-67, Chicago, USA, Dec. 1-5, 2007.
+Garland et al., “Parallel Computing Experiences with CUDA”, IEEE
+Micro, vol. 28, No. 4, pp. 13-27, Jul. 1,2008.
+Ryoo et al., “Optimization Principles and Application Performance
+Evaluation of a Multithreaded GPU using CUDA”, Proceedings of
+the 13th ACM SIGPLAN Symposium on Principles and Practice of
+
+Parallel Programming (PPoPP’08), pp. 73-82, Salt Lake City, USA,
+Feb. 20-23, 2008.
+European Patent Application # 09794083.7 Extended Search Report
+dated Nov. 13,2012.
+Chinese Patent Application # 2009801268522 Of?ce Action dated
+
+Aug. 29, 2012.
+US. Appl. No. 13/084,574 Of?ce Action dated Oct. 11,2012.
+IEEE Standard 1364-2001, “IEEE Standard Verilog® Hardware
+
+Description Language”, Sep. 28, 2001.
+IEEE Standard 1800-2009, “IEEE Standard for System Verilogi
+Uni?ed Hardware Design, Speci?cation, and Veri?cation Lan
+guage”, Dec. 11, 2009.
+US. Appl. No. 12/810,310 Of?ce Action dated Jun. 11,2013.
+
+* cited by examiner
+
+US. Patent
+
+20
+
+Aug. 20, 2013
+
+\
+
+Sheet 1 0f 11
+
+US 8,516,454 B2
+
+24
+
+1
+
+P1
+SERVER
+GPU
+
+A
+
+N
+32
+
+>
+
+CPU
+
+36 USER STATION
+:
+
+:
+
+INT
+
+N
+2s
+
+1
+
+N
+26
+
+(32
+
+FIG. 2
+GPU
+BLOCK MANAGER
+
+..
+
+'
+
+64
+N
+40
+
+1
+
+§\\.
+
+MULTI-PROCESSOR
+
+SHARED MEMORY
+REG 1,48
+
+REG 1,48
+"
+
+REG 1,48
+"
+
+PROCESSOR
+
+244
+
+4/52
+
+PROCESSOR
+
+244
+DEVICE MEMORY
+
+"
+
+INSTRUCTION
+
+PROCESSOR
+
+um
+
+244
+@56
+
+260
+
+US. Patent
+
+Aug. 20, 2013
+
+NF
+
+Sheet 2 0f 11
+
+US 8,516,454 B2
+
+mp
+
+w>0gzmaow®
+WInZMQmD
+
+US. Patent
+
+Aug. 20, 2013
+
+Sheet 4 0f 11
+
+160
+
+FIG. 6
+164
+
+1
+
+US 8,516,454 B2
+
+/
+
+168
+
+lr-------------.r----------)"|
+
+SEQUENCE| WARP
+
+\
+
+WARP
+
+WARP
+
+WARP |
+
+\
+
+SEQUENCE
+#1
+
+WARP
+
+K135i; 8
+_______________-|
+
+____-|
+l
+
+|
+
+I
+
+SEQUENCE
+#2
+
+WARP
+
+R
+
+_______________|
+
+176
+
+176
+
+FIG. 7
+
+164,» SEQ #1 @ |E| W168
+
+164-H SEQ#2 E ‘El IE/
+
+US. Patent
+
+Aug. 20, 2013
+
+Sheet 5 0f 11
+
+US 8,516,454 B2
+
+FIG. 8
+
+190
+
+9
+
+ACCEPT DEPENDENCY GRAPH AND SUB-GRAPH AS INPUT
+
+I
+INITIALIZE POSSIBLE ALLOCATION
+194
+INTERVAL FOR EACH PE IN GRAPH q/
+
+198
+
+I
+DEFINE GROUPS OF PEs HAVING COMMON DRIVING AND/OR
+DRIVEN PEs, ASSIGN EACH PE A GROUP SCORE BASED ON THE
+NUMBER OF GROUPS IT PARTICIPATES IN
+
+I
+206
+
+INITIALIZE WARP GRID @202
+I
+
+SORT PEs BY INTERVAL SIZE, SORT BY GROUP SCORE
+WITHIN EACH INTERVAL SIZE
+LI
+1
+
+SELECT NEXT PE FOR ALLOCATION @210 23
+I
+CALCULATE ALLOCATION COST FOR EACH WARP (IN EACH
+SEQUENCE) IN SELECTED PE’S ALLOCATION INTERVAL
+
+I
+ALLOCATE PE TO WARP HAVING LOWEST ALLOCATION COST
+
+‘
+
+8218
+
+ADD SYNC IF NEEDED @222
+
+I
+UPDATE ALLOCATION INTERVALS
+
+"\/ 226
+
+I
+UPDATE GROUP SCORES ’\/ 230
+234
+ALL PEs ALLOCATED?
+
+GROUP WARPS INTO PEGs @238
+I
+
+OUTPUT SID @242
+
+US. Patent
+
+P1
+
+Aug. 20, 2013
+
+P2
+
+P3
+
+Sheet 6 0f 11
+
+P4
+
+US 8,516,454 B2
+
+P9
+
+EEIE
+nun-1|:
+
+I
+a
+
+HIIEI
+IIIII
+IIIE
+IIII
+
+a
+I
+a
+a
+a
+II
+
+EXECUTION ORDER
+
+FIG. 9
+
+I
+I
+
+US. Patent
+
+Aug. 20, 2013
+
+Sheet 8 0f 11
+
+US 8,516,454 B2
+
+FIG. 11
+P1
+
+P2
+
+P4
+
+P3
+
+P5
+
+16 a
+
+P6
+
+P7
+
+E
+
+B
+
+P8
+
+P9
+
+) >266
+
+< E
+
+F2
+
+@J
+
+W%A$W%MWKMWM
+EXECUTION ORDER
+
+274
+
+x
+
+<1
+
+Di
+E
+Ss
+8
+
+m
+
+$2 PAC
+J1
+
+w-22 88w
+o0
+QN
+
+El
+E
+m
+
+PDPDE
+
+21 H
+M
+D
+P
+
+28
+
+tFO
+
+21 Q
+M
+GL
+
+m
+
+DIPAJLB
+
+21 B
+M
+H
+
+%>i1
+
+SID 'Y'
+
+PEG 1/1
+
+SEQUENCE 1
+
+M
+
+280%
+SEQUENCE 2
+
+FIG. 12
+
+L
+S
+
+PEG 1/2
+
+m
+
+‘r9>r
+
+PGHDM
+
+21
+
+M
+N|
+
+US. Patent
+
+Aug. 20, 2013
+
+Sheet 9 0f 11
+
+US 8,516,454 B2
+
+Fl G. 1 3
+IDENTIFY INTER-SID VARIABLES
+
+@284
+
+MAP VARIABLE usAGE AND GENERATION PER SEQUENCE AND sm 4/288
+
+l
+ASSIGN VARIABLES TO MAILBOXES BASED ON
+GENERATION AND USAGE COMMONALITIES
+I
+
+292
+q/
+
+EXCHANGE VARIABLES AMONG SIDs USING MAILBOXES @296
+
+Fl G. 14A
+PEG 1/1
+SEQUENCE I
+
+PEG 1/2
+A
+F
+
+A
+
+PEG 2/1
+SEQUENCE 2
+
+B
+
+PEG 2/2
+E
+D
+
+F
+
+PEG 2/3
+A
+B
+F
+
+SEQUENCE 3
+
+PEG 3/3
+
+PEG 3/4
+
+A
+B
+E
+
+D
+F
+G
+
+G
+
+Fl G. 148
+PEG 1/1
+
+SEQUENCE 1
+
+A
+
+A
+PEG 2/1
+
+SEQUENCE 2
+
+PEG 1/2
+
+_l
+
+F E
+{E}
+
+B {AB}
+
+PEG 2/2
+E
+
+F
+
+D
+
+PEG 2/3
+A
+
+B
+
+F W300
+
+{ELF}
+
+300
+SEQUENCE 3
+
+{AaBaE} I156 3/3 L PDEG 3/4
+300
+
+B
+E
+
+G
+
+F
+G
+
+US. Patent
+
+Aug. 20, 2013
+
+Sheet 10 0f 11
+
+US 8,516,454 B2
+
+FIG. 15
+SID
+310% I
+
+/\/322A
+B23
+
+INTER-SID INTRA-SID CACHE-LINE
+CACHE-LINE |
+
+326A
+326B
+
+314
+
+|
+
+M325
+p21
+
+A?!
+
+RESOLVE
+
+334
+
+RESHUFFLE
+
+INITIALIZE @360
+RESOLVE @364
+I
+
+PLACE & COMMIT @368
+I
+
+RESHUFFLE
+
+@372
+376
+
+TERMINATE
+
+3186
+
+F“
+
+322D
+
+FIG. 16
+
+FIG. 17
+
+3188
+rd
+
+INTRA-SID CACHE-LINE
+
+[VIA/41
+3220
+
+330
+
+318A
+rv
+
+380
+
+US. Patent
+
+Aug. 20, 2013
+
+FIG. 18
+
+418
+
+Sheet 11 0f 11
+
+ll
+
+CLK
+
+FIG. 19
+
+US 8,516,454 B2
+
+A
+
+US 8,516,454 B2
+1
+
+2
+
+EFFICIENT PARALLEL COMPUTATION OF
+DEPENDENCY PROBLEMS
+
+In another embodiment, the multiprocessor device includes a
+Digital Signal Processor and/or a multi-core Central Process
+
+ing Unit (CPU).
+CROSS-REFERENCE TO RELATED
+APPLICATIONS
+
+In an embodiment, compiling the computing task includes
+grouping the PEs in each of the execution sequences into PE
+
+This application claims the bene?t of US. Provisional
+
+device schedules the PEs for execution by the processors
+
+Patent Application 61/079,461, ?led Jul. 10, 2008, US. Pro
+visional Patent Application 61/086,803, ?led Aug. 7, 2008,
+
+multiprocessor device includes causing the multiprocessor
+
+Groups (PEGs). In another embodiment, the multiprocessor
+according to a built-in scheduling policy, and invoking the
+
+US. Provisional Patent Application 61/ 1 10,676, ?led Nov. 3,
+2008, US. Provisional Patent Application 61/ 185,589, ?led
+Jun. 10, 2009, and US. Provisional Patent Application
+61/185,609, ?led Jun. 10, 2009, Whose disclosures are incor
+
+device to execute the second number of the execution
+sequences in parallel, as arranged in the execution data struc
+
+ture, irrespective of the built-in scheduling policy. In another
+embodiment, the multiple processors are arranged in groups,
+
+porated herein by reference.
+
+each of the groups assigned to execute one or more blocks of
+
+threads provided to the multiprocessor device, and invoking
+the multiprocessor device includes providing each execution
+
+FIELD OF THE INVENTION
+
+sequence as a respective block of threads that is to be executed
+
+The present invention relates generally to parallel comput
+by the processors Within one of the groups. In an embodiment,
+ing, and particularly to methods and systems for executing 20 the processors Within each of the groups access a respective
+dependency problems on parallel processors.
+shared memory, and compiling the computing task includes
+causing the PEs in a given execution sequence to exchange
+BACKGROUND OF THE INVENTION
+
+data via a shared memory of a group of the processors that is
+
+assigned to execute the given execution sequence.
+Parallel processing techniques are used extensively for 25
+In yet another embodiment, arranging the PEs in the invo
+executing various kinds of computing tasks. In the ?eld of
+cation data structure includes minimiZing a length of a long
+logic design simulation, for example, Cadambi et al. describe
+est execution sequence, While not exceeding the ?rst number
+a simulation accelerator based on a Very Long Instruction
+and Without violating the execution dependencies. In still
+another embodiment, a given execution dependency speci?es
+Word (VLIW) processor in “A Fast, Inexpensive and Scalable
+HardWare Acceleration Technique for Functional Simula 30 that a driving PE is to be executed before a driven PE, and
+arranging the PEs in the invocation data structure includes
+tion,” Proceedings of the 39th IEEE ACM DesignAutomation
+placing the driven PE subsequent to the driving PE in a given
+Conference (DAC 2002), NeW Orleans, La., Jun. l0-l4,
+execution sequence. In another embodiment, a given execu
+2002, pages 570-575, Which is incorporated herein by refer
+tion dependency speci?es that a driving PE is to be executed
+ence. Aspects of logic simulation using VLIW processors are
+also addressed in US. Pat. No. 7,444,276 and in US. Patent 35 before a driven PE, and arranging the PEs in the invocation
+data structure includes placing the driving PE in a ?rst execu
+Application Publications 2007/0219771, 2007/0150702,
+tion sequence, placing the driven PE in a second execution
+2007/0129926, 2007/0129924, 2007/0074000, 2007/
+sequence, different from the ?rst execution sequence, and
+0073999 and 2007/0073528, Whose disclosures are incorpo
+inserting into the second execution sequence a synchroniZa
+rated herein by reference.
+40 tion element that halts execution of the second execution
+SUMMARY OF THE INVENTION
+
+sequence until the given driving PE is fully executed.
+In some embodiments, compiling the computing task
+
+An embodiment of the present invention provides a com
+
+includes extracting from the computing task multiple a-cyclic
+sub-graphs, and compiling the multiple sub-graphs to pro
+
+puting method, including:
+
+45
+
+accepting a de?nition of a computing task, Which includes
+
+multiple atomic Processing Elements (PEs) having execution
+
+duce respective multiple invocation data structures. In a dis
+closed embodiment, arranging the PEs in the invocation data
+structure includes de?ning an order in Which the PEs are to be
+
+dependencies, each execution dependency specifying that a
+
+selected for placement in the execution sequences, and popu
+lating the execution sequences With the PEs in accordance
+50 With the order.
+PE;
+compiling the computing task for concurrent execution on
+In an embodiment, de?ning the order includes, for each
+PE:
+a multiprocessor device, Which includes multiple processors
+that are capable of executing a ?rst number of the PEs simul
+determining a ?rst length of a longest chain of the execu
+tion dependencies that leads to the PE;
+taneously, by arranging the PEs, Without violating the execu
+tion dependencies, in an invocation data structure including a 55
+determining a second length of a longest chain of the
+second number of execution sequences that is greater than
+execution dependencies that begins at the given PE;
+determining, based on the ?rst and second lengths, an
+one but does not exceed the ?rst number; and
+invoking the multiprocessor device to run software code
+allocation interval including possible positions of the PE
+that executes the execution sequences in parallel responsively
+along the execution sequences; and
+respective ?rst PE is to be executedbefore a respective second
+
+to the invocation data structure, so as to produce a result of the
+
+computing task.
+
+60
+
+ordering the PEs in ascending order of respective lengths of
+the allocation intervals.
+
+Populating the execution sequences may include placing
+In some embodiments, the computing task includes a veri
+each PE Within the respective allocation interval in one of the
+?cation task of a design. Alternatively, the computing task
+may include a signal processing task, an image processing
+execution sequences.
+task, a packet processing task and/or an Error Correction 65
+In another embodiment, de?ning the order includes:
+identifying output groups, each output group including tWo
+Coding (ECC) task. In a disclosed embodiment, the multi
+or more PEs that drive a respective driven PE;
+processor device includes a Graphics Processing Unit (GPU).
+
+US 8,516,454 B2
+3
+
+4
+
+identifying input groups, each input group including at
+
+variables from the device memory at a given order, and com
+
+piling the computing task includes pre-ordering the variables
+
+least tWo PEs that are driven by a respective driving PE;
+assigning each PE a respective group score based on a
+
+in the device memory in successive addresses according to the
+
+number of output and input groups that contain the PE; and
+
+given order. In some embodiments, compiling the computing
+
+de?ning the order based on the group scores of the PEs.
+
+task includes causing a ?rst execution sequence to provide
+
+In yet another embodiment, arranging the PEs in the invo
+
+one or more variables as input to a second execution sequence
+
+cation data structure includes, for a given PE and for a set of
+
+by accessing a device memory of the multiprocessor device.
+In some embodiments, compiling the computing task
+includes producing multiple invocation data structures, each
+
+potential positions Within the execution sequences, comput
+ing respective allocation costs that Would be incurred by
+placing the given PE at the potential positions, and placing the
+
+including one or more execution sequences, and causing at
+least some of the execution sequences to exchange variables
+betWeen different invocation data structures by accessing a
+device memory of the multiprocessor device. In an embodi
+
+given PE at one of the potential position having a loWest
+allocation cost.
+
+In an embodiment, computing the allocation costs includes
+evaluating an allocation cost of a given potential position
+
+ment, each of the variables exchanged betWeen the different
+
+Within a given execution sequence responsively to an increase
+in execution time of the invocation data structure that Would
+
+invocation data structures is produced by one or more source
+execution sequences and used by one or more target
+
+be caused by placing the given PE in the given potential
+sequences, and compiling the computing task includes aggre
+position, a ?rst number of the PEs in the given execution
+gating the variables into groups according to the source and
+sequence that share a common driving PE With the given PE,
+target execution sequences, and storing each of the groups in
+a second number of the PEs in the given execution sequence 20 consecutive addresses in the device memory. In a disclosed
+that share a common driven PE With the given PE, a third
+
+embodiment, causing the execution sequences to exchange
+
+number of the PEs in the given execution sequence that share
+
+the variables includes causing the execution sequences to
+
+a common execution dependency With the given PE, and/ or a
+
+read the variables from the device memory in read com
+
+distance from an optimal position computed for the given PE.
+
+mands, each read command reading data of a prede?ned siZe
+
+In an embodiment, arranging the PEs in the invocation data 25 from one of the groups. In an embodiment, When the variables
+structure includes arranging the PEs Within each execution
+in tWo or more of the groups jointly do not exceed the pre
+de?ned siZe, the method includes de?ning a combined read
+sequence in Warps, each Warp including one or more PEs of a
+
+given type.
+
+command that reads the variables from the tWo or more of the
+
+In some embodiments, compiling the computing task
+groups.
+includes, for a given execution sequence, de?ning a determin 30
+In an embodiment, When a set of multiple execution
+istic caching pattern of fetching variables from a device
+sequences in a given invocation data structure use a group of
+memory of the multiprocessor device into a cache memory
+the variables, the method includes causing only a partial
+and discarding at least some of the variables from the cache
+
+subset of the multiple execution sequences to read the group
+
+of the variables from the device memory and to transfer the
+memory during execution of the given execution sequence,
+and causing the multiprocessor device to carry out the deter 35 variables to the other execution sequences in the set. Causing
+mini stic caching pattern When executing the given execution
+the partial subset of the execution sequences to transfer the
+variables may include identifying at least one execution
+sequence in the set that is unable to receive the variables from
+other execution sequences in the invocation data structure,
+
+sequence. In an embodiment, the PEs in the given execution
+
+sequence are grouped into PE Groups (PEG), and de?ning the
+
+caching pattern includes:
+
+for each variable that is present in the cache memory during 40 and adding the identi?ed sequence to the partial subset. Caus
+ing the partial subset of the execution sequences to transfer
+execution of a given PEG, identifying a respective next PEG
+the variables may include identifying synchronization ele
+in the given execution sequence that Will use the variable;
+upon a need to discard one or more of the variables from the
+ments in the given invocation data structure, Which connect
+the partial subset to the other execution sequences in the set,
+cache memory folloWing execution of the given PEG, select
+ing one of the variables Whose respective next PEG has a 45 and allocating communication resources associated With the
+
+largest distance from the given PEG along the given execution
+
+synchronization elements for transferring the variables.
+In some embodiments, compiling the computing task and
+invoking the multiprocessor device include running an event
+
+sequence; and
+
+de?ning in the caching pattern that the selected variable is
+to be discarded folloWing the execution of the given PEG.
+
+driven simulation that simulates the computing task. In an
+
+In another embodiment, de?ning the caching pattern 50 embodiment, arranging the PEs in the invocation data struc
+includes combining fetching of tWo or more variables in a
+
+ture includes placing the PEs in the execution sequences in
+
+single fetch command. In yet another embodiment, combin
+ing the fetching includes de?ning, for each variable, a fetch
+ing interval along the given execution sequence that begins
+
+accordance With lengths of respective longest chains of the
+execution dependencies that begin at the PEs, respective
+
+occupancy levels of the execution sequences, and/ or synchro
+When the variable becomes valid and ends When the variable 55 niZation elements that are incurred by placement of the PEs.
+There is additionally provided, in accordance With an
+is ?rst used, de?ning the single fetch command to contain at
+
+least tWo variables Whose respective fetching intervals have
+embodiment of the present invention, a computing method,
+an overlap, and positioning the single fetch command to
+including:
+accepting a de?nition of a computing task, Which includes
+occur during the overlap. Combining the fetching may
+include selecting a given variable to be combined into the 60 multiple atomic Processing Elements (PEs) having execution
+single fetch command by identifying the given variable hav
+dependencies, each execution dependency specifying that a
+ing a smallest distance betWeen a position of the single fetch
+respective ?rst PE is to be executedbefore a respective second
+command and a time at Which the given variable is ?rst used.
+
+PE;
+
+In a disclosed embodiment, de?ning the caching pattern
+includes combining storage of tWo or more variables in a
+
+single store command. In an embodiment, the deterministic
+
+caching pattern of the given execution sequence fetches the
+
+65
+
+compiling the computing task for concurrent execution on
+a multiprocessor device, Which includes multiple processors
+operating in parallel and schedules the PEs for execution by
+the processors according to a built-in scheduling policy of the
+
+US 8,516,454 B2
+5
+
+6
+
+microprocessor device, by arranging the PEs, Without violat
+ing the execution dependencies, in an invocation data struc
+
+There is additionally provided, in accordance With an
+embodiment of the present invention, a computing apparatus,
+
+ture including multiple execution sequences; and
+
+including:
+
+invoking the multiprocessor device to run software code
+that executes the execution sequences in parallel responsively
+to the invocation data structure and irrespective of the sched
+uling policy of the multiprocessor device, so as to produce a
+result of the computing task.
+There is also provided, in accordance With an embodiment
+
+a multiprocessor device, Which includes multiple proces
+sors operating in parallel and schedules atomic Processing
+Elements (PEs) for execution by the processors according to
+a built-in scheduling policy of the microprocessor device; and
+a Central Processing Unit (CPU), Which is arranged to
+accept a de?nition of a computing task, Which includes mul
+
+tiple PEs having execution dependencies, each execution
+
+of the present invention, a computing apparatus, including:
+
+dependency specifying that a respective ?rst PE is to be
+executed before a respective second PE, to compile the com
+puting task for concurrent execution on the multiprocessor
+
+an interface, Which is coupled to accept a de?nition of a
+
+computing task, Which includes multiple atomic Processing
+
+device by arranging the PEs, Without violating the execution
+
+Elements (PEs) having execution dependencies, each execu
+tion dependency specifying that a respective ?rst PE is to be
+executed before a respective second PE; and
+a Central Processing Unit (CPU), Which is arranged to
+
+dependencies, in an invocation data structure including mul
+tiple execution sequences, and to invoke the multiprocessor
+device to run softWare code that executes the execution
+
+sequences in parallel responsively to the invocation data
+structure and irrespective of the scheduling policy of the
+
+compile the computing task for concurrent execution on a
+
+multiprocessor device, Which includes multiple processors
+that are capable of executing a ?rst number of the PEs simul
+
+multiprocessor device so as to produce a result of the com
+20
+
+taneously, by arranging the PEs, Without violating the execu
+tion dependencies, in an invocation data structure including a
+second number of execution sequences that is greater than
+one but does not exceed the ?rst number, and to invoke the
+multiprocessor device to run softWare code that executes the 25
+
+execution sequences in parallel responsively to the invocation
+
+There is further provided, in accordance With an embodi
+ment of the present invention, a computer softWare product,
+
+the product including a computer-readable medium, in Which
+program instructions are stored, Which instructions, When
+read by a computer, cause the computer to accept a de?nition
+of a computing task, Which includes multiple atomic Process
+
+ing Elements (PEs) having execution dependencies, each
+
+data structure so as to produce a result of the computing task.
+
+execution dependency specifying that a respective ?rst PE is
+to be executed before a respective second PE, to compile the
+
+There is further provided, in accordance With an embodi
+ment of the present invention, a computing apparatus, includ
+
+ing:
+
+puting task.
+
+30
+
+an interface, Which is coupled to accept a de?nition of a
+
+computing task for concurrent execution on a multiprocessor
+
+device, Which includes multiple processors that are capable of
+executing a ?rst number of the PEs simultaneously, by arrang
+
+ing the PEs, Without violating the execution dependencies, in
+an invocation data structure including a second number of
+Elements (PEs) having execution dependencies, each execu
+tion dependency specifying that a respective ?rst PE is to be 35 execution sequences that is greater than one but does not
+exceed the ?rst number, and to invoke the multiprocessor
+executed before a respective second PE; and
+
+computing task, Which includes multiple atomic Processing
+
+a Central Processing Unit (CPU), Which is arranged to
+compile the computing task for concurrent execution on a
+
+device to run softWare code that executes the execution
+
+sequences in parallel responsively to the invocation data
+structure so as to produce a result of the computing task.
+
+multiprocessor device, Which includes multiple processors
+There is also provided, in accordance With an embodiment
+operating in parallel and schedules the PEs for execution by 40 of the present invention, a computer softWare product, the
+the processors according to a built-in scheduling policy of the
+product including a computer-readable medium, in Which
+program instructions are stored, Which instructions, When
+microprocessor device, by arranging the PEs, Without violat
+ing the execution dependencies, in an invocation data struc
+ture including multiple execution sequences, and to invoke
+the multiprocessor device to run softWare code that executes 45
+
+the execution sequences in parallel responsively to the invo
+cation data structure and irrespective of the scheduling policy
+of the multiprocessor device so as to produce a result of the
+
+computing task.
+
+read by a computer, cause the computer to accept a de?nition
+
+of a computing task, Which includes multiple atomic Process
+
+ing Elements (PEs) having execution dependencies, each
+execution dependency specifying that a respective ?rst PE is
+to be executed before a respective second PE, to compile the
+computing task for concurrent execution on a multiprocessor
+
+device, Which includes multiple processors operating in par
+
+allel and schedules the PEs for execution by the processors
+There is also provided, in accordance With an embodiment 50 according to a built-in scheduling policy of the microproces
+
+of the present invention, a computing apparatus, including:
+a multiprocessor device, Which includes multiple proces
+
+sors that are capable of executing a ?rst number of atomic
+
+Processing Elements (PEs) simultaneously; and
+
+sor device, by arranging the PEs, Without violating the execu
+tion dependencies, in an invocation data structure including
+multiple execution sequences, and to invoke the multiproces
+sor device to run softWare code that executes the execution
+
+a Central Processing Unit (CPU), Which is arranged to 55 sequences in parallel responsively to the invocation data
+accept a de?nition of a computing task, Which includes mul
+structure and irrespective of the scheduling policy of the
+
+tiple PEs having execution dependencies, each execution
+
+multiprocessor device so as to produce a result of the com
+
+dependency specifying that a respective ?rst PE is to be
+puting task.
+executed before a respective second PE, to compile the com
+The present invention Will be more fully understood from
+puting task for concurrent execution on the multiprocessor 60 the folloWing detailed description of the embodiments
+
+device by arranging the PEs, Without violating the execution
+
+thereof, taken together With the draWings in Which:
+
+dependencies, in an invocation data structure including a
+second number of execution sequences that is greater than
+one but does not exceed the ?rst number, and to invoke the
+multiprocessor device to run softWare code that executes the 65
+
+FIG. 1 is a block diagram that schematically illustrates a
+
+execution sequences in parallel responsively to the invocation
+
+system for executing dependency problems, in accordance
+
+data structure so as to produce a result of the computing task.
+
+With an embodiment of the present invention;
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+US 8,516,454 B2
+7
+
+8
+
+FIG. 2 is a block diagram that schematically illustrates a
+
+execute dependency problems on multiple processors that
+operate in parallel. The execution dependencies betWeen pro
+
+Graphics Processing Unit (GPU), in accordance With an
+embodiment of the present invention;
+
+ces sing elements, hoWever, often make dependency problems
+dif?cult to partition into parallel computing tasks.
+Embodiments of the present invention provide improved
+
+FIG. 3 is a diagram that schematically illustrates a depen
+
+dency problem represented by dependency graphs, in accor
+
+methods and systems for executing dependency problems by
+
+dance With an embodiment of the present invention;
+FIG. 4 is a diagram that schematically illustrates a Static
+Invocation Database (SID), in accordance With an embodi
+ment of the present invention;
+
+parallel processors. The disclosed methods and systems oper
+ate on a dependency problem, Which comprises atomic Pro
+
+cessing Elements (PEs) having execution dependencies. (An
+
+FIG. 5 is a How chart that schematically illustrates a
+
+execution dependency betWeen a pair of processing elements
+
+method for executing a dependency problem, in accordance
+
+means that one processing element operates on input that is
+
+With an embodiment of the present invention;
+FIG. 6 is a diagram that schematically illustrates a grid of
+Warps used in SID generation, in accordance With an embodi
+ment of the present invention;
+FIG. 7 is a diagram that schematically illustrates allocation
+
+produced by another processing element. As such, execution
+
+intervals for allocating Processing Elements (PEs) in a grid of
+
+ing Unit (GPU).
+
+dependencies impose constraints on the order of execution of
+
+the processing elements.) The dependency problem is com
+piled for concurrent execution on a multiprocessor device
+comprising multiple processors, such as a Graphics Process
+
+The compilation process arranges the PEs, Without violat
+
+Warps, in accordance With an embodiment of the present
+
+ing the execution dependencies, in multiple execution
+
+invention;
+
+FIG. 8 is a How chart that schematically illustrates a 20 sequences that are executed in parallel by the processing
+cores of the multiprocessor device. Typically, the compilation
+method for generating a SID, in accordance With an embodi
+process generates a Static Invocation Database (SID) com
+ment of the present invention;
+prising the execution sequences. The multiprocessor device is
+FIG. 9 is a diagram that schematically illustrates a cache
+invoked to run softWare code that executes the SID, so as to
+management scheme, in accordance With an embodiment of
+
+FIGS. 10A and 10B are diagrams that schematically illus
+
+produce a result of the dependency problem.
+The execution dependencies are preserved by attempting to
+
+trate a variable pre-fetching scheme, in accordance With an
+
+place interdependent PEs in the same execution sequence,
+
+embodiment of the present invention;
+
+and introducing synchroniZation betWeen PEs in different
+
+the present invention;
+
+25
+
+sequences if needed. In a typical multiprocessor device, the
+FIG. 11 is a diagram that schematically illustrates a vari
+able pre-ordering scheme, in accordance With an embodiment 30 processors are arranged in groups, and the processors in each
+group are able to interact and exchange data via a shared
+of the present invention;
+memory. In some embodiments, each execution sequence in
+FIG. 12 is a diagram that schematically illustrates multiple
+the SID is provided to the multiprocessor device as a block of
+SIDs, in accordance With an embodiment of the present
+threads, so as to guarantee that the PEs in each sequence are
+FIG. 13 is a How chart that schematically illustrates a 35 executed by the same group of processors and can exchange
+data via the group’s shared memory.
+method for inter-SID communication, in accordance With an
+The number of execution sequences in the SID is selected
+embodiment of the present invention;
+so as not to exceed the maximum number of thread blocks that
+FIGS. 14A and 14B are diagrams that schematically illus
+the multiprocessor device is capable of executing simulta
+trate an intra-SID communication scheme, in accordance
+
+invention;
+
+40 neously. As a result, the execution sequences are guaranteed
+With an embodiment of the present invention;
+to run simultaneously, and are generally unaffected by any
+FIG. 15 is a diagram that schematically illustrates a SID
+
+that uses inter-SID and intra-SID communication, in accor
+
+built-in scheduling policy of the multiprocessor device. This
+
+mode of operation is in sharp contrast to knoWn invocation
+dance With an embodiment of the present invention;
+schemes, Which usually ?ood the multiprocessor device With
+FIG. 16 is a state diagram that schematically illustrates a
+method for reducing inter-SID communication, in accor 45 a large number of thread blocks and rely on the multiproces
+sor device’s internal scheduling to achieve paralleliZation. In
+dance With an embodiment of the present invention;
+the methods and systems described herein, on the other hand,
+FIG. 17 is a How chart that schematically illustrates a
+paralleliZation of the dependency problem among the mul
+method for reducing inter-SID communication, in accor
+tiple parallel processors is fully deterministic and is de?ned at
+dance With an embodiment of the present invention;
+FIG. 18 is a diagram that schematically illustrates a depen 50 compilation time rather than at runtime. Thus, the internal
+
+dency graph representing a digital ?lter, in accordance With
+
+scheduling policy of the multiprocessor device is effectively
+
+an embodiment of the present invention; and
+FIG. 19 is a diagram that schematically illustrates a depen
+
+bypassed, and the execution order of the PEs is fully con
+
+trolled by the execution sequences and synchronization
+
+mechanisms de?ned in the SID. An example process that
+computation element, in accordance With an embodiment of 55 generates highly-ef?cient SIDs is described herein.
+In addition, several methods and systems for managing the
+the present invention.
+large number of memory access operations carried out during
+DETAILED DESCRIPTION OF EMBODIMENTS
+SID execution are described herein. In particular, the dis
+closed techniques make e?icient use of the multiprocessor
+OvervieW
+60 device’s device memory and shared memories by the PE
+
+dency graph representing a Fast Fourier Transform (EFT)
+
+Various types of computational tasks in a Wide range of
+?elds can be represented as dependency problems, i.e., as a
+
+execution sequences. (In a typical multiprocessor device, the
+device memory offers large memory space, but incurs high
+access latency, is accessed at a large granularity and imposes
+
+set of atomic processing elements having execution depen
+address alignment constraints. The shared memories, on the
+dencies. Dependency problems are often large and complex, 65 other hand, have limited memory space, but offer fast access
+and their execution often involves high computational com
+plexity and execution time. Therefore, it is advantageous to
+
+times and little or no alignment constraints.) The disclosed
+
+techniques achieve ef?cient and deterministic memory
+
+US 8,5 16,454 B2
+10
+access, by using the fact that the pattern of memory access
+
+each multi-processor 40 comprises a Single Instruction Mul
+
+operations is fully determined during SID compilation.
+
+tiple Thread (SIMT) processor, as is knoWn in the art. In
+
+alternative embodiments, each multi-processor 40 comprises
+
+System Description
+
+a Single Instruction Multiple Data (SIMD) processor, in
+Which all processors 44 run the same instruction in each clock
+
+FIG. 1 is a block diagram that schematically illustrates a
+
+system 20 for executing dependency problems, in accordance
+
+cycle. (Different processors may, hoWever, run the same
+instruction over different data.) In a typical application, all
+
+With an embodiment of the present invention. Various kinds of
+
+processors 44 in the entire GPU run the same instruction. The
+
+computing tasks can be represented as dependency problems,
+
+differentiation betWeen functions of different processors is
+
+introduced by the data. The disclosed techniques are appli
+
+i.e., as a set of atomic processing tasks having execution
+dependencies. Dependency problems can be found in a Wide
+
+cable to both SIMD and SIMT processors.
+Each processor 44 can access a number of local registers
+
+range of ?elds and applications, such as, for example, digital
+
+hardWare design simulation, real-time video processing,
+
+48. The different processors Within a given multi-processor
+
+image processing, SoftWare-De?ned Radio (SDR), packet
+
+40 can store data in a shared memory 52. This shared memory
+
+processing in various communication applications and error
+
+is accessible to processors 44 of the given multi-processor but
+not to processors of other multi-processors. In a typical GPU,
+each multi-processor also comprises an instruction unit 60,
+Which manages the operation of the multi-processor. In a
+
+correction coding. System 20 can be used for ef?cient execu
+tion of any suitable computing task that can be represented as
+
+a dependency problem. Several examples of speci?c comput
+ing tasks, and the applicability of the disclosed techniques to
+these tasks, are described further beloW.
+
+typical multi-processor, unit 60 creates, manages and
+20
+
+executes concurrent threads. In particular, unit 60 may com
+
+In the present example, system 20 comprises a server 24,
+Which comprises an interface 26, a Central Processing Unit
+
+prise hardWare mechanisms that synchronize the operation of
+different threads running in the multi-processor.
+
+28 and one or more Graphics Processing Units (GPUs) 32.
+Server 24 may comprise any suitable Workstation or comput
+
+also referred to herein as an external memory. Memory 56
+
+GPU 32 further comprises a device memory 56, Which is
+
+ing platform. Each GPU, as Will be described beloW, com 25 typically comprises a Dynamic Random Access memory
+prises a large number of processing cores that operate in
+(DRAM). Unlike shared memory 52, device memory 56 is
+parallel. The methods and systems described herein produce
+typically accessible to the processors of all multi-processors
+softWare code that maximiZes the parallel utiliZation of the
+40. On the other hand, access to device memory 56 is typi
+cally expensive in terms of latency and throughput. In order to
+GPU cores, and therefore enables system 20 to execute highly
+complex dependency problems With relatively short execu 30 access memory 56 ef?ciently, it is typically desirable to Write
+tion times.
+into or read from consecutive and aligned memory addresses.
+Server 24 interacts With a user via a user station 36. Server
+Some of the methods described herein are concerned With
+producing code that accesses memory 56 ef?ciently.
+24 accepts from the user, via interface 26, a dependency
+problem to be executed. The server compiles the input depen
+The basic softWare code unit that each processor 44 runs at
+dency problem to produce softWare code, and then runs the 35 any given time is referred to as a thread. Typically, CPU 28
+code on CPU 28 and GPUs 32. Execution results are provided
+invokes GPU 32 by providing the GPU With blocks of threads.
+A given block of threads is guaranteed to run on the proces
+sors of a single multi-processor 40 in SIMD or SNIT mode.
+be partitioned betWeen CPU 28 and GPUs 32 in various Ways,
+depending on the application. The embodiments described
+Thus, the threads in a given block can communicate With one
+herein refer to a single GPU. In general, hoWever, any desired 40 another via shared memory 52.
+number of GPUs can be used.
+Typically, the number of threads per block can be greater
+than the number of processors in the multi-processor. The
+Typically, CPU 28 comprises a general-purpose processor,
+number of blocks provided to the GPU can generally be
+Which is programmed in softWare to carry out the functions
+described herein. The softWare may be doWnloaded to the
+greater than the number of multi-processors. The GPU com
+processor in electronic form, over a netWork, for example, or 45 prises a block manager 60, Which accepts blocks for execu
+tion from CPU 28 and schedules the execution of blocks and
+it may, alternatively or additionally, be provided and/ or stored
+threads according to certain internal criteria. These criteria
+on tangible media, such as magnetic, optical, or electronic
+are referred to herein as a built-in scheduling policy.
+memory.
+The con?guration of system 20 is an example con?gura
+Thus, other than the guarantee that the threads of a given
+to the user via interface 26. The functionality of system 20 can
+
+tion, Which is chosen purely for the sake of conceptual clarity. 50 block are executed in the same multi-processor, there is no
+Any other suitable system con?guration can also be used. For
+
+guarantee as to the order in Which the threads of a given block
+are executed in the multi-processor. There is also no guaran
+tee as to the order in Which different blocks are executed in the
+GPU. In other Words, CPU 28 generally has no control over
+
+example, user station 36 may communicate With server 24
+locally or over a communication netWork. In alternative
+
+embodiments, the user station functionality can be imple
+mented directly on server 24.
+
+55
+
+the internal scheduling policy of the GPU.
+Some of the methods and systems described herein pro
+duce code, Which makes use of the architectural features of
+the GPU, such as the ability to synchroniZe and share data
+
+Some aspects of using a system such as system 20 for logic
+design simulation are addressed in PCT Application PCT/
+
+IL2009/000330, entitled “Design Simulation using Parallel
+
+among threads in a given block. When partitioning the depen
+Processors,” ?led Mar. 25, 2009, Which is assigned to the
+assignee of the present patent application and Whose disclo 60 dency problem into threads, the disclosed methods and sys
+sure is incorporated herein by reference.
+FIG. 2 is a block diagram that schematically illustrates the
+
+tems preserve the inherent dependencies betWeen different
+
+internal structure of GPU 32, in accordance With an embodi
+
+thread and block execution in the GPU (i.e., irrespective of
+
+atomic processing tasks, given the non-guaranteed nature of
+
+the scheduling policy of the GPU).
+
+ment of the present invention. In the present example, GPU 32
+
+comprises multiple multi-processors 40. Each multi-proces
+sor 40 comprises multiple processors 44, Which are also
+referred to herein as processing cores. In some embodiments,
+
+65
+
+In particular, the GPU is typically speci?ed to execute a
+certain number of blocks simultaneously. If the GPU is
+invoked With a larger number of blocks, the blocks are sched
+
+US 8,516,454 B2
+11
+
+12
+
+uled by block manager 60. Some of the methods and systems
+
+to as the “driving” PE) is to be used as input to another PE
+(referred to as the “driven” PE). In other Words, the driven PE
+depends on the driving PE. Such a dependency means that the
+driving PE is to be executed before the driven PE, since
+otherWise the input of the driven PE Will not be valid.
+
+described herein invoke the GPU With a number of blocks that
+does not exceed the maximum number of blocks that can be
+
+executed simultaneously. As a result, the internal scheduling
+policy of block manager 60 is effectively bypassed. These
+The GPU con?guration of FIG. 2 is an example con?gu
+ration, Which is chosen purely for the sake of conceptual
+clarity. In alternative embodiments, any other suitable GPU
+
+FIG. 3 shoWs an example dependency problem 68, Which is
+converted into a dependency graph 72. Graph 72 comprises
+multiple vertices 76 that represent the PEs, and directed edges
+80 that represent the execution dependencies. A given edge is
+
+con?guration can also be used. A typical GPU device that can
+
+directed from the driving PE to the driven PE. In some
+
+be used for this purpose is the GTX285 device, produced by
+
+embodiments, CPU 28 produces multiple sub-graphs 78 from
+dependency graph 72. Unlike dependency graph 72, Which
+may generally be cyclic, each sub-graph 78 is a-cyclic.
+
+features are explained in detail further beloW.
+
+NVIDIA Corp. (Santa Clara, Calif.). This device comprises
+
+thirty multi-processors, each comprising eight processing
+cores. Further alternatively, although the embodiments
+described herein refer to the use of a GPU, the disclosed
+
+The methods described beloW convert a give a-cyclic sub
+graph into code that is executed on GPU 32. If the dependency
+
+methods and systems can be used With various other types of
+
+problem is represented using multiple sub-graphs, the dis
+
+processors that operate multiple processing cores in parallel,
+such as Digital Signal Processors (DSPs) and multi-core Cen
+
+closed methods are typically applied to each sub-graph sepa
+rately. In some embodiments, commonalities betWeen vari
+ables among different sub-graphs can be exploited to increase
+20 computational ef?ciency. These features are addressed fur
+ther beloW.
+
+tral Processing Units (CPUs).
+
+Representing Dependency Problems Using
+
+Dependency Graphs
+Representing and Executing Dependency Graphs
+Using Static Invocation Database (Sid)
+
+CPU 28 represents an input dependency problem in terms
+of atomic execution tasks, Which are referred to herein as
+
+25
+
+Processing Elements (PEs). When the dependency problem is
+
+In some embodiments, CPU 28 compiles the input depen
+dency problem to produce an invocation data structure, Which
+
+executed by GPU 32, each PE corresponds to a thread that is
+executed by a certain processor 44. The CPU typically holds
+a library of PE types, each type performing a certain atomic
+
+is referred to herein as a Static Invocation Database (SID).
+
+The SID is provided to GPU 32 for execution. CPU 28 typi
+task (e.g., look-up table lookups, ?ip-?ops, buffering opera 30 cally runs a compiler program that produces the SID. In the
+
+tions, memory access operations, multiplexing operations,
+arithmetic operations, logical operations or any other suitable
+task types). Each PE belongs to one of the types, and operates
+
+description that folloWs, actions performed by CPU 28 are
+sometimes referred to as being carried out by the compiler, for
+the sake of clarity. In alternative embodiments, hoWever, the
+
+on certain data.
+
+compiler may run on any suitable processor so as to produce
+
+When processors 44 operate in SIMT mode, each thread 35 the SID. The resulting SID can then be provided to system 20
+for execution.
+typically comprises code that is able to run the different PE
+The SID comprises a set of PE execution sequences, Which
+types. When the thread is executed, the actual PE type
+executed by the thread is selected by the data. The data read by
+are guaranteed to run in parallel to one another and at a
+the thread can select the actual PE type, for example, by
+particular order, irrespective of the internal scheduling policy
+jumping to a program address that carries out the desired PE 40 of the GPU. When the GPU is invoked With the SID, each
+functionality, or using any other suitable selection means. A
+execution sequence is provided to the GPU as a block of
+typical thread may thus execute the folloWing ?oW:
+threads. Thus, the PEs Within each sequence are guaranteed to
+run in the same multiprocessor 40 of GPU 32. Additionally,
+Read the desired PE type from memory 56, and jump to the
+the number of execution sequences in the SID does not exceed
+appropriate address that implements this PE type.
+Read the PE parameters and input values from memory 56. 45 the maximum number of blocks that can be executed simul
+Execute the desired PE functionality.
+taneously by the GPU. As a result, the execution sequences
+Write the PE output values to memory 56.
+are guaranteed to run simultaneously in the GPU, and are
+generally unaffected by the internal scheduling policies of
+(In order to access memory 56 ef?ciently, CPU 28 may
+divide the PEs into PE GroupsiPEGs. This feature is
+block manager 60. In other Words, the internal scheduling
+addressed in detail further beloW, and also in PCT Application 50 policy of the GPU is effectively bypassed, and the execution
+order of the PEs is fully controlled by the SID.
+PCT/IL2009/ 000330, cited above.) Typically, the thread load
+and store operations are not linked With the PE parameters of
+FIG. 4 is a diagram that schematically illustrates a SID 90,
+in accordance With an embodiment of the present invention.
+the thread. For example, a given PEG may support up to
+sixty-four load commands from the device memory to the
+SID 90 comprises a set of execution sequences, in the present
+shared memory. A given thread may load data that is not used 55 example four sequences 98A . . . 98D. Generally, hoWever,
+
+by its PEs.
+
+any suitable number of sequences, Which is greater than one
+but does not exceed the maximum number of blocks that can
+
+When using the above-mentioned technique in a SIMT
+processor, it is generally desirable that threads that are sched
+uled to run concurrently in a given multi-processor SIMT unit
+Will run the same PE types, so that the unit Will run effectively
+
+in SIMD mode.
+FIG. 3 is a diagram that schematically illustrates a depen
+
+be executed simultaneously by the GPU, can be used. Each
+execution sequence comprises a series of PEGs 94, Which are
+60
+
+executed one folloWing the other. (Grouping of PEs into
+PEGs is addressed further beloW.)
+The number of blocks that the GPU can run simultaneously
+
+dency problem represented by a dependency graph, in accor
+
+is typically given by the number of multiprocessors 40 mul
+
+dance With an embodiment of the present invention. CPU 28
+
+tiplied by the number of blocks that can be executed simul
+
+represents the dependency problem using multiple PEs, 65 taneously by each multiprocessor. The actual number of con
+Which are interconnected by execution dependencies. A given
+dependency speci?es that the output of a certain PE (referred
+
+current blocks per multiprocessor may sometimes be limited
+
+by multiprocessor resources (e.g., registers, shared memory
+
+US 8,516,454 B2
+13
+
+14
+
+or thread count), and thus it may be smaller than the speci?ed
+number of concurrent blocks per multiprocessor.
+
+in device memory 56. A SYNC PEG may poll this region and
+resume execution of its sequence only When the driving PEG
+
+In some cases, the actual number of concurrent blocks per
+
+has completed execution.
+Note, hoWever, that not every pair of dependent PEs in
+
+multiprocessor can be Written as min((multiprocessor_regis
+
+ter_count/program_reg_count),
+(multiprocessor_
+shared_memory_size/program_shared_memory), (number
+
+different sequences necessarily requires addition of a SYNC
+PEG. Assume, for example, that the last PEG in sequence 98C
+depends on the ?rst PEG in sequence 98D. In this case, it is
+
+of threads per multiprocessor/number of threads per block),
+speci?ed number of concurrent blocks per multiprocessor).
+The GTX285 GPU, for example, has 30 multiprocessors 40.
+Each multiprocessor comprises 16,384 registers and a 16
+Kbyte shared memory, and support up to 1,024 concurrent
+
+not necessary to add another SYNC PEG to sequence 98C,
+
+since the existing SYNC PEG 130 already ensures that the
+last PEG in sequence 98C Will not execute unless the ?rst
+
+PEG in sequence 98D completed execution.
+Generally, a certain SYNC PEG may depend on any
+desired number of PEGs in any desired number of sequences,
+i.e., halt execution of a given sequence until a prede?ned set
+of driving PEGs have completed execution. In some embodi
+
+threads and up to eight concurrent blocks. In an example
+
+embodiment, the GPU code produced by the compiler uses 2
+KB of shared memory and ?fteen registers per thread,
+Wherein each block comprises sixty-four threads. This code
+
+ments, the synchronization functionality may be embedded in
+
+results in a total of 15><64:240 registers per block. In this
+
+the driven PEGs Without using dedicated SYNC PEGs.
+
+example, the number of concurrent blocks per multiprocessor
+
+Forcing synchronization betWeen sequences can be highly
+effective in balancing the execution times of different
+8):8. The maximum number of concurrent blocks that can be 20 sequences, and thus increasing parallelization. On the other
+executed simultaneously by the entire GPU is thus 8><3OI240.
+hand, the synchronization mechanism introduces latency and
+Different execution sequences may generally have differ
+involves costly access to device memory 56. As Will be
+ent lengths, i.e., different execution times. Typically, CPU 28
+explained beloW, the compiler typically attempts to trade-off
+attempts to compile the dependency problem into a SID
+these advantages and penalties in order to achieve the loWest
+Whose execution time is minimal. In other Words, the CPU 25 overall execution time of the SID.
+attempts to produce a SID having the shortest execution
+FIG. 5 is a How chart that schematically illustrates a
+sequences, Without exceeding the maximum permitted num
+method for executing a dependency problem, in accordance
+ber of sequences. An example SID generation process of this
+With an embodiment of the present invention. The method
+
+is min(16 KB/2 KB, 16384/240, 1024/64, 8):min(8, 68, 16,
+
+sort is described in detail further beloW.
+begins With CPU 28 receiving an input dependency problem,
+Since each execution sequence comprises a block of 30 Which is represented as a dependency graph, at a graph input
+threads that are guaranteed to run in the same multiprocessor
+step 134. The CPU partitions the dependency graph into
+40, the PEGs Within a given sequence are guaranteed to run in
+directed, a-cyclic sub-graphs, at a partitioning step 138. Par
+the correct order. Thus, placing a driving PE before its respec
+titioning of a dependency graph into directed, a-cyclic sub
+tive driven PE in the same execution sequence Would guar
+graphs is addressed, for example, in PCT Application PCT/
+antee that the execution dependency betWeen the PEs Will not 35 IL2009/000330, cited above. For each sub-graph, the CPU
+be violated. Moreover, PEGs belonging to the same execution
+groups the PEs into PEGs, at a grouping step 142, and
+sequence may exchange data using shared memory 52 of the
+arranges the PEGS in a SID, at a SID construction step 146.
+multiprocessor that runs this sequence.
+The CPU invokes GPU 32 to execute the SID, at an invocation
+In many dependency problems, hoWever, the constraint of
+step 150. The GPU executes the PEG sequences in the SID, so
+placing every pair of dependent PEs in the same execution 40 as to produce a result of the computing task.
+sequence is too severe. Such a constraint often produces a
+
+small number of extremely long execution sequences, and
+
+Ef?cient Sid Generation
+
+therefore increases execution time and limits the achievable
+
+parallelization. In many cases, it is desirable to place depen
+dent PEs in different execution sequences While still preserv
+
+45
+
+ing the execution dependencies.
+
+As noted above, the compiler running on CPU 28 typically
+attempts to produce a SID having the shortest execution time
+for a given maximum number of execution sequences. The
+input to such a process is a directed, a-cyclic dependency
+
+In some embodiments, the compiler forces synchroniza
+sub-graph of PEs, Which is to be converted to a SID. In some
+tion betWeen different execution sequences in the SID, in
+order to preserve the dependencies betWeen PEs that are
+embodiments, the compiler generates the SID by gradually
+placed in different sequences. In FIG. 4, for example, a PEG 50 ?lling a tWo-dimensional grid of Warps With PEs, in a manner
+that preserves the execution dependencies betWeen the PEs.
+102 in sequence 98B depends on a PEG 106 in sequence 98A,
+A Warp is a group of threads of the same type, Which run
+as indicated by a dependency 1 10. (More accurately, PEG 1 02
+
+concurrently and ef?ciently in a given multiprocessor. The
+
+contains a PE that depends on a PE in PEG 106.) In order to
+ensure that PEG 106 executes completely before PEG 102
+
+begins execution, the compiler places a synchronization ele
+
+maximum number of threads (and thus PEs) in a Warp may
+55
+
+vary from one GPU type to another. In the NVIDIA GTX285
+
+ment, e.g., a SYNC PEG 114, in sequence 98B before PEG
+102. SYNC 114 halts the execution of sequence 98B until
+
+device, for example, each Warp runs thirty-two threads. As
+Will be shoWn beloW, several Warps can later be joined to form
+
+PEG 106 completes execution and produces valid output. The
+output of PEG 106 is then provided as input to PEG 102, and
+
+a PEG.
+
+indicated by a dependency 126. In order to preserve this
+
+multiple execution sequences 164, each comprising multiple
+
+FIG. 6 is a diagram that schematically illustrates a Warp
+sequence 98B may resume execution. Similarly, a PEG 118 in 60 grid 160 used for SID generation, in accordance With an
+embodiment of the present invention. Grid 160 comprises
+sequence 98C depends on a PEG 122 in sequence 98D, as
+
+dependency, the compiler places a SYNC PEG 130 in
+
+Warp slots 168. The Warp slots are initially empty, and the
+compiler gradually ?lls them With PEs. In order to force
+sequence 98C before PEG 118.
+Synchronization betWeen sequences is typically imple 65 synchronization betWeen different execution sequences, the
+compiler sometimes inserts SYNC Warps 172 into the
+mented using device memory 56. For example, a driving PEG
+may signal its execution status by Writing to a certain region
+sequences. (Note that the SYNC Warps differ from ordinary
+
+

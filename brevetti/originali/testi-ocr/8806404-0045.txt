@@ -1,0 +1,157 @@
+US 8,806,404 B2
+
+17
+
+signal. The sub-cycle counter 820 keeps track of which sub-
+cycle the chip is implementing. The select driver 830 drives
+the appropriate signal line 710 in each sub-cycle. Table 840
+shows one implementation of a logic table that translates
+sub-cycle numbers to active select lines.
+
+For each sub-cycle, the sub-cycle clock 810 provides a
+
+signal that tells clocked circuits when to perform whatever
+functions they are designed to perform upon the changing of
+a sub-cycle (e.g., the sub-cycle clock signal could switch
+from “0” to “1” and back again in each sub-cycle). The
+sub-cycle counter 820 keeps track of what the present sub-
+cycle is. In some embodiments, the sub-cycle counter 820
+keeps track by incrementing a binary counter once per sub-
+cycle. The counter goes through binary values 00, 01, 10, and
+11 before returning to 00 and starting the count over. In
+embodiments with different loopered numbers, the binary
+values of the count will be different. In some embodiments
+the counter will use different numbers of binary digits or even
+use non-binary values. The select driver 830 receives a signal
+from the sub-cycle counter corresponding to the present sub-
+cycle (e.g., a signal of “OO” in sub-cycle 0, “11” in sub-cycle
+3, etc.). The select driver 830 then activates whichever select
+line (among select lines 710) corresponds to the present sub-
+cycle. The select driver 830 may be described as “driving” the
+active select line 710, or even “driving” one or more recon-
+figurable circuits. For example, the select driver 830 can be
+described as driving LUT 740.
+Table 840 shows a logical conversion of binary values from
+the counter 820 to active select line 710. The left column of
+table 840 shows sub-cycles from 0-3 (in binary); while the
+right column of the table indicates which select line is “hot” in
+that sub-cycle. A value of logic “1” on a select line selects a
+corresponding configuration cell 705 for each multiplexer
+735 to connect to the output of that multiplexer. Ifa configu-
+ration cell 705 of one multiplexer 735 in one cycle stores a
+different bit value (e.g., “0” in sub-cycle 1 and “1” in sub-
+cycle 2) than the configuration cell 705 of the previous sub-
+cycle, then changing the “hot” select line changes the output
+of that multiplexer 735 from one sub-cycle to the next.
+Changing the output of the multiplexer changes the value of
+the configuration bit presented to reconfigurable LUT 740.
+
+If a configuration cell 705 of one multiplexer 735 in one
+cycle happens to store the same bit value (e.g., “1” in sub-
+cycle 2 and “1” in sub-cycle 3) as the configuration cell 705 of
+the previous sub-cycle, then changing the “hot” select line
+does not change the output of that multiplexer 735 from one
+sub-cycle to the next. Therefore, the value of the configura-
+tion bit presented to reconfigurable LUT 740 by that multi-
+plexer 735 would not change.
+
+FIGS. 7-8 illustrate a four sub-cycle system and a logic
+circuit with four configuration bits in a given sub-cycle. Four
+configuration bits are enough bits to configure the two-input
+LUT 740. However, the ICs of other embodiments use differ-
+ent numbers of sub-cycles and different numbers of configu-
+ration bits in configurable circuits. For example, the ICs of
+some embodiments use six or eight sub-cycles instead of four
+and/or LUTs with other numbers of configuration bits per
+sub-cycle instead of four configuration bits per sub-cycle.
+Like the ICs of the embodiments illustrated in FIGS. 7 and 8,
+the ICs of some embodiments with other number of sub-
+cycles and/or configuration bits per sub-cycle also use mul-
+tiplexers to provide different configuration data to config-
+urable circuits in each sub-cycle. As mentioned above with
+respect to FIG. 7, the reconfigurable circuit in FIG. 8 is shown
+as a LUT; however, any reconfigurable circuit can receive
+configuration data from such a circuit arrangement or other
+circuit arrangements.
+
+Ne
+
+0
+
+we
+oa
+
+18
+
+C. Contiguration Selecting Multiplexers
+
+The configuration selecting multiplexers of some embodi-
+ments have more than four inputs. FIG. 9A illustrates a
+single-stage multiplexer 910 used to provide configuration
+data to a particular configuration bit in some embodiments. In
+some embodiments, the particular configuration bit could be
+one configuration bit of a configurable logic circuit or one
+configuration bit of a configurable interconnect circuit or
+other type of configurable circuit. As shown, the multiplexer
+910 includes a connection to each storage element 920, a
+connection to a decoder/configurable circuits 930, an inverter
+940, an optional controllable pull-up transistor p1, two pull-
+up transistors p2 and p3, nine controllable pass transistors n1,
+n2, n3, n4, n5, n6, n7, n& and n9, and select lines sell, sel2,
+sel3, sel4, sel5, sel6, sel7, sel8, and sel9.
+
+FIG. 9B illustrates an alternative embodiment 955 of the
+multiplexer 910 with added buffering inverters at its outputs.
+As shown, in addition to the components of multiplexer 910,
+multiplexer 960 also includes two more inverters 970 and
+980.
+
+Combined with the storage element 920 and decoder 930,
+a 9-input multiplexer (e.g., multiplexer 910 or multiplexer
+960) provide a context switcher such as ones described in
+U.S. patent application Ser. No. 12/206,718, now issued as
+U.S. Pat. No. 7,928,761, which is hereby incorporated by
+reference. As shown in FIGS. 9A and 9B, the multiplexer
+takes its inputs from the Q node of a storage cell 920. This
+storage element could be any one of the cells described in
+USS. patent application Ser. No. 12/206,718, now issued as
+US. Pat. No. 7,928,761. The multiplexer passes its outputs to
+either the IC’s configurable circuits or a decoder 930. In some
+embodiments, the decoder 930 is needed because the configu-
+ration data has been previously encoded. Some embodiments
+of the decoder 930 are described in U.S. patent application
+Ser. No. 12/206,718, now issued as U.S. Pat. No. 7,928,761.
+
+Although the inputs are shown as single-ended, and are
+connected through nmos pass transistors, other embodiments
+may provide different devices. For example, in some embodi-
+ments, the nmos pass transistors are replaced by complemen-
+tary transmission gates containing both an nmos and a pmos
+pass transistor. In other embodiments, the nmos transistors
+may be driven by boosted select lines, where the select signals
+are driven by a higher voltage supply than is used in the rest of
+the circuit (e.g. the select lines could be driven by 1.2V
+signals instead of 1V signals). If a higher voltage supply is
+used, it may be generated externally, or through the use of a
+bootstrap circuit. The ICs of other embodiments may use
+complementary inputs instead of single-ended, such that one
+or the other complementary inputs will be a low, and can be
+used to pull-up its corresponding complementary input
+through a pmos device instead of an nmos pass transistor. Any
+of these alterations to the input structure can be applied to the
+input structure of the multiplexer described above in refer-
+ence to FIGS. 9A and 9B. In some embodiments, the select
+lines are driven by a select line driver as shown in FIG. 8.
+
+As shown in FIG. 9A and FIG. 9B, each input to the
+multiplexer is directly connected to the Q node of a storage
+element 920 which also serves as a first stage in this configu-
+ration. Hach input to the multiplexer 910 or 960 has an nmos
+pass transistor which is controlled by a select line (sel to
+sel9). When a particular select line is logic high the value at
+that input is passed to the outputs of the multiplexer 910 or
+960. For instance, if sell is logic high, the transistor nl is
+turned on, and the value at inl is passed to the output of the
+multiplexer and the input of the inverter 940. The output of
+inverter 940 provides the complementary output of the mul-
+tiplexer.

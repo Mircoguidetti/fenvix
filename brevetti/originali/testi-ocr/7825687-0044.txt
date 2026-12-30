@@ -1,0 +1,157 @@
+US 7,825,687 B2
+
+5
+DETAILED DESCRIPTION OF THE INVENTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+Some embodiments of the invention are configurable IC’s
+that have (1) logic circuits, (2) interconnect circuits, and (3)
+storage elements for storing data computed by the logic cir-
+cuits and routed between the logic circuits by the interconnect
+circuits. Some or all of the storage elements are located at the
+interconnect circuits in some embodiments. The interconnect
+circuits are the storage elements in some embodiments, while
+they contain the storage elements in other embodiments.
+
+The storage elements in some embodiments are asynchro-
+nous storage elements that are responsive to asynchronous
+control signals. The use of asynchronous circuits allows these
+embodiments to store and retrieve data flexibly from the
+storage elements without restrictions that are due to synchro-
+nizing clock signals. The storage elements in some embodi-
+ments are level-sensitive storage elements, instead of edge-
+sensitive (i.e., transition sensitive) storage elements. In some
+embodiments, some or all the asynchronous. Level-sensitive
+state elements are latches. Some embodiments build these
+latches in the output stage of some or all of the interconnect
+circuits. Latches have less overhead for setup and hold than
+transition-sensitive state elements, like user registers. Before
+describing several such embodiments, several terms and con-
+cepts are described in Section I.
+
+I. Terms and Concepts
+
+A. Latches and Registers
+
+A latch is one type ofa storage element. FIG. 4 illustrates
+an example ofa D-latch 400. As shown in this figure, the latch
+400 has an input terminal 405, an output terminal 410, and an
+enable terminal 415. Based on the signal on the enable termi-
+nal 415, the latch either holds its output constant (i.e., is
+closed) or passes its input to its output (i.e., is open). For
+instance, the latch 400 (1) might pass the signal on its input
+terminal 405 to its output terminal 410 when the enable signal
+is not active (e.g., when the signal on the enable terminal 415
+is low), and (2) might store a value and hold its output con-
+stant at this value when the enable signal is active (e.g., when
+the signal is high). Such a latch typically stores the value that
+it was receiving when the enable signal transitions from its
+inactive state (e.g., low) to its active state (e.g., high).
+
+A register is a storage element that operates based on a
+clock. FIG. 5 illustrates an example ofa register 500, which is
+aD flip flop. As shown in this figure, the register 500 includes
+an input terminal 505, an output terminal 510, and a clock
+terminal 515. Based on the signal on the clock terminal 515,
+the register either holds its output constant or passes its input
+to its output. For instance, when the clock makes a transition
+(e.g., goes from low to high), the register 500 samples its
+input. Next, when the clock is constant or makes the other
+transition, the register 500 provides at its output 510 the value
+that it most recently sampled at its input. In a register, the
+input data typically must be present a particular time interval
+before and after the active clock transition.
+
+FIG. 6 illustrates a prior art implementation of a register
+600 with a pair of latches 605 and 610. In this arrangement,
+
+35
+
+65
+
+6
+
+the first latch 605 is referred to as the master latch, while the
+second latch 610 is referred to as the slave latch. The master
+and slave receive a clock signal 620 as their enable signals,
+but they receive the clock signal at opposite polarities because
+of the inverter 640.
+
+Assuming that the latches 605 and 610 are enable-high
+latches, the register 600 operates as follows. Initially, when
+the clock signal 620 is low, the master latch 605 is open, while
+the slave latch 610 is closed. When the clock signal 620 then
+goes high, the slave latch 610 opens and the master latch 605
+closes. This, in turn, causes the slave latch 610 to output the
+signal that was appearing at the input line 630 of the master
+latch right before the master latch closed. Next, when the
+clock signal 620 transitions low, the slave latch 610 closes
+before the master latch 605 opens. This causes the slave latch
+610 to hold the value that it was outputting before the clock
+transitioned low, during the period that the clock remains low.
+This value (that is being held by the slave latch 610) is the
+value that the master latch 605 was receiving before the prior
+low-to-high transition of the clock signal 620.
+
+B. Contigurable and Reconfigurable [C’s
+
+A configurable IC is an IC that has configurable circuits. In
+some embodiments, a configurable IC includes configurable
+computational circuit (e.g., configurable logic circuits) and
+configurable routing circuits for routing the signals to and
+from the configurable computation units. In addition to con-
+figurable circuits, a configurable IC also typically includes
+non-configurable circuits (e.g., non-configurable logic cir-
+cuits, interconnect circuits, memories, etc.).
+
+A configurable circuit is a circuit that can “configurably”
+perform a set of operations. Specifically, a configurable cir-
+cuit receives “configuration data” that specifies the operation
+that the configurable circuit has to perform in the set of
+operations that it can perform. In some embodiments, con-
+figuration data is generated outside of the configurable IC. In
+these embodiments, a set of software tools typically converts
+a high-level IC design (e.g., a circuit representation or a
+hardware description language design) into a set of configu-
+ration data that can configure the configurable IC (or more
+accurately, the configurable IC’s configurable circuits) to
+implement the IC design.
+
+Examples of configurable circuits include configurable
+interconnect circuits and configurable logic circuits. A logic
+circuit is a circuit that can perform a function on a set of input
+data that it receives. A configurable logic circuit is a logic
+circuit that can be configured to perform different functions
+on its input data set.
+
+FIG. 7 illustrates an example of a configurable logic circuit
+700 that can perform a set of functions. As shown in this
+figure, the logic circuit 700 has a set of input terminals 705, a
+set of output terminals 710, and a set of configuration termi-
+nals 715. The logic circuit 700 receives a set of configuration
+data on its configuration terminals 715. Based on the configu-
+ration data, the logic circuit performs a particular function
+within its set of functions on the input data that it receives on
+its input terminals 705. The logic circuit then outputs the
+result of this function as a set of output data on its output
+terminal set 710. The logic circuit 700 is said to be config-
+urable as the configuration data set “configures” the logic
+circuit to perform a particular function.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of manners. FIG. 8 illustrates an example of a configurable
+interconnect circuit 800. This interconnect circuit 800 con-
+nects a set of input terminals 805 to a set of output terminals
+810, based on a set of configuration data 815 that the inter-
+connect circuit receives. In other words, the configuration

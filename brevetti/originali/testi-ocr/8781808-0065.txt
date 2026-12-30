@@ -1,0 +1,168 @@
+US 8,781,808 B2
+
+15
+
+884: Clock domain of user clock 2 in a two-level parallel-
+load/serial-scanout register
+
+886: Clock domain of user clock m in a two-level parallel-
+load/serial-scanout register
+
+890: State information and input information saving and
+obtaining controller including a controller for loading
+time of a parallel-load register
+
+892: Clock domain of user clock 1 in a parallel-load reg-
+ister
+
+894: Clock domain of user clock 2 in a parallel-load reg-
+ister
+
+896: Clock domain of user clock m in a parallel-load reg-
+ister
+
+900: State information and input information saving and
+obtaining controller including a controller for loading
+time of a parallel-load register with a single clock
+
+902: Instrumentation circuit for debugging, or instrumen-
+tation code for debugging
+
+904: Embedded memory for saving the input information
+
+906: Two-level parallel-load/serial-scanout register
+
+908: Serial-scanout register of two-level parallel-load/se-
+rial-scanout register
+
+910: Binary counter
+
+912: Control FSM for saving and obtaining the state infor-
+mation and input information
+
+914: JTAG macro
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+The accompanying drawings, which are included to pro-
+vide a further understanding of the invention and which con-
+stitute a part of the specification, illustrate embodiments of
+the invention and together with the description serve to
+explain the principles of the invention.
+
+FIG. 1 is a schematic diagram of an example of the design
+verification apparatus in this present invention.
+
+In FIG. 1, reference numeral 32 denotes verification soft-
+ware, reference numeral 34 denotes HDL simulator, and ref-
+erence numeral 35 denotes computer.
+
+FIG. 2 is another schematic diagram of an example of the
+design verification apparatus in this present invention.
+
+In FIG. 2, a plurality of computers 35 are connected to
+computer network.
+
+FIG. 3 is a schematic diagram of an example of the hierar-
+chy of an ESL model and its corresponding hierarchy of a
+RTL model.
+
+The design verification apparatus that can be used for
+applying the design verification method in the present inven-
+tion can be consisted of a verification software 32, and one or
+more computers 35, which install one or more simulators 34.
+Another design verification apparatus that can be used for
+applying the design verification method in the present inven-
+tion can be consisted of a verification software, one or more
+computers, which install one or more simulators, and one or
+more simulation accelerators (FPGA boards having simula-
+tion acceleration capability are seen as the simulation accel-
+erator), hardware emulators, or physical prototyping boards
+having one or more FPGA chips or ASIC chips (hereafter,
+prototyping board in short). We will call simulation accelera-
+tors, hardware emulators, and prototyping boards as hard-
+ware-based verification platforms. The verification software
+is running on the computer, and if there are 2 or more com-
+puters, then they are connected by a network (for example,
+Internet or giga-bit ethernet) so that the files or data are
+transferred among them through the network. One or more
+simulators for design verification can be consisted of various
+simulators mentioned before. For example, they can be made
+
+25
+
+16
+
+of event-driven simulators only (in this case, the distributed
+parallel simulation becomes PDES (Parallel Discrete Event
+Simulation)), cycle-based simulators and event-driven simu-
+lators, cycle-based simulators and transaction-based simula-
+tors, transaction-based simulators only, event-driven simula-
+tors and transaction-based simulators, event-driven
+simulators and cycle-based simulators and transaction-based
+simulators, instruction-level simulators and event-driven
+simulators, instruction-level simulators and cycle-based
+simulators, instruction-level simulators and event-driven
+simulators and cycle-based simulator, etc. If said two or more
+simulators consist of event-driven simulators and cycle-based
+simulators, the distributed parallel simulation runs in co-
+simulation mode such a way that some design objects are run
+by event-driven simulation and other design objects are run
+by cycle-based simulation. Or, said two or more simulators
+consist of event-driven simulators, cycle-based simulators,
+and transaction-based simulators, the distributed parallel
+simulation runs in co-simulation mode such a way that some
+design objects are run by event-driven simulation, some other
+design objects are run by cycle-based simulation, and remain-
+ing design objects are run by transaction-based simulation. In
+other words, the distributed parallel simulation runs in co-
+simulation mode if said two or more simulators consist of
+different kinds of simulators. Moreover, one or more hard-
+ware-based verification platforms can be used together with
+
+different kinds of simulators in the distributed parallel simu-
+lation for running in co-simulation mode (In this case, we will
+call this co-simulation too even though it can be also called
+co-emulation).
+
+In FIG. 3, ESL model 37 and RTL model 40 are shown.
+
+Incase of ESL model 37, design object for design block 38
+are connected to on-chip bus 42.
+
+Incase of RTL model 40, design objects for design module
+39 is shown. Another specific design object 381 in a RTL
+model, still another specific design object 382 in a RTL
+model, still another specific design object 383 in a RTL
+model, still another specific design object 384 in a RTL
+model, and still another specific design object 385 in a RTL
+model are shown. Each of specific design objects 381, 382,
+383, 384, 385 consists of design objects 39 for design module.
+Reference numeral 420 denotes on-chip bus design object
+including a bus arbiter and an address decoder in a RTL
+model.
+
+FIG. 4 is a schematic diagram of an example of the hierar-
+chy of a RTL model and its corresponding hierarchy of a GL
+model. In this example, a design object 387, which has
+boundary scan cells, shows the additional hierarchy at GL
+model.
+
+In FIG. 4, GL model 370 is shown. Reference numeral 387
+denotes design object representing a design module existed in
+a GL model, but not in a RTL model.
+
+Regarding FIG. 3 and FIG. 4, in this present invention, the
+progressive refinement process from ESL to GL is considered
+as two-step process, at the first step an implementable RTL
+model (hereafter it will be call a RTL model) is obtained from
+a transaction-level model (hereafter it will be called an ESL
+model) and at the second step a GL model (a GL model is a
+gate-level netlist which represents an interconnection struc-
+ture of cells in a specific implementation library with which
+the placement and routing can be carried out) is obtained from
+a RTL model. We will call the first refinement step an ESL-
+to-RTL design, and the second refinement step a RTL-to-GL
+design. Also, we will call each of the various models existed
+at different abstraction levels in the progressive refinement
+process an “equivalent model at different abstraction level-”

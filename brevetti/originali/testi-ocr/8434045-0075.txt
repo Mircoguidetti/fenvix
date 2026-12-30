@@ -1,0 +1,163 @@
+US 8,434,045 Bl
+
+27
+5341, and a set of data outputs 5351. In the illustrated embodi-
+ment, the two ports share a common clock input 5360, other
+embodiments may have a separate clock input for each port.
+
+In some embodiments, the behavioral descriptions may
+include a truth table such as Table 1 below. Other embodi-
+ments may use different truth tables, or provide the behavioral
+description in ways that are not truth tables. The table shows
+what happens, in some embodiments, under the assumption
+that two ports are able to access the same memory during the
+same clock domain. It assumes that each port is trying to
+access the same memory address as the other. In other words
+the memory address coming in on port A’s memory address
+inputs 5320 is the same as the memory address coming in on
+port B’s memory address inputs 5321. In cases where those
+assumptions do not hold there is no conflict between the ports.
+
+Given that set of assumptions, the table takes a set of
+independent variables and describes the results of each pos-
+sible combination of those variables. In Table 1 the indepen-
+dent variables are: 1) the relative priority levels of the ports,
+represented in the table by the column headed m,n; 2) the state
+of port A’s write command input 5340, represented in the
+table by the column headed WRTA; 3) the state of port B’s
+write command input 5341, represented in the table by
+WRIB,; 4) the state of port A’s read command input 5330,
+represented in the table by the column headed RDA; and 5)
+the state of port B’s read command input 5331, represented in
+the table by the column headed RDB. In Table 1 the depen-
+dent variables are: 1) the state of the memory address that the
+ports are trying to access (if any access is happening at all) as
+of the end of the user cycle; 2) the output on port A’s data
+outputs; and 3) the output on port B’s data outputs.
+
+3. Detailed Description of Example Table
+
+In the table, the relative priority levels of the ports are
+represented by a relationship between m and n. The priority
+level of port A is represented by m and the priority level of
+port B is represented by n. The relative priority levels of ports
+affect which port will have its word written to the memory
+address first when more than one port is trying to write to that
+address during the same user design clock cycle.
+
+When port A has a higher priority than port B, that condi-
+tionis represented in the table by “m>n.” Similarly, when port
+A has a lower priority level than port B or an equal priority
+level those conditions are represented by “m<n” and “m=n”
+respectively. Some combinations of independent variables
+make the relative priorities of the ports irrelevant to the deter-
+mination of the dependent variables. For example, in situa-
+tions represented by rows in which no port is writing to the
+memory, there can be no conflict. Where the relative priorities
+do not affect any dependent variables an “X” is used in the
+
+m,n” column.
+
+The values in the “WRTA” and “WRTB” columns indicate
+the signal coming in on the write command inputs 5340 and
+5341, respectively, and thus whether the port will be written
+using port A and/or port B. A “1” in one of these columns
+indicates that the corresponding port will be used in the cur-
+rent cycle to write data to the selected address in the memory.
+A “0” in one of these columns indicates that the correspond-
+ing port will not be used in the current cycle to write data to
+the corresponding port.
+
+The values in the “RDA” and “RDB” columns indicate the
+signal coming in on the read command inputs 5330 and 5331,
+respectively, and thus whether the port will be read using port
+A and/or port B. A “1” in one of these columns indicates that
+the corresponding port will be used in the current cycle to read
+data from the selected address in the memory. A “0” in one of
+
+wn
+
+Ne
+
+0
+
+N
+on
+
+w
+ca
+
+28
+
+these columns indicates that the corresponding port will not
+be used in the current cycle to read data from the correspond-
+ing port.
+
+The “MEM” column indicates the value that will be in the
+selected memory address at the end of the current cycle. A
+“HOLD” in this column indicates that the memory address
+will retain the value that it had at the beginning of the cycle.
+A‘DINA” in the column indicates that the value at the end of
+the cycle will be the same as the data being written through
+port A. A “DINB” in the column indicates that the value at the
+end of the cycle will be the same as the data being written
+through port B. An “ERR” stands for “error”. An “ERR” in
+the column means that the value at the end of the cycle is
+indeterminate. Note that within the table, these errors only
+occur in rows where 1) both ports are written to, and 2) the
+priorities set for the ports are equal. In some embodiments
+these rows serve as a warning to the user to not allow the set
+of independent variables to have those combinations of val-
+ues.
+
+The “Output on A” and “Output on B” columns indicate
+what values will be read from the data outputs 5350 and 5351
+respectively. A “HOLD” indicates that the memory is not
+being read through the particular port in that cycle, “HOLDs”
+correspond to the particular port receiving a “do not read”
+signal on its read command input. In some embodiments,
+“HOLD” may mean that the output lines are outputting zeros.
+In other embodiments “HOLD” may mean that the outputs
+maintain the values they had from the previous cycle. In other
+embodiments, “HOLD” may mean the outputs are allowed to
+float or that they have some other method of determining the
+output.
+
+A “MEM[ADDR]” in these columns indicates that the
+output is the value that was previously stored in the specified
+memory address, before the current cycle. A “DINA” indi-
+cates that the value of the outputs is the value that is being
+written on port A. A “DINB” indicates that the value of the
+outputs is the value that is being written on port B.
+
+Output on Output on
+m,n WRTA WRIB RDA RDB MEM A B
+x 0 0 0 0 HOLD HOLD HOLD
+x 0 0 0 1 HOLD ~ HOLD MEM
+[ADDR]
+x 0 0 1 0 HOLD MEM HOLD
+ADDR
+x 0 0 1 1 HOLD MEM MEM
+ADDR [ADDR]
+x 0 1 0 0 DINB HOLD HOLD
+x 0 1 0 1 DINB HOLD DINB
+m>n 0 1 1 0 DINB DINB HOLD
+m<n 0 1 1 0 DINB MEM HOLD
+ADDR
+m=n 0 1 1 0 DINB DINB HOLD
+m>n 0 1 1 1 DINB DINB DINB
+m<n 0 1 1 1 DINB MEM DINB
+ADDR
+m=n 0 1 1 1 DINB DINB DINB
+x 1 0 0 0 DINA HOLD HOLD
+m>n 1 0 0 1 DINA HOLD MEM
+[ADDR]
+m<n 1 0 0 1 DINA HOLD DINA
+m=n 1 0 0 1 DINA HOLD DINA
+x 1 0 1 0 DINA DINA HOLD
+m>n 1 0 1 1 DINA DINA MEM
+[ADDR]
+m<n 1 0 1 1 DINA DINA DINA
+m=n 1 0 1 1 DINA DINA DINA
+m>n 1 1 0 0 DINA HOLD HOLD
+m<n 1 1 0 0 DINB HOLD HOLD

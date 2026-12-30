@@ -1,0 +1,167 @@
+US 8,941,409 B2
+
+65
+
+previous sub-cycle. That is, the select driver 5710 will con-
+tinue to drive the same select line until it receives a clock
+signal through AND-gate 5770. Once the select driver 5710
+receives a clock signal through AND-gate 5770, the select
+driver 5710 will switch the active select line to the select line
+for the then current sub-cycle. So, if the clock is blocked in
+sub-cycles 5-6 and unblocked in sub-cycle 7, then select line
+4 will be active during sub-cycles 4-6 and select line 7 will be
+active in sub-cycle 7.
+
+The circuitry connecting to the upper input of the AND-
+gate 5770 ensures that the clock signal passes through AND-
+gate 5770 in sub-cycles in which the configuration bits con-
+trolled by the select driver 5710 are supposed to change. The
+circuitry also ensures that the clock signal does not pass
+through the AND-gate 5770 in sub-cycles in which the con-
+figuration bits controlled by the select driver 5710 are not
+supposed to change. Configuration cells (not shown) con-
+nected to the inputs of SC gate 5740 store data for each
+sub-cycle. The data identify sub-cycles in which no circuits
+driven by select driver 5710 need a change of configuration.
+This figure illustrates an SC gate 5740 with eight inputs for an
+eight loopered system. However, SC gates for systems with
+other looper numbers may have other numbers of inputs. The
+placement and routing processes of some embodiments iden-
+tify the sub-cycles in which no reconfiguration of circuits
+driven by select driver 5710 is needed. The placement and
+routing processes of some embodiments define configuration
+values to store in the configuration cells of SC gate 5740
+based on the identified sub-cycles. For example, in the
+embodiment of FIG. 57, the placement and routing processes
+define the configuration values of the SC gate to be “1” when
+no reconfiguration of circuits driven by select driver 5710 is
+needed.
+
+The gating circuitry of some embodiments uses an SC gate
+to determine in which sub-cycles to skip reconfiguration by
+blocking the clock signal without a NAND gate 5750 or OR
+gate 5760. However, the gating circuitry illustrated in FIG. 57
+uses other inputs in combination with the data in the SC gate
+5740 to determine whether to block the clock signal. Here, the
+SC gate 5740 and at least one of the inputs 5764 and 5762 of
+OR-gate 5760 must cooperate to block the clock signal. This
+is shown in logic table 5780. The clock signal passes through
+AND gate 5770 unless the output of the SC gate 5740 is “1”
+and at least one of the User SC gate (input 5762) and the Static
+SC gate (input 5764) is “1”.
+
+If the SC gate 5740 is set to “1” for a particular set of
+sub-cycles, then it is possible to block the clock signal from
+reaching the select driver 5710 in that particular set of sub-
+cycles. The clock signal of some embodiments can be blocked
+at every instance of the sub-cycles in that particular set. The
+clock can be blocked at some instances of the sub-cycles in
+that particular set and allowed to pass in other instances of the
+sub-cycles of that particular set in some embodiments. The
+gating circuitry illustrated in FIG. 57 allows the clock to be
+blocked either in every instance of any given sub-cycle or in
+instances selected by the user design.
+
+In some embodiments, the Static SC gate on input 5764
+will be defined to be “1” by the placement and routing pro-
+gram when there are no sub-cycles in which the clock input of
+the select driver 5710 needs to be blocked intermittently. If
+the static SC-gate is set to “1”, then the configurable circuit
+will not be reconfigured in any sub-cycle in which the SC gate
+5740 is set to “1”. Alternatively, if there are sub-cycles in
+which the clock input of the select driver 5710 needs to be
+blocked intermittently, the Static SC gate 5764 will be defined
+to be “O” by the placement and routing program and the User
+SC gate will be set to “1” by a user-signal whenever the output
+
+BR
+on
+
+we
+oa
+
+40
+
+45
+
+6
+
+3
+
+66
+
+of the configurable circuit is not relevant. For example, the
+User SC gate will be set to “1” when a program running on the
+configurable IC will be unaffected by the output of that con-
+figurable circuit, either because the circuit is never used in
+that particular sub-cycle or because the output happens to be
+irrelevant in a specific instance of that sub-cycle.
+
+While the IC of some embodiments use the specific circuits
+shown in FIG. 57, in the IC of other embodiments, different
+arrangements of circuits are implemented to control when the
+clock input of the select driver will be blocked. This and other
+alternative set of circuits that implement sub-cycle reconfigu-
+ration signal gating are further described in International PCT
+Application WO 2011/123151.
+
+C. Runtime Clock Gating
+
+Bit flickering causes noise and consumes power. One can
+reduce power consumption within the IC by reducing bit
+flickering in the IC fabric. Bit flickering in the IC fabric can be
+reduced by closing storage elements that flickers so that the
+outputs of those closed storage elements neither flicker nor
+propagate flickers. This type of flicker prevention can be done
+at compile time by setting configuration bits to close the
+storage elements, as described above by reference to FIG. 55.
+
+An alternative approach is to perform bit flicker prevention
+during runtime. One approach is to perform clock gating on
+storage elements that flickers. Clock gating saves power by
+disabling portions of the circuitry to prevent bit flickering.
+However, clock gating usually requires adding additiona.
+hardware to the IC and may introduce delay. Another
+approach is to force an output multiplexer of a KMUX or
+YMUX to select quiet inputs (e.g., inputs from storage ele-
+ments that are closed) by having the configuration retrieva
+circuit of the output multiplexer supply a particular value
+(e.g., 0) to the select line of this multiplexer. As a result, the
+signals outputted by the output multiplexers remain constan
+and power consumption of the circuit is reduced.
+
+FIG. 58 illustrates an example runtime flicker prevention
+circuit 5800 that forces a output multiplexer of a YMUX to
+select a quiet path. The YMUX includes a parallel distributed
+output path for configurably providing a pair of storage ele-
+ments, in which one of the pair of storage element is closed
+and does not flicker. As shown in FIG. 58, the circuitry 5800
+includes an RMUX/YMUX pair 5815, a row configuration
+controller 5850, and a set of configuration retrieval multiplex-
+ers 5875, 5865, and 5870 for selecting configuration data
+from associated configuration data storages.
+
+The RMUX/YMUX 5815 performs routing and storage
+operations by distributing an output signal ofa routing circuit
+5810 through a parallel path (including configurable storage
+elements 5825 and 5830) to inputs of a destination circuit
+5820, which in some embodiments can be an input-select
+circuit for a logic circuit, a routing circuit, or some other type
+of circuit. The parallel path includes a first path and a second
+path. The first path passes the output of the routing circuit
+5810 through the configurable storage element 5825, where
+the output may be optionally stored (e.g., when the storage
+element 5825 is enabled) before reaching a first input of the
+destination circuit 5820. The second path runs in parallel with
+the first path and passes the output of the routing circuit 5810
+through the configurable storage element 5830, where the
+output may be optionally stored (e.g., when the storage ele-
+ment 5830 is enabled) before reaching a second input of the
+destination circuit 5820.
+
+The same configuration bit retrieved from the configura-
+tion retrieval multiplexer 5865 controls both storage elements
+5825 and 5830. The configuration bit controls storage ele-
+ment 5825 while the inverted version of the configuration bit
+controls storage element 5830. As a result, when one of the
+

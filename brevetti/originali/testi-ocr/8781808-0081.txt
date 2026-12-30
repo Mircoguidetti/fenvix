@@ -1,0 +1,159 @@
+US 8,781,808 B2
+
+47
+
+cable (828) (for example, USB cable, parallel cable, PCI
+cable, etc). One or more FPGA or non-memory IC chips (838)
+are mounted on said arbitrary target board (827) so that they
+are operated in the in-circuit or in-system environment. The
+instrumentation circuit for debugging or instrumentation
+code for debugging (902) is implemented in said one or more
+FPGA or non-memory IC chips (838) together with DUV
+(842) so that the design state information and the input infor-
+mation of DUV, or one or more design objects in DUV are
+saved and obtained by said instrumentation circuit for debug-
+ging or instrumentation code for debugging (902) in the in-
+circuit or in-system environment of said target board (827),
+and 100% visibility for DUV, or one or more design objects in
+DUV is provided by simulation using a simulator (834).
+
+In this present invention, there is more detailed explanation
+about saving method of the design state information and input
+information for DUV, or one or more design objects in DUV
+by said instrumentation circuit for debugging or instrumen-
+tation code for debugging than the explanation about obtain-
+ing method (the method for bringing said saved design state
+information and input information into a computer). The rea-
+son is because the obtaining method of the data (the design
+state information and input information) saved in flipflops,
+embedded memories, or configuration memory inside of
+FPGA or non-memory IC chips is well-known already, such
+as using JTAG (Joint Test Access Group) built in said chips.
+
+That is, the design state information and input information
+can be read into a computer (835) by putting a software
+component in said in-circuit/in-system debugging software
+(832), and using said software component which controls a
+JTAG logic inside of said FPGA or non-memory IC chip
+(838) through a debugging interface cable (28) with JTAG
+protocol-compatible signals (TDI, TDO, TCK, TMS). More
+detailed information can be found in technical documents
+about JTAG of corresponding FPGA or non-memory IC
+chips, e.g. JTAG-related technical document about Xilinx
+FPGA or Altera FPGA. Also, specific methods to read some
+data in said chips using JTAG can be found in other technical
+document related debugging using JTAG, e.g. ChipScope
+user manual and related technical documents from Xilinx,
+Alterag] SignalTap user manual and related technical docu-
+ments from Altera, Identify user manual and related technical
+documents from Synplicity, Configuration and Readback of
+VIRTEX FPGAs Using JIAG Boundary Scan application
+note from Xilinx. Also, it can be also found in other patents
+(U.S. Pat. Nos. 6,182,247, 6,247,147, 6,286,114, 6,389,558,
+6,460,148, 6,704,889, 6,760,898, 6,826,717, 7,036,046).
+
+FIG. 35 is a schematic diagram of the system structure of
+ChipScope and ILA core from Xilinx.
+
+FIG. 36 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including a parallel-load/serial-scanout register
+added to a user design.
+FIG. 37 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including a parallel-load register added to a user
+design.
+FIG. 38 is a schematic diagram of an example of the instru-
+mentation circuit for debugging or instrumentation code for
+debugging including a two-level parallel-load/serial-scanout
+register added to a user design.
+
+Especially, the efficient debugging is possible with the
+instrumentation circuit for debugging or the instrumentation
+code for debugging for Xilinx FPGA chips having readback
+capture capability or other FPGA or non-memory IC chips
+having similar capability depicted in FIG. 37 as an example,
+or other FPGA or non-memory IC chips having no such
+
+w
+
+bh
+
+a
+
+48
+
+similar capability depicted in FIG. 38 as an example, when
+said chips are non-deterministically malfunctioning or there
+are two or more user clocks with no phase relation.
+
+For saving the design state information of DUV, or one or
+more design objects in DUV having one user clock, or two or
+more user clocks with no phase relation, which are imple-
+mented into Xilinx FPGA chips having readback capture
+capability or other FPGA or non-memory IC chips having
+similar capability depicted in FIG. 37 as an example, addi-
+tionally instrumented circuit for debugging or additionally
+instrumented code for debugging isn’t required as the already
+built-in instrumentation circuit can be used.
+
+For this purpose, in the case of Xilinx FPGA, readback_
+capture macro (such as CAPTURE_VIRTEX primitive,
+CAPTURE_SPARTAN primitive, etc) is used in a design
+state information and input information saving and obtaining
+controller including a controller for loading time ofa parallel-
+load register (890), and the 1-2 loading enable signal (to be
+explained later) is fed to CAP input of readback_capture
+macro and a user clock m, which drives said 1-2 loading
+enable signal (said 1-2 loading enable signal is synchronized
+to said user clock m), is fed to CLK input of readback_capture
+macro.
+
+For effective debugging over the user design having two or
+more user clocks with no phase relation, the visibility for each
+of all signals in said user design, which is synchronized to
+each of user clocks, must be provided.
+
+For this purpose, the driving user clock must be determined
+for each of flipflops or latches in DUV, or one or more design
+objects in DUV witha fully or partially automatic method so
+that said flipflops and latches in said design objects, which
+requires 100% signal visibility, are grouped by their driving
+user clock (we'll call each of groups a region of a clock
+domain). (There are something to consider more in detail.
+First, if a flipflop or a latch is driven by a combination of two
+or more user clocks (e.g. driven by a combinational output
+from two user clocks), then acombination of two or more user
+clocks must be declared as a new user clock. Second, the
+objects for 100% visibility are signals, i.e. inputs, outputs, or
+inputs of a component or primitive component, not compo-
+nents or primitive components themselves. Therefore, if two
+regions of a clock domain, say a region A and a region B, are
+met, an output from the region A drives an input of region B,
+and the input of region B is an input of flipflop, then the output
+of the flipflop must be included for obtaining the input infor-
+mation, not for the design state information. In other words,
+such flipflop must exist at the outside, i.e. the boundary, of
+design objects which require 100% visibility.
+
+For each of regions of a clock domain, the outputs of
+corresponding flipflops and latches in DUV or one or more
+design objects, which require 100% visibility, are saved at a
+specific time (we will define this specific time as 1-2 loading
+time, and such loading operation as 1-2 loading and the
+enable signal (E) of parallel-load register in the region of a
+specific k user clock clock’s domain for such 1-2 loading is
+called 1-2 loading enable signal) into flipflops consisting ofa
+parallel-load register (FIG. 37) or a parallel-load register of
+two-level parallel-load/serial-scanout register (FIG. 38) in
+he instrumentation circuit for debugging or the instrumenta-
+ion code for debugging by using the loading signal (load_i-
+synchronized-to-userclock_i in FIG. 37 and FIG. 38) syn-
+chronized to the user clock of corresponding clock domain
+In FIG. 37 and FIG. 38, the signal, load_m-synchronized-
+to-userclock_m, is an 1-2 loading enable signal).
+
+At 1-2 loading time, in addition to such parallel loading of
+output values of corresponding flipflops or latches into a
+parallel-load register (852) (FIG. 37) or a parallel-load regis-
+

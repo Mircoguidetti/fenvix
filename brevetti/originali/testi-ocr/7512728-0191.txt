@@ -1,0 +1,171 @@
+US 7,512,728 B2
+
+175
+
+ware model. These data can be delivered to the hardware
+model by using the appropriate pointers and latched to drive
+the internal nodes. These data are also delivered to the soft-
+ware model by first storing them in the external buffer 2201
+for later retrieval by the RCC computing system to update the
+internal states of the software model.
+
+CPU_IN is now at logic “0” and EXT_IN is at logic “1.”
+Accordingly, the tri-state buffer 2206 in the external I/O con-
+troller 2200 is enabled to let the data on such PCI bus lines as
+bus lines 2217 and 2218. These PCI bus lines are also coupled
+to FD bus lines 2219 for storage in the external butter 2201. In
+the first half of the time period when the EXT_IN signal is at
+logic “1,” GLB_PTR2 is at logic “1.” This latches the data on
+FD4 (via bus lines 2217, 2224, and local bus line 2228 (LD4))
+to be latched to the internal node in the hardware model
+coupled to line 2249.
+
+During the second half of the time period when the
+EXTL_IN signal is at logic “1,” GLB_PTR3 is at logic “1.”
+This latches the data on FD6 (via bus lines 2218, 2225, and
+local bus line 2227 (LD6)) to be latched to the internal node in
+the hardware model coupled to line 2250.
+
+As stated above, these data from the target system or some
+other external I/O devices are also delivered to the software
+model by first storing them in the external buffer 2201 for
+later retrieval by the RCC computing system to update the
+internal states of the software model. These data on bus lines
+2217 and 2218 are provided on FD bus FD[63:0] 2219 to
+external buffer 2201. The particular memory address each
+data is stored in the external buffer 2201 is provided by
+memory address counter 2207 via bus 2220 to the external
+buffer 2201. To enable such storage, the WR_EXT_BUF
+signal is provided to the external buffer 2201 via line 2221.
+Before the external buffer 2201 is full, the RCC computing
+system will read the contents of the external buffer 2201 so
+that appropriate updates can be made to the software model.
+Any data that was delivered to the various internal nodes of
+the hardware model in the RCC hardware array will probably
+result in some internal state changes in the hardware model.
+Because the RCC computing system has the model of the
+entire user design in software, these internal state changes in
+the hardware model should also be reflected in the software
+model. This concludes the data-in global cycle.
+
+The S2H cycle will now be discussed. The S2H cycle is
+used to deliver test bench data from the RCC computing
+system to the RCC hardware array, and then move that data
+sequentially from one chip to the next for each board. The
+CPULIN signal goes to logic “1” while the EXT_IN signal
+goes to logic “O” indicating that the data transfer is between
+the RCC computing system and the RCC hardware array. The
+external interface is not involved. The CPUL_IN signal also
+enables the tri-state buffer 2202 to allow data to pass from the
+local bus 2222 to the internal I/O controller 2203.
+
+In the beginning of the CPU_IN=1 time period,
+S2H_PTRO goes to logic “1” which latches the data on FD5
+(via local bus 2222, local bus line 2229, bus line 2234, and FD
+bus 2239) to be latched to the internal node in the hardware
+model coupled to line 2251. In the second part of the
+CPU_IN=1 time period, S2H_PTR1 goes to logic “1” which
+latches the data on FD7 (via local bus 2222, local bus line
+2230, bus line 2235, and FD bus 2240) to be latched to the
+internal node in the hardware model coupled to line 2252.
+During the sequential data evaluation, the data from the RCC
+computing system is delivered to chip m1 first, then chip0_1
+(i.e., chip 0 on board 1), chip1_1 (i.e., chip 1 on board 1), until
+the last chip on the last board, chip7_8 (i.e., chip 7 on board
+8). If chip m2 is available, the data is also moved into this chip
+as well.
+
+=
+ca
+
+w
+ca
+
+35
+
+w
+2
+
+a
+on
+
+176
+
+At the end of this data transfer, the DATA_XSFR returns to
+logic “0”’ Note that the I/O data from the external interface is
+treated as global data and handles during global cycles. This
+concludes the discussion of the data-in control logic and the
+data-in cycles.
+
+Data-Out
+
+The data-out control logic embodiment of the present
+invention will now be discussed. The data-out control logic in
+accordance with embodiment of the present invention is
+responsible for handling the data delivered from the RCC
+hardware array to the RCC computing system and the exter-
+nal interface. During the course of processing data in
+response to stimuli (external or otherwise), the hardware
+model generates certain output data that the target
+application(s) or some I/O devices may need. These output
+data may be substantive data, address, control information, or
+other relevant information that another application or device
+may need for its own processing. These output data to the
+RCC computing system (which may have models of other
+external I/O devices in software), the target system, or exter-
+nal I/O devices are provided on various internal nodes. As
+discussed above with respect to the data-in logic, some of
+these internal nodes correspond to output pin-outs of the user
+design. The user design has other internal nodes that are
+normally not accessible via pin-outs but these non-pin-out
+internal nodes are for other debugging purposes to provide
+flexibility for the designer who desires to read and analyze
+stimuli responses at various internal nodes in the user design,
+regardless of whether they are output pin-outs or not. For
+stimuli applied to the external interface or the RCC comput-
+ing system (which may have models of other I/O devices in
+software) from the elaborate hardware model of the user
+design, the data-out logic and those internal nodes corre-
+sponding to output pin-outs are implicated.
+
+For example, if the user design is a CRTC 6845 video
+controller, some output pin-outs may be as follows:
+
+MA0-MA13— memory address
+
+D0-D7—data bus
+
+DE—display enable
+
+CURSOR—cursor position
+
+VS—-vertical synchronization
+
+HS—horizontal synchronization
+
+Other output pin-outs are also available in this video con-
+troller. Based on the number of output pin-outs that interface
+to the outside world, the number of nodes and hence, the
+number of gating logic and pointers can be readily deter-
+mined. Thus, the output pin-outs MA0-MA13 on the video
+controller provide the memory addresses for the video RAM.
+The VS output pin-out provides the signal for the vertical
+synchronization, and thus causes a vertical retrace on the
+monitor. The output pin-outs D0-D7 are the eight terminals
+which form the bi-directional data bus for accessing the inter-
+nal 6845 registers by the CPU in the target system. These
+output pin-outs correspond to certain internal nodes in the
+hardware model. Of course, the number and nature of these
+internal nodes vary depending on the user design.
+
+The data from these output pin-out internal nodes must be
+provided to the RCC computing system because the RCC
+computing system contains a model of the entire user design
+in software and any event that occurs in the hardware model
+must be communicated to the software model so that corre-
+sponding changes may be made. In this way, the software
+model will have information consistent with that in the hard-
+ware model. Additionally, the RCC computing system may
+have device models of I/O devices that the user or designer
+decided to model in software rather than connect an actual
+

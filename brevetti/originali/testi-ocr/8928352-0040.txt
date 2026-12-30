@@ -1,0 +1,12 @@
+U.S. Patent Jan. 6, 2015 Sheet 37 of 52 US 8,928,352 B2
+
+11111111—® C2, usable every subcycle
+
+10000000—> Transmit a value 16 subcycles later, and hold for 8 subcycles
+Config bit
+
+10001000—™ Transmit a value 8 subcycles later, and hold for 4 subcycles
+
+3755
+
+Figure 37

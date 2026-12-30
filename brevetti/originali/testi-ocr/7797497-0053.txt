@@ -1,0 +1,70 @@
+U.S. Patent Sep. 14, 2010 Sheet 47 of 50 US 7,797,497 B1
+
+'
+
+i)
+
+{
+
+All in one user cycle:
+
+Read memory location X using Logical Port 0
+Read memory location X using Logical Port 1 !
+Write memory location X using Logical Port 2
+Write memory location X using Logical Port 3 !
+1
+
+1
+
+1
+
+t
+
+{
+
+i)
+
+i)
+
+i)
+
+1
+
+t
+
+1
+
+1
+
+1
+
+i}
+
+i
+
+User Cycle
+
+PT fe a
+\ }
+H }
+| i
+! !
+H )
+Reconfigurable Reconfigurable Reconfigurable Reconfigurable
+IC Reads IC Reads IC Reads IC Reads
+t Memory Memory | Memory | Memory
+‘| location X location X location X location X
+| through through through throu gh
+| | Physical Port 0 Physical Port 0 Physical Port 0 Physical PortO | |
+
+|
+H |
+H |
+1* sub-cycle 2™ sub-cycle 3" sub-cycle 4" sub-cycle
+| |
+H }
+H 1
+' !
+\ '
+' \
+! '

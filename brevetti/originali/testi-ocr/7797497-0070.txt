@@ -1,0 +1,51 @@
+US 7,797,497 B1
+
+27
+
+13. The computer readable medium of claim 12, wherein
+the user design has a second logical port corresponding to
+both the first physical port and a second sub-cycle period
+within the user period.
+
+14. The computer readable medium of claim 13, wherein
+the first logical port is identified by a first logical port number
+and the second logical port is identified by a second logical
+port number.
+
+15. The computer readable medium of claim 14, wherein a
+higher logical port number corresponds to a later sub-cycle
+period.
+
+16. A reconfigurable integrated circuit (IC) that imple-
+ments a user design that is specified based on a user design
+clock cycle, said reconfigurable IC comprising:
+
+a) a physical memory with a physical memory port that
+
+operates at a frequency ofa sub-cycle clock that is higher
+than a frequency of the user design clock cycle, wherein
+
+28
+
+the physical memory port of said physical memory is for
+accessing the physical memory at least once per sub-
+cycle period, and the physical memory port comprises a
+clock input for receiving clock signals at the frequency
+of the sub-cycle clock;
+
+b) wherein said physical memory is accessible through said
+physical memory port multiple times per the user design
+clock cycle; and
+
+c) wherein said multiple times during said user design
+clock cycle correspond to accesses during a single
+period of the user design clock cycle of multiple memory
+ports of a multi-port memory in said user design.
+
+17. The reconfigurable IC of claim 16, further comprising
+
+circuits for writing data to said physical memory port once per
+
+18 sub-cycle of said user design clock cycle.
+
+* * * * %

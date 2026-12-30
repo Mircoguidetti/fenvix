@@ -1,0 +1,179 @@
+US 7,512,728 B2
+
+123
+
+header decode unit has two flip-flops which capture the
+header bits [0:1] by scan pointer 0.
+
+The In Scan Pointer 3045 is synchronized with the Out
+Scan Pointer 3044. Thus, when data group [0:1] has been
+scanned out by the transmission logic in the first chip, the
+same data group [0:1] has been scanned in the reception logic
+in the second logic.
+
+Inter-Chip Communication Logic—Summary
+
+The complexity of user designs, the limited capacity of
+FPGA chips, and the limited number of chip pinouts have
+resulted in the development of inter-chip communication
+technology that necessitates the transfer of a large amount of
+data across a limited number of pins in the shortest amount of
+time. One embodiment of the present invention is an inter-
+chip communication system that transfers signals across
+FPGA chip boundaries only when these signals change val-
+ues. Thus, no cycles are wasted and every event signal has a
+fair chance of achieving communication across chip bound-
+aries.
+
+In one embodiment, the inter-chip communication system
+includes a series of event detectors that detect changes in
+signal values and packet schedulers which can then schedule
+the transfer of these changed signal values to another desig-
+nated chip. Working with a plurality of signal groups that
+represents signals at the separated connections, the event
+detector detects events (or changes in signal values). When an
+event has been detected, the event detector alerts the packet
+scheduler.
+
+The packet scheduler employs a token ring scheme as
+follows. When the packet scheduler receives a token and
+detects an event, the packet scheduler “grabs” the token and
+schedules the transmission of this packet in the next packet
+cycle. If, however, the packet scheduler receives the token but
+does not detect an event, it will pass the token to the next
+packet scheduler. At the end of each packet cycle, the packet
+scheduler that grabbed the token will pass the token to the
+next logic associated with another packet.
+
+With this implementation, the packet scheduler skips idle
+packets (i.c., those signal groups which did not change in
+value) and prevents them from being delivered to another
+chip. Also, this scheme guarantees that all event packets have
+a fair chance to be delivered to the other designated chip.
+
+Depending on the number of pinouts that are dedicated for
+inter-chip communication, scan out pointers are used in the
+transmission side and scan-in pointers are used in the recep-
+tion side. So, if only two wires are available across the chips’
+boundaries, then the data group of 2 bits are scanned out in
+sequence until the entire packet has been transmitted.
+Because the scan out logic and scan in logic are both synchro-
+nized together, both the transmission side and reception side
+know which data group is being delivered across the chips’
+boundaries.
+
+At the reception side, a header decode unit is provided to
+determine which signal group a packet belongs to. The header
+decode unit then ensures that the packet is delivered to the
+appropriate logic supporting that signal group.
+
+VII. Simulation Server
+
+A Simulation server in accordance with another embodi-
+ment of the present invention is provided to allow multiple
+users to access the same reconfigurable hardware unit to
+effectively simulate and accelerate the same or different user
+designs in a time-shared manner. A high speed simulation
+scheduler and state swapping mechanisms are employed to
+feed the Simulation server with active simulation processes
+which results in a high throughput. The server provides the
+multiple users or processes to access the reconfigurable hard-
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+124
+
+ware unit for acceleration and hardware state swapping pur-
+poses. Once the acceleration has been accomplished or the
+hardware state has been accessed, each user or process can
+then simulate in software only, thus releasing control of the
+reconfigurable hardware unit to other users or processes.
+
+In the Simulation server portion of this specification, terms
+suchas “job” and “process” are used. In this specification, the
+terms “job” and “process” are generally used interchange-
+ably. In the past, batch systems executed “jobs” and time-
+shared systems stored and executed “processes” or programs.
+In today’s systems, these jobs and processes are similar. Thus,
+in this specification, the term “job” is not limited to batch-
+type systems and “process” is not limited to time-shared
+systems; rather, at one extreme, a “job” is equivalent to a
+“process” if the “process” can be executed within a time slice
+or without interruption by any other time-shared intervenor,
+and at the other extreme, a “job” is a subset of a “process” i
+the “job” requires multiple time slices to complete. So, if a
+“process” requires multiple time slices to execute to comple-
+tion due to the presence of other equal priority users/pro-
+cesses, the “process” is divided up into “jobs.” Moreover, if
+the “process” does not require multiple time slices to execute
+to completion because it is the sole high priority user or the
+process is short enough to complete within a time slice, the
+“process” is equivalent to a “job.” Thus, a user can interac
+with one or more “processes” or programs that have been
+loaded and executed in the Simulation system, and each “pro-
+cess” may require one or more “jobs” to complete in a time-
+shared system.
+
+In one system configuration, multiple users via remote
+terminals can utilize the same multiprocessor workstation in
+anon-network environment to access the same reconfigurable
+hardware unit to review/debug the same or different user
+circuit design. In a non-network environment, remote termi-
+nals are connected to a main computing system for access to
+its processing functions. This non-network configuration
+allows multiple users to share access to the same user design
+for parallel debugging purposes. The access is accomplished
+via a time-shared process in which a scheduler determines
+access priorities for the multiple users, swaps jobs, and selec-
+tively locks hardware unit access among the scheduled users.
+In other instances, multiple users may access the same recon-
+figurable hardware unit via the server for his/her own separate
+and different user design for debugging purposes. In this
+configuration, the multiple users or processes are sharing the
+multiple microprocessors in the workstation with the operat-
+ing system.
+
+In another configuration, multiple users or processes in
+separate microprocessor-based workstations can access the
+same reconfigurable hardware unit to review/debug the same
+or different user circuit design across a network. Similarly,
+the access is accomplished via a time-shared process in which
+a scheduler determines access priorities for the multiple
+users, swaps jobs, and selectively locks hardware unit access
+among the scheduled users. In a network environment, the
+scheduler listens for network requests through UNIX socket
+system calls. The operating system uses sockets to send com-
+mands to the scheduler.
+
+As stated earlier, the Simulation scheduler uses a preemp-
+tive multiple priority round robin algorithm. In other words,
+higher priority users or processes are served first until the user
+or process completes the job and ends the session. Among
+equal priority users or processes, a preemptive round robin
+algorithm is used in which each user or process is assigned an
+equal time slice to execute its operations until completed. The
+time slice is short enough such that multiple users or process
+will not have to wait a long time before being served. The time
+

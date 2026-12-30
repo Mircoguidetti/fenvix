@@ -1,0 +1,156 @@
+US 8,650,514 B2
+
+5
+
+in some embodiments is a description of an IC that includes
+identifications of circuit components and interconnections
+between the circuit components. An original set of circuits to
+be rescaled in those examples are sometimes referred to as a
+subset of the netlist, and a rescaled set of circuits are some-
+times referred to as a rescaled subset of the netlist. One of
+ordinary skill would recognize that a design of an IC could be
+expressed in forms other than netlists. For example, a design
+of an IC in some embodiments could be a layout, a mask
+work, a configuration data set for configuring a FPGA, or any
+other medium for recording the contents of an IC.
+
+FIG. 1 illustrates seven stages 110-170 of a rescaling
+
+operation that transforms a subset 105 of a netlist 100 into a
+rescaled equivalent. Stage 110 shows the netlist 100 prior to
+the rescaling transformation. The netlist includes sequential
+elements 111-114 and combinational elements labeled A, B,
+and C. Sequential elements 111-112 are illustrated as shaded
+to indicate that they are running at 2x frequency and are to be
+rescaled. The use of a 2x frequency clock for running the
+subset of the netlist to be rescaled is only for the purpose of
+illustrating that the subset of circuits to be rescaled can be
+driven by a clock of a different frequency from other circuits
+in the IC. The use of the 2x frequency clock is also used to
+illustrate that rescaling can be performed to lower the clock
+frequency of a subset of a netlist that originally requires a
+higher clock frequency. In some embodiments, described
+below by examples in FIGS. 15-17, the frequency of the clock
+driving the subset can be any frequency, including 1x fre-
+quency.
+Elements 113-114 running at 1x frequency are not to be
+rescaled. They are illustrated as unshaded in order to indicate
+that they are not part of the subset to be rescaled. Sequential
+element 113 provides the input to the subset of the netlist to be
+rescaled and is sometimes referred to as an input periphery
+component. Sequential element 114 receives the output from
+the subset to be rescaled and is sometimes referred to as an
+output periphery component.
+
+In the second stage 120, the rescaling operation makes two
+copies of the subset 105. The first copy 125 (copy 0) includes
+replica combinational elements A, B, and C, as well as
+sequential elements 121 and 122. The sequential elements
+121 and 122 operate at 1x frequency at 0° phase. The second
+copy 126 (copy 1) includes replica combinational elements
+A’, B', and C’', as well as sequential elements 123 and 124
+operating at 1x frequency at 180° phase. The phase of each
+sequential element is determined by equation (1). For
+example, sequential element 123 is in the second copy (i=1)
+ofa 2x rescaling operation (k=2), and that sequential element
+123 is replicated from the sequential element 111 (=0°).
+Therefore, according to equation (1), the phase 9' of the
+counterpart sequential element 123 is (0°+360°x1)/2=180°.
+Sequential elements 121, 122, 123, and 124 are illustrated as
+unshaded in the second stage 120 to indicate that these
+sequential elements in the copies of the subset 105 are run-
+ning 1x frequency instead of 2x frequency.
+
+In the third stage 130, the rescaling operation identifies
+connections that need to be rewired. Some embodiments
+identify such connections by examining each sequential ele-
+ment to see if each input of each sequential element comes
+from a signal source that is at the correct clock phase.
+
+A signal source to the input of a sequential element may
+come directly or indirectly from another sequential element.
+A signal that comes directly from a particular sequential
+element is said to be at the clock phase of the particular
+sequential element. A signal that comes indirectly from a
+particular sequential element through one or more combina-
+tional elements is also said to be at the clock phase of the
+
+BR
+on
+
+35
+
+6
+
+particular sequential element. Although combinational ele-
+ments do not directly receive clock signals, a combinational
+element that directly or indirectly receives a signal from a
+particular sequential element is also said to be at the clock
+phase of the particular sequential element. At stage 130 of this
+example, combinational nodes B and C are said to be at phase
+0° because they are indirectly driven by 0° sequential ele-
+ments 121 and 122, while combinational nodes B' and C' are
+said be at phase 180° because they are directly or indirectly
+driven by 180° sequential elements 123 and 124.
+
+Since all FIG. 1 sequential elements in the original netlist
+100 are at 0°, the determination of whether an input is at the
+correct clock phase is based on equation (3). According to
+equation (3), (i) the input of sequential element 121 has to
+come from a combinational element equivalent to A at 180°;
+(ii) the input of sequential element 122 has to come from a
+combinational element equivalent to B at 180° phase; (iii) the
+input of sequential element 123 has to come from a combi-
+national element equivalent to A at 0° phase; and (iv) the input
+of sequential element 124 has to come from a combinational
+element equivalent to B at 0° phase. Since the inputs of
+121-124 all come from the incorrect clock phase according to
+equation (3), they are all identified as connections that need to
+be rewired. The connections to be rewired are illustrated as
+dashed lines in FIG. 1.
+
+In the fourth stage 140, the rescaling operation rewires
+sequential elements to receive inputs from equivalent combi-
+national or logic elements at the correct phase. In this
+example, the needed input for sequential elements of copy 0
+can be found in copy 1 and the needed input for sequential
+elements of copy 1 can be found in copy 0. Some embodi-
+ments thus rewire sequential elements to receive input
+between different copies: sequential element 121 of copy 0 is
+rewired to logic element A' of copy 1 (at 180°); sequential
+element 122 of copy 0 is rewired to logic element B' of copy
+1 (at 180°); sequential element 123 of copy 1 is rewired to
+logic element A of copy 0 (at 0°); and sequential element 124
+of copy 1 is rewired to logic element B of copy 0 (at) 0°.
+
+In the fifth stage 150, the rescaling operation connects the
+rescaled subset to the rest of the netlist at the input. In some
+embodiments, each input of the rescaled subset is connected
+to an input periphery component with the nearest earlier
+phase of capture. Here, an earlier phase of capture refers to the
+clock phase at which an input periphery component captures
+and provides signal to the input of the rescaled subset. In
+situations where there are multiple input periphery compo-
+nents (such as input periphery nodes 201 and 202 in FIG. 2),
+an input periphery component with a nearest earlier phase of
+capture to an input node is an input periphery component that
+has a phase that is closest to that input node. In the example of
+FIG. 1, the sequential element 113 at 0° phase is the only input
+periphery component providing input to the rescaled subset.
+The sequential element 113 is therefore necessarily the input
+periphery component with the nearest earlier phase of capture
+connecting to both inputs of the subset (at both A and A’).
+
+In the sixth stage 160, the rescaling operation connects the
+rescaled subset to the rest of the netlist at the output. In some
+embodiments, each output periphery component connects to
+the rescaled subset at an output node that is at the nearest
+earlier phase of capture. Here, an earlier phase of capture
+refers to the clock phase at which an output node in the
+rescaled set of circuits captures and provides signal to the
+output periphery component. In situations where there are
+multiple output nodes in a rescaled subset, an output node
+with a nearest earlier phase of capture to the output periphery
+component is an output node that has a phase that is closest to
+that output periphery component. In the example of FIG. 1,
+

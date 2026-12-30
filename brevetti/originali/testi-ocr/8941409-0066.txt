@@ -1,0 +1,25 @@
+U.S. Patent Jan. 27, 2015 Sheet 63 of 70 US 8,941,409 B2
+
+6300
+
+Start
+Identify a set of logic elements that is disabled
+during a set of sub cycles
+Identify a signal that determines when to disable
+the set of logic elements
+
+6310
+
+6320
+
+6330
+Identify a row of configurable circuits that can /
+perform the set of logic elements
+6340
+
+Assign the set of logic elements to the row of
+configurable circuits during the set of sub cycles
+
+6350
+
+Figure 63

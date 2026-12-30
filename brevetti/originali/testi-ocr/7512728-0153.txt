@@ -1,0 +1,156 @@
+US 7,512,728 B2
+
+99
+
+detectors 2704-2707 in particular. In each FPGA chip, a
+propagation detector is provided. So, FPGA chip 2710 con-
+tains propagation detector 2704, FPGA chip 2711 contains
+propagation detector 2705, FPGA chip 2712 contains propa-
+gation detector 2706, and FPGA chip 2713 contains propa-
+gation detector 2707.
+
+The propagation detector in each FPGA chip alerts the
+global control unit 2700 of any input data that is currently
+propagating within the FPGA chips, which implies that the
+output has not stabilized yet. Specitically, the propagation
+detector in each FPGA chip detects inter-chip propagation of
+data; that is, the propagation detector detects those data that is
+in the process of moving from one chip to another. The propa-
+gation detector does not care about those data that is propa-
+gating or otherwise changing within a chip if these same data
+are not moving across chips. Thus, data a1 in chip 2711 needs
+to propagate to chip 2710, so the propagation detector 2705
+will detect this propagation. Similarly, data b2 in chip 2711 is
+planning on propagating to chip 2712 so the propagation
+detector 2705 will detect this propagation. Other data that is
+changing in chip 2711 will not be monitored if these changing
+data are not moving to another chip.
+
+As long as the relevant input data is propagating, the global
+control unit 2700 will prevent the next input from being
+provided to the FPGA chips for evaluation. The global control
+unit 2700 uses the next input signal on line 2703 for this
+purpose. In effect, so long as the output has not stabilized with
+the given input, the next set of inputs will not be processed.
+Once the output has stabilized, the global control unit 2700
+will then instruct the system to accept and process the next set
+of input data with the next input signal on line 2703.
+
+Thus, the global control unit 2700 in conjunction with the
+propagation detectors can dynamically provide varying
+evaluation time periods based on the needs of the input data.
+Whether the system needs longer or shorter evaluation times,
+the system will dynamically adjust the amount of evaluation
+time necessary to properly process that input and then move
+on to the next evaluation time for the next set of inputs. As
+signals stabilize sooner, the faster the logic evaluation pro-
+cess. For the 1% case where the input requires the worst
+possible evaluation time, the global control unit 2700 will
+delay the expiration of the evaluation time until the output has
+stabilized.
+
+How does the global control unit 2700 know how long to
+extend the evaluation time? The global control unit 2700 uses
+a global propagation delay register (PDR) 2701 and a global
+propagation delay counter (PDC) 2702. The PDR 2701 con-
+tains the value of a particular number of cycles. In one
+embodiment, this value is 10 cycles. However, this value can
+range anywhere from 1 to 10, however, other values beyond
+10 are also possible. The value in the PDR 2701 is the maxi-
+mum delay in sending data from one FPGA chip to another. It
+is not necessarily the worst possible evaluation time.
+
+The PDC 2702 is a down counter. The PDC 2702 counts
+down at every master clock cycle from whatever value is in
+the counter. The PDC 2702 normally gets the counter value
+from the PDR 2701. When the down counter PDC 2702
+reaches 0, the next input signal online 2703 is triggered. So, if
+the PDR 2701 contained the value 5 and the PDC 2702 is
+instructed to load the PDR value, then the down counter PDC
+2702 counts down from 5 cycles at every master cycle. In 5
+cycles, the down counter PDC 2702 reaches 0 and the global
+control unit 2700 sends the next input signal on line 2703 to
+instruct the system to process the next input. Note that the
+value in the PDR 2701 does not determine the length of the
+evaluation time; rather, the propagation detection logic deter-
+mines the evaluation time. PDR 2701 provides the extra delay
+
+N
+on
+
+&
+oS
+
+100
+
+control needed after detecting the last propagation activity
+from any given FPGA chip and ensures that the propagation
+activity reaches its connected FPGAs.
+
+The PDR 2701 holds a value that represents the maximum
+delay (in number of master clock cycles) that is needed for a
+signal to propagate between two FPGA chips. Usually, these
+chips are neighboring chips and are directly connected to
+each other. Depending on the interconnect technology, this
+PDR value can be as small as 1 and as large as 10. Typically,
+this number is less than 10 for most systems. The PDC down
+counter 2702 is loaded with the value of the PDR at the start
+of each evaluation cycle or when the global propagation sig-
+nal on line 2714 asserts (as described further below).
+
+In one embodiment, the interconnect technology uses mul-
+tiplexers at the boundaries of each chip to save pin-outs. Thus,
+each FPGA chip uses an N-to-1 mux to transport the data
+from that chip to another chip. Time-division multiplexing
+techniques are used to ensure that all the relevant data makes
+its way to the other chips via this mux. This multiplexing
+technique is described elsewhere in this patent specification.
+Thus, if a 5-to-1 mux is used to deliver the data from chip
+2713 to chip 2712, the PDR 2701 holds a value of 5 so that
+each of the five inputs to the 5-to-1 mux is transported to the
+other chip at each cycle. Until all of the data at the input of this
+5-to-1 mux has been transported to the next chip, the dynamic
+logic evaluation system will prevent the next input from being
+processed. In another embodiment, event detection tech-
+niques are used, not time-division multiplexing.
+
+In this embodiment, a master clock controls the operation
+of these components. Thus, the PDC 2702 relies on the master
+clock input to count down. The propagation detectors 2704-
+2707 rely on the master clock to determine whether any data
+in their respective chips are propagating.
+
+How do the propagation detectors alert the global control
+unit 2700 via the PDC 2702 that data is still propagating in the
+FPGA chips? All of the outputs of the propagation detectors
+are coupled to each other in a wired-OR configuration. In
+other words, the outputs of propagation detector 2704-2707
+are coupled to line 2714, which is coupled to the LD input of
+the down counter PDC 2702 in the global control unit 2700.
+Because the outputs of the propagation detectors are con-
+nected in a wired-OR configuration to line 2714, whenever
+any of these outputs is a logic “1,” the LD input of PDC 2702
+will receive a logic “1” signal to trigger the loading process.
+This signal on line 2714 is called the global propagation
+signal or the propagation detect (PD) signal. When the LD
+input is enabled by the logic “1,” the PDC 2702 will load the
+PDR value in PDR 2701 and the PDC 2702 will count down
+at every master clock cycle. As mentioned above, the PDC
+down counter 2702 is loaded with the value of the PDR at the
+start of each evaluation cycle or when the global propagation
+signal on line 2714 asserts.
+
+In this manner, the longest trace length or the worst pos-
+sible circuit path need not be used to statically determine a
+fixed worst possible evaluation time. So long as the propaga-
+tion detector in each FPGA detects inter-chip propagation of
+data, the dynamic logic evaluation system will not process the
+next input. Accordingly, 99% of the input need not be unnec-
+essarily delayed for the sake of the 1% of the input that need
+the worst possible evaluation time. In one embodiment, since
+a time division mux technique is used, the evaluation time in
+the PDR is proportional to the number of cycles needed to
+transport data across neighboring chips. To determine stabil-
+ity of the output given a particular input, the only data that are
+monitored are the ones that are involved in inter-chip propa-
+gation.

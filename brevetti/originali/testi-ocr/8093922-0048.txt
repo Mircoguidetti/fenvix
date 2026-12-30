@@ -1,0 +1,161 @@
+US 8,093,922 B2
+
+23
+
+a value. The active enable bit will cause the output inverters
+1840 and the pair of cross-coupling transistors 1830 to oper-
+ate forming a pair of cross-coupling inverters that hold and
+output the signal propagating through the short term storage
+section 1880 prior to the enable bit becoming active. The
+cross-coupling transistors 1830 cross-couple the output of
+each inverter buffer 1840 to the input of the other buffer. This
+cross-coupling causes the inverting buffers 1840 to hold the
+value at the outputs 1875 right before the enable signal went
+active.
+
+Similar to the implementation of FIG. 17, the same enable
+bit controlling the short term storage section 1880 also con-
+trols the long term storage section 1890. The long term stor-
+age 1890 and short term storage sections 1880 are comprised
+ofthe same components, namely a pair of pass gate transistors
+1850, a second pair of pull-up PMOS transistors 1855, a pair
+of cross-coupling transistors 1860, and a pair of inverting
+buffers 1870. One difference is that the long term storage
+section 1890 receives its complementary set of inputs from
+the complementary set of outputs of the short term storage
+1880. Another difference is that the long term storage section
+1890 routes its complimentary set of outputs back into the
+multiplexer 1810 as opposed to routing the outputs to some
+other destination 1875. As described above, by routing the
+outputs of the long term storage 1890 back into the multi-
+plexer 1810, a feedback path is created whereby a value may
+be stored for multiple clock cycles without impeding the
+routing operations of the routing fabric section 1800.
+
+Another difference is that the positive logic of the enable
+bit causes the short term storage 1880 to perform storage
+operations while the negative logic of the enable bit causes the
+long term storage 1890 to perform storage operations (e.g.,
+when the enable signal is low, the output of the multiplexer
+1810, to destination 1875, which goes through the short term
+storage element 1850 the long term storage latches the signal
+at the output of the short term storage element 1850. There-
+fore, when the long term storage 1890 is performing storage
+operations, the path through the short term storage 1880
+remains clear for performing routing operations.
+
+It will be evident to one of ordinary skill in the art that the
+various components and functionality of FIGS. 19 and 18
+may be implemented differently without diverging from the
+essence of the invention. For example, the cross-coupling
+storage elements 1880 and 1890 may be replaced to include
+traditional D flip-flops.
+
+D. Storage Via a Feedback Path Connected in Parallel
+
+An alternative implementation of the routing fabric section
+of FIG. 17 is the routing fabric section of FIG. 20. Similar to
+FIG. 17, FIG. 20 presents an implementation of a routing
+fabric section 2000 in which a short term storage section 2010
+is connected to the output stage of a routing circuit 2040 and
+along term storage sectionis ina feedback path 2030 between
+the output and input of the routing circuit 2040. The storage
+elements 2010 and 2020 are configurably controlled by the
+set of configuration data 2070. In some embodiments, the
+storage elements 2010 and 2020 share the same set of con-
+figuration data 2070, while in some other embodiments the
+storage elements 2010 and 2020 are controlled by different
+sets of configuration data.
+
+The difference between the routing fabric section 2000 and
+the routing fabric section 1700 is that the input to the feedback
+path 2030 does not pass through the short term storage section
+2010. Rather, the feedback path 2030 is instead connected in
+parallel to the first output path of the routing circuit 2040. The
+output of the routing circuit 2040 is therefore distributed via
+two paths. This alternative approach allows for greater usage
+flexibility in the design of the routing fabric while also pro-
+
+10
+
+we
+oa
+
+45
+
+24
+
+viding short and long term storage without the need to pass
+through multiple storage elements. Therefore, storage can be
+achieved in a single clock operation.
+
+In some embodiments of FIG. 20, the first output path of
+the routing circuit 2040 directly connects to and passes
+through the short term storage section 2010 en route to des-
+tination 2050. The second path contains a pair of direct con-
+nections. A first direct connection connects the output of the
+routing circuit 2040 to the input of the storage element 2020.
+A second direct connection connects the output of the storage
+element 2020 back into the input of the routing circuit 2040.
+In this manner, the direct connections of the second path
+create the feedback path 2030 which returns the value of the
+routing circuit 2040 back into the routing circuit 2040 without
+traversing the short term storage section 2010.
+
+As mentioned above, a direct connection is established
+through a combination of one or more wire segments and/or
+one or more vias. In some of these embodiments, a direct
+connection might include intervening non-configurable cir-
+cuits, such as (1) intervening buffer circuits in some embodi-
+ments, (2) intervening non-buffer, non-contfigurable circuits
+in other embodiments, or (3) a combination of such buffer and
+non-buffer circuits in yet other embodiments. In some
+embodiments, the feedback path 2030 includes a config-
+urable connection (e.g., include configurable connection
+between the long term storage 2020 and the input of the
+circuit 2040).
+
+FIG. 21 presents an illustrative implementation of the rout-
+ing fabric section of FIG. 20. Similar to FIG. 18 above, FIG.
+21 is a CPL implementation of FIG. 20 including (1) a mul-
+tiplexer 2110, (2) a first pair of pull-up PMOS transistors
+2120, (3) a first pair of cross-coupling transistors 2130, (4) a
+first pair of inverting output buffers 2140, (5) a second pair of
+pull-up PMOS transistors 2150, (6) a second pair of cross-
+coupling transistors 2160, (7) a second pair of inverting out-
+put buffer 2170, and (8) a configuration data bit set (e.g.,
+ENABLE and the complement of ENABLE) for controlling
+the cross-coupled transistors 2130 and 2160.
+
+The short term storage section 2180 contains the first pair
+of pull-up PMOS 2120, the first pair of cross-coupling tran-
+sistors 2130, and the first pair of inverting output buffers
+2140. The first pair of PMOS transistors 2120 receives the
+output of the multiplexer 2110 and its complementary value.
+The PMOS transistors 2120 regenerate the voltage levels that
+may have been degenerated by passing through NMOS
+threshold drops at the output stage of the multiplexer 2110. A
+low voltage on the complementary output of Mux_Out turns
+on the pull-up transistor 2120 connected to the non-comple-
+mentary Mux_Out, which, in turn, accelerates the pull-up of
+the non-complementary Mux_Out. After passing through the
+pull-up transistors 2120, the outputs will continue through the
+first pair of inverting output buffers 2140, before being output
+at terminals 2175.
+
+When the enable bit (e.g., configuration data set) is active,
+the short term storage section 2180 will act as a latch storing
+a value. The active enable bit will cause the output inverters
+2140 and the pair of cross-coupling transistors 2130 to oper-
+ate forming a pair of cross-coupling inverters that hold and
+output the signal propagating through the short term storage
+section 2180 prior to the enable bit becoming active. The
+cross-coupling transistors 2130 cross-couple the output of
+each inverter buffer 2140 to the input of the other buffer. This
+cross-coupling causes the inverting buffers 2140 to hold the
+value at the outputs 2175 right before the enable signal went
+active.
+
+The long term storage section 2190 is connected in parallel
+to the short-term storage 2180. The parallel connection ofthe
+

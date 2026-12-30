@@ -1,0 +1,140 @@
+US 2013/0179142 Al
+
+[0170] Moreover, in the SPR verification method, ESL
+verification on an ESL model at a different transaction level
+may be executed in parallel or partially, for example, the
+incremental simulation method may be used for the partial
+execution, using the result of system-level verification on a
+transaction model with high abstraction, or the result of a
+mixed verification of at least one model MODEL_DUV
+(MIXED_AT_TLM)_i built with a transaction model with
+high abstraction and a transaction model with low abstrac-
+tion, for example, a specific design object in MODEL_DUV
+(MIXED_AT_TLM) is at a ca-transaction level and the
+remaining design objects are at a timed-transaction level,
+during the progressive refinement process, so that the ESL
+verification can be performed quickly.
+
+[0171] As described above, verification is basically carried
+out by a simulation using at least one simulator. The veriti-
+cation may also carried out by simulation acceleration using
+at least one hardware-based verification platform, such as a
+simulation accelerator, a hardware emulator, or a FPGA
+board, together with a simulator.
+
+[0172] Such simulation acceleration that increases the
+execution speed of a simulation using one or at least two
+simulation accelerators, one or at least two hardware emula-
+tors, or one or at least two FPGA boards together with one or
+at least two simulators is also a simulation in a broad sense.
+Accordingly, unless otherwise specified, the term “veritica-
+tion” is interchangeable with the term “simulation” in a
+description according to the inventive concept.
+
+[0173] In accordance with embodiments of the inventive
+concept, formal verification is not taken into account, but
+simulation using dynamic verification is considered only.
+Accordingly, the term “simulation” is used instead of “veri-
+fication and the simulation includes simulation using a simu-
+lator only and a simulation using a simulation accelerator, a
+hardware emulator, or a FPGA board together with the simu-
+lator.
+
+[0174] In an SPR verification method according to some
+embodiments of the inventive concept, the parallel or partial
+execution of a simulation at the low abstraction level may be
+carried out using a result of a simulation executed at a high
+abstraction level before or simultaneously with the simulation
+executed at the low abstraction level in a progressive refine-
+ment process or a result of at least one simulation executed at
+a medium abstraction level, or the parallel or partial execution
+of simulations at the same abstraction level may be carried out
+using a result of a simulation executed prior to the same
+abstraction level in the progressive refinement process.
+
+[0175] Also, in the SPR verification method, the parallel or
+partial execution ofa simulation at a specific abstraction level
+may be carried out using a result of a simulation previously
+executed at a low abstraction level, for example, in cases
+where design iteration occurs, in the progressive refinement
+process.
+
+[0176] One of the essential ideas of the inventive concept is
+the use of a result of a simulation executed previously so that
+a simulation executed later can be executed quickly. A current
+simulation may be executed at the lower abstraction level than
+or the same abstraction level as a previous simulation. In
+some cases, the current simulation may be executed at the
+higher abstraction level than the previous simulation. A
+change may occur in at least one design object in at least one
+model simulated between a current simulation and the previ-
+ous simulation.
+
+Jul. 11, 2013
+
+[0177] Acase in which a previous simulation is executed at
+the higher abstraction level than a current simulation will be
+described in detail. During a simulation executed at a high
+abstraction level using a model at the high abstraction level in
+a progressive refinement process, state information of the
+model at the high abstraction level collected at one or more
+specific simulation times or periods is used, referred to as a
+“usage method 1”. While two or more simulations are
+executed at a medium abstraction level using a model at a
+mixed high/low abstraction level, design state information,
+also referred to as a “state information”, of the model at the
+medium abstraction level collected at one or more specific
+simulation times or periods is used, referred to as a “usage
+method 2”. During a simulation executed at a high abstraction
+level using a model at a high abstraction level in a progressive
+refinement process, input/output information of at least one
+design object in the model at the high abstraction level col-
+lected in an entire or a specific simulation period is used,
+referred to as a “usage method 3”. While two or more simu-
+lations can be executed at a medium abstraction level using a
+model at a mixed high/low abstraction level, input/output
+information of design objects at the low abstraction level in
+the model at the mixed high/low abstraction level collected in
+an entire or a specific simulation period can be used, referred
+to as a “usage method 4”.
+
+[0178] Ina parallel simulation using a unique distributed-
+processing-based parallel execution method according to
+some embodiments of the inventive concept, each local simu-
+lation executes a local design object, while the local simula-
+tion execute only a local design object in conventional dis-
+tributed parallel simulation. The local simulations can also
+execute a model of DUV and TB at a high abstraction level,
+which is at the higher abstraction level than a whole model of
+DUV and TB made up of all of local design objects executed
+in the respective local simulations, or a whole model of DUV
+and TB optimized for fast simulation. There are many meth-
+ods of optimizing a model for fast simulation, but represen-
+tatively a model for cycle-based simulation is optimized for
+10 times faster simulation than a model for event-driven
+simulation. Dynamic information can be obtained from the
+model of DUV and TB at the high abstraction level or the
+whole model of DUV and TB, optimized for fast simulation.
+The local simulation uses dynamic information as an
+expected input for the simulation of each local design object
+and an expected output of the simulation of the local design
+object, thereby minimizing synchronization overhead and
+communication overhead with other local simulations in dis-
+tributed parallel simulation, so that simulation speed is
+increased.
+
+[0179] The state information of a model is dynamic infor-
+mation containing all signal values or variables dictating a
+flip-flop output, a latch output, memory, or a combinational
+feedback loop in the model at a specific simulation time. For
+example, this can occur at a simulation time corresponding to
+the 29,100,511st nanosecond or during a specific simulation
+period, for example, a 100-nanosecond period from 29,100,
+200 nanoseconds to 29,100,300 nanoseconds. The dynamic
+information of a model or a design object is at least one signal
+in the model or the design object, a logic value ofa signal line,
+or at least one variable or constant in the model or design
+object at a specific simulation time or fora specific simulation
+period, for example, an entire simulation period, during the
+simulation. To obtain the dynamic information during the
+simulation, a system task such as Sdumpvars, $dumpports,

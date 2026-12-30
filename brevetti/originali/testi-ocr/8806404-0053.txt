@@ -1,0 +1,154 @@
+US 8,806,404 B2
+
+33
+
+change. The first circumstance is when each configurable
+circuit driven by that select driver uses the same configuration
+in both sub-cycles. In that case, the configuration doesn’t
+need to change when the sub-cycle changes because the con-
+figuration is already set to what it is supposed to be in the
+second sub-cycle. The second circumstance is when each
+configurable circuit driven by that select driver is unused in a
+particular sub-cycle. If a configurable circuit is unused in a
+sub-cycle, the configurable circuit doesn’t have a configura-
+tion that it is supposed to have in that sub-cycle, so any
+configuration can be provided without affecting the user
+design. For an unused configurable circuit, the output of the
+configurable circuit is irrelevant. Accordingly, the configura-
+tion which affects that output is also irrelevant. The third
+circumstance is when all configurable circuits driven by a
+particular select driver either use the same configuration as in
+the previous sub-cycle or are unused. In such a case, some
+configurations don’t need to change because the circuits are
+unused, and some don’t need to change because the circuits
+are already configured correctly.
+
+In some embodiments, when no circuits in a row are due to
+change configuration in a reconfiguration cycle, the select
+driver for that row maintains the same select line (as in the
+previous sub-cycle) as active. FIG. 19A illustrates gating
+circuits that selectively maintain the select line of a previous
+sub-cycle. As shown in this figure, the circuitry 1900 includes
+a select driver 1910, input lines 1920 and 1922, a space-time
+(ST) counter 1930, a sub-cycle (SC) gate 1940, a NAND-gate
+1950, an OR-gate 1960 with inputs user SC gate 1962 and
+static SC gate 1964, an AND-gate 1970, and a logic table
+1980.
+
+The select driver 1910 drives select lines for selecting
+among the pre-loaded configurations of its associated recon-
+figurable circuits (e.g., reconfigurable LUTs, RMUXs, etc.)
+during specitic sub-cycles. The input lines 1920 and 1922
+receive signals from a sub-cycle clock. The ST Counter 1930
+keeps track of which sub-cycle the IC is implementing. ‘The
+SC gate 1940 is a multiplexer connected to data storage units
+that store data relating to the configuration in each sub-cycle.
+NAND-gate 1950 outputs a negative result when both of its
+inputs are positive and a positive result otherwise. OR-gate
+1960 outputs a positive result if either of its inputs is positive
+and a negative result if neither of its inputs is positive. Input
+1962 receives a signal from a user sub-cycle gate and input
+1964 receives a signal (e.g., a configuration bit value) from a
+static sub-cycle gate. AND-gate 1970 outputs a positive result
+if both its inputs are positive and a negative result otherwise.
+Logic table 1980 shows which sets of inputs from various
+sources will allow or block the sub-cycle clock signal on input
+line 1922.
+
+During sub-cycles in which no configuration of any con-
+figurable circuit driven by a particular select driver is
+changed, the illustrated circuitry saves power by not changing
+select lines during that sub-cycle. In the course of implement-
+ing a user design, the ICs of some embodiments go through
+many instances of each sub-cycle. For example, in some
+embodiments, the IC goes through multiple user design clock
+cycles, and each user design clock cycle includes one instance
+of each sub-cycle. In some embodiments, a set of config-
+urable circuits driven by a select driver is used in some
+instances of a sub-cycle, but not in other instances of that
+sub-cycle. For example, a set of circuits could be configured
+in the layout as an adder in sub-cycle 3. During runtime of the
+IC, the adder may not be used in sub-cycle 3 of every user
+design clock cycle. A program running on the user design
+implemented by the IC may identify times when the adder is
+not used. The circuitry in this figure can receive a user signal
+
+20
+
+50
+
+65
+
+34
+
+that indicates that the select driver doesn’t need to change
+select lines for a particular instance of sub-cycle 3 (or any
+particular sub-cycle). The circuitry can also receive a signal
+from a static SC gate to tell the circuitry that the select driver
+doesn’t need to change select lines for any instance of sub-
+cycle 3.
+
+Like the select driver 830 in FIG. 8, the select driver 1910
+receives signals from an ST counter 1930 that identifies the
+current sub-cycle. The select driver 1910 drives select lines,
+each of which corresponds to a particular sub-cycle. For
+brevity, the select line that corresponds to sub-cycle 0 will be
+referred to as select line 0, and so forth. However, unlike the
+select driver 830 in FIG. 8, the select driver 1910 is gated.
+That is, rather than always switching from driving the select
+line corresponding to the previous sub-cycle to the select line
+corresponding to the current sub-cycle, the select driver 1910
+changes the active select line only when it also receives a
+clock signal through AND-gate 1970.
+
+For example, if the ST counter 1930 sends a signal indi-
+cating that the current sub-cycle has changed from sub-cycle
+4 to sub-cycle 5 and the AND-gate 1970 passes a clock signal
+to select driver 1910 in that sub-cycle, then the select driver
+1910 will switch from driving select line 4 to driving select
+line 5. In contrast, if the ST counter 1930 indicates a change
+from sub-cycle 4 to sub-cycle 5, but AND-gate 1970 does not
+pass aclock signal in that sub-cycle, then the select driver will
+continue to drive the same select line (select line 4) as in the
+previous sub-cycle. That is, the select driver 1910 will con-
+tinue to drive the same select line until it receives a clock
+signal through AND-gate 1970. Once the select driver 1910
+receives a clock signal through AND-gate 1970, the select
+driver 1910 will switch the active select line to the select line
+for the then current sub-cycle. So, if the clock is blocked in
+sub-cycles 5-6 and unblocked in sub-cycle 7, then select line
+4 will be active during sub-cycles 4-6 and select line 7 will be
+active in sub-cycle 7.
+
+The circuitry connecting to the upper input of the AND-
+gate 1970 ensures that the clock signal passes through AND-
+gate 1970 in sub-cycles in which the configuration bits con-
+trolled by the select driver 1910 are supposed to change. The
+circuitry also ensures that the clock signal does not pass
+through the AND-gate 1970 in sub-cycles in which the con-
+figuration bits controlled by the select driver 1910 are not
+supposed to change. Configuration cells (not shown) con-
+nected to the inputs of SC gate 1940 store data for each
+sub-cycle. The data identify sub-cycles in which no circuits
+driven by select driver 1910 need a change of configuration.
+This figure illustrates an SC gate 1940 with eight inputs for an
+eight loopered system. However, SC gates for systems with
+other looper numbers may have other numbers of inputs. The
+placement and routing processes of some embodiments iden-
+tify the sub-cycles in which no reconfiguration of circuits
+driven by select driver 1910 is needed. The placement and
+routing processes of some embodiments define configuration
+values to store in the configuration cells of SC gate 1940
+based on the identified sub-cycles. For example, in the
+embodiment of FIG. 19A, the placement and routing pro-
+cesses define the configuration values of the SC gate to be “1”
+when no reconfiguration of circuits driven by select driver
+1910 is needed. An example of such placement and routing
+processes is illustrated in FIG. 21, below.
+
+The gating circuitry illustrated in FIG. 194 uses other
+inputs in combination with the data in the SC gate 1940 to
+determine whether to block the clock signal. Here, the SC
+gate 1940 and at least one of the inputs 1964 and 1962 of
+OR-gate 1960 must cooperate to block the clock signal. This
+is shown in logic table 1980. The clock signal passes through

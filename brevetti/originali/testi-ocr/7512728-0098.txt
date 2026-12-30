@@ -1,0 +1,9 @@
+U.S. Patent Mar. 31, 2009 Sheet 97 of 102 US 7,512,728 B2
+
+Clock Generation Scheduler w/ Slices
+
+2820
+
+SUB=0? R,<Min?
+Eval Start
+SUB RESULT 2835

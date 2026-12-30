@@ -1,0 +1,26 @@
+US. Patent Apr. 30, 2013
+
+Data it |
+
+—Memory Address
+
+—Read/Write Cormmand—>|
+
+4710
+
+4720
+
+4730
+
+Clock 4740
+
+Sheet 45 of 56
+4760
+Memory
+4750
+
+Fig. 47
+
+US 8,434,045 B1
+
+Data out»

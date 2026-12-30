@@ -1,0 +1,23 @@
+U.S. Patent Apr. 30, 2013 Sheet 49 of 56 US 8,434,045 B1
+
+Receive read command with 8-bit address “00000 100” 5110
+
+Use first 5 bits “00000” to find and read
+word:
+“ArsAraArzAqAAiAvAgA7AsAsAgA3A2
+A\Ao” from memory
+
+5120
+
+Shift word to the right by 8-bits
+resulting in the word: 5130
+“OO0000000A 5A 4A 3A y2A1;AspAgAg
+
+Pass the last 2-bits on the right on to
+the user’s program
+
+5140
+
+End
+
+Fig. 51

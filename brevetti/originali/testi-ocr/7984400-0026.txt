@@ -1,0 +1,212 @@
+US 7,984,400 B2
+
+3
+
+drawings that are used to illustrate embodiments of the inven-
+tion. However, the inventions are not limited to the details of
+these drawings.
+
+FIG. 1 is a block diagram representation of a system
+including a computer, an interface, and a chip according to
+some embodiments of the inventions.
+
+FIG. 2 is a block diagram representation of a system
+including a computer, fabrication equipment, an interface,
+and a chip according to some embodiments of the inventions.
+
+FIG. 3 is a flow diagram illustrating for various aspects of
+programs that generate files for configuring or fabricating a
+chip according to some embodiments of the inventions.
+
+FIG. 4 is a flow diagram illustrating for various aspects of
+operating a chip according to some embodiments of the
+inventions.
+
+FIG. 5 is a flow diagram illustrating for various aspects of
+using initial condition signals and input signals in a simulator
+according to some embodiments of the inventions.
+
+FIG. 6 is block diagram representation of logic and repli-
+cated logic with associated circuitry in a chip according to
+some embodiments of the inventions.
+
+FIG. 7 is block diagram representation of logic and asso-
+ciation circuitry in a chip and replicated logic and associated
+circuitry in another chip according to some embodiments of
+the inventions.
+
+FIG. 8 is block diagram representation of logic and repli-
+cated logic with associated circuitry according to some
+embodiments of the inventions.
+
+FIG. 9 is a flow diagram illustrating for various aspects of
+some embodiments of the inventions.
+
+FIG. 10 is a block diagram representation of a RAM hard-
+ware substitution according to some embodiments of the
+inventions.
+
+FIG. 11 is a block diagram representation of a system for
+determining a phase relationship between asynchronous
+clock signals according to some embodiments of the inven-
+tions.
+
+FIGS. 12 and 13 are each a timing diagram for the system
+of FIG. 11.
+
+FIG. 14 is a block diagram representation of a system for
+determining a phase relationship between asynchronous
+clock signals according to some embodiments of the inven-
+tions.
+
+FIG. 15 is a timing diagram for the system of FIG. 14.
+
+FIG. 16 is a block diagram representation of a system for
+determining a phase relationship between asynchronous
+clock signals according to some embodiments of the inven-
+tions.
+
+FIG. 17 is a timing diagram for the system of FIG. 16.
+
+FIGS. 18-20 are each a block diagram representation of a
+design module and a replicated module and associated cir-
+cuitry according to some embodiments of the inventions
+
+FIG. 21 is a block diagram representation of a chip with
+circuitry used in a snapshot solution according to some
+embodiments of the inventions.
+
+FIG. 22 is a block diagram representation of an example o:
+a portion of the chip of FIG. 19 according to some embodi-
+ments of the inventions.
+
+FIG. 23 is a block diagram representation of an example o
+a portion of the chip of FIG. 21 according to some embodi-
+ments of the inventions.
+
+FIG. 24 is a block diagram representation of an example o
+a portion of the circuitry of FIG. 22 according to some
+embodiments of the inventions.
+
+FIG. 25 is a block diagram representation of an example o
+a portion of the circuitry of FIG. 23 according to some
+embodiments of the inventions.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+4
+
+FIG. 26 is a block diagram representation of an example of
+a portion of the chip of FIG. 21 according to some embodi-
+ments of the inventions.
+
+FIG. 27 is a block diagram representation of circuitry used
+ina snapshot solution according to some embodiments of the
+inventions.
+
+FIG. 28 is a block diagram representation of circuitry used
+in a time division multiplexer solution according to some
+embodiments of the inventions.
+
+FIGS. 29 and 30 are each a timing diagram for the system
+of FIG. 28 according to some embodiments of the inventions.
+FIG. 31 is a block diagram representation of circuitry used
+in a time division multiplexer solution according to some
+embodiments of the inventions.
+
+FIG. 32 is a block diagram representation of circuitry used
+in a time division multiplexer solution according to some
+embodiments of the inventions.
+
+FIG. 33 is a timing diagram for the system of FIG. 32.
+FIG. 34 shows an exemplary computer system which may
+be used with the present invention.
+
+DETAILED DESCRIPTION
+
+The following description and drawings are illustrative of
+embodiments of the inventions and are not to be construed as
+limiting the inventions. Numerous specific details are
+described to provide an understanding of embodiments of the
+inventions. However, in certain instances, some well known
+or conventional details are not described in order to avoid
+obscuring the present invention.
+
+Some embodiments of the inventions described herein
+involve capturing the state ofa questionable logic design at a
+time prior to when an error or other event of interest occurs.
+This disclosure covers three categories of inventions: (1)
+logic replication solutions, (2) snapshot solutions, and (3)
+time division multiplexer solutions. Further, there are several
+inventive features (described in section III) that may be used
+with any of the categories of inventions. Some embodiments
+of the inventions involve more than one of the solutions and
+more than one of the additional listed features. Other embodi-
+ments include programs for designing the circuits, extracting
+initial condition signals and input signals from a chip, and
+using the initial condition signals and input signals in simu-
+lations. The term “chip” as used in the present description
+includes “module”. The following table of contents gives an
+outline of the disclosure.
+
+I. Systems overview
+
+Il. Logic replication solutions
+
+Ill. Additional features for some embodiments
+
+A. Functional equivalent but different replicated module
+
+B. Correlating initial conditions to HDL code in simulator
+
+C. Generating a list of hardware substitutions
+
+D. Access to internal states
+
+E. Formal verification flow techniques
+
+F. Partitioning
+
+G. Black boxes
+
+H. Multi-clock domains
+
+I. Sampling a slower clock with a faster clock
+
+J. Sampling a signal generated from a slower clock with a
+
+faster clock
+
+K. Replication in separate FPGA or ASIC
+
+TV. Snapshot solutions
+
+V. Time division multiplexer solutions
+
+VI. Additional information and embodiments
+
+The disclosure uses the phases “in some embodiments”
+and “in other embodiments” to refer to implementations of
+one or more of the various inventions described herein. Dif-

@@ -1,0 +1,146 @@
+US 2013/0179142 Al
+
+gressive refinement process can be referred to as “equivalent
+models at different abstraction levels”.
+
+[0129] It is important to have the same or a similar hierar-
+chical structure between a model at the high abstraction level,
+MODEL_DUV(HIGH), and a model at the low abstraction
+level, MODEL_DUV(LOW) in the refinement process, illus-
+trated for example at FIGS. 5 and 6. In SoC design, since the
+complexity of DUV, at which a design object is very high,
+models at different abstraction levels naturally have the same
+or a similar hierarchical structure from the highest hierarchy
+to the lowest hierarchy.
+
+[0130] When models at the highest level through a prede-
+termined level have the same or a similar hierarchical struc-
+ture, there are corresponding design objects among the mod-
+els having at least one design object at different abstraction
+levels. This situation exists between an ESL model and an
+RTL model and between an RTL model and a GL model that
+does not violate the hierarchical structure.
+
+[0131] The hierarchical structure of the GL model may
+become different from that of the RTL model due to the
+insertion of a boundary scan structure or manual design at the
+GL. However, even in this situation, the hierarchical structure
+is not changed dramatically and the GL model and the RTL
+model have very similar hierarchical structure, so that a
+design object at a high abstraction level and a corresponding
+design object at a low abstraction level can be found in these
+hierarchical structures.
+
+[0132] Even when the hierarchical structure of the GL
+model is not preserved during logic synthesis, since the name
+ofa design object, i.e., an instance name, in the GL model has
+information about a corresponding design object in the RTL
+model, the design object at a high abstraction level and the
+corresponding design object at a low abstraction level can be
+found. Accordingly, in accordance with embodiments of the
+inventive concept, it is presumed that models at different
+abstraction levels preserve the same or similar hierarchical
+structure to a certain extent from the top level to a certain level
+in the hierarchical structure or that a design object in a model
+ata high abstraction level can be matched witha design object
+in a model at a low abstraction level, which can be referred to
+as “partial hierarchy matching relation”.
+
+[0133] For instance, when there are four design blocks
+B(1)_tim, B(2)_tim, B(3)_tlm, and B(4)_tlm ina TLM DUV
+(TLM), and an RTL model DUV(RTL) is designed from the
+TLM DUV(TLM) through a progressive refinement process,
+four design blocks B(1)_rtl, B(2)_rtl, B@)_rtl, and B(4)_
+reliant exist in the RTL model DUV(RTL). Here, the design
+blocks B(1)_tlm, B(2)_tlm, B(3)_tlm, and B(4)_ tlm corre-
+spond to the design blocks B(1)_rtl, B(2)_rtl, B(3)_rtl, and
+B(4)_rtl, respectively.
+
+[0134] In another instance, when there are four design
+blocks B(D)_rtl, B(2)_rtl, B(3)_rtl, and B(4)_rtl in an RTL
+model DUV(RTL), a GL model DUV(GL) is designed from
+the RTL model DUV(RIL) through a progressive refinement
+process, and the GL model has a hierarchical structure of
+B(0)_gl, B(1)_gl, B(2)_gl, B(3)_gl, and B(4)_ gl with the
+insertion of a boundary scan cell; B(1)_gl, B(2)_gl, B(3)_¢],
+and B(4)_gl correspond to B(1)_rtl, B(2)_rtl, B(3)_rtl, and
+B(4)_rtl, respectively. Accordingly, in a design using a pro-
+gressive refinement process, at least one design object in a
+model at a high abstraction level is translated into a design
+object in a model at a low abstraction level.
+
+[0135] Ina SoC design, a RISC processor core, DSP pro-
+cessor core, memory block, MPEG decoder block, JPEG
+
+Jul. 11, 2013
+
+decoder block, MP3 decoder block, Ethernet core, PCI-X
+core, DMA controller block, and memory controller block
+can be provided as examples of a design object, and are design
+blocks that can execute very complicated functions. ‘There-
+fore, many designers participate in a process of refining
+design objects within a DUV and work in parallel. In this
+case, time taken for the refinement of a design object varies’
+with a designer’s performance and experience and the diffi-
+culty of the design object.
+
+[0136] This refinement process may be carried out manu-
+ally with a great dependence one designer know-how or auto-
+matically using a high-level synthesis tool, e.g., Cynthesizer
+from Forte Design or Catapult C from Mentor Graphic, or a
+logic synthesis tool, e.g., Design Compiler from Synopsys or
+Synplify from Synplicity.
+
+[0137] At the final stage of the refinement process, it is
+necessary to verify whether a specific design object has been
+correctly refined. In order to effectively verify the correc
+refinement of a specific design object B(i)_refined in a state
+where other design objects have not been refined yet, a design
+object BG)_abst corresponding to the specific design objec
+BQ@)_refined existing in a model at a high abstraction level,
+MODEL _DUV(HIGH), can be replaced with the design
+object B(i)_refined to make a model at a mixed abstraction
+level, MODEL_DUV(MIXED). Subsequently, a result o
+executing the model MODEL_DUV(MIXED) is compared
+with a result of executing the model MODEL_DUV(HIGH).
+[0138] For instance, let’s assume that design objects B(L)_
+tlm, B(2)_tlm, B(3)_tlm, and B(4)_tm ina TLM DUV_TLM
+are refined in parallel by designers or design objects B(4)_rtl,
+B(3)_rtl, B(2)_rtl, and B(1)_rtl are sequentially refined in
+order. Here, “tlm” indicates that a design object is modeled a
+a transaction level and “rt!” indicates that a design object is
+modeled at an RTL.
+
+[0139] First, as soon as the design object B(4)_rtl is com-
+pleted, designers charged for the refinement of B(4) can
+verify whether B(4)_rtl has been correctly refined by con-
+structing MODEL_DUV(MIXED)_4=(B(1)_tlm, B(2)_tlm,
+B@3)_tlm, B(4)_rtl), executing, i-e., simulating it, and com-
+paring the simulation result with a result of simulating
+MODEL_DUV(HIGH)=(B(1)_tlm, B(2)_tlm, B(3)_tlm,
+B(4)_thm).
+[0140] Inthe same manner, as soon as the remaining design
+objects B(3)_tlm, B(2)_tlm, and B(1)_tlm are completed,
+MODEL_DUV(MIXED)_3=(B(1)_tlm, B(2)_tlm, B(3)_rtl,
+B(4)_thn), MODEL_DUV(MIXED)_2=(B(1) tlm, B(2)_rtl,
+B(3)_tlm, B(4)_um), and MODEL_DUV(MIXED)_1=(B
+(1)_rtl, B(2)_tlm, B(3)_tlm, B(4) tlm) are constructed. It can
+be verified whether the design objects B(3)_tlm, B(2)_tim,
+and B(1)_um have been correctly refined.
+
+[0141] In another instance, when design objects B(1)_rtl,
+B(2)_rt, B3)_rtl, and B(4)_rtl in an RTL model DUV RTL
+are refined in parallel by designers or design objects B(4)_g,
+B(3)_gl, B(2)_gl, and B(1)_gl are sequentially refined in
+order where “gl” denotes GL. As soon as the design object
+B(4)_gl is completed, designers or others responsible for the
+refinement of B(4) can verify whether B(4)_g] has been cor-
+rectly refined by constructing and executing MODEL_DUV
+(MIXED) _4=(B(1)_rtl, B(2)_rtl, B(3)_rtl, B(4)_gl) and by
+comparing the execution result with a result of executing
+MODEL_DUV(HIGH)=(B(1)_rtl, B(2)_rtl, B(3)_rtl, B4)_
+rtl).
+
+[0142] Inthe same manner, as soon as the remaining design
+objects B(3)_gl, B(2)_gl, and B(1)_gl are completed,
+

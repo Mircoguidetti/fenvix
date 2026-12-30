@@ -1,0 +1,174 @@
+US 7,512,728 B2
+
+115
+
+tions connecting these two split portions of the hardware
+model of the user design were “broken up,” so to speak.
+Because data is processed or passed from one portion of the
+hardware model (in the first chip) to another portion of the
+hardware model (in the second chip), and vice versa, a com-
+munication mechanism is needed to transport these data back
+and forth.
+
+As explained above, a limited number of pin-outs are pro-
+vided in each FPGA chip. In this example, assume that only
+two (2) pins are dedicated for inter-chip communication.
+These two pins are shown as connection 3075 in both FIGS.
+98A and 98B. Despite the use of a single item number (..e.,
+3075), this connection represents two wires or pin-outs. In
+other words, only two pins are used to transport data between
+the first chip associated with FIG. 98A and the second chip
+associated with FIG. 98B in this example.
+
+With the event detection, packet scheduling, and transmis-
+sion using the token ring scheme, such communication
+between these two chips is possible across two wires even
+though the number of separated connections may number in
+the hundreds or thousands.
+
+Transmission Logic—Signal Groups
+
+Referring now to FIG. 98A, the transmission logic will
+now be described with respect to the two-chip example intro-
+duced above. Based on where and how the hardware model of
+the user design was “separated” into two portions into the two
+chips, separated connections must now be handled. These
+separated connections exist because the hardware model of
+the user design was separated at that area. In this example,
+assume the separated connections are represented by three
+signal groups S0, S1, and S2. Signal group S0 is represented
+by reference number 3050, signal group S1 is represented by
+reference number 3051, and signal group S2 is represented by
+reference number 3052.
+
+The size of these signal groups can vary depending on how
+the hardware model of the user design was split up in those
+two chips. In one embodiment, each signal group is 16 bits
+wide. But because the chip only has two pin-outs for inter-
+chip communication, only two bits can be transmitted at any
+given time. For this particular example, however, assume that
+each signal group is 8 bits wide.
+
+Each signal group can be identified by a header. The header
+data is represented by h0 (reference number 3053), hi (ref-
+erence number 3054), and h2 (reference number 3055). This
+header information will be transmitted with the data in the
+signal groups so that the reception logic in the second chip can
+route the signal group data to the appropriate section of the
+hardware model placed in the second chip.
+
+Packets
+
+The delivery of the data from one chip to another is accom-
+plished through packets. A packet includes a header and one
+or more payload data (or signal values representing the data
+that changed). Depending on the hardware model of the user
+design and how it was divided up into the multiple chips
+during place-and-route, the size of the packets may vary. In
+the example used in this patent application, the packet is 10
+bits long (2 bits for the header and 8 bits for the payload data).
+
+As discussed below, the number of bits that are transmitted
+across a chip boundary depends on the number of pinouts
+dedicated for inter-chip communication. For example, if two
+pinouts are dedicated for this type of communication, only
+two bits are transmitted at a time. Thus, for a 10-bit packet, 5
+scanout cycles are needed to deliver the entire 10 bits across
+to the other chip.
+
+Transmission Logic—Event Detector
+
+The transmission logic in this example includes three event
+detectors 3030-3032 corresponding to the three signal groups
+
+w
+
+oa
+
+oS
+
+vn
+
+3
+
+on
+
+116
+
+3050-3052, respectively. These event detectors are coupled to
+the separated connections associated with signal groups
+3050-3052. For example, event detector 3030 is coupled to
+signal group 3050 (SO). The purpose of each event detector is
+to detect “events,” or changes in the values, of data associated
+with its respective signal group.
+
+The event detector is not coupled to the connections asso-
+ciated with the headers 3053-3055. In one embodiment, since
+headers are merely identifiers for signal groups, the header
+information does not change. In other embodiments, header
+information changes and the transmission and reception logic
+handles the changes accordingly.
+
+Each event detector is coupled to a packet scanout logic and
+a packet scheduler. In this example, event detector 3030 is
+coupled to packet scanout 3033 and packet scheduler 3036
+via line 3062. Event detector 3031 is coupled to packet
+scanout 3034 and packet scheduler 3037 via line 3063. Event
+detector 3032 is coupled to packet scanout 3035 and packet
+scheduler 3038 via line 3064.
+
+Each event detector provides its data from its correspond-
+ing signal group to the packet scanout logic. Since only two
+bits (because of the two wire pinouts on the outside of the
+chip) can be transmitted at a time, the packet scanout makes
+sure that two bits of the signal group from its respective event
+scheduler is scanned out to the packet selector. The packet
+scanout logic and the packet selector will be discussed below.
+
+Also, each event detector is coupled to its corresponding
+packet scheduler as mentioned above. When the event detec-
+tor detects an “event,” the packet scheduler is alerted that its
+signal group has experienced a change in data value. The
+packet scheduler will be discussed below.
+
+A more detailed view of an event detector is shown in FIG.
+97. The event detector 3000 includes inputs from its corre-
+sponding signal group 3010 into an XOR network 3002. As
+known to those skilled in the art, an XOR gate provides logic
+“1” output when an odd number of its inputs are at logic “1”
+and provides a logic “0” output when an even number of its
+inputs are at logic “0.” Thus, given any combination of inputs
+into the XOR network 3002, any change in the input results in
+some change in the output due to the even-odd change of
+inputs.
+
+The XOR network 3002 provides an output 3011 to an
+
+input port of XOR gate 3004. The XOR gate 3002 also pro-
+vides the same output 3012 to a D flip-flop 3003, which
+receives a clock input CLK at line 3013. The output of the D
+flip-flop 3003 is provided to the second input 3014 of XOR
+gate 3004. In essence, the XOR gate 3004 outputs a logic “1”
+at line 3016 when any change in the inputs at 3010. This logic
+“1” signal to the packet scheduler 3001 is the trigger indicator
+to alert the packet scheduler 3001 that an event has occurred.
+The packet scheduler 3001 will be discussed in greater detail
+below.
+Note in FIG. 98A that the input signal groups are also
+provided to the packet scanout unit. These details are self-
+explanatory by those ordinarily skilled in the art and are not
+shown in FIG. 97. No further explanation is necessary.
+
+Transmission Logic—Packet Scanout
+
+A packet scanout logic is provided to scan out the appro-
+priate number of data groups within a signal group. In this
+example, the number of pinouts is 2, so the 8-bit signal group
+(and the 2-bit header) is divided up into 2-bit data groups
+since the transmission logic is designed to transmit 2 bits to
+the reception logic in the other chip due to the 2 pinouts. Thus,
+5 scanout cycles are needed to transmit the entire 10-bit
+packet (signal group and header). First the header [0:1], then
+the next two bits [2:3], then the next two bits [4:5], then the
+next two bits [6:7], and finally the final two bits [8:9].
+

@@ -1,0 +1,166 @@
+US 8,781,808 B2
+
+19
+
+FIG. 6 shows an example of simulation method for a pre-
+determined model which has a specific abstraction level.
+
+A first model (1.e., the front-end simulation in FIG. 6) is set;
+the first model is the same to the predetermined model except
+that the abstraction level of the first model is higher than the
+abstraction level of the predetermined model.
+
+In other words, target to be actually verified is the prede-
+termined model (i.e., the back-end simulation in FIG. 6), but
+the first model is set in order to efficiently verify the prede-
+termined model.
+
+Dynamic information is obtained while simulating the first
+model. At this time, a plurality of simulations may be
+executed as shown in FIG. 12 which will be described later,
+although one simulation for the first model is shown in FIGS.
+6 and 7.
+
+The local simulation is, for example, each of simulations
+for local design objects in case of executing a parallel simu-
+lation by spatially dividing the predetermined model into a
+plurality of local design objects. From the dynamic informa-
+tion obtained for the first model, expected input and expected
+outputs might be obtained.
+
+By using the expected inputs and the expected outputs, a
+plurality of local simulations regarding the predetermined
+model might be executed. In other words, the result of front-
+end simulation may be used in the back-end simulation.
+
+Although the word ‘front-end’ and ‘back-end’ is used, it
+does not always mean that the front-end simulation is
+executed earlier than the back-end simulation. For example,
+the front-end simulation and the back-end simulation might
+be executed almost at the same time.
+
+Using the expected input and the expected output makes
+the simulation faster because it may allow the simulation not
+to perform the communication and the synchronization with
+the other local simulations which are simulations for the local
+design objects.
+
+Regarding FIG. 6 (also regarding FIG. 7), the embodiment
+of the present invention may also have the following proce-
+dures.
+
+The procedure includes:
+
+determining whether the at least one local simulation
+among the plurality of local simulations can be executed
+independently with other local simulations by using the
+expected inputs and the expected outputs while omitting a
+communication and a synchronization with other local simu-
+lations; and
+
+executing said at least one local simulation independently
+with other local simulations if it is determined that said at
+least one local simulation can be independently executed in
+the said step, or executing said at least one local simulation by
+using actual inputs which are obtained through the commu-
+nication and the synchronization with the other local simula-
+tions if it is determined that said at least one local simulation
+cannot be independently executed in the said step.
+
+Ifthe local simulations can be executed independently with
+other local simulations, the overall speed of the simulation
+increases because it means that no communication and no
+synchronization might be needed.
+
+In SPR verification method in the present invention, the
+parallel or partial run of simulation at the low level of abstrac-
+tion is carried out by using the simulation results at the high
+level of abstraction or the high/low mixed level of abstraction
+in the progressive refinement process, or by using the simu-
+lation results at the same level of abstraction which are
+obtained from the previous earlier simulation runs. Rarely, in
+SPR verification method in the present invention, the parallel
+or partial run of simulation at the high level of abstraction can
+be carried out by using the simulation results at the low level
+
+10
+
+15
+
+30
+
+35
+
+45
+
+20
+
+of abstraction, too (this is in the case when the design iteration
+occurs). In summary, an important thing in this present inven-
+tion is to perform a present simulation fast by using the result
+of previous earlier simulation. Normally, the present simula-
+tion is carried out at the lower level of abstraction than that of
+the previous earlier simulation. But, in rare cases, the present
+simulation is carried out at the higher level of abstraction than
+that of the previous earlier simulation. Moreover, there can be
+one or more design modifications between the current simu-
+lation and the previous earlier simulation.
+
+In the case of the previous earlier simulation at the higher
+level of abstraction than that of the present simulation, there
+are four methods which are explained below in detail. First,
+the design state information (defined later, and hereafter state
+information in short) of some design objects in a model at the
+high level of abstraction saved at one or more specific simu-
+lation times or periods during the simulation run with a model
+at the high level of abstraction is used in the simulation at the
+low level of abstraction (we will call this “usage method-1”).
+Second, the design state information of some design objects
+in one or more models at the mixed high/low level of abstrac-
+tion saved at one or more specific simulation times or periods
+during two or more simulation runs with models at the mixed
+high/low level of abstraction is used in the simulation at the
+low level of abstraction (we will call this “usage method-2”).
+Third, the input/output information (defined later) of one or
+more design objects in a model at the high level of abstraction
+saved at the entire or partial simulation time during the simu-
+lation run with a model at the high level of abstraction is used
+in the simulation at the low level of abstraction (we will call
+this “usage method-3’’). Fourth, the input/output information
+of one or more design objects in one or more models at the
+mixed high/low level of abstraction saved at the entire or
+partial simulation time during two or more simulation runs
+with models at the mixed high/low level of abstraction is used
+in the simulation at the low level of abstraction (we will call
+this “usage method-4”).
+
+Also, in the unique distributed-processing-based parallel
+execution method for distributed parallel simulation in this
+present invention, each of local simulations executes not only
+each of local design objects, but also a complete model of
+DUV and TB at higher level of abstraction or a complete
+model of DUV and TB optimized for faster simulation (for
+example, a model for cycle-based simulation is optimized for
+10x faster simulation than a model for event-driven simula-
+tion) on each of local computers (by contrast, in traditional
+distributed parallel simulation, each of local simulations
+executes each of local design objects only) for obtaining the
+dynamic information from the complete model of DUV and
+TB, whichis used as the expected inputs and expected outputs
+of the local design object to eliminate the synchronization
+overhead and communication overhead with other local
+simulations of the distributed parallel simulation, and to
+increase the speed of each of local simulations by each of
+local simulations (More detailed explanation will be later).
+The dynamic information of a model or design object is the
+logic values of one or more signals, values of one or more
+variables, or constants at one or more specific simulation
+times or periods (the period can be the entire simulation time)
+in the model or design object during the simulation. An
+example to get the dynamic information during the simula-
+tion is to use Verilog built-in system tasks, $dumpvars,
+$dumpports, $dumpall, $readmemb, $readmemh, etc, or
+user-defined system tasks (more detail can be found in
+Korean patent application 10-2005-116706. The dynamic
+information can be saved in VCD, SHM, VCD+, FSDB, or
+user-defined binary or text format.

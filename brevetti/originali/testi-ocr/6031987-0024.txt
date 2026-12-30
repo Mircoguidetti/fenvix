@@ -1,0 +1,104 @@
+6,031,987
+
+17
+
+sage and an incarnation number from said receiving logical
+process and means for broadcasting a rollback message
+further comprises:
+means for identifying another logical process of said
+logical processes as depending on a rolled back state;
+means for blocking advancement of said another logical
+process;
+
+means for saving an incarnation end table;
+
+means for restoring said another logical process to a last
+
+valid state;
+
+means for discarding simulation states that are no longer
+
+relevant;
+
+means for restoring said saved incarnation end table; and
+
+means for unblocking advancement of said another logi-
+
+cal process.
+
+32. The system of claim 18, wherein means for correcting
+the state of at least one of said logical processes other than
+said receiving logical process further comprises:
+
+means for identifying another logical process of said
+
+logical processes as depending on a rolled back state;
+
+means for saving an incarnation end table;
+
+means for restoring said another logical process to a last
+valid state;
+
+means for discarding simulation states that are no longer
+relevant; and
+
+means for restoring said saved incarnation end table.
+
+33. A system for performing event driven simulation
+between logical processes by sending and receiving mes-
+sages between the logical processes to advance a simulation
+state of the logical processes based on the messages, the
+system comprising:
+
+means for creating clusters of said logical processes;
+
+10
+
+15
+
+20
+
+25
+
+30
+
+18
+
+means for maintaining a log at each said logical process,
+wherein said log contains past rollback information on
+each said logical process;
+
+means for appending rollback information from said log
+to each intra-cluster messages, wherein said rollback
+information includes information from said logical
+processes within said cluster;
+
+means for broadcasting a rollback message from a receiv-
+ing logical process; and
+means for correcting the state of at least one of said
+logical processes other than said receiving logical pro-
+cess based on said log and said rollback message.
+34. A system for performing event driven simulation
+between logical processes by sending and receiving mes-
+sages between the logical processes to advance a simulation
+state of the logical processes based on the messages, the
+system comprising:
+means for creating clusters of logical processes;
+
+means for maintaining a log at each said logical process,
+wherein said log contains past rollback information on
+each said logical process;
+
+means for appending roll back information from said log
+to each inter-cluster messages, wherein said rollback
+information includes information from said logical
+processes within said cluster;
+
+means for broadcasting a rollback message from a receiv-
+ing logical process; and
+
+means for correcting the state of at least one of said
+logical processes other than said receiving logical pro-
+cess based on said log and said rollback message.
+
+* * * * *

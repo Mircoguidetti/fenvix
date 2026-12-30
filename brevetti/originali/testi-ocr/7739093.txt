@@ -1,0 +1,1560 @@
+US007739093B2
+
+(12) United States Patent
+Beausoleil et a].
+(54)
+
+US 7,739,093 B2
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Jun. 15, 2010
+
+METHOD OF VISUALIZATION IN
+
+5,680,583 A
+
+10/1997
+
+Kuijsten .................... .. 703/23
+
+PROCESSOR BASED EMULATION SYSTEM
+
+5,754,827 A
+
+5/1998
+
+Barbier et a1.
+
+5,761,488 A
+
+6/1998
+
+Donath et a1. ............... .. 703/13
+
+(75) Inventors: William F. Beausoleil, Hopewell J ct,
+NY (US); Lawrence A. Thomas, W.
+Hurley, NY (US); Arthur P. Sarkisian,
+Tillson, NY (US); Beshara Elmufdi,
+
+5,777,489 A
+5,784,427 A
+
+7/1998 Barbier et a1.
+7/1998 Bennett et a1.
+
+326/40
+377/72
+
+5,790,832 A
+
+8/1998 Barbier et a1.
+
+.. 703/28
+
+5,822,564 A
+
+10/1998 Chilton et al.
+
+703/28
+
+Sunnyvale, CA (US)
+
+5,841,967 A
+
+11/1998
+
+Sample et a1. .............. .. 714/33
+
+5,884,066 A
+
+3/1999
+
+Kuijsten .................... .. 703/28
+
+5,907,697 A
+
+5/1999
+
+Barbier et a1.
+
+5,920,712 A
+
+7/1999
+
+Kuijsten ........ ..
+
+5,923,865 A
+
+7/1999 Chilton et a1.
+
+703/23
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+5,943,490 A
+
+8/1999
+
+Sample ....... ..
+
+703/28
+
+5,946,472 A
+
+8/1999
+
+Graves et a1. ................ .. 703/6
+
+U.S.C. 154(b) by 1322 days.
+
+5,963,736 A
+
+10/1999
+
+Sarno et a1. ................. .. 703/27
+
+5,970,240 A *
+
+10/1999
+
+Chen et a1. .................. .. 703/25
+
+(73) Assignee: Quickturn Design System, Inc., San
+Jose, CA (US)
+(*)
+
+Notice:
+
+(21) App1.No.: 11/047,802
+(22) Filed:
+
+Jan. 31, 2005
+
+(65)
+
+Prior Publication Data
+US 2005/0267732 A1
+
+(51)
+
+Int. Cl.
+G06F 17/50
+G06F 9/455
+
+.............. .. 703/14
+
+.............. .. 716/16
+
+703/23
+
+5,999,725 A
+
+12/1999
+
+Barbier et a1.
+
+6,035,117 A
+
+3/2000
+
+Beausoleil et al. .......... .. 703/25
+
+.............. .. 703/28
+
+6,051,030 A
+
+4/2000
+
+Beausoleil et al. .......... .. 703/28
+
+6,057,706 A
+
+5/2000
+
+Barbier et a1.
+
+6,058,492 A
+
+5/2000
+
+Sample ...................... .. 714/33
+
+.............. .. 326/39
+
+Dec. 1, 2005
+
+(Continued)
+
+(2006.01)
+(2006.01)
+
+Primary ExamineriPaul L Rodriguez
+
+(52)
+
+US. Cl. ......................................... .. 703/14; 703/23
+
+Assistant ExamineriEunhee Kim
+
+(58)
+
+Field of Classi?cation Search ................. .. 703/14,
+
+(74) Attorney, Agent, or FirmADrrick, Herrington &
+
+7 03/23
+
+Sutcliffe LLP
+
+See application ?le for complete search history.
+
+(56)
+
+57
+
+References Cited
+
+ABSTRACT
+
+( )
+
+U.S. PATENT DOCUMENTS
+
+_
+
+_
+
+,
+
+A processor-based emulat1on system for emulatmg an 1nte
+4,914,612 A
+
+4/1990 Beece et 31 ---------------- -- 703/ 15
+
+grated circuit design, the processor-based emulation system
+
+5,036,473 A
+5409353 A
+5,425,036 A
+5’448’496 A
+
+7/1991
+4/1992
+6/1995
+9/1995
+
+Butts et a1~
+S'f1mP1e et 31'
+Llu et a1‘
+Bu?“ et a1‘
+
+703/23
+716/17
+714/735
+716/16
+
+including emulation circuitry and capture circuitry. The cap
+ture circuitry is operable to capture processing results from
+
+5’452’239 A
+
+9/1995
+
+Dal et a1‘ ' ' ' ' '
+
+' ' ' " 703/19
+
+5,475,830 A
+
+12/1995 Chen et al. .................. .. 716/16
+
+incl1%dés Ca ture circuitp emulation Circuit
+
+5,551,013 A
+5,574,388 A
+
+8/1996 Beausoleil et al. .......... .. 703/23
+11/1996 Barbier et al. ..
+326/41
+
+Cap
+
+5,644,515 A
+
+7/1997
+
+5,661,662 A
+
+8/1997 Butts et a1. .................. .. 716/16
+
+the emulation circuitry. The captured processing results can
+be used to identify functional errors in the integrated circuit
+desi 11
+
+Because
+
+the
+
+rocessor-based
+
+m .
+all)
+. ry’
+H
+mg 6 Processmg resu 5'
+
+emulation
+
+W
+
+Sample et a1. .............. .. 703/23
+
+18 Claims, 4 Drawing Sheets
+
+40o
+
+\
+
+EMULATION DATA
+E
+
+v
+U
+
+\
+
+E 416 422 2
+;
+
+421\
+
+TRACE DATA
+TRACE DATA
+432 2;
+41a
+
+4:2 425
+
+TRACE
+N25,?
+—
+
+\423 ,F
+424
+
+MEMORY
+
+w
+
+TRACE DATA
+
+417 u
+M
+
+“)2 2
+416
+
+/
+
+Hé‘é?‘é'?
+430
+
+EMULATION ADDRESS
+
+421
+
+0581351
+431
+
+COTQ'QOL
+
+LOGIC
+$19
+
+M
+
+426
+
+429
+
+)L!
+
+414
+
+TRACE
+LOGIC
+
+\
+
+@
+
+TRACE
+
+424
+M
+
+ADDRESS
+
+CONTROL
+
+4,33
+
+s stem
+
+is not uszd for
+
+US 7,739,093 B2
+Page 2
+US. PATENT DOCUMENTS
+6,061,511 A
+
+5/2000
+
+Marantz etal. ............. -. 703/28
+
+6,457,141 B1 *
+
+9/2002 Kim etal. ................... .. 714/30
+
+6,523,155 B1
+
+2/2003 Ruedinger
+
+6,539,535 B2
+
+3/2003
+
+716/7
+
+Butts et a1. .................. .. 716/17
+
+6,141,636 A
+
+10/2000
+
+Sarno et a1. ................. .. 703/23
+
+6,618,698 B1
+
+9/2003
+
+Beausoleil et a1. .......... .. 703/23
+
+6,173,425 B1 *
+
+1/2001
+
+Knaack et a1. ............ .. 714/718
+
+6,782,355 B1
+
+8/2004
+
+Cook etal.
+
+6,223,148 B1
+6 240 376 B1
+
+4/2001
+5/2001
+
+Stewart et a1. .............. .. 703/25
+Raynaud et a1, _____________ __ 703/15
+
+6,832,185 B1
+2001/0010036 A1
+
+12/2004
+7/2001
+
+Musselman er a1 --------- -- 703/23
+Stewart et a1. .............. .. 703/23
+
+6,446,249 B1
+
+9/2002 Wang et a1. ................. .. 716/17
+
+* cited by examiner
+
+...... ..
+
+.. 703/23
+
+US. Patent
+
+Jun. 15, 2010
+
+Sheet 1 of4
+
+US 7,739,093 B2
+
+100
+
+EMULATION
+ENGINE
+
+108
+'
+
+-'
+
+m
+
+110
+
+TARGET
+SYSTEM
+
+LQQ
+l
+
+FIG. 1
+
+L
+
+US. Patent
+
+Jun. 15, 2010
+
+Sheet 2 014
+
+US 7,739,093 B2
+
+200
+
+\
+
+EMULATION DATA/
+TRACE DATA
+210
+\
+
+>
+
+EMULATION ADDRESS /
+TRACE ADDRESS
+212
+
+PROCESSORS
+2%
+
+\
+
+MEMORY
+204
+—
+
+C
+
+EMULATION CONTROL/
+TRACE CONTROL
+214
+
+\
+
+FIG. 2
+
+(PRIOR ART)
+
+300\
+\
+
+\
+
+310
+
+311
+
+’
+
+CAPTURE
+
+PROCESSOR
+SYSTEM
+
+RESOURCES
+
+$2
+
+$5
+\
+
+MEMORY
+
+@A
+
+R
+
+312
+
+313
+
+\
+
+\
+
+314
+
+315
+
+FIG. 3
+
+>
+
+>
+
+US 7,739,093 B2
+1
+
+2
+
+METHOD OF VISUALIZATION IN
+PROCESSOR BASED EMULATION SYSTEM
+
+design, some values being physical samples, While others are
+
+derived from calculations. This strategic sampling technique
+is advantageous because it does not require circuitry to cap
+
+CROSS-REFERENCE TO RELATED
+APPLICATION
+
+ture every node in the system, yet it still alloWs the user to
+observe the activity on any node in the system.
+
+This application claims priority to US. Provisional Appli
+
+Conventional processor-based emulation systems use
+
+cation Ser. No. 60/576,123, ?led on Jun. 1, 2004. Priority to
+
+emulation resources to capture the states of elements in the
+design. Emulation resources are the circuitry that is used to
+
+this provisional application is expressly claimed, and the
+disclosure of the provisional application is hereby incorpo
+rated by reference in its entirety.
+
+emulate the integrated circuit design being tested (e.g., the
+emulation processors). The amount of emulation resources
+
+required to capture the internal states of the design is not
+FIELD
+
+trivial. For example, to achieve Full-Vision, approximately
+20% of the emulation resources are used. Even if Full-Vision
+is not required, a signi?cant amount of emulation resources
+
+The present disclosure relates to processor-based emula
+tion systems and, in particular, to a processor-based emula
+
+must still be used to capture the internal states of the design.
+Similarly, a signi?cant amount of memory resources that
+could be used for emulation are used to capture the internal
+
+tion system having dedicated capture circuitry.
+BACKGROUND
+20
+
+HardWare emulation systems are designed for verifying
+electronic circuit designs prior to fabrication as chips or
+printed circuit boards. Typical emulation systems utiliZe
+
+perform emulation functions or capture functions.
+
+either programmable logic chips interconnected by program
+mable interconnect chips or processor chips that are pro gram
+
+states of the design. A user must therefore make a tradeoff
+betWeen using processor resources and memory resources to
+
+25
+
+Conditional acquisition is another important feature in pro
+cessor-based emulation systems. Conditional acquisition
+
+mably interconnected. In programmable logic chip (e.g., ?eld
+
+alloWs a user to capture data at a point in time that is “inter
+
+programmable gate array, or FPGA) based emulation sys
+
+tems, the logic contained in the user’s design (often referred
+
+esting” While ignoring data from other times based on a
+trigger. A trigger is a predetermined event that causes data to
+
+to as either the “design under veri?cation” (“DUV”) or
+
+begin being captured. Conditional acquisition also provides
+
+“design under test” (“DUT”)) is programmed into the logic 30 an ef?cient Way to use the available capture resources in the
+chip such that the logic embodied in the DUV takes actual
+system.
+operating form in the programmable logic devices. In proces
+Conventional processor-based emulation systems also use
+sor-based emulation systems, the user’s design is processed
+so that its functionality appears to be created in the processors
+
+emulation resources for conditional acquisition. Speci?cally,
+
+by calculating the outputs of the design. The logic itself is not 35 emulation resources are used to store data output from the
+emulation processors until the trigger condition is calculated.
+The data output from the emulation processors must be stored
+because that data is usually available before the trigger con
+dition is calculated.
+tation. Examples of hardWare logic emulation systems using 40 Thus, there is a need for an improved method and apparatus
+programmable logic devices can be seen in, for example, US.
+for capturing data generated in a processor-based emulation
+implemented in a processor-based emulation system, mean
+ing that the DUV does not take actual operating form in the
+processors. The outputs of the processors Will hoWever be
+equivalent to the outputs of the logic in the actual implemen
+
+Pat. Nos. 5,109,353, 5,036,473, 5,475,830 and 5,960,191.
+system.
+US. Pat. Nos. 5,109,353, 5,036,473, 5,475,830 and 5,960,
+191 are incorporated herein by reference. Examples of hard
+SUMMARY
+Ware logic emulation systems using processor chips can be 45
+seen in, for example, US. Pat. Nos. 5,551,013, 6,035,117 and
+The various embodiments disclosed herein provide an
+6,051,030. US. Pat. Nos. 5,551,013, 6,035,117 and 6,051,
+030 are incorporated herein by reference.
+improved processor-based emulation system. The emulation
+system includes an emulation engine having emulation pro
+Visualization, also referred to as tracing, is an important
+feature in processor-based emulation systems. Visualization 50 cessors, dedicated capture resources, and memory. The dedi
+is the ability for a user to capture and observe the states of
+
+elements in the design being emulated. The ability to observe
+the state of every node (i.e., processor output) of a particular
+
+integrated circuit design, Which Cadence Design Systems
+
+cated capture resources are used to capture data generated by
+the emulation processors and to provide the captured data to
+the memory. A user can then examine the captured data in the
+memory to aid in the debugging of an integrated circuit
+
+refers to as “Full-Vision”, is a very important feature for 55 design. By providing dedicated capture resources, the emu
+functional veri?cation systems. Full-Vision is needed over
+lation processors are not used for data capture. Thus, larger
+
+certain periods of time, i.e., over a number of clock cycles. By
+integrated circuit designs can be emulated in a given emula
+capturing the internal states of the nodes during emulation,
+tion engine.
+the user can observe the activity in the design being emulated
+The above and other preferred features and advantages of
+and therefore be able to debug the design. Without the ability 60
+the various embodiments disclosed herein, including various
+to observe the internal states of the nodes during emulation, it
+novel details of implementation and combination of elements
+Would be very dif?cult for a user to understand the cause of
+
+any bugs in the design.
+Typically, Full-Vision is achieved by capturing a strategic
+
+Will noW be more particularly described With reference to the
+
+accompanying draWings and as set forth in the claims. It Will
+fraction of the nodes in the system. Those outputs are then 65 be understood that the particular methods and circuits are
+shoWn by Way of illustration only and not as limitations. As
+used to calculate the values of any other node in the system.
+This alloWs the user to observe the activity on all nodes of the
+Will be understood by those skilled in the art, the principles
+
+US 7,739,093 B2
+3
+
+4
+
+and features disclosed herein may be employed in various and
+numerous embodiments Without departing from the scope of
+the invention.
+
+design are transmitted through inputs/outputs 114 in target
+system 106 via communication link 110.
+
+Testing and functionally verifying integrated circuit
+designs using processor-based emulation system 100 can
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+save a tremendous amount of time and money When there are
+
+Reference is made to the accompanying drawings in Which
+
+functional errors in the integrated circuit design. This is
+because functional errors in integrated circuit designs, Which
+
+are shoWn illustrative embodiments of aspects of the inven
+
+are common, can be identi?ed and ?xed before the integrated
+
+tion, from Which novel features and advantages Will be appar
+
+circuit design is implemented in an actual integrated circuit
+
+ent.
+
+device.
+To identify the functional errors in the integrated circuit
+
+FIG. 1 shoWs an exemplary processor-based emulation
+
+design, emulation systems capture debugging information
+
+system.
+
+(i.e., information about the internal states of the integrated
+
+FIG. 2 shoWs an exemplary conventional processor-based
+
+circuit design) during the emulation. Once captured, this
+
+emulation engine.
+
+information is transferred to host computer 102 via commu
+nication link 108. Using the host, the user can then observe
+the debugging information and use this information to iden
+
+FIG. 3 shoWs an exemplary processor-based emulation
+engine in accordance With embodiments described herein.
+FIG. 4A shoWs an exemplary processor-based emulation
+engine in accordance With embodiments described herein.
+
+tify and ?x functional errors in the design.
+FIG. 2 shoWs a conventional processor-based emulation
+FIG. 4B shoWs an exemplary processor cluster in accor 20 engine 200. Conventional proces sor-based emulation engines
+dance With embodiments described herein.
+can be implemented in a processor-based emulation system,
+such as processor-based emulation system 100 shoWn in FIG.
+DETAILED DESCRIPTION
+
+1. Conventional processor-based emulation engine 200
+includes processor system 202 and memory 204. Processor
+
+Turning to the ?gures, exemplary embodiments Will noW 25 system 202 typically includes multiple emulation processors
+
+be described.
+
+(not shoWn) and other logic (not shoWn). Communication
+
+An exemplary processor-based emulation system 100 is
+
+link 210 is used to transfer emulation data and trace data from
+shoWn in FIG. 1. Processor-based emulation system 100
+emulation processors 202 to memory 204. Communication
+alloWs an integrated circuit design to be tested in an intended
+link 212 is used to transfer emulation address signals and
+target system 106 before the integrated circuit design is actu 30 trace address signals from emulation processors 202 to
+ally implemented in an integrated circuit. Processor-based
+memory 204. Similarly, communication link 214 is used to
+emulation system 100 includes a host computer 102 and an
+transfer emulation control signals and trace control signals
+emulation engine 104, Which in turn is connected to a target
+from emulation processors 202 to memory 204.
+
+system 106. Host computer 102 and emulation engine 104
+communicate With one another via communication link 108.
+
+In conventional processor-based emulation engines, such
+35
+
+Emulation engine 104 and target system 106 communicate
+
+as emulation engine 200, the emulation processors Within
+processor system 202 are used to emulate integrated circuit
+designs. The emulation processors, hoWever, are also used to
+
+With one another via communication link 110.As used herein,
+a communication link can be any type of link that alloWs data
+capture the internal states of the integrated circuit design
+to be transferred such as electrical, optical, or Wireless com
+during emulation. As mentioned above, using the emulation
+munication links. Host computer 102 can be any type of 40 processors to capture internal states of the design is undesir
+computer that is capable of communicating With emulation
+able because it can signi?cantly reduce the amount of emu
+engine 104. Emulation engine 104, as described in detail
+lation resources that can be used for emulation. This limits the
+beloW, emulates the functionality of an integrated circuit
+siZe of the integrated circuit design that can be emulated in an
+design and alloWs a user to observe hoW the integrated circuit
+emulation engine of a given siZe. This is a signi?cant disad
+
+design operates in target system 106.
+45 vantage because integrated circuit designs are continually
+Target system 106 typically includes multiple devices 112
+becoming larger and more complex. It is therefore desirable
+such as memory, microprocessors, application speci?c inte
+to use the emulation processors for executing Boolean logic
+grated circuits (ASIC), ?eld programmable gate arrays (FP
+Within the design rather than being used for capture circuitry.
+GAs), etc. Target system 106 also includes inputs/outputs
+FIG. 3 shoWs a processor-based emulation engine 300 in
+114. Inputs/ outputs 114 correspond to the inputs and outputs 50 accordance With embodiments the various embodiments dis
+of the integrated circuit being emulated and are in electrical
+communication With communication link 110.
+To emulate an integrated circuit design, a user ?rst creates
+
+an integrated circuit design, Which is typically accomplished
+using integrated circuit design softWare. The user’s design is 55
+
+closed herein. Processor-based emulation engine 300 can be
+implemented in a processor-based emulation system, such as
+processor-based emulation system 100 shoWn in FIG. 1. Pro
+cessor-based emulation engine 300 includes processor sys
+tem 302, memory 304, and capture resources 306. Processor
+
+“design under veri?cation” (“DUV”). The integrated circuit
+
+system 302 includes multiple emulation processors (not
+shoWn). Emulation processors are specialiZed circuitry
+
+design softWare operates on host computer 102 or another
+
+designed to emulate integrated circuit designs. Capture
+
+sometimes referred to as a “design under test” (“DUT”) or a
+
+resources 306 alloW processor-based emulation engine 300 to
+computer. When the user has completed the integrated circuit
+design, the design is compiled into a data format that is 60 overcome the disadvantages of conventional processor-based
+emulation engines discussed above. Processor system 302,
+compatible With emulation engine 104. Next, the compiled
+design is loaded into emulation engine 104 via host computer
+capture resources 306 and memory 304 are preferably manu
+factured on either the same integrated circuit or a common
+102. Emulation engine 104, Which emulates the integrated
+substrate or backplane.
+circuit design, is then operated With target system 106 to
+
+determine Whether the integrated circuit design operates 65
+
+Capture resources 306 are dedicated resources used to
+
+properly in target system 106. When connected to a target
+
+capture data generated by the emulation processors in pro
+
+system 106, the inputs and outputs of the integrated circuit
+
+ces sor system 302 and to transfer the captured data to memory
+
+US 7,739,093 B2
+5
+
+6
+
+304. Capture resources 306 are not used for emulating the
+integrated circuit design. Because capture resources 306 are
+
+ferred betWeen multiplexer 414 and memory 406 via commu
+nication link 429 depending on the value of select signal 424.
+Emulation control signals are transferred betWeen process
+
+not used for emulating the integrated circuit design, the emu
+lation processors Within processor system 302 can be used
+
+ing system 402 and RAM control logic 410 via communica
+
+solely to emulate the functionality of the integrated circuit
+design. This alloWs larger and more complex integrated cir
+
+tion link 430. Trace control signals are transferred betWeen
+trace logic 408 and RAM control logic 410 via communica
+tion link 431. RAM control signals are transferred betWeen
+RAM control logic 410 and memory 406 via communication
+link 432.
+FIG. 4B shoWs an exemplary processor cluster 416 like that
+used With the embodiments described herein. Processor clus
+ter 416 includes eight emulation processors 450, a data stack
+
+cuit designs to be emulated in an emulation engine of a given
+size.
+
+Emulation data and trace data is transferred betWeen pro
+cessors 302 and capture resources 306 via communication
+link 310 and betWeen capture resources 306 and memory 304
+
+via communication link 311. Emulation address signals and
+
+452, multiplexers 454 and 456, and capture registers 458 and
+trace address signals are transferred betWeen processors 302
+460. Emulation processors 450 and data stack 452 serve as
+and capture resources 306 via communication link 312 and
+emulation resources that are only used for emulating the
+betWeen capture resources 306 and memory 304 via commu
+integrated circuit design; they are not used for capturing the
+nication link 313. Emulation control signals and trace control
+internal states of the integrated circuit design during emula
+signals are transferred betWeen processors 302 and capture
+tion. In contrast, multiplexers 454 and 456 and capture reg
+resources 306 via communication link 314 and betWeen cap
+isters 458 and 460 serve as capture resources for capturing the
+ture resources 306 and memory 304 via communication link
+20 internal states of the integrated circuit design during emula
+315.
+tion; they are not used for emulating the integrated circuit
+Capture resources 306 capture the outputs of selected emu
+design. Processor cluster 416 can be implemented in a single
+lation processors Within processor system 302. The amount of
+
+integrated circuit. For example, a single integrated circuit can
+includes 96 processor clusters having 8 processors per cluster.
+Each emulation processor 450 receives four (4) input bits
+the design, capture resources 306 can capture a limited 25
+via
+communication links 470. Each emulation processor out
+amount of data and provide that data to memory 304. Capture
+puts one bit of data, Which is provided to data stack 452 via
+resources 306 can also capture data based on a trigger, i.e.,
+8-bit communication link 471. Similarly, the 1-bit outputs of
+capture data When one or more predetermined conditions
+
+data captured can vary depending on the requirements of the
+user. For example, if a user only needs limited visibility into
+
+emulation processors from one or more other processor clus
+
+occur.
+
+ters (not shoWn) are provided to data stack 452 via 8-bit
+FIG. 4A shoWs an exemplary processor-based emulation
+communication link 472. The 32-bit output of data stack 452
+engine 400. Processor-based emulation engine 400 can be
+is transferred to multiplexers 454 and 456 via 32-bit commu
+implemented in a processor-based emulation system, such as
+nication link 473. Multiplexer 454 selects one of its 32 input
+processor-based emulation system 100 shoWn in FIG. 1.
+bits depending on the value of selection signal 476 and pro
+Emulation engine 400 includes a processing system 402, a 35 vides the selected bit to register 458 via 1-bit communication
+trace array 404, a memory 406, trace logic 408, RAM control
+link 474. Similarly, multiplexer 456 selects one of its 32 input
+logic 410, and multiplexers 412 and 414. Processing system
+bits depending on the value of selection signal 477 and pro
+402 includes a plurality of processor clusters 416. Processor
+vides the selected bit to register 460 via 1-bit communication
+clusters 416 are specialiZed circuitry designed to execute
+link 475. Selection signals 476 and 477 are independent. This
+Boolean equations and include multiple emulation proces 40 alloWs 2 of the 32 bits to be provided to registers 458 and 460.
+sors (see FIG. 4B). In the embodiment shoWn, each processor
+As explained in detail beloW, the data captured by registers
+cluster 416 includes 8 emulation processors. Processor clus
+458 and 460 is trace data that can be used to determine the
+30
+
+ters 416 can transfer data to one another via communications
+
+internal states of the integrated circuit design. The trace data
+link 417. Memory 406 can be any suitable type of memory,
+is transferred betWeen processor cluster 416 and trace array
+such as dynamic random access memory (DRAM). Memory 45 404 (FIG. 4A) via 2-bit communication link 422.
+
+406 can be on the same integrated circuit as the other com
+
+Further details regarding processor clusters, such as pro
+cessor clusters 416, and the emulation processors Within the
+comprise one or more separate integrated circuit devices.
+processor clusters, such as emulation processors 450, are
+Emulation data, i.e., data generated by the emulation pro
+described in US. Pat. No. 6,618,698 issued to Beausoleil et
+cessors When executing the user’s design, is transferred 50 al. and in US. Pat. No. 5,551,013 issued to Beausoleil et al.,
+
+ponents in processor-based emulation engine 400 or may
+
+betWeen processing system 402 and multiplexer 412 via com
+munication link 421. Trace data is transferred betWeen pro
+cessing system 402 and trace array 404 via communication
+links 422. Each communication link 422 provides a dedicated
+connection betWeen a speci?c processor cluster 416 and trace 55
+array 404. Trace data is transferred betWeen trace array 404
+and multiplexer 412 via communication link 423. Emulation
+data or trace data is transferred betWeen multiplexer 412 and
+memory 406 via communication link 425 depending on the
+
+value of select signal 424.
+Emulation address signals are transferred betWeen pro
+
+cessing system 402 and multiplexer 414 via communication
+link 426. Trigger signals are transferred betWeen processing
+
+60
+
+both of Which are hereby incorporated by reference. By
+arranging emulation processors into clusters, the processors
+Within each cluster can share common emulation resources
+
+(e.g., input and data stacks) and improve communication
+betWeen one another thereby increasing the ef?ciency and
+speed of an emulation as explained in US. Pat. No. 6,618,
+698.
+
+The operation of emulation engine 400 and processor clus
+ters 416 Will noW be described With reference to FIGS. 4A,
+and 4B. After a user has completed an integrated circuit
+
+design, the user complies the design using specialiZed com
+puter softWare running on host computer 102 (FIG. 1) or
+
+another computer. The compiled integrated circuit design is
+
+system 402 and trace logic 408 via communication link 427.
+then loaded into the emulation processors 450 in emulation
+Trace address signals are transferred betWeen RAM control 65 engine 400. It is important to note that, unlike conventional
+logic 410 and multiplexer 414 via communication link 428.
+emulation engines, capture logic is not built into the compiled
+Emulation address signals or trace address signals are trans
+integrated circuit design and therefore is not loaded into emu
+
+US 7,739,093 B2
+7
+
+8
+
+lation processors 450. This allows emulation processors 450
+
+also provides emulation address signals to multiplexer 414
+
+to be used solely for executing the logic in the integrated
+circuit design, alloWing larger and more complex integrated
+
+via communication link 426. Selection signal 424 selects the
+
+circuit designs to be emulated in an emulation engine 400 of
+a given siZe.
+
+emulation address input and multiplexer 414 provides the
+emulation address to memory 406 via communication link
+5
+
+The integrated circuit design is emulated by sequencing
+through a predetermined number of steps (e.g., 256), Which is
+referred to as a major cycle. Each major cycle corresponds to
+a single clock cycle of the operating environment (e.g., a
+clock cycle in the target system). Each step corresponds to a
+clock cycle in the emulated integrated circuit design. Refer
+
+429. Processing system 402 also provides emulation control
+signals to RAM control logic 410 via communication link
+430, Which in turn provides RAM control signals to memory
+406 via communication link 432.
+Trace data is stored in memory 406 as folloWs. Trace data
+is provided to trace array 404 via 2-bit communication links
+422. Trace array 404 is a memory device that temporarily
+stores the trace data pending the calculation of a trigger con
+
+ring to FIG. 4B, 4 bits are provided to the input of each
+emulation processor 450 during each emulation step.
+Although a connection is not shoWn, the 4 bit inputs to each
+
+dition. Trace array 404 can, for example, be FIFO (First-In
+First-Out) memory device. Trace array 404 is a dedicated
+capture resource and is not used for emulating an integrated
+circuit design. If trace array 404 Were not available, emulation
+resources, such as emulation processors 450, Would have to
+be used to temporarily store the trace data pending calculation
+
+emulation processor 450 can be selected from any of the 32
+
+bits output from data stack 452. Each emulation processor
+
+450 executes a logical function (e.g., AND, OR, XOR, NOT,
+NOR, NAND, etc.) or a memory access function based on the
+
+of the trigger condition. The trigger condition determines
+values of the 4 input bits. Each emulation processor 450 then
+outputs a 1 -bit result corresponding to the result of the logical 20 Whether the trace data Will be stored in memory 406 or
+Whether the trace data Will be discarded. Although the trigger
+or memory operation. The 1 -bit outputs of the eight emulation
+condition is required to determine Whether to capture the
+processors 450 in a processor cluster 416 are then Written to
+that processor cluster’s data stack 452 via communication
+trace data, the evaluation of that condition may come after the
+data to be stored in memory 406 is available to trace array 404.
+link 471. Additionally, the l-bit outputs of emulation proces
+sors from one or more other processor clusters (not shoWn) 25 This delay in the calculation of the trigger is due to the fact
+are Written to data stack 452 via 8-bit communication link
+that the trigger may use signals that come from far aWay,
+472.
+including other chips or boards in the emulation engine.
+Data stack 452 is 16 bits Wide and 160 steps deep and
+Although the trace data is stored in trace array 404, Which is
+therefore can store 2560 bits of data. The ?rst eight bits of data
+a dedicated, capture resource, the trigger condition is calcu
+stack 452 are used to store l-bit outputs of the eight local 30 lated using emulation resources.
+If the trigger condition is valid, the trace data stored in trace
+emulation processors 450, and the second eight bits are used
+to store eight l-bit outputs of emulation processors from one
+array 404 is Written to memory 406. To accomplish this,
+selection signal 424 Will select the trace data input to multi
+or more other processor clusters (not shoWn). Thus, 16 bits
+are stored in data stack 452 for each step in the emulation.
+plexer 412 and the trace address signals input to multiplexer
+The internal states of the integrated circuit design can be 35 414, and appropriate trace address signals and trace control
+signals Will be generated and provided to memory via com
+captured on each emulation step (Which is equivalent to a
+
+clock cycle of the emulation engine) using the capture
+
+munication links 429 and 432, respectively. When operating
+in Full-Vision mode, the trigger condition is alWays valid and
+
+resources Within each processor cluster 416. Speci?cally,
+
+all of the trace data is stored in memory 406.
+selection logic (not shoWn) selects 32 of the 2560 bits in data
+The RAM address and RAM control lines are generated by
+stack 452 and provides those bits to multiplexers 454 and 456 40
+
+via communication link 473. Multiplexer 454 selects one of
+
+special logic (not shoWn) in processing system 402. The
+
+the 32 bits, depending on the value of selection signal 476,
+and that bit is stored in register 458. LikeWise, multiplexer
+
+RAM address and RAM control lines are shared betWeen
+capture and emulation uses since memory 406 itself is used to
+
+456 selects another one of the 32 bits, depending on the value
+store capture and emulation data. When operating in capture
+of selection signal 477, and that bit is stored in register 460. 45 mode, the address and control signals are generated by dedi
+The tWo registered bits are then provided to trace array 404
+via communication link 422.
+It is important to recogniZe that emulation engine 400 can
+
+emulation resources.
+
+capture 25% of the emulation processor 450 outputs (2 of the
+
+DRAM. At the beginning of an emulation cycle, DRAM 406
+
+cated capture resources and therefore do not use any of the
+
+According to some embodiments, memory 406 is a
+
+8 outputs) during each emulation step. Analysis has shoWn 50 can be set to burst mode. While in burst mode, the trace data
+can be Written into DRAM 406 on every step in the emulation
+that Full-Vision can be achieved by capturing approximately
+cycle. At the end of the emulation cycle, DRAM 406 can be
+taken out of burst mode and refreshed.
+Those of skill in the art Will recogniZe that emulation
+
+20% of the emulation processor 450 outputs. Therefore, emu
+
+lation engine 400 provides Full-Vision capabilities. Further
+more, emulation engine 400 provides Full-Vision capabilities
+Without using emulation resources (e.g., emulation proces
+sors 450) since emulation engine 400 includes dedicated cap
+
+55
+
+engine 400 provides numerous advantages over conventional
+emulation engines. First, using dedicated resources for cap
+turing the trace data means that tracing can be achieved at a
+
+ture resources.
+
+As shoWn in FIG. 4A, either emulation data or trace data
+
+faster rate compared to using emulation resources. The fact
+
+can be provided to memory 406. A user can read the emula
+tion data or the trace data stored in memory 406 via host
+
+that these capture resources are able to choose from the out
+
+computer 102. Emulation data is stored in memory 406 as
+
+60
+
+puts of the local processor cluster for a number of previous
+steps before as Well as outputs of other processors improves
+
+e?iciency. Also activating tracing does not affect the number
+folloWs. Emulation data generated by the emulation proces
+sors 450 in processing system 402 is provided to multiplexer
+of processors available for emulation purposes. Memory is
+412 via communication link 421. Selection signal 424 selects
+still shared, but the amount of memory can be increased so
+the emulation data input and multiplexer 412 provides the 65 that the user still has memory available even When in Full
+emulation data to memory 406 via communication link 425
+Vision mode. By using a trace array for conditional acquisi
+tion, a large amount of emulation resources are saved. Not
+Where it is stored. At the same time, processing system 402
+
+US 7,739,093 B2
+10
+having to store the trace data using emulation processors
+While Waiting for the result of the trigger condition calcula
+
+Full-Vision, but also every intermediate value thereby giving
+the user complete design visibility Without having to recreate
+
+tion means those processors can be used as emulation
+
+the values of any processor outputs.
+Those skilled in the art Will also recogniZe that the embodi
+
+resources.
+
+Second, emulation engine 400 alloWs different data to be
+
+ments disclosed herein are applicable to simulation accelera
+tors as Well as emulation engines. Since the underlying tech
+nology in both is uses processors, the embodiments disclosed
+herein are useful in both applications.
+
+captured Without having to modify the emulated design. A
+user can capture different data by using different values for
+selection signals 476 and 477. In conventional processor
+
+based emulation systems, a change in the data being captured
+Would result in the need to recompile the design because the
+
+Various inventive concepts have been described With ref
+erence to speci?c embodiments above. It Will, hoWever, be
+evident that various modi?cations and changes may be made
+thereto Without departing from the broader spirit and scope of
+the inventive concepts disclosed herein. For example, the
+reader is to understand that the speci?c ordering and combi
+nation of process actions described herein is merely illustra
+tive, and the inventive concepts can be performed using dif
+
+data that needed to be stored Would have to be redirected to
+
+the correct emulation processor and the logic function that
+Was being performed in that emulation processor Would have
+to be moved to another emulation processor.
+
+Finally, emulation engine 400 can be used to achieve Full
+Vision in very large scale emulation systems, Which it very
+dif?cult to achieve in practice. For example, a large scale
+
+ferent
+
+emulation system under development by Cadence Design
+Systems includes a total of 884,736 emulation processors,
+
+Which is the functional equivalent of approximately 256 mil
+
+20
+
+lion ASIC gates. The emulation processors in this system run
+at approximately 200 MHZ. Using embodiments similar to
+those described herein, this emulation system can capture
+
+different
+
+rather than restrictive sense, and the inventive concepts are
+not to be restricted or limited except in accordance With the
+
+system comprising:
+a plurality of processor clusters having emulation
+resources for emulating the integrated circuit design and
+generating emulation data having an emulation address
+and trace data having a trace address;
+a memory for storing the emulation data and the trace data;
+and
+
+capture circuitry dedicated for capturing the emulation
+data and the trace data during an emulation of the inte
+
+This means that the emulation system has the ability to cap 35
+ture a total of 450 Billion bits of data. As those skilled in the
+art Will appreciate, the amount of data that can be captured by
+
+this emulation system is extremely large and the ability to
+achieve Full-Vision in such a large scale emulation system is
+40
+
+Those of skill in the art Will recogniZe that numerous modi
+?cations can be made to emulation engine 400. As explained
+above, emulation engine 400 can capture 25% of the emula
+tion processor outputs. Emulation engine therefore can
+
+grated circuit design, such that the emulation resources
+are not used for capturing data, the capture circuitry
+
+comprising:
+a trace array temporarily storing the trace data;
+a ?rst multiplexor multiplexing the emulation data and
+the trace data; and
+a second multiplexor multiplexing the emulation
+address and the trace address,
+Wherein the trace data and the trace address are condition
+
+implement Full-Vision since roughly 20% of the emulation 45
+processor outputs need to be captured to achieve Full-Vision.
+HoWever, emulation engine 400 can easily be modi?ed to
+
+ally stored in the memory When a trigger condition is
+valid.
+2. The system of claim 1 Wherein the memory is random
+access memory.
+
+3. The system of claim 1 Wherein each processor cluster
+includes a plurality of processors designed to emulate the
+
+expand capture other data if needed. For example, the number
+of bits captured could be increased and/or the depth of data
+
+tions can also be made so that capture registers 458 and 460
+run at an increased speed alloWing more data to be captured
+
+or a
+
+1. A system for emulating an integrated circuit design, the
+
+The bandwidth (bits per second) of this system is equal to
+44 trillion bits/second (i.e., 211,184 bits><200 MHZ). Addi
+tionally, the depth of the memory used in this system is 2M.
+
+it less computation is required to achieve Full-Vision, Which
+could potentially increase the speed of the system. Modi?ca
+
+actions,
+
+What is claimed is:
+
+184 bits per clock at 200 MHZ. To capture this data, the 25
+emulation system uses numerous conventional RAM chips,
+each of Which operates at 400 MHZ (i.e., tWice the rate of the
+200 MHZ emulation processor clock). Each RAM chip can
+capture 64 bits per emulation processor clock cycle. Thus, to
+capture the 221,184 bits output from the processors, a total of 30
+3,456 RAM chips are used.
+
+stack 452 couldbe increased. If more output bits are captured,
+
+process
+
+folloWing claims and their legal equivalents.
+
+approximately 25% of all processor outputs, Which is 221,
+
+a signi?cant technological achievement.
+
+or additional
+
+combination or ordering of process actions. The speci?cation
+and draWings are, accordingly, to be regarded in an illustrative
+
+integrated circuit design.
+50
+
+4. The system of claim 1 Wherein the trace data is alWays
+stored in the memory in a full-vision mode.
+
+5. The system of claim 1 Wherein the capture circuitry
+further comprises a control logic, Wherein the control logic
+receives an emulation control signal from the plurality of
+
+Without increasing the amount of circuitry used for capturing 55 processor clusters.
+6. The system of claim 5 Wherein the capture circuitry
+data. Also, trace array 404 can be used to capture trace data in
+a more sophisticated manner. For example, trace array 404
+
+further comprises a trace logic, Wherein the trace logic
+
+could capture the amount of emulation processor outputs as
+needed for Full-Vision, but not during every step of the emu
+
+receives trigger signals from the plurality of processor clus
+ters and provides a trace control signal to the control logic.
+
+lation. Using triggers only certain steps Would be captured. 60 7. The system of claim 1 Wherein the plurality of processor
+clusters transfer data to one another via a communication
+This Would provide Full-Vision, but only on “interesting”
+cycles. Emulation engine 400 can also be modi?ed such that
+the emulation is stopped and then the capture resources are
+
+link.
+8. The system of claim 1 Wherein the trace array is a FIFO
+
+used to dump all data stacks 452 in emulation engine 400 into
+(First-ln-First-Out) memory.
+9. The system of claim 1 Wherein the processor clusters and
+memory 406. This Would provide the user With the outputs of 65
+the capture circuitry are implemented in a single integrated
+every single processor in the chip for the last feW cycles. This
+circuit.
+Would include not only the values needed for something like
+
+US 7,739,093 B2
+11
+
+12
+
+10. A processor-based emulation system comprising:
+
+13. The processor-based emulation system of claim 10
+
+a plurality of processor clusters, each of the processor
+clusters comprising a plurality of emulation processors
+and having emulation resources that execute logic from
+
+Wherein the trace data is alWays stored in the memory in a
+full-vision mode.
+
+capture circuitry dedicated to capture the emulation data
+and the trace data generated by the processor clusters
+during an emulation of integrated circuit design such
+
+14. The processor-based emulation system of claim 10
+Wherein the capture circuitry further comprises a control
+logic, Wherein the control logic receives an emulation control
+signal from the plurality of processor clusters.
+15. The processor-based emulation system of claim 14
+Wherein the capture circuitry further comprises a trace logic,
+
+that the emulation resources are not used for capturing
+
+Wherein the trace logic receives trigger signals from the plu
+
+data, the capture circuitry comprising:
+
+rality of processor clusters and provides a trace control signal
+to the control logic.
+16. The processor-based emulation system of claim 10
+
+an integrated circuit design and generating emulation
+data having an emulation address and trace data having
+a trace address; and
+
+a trace array temporarily storing the trace data;
+a ?rst multiplexor multiplexing the emulation data and
+the trace data; and
+a second multiplexor multiplexing the emulation
+address and the trace address,
+Wherein the trace data and the trace address are condition
+
+Wherein the plurality of processor clusters transfer data to one
+another via a communication link.
+
+17. The processor-based emulation system of claim 10
+
+Wherein the trace array is a FIFO (First-ln-First-Out)
+ally stored in a memory When a trigger condition is valid.
+11. The processor-based emulation system of claim 10, 20 memory.
+
+Wherein the memory is in electrical communication With the
+
+capture circuitry.
+12. The processor-based emulation system of claim 10
+Wherein each processor cluster includes a plurality of proces
+
+sors designed to emulate the integrated circuit design.
+
+18. The processor-based emulation system of claim 10
+Wherein the processor clusters and the capture circuitry are
+
+implemented in a single integrated circuit.
+
+

@@ -1,0 +1,149 @@
+US 7,512,728 B2
+
+165
+
+structures and functions other than the hardware model of the
+user’s design that are needed to enable the hardware model to
+interface with the RCC computing system 2101.
+
+To compare the coverification system of FIG. 68 to the
+conventional emulator-based coverification system, FIG. 66
+shows the emulator 2048 coupled to the target system 2040,
+some I/O devices (e.g., frame buffer or data stream record/
+play system 2051), and a workstation 2052. This emulator
+configuration provides numerous problems and set-up issues
+for the designer. The emulator needs a logic analyzer or a
+sample-and-hold device to measure internal states of the user
+design modeled in the emulator. Because the logic analyzer
+and the sample-and-hold device needs signals, complex sig-
+nal-to-data conversion circuitry is required. Additionally,
+complex signal-to-signal timing control circuitry is also
+required. The numerous wires needed for every signal that
+will be used to measure the internal states of the emulator
+further burden the user during set-up. During the debug ses-
+sion, the user must re-compile the emulator each time he
+wants to examine a different set of internal logic circuitry so
+that the appropriate signals from that logic circuitry are pro-
+vided as outputs for measurement and recording by the logic
+analyzer or the sample-and-hold device. The long re-compi-
+lation time is too costly.
+
+Tn the coverification system of the present invention in
+which no external I/O devices are coupled, the target system
+and other I/O devices are modeled in software so that an
+actual physical target system and I/O devices are not physi-
+cally necessary. Because the RCC computing system 2101
+processes data, no complex signal-to-data conversion cir-
+cuitry or signal-to-signal timing control circuitry are needed.
+The number of wires are also not tied to the number of signals
+and hence, set-up is relatively simple. Furthermore, debug-
+ging a different portion of the logic circuitry in the hardware
+model of the user design does not require re-compilation
+because the coverification system processes data and not sig-
+nals. Because the RCC computing system controls the RCC
+hardware array with the software-controlled clock (i-e., soft-
+ware clock and clock edge detection circuitry), starting and
+stopping the hardware model is facilitated. Reading data from
+the hardware model is also easy because the model of the
+entire user design is in software and the software clock
+enables synchronization. Thus, the user can debug by soft-
+ware simulation alone, accelerate part or all of the design in
+hardware, step through various desired test points cycle-by-
+cycle, inspect internal states of the software and hardware
+model (i.c., register and combinational logic states). For
+example, the user can simulate the design with some test
+bench data, then download internal state information to the
+hardware model, accelerate the design with various test bench
+data with hardware model, inspect the resulting internal state
+values of the hardware model by register/combinational logic
+regeneration and loading values from the hardware model to
+the software model, and the user can finally simulate other
+parts of the user design in software using the results of the
+hardware model-accelerated process.
+
+As described above, a workstation, however, is still needed
+for debug session control purposes. In a network configura-
+tion, a workstation may be remotely coupled to the coverifi-
+cation system to access debug data remotely. In a non-net-
+work configuration, a workstation may be locally coupled to
+the coverification system or in some other embodiments, the
+workstation may incorporate the coverification system inter-
+nally so that debug data can be accessed locally.
+
+25
+
+166
+
+Coverification System with External I/O
+
+In FIG. 68, the various I/O devices and target applications
+were modeled in the RCC computing system 2101. However,
+when too many I/O devices and target applications are run-
+ning in the RCC computing system 2101, the overall speed
+slows down. With only a single CPU in the RCC computing
+system 2101, more time is necessary to process the various
+data from all the device models and target applications. To
+increase the data throughput, actual I/O devices and target
+applications (instead of software models of these I/O devices
+and target applications) can be physically coupled to the
+coverification system.
+
+One embodiment of the present invention is a coverifica-
+tion system that uses actual and physical external I/O devices
+and target applications. Thus, a coverification system can
+incorporate the RCC system along with other functionality to
+debug the software portion and hardware portion of a user’s
+design while using the actual target system and/or I/O
+devices. For testing, the coverification system can use both
+test bench data from software and stimuli from the external
+interface (e.g., target system and external I/O devices). Test
+bench data can be used to not only provide test data to pin-outs
+of the user design, but also test data to internal nodes in the
+user design. Actual I/O signals from external I/O devices (or
+target system) can only be directed to pin-outs of the user
+design. Thus, one main distinction between test data from an
+external interface (e.g., target system or external I/O device)
+and test bench processes in software is that test bench data can
+be used to test the user design with stimulus applied to pin-
+outs and internal nodes, whereas actual data from the targe
+system or external I/O device can only be applied to the user
+design via its pin-outs (or nodes in the user design that rep-
+resent pin-outs). In the following discussion, the structure of
+the coverification system and its configuration with respect to
+atarget system and the external I/O devices will be presented.
+
+As acomparison to the system configuration of FIG. 66, the
+coverification system in accordance with one embodiment o
+the present invention replaces the structure and functionality
+of the items in the dotted line 2070. In other words, while FIG.
+66 shows the emulator and the workstation within the con-
+fines of the dotted line 2070, one embodiment of the presen
+invention includes the coverification system 2140 (and its
+associated workstation) as shown in FIG. 69 as coverification
+system 2140 within the dotted line 2070.
+
+Referring to FIG. 69, the coverification system configura-
+tion in accordance with one embodiment of the present inven-
+tion includes a target system 2120, a coverification system
+2140, some optional I/O devices, and a control/data bus 2131
+and 2132 for coupling them together. The target system 2120
+includes a central computing system 2121, which includes a
+CPU and memory, and operates under some operating system
+such as Microsoft Windows or Sun MicroSystem’s Solaris to
+run a number of applications 2122 and test cases 2123. The
+device driver 2124 for the hardware model of the user’s
+design is included in the central computing system 2121 to
+enable communication between the operating system (and
+any applications) and the user’s design. To communicate with
+the coverification system as well as other devices which are
+part of this computing environment, the central computing
+system 2121 is coupled to the PCI bus 2129. Other peripherals
+in the target system 2120 include an Ethernet PCI add-on card
+2125 used to couple the target system to a network, a SCSI
+PCI add-on card 2126 coupled to SCSI drive 2128 via bus
+2130, and a PCI bus bridge 2127.
+
+The coverification system 2140 includes a RCC computing
+system 2141, a RCC hardware array 2190, an external inter-
+face 2139 in the form of an external I/O expander, and a PCI
+

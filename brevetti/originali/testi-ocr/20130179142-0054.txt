@@ -1,0 +1,139 @@
+US 2013/0179142 Al
+
+and singular simulation is executed using an s-DCP obtained
+prior to the regression test from a simulation of design objects
+at one abstraction level, the regression test can be performed
+very quickly with the maximum performance of a distributed
+parallel simulation because the accuracy of the s-DCP is very
+high so that the number of cancellations of the run-with-
+actual input/output mode and the total simulation time for the
+run-with-actual input/output mode is minimized.
+
+[0219] Also, ina case where design is only locally changed
+due to debugging or specification change, if an s-DCP col-
+lected before the change in the design is used in a distributed
+parallel simulation, a combination of distributed parallel
+simulation and singular simulation (described below), or an
+incremental distributed-processing-based parallel simulation
+(also described below), simulation performance is maxi-
+mized so that the simulation can be executed very quickly.
+[0220] Situations may exist where is not desirable that a
+distributed-processing-based parallel simulation is run in the
+run-with-actual input/output mode starting from at least one
+application point t_lockstep of the run-with-actual input/out-
+put mode during the execution of the simulation instead of
+running the distributed parallel simulation in the run-with-
+actual input/output mode, starting from the application point
+t_lockstep of the run-with-actual input/output mode. An
+example can be when many simulator licenses cannot be
+allocated for a simulation task for a long time because there
+are not enough licenses available for the simulator or when an
+expected increase in the performance of a distributed parallel
+simulation in the run-with-actual input/output mode is not
+satisfactory, In an embodiment, a singular simulation for
+DUV can be performed using a single simulator. Here, simu-
+lation for TB may be performed using the single simulator or
+when it is necessary to execute the simulation for TB using a
+simulator, e.g., an HVL simulator, the two simulators may
+interwork with each other. This is described in detail below.
+[0221] A distributed-processing-based parallel simulation
+may be executed for a specific simulation period, e.g., from
+simulation time 0 to the first point of mismatch between
+expected output and actual output, to minimize synchroniza-
+tion overhead and communication overhead, so that distrib-
+uted parallel simulation can be quickly executed. At the end of
+the distributed-processing-based parallel simulation, a t-DCP
+of DUV is generated. This can include the sum of all t-DCPs
+of local design objects in a DUV that are run in respective
+local simulations. Starting from the application point of the
+run-with-actual input/output mode, a singular simulator may
+be executed for the DUV using the t-DCP of the DUV. That is,
+instead of the distributed parallel simulation, the singular
+simulation is executed starting from the application point of
+the run-with-actual input/output mode.
+
+[0222] Such method is referred to as a “combination of
+DPE/singular execution” in which both s-DCP and t-DCP are
+used. A separate simulation compilation may be necessary for
+the singular execution. In other embodiments, the distributed-
+processing-based parallel simulation may be executed in a
+different manner than the above-described method, starting
+from the application point of the run-with-actual input/output
+mode.
+
+[0223] Forinstance, when there four design objects BO, B1,
+B2, and B3 in a DUY, the design objects BO, B1, B2, and B3
+may be respectively allocated to, and executed, by four simu-
+lators each executing at a computer in an initial distributed-
+processing-based parallel simulation up to an application
+point of a run-with-actual input/output mode. Thereafter, the
+
+Jul. 11, 2013
+
+design object BO, e.g., TB design object, may be solely allo-
+cated to the first simulator and the design objects B1, B2, and
+B3 may be allocated to the second simulator so that only two
+simulators are used in distributed parallel simulation in the
+run-with-actual input/output mode and the remaining two
+simulators are available for other simulation tasks. At this
+time, anew simulation compilation is necessary for a specific
+local simulation. For example, while a local simulation of the
+design object BO can be executed continuously without a new
+compilation, a local simulation of the design objects B1
+through B3 requires a new compilation. Some or all of the
+foregoing approaches can be included in DPE method
+according to embodiments of the inventive concept.
+
+[0224] However, in otherwise cases, it is practically prob-
+lematic to execute a simulation at one abstraction level for an
+extended amount of time to obtain an s-DCP when the s-DCP
+is not a simulation model but rather includes dynamic infor-
+mation. It is more efficient to use as the s-DCP a model at a
+high abstraction level existing in a progressive refinement
+process or an entire model of DUV and TB optimized for fast
+simulation, or to obtain the s-DCP using dynamic information
+obtained in a simulation using the model at the high abstrac-
+tion level, for example, corresponding to the usage method 3
+or the usage method 4.
+
+[0225] For instance, a simulation at a GL, an RTL model or
+a mixed RTL/GL model may be directly used as an s-DCP in
+a local simulation. Alternatively or in addition, a GL model
+optimized for fast simulation may be directly used as the
+s-DCP. Alternatively or in addition, dynamic information
+obtained during an RTL simulation may be used as the s-DCP.
+Alternatively or in addition, dynamic information obtained
+during a mixed RTL/GL simulation may be used as the
+s-DCP. The dynamic information obtained during the mixed
+RTL/GL simulation can include the combined input/output
+information of all design objects at the GL in respective
+models at a mixed level of RTL/GL. For instance, in embodi-
+ments where the GL model is constructed as DUV(GL)+(B
+(1)_g], B(2)_gl, BG) gl, B(4)_gl) and the RTL model is
+constructed as DUV(RTL)=(B(1)_rtl, B(2)_rtl, B@)_rtl,
+B(4)_rtl), four mixed RTL/GL models can be constructed as
+DUV(MIXED)_4=(B(1)_rtl, B(2)_rtl, B(3)_rtl, B(4)_g)),
+DUV(MIXED)_3=(B(1)_rtl, B(2)_rtl, B(3)_g1, B(4)_rtl,
+DUV(MIXED)_2=(B(1)_rtl, B(2)_gl, B@3)_rtl, B(4)_rtl,
+and DUV(MIXED)_1=(B(1)_gl, B(2)_rtl, B@)_rtl, B)_
+rtl). The input/output information of B(1)_gl can be obtained
+in a simulation using the model DUV(MIXED)_1. The input/
+output information of B(2)_gl can be obtained in a simulation
+using the model DUV(MIXED)_2. The input/output infor-
+mation of B(3)_gl can be obtained in a simulation using the
+model DUV(MIXED)_3. The input/output information of
+B(4)_g1 can be obtained in a simulation using the model
+DUV(MIXED)_4. A combination of these four items of
+input/output information can be used as the s-DCP. For an
+RTL simulation, an ESL model, a mixed ESL/RTL model, an
+RTL model optimized for fast simulation, dynamic informa-
+tion obtained during an ESL simulation, or dynamic informa-
+tion obtained during a mixed ESL/RTL simulation may be
+used as an s-DCP. The dynamic information obtained during
+the mixed ESL/RTL simulation can include the combined
+input/output information of all design objects at the RTL in
+respective models at a mixed level of ESL/RTL. For instance,
+in embodiments where the RTL model is constructed as DUV
+(RTL)=(BQ)_rtl, B(2)_rtl, B(3)_rtl, B(4)_rtl) and the ESL
+model is constructed as DUV(ESL)=(B()_esl, B(2)_esl,
+

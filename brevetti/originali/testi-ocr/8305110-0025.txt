@@ -1,0 +1,30 @@
+U.S. Patent Nov. 6, 2012 Sheet 19 of 22 US 8,305,110 B2
+
+Instruction 1
+Instruction 2
+(Instruction 3
+
+Instruction N
+
+Microprocessor
+3000
+
+3020
+
+Execution
+Unit
+3025
+
+Figure 30
+
+Memory 3010
+
+Processor
+3205
+
+Memory
+3210
+
+a sist ads aes abate
+
+" FB igure 32

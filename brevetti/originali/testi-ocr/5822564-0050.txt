@@ -1,0 +1,200 @@
+5,822,564
+
+3
+
+FIG. 3 shows more details of the circuitry of first func-
+tional blocks in FIG. 1;
+
+FIG. 4 shows an expanded diagram of the logic in the
+logic unit block of FIG. 1;
+
+FIG. 5 shows more detail relating to the input wand
+circuitry of FIG. 4;
+
+FIG. 6 shows more detail in the emulation memory block
+of FIG. 1;
+
+FIG. 7 shows a board level configuration of 12 logic unit
+chips of the present invention;
+
+FIG. 8A shows an example of a circuit to be emulated;
+
+FIG. 8B shows the timing diagram for the circuit of FIG.
+8A;
+
+FIG. 9 is an illustration of a computer system suitable for
+use with the emulation system compiler of the present
+invention;
+
+FIG. 10 is an illustration of basic subsystems in the
+computer system of FIG. 9;
+
+FIG. 11 shows a technology mapping of the circuit of FIG.
+8A;
+
+FIG. 12 shows assignments of logic functions to logic
+processors;
+
+FIG. 13 shows assignments of logic processors to
+timeslices and bus wires;
+
+FIG. 14 shows the assignment of inputs to bus wires;
+
+FIG. 15 is an input/output mapping for processors in
+timeslice 1;
+
+FIG. 16 is an input/output mapping for processors in
+timeslice 2;
+
+FIG. 17 shows the MUX settings for the 1K:1 selectors in
+timeslice 1;
+
+FIG. 18 shows the MUX settings for the 1K:1 selectors in
+timeslice 2;
+
+FIG. 19 shows the se
+timeslice 0;
+
+FIG. 20 shows the se
+timeslice 1;
+
+FIG. 21 shows the se
+timeslice 2;
+
+FIG, 22 is a block diagram of an emulator and simulator
+communicating checkpointed data in accordance with a
+preferred embodiment of the present invention;
+
+FIG. 23 is a block diagram of an order in which check-
+pointed data is input to and output from the registers of the
+emulator of FIG. 22 in accordance with a first embodiment
+of the present invention;
+
+FIG. 24 is a block diagram of the registers of the emulator
+in accordance with the first embodiment;
+
+FIG. 25 is a block diagram of an order in which check-
+pointed data is input to and output from the registers of the
+emulator of FIG. 22 in accordance with a second embodi-
+ment of the present invention;
+
+FIG. 26 is a block diagram of the registers of the emulator
+in accordance with the second embodiment;
+
+FIG. 27 is a block diagram of an emulation memory of the
+emulator;
+
+FIGS. 28-45 are diagrams showing various details of the
+emulation memory of FIG. 27;
+
+FIG. 46 is a block diagram of a 4Kx32 emulation memory
+having “checkpoint” memory locations;
+
+FIG. 47 is a diagram showing various details of the
+emulation memory of FIG. 47;
+
+tings for the 48:1 multiplexers in
+
+tings for the 48:1 multiplexers in
+
+tings for the 48:1 multiplexers in
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+55
+
+60
+
+65
+
+4
+
+FIGS. 48 and 49 are, respectively, timing diagrams show-
+ing a scan-in operation and a scanout operation of the
+emulation memory;
+
+FIG. 50 is an example of how a retained bus in a design
+to be emulated is implemented in the emulator of the present
+invention;
+
+FIG. 51 is an example of how a latch in a design to be
+emulated is implemented in the emulator of the present
+invention;
+
+FIG. 52 is an example of a format expected by a simulator
+interfacing with an emulator according to the present inven-
+tion;
+
+FIG. 53 shows an example of data using the format of
+FIG. 33(a);
+
+FIG. 54 shows an example of an apparatus for converting
+between an output format of an emulator and an input
+method of a simulator and vice versa;
+
+FIGS. 55(@) and 55(b) are flow charts showing an
+example of a method for converting between an output
+format of an emulator and an input method of a simulator
+and vice versa;
+
+FIGS. 56(a) and 56(b) show respective examples of
+converting between an output format of an emulator and an
+input method of a simulator and vice versa; and
+
+FIGS. 57 is a flow chart showing a method performed by
+a compiler used in a preferred embodiment of the invention.
+
+DETAILED DESCRIPTION OF THE
+PREFERRED EMBODIMENTS
+
+Reference will now be made in detail to the preferred
+embodiments of the invention, examples of which are illus-
+trated in the accompanying drawings. Wherever possible,
+the same reference numbers will be used throughout the
+drawings to refer to the same or like parts.
+
+FIG. 1 is a system level block diagram of a single “chip”
+in a preferred embodiment of the emulator of the present
+invention. The preferred embodiment discussed herein is
+intended to be produced as a commercial product known
+during development as the Hydra Logic Emulation System
+and referred to here as the “logic emulation system,” devel-
+oped by Arkos Design, Inc. The design shown at the system
+level as chip 100 in FIG. 1 is fabricated on a single
+integrated circuit (IC) package referred to as the Hydra Chip.
+Additional FIGS. 2-7 show board-level and block-level
+details of the logic emulator system. Although a specific
+embodiment of an emulator is discussed for illustrative
+purposes, the scope of the invention is not limited to this
+specific embodiment.
+
+In FIG. 1, chip 100 includes various subcircuits for
+performing specific functions. The subcircuits are shown as
+blocks in FIG. 1, such as control data 102. In discussing the
+emulation system the architecture of the logic emulation
+system is presented in the section immediately below. Next,
+a detailed discussion of selected subcircuits in the logic
+emulation system is presented with a focus on subcircuits
+106-112 which concern the selector and shift register rout-
+ing of data to the Hydra logic units (“HLUs”) that give the
+logic emulation system a special advantage in its ability to
+universally and uniformly route variable data among the
+HLUs. ID a subsequent text section an example of compiling
+a circuit for execution in the emulation system is provided.
+I. Logic Emulation system Architecture
+
+In FIG. 1, control data 102 is used to store the microcode
+control words that direct the operation of the Hydra Chip
+(“chip”) . Id the preferred embodiment, control data 102

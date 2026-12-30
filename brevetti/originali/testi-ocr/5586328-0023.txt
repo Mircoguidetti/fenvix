@@ -1,0 +1,175 @@
+5,586,328
+
+17
+
+step 252 whether “this change” affects the layout of “this
+module.” If the layout is affected, the compiler decompilcs
+“this module” to the undeclared state 92 at step 254.
+Otherwise, the compiler determines at step 256 whether
+“this change” affects “this module’s” procedure frames. If
+the procedure frames are affected, the compiler decompiles
+“this module” to the declared state 96 at step 258. Finally, if
+neither the layout or procedure frames of “this module” are
+affected, the compiler determines at step 260 whether the
+code of the procedures in “this module” are affected by “‘this
+change.” If the procedure code is affected, “this module” is
+decompiled at step 262 to the regenerate state 98. If none of
+the layout, procedure frames, or procedure code is affected
+by “this change,” then “this module” is not decompiled.
+
+Referring now to FIGS. 11-13, the methods 200, 230 and
+250 minimize the recompilation of a program after an edit by
+decompiling various modules of the program only to the
+extent they are affected by the edit. For example, edits which
+do not alter the layout or procedure frames of the edited
+module, also do not affect dependencies of other modules. In
+such a case, during the first iteration of the can change
+method 230 (FIG. 12) invoked at step 208 (FIG. 11), the
+compiler determines that the layout and procedure frames of
+the edited module are not affected by the edit in steps 232,
+234 (FIG. 12). The compiler then proceeds directly to invoke
+the decompile method 250 (FIG. 13) for the edited module
+at the step 242 in FIG. 12 (without recursively invoking the
+can change method for other loaded modules as at the step
+238 in FIG. 12). In the decompile method 250 (FIG. 13), the
+compiler performs the steps 252, 256, 260, 262 and deter-
+mines that the edited module need be decompiled to only the
+regenerate state 98. As continuation is possible after this
+edit, the can change method 230 returns an affirmative result
+at step 244 (FIG, 12). The compiler then accepts the edit at
+the step 222 (FIG. 11) of the method 200.
+
+As a further example, an edit which affects the layout or
+procedure frames of the edited module also may require
+changes to the compiled state of other modules which have
+dependencies on the edited module. Such an edit, as well as
+the changes to the compiled states of the other modules, may
+prevent continuation of the current execution state. Accord-
+ingly, in a first iteration of the can change method 230 which
+is invoked at step 208 (FIG. 11) of the method 200, the
+compiler at the steps 232-235 (FIG. 12) will determine
+whether the effect of the edit on the edited module would
+prevent continuation. If continuation is prevented, the com-
+piler returns a negative result for the can change method at
+step 236 (FIG. 12), and then allows the user to choose
+whether to proceed or cancel the edit (steps 212-220 in FIG.
+11).
+
+If continuation is not prevented, the compiler proceeds to
+recursively invoke the can change method for each of the
+loaded modules at the step 238 (FIG. 12). In these further
+iterations of the can change method, the compiler deter-
+mines whether the effect of the edit on other modules
+prevents continuation (by repeating steps 232-235 for these
+modules). Again, if continuation is prevented, the compiler
+Teturms a negative result for the can change method (steps
+240, 236 in FIG. 12), and allows the user to choose whether
+to proceed or cancel the edit (steps 212-220 in FIG. 11).
+However, if continuation is still possible, those modules
+whose layout, procedure frames, or code are affected by the
+edit (such as due to a dependency on the edited module) are
+decompiled accordingly by the decompile method 250 (FIG.
+13) invoked at step 242 in the respective iterations of the can
+change method for such modules. The edited module and
+each dependent module affected by the edit are thus decom-
+
+5
+
+a
+
+0
+
+35
+
+45
+
+50
+
+55
+
+60
+
+18
+
+piled to one of the undeclared, declared, or regenerate states
+depending upon the effect of the edit on that module. Since
+the modules are decompiled only to the extent that they are
+affected by the edit, recompilation after the edit is mini-
+mized.
+
+Referring again to FIG. 4, in the preferred embodiment of
+the invention, various modules of a program can be saved to
+non-volatile secondary storage 40 of the computer system 20
+(FIG. 1) in any of the undeclared state 92, the semi-declared
+state 94, the declared state 96, the regenerate state. 98, and
+the compiled state 100. (After performing the various com-
+pilation and decompilation methods illustrated in FIGS.
+5-13, the modules of a program may be in various different
+compilation states.) Each module is saved with any of the
+various tables (e.g. the op-code table 84, the symbol table
+80, the import table 82, and the ex-code table 86 in FIG. 3)
+which have been generated for the module in its transition to
+its current state. For example, a module in the undeclared
+state has only an op-code table. Accordingly, only the
+op-code table for modules in the undeclared state is saved.
+Modules in the semi-declared and declared states 94, 96,
+however, are saved with their op-code table, symbol table,
+and import table. The ex-code tables of modules in the
+regenerate and greater states are additionally saved. When
+modules are saved in any of the states 94, 96, 98, or 100, less
+of the compiling process illustrated in FIGS. 4-10 is
+repeated when the modules are again loaded and executed.
+Accordingly, by saving modules in any of the various states
+92, 94, 96, 98, or 100, compiling is further minimized.
+
+In view of the many possible embodiments to which the
+principles of our invention may be put, it should be recog-
+nized that the detailed embodiments are illustrative only and
+should not be taken as limiting the scope of our invention.
+Rather, we claim as our invention all such embodiments as
+may come within the scope and spirit of the following claims
+and equivalents thereto.
+
+We claim:
+
+1. A method for incrementally compiling a computer
+program organized as a plurality of modules, comprising the
+steps of:
+
+compiling the program a first time;
+
+compiling the program a second time after an edit is
+
+preformed to one of the module’s source code, the edit
+affecting a dependency of a dependent module on the
+edited module;
+
+wherein the step of compiling the first time comprises
+
+compiling each of the modules through a sequence of
+compilation states, the sequence including at least an
+uncompiled state, a plurality of intermediate compila-
+tion states, and a complied state, the compilation states
+being associated with the modules; and
+
+wherein the step of compiling the second time comprises
+
+the steps of:
+
+decompiling the dependent module to one of the inter-
+mediate compilation states according to the type of
+the dependency affected by the edit; and
+
+compiling the dependent module to the coupled state
+from the intermediate compilation state.
+
+2. The method of claim 1 wherein the step of compiling
+the first time comprises the step of:
+
+for the dependency of the first dependent module on the
+
+edited module, recording data in an entry of an import
+table indicative of the type of the dependency out of a
+plurality of dependency types, including dependency
+types relating to at least one of the dependent module’s
+layout, frame, and code; and

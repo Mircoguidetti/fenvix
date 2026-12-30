@@ -1,0 +1,163 @@
+5,586,328
+
+15
+
+the compiler at step 208 invokes a method (the “can change
+method’) 230 (FIG. 12) described below which returns a
+positive result if continuation is possible after the edit and a
+negative result if not. As described more fully below, those
+modules including the edited module which can be changed
+without preventing continuation also are decompiled as part
+of the can change method 230. Depending on the result of
+invoking the can change method 230 at step 208, the
+compiler determines at step 210 whether to proceed with the
+edit. If the result of the method 230 is affirmative, the
+compiler will have already decompiled the edited module as
+required by the edit. The compiler then accepts the edit at
+step 223, such as by making changes to the op-code of the
+edited procedure corresponding to the edit. After accepting
+the edit, the program continues execution at step 224.
+
+A negative result of the can change method 230, however,
+indicates that the current execution state of the program
+cannot continue after the edit. Accordingly, if the result of
+the can change method 230 is negative, the compiler will
+notify the user that the edit would prevent continuation (step
+212) and queries the user whether to proceed anyway (step
+214). As indicated by steps 216, 218, if the user chooses to
+proceed, the compiler discards the current execution state of
+the program such as by resetting the virtual machine engine.
+The compiler then repeats the method 200 again for the edit.
+(After the current execution state is discarded, continuation
+is generally possible regardless of the edit performed.) If the
+user chooses not to proceed with the edit, the compiler
+cancels the edit at step 220 and continues execution of the
+program from the current execution state at step 224.
+
+With reference to FIG. 12, the can change method 230 is
+first invoked at step 208 within the method 200 to determine
+whether the edit to the edited module prevents continuation.
+During this initial iteration of the method 230, the edited
+module is referred to as “this module” and the edit is referred
+to as “this change.” The can change method 230 also may be
+invoked from within the method 230 itself to determine
+whether a change to a first module affects any other module
+so as to prevent continuation. During these iterations of the
+method 230, the other module is referred to as “this module”
+and the change to the first module is referred to as “this
+change.” Because further iterations of the method 230 can be
+invoked by a previous iteration, the can change method 230
+is considered to be a recursive method.
+
+Tn the preferred embodiment of the invention, there are
+two conditions which prevent continuation of the current
+execution state. A first is where a change affects the layout
+of a module, and there are existing instances of the module
+in the currently executing program. A second condition is
+where a change affects the frame of any procedure of a
+module, and there are existing activations of that procedure
+in the currently executing program. In the method 230, the
+compiler performs checks at steps 232-235 to determine
+whether either of these conditions obtain for the module and
+change being considered in the current iteration of the
+method 230 (i.e. “this module” and “this change”). If cither
+of the conditions are met, the change prevents continuation.
+The compiler therefore returns a negative result at step 236
+for that iteration of the can change method 230.
+
+In situations where “this change” affects “this module’s”
+layout or procedure frames, the effect of the change may
+propagate to other modules. Accordingly, where “this mod-
+ule’s” layout or procedure frames are affected (but no
+instances or procedure activations of “this module” exist
+which prevent continuation), the method 230 is invoked
+recursively at step 238 for each loaded module to determine
+whether the effect of “this change” on “this module’s” layout
+
+a
+
+0
+
+30
+
+40
+
+45
+
+50
+
+55
+
+16
+
+or frame prevents continuation. In these further iterations of
+the method 230, the effect of the current iteration’s “this
+change” on the layout or frame of the current iteration’s “this
+module” is considered to be “this change.” The other loaded
+modules in turn are considered “this module” in each of the
+further iterations. For example, in a first iteration of the
+method 230, the edit and the edited module are “this change”
+and “this module,” respectively. In further iterations of the
+method 230 invoked at step 238 of the first iteration, the edit
+is still “this change.” However, each of the loaded modules
+are in turn “this module” in those further iterations. Still
+further iterations of the method 230 may be invoked if the
+edit affects the layout or frames of any of these loaded
+modules. In such still further iterations, the effect of the edit
+on that loaded module is “this change” and each of the other
+modules are in turn “this module.” Such successive itera-
+tions of the method 230 continue until the checks of steps
+232-235 are made on all loaded modules for the edit and the
+effect of the edit on each module’s layout and frames.
+
+In situations where “this change” does not affect the
+layout or procedure frames of “this module,” “this change”
+also does not affect other modules which may be dependent
+on “this module.” “This change” can then be made without
+preventing continuation. Accordingly, the compiler proceeds
+in such situations directly from the step 234 to a step 242
+where “this module” is decompited according to a decom-
+pile method 50 illustrated in FIG. 13. °
+
+At step 240, after further iterations of the can change
+method 230 have been invoked at step 238, the compiler
+determines whether the result of any of the further iterations
+is negative. If any negative results are returned, the compiler
+returns a negative result for the current iteration at step 236.
+If all iterations invoked at step 240, however, have a positive
+result, then “this module” in the current iteration of the can
+change method 230 can be decompiled without preventing
+continuation. Accordingly, the compiler proceeds to step 242
+where the module is decompiled according to the decompile
+method 250 illustrated in FIG. 13. Finally, at step 244, the
+compiler returns an affirmative result for the current iteration
+of the can change method 230. The negative or affirmative
+results are returned at steps 236 and 244, respectively, to the
+method which invoked the current iteration of the can
+change method (i.e. either the step 208 of the method 200 in
+FIG. 11 for the first iteration or the step 238 of the method
+230 for further iterations).
+
+With reference to FIG. 13, the decompile method 250 is
+invoked at step 242 of the can change method 230 (FIG. 12)
+for the module and change considered as “this module” and
+“this change” in the current iteration of the can change
+method. As described above, in the first iteration of the can
+change method “this change” and “this module” are the edit
+and the edited module, respectively. In subsequent iterations
+of the can change method, “this change” is the effect of the
+edit on a first module’s layout or frame and “this module” is
+another of the loaded modules.
+
+Depending on the effect of “this change” on “this mod-
+ule,” the decompile method may decompile “this module” to
+one of the undeclared, declared, or regenerate states 92, 96,
+98 (FIG. 4). As described above, changes which affect the
+layout of a module cause decompilation to the undeclared
+state 92. On the other hand, changes affecting a module’s
+procedure frames or the procedures code cause decompila-
+tion to the declared state 96 or the regenerate state 98,
+respectively. Further, changes causing decompilation to the
+undeclared state 92 are highest in precedence, while changes
+causing decompilation to the regenerate state 98 are of least
+precedence. Accordingly, the compiler first determines at

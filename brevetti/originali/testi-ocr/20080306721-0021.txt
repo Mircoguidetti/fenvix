@@ -1,0 +1,140 @@
+US 2008/0306721 Al
+
+DYNAMIC-VERIFICATION-BASED
+VERIFICATION APPARATUS ACHIEVING
+HIGH VERIFICATION PERFORMANCE AND
+VERIFICATION EFFICIENCY AND THE
+VERIFICATION METHODOLOGY USING
+THE SAME
+
+FIELD OF THE INVENTION AND
+DESCRIPTION OF THE RELATED ART
+
+[0001] 1. Field of the Invention
+
+[0002] The present invention relates to a technique for veri-
+fying a digital circuit or a digital system, and more particu-
+larly, to a verification apparatus which is capable of verifying
+a digital circuit or a digital system using a verification appa-
+ratus for system integration circuit design, and a method
+using the same. Even more particularly, the present invention
+relates to the verification apparatus which can increase the
+verification performance and reduce the verification time, and
+a method using the same.
+
+[0003] 2. Description of the Related Art
+
+[0004] The present invention relates to a technique for veri-
+fying a digital system having at least several million gates,
+and more specifically to a verification apparatus which
+increases the verification performance and efficiency when a
+digital system having at least several million gates is verified
+by simulation, and a method using the same.
+
+[0005] With the rapid development of integrated circuit
+design technology and semiconductor fabrication, the archi-
+tecture of digital circuit designs has become very complex
+and the design complexity has grown to several million to
+several tens of millions of gates. The design having over
+hundred million gates is expected in the near future. However,
+as the competition in the market is getting more intense, the
+competitive products should be developed rapidly and the
+design verification takes up to 70% of total design time in
+recent chip design. Therefore, the need for efficient design
+verification method is growing to rapidly verify the designed
+circuits in automatic way. If the digital system is designed in
+a chip, the objects to be designed are two. One is DUV
+(Design Under Verification), and the other is test bench (ab-
+breviated as TB thereafter). DUV is the design object that
+should be made eventually into chip(s) though the semicon-
+ductor fabrication process, and TB is the model of the envi-
+ronment where the corresponding chip(s) is mounted and
+operated. TB is used for the simulation of DUV. When DUV
+is verified by simulation, TB usually drives inputs to DUV
+and receives outputs from it. So far, to verify the digital
+circuits to be designed, Hardware Description Language (ab-
+breviated as HDL thereafter), System Description Language
+(abbreviated as SDL thereafter), or Hardware Verification
+Language (abbreviated as HVL thereafter) is used. In the
+early design phase, HDL simulators (for example, Verilog
+simulator, VHDL simulator, SystemVerilog simulator, etc),
+or SDL simulators (for example, SystemC simulator,
+HW/SW co-simulator, etc) are used, and in some cases even
+HVL simulators (for example, Vera simulator, e simulator,
+etc) are also used together with the simulators mentioned
+above. As all of them are software-based approaches and the
+simulator must execute the software code consisting of
+instruction sequence, which models the circuit to be verified
+and the test bench, sequentially on a computer, the degrada-
+tion of simulation performance is inversely proportional to
+the size ofdesign. For example, many 10 million-gate designs
+are running in either a HDL simulator or a SDL simulator on
+
+Dec. 11, 2008
+
+the computer having the fastest processor at the speed of
+10-100 cycles/sec range at RTL, and 1-10 cycles/sec range at
+gate level at most. However, as the total simulation cycles is
+needed in the range ofa couple of million to a couple of billion
+to verify the design, the total simulation takes prohibitively
+long. There are some technologies that can reduce this long
+verification time. The first is to use a hardware-assisted veri-
+fication system (such as simulation accelerator, hardware
+emulator, FPGA prototyping system, etc), and the second is to
+use a simulation farm which consist of multiple HDL simu-
+lators on one or more computers (for example, 100 units of
+workstations) in a high speed network. However, hardware-
+assisted verification systems cannot be used in the early
+design phase, their synthesis or compilation process takes
+much longer than that of HDL simulators, their use is much
+harder than HDL simulators, their purchasing and mainte-
+nance/repairing costs are large, and most of all, HDL simu-
+lators are much more favorable than hardware-assisted veri-
+fication systems to either designers or verification engineers.
+Also, all hardware-assisted verification systems are used rela-
+tively in the restricted cases and to the limited number of
+customers because the original design codes, which are simu-
+lated by any of HDL simulators without any problems, cannot
+be executed in the systems. Increasing the performance of
+simulation by the use of simulation farms is possible only if
+there are at least two design codes or test benches. More over,
+even if there are more than one test benches, total simulation
+time is determined by the test bench responsible for the long-
+est simulation time (for example, if the simulation time takes
+a week by a specific test bench, a week of simulation time
+cannot be reduced even with a simulation farm). This obser-
+vation is also consistently true in the simulation with either
+SDL simulators or HVL simulators. Even worse, as the com-
+plexity of test bench is kept on increasing because there are
+varieties of components existing inside TB (for example,
+random stimulus generators, monitors, checkers, coverage
+tools, response checkers, etc), which is described in higher
+level of abstraction, the increased TB overhead is one of main
+components that constitute the slow down of simulation per-
+formance. The various test benches, or in some cases, some
+components in DUV are absolutely necessary in test bench
+automation, coverage-driven verification, or assertion-driven
+verification for recent advanced verification technology, but
+their use results in the slow down of simulation significantly.
+Even worse, throughout using the advanced verification tech-
+nology, only the existence of bugs in the design can be deter-
+mined, or at best the possible buggy areas in the design can be
+known, but not possible to identify the exact location of bugs
+in the design. Intelligent human can be only responsible for
+identifying and eliminating the bugs in the design. ‘To do this,
+the designers or verification engineers need to examine the
+signals or variables in DUV, and even in TB occasionally after
+probing them during the simulation. However, when these
+two situations exist together, the speed of simulation is
+degraded even more.
+
+[0006] Also, when TB is described in HVL, API(Applica-
+ion Program Interface) of HDL simulators, VPI/PLI/FLI,
+must be used in general, their use makes the simulation speed
+even slower. More over, the most of designs starts at the
+register transfer level (abbreviated RTL afterward), and are
+synthesized into a net-list by some logic synthesis technol-
+ogy. At the other sides, to cope with the increased design
+complexity, there are some new attempts by starting the
+design by describing DUV and TB at higher level of abstrac-
+

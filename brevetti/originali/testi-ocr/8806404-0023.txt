@@ -1,0 +1,33 @@
+1930
+
+1920 A
+
+\ ST Counter
+SC Clock -C>
+
+SC Gate
+(8 static bits)
+
+User SC Gate
+Static SC Gate (1 static bit)
+
+SC Clock
+\
+
+1922
+
+Figure 20
+
+2010
+
+1910
+
+Select Driver
+
+U.S. Patent
+
+Aug. 12, 2014
+
+Sheet 19 of 32
+
+US 8,806,404 B2

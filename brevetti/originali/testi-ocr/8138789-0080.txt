@@ -1,0 +1,158 @@
+US 8,138,789 B2
+
+9
+
+Several figures below illustrate direct connections between
+circuits in a configurable circuit arrangement. A direct con-
+nection between two circuits in an arrangement can be imple-
+mented differently in different embodiments. A direct con-
+nection in some embodiments is an electrical connection
+between the two circuits that is achieved only by (1) a set of
+wire segments that traverse through a set of the wiring layers
+of the IC, (2) a set of vias when two or more wiring layers are
+involved. In addition to sets of wire segments and vias, a
+direct connection in other embodiments can also include a set
+of intervening buffer circuits (e.g., inverters) but no other
+intervening circuits (such as intervening controllable inter-
+connect circuits or pass transistors). As used in this document,
+a set of elements can include only one element or more than
+one element.
+
+The context switchers of some embodiments are used in
+ICs with runtime reconfigurable circuits. In some such
+embodiments, the context switcher can retrieve different con-
+figuration data sets from different sets of configuration stor-
+age elements in different reconfiguration cycles and supply
+each retrieved configuration data set in a different reconfigu-
+ration cycle to a configurable circuit (e.g., to a configurable
+routing interconnect circuit or to a configurable logic circuit).
+The reconfiguration cycles of some embodiments are sub-
+cycles associated with a user design. Several examples of ICs
+with sub-cycle reconfigurable circuits are described in USS.
+patent application Ser. No. 11/081,859, now issued U.S. Pat.
+No. 7,342,415, entitled “Configurable IC with Interconnect
+Circuits that also Perform Storage Operations,” filed on Mar.
+15, 2005 and in U.S. patent application Ser. No. 11/082,193,
+now issued U.S. Pat. No. 7,295,037, entitled “Configurable
+IC with Routing Circuits with Offset Connections,” filed on
+Mar. 15, 2005. U.S. patent application Ser. Nos. 11/081,859
+and 11/082,193 are incorporated in the present application by
+reference.
+
+Some embodiments described below utilize storage ele-
+ments in their context registers. Examples of such storage
+elements are latches and registers. A latch is a storage element
+that can operate transparently (1.e., can pass its signal
+through). Specifically, based on an enable signal, a latch
+either holds its output constant (i.e., is closed) or passes its
+input to its output (i.e., is open). For instance, a latch (1) might
+pass a signal on its input terminal to its output terminal when
+the enable signal is not active (e.g., when the signal on the
+enable terminal is logic low) and (2) might store a value and
+hold its output constant at this value when the enable signal is
+active (e.g., when the signal is logic high). Such a latch
+typically stores the value that it was receiving when the enable
+signal transitions from its inactive state (e.g., low) to its active
+state (e.g., high). Some latches do not include a separate
+enable signal, instead the input signal (or combination of
+input signals) to the latch acts as an enable signal.
+
+A register is a storage element that cannot operate trans-
+parently. For instance, some registers operate based on a
+control signal (e.g., a clock) received on the control terminal.
+Based on this signal, the register either holds its output con-
+stant or passes its input to its output. For instance, when the
+control signal makes a transition (e.g., goes from logic low to
+logic high), the register samples its input. Next, when the
+control signal is constant or makes the other transition, the
+register provides at its output the value that it most recently
+sampled at its input. In a register, the input data typically must
+be present a particular time interval before and after the active
+clock transition. A register is often operated by a clock signal
+that causes the register to pass a value every clock cycle, while
+a latch is often controlled by a control signal However, this
+does not have to be the case always.
+
+15
+
+N
+on
+
+w
+ca
+
+35
+
+10
+
+A configuration data storage element is a storage circuit
+that stores configuration data. FIG. 2 illustrates several
+examples of configuration data storage elements 110. Insome
+embodiments, configuration data storage elements are
+arranged in a single column 210 including multiple bit cell
+rows, where each bit cell row within a bit cell column is
+shown in breakout section 250. For instance, memory cells
+may be arranged in a memory array of 64 columns by nine
+rows. As shown in breakout section 250, each bit cell row
+within a bit cell column includes a number of single bit cells
+217. Some bit cells store configuration data and other bit cells
+are used for redundancy, repair, or other operations. Each bit
+cell 217 in a bitcell row 240 is controlled by a single word line
+control input 219 that is shared with every other bit cell 217 in
+the bit cell row 250. Each bit cell in a particular column has a
+pair of complementary inputs/outputs 220, which share a pair
+of bit lines 225 with the other bit cells 217 in the column.
+
+In other embodiments, configuration data storage elements
+are arranged in multiple columns, with each column includ-
+ing multiple bit cells 230. Each of columns of the multiple
+column arrangement may include some bit cells that store
+configuration data while other bit cells are used for redun-
+dancy, repair, or other operations. In some of these embodi-
+ments, a bit cell from each column 210 is activated when the
+word line is activated. In some embodiments, the storage cell
+217 is a RAM cell. In other embodiments, the configuration
+data storage elements may be made up of other types of
+memory (e.g. Flash, ROM, etc.).
+
+Some embodiments of the bit storage cell 217 operate
+using the same nominal voltage supply used elsewhere on the
+IC. In other embodiments, the storage cell operates with a
+reduced voltage supply. Examples of storage cells with a
+reduced voltage supply are described in U.S. patent applica-
+tion Ser. No. 11/081,874, now issued U.S. Pat. No. 7,272,031,
+entitled “Method and Apparatus for Reduced Power Cell,”
+filed on Mar. 15, 2005. U.S. patent application Ser. No.
+11/081,874 is incorporated in the present application by ref-
+erence. Other embodiments write data to the storage cell at a
+reduced voltage supply while performing other operations of
+the storage cell (e.g., storage and/or read) at the nominal
+voltage supply. In some embodiments, the bit lines used to
+read the data from the storage cell must be pre-charged (e.g.
+to the supply voltage), to prevent corruption of the stored data
+during a read operation. Other embodiments do not need to
+pre-charge the bit lines used to read the data from the storage
+cell. In other embodiments the bit lines of the storage cells are
+equalized (i.e. pre-charged to a reference or intermediate
+voltage rather than the supply voltage).
+
+In some embodiments, the storage cell includes dual, dif-
+ferential ports where one differential port is dedicated to
+supplying data to the context switcher, while the other port is
+available for writing configuration data to the storage cell. In
+other embodiments, both differential ports may be supplied to
+the context switcher. In order to reduce the size (i.e. by using
+fewer transistors) of the storage cell, the storage cell of other
+embodiments includes a single differential port, which is
+supplied to the context switcher. In some embodiments, the
+storage cell provides only one of the differential signals to the
+context switcher (i.e. single-ended read), while the other dif-
+ferential signal may be used elsewhere (e.g. for a differential
+write operation), or not used at all in order to save power. In
+some embodiments, the storage cell is tapped directly and its
+differential outputs are available for other operations.
+
+In some embodiments, the storage cell includes data that is
+encoded to save space by reducing the number of storage
+cells. In some of these embodiments, the context switcher
+includes a decoder placed before or after one or more of the

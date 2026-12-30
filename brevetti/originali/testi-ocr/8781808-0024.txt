@@ -1,0 +1,40 @@
+U.S. Patent Jul. 15, 2014 Sheet 22 of 55 US 8,781,808 B2
+
+Figure 18 (further continued)
+int ForceSignal(handle hn°], char *value)
+{
+s_setval_value valueStruct;
+S_setval_delay delayStruct;
+s_acc_time timeStruct;
+timeStruct.type = accTime;
+timeStruct.low = timeStruct.high = 0;
+delayStruct. model = accForceFlag;
+delayStruct.time = timeStruct;
+valueStruct.value.str = value;
+valueStruct.format = accBinStrval;
+acc_set_value(sig, &valueStruct, &delayStruct);
+
+return O;
+}
+int force_register_state_calltf()
+{
+register int |;
+unsigned int num_regs = 1;
+handle Hndl;
+
+acc_initialize();
+for (i=O0; i<num_regs; i++)
+{ Hndl = acc_handle_by_name(“tb.i_dut.i_count.dout”, NULL);}
+return OQ;
+}
+p_tfcell force_release_bootstrap()
+{ static s_tfcell veriusertfs [2] =
+{
+{usertask, 0, 0, 0, force_register_state_calltf, 0,
+“$force_register_state”}
+{usertask, Q, Q, 0, release register _state_cailltf, 0,
+“$release_register_state”}
+{0}
+h
+
+return veriusertfs;

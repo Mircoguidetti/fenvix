@@ -1,0 +1,148 @@
+US 7,257,802 B2
+
+5
+
+Unfortunately, due to high communication overheads (both
+platforms need to synchronize every time simulation-time/
+delta-cycles advance in simulation), the simulation speed
+improvement has remained within a few multiple (3-10x) of
+the software simulation speed for most designs.
+
+As already mentioned, the DUT 102 may be modeled at
+the RTL level of abstraction. Traditional RTL synthesis tools
+synthesize such models into structural forms that can be
+directly mapped onto the reconfigurable elements of the
+emulator. The testbench 104 is generally written in behav-
+ioral HDL, which conventionally cannot be executed on
+emulators because the available synthesis tools can only
+translate RTL models into structural forms.
+
+However, aspects of the present invention allow behav-
+ioral HDL models in general and testbenches in particular to
+be translated into structural forms suitable for execution on
+emulators. Testbench synthesis differs from behavioral syn-
+thesis in many ways. Its objective is to achieve correct and
+optimal execution of the testbench on a hardware platform
+and not actual implementation on a silicon device. It allows
+a more relaxed modeling style in the input description, and
+at the same time matches all of the HDL simulation seman-
+tics. Additional complexities over behavioral synthesis
+include matching software simulation semantics whenever
+possible, and even in all cases. For example, last-driver-win
+semantics in the case of multiple drivers, delta delay seman-
+tics and optimal execution of testbench-specific constructs
+such as #delays, $time, force-release, etc. Even though there
+has been research on behavioral synthesis, nobody has yet to
+achieve it successfully.
+
+Accordingly, FIG. 2 shows an example of a configuration
+where the entire simulation model including a DUT 203 and
+a testbench 202 has been mapped onto a reconfigurable
+hardware platform 201. A workstation 204 handles system
+calls that require dynamic support of the operating system
+(like file I/O, display, etc.) made by the model.
+
+The reconfigurable hardware platform 201 has both the
+DUT 203 and its testbench 202 mapped onto it. This mapped
+model of the DUT 203 and the testbench 202 may need to
+communicate with the workstation 204 for system tasks such
+as file IO, display, etc. In this example, these system tasks
+are handled at the workstation 204 by a software application
+205 written in a High Level Verification Language (HVL).
+At the workstation 204, a software simulator is not required.
+Instead, an automatically generated design specific HVL
+model (using, e.g., C++) may be used that executes system
+tasks. Communication between the software application 205
+and the mapped model 202, 203 is implemented by a
+software interface layer 206 through a standard co-emula-
+tion modeling interface (SCE-MI) 207.
+
+FIG. 3 illustrates an illustrative high-level flow of a
+synthesis tool for conversion of RTL into a structural form
+suitable for mapping onto a reconfigurable hardware plat-
+form. An input HDL description 301, having a plurality of
+sub-modules m,, mz, m; ... m,,, is converted into a set of
+RTL Control Data Flow Graphs (CDFG) 302 for each of the
+sub-modules m,, m,,m,...m,,. This intermediate CDFG
+model 302 is then mapped to a gate level netlist 304 through
+known mapping and optimization techniques 303. Recon-
+figurable hardware platforms typically accept and imple-
+ment such gate level netlist formats. The RTL model 301, in
+which the DUT is typically defined, is a synchronous model
+
+5
+
+15
+
+6
+
+and is therefore easily convertible into the CDFG model
+302, which is further easily convertible into the gate level
+netlist 304.
+
+On the other hand, a behavioral HDL model, in which a
+testbench is typically defined, is inherently asynchronous.
+This means that the conversions shown in FIG. 3 are not
+conventionally applicable to testbench synthesis. At a macro
+level, a behavioral HDL model may be visualized as a group
+of concurrent blocks generating events and executing state-
+ments that are asynchronous to one another. To synthesize a
+behavioral HDL model into an implementable netlist, a new
+clock, called herein a “behavioral clock,” is introduced. The
+behavioral clock is sufficiently fast such that it may be
+aligned to coincide with each needed asynchronous event,
+thereby effectively causing each asynchronous event to be
+synchronous with respect to the behavioral clock.
+
+For example, FIG. 4 is an illustrative waveform diagram
+showing how asynchronous events are made synchronous
+with respect to the behavioral clock. All emulation activities
+(e.g. signal value changes, time advance, zero delay execu-
+tion, etc.) are synchronized to the edges of the behavioral
+clock. The network produces an ordered set of time points,
+on successive behavioral clock cycles, corresponding to the
+precise time points needed by any of the computations
+within the testbench or DUT. Thus, any time point needed by
+any computation is associated with one or more behavioral
+clock cycles. Time points that are not needed by any
+computation may be skipped. In this way, the transformed
+behavioral model may now be modeled as a multi-cycle,
+implicit style finite state machine (FSM).
+
+Each concurrent procedural block in the behavioral model
+
+may be converted into a FSM, and each timing control
+statement for each concurrent procedural block may be
+mapped to a state in the respective FSM. These FSM states
+transition according to the sequential execution order of the
+statements within the concurrent procedural blocks, and the
+FSMs are clocked by the behavioral clock. All such state-
+ments are executed in sequence, where one time controlling
+group of statements passes the control flow to the next group
+of statements in the form of a DONE signal, which in tum
+becomes the START signal for the next statement. In each of
+these FSMs, some of the states may advance the simulation
+ime and some may not. A counter controlled by the FSMs
+maintains the current simulation time.
+For the correct sequencing to occur among the concurrent
+procedural blocks, the states associated with the timing-
+control statements may transition to their next state at the
+appropriate time with respect to similar state transitions in
+others of the concurrent procedural blocks. Wait/event con-
+trol statements may be generated depending on design signal
+value changes, and simple next state transition logic may be
+used to sequence the control statements.
+
+For delay-control statements, special inter-connecting
+logic, referred hereinafter as a global time advance network
+(GTAN), is introduced. The GTAN network may also be
+modeled as a FSM running on the behavioral clock. The
+GTAN network may maintain a complete timing queue in
+the reconfigurable hardware platform. At a particular time in
+the simulation time, different ones of the concurrent proce-
+dural blocks (such as always/initial blocks) contributing
+different delays may be inserted in this queue.
+
+As mentioned earlier, the behavioral testbench is con-
+verted into an equivalent FSM (or set of FSMs) running on
+

@@ -1,0 +1,178 @@
+US 7,317,331 B2
+
+9
+
+cycle of a primary clock. The primary clock might be a
+design clock for which the user specifies a design. For
+instance, when the design is a Register Transfer Level (RTL)
+design, the design clock rate can be the clock rate for which
+the user specifies his or her design in a hardware definition
+language (HDL), such as VHDL or Verilog. Alternatively,
+the primary clock might be an interface clock that defines the
+rate of input to and/or output from the IC (e.g., the rate that
+the fastest interface circuit of the IC passes signals to and/or
+receives signals from circuits outside of the IC).
+
+In some embodiments, a primary clock’s cycle is broken
+into several sub-cycles. FIG. 11 illustrates an example of a
+primary clock signal 1105 and a sub-cycle clock signal 1110.
+As shown in this figure, the primary clock’s cycle can be
+broken into four sub-cycles, which in this case have an equal
+duration. In some of these embodiments, each sub-cycle that
+falls within a particular cycle of the primary clock is referred
+to as a “phase.” In FIG. 11, the four phases are referred to
+as 0, 1, 2, 3, and these four phases can be presented by
+two bits (i.e., the phases can be represented as 00, 01, 10, and
+11).
+
+Even though FIG. 11 shows the phases as changing
+sequentially, these phases change in a non-sequential man-
+ner in some embodiments. Also, in some embodiments, the
+order of the phases in each period of the received clock can
+differ, e.g., in one clock period the phase bits might appear
+as 00, 10, 11, 01, and in the next clock period the phase bits
+might appear as 11, 10, 01, 00. Moreover, in some or all
+primary cycles, not all possible phase bit permutations might
+be used or one or more phase bit permutations might be used
+more than once. Furthermore, different encoding schemes
+(e.g., a Gray code encoding scheme, a one-hot encoding
+scheme, etc.) might be used to generate the phase bits.
+
+Aprimary cycle might be divided into more or fewer than
+four sub-cycles. Also, the rising and/or falling edges of a
+primary clock might not coincide with the rising and/or
+falling edges of the sub-cycle signal or signals. Moreover,
+the primary clock cycle might not correspond to an integer
+number of sub-cycles. For instance, in some embodiments,
+the sub-cycle signals have rates that share a common non-
+even multiple with the rate of the primary clock.
+
+For some embodiments of the invention, the switching
+circuits 920 and 1025 and the phase signal $ of FIGS. 9-11
+presents one way of providing configuration data to config-
+urable logic or interconnect circuits on a sub-cycle basis.
+Other embodiments, however, use alternative switching
+circuitry and clock distribution schemes for providing con-
+figuration data to configurable logic or interconnect circuits
+at certain desired rates. Several such embodiments are
+described further below.
+
+C. Circuit Arrays and Arrangements
+
+A circuit array is an array with several circuit elements
+that are arranged in several rows and columns. One example
+of a circuit array is a configurable node array, which is an
+array where some or all the circuit elements are configurable
+circuits (e.g., configurable logic and/or interconnect cir-
+cuits). FIG. 12 illustrates an example of a configurable node
+array 1200 that includes 208 configurable nodes 1205 that
+are arranged in 13 rows and 16 columns. Each configurable
+node in a configurable node array is a configurable circuit
+that includes one or more configurable sub-circuits.
+
+In some embodiments, some or all configurable nodes in
+the array have the same or similar circuit structure. For
+instance, in some embodiments, some or all the nodes have
+the exact same circuit elements (e.g., have the same set of
+logic gates and circuit blocks and/or same interconnect
+circuits), where one or more of these identical elements are
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+10
+
+configurable elements. One such example would be a set of
+nodes positioned in an array, where each node is formed by
+a particular set of logic and interconnects circuits. Having
+nodes with the same circuit elements simplifies the process
+for designing and fabricating the IC, as it allows the same
+circuit designs and mask patterns to be repetitively used to
+design and fabricate the IC.
+
+In some embodiments, the similar configurable nodes not
+only have the same circuit elements but also have the same
+exact internal wiring between their circuit elements. For
+instance, in some embodiments, a particular set of logic and
+interconnects circuits that are wired in a particular manner
+forms each node in a set of nodes in the array. Having such
+nodes further simplifies the design and fabrication processes
+as it further simplifies the design and mask making pro-
+cesses.
+
+In some embodiments, each configurable node in a con-
+figurable node array is a simple or complex configurable
+logic circuit. In some embodiments, each configurable node
+in a configurable node array is a configurable interconnect
+circuit. In such an array, a configurable node (i.e., a config-
+urable interconnect circuit) can connect to one or more logic
+circuits. In turn, such logic circuits in some embodiments
+might be arranged in terms of another configurable logic-
+circuit array that is interspersed among the configurable
+interconnect-circuit array.
+
+Also, some embodiments use a circuit array that includes
+numerous configurable and non-configurable circuits that
+are placed in multiple rows and columns. In addition, within
+the above described circuit arrays and/or configurable node
+arrays, some embodiments disperse other circuits (e.g.,
+memory blocks, processors, macro blocks, IP blocks, SER-
+DES controllers, clock management units, etc.).
+
+Some embodiments might organize the configurable cir-
+cuits in an arrangement that does not have all the circuits
+organized in an array with several aligned rows and col-
+umns. Accordingly, instead of referring to configurable
+circuit arrays, the discussion below refers to configurable
+circuit arrangements. Some arrangements may have config-
+urable circuits arranged in one or more arrays, while other
+arrangements may not have the configurable circuits
+arranged in an array.
+
+Several figures below illustrate several direct connections
+between circuits in a configurable circuit arrangement. A
+direct connection between two circuits in a configurable
+circuit arrangement is an electrical connection between the
+two circuits that is achieved by (1) a set of wire segments
+that traverse through a set of the wiring layers of the IC, and
+(2) a set of vias when two or more wiring layers are
+involved.
+
+In some embodiments, a direct connection between two
+circuits in a configurable circuit arrangement might also
+include a set of buffer circuits. In other words, two circuits
+in a configurable circuit arrangement are connected in some
+embodiments by a set of wire segments that possibly
+traverse through a set of buffer circuits and a set of vias.
+Buffer circuits are not interconnect circuits or configurable
+logic circuits. In some embodiments, buffer circuits are part
+of some or all connections. Buffer circuits might be used to
+achieve one or more objectives (e.g., maintain the signal
+strength, reduce noise, alter signal delay, etc.) along the wire
+segments that establish the direct connections. Inverting
+buffer circuits may also allow an IC design to reconfigure
+logic circuits less frequently and/or use fewer types of logic
+circuits. In some embodiments, buffer circuits are formed by
+one or more inverters (e.g., two or more inverters that are
+connected in series).

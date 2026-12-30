@@ -1,0 +1,79 @@
+US 7,512,728 B2
+$1 82
+
+TABLE D
+
+CONNECTORS J1-J28
+
+Com Description Type
+
+0.1" pitch, 2-row thru-hole RA header, comp side
+
+ow A: NH[0], VCC3V, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+ow B: J17 Row B, VCC3V, GND
+
+ow A: J5 Row B, VCC3V, GND 0.05" pitch, 2x30 SMD receptacle, SAMTEC, solder side
+Row B: J5 Row A, VCC3V, GND
+
+Row A: N[O], 4x VCC3V, 4x GND, N[2] | 0.05" pitch, 2x45 thru-hole header, SAMTEC,
+Row B: N[0], 4x VCC3V, 4x GND, N[2] comp/solder side
+
+ow A: N[O], 4x VCC3V, 4x GND, N[2] 0.05” pitch, 2x45 thru-hole receptacle, SAMTEC,
+Row B: N[0], 4x VCC3V, 4x GND, N[2] comp/solder side
+
+ow A: NH[2], LASTL, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+ow B: J21 Row B, GND
+
+ow A: J9 Row B, FIRSTL, GND 0.05” pitch, 2x30 SMD receptacle, SAMTEC, solder side
+B: JO Row A, GND
+
+Jil Row A: NH[1], VCC3V, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+B: 23 Row B, VCC3V, GND
+ow B, VCC3V, GND 0.05" pitch, 2x30 SMD receptacle, SAMTEC, solder side
+
+ow A, VCC3V, GND
+
+, 4x VCC3V, 4x GND, N[3] | 0.05" pitch, 2x45 thru-hole header, SAMTEC,
+. 4x VCC3V, 4x GND, NB] comp/solder side
+
+, 4x VCC3V, 4x GND, N[3] 0.05” pitch, 2x45 thru-hold receptacle, SAMTEC,
+> 4x VCC3V, 4x GND, NB] comp/solder side
+
+w15 Row A: NH[3], LASTH, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+ow B: 127 Row B, GND
+J16 Row A: J15 Row B, FIRSTH, GND 0.05" pitch, 2x30 SMD receptacle, SAMTEC, solder side
+Row B: J15 Row A, GND
+n7 | Row A: SH[O], VCC3V, GND 0.05" pitch, 2x30 SMD header, SAMTEC, comp side
+Row B: J5 Row B, VCC3V, GND
+
+ow B, VCC3V, GND 0.05” pitch, 2x30 SMD receptacle, SAMTEC, solder side
+ow A, VCC3V, GND
+
+» 4x VCC3V, 4x GND, 8[2] 0.05” pitch, 2x45 thru-hole header, SAMTEC, comp/solder
+, 4x VCC3V, 4x GND, S[2] side
+
+»4x VCC3V, 4x GND, S[2] 0.05” pitch, 2x45 thru-hole receptacle, SAMTEC,
+, 4x VCC3V, 4x GND, 8[2] comp/solder side
+
+721 ow A: SH[2], LASTL, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+Row B: J9 Row B, GND
+J22 Row A: J21 Row B, FIRSTL, GND 0.05” pitch, 2x30 SMD receptacle, SAMTEC, solder side
+Row B: J21 Row A, GND
+J23 Row A: SH[1], VCC3V, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+ow B: J11 Row B, VCC3V, GND
+J24 Row A: J23 Row B, VCC3V, GND 0.05" pitch, 2x30 SMD receptacle, SAMTEC, solder side
+
+Row B: J23 Row A, VCC3V, GND
+Row A: S[1], 4x VCC3V, 4x GND, [3] | 0.05" pitch, 2x45 thru-hole header, SAMTEC,
+
+Row B: S[1], 4x VCC3V, 4x GND, S[3] comp/solder side
+ow A: S[1], 4x VCC3V, 4x GND, S8[3] 0.05” pitch, 2x45 thru-hole receptacle, SAMTEC,
+Row B: S[1], 4x VCC3V, 4x GND, S[3] comp/solder side
+Row A: SH[3], LASTH, GND 0.05” pitch, 2x30 SMD header, SAMTEC, comp side
+ow B: J15 Row B, GND
+J28 Row A: J27 Row B, FIRSTH, GND 0.05” pitch, 2x30 receptacle, SAMTEC, solder side
+
+Row B: J27 Row A, GND
+
+Shaded connectors are through-hole type. Note that in Table device number 0 to 3. Thus, S[0] indicates the south intercon-
+D, the number in the brackets [] represents the FPGA logic © nection (i.e., S[73:0] in FIG. 37) and its 74 bits of FPGAO.

@@ -1,0 +1,184 @@
+US 8,664,974 B2
+
+3
+
+FIG. 10 illustrates a set of Boolean gates that compute two
+functions based on a set of inputs.
+
+FIG. 11 illustrates the design of FIG. 10 after its gates have
+been placed into four groups.
+
+FIG. 12 illustrates another representation of the design of
+FIG. 10.
+
+FIG. 13 illustrates a circuit representation of one such
+storage/interconnect circuit.
+
+FIG. 14 illustrates an example of an IC design that includes
+seventy-two design components.
+
+FIG. 15 illustrates a path through a set of components that
+are communicatively coupled to pass data to and receive data
+from each other.
+
+FIG. 16 illustrates an example of two paths that are estab-
+lished by eight nets.
+
+FIG. 17 illustrates an example of a reconfigurable IC
+design that has twenty reconfigurable circuits.
+
+FIG. 18 pictorially illustrates the relationship between the
+shortest signal transit delay in an IC design and the duration of
+sub-cycles in a reconfigurable IC.
+
+FIG. 19 illustrates an example of this concurrent optimi-
+zation for the examples illustrated in FIGS. 14 and 17.
+
+FIG. 20 conceptually illustrates an optimization process
+that the optimizer of some embodiments performs.
+
+FIG. 21 illustrates an example of computing the normal-
+ized metric value for the components of the paths of FIG. 16.
+
+FIG. 22 illustrates two examples of assigning the circuits of
+two paths to different sub-cycles according to the above-
+described approach.
+
+FIG. 23 illustrates several state elements that are defined at
+the sub-cycle boundaries for the examples illustrated in FIG.
+22.
+
+FIG. 24 illustrates a move that reassigns a circuit from one
+sub-cycle to another sub-cycle.
+
+FIG. 25 illustrates how some embodiments define timing
+constraints that are based on signal delay in a path that is
+executed in multiple sub-cycles.
+
+FIG. 26 illustrates operational time extension and the use
+of state elements to perform operational time extension.
+
+FIG. 27 illustrates two sets of signal-delay values through
+the path of FIG. 26, where one set of values can be rectified.
+
+FIG. 28 illustrates two sets of signal-delay values through
+the path of FIG. 26, where one set of values cannot be recti-
+fied.
+
+FIG. 29 illustrates another set of numerical values for the
+durations of the operations of the circuits in the example
+illustrated in FIG. 26.
+
+FIG. 30 illustrates an example of a configurable tile
+arrangement architecture that is formed by numerous config-
+urable tiles that are arranged in an arrangement with multiple
+rows and columns.
+
+FIG. 31 illustrates an example of a configurable tile
+arrangement architecture that is used in some embodiments
+of the invention.
+
+FIG. 32 illustrates an example of a configurable tile
+arrangement architecture that is used in some embodiments
+of the invention.
+
+FIG. 33 illustrates an example of a configurable tile
+arrangement architecture that is used in some embodiments
+of the invention.
+
+FIG. 34 illustrates an example of a configurable tile
+arrangement architecture that is used in some embodiments
+of the invention.
+
+FIG. 35 illustrates an example of a configurable tile
+arrangement architecture that is used in some embodiments
+of the invention.
+
+5
+
+10
+
+25
+
+30
+
+35
+
+45
+
+35
+
+4
+FIG. 36 illustrates a possible physical architecture of the
+configurable IC illustrated in FIG. 30.
+FIG. 37 presents a computer system with which one
+embodiment of the invention is implemented.
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+For an IC that has several operational cycles, some embodi-
+ments of the invention provide a method that assigns the
+components in an IC design to different configurable circuits
+and different operational cycles of the IC. In some embodi-
+ments, this method is an optimization process that concur-
+rently optimizes the assignment of the IC-design components
+to different configurable circuits and different operational
+cycles of the IC.
+
+Several more detailed embodiments are described below.
+In these embodiments, the IC is a sub-cycle reconfigurable
+IC. Accordingly, these embodiments simultaneously opti-
+mize the physical design and sub-cycle assignment of a sub-
+cycle reconfigurable IC. One of ordinary skill will realize that
+other embodiments are not used for optimizing sub-cycle
+reconfigurable IC’s. For instance, some embodiments are
+used to optimize simultaneously the physical design and
+reconfiguration cycle of a reconfigurable IC that does not
+reconfigure at a sub-cycle basis (i.e., recontigures at a rate
+slower than a sub-cycle rate). Before describing these
+embodiments further, several terms and concepts are defined
+in Section I.
+
+I. Terms and Concepts
+
+A. Configurable IC
+
+A configurable IC is an IC that has configurable circuits. In
+some embodiments, a configurable IC includes configurable
+computational circuit (e.g., configurable logic circuits) and
+configurable routing circuits for routing the signals to and
+from the configurable computation units. In addition to con-
+figurable circuits, a configurable IC also typically includes
+non-configurable circuits (e.g., non-configurable logic cir-
+cuits, interconnect circuits, memories, etc.).
+
+A configurable circuit is a circuit that can “configurably”
+perform a set of operations. Specifically, a configurable cir-
+cuit receives “configuration data” that specifies the operation
+that the configurable circuit has to perform in the set of
+operations that it can perform. In some embodiments, con-
+figuration data is generated outside of the configurable IC. In
+these embodiments, a set of software tools typically converts
+a high-level IC design (e.g., a circuit representation or a
+hardware description language design) into a set of configu-
+ration data that can configure the configurable IC (or more
+accurately, the configurable IC’s configurable circuits) to
+implement the IC design.
+
+Examples of configurable circuits include configurable
+interconnect circuits and configurable logic circuits. A logic
+circuit is a circuit that can perform a function on a set of input
+data that it receives. A configurable logic circuit is a logic
+circuit that can be configured to perform different functions
+on its input data set.

@@ -1,0 +1,135 @@
+US 2008/0306721 Al
+
+cycles from the predicted one in the earlier stages of design
+cycles, which largely comes from raising the level of design
+abstraction further for coping with highly complex design
+problems. But, as both the proposed method in the present
+invention and the GBS method can provide the maximal
+consistency in the refinement process from the high level to
+the low level of the abstraction, it can commonly prevent the
+excess iterations. As the verification results at the higher level
+of the design abstraction is able to bea reference (ora golden),
+the overall verification and design process can be carried out
+quickly as much as possible. There are many clear advantages
+that the use of the simulation results at the higher level of the
+design abstraction in the simulation at the lower level of the
+design abstraction by combining multiple simulation results
+at two or more different levels of the abstraction. In the
+performance point of view it is mostly desirable to simulate
+the entire DUV at the higher level of the abstraction, but the
+concept explained above can be still applicable even when
+only one or more specific design objects in DUV are
+described at the higher level. For example, let’s assume there
+are five design blocks BO, B1, B2, B3, and B4 in a DUV, and.
+B2, B3, and B4 are written in cycle-based SystemC descrip-
+tions, but BO, and B1 in event-driven Verilog RTL. In this
+case, as a cycle-based simulation for B2, B3, and B4 is co-
+executed together with an event-driven simulation for BO, and
+B1, the simulation at the higher level of the abstraction is
+carried out in DUV partially for higher simulation speed. In
+general, the simulation results at the higher level of the
+abstraction can be thought as a special case of modeling
+process from the lower level of the abstraction. Therefore,
+even in this special case, it should be guaranteed that DUV
+must be operated correctly (in other words, to make a design
+robust the simulation results of two different abstraction lev-
+els for the front-stage simulation and the back-stage simula-
+tion should be same). From this fact, the simulation results at
+the higher level of the abstraction could be the role of a very
+useful reference in most cases. Therefore, two or more two-
+stage simulation runs at different abstraction levels and the
+design debugging method through the consistency checking
+of those simulation results are a new very effective technique
+for the verification. Similarly, it is also possible to use of the
+simulation results at the lower level of the design abstraction
+in the simulation at the higher level of the design abstraction
+by combining multiple simulation results at two or more
+different levels of the abstraction.
+
+[0056] The verification apparatus and verification method
+previously explained can be applicable to the case in which
+one or more simulation accelerator(s), hardware emulator(s),
+prototyping system(s), formal tools(s) such as model checker
+(s) or property checker(s) is used in addition to simulator(s).
+More specifically, the 1°’ verification run, which is the front-
+stage verification, uses one or more simulator(s), simulation
+accelerator(s), hardware emulator(s), prototyping system(s),
+formal tools(s) such as model checker(s) or property checker
+(s), or any combination of those to save the minimal informa-
+tion (for example, the state information of one or more design
+objects in DUV to be verified at one or more verification
+times, and if necessary, values of all inputs and inouts in input
+mode of said design objects during the entire verification
+period) which requires to execute at the post-1” verification
+runs, which is the back-stage verification, with one or more
+simulator(s), simulation accelerator(s), hardware emulator
+(s), prototyping system(s), formal tools(s) such as model
+
+Dec. 11, 2008
+
+checker(s) or property checker(s), or any combination of
+those in either sequential or parallel.
+
+[0057] Moreover, it is possible to quickly get the dynamic
+information on one or more design objects in DUV during a
+verification run (for example, VCD or FSDB dump in DUV
+and TB during the simulation run) with the two-stage verifi-
+cation runs which consist of the front-stage verification run
+and the back-stage verification runs. The dynamic informa-
+tion obtained in the verification run Vt can be reused entirely
+or partially in other verification run Vt+j after Vt (for
+example, the verification run to examine the correctness of a
+design modification) so that Vt+j can be executed even faster.
+Such debugging process, we’ll call the rapid execution of a
+verification run as the incremental verification, which makes
+sure the design bug is actually removed, and there are two
+cases where the dynamic information can be reused.
+
+[0058] First, the reuse could be applied in the case of regres-
+sion testing, which is needed whenever there is any design
+modification during the debugging, and the case of assuring
+the correctness of modification after the design object has
+been modified. In these cases, a verification run is not carried
+out with the entire design object (including both DUV and
+TB). Instead, during one or more specific verification periods
+(for example, from the verification time 0 to tm), one or more
+design objects which are modified, DO(mod) only are
+executed at faster speed, and during remaining verification
+times (for example, after tm) the entire DUV and TB are
+executed. The critical element for this method is to identify
+one or more periods in which only one or more design objects,
+that are modified, can be executed. This can be done by
+comparing, in real time, the dynamic information of modified
+design objects after modification with one which has been
+already obtained before moditication. Also, it is necessary to
+choose the modified design objects, DOGmod), properly. To
+obtain the simulation speed-up more in the simulation after
+design modification in simulation-based verification, the
+boundary of DO(mod), i.e. the size of DO(mod), should be
+small. But, because the execution speed of hardware-assisted
+verification platforms is almost independent of the design
+size, it is not necessary to keep the boundary of DO(mod)
+small if a hardware-assisted verification platform(for
+example, simulation accelerator) is used (For example, in
+case of simulation acceleration, the entire DUV can be
+selected as DO(mod) even one of lower-hierarchy design
+objects inside DUV only is modified. But, in simulation that
+lower-hierarchy design object should be selected as
+DOmod)). One example of a specific method is following
+(we'll call this as the checkpoint-based method). It is possible
+to achieve a verification run with both a precision and a high
+performance if at each verification run in the regression test
+after design modification, comparing all values on the outputs
+and inouts ports in out mode of modified design objects,
+Vi(post_o), with all values on same ports of same design
+objects saved before design modification, Vi(pre_o), in real
+time, only modified design objects are executed with the
+replaying input stimuli or the input stimuli portion of replay-
+ing input/output stimuli, previously saved ina specific format
+(for example, the form of TB, the VCD format, or the binary
+format, etc) from the verification run before design modifi-
+cation, from the verification time 0 up to the verification time
+when Vi(post_o) and Vi(pre_o) are become different (let’s
+call this time as tm afterward). Only after tm, the whole
+design objects including both all modified design objects and
+unmodified design objects are simulated together. But, it is

@@ -1,0 +1,30 @@
+U.S. Patent Jul. 15, 2014 Sheet 48 of 55 US 8,781,808 B2
+
+Figure 36
+100
+address 104
+tate. out
+PD/AWR data. in
+
+USELLLI ieee
+
+} tiger signal 1-9
+1 ‘rigger signal.n 42
+
+user clock
+
+select] |
+
+load_synchro Fe n bp thy be shift-
+ized {0_user ) | | ) DI out
+‘ock iE f (EG
+user Clock
+
+-
+
+50
+Sees
+
+Napee
+JTAG interface
+

@@ -1,0 +1,2028 @@
+US008598907B2
+
+(12) Ulllted States Patent
+
+(10) Patent N0.:
+
+Chandler et al.
+(54)
+
+(45) Date of Patent:
+
+Dec. 3, 2013
+
+CONFIGURATION CONTEXT SWITCHER
+
+5,426,378 A
+
+6/1995 Ong
+
+WITHA CLOCKED STORAGE ELEMENT
+
+5,532,958 A
+5,581,500 A
+
+7/19% hang er a1~
+12/1996 D’SouZa
+
+.
+
+.
+
+(75) Inventor S1 gg1sJCh;“‘?en
+San §ranclcsiozgg ;
+; 0e n J61‘, an ose,
+
+5,600,263 A
+
+2/1997
+
+5,640,106 A
+
+6/1997 _Erickso?get a1.
+
+Martin Voogel, Los Altos, CA (US);
+
+FOREIGN PATENT DOCUMENTS
+
+(73) Assignee: Tabula, Inc., Santa Clara, CA (U S)
+Notice:
+
+Trimber er et a1.
+
+(Commued)
+
+Redgrave’ Mountam VleW’ CA
+
+(*)
+
+US 8,598,907 B2
+
+EP
+
+2201569
+
+Ep
+
+08831209
+
+1/2012
+
+W0
+
+WO 2009/035586
+
+3/2009
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+6/2010
+
+OTHER PUBLICATIONS
+
+U.S.C. 154(b) by 0 days.
+US. Appl. No. 11/081,855, ?led Mar. 15, 2005, Schmit, Herman, et
+
+(21) Appl. No.: 13/360,646
+(22) Filed:
+
+Jan. 27, 2012
+
+(65)
+
+(Continued)
+
+Prior Publication Data
+
+US 2012/0187979 A1
+
+(63)
+
+:11
+
+Primary Examiner * James H Cho
+
+Jul. 26, 2012
+
+(74) Attorney, Agent, or Firm * Adeli & Tollen LLP
+
+Related US. Application Data
+Continuation of application No. 12/897,778, ?led on
+
+(57)
+
+Oct. 4, 2010, now Pat. No. 8,138,789, which is a
+
+Some embodiments provide an IC with con?guration context
+
+continuation of application No. 12/206,729, ?led on
+Sep. 8, 2008, now Pat. No. 7,825,685.
+
+switchers. The IC includes several con?gurable circuits, each
+of which con?gurably performs one of several operations at
+
+(60) Provisional application No. 60/970,504, ?led on Sep.
+
+any .glven nme’.based on the Con?guranon data Set 11m.“
+
+6 2007
+’
+
+ABSTRACT
+
+rece1ves~ at that t1me. The IC mcludes several storage c1rcu1ts
+'
+
+for stormg several con?guratlon data sets for each of the
+
+con?gurable circuits. The IC also includes a context switch
+(51)
+
+Int. Cl.
+
+.
+
+H03K 19/1 73
+(52)
+58
+
+(200601)
+
+U 5 Cl
+U'SI;C '
+F 1d
+
+"" "_ ""
+
+S
+
+"""
+
+"""" "
+
+assl canon earc
+""
+
+""""""
+
+ee app lcanon
+
+.
+
+.
+
+’
+
+includes one or more stages for re-timing the data coming
+
+from the con?guration storage elements. The stages can
+
+"""""" " h h,
+
+e or Comp ete Seam
+
+T
+
+’
+
+include interconnect circuitry or storage circuitry. Some
+
+lstory'
+
+embodiments build one of the stages in the con?guration data
+stora e elements. Some embodiments encode the con? ura
+
+References Cited
+
+g
+
+g
+
+tion data bits and hence utilize a decoder in the context
+
+switcher to decode the encoded con?guration data.
+
+U.S. PATENT DOCUMENTS
+5,245,575 A
+5,369,622 A
+
+.
+
+326/37 41 47
+
+.
+
+(56)
+
+.
+
+urable circuit to different sets of storage circuits to receive
+different sets of con?guration data sets. The context switcher
+
+326/38 326/41
+
+( ) UISPCO
+
+.
+
+mg mterconnect c1rcu1t for sw1tchably connectmg the con?g
+
+9/1993 Sasakiet 31.
+
+20 Claims, 69 Drawing Sheets
+
+11/1994 McLaury
+1900
+
+\
+
+1" Stage
+BL
+
+1910
+
+EL
+
+2"“ Stage
+191 n
+
+ROWCLK
+
+mucm
+
+1030
+
+US 8,598,907 B2
+Page 2
+(56)
+
+References Cited
+U_S_ PATENT DQCUMENTS
+5,646,545 A
+5,760,602 A
+5,761,483 A
+5,768,178 A
+5,991,191 A
+6,018,559 A
+6,111,779 A
+6,134,154 A
+
+7/1997
+6/1998
+6/l998
+6/1998
+
+Trimberger et al.
+Tan
+Trimberger
+McLaury
+
+11/1999
+V2000
+8/2000
+10/2000
+
+Rao
+Azegami et a1‘
+You
+Iwaki et a1‘
+
+6,173,379 B1
+6,205,076 B1
+
+8,183,882 B2
+
+5/2012 Teig et al.
+
+8,193,830 B2
+
+6/2012 Schmit et al.
+
+8,248,101 B2
+
+8/2012 Voogel et al.
+
+8,305,110 B2
+
+11/2012 Schmit et al.
+
+8,324,931 B2
+8,344,755 B2
+2001/0038552 A1
+2002/0010853 A1
+2003/0122578 A1
+2004/0008055 A1
+2004/0222817 A1
+2004/0233758 A1
+
+12/2012
+1/2013
+11/2001
+1/2002
+
+Voogel er 91
+Chandler
+Ishimaru
+Trimberger et al.
+
+7/2003
+1/2004
+11/2004
+11/2004
+
+Masui et al.
+Khanna et al.
+MaduraWe
+Kim et a1.
+
+V2001 poplingher et a1‘
+3/2001 Wakayama et a1‘
+
+2005/0128789 A1
+2007/0139074 A1*
+
+6/2005 Houston I
+6/2007 Reblewsk1 .................... .. 326/38
+
+6,411,128 B2
+6,560,139 B2
+6,643,173 B2
+
+6/2002 Maeda
+5/2003 Ma et a1‘
+11/2003 Takemura
+
+2009/0243651 A1
+2011/0181317 A1
+2012/0098568 A1
+
+10/2009 Caldwell et a1.
+7/2011 Rohe et al.
+4/2012 Redgrave et al.
+
+6,747,478 B2
+6,809,979 B1
+
+6/2004
+10/2004
+6/2005
+8/2005
+8/2005
+11/2005
+
+2012/0262201 A1
+2013/0021057 A1
+2013/0099819 A1
+2013/0147514 A1
+2013/0162291 A1
+
+10/2012 Redgrave
+1/2013 Schmit et al.
+
+6,903,962 B2
+6,925,025 B2
+6,937,535 B2
+6,970,374 B2
+
+Madurawe
+Tang
+Nii
+Deng et a1‘
+Ahn et a1‘
+Lin
+
+4/2013 Schmit et al.
+6/2013 Chandler et al.
+6/2013 Voogel et al.
+
+6,996,709 B2
+
+2/2006 Arnold et al. ............... .. 713/100
+
+7,027,346 B2
+
+4/2006
+
+OTHER PUBLICATIONS
+
+7,084,666 B2
+
+8/2006 Madurawe
+
+Port1ons ofprosecut1on h1story ofU.S. Appl. No. 10/883,486, ma1led
+
+7,109,752 B1
+7,113,421 B2
+
+9/2006 Schmit et al.
+9/2006 Maeda et al.
+
+Aug. 12, 2008 Schmit, Herman et al.
+Portions ofprosecution history ofU.S. Appl. No. 12/200,867, mailed
+
+Houston et al.
+
+_
+
+_
+
+_
+
+_
+
+7,126,373 B1
+
+10/2006 Schmit et a1. ................. .. 326/38
+
+Dec, 3, 2010, Schmit, Herman, et 31,
+
+7,136,308 B2
+7,167,025 B1
+
+11/2006 Kant 8ft a1~
+1/2007 SChIIllt et al.
+
+Portions ofprosecution history ofU.S. Appl. No. 12/965,812, mailed
+May '7, 2012 Schmit, Herman et a1‘
+
+2; 2i‘
+
+Portions ofprosecution history ofU.S. Appl. No. 13/476,203, mailed
+
+7’203’l00 B2
+
+4,2007 Kant et a1‘ '
+
+May 28, 2013 Schmlt, Herman, et al.
+
+732243181 B1
+7,224,182 B1
+7,230,369 B1
+
+5/2007 Schmit et a1‘
+5/2007 Hutchings et al.
+6/2007 Redgrave et a1,
+
+Portions ofprosecution history ofU.S. Appl. No. 10/882,946, mailed
+561128, 2006, schlilit, Herman, er a1~
+_
+Port1ons ofprosecut1on h1story ofU.S. Appl. No. 11/617,671, ma1led
+
+7,236,009 B1
+
+6/2007 Rohe et 31,
+
+Jun. 23, 2009, Schmit, Herman, et al.
+
+7,245,150 B2
+
+7/2007 Goel et al. .................... .. 326/46
+
+Portions ofprosecution history ofU.S. Appl. No. 10/883,051, mailed
+
+7,268,586 B1
+7,272,031 B1
+7,276,933 B1
+
+9/2007 Redgrave
+9/2007 Refigrave
+10/2007 Telg e_t 31'
+
+Sep. 7, 2006 Schmit, Herman, et a1.
+Portions ofprosecution history ofU.S. Appl. No. 11/608,790, mailed
+Sep. 30, 2009, Schmit, Herman, et al.
+
+lsgchnglt eilal' l
+
+Portions ofprosecution history ofU.S. Appl. No. 12/685,673, mailed
+
+7,317,331 B2
+733303050 B2
+
+1/2008 13515.6 eta‘
+2/2008 Redgrave
+
+Port1ons ofprosecut1on h1story ofU.S. Appl. No. 13/083,491, ma1led
+
+Aprlg’ 2011’ schmlt’ HeTm‘m’ et a1‘
+
+.
+
+7,342,415 B2
+
+3/2008 Teig et al.
+
+0°51‘), 2012’ SChHPL H‘mn‘m’ et a1~
+
+7,420,389 B2
+7,425,841 B2
+7,492,187 B2
+
+9/2008 Schmit et a1‘
+9/2008 Schmit et al.
+2/2009 Kamp et a1,
+
+Port1ons of prosecut1on h1story of 13/621,145, ma1led Jan. 3, 2013,
+schmit. Herman. er a1.
+Portions ofprosecution history ofU.S. Appl. No. 11/081,874, mailed
+
+_
+
+7,514,957 B2
+
+4/2009 Schmit et al. ................. .. 326/38
+
+May 8, 2007, Redgrave, Jason.
+
+7,521,958 B2
+7,525,342 B2
+
+4/2009 Hutchings et al.
+4/2009 Teig et a1~
+
+Portions ofprosecution history ofU.S. Appl. No. 11/845,028, mailed
+Dec. 15, 2008, Redgrave, Jason.
+
+7,525,344 B2
+
+4/2009 Teig et a1~ ~~~~~~~~~~~~~~~~~~~~~ ~~ 326/41
+
+Portions ofprosecution history ofU.S. Appl. No. 11/081,870, mailed
+
+7’525’835 B2
+
+4/2009 Redgrave
+
+Jan. 26, 2007, Redgrave, Jason, et al.
+
+7:532:030 B2
+7,532,032 B2
+
+5/2009 Redgrave ...................... .. 326/38
+5/2009 Schmit et a1‘
+
+Aug; 11’ 2010’ Redgrav‘? Jason’ et 31'
+_
+Port1ons ofprosecut1on h1story ofU.S. Appl. No. 11/082,230, ma1led
+
+7,535,252 B1
+
+5/2009 Teig et al.
+
+Jul 27, 2007, Redgfave, Jason
+
+7,545,167 B2
+7,570,077 B2
+7,576,564 B2
+7,587,698 B1
+7,610,566 B1
+7,616,027 B2
+7,656,188 B2
+7,667,486 B2
+
+6/2009
+8/2009
+8/2009
+9/2009
+10/2009
+11/2009
+2/2010
+2/2010
+
+Port1ons ofprosecut1on h1story ofU.S. Appl. No. 11/781,224, ma1led
+D99. 30, 2008, Redgrave, Jason.
+Portions ofprosecution history ofU.S. Appl. No. 11/082,203, mailed
+Dec. 17, 2007, Redgrave, Jason.
+Portions ofprosecution history ofU.S. Appl. No. 11/963,771, mailed
+Mar‘ 20, 2009, Redgrave, Jason‘
+Portions ofprosecution history ofU.S. Appl. No. 12/498,356, mailed
+Sept 9, 2010, Redgrave, Jason‘
+
+E‘Zs?gg?et a1
+
+7,669,097 B1
+
+Teig et a1‘
+Redgrave
+Schmit et al.
+Rohe et al.
+Caldwell et a1~
+Schm1t et al.
+Telg 8t 31'
+Schm1t et al.
+
+Portions ofprosecution history ofU.S. Appl. No. 11/745,442, mailed
+
+7,804,730 B2
+
+90010
+
+2/2010 Te1g et al.
+
+P
+
+7,825,685 B2
+7,825,687 B2
+
+11/2010 Chandler et a1.
+11/2010 Redgrave
+
+Mar; 8’ 2012’ Redgrflve’ Jason
+_
+Port1ons ofprosecut1on h1story ofU.S. Appl. No. 13/424,364, ma1led
+
+7,872,496 B2
+7,898,291 B2
+7,928,761 B2
+7,948,266 B2
+8,112,468 B1
+8,138,789 B2
+8,159,264 B2
+
+1/2011
+3/2011
+4/2011
+5/2011
+2/2012
+3/2012
+4/2012
+
+Jun. 29, 2013, Redgrave, Jason.
+Portions ofprosecution history ofU.S. Appl. No. 11/390,973, mailed
+Mar. 27. 2009. Teig. Steven. er a1.
+Portions ofprosecution history ofU.S. Appl. No. 11/391,000, mailed
+Sep. 29, 2009, Teig, Steven, et 31.
+Portions ofprosecution history ofU.S. Appl. No. 11/754,262, mailed
+Jan. 10, 2012, Redgrave, Jason, et al.
+
+Redgrave et a1‘
+
+Schmit et al.
+Rohe et a1‘
+Voogel et al.
+schmit et a1,
+Redgrave et al.
+Chandler et a1.
+Redgrave
+
+.
+
+f
+
+.
+
+h.
+
+_
+
+ort1onso prosecutron 1storyo
+
+fUS A
+. .
+
+1 N
+
+pp .
+
+o.
+
+12,901 487
+,
+
+.1 d
+
+,ma1 e
+
+US 8,598,907 B2
+Page 3
+(56)
+
+References Cited
+OTHER PUBLICATIONS
+
+Portions ofprosecution history ofU.S. Appl. No. 11/754,263, mailed
+Jan. 5, 2009, Teig, Steven, et al.
+Portions ofprosecution history ofU.S. Appl. No. 11/754,264, mailed
+Jun. 11, 2009, Caldwell, Andrew, et al.
+Portions ofprosecution history ofU.S. Appl. No. 12/206,718, mailed
+Feb. 24, 2011, Voogel, Martin, et al.
+Portions ofprosecution history ofU.S. Appl. No. 13/089,265, mailed
+Nov. 1, 2012, Voogel, Martin, et al.
+Portions ofprosecution history ofU.S. Appl. No. 13/666,211, mailed
+Feb. 28, 2013, Voogel, Martin, et al.
+Portions ofprosecution history ofU.S. Appl. No. 12/206,729, mailed
+Sep. 28, 2010, Chandler, Trevis, et al.
+
+Portions ofprosecution history ofU.S. Appl No. 12/897,778, mailed
+Feb. 7, 2012, Chandler, Trevis, et al.
+Portions ofprosecution history ofU.S. Appl. No. 12/283,130, mailed
+Jul. 10, 2012, Voogel, Martin, et al.
+Portions ofprosecution history ofU.S. Appl. No. 12/676,892, mailed
+Nov. 15, 2012, Chandler, Trevis, et al.
+Portions ofprosecution history ofU.S. Appl. No. 13/679,981, mailed
+Feb. 19, 2013, Chandler, Trevis, et al.
+International Search Report of PCT/US2008/010526, Dec. 10, 2008
+
+(mailing date), Tabula, Inc.
+Written Opinion of PCT/US2008/010526, Dec. 10, 2008 (mailing
+date), Tabula, Inc.
+International Preliminary Report of Patentability of PCT/US2008/
+010526, Mar. 9, 2010 (issuance date), Tabula, Inc.
+* cited by examiner
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 2 0f 69
+
+l00\
+
+/
+
+|_ EIOYagE _|
+
+.
+
+US 8,598,907 B2
+
+\
+
+(I
+
+‘\
+
+| Elements | /
+I DID-l?
+
+l
+
+\
+\
+
+l |
+
+|
+|
+
+0
+o
+a
+
+|
+3
+| Q
+
+|
+
+t
+
+l
+Context
+.
+Swncher
+
+0
+I o
+
+l \
+
+I
+
+I
+I \
+I BID-r)‘
+
+/
+
+|_ _ 1_m_
+
+|
+
+‘
+r
+
+,
+
+\
+
+m
+
+Con?gurable
+.
+.
+Crreurt
+
+l o
+
+/
+
+\ \
+
+m
+
+/
+
+210
+
+Column of Storage Cells
+
+‘
+
+,_ _ _
+
+/
+
+240
+
+1St Bit c611
+
+I
+
+' ‘
+
+Row
+
+Storage-Cells Arranged 1n Two Columns
+
+N
+
+\
+
+15t Bit Cell
+
+A
+‘220
+
+240
+
+nd
+
+_
+
+Row
+
+I
+
+—
+
+.
+
+3 Blt Cell
+
+|..
+
+Row
+
+_
+
+—
+
+0
+
+a
+
+\\
+
+I
+
+Row
+
+\
+rd
+
+2 Blt Cell
+
+— 2nct Bit Cell
+
+th
+
+-
+
+4 Brt Cell
+Row
+
+Q
+
+a
+
+o
+
+a
+
+‘225
+
+(N-l)“ Bit
+
+NTh Bit Cell
+
+Cell Row
+
+Row
+
+N‘h Bit c611
+Row
+
+225
+WL]
+
+'
+
+15t Bit C611
+2l7\
+
+f0
+’
+
+L, 2'1d Bit C611 6 a aL, NTh Bit Cell
+
+Column
+
+Column
+
+Column
+
+BL]
+
+BLZ
+
+BLN
+
+220\\
+Figure 2
+
+230
+
+US. Patent
+
+Dec. 3, 2013
+
+I
+
+15 stage :
+
+Odd/Even _) Decoder
+
+\
+
+Pzmi $3 SE :
+\
+
+‘
+
+Sheet 3 0f 69
+
+\
+
+220
+
+I
+
+>
+
+I
+
+US 8,598,907 B2
+
+18[ Stage
+
+Decoder
+
+2"d Stage
+
+320
+
+340
+
+12%
+
+‘I’
+
+l
+
+»
+
+\\~__1_20a_
+
+-"
+
+”’-"'____~\\\
+/ '
+
+’
+
+15‘ Stage
+
+2nd Stage
+
+\
+
+—>
+
+\
+
+330
+
+.
+
+340
+
+320
+
+\
+
+d
+
+lat Stage
+/
+
+\ \ ‘ ‘
+
+120C
+
+'
+
+a
+
+_
+
+—
+
+—
+
+_
+
+~
+
+‘
+
+350
+
+1
+
+I
+/
+
+/ /
+
+_
+
+\
+
+1st stage
+
+Decoder
+
+2"rl Stage
+
+320
+
+340
+
+Part of SE F,
+110
+
+\
+
+_
+
+\
+
+Decoder
+
+330
+
+\
+
+I
+
+/
+
+\
+
+2n Stage/
+_>
+
+’_ f /
+
+v
+
+120d
+I
+
+I /
+
+‘—__ D \
+
+Decoder
+
+(
+
+\
+
+\
+
+\ \ \
+
+l20e
+
+_ , /
+
+|
+
+Storage
+
+|
+
+Elements
+
+| DID-'?
+l
+
+|
+
+:
+
+|
+
+o
+
+l I
+
+l
+
+\
+
+| :
+
+Context
+
+| Q
+
+Switcher
+
+l \
+
+Con?gurable
+Circuit
+
+I
+
+|
+| \
+I DID-FR
+|_ _ u0_ _ |
+
+|:
+
+| a
+/
+I
+
+\
+
+120
+
+g
+r
+
+/
+
+130
+
+/
+I
+
+"'
+
+_
+
+_
+
+~
+
+\
+
+/
+
+\
+\
+
+v
+
+(/
+
+1St stage
+
+\
+
+Pmi
+
+SE
+
+—
+
+\
+
+'-
+
+_)
+
+350
+
+I
+
+2ml Stage
+
+’
+
+Storage
+
+\
+
+E‘???It
+
+340
+120f
+
+_
+
+.
+
+(
+
+_
+
+‘
+
+Decoder
+
+"
+
+_
+
+_
+
+—
+
+—
+
+_
+
+—-
+
+a
+
+_
+
+_
+
+smgle- _)
+Stage ML'X
+
+360
+
+320
+/
+,__,/'
+
+\
+/
+
+“
+
+\ \ ‘
+\
+
+320
+
+\ \
+
+/
+
+(
+
+I ’
+
+\ \__ _12_0h___',/
+
+Storage
+Eler?cnt
+
+\\
+
+110
+\ \ \
+
+Figure 3
+
+\
+
+/
+
+\\\_IZ_O—g_’//
+,,-——-_
+'
+
+_
+
+\\ _
+
+Decoder
+>
+
+/
+
+_
+
+—
+
+2nd Stage /
+
+TWO-Stage
+'
+
+MLX
+
+Decoder
+
+\
+
+_>
+
+/
+
+370
+
+320
+
+120i
+
+, I ’
+
+/
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 4 0f 69
+
+US 8,598,907 B2
+
+WLO
+
+l-Bit Storage
+
+l-Bit Storage
+
+WRO
+
+Element
+
+Element
+_
+
+PRE
+
+BL
+
+@
+
+_
+
+BL J
+
+BL
+
+B_()
+
+B1
+
+MLO
+
+MLl
+
+@
+
+BL
+
+400
+
+\
+B0
+
+MLO
+
+Y
+
+i
+
+MLl
+Y
+
+Decoder
+
+@
+DECO
+
+DECl
+
+DEC2
+
+DEC3
+
+2nd Stage
+
+2nd Stage
+
+2nd Stage
+
+2nd Stage
+
+Q
+
+Q
+
+Q
+
+Q
+
+Q0
+
+Q1
+
+Q2
+
+Q3
+
+Y
+
+Y
+
+Y
+
+INl
+
+1N2
+
+CLOCK
+
+Y
+
+Con?gurable Circuits
+
+Figure 4
+
+000
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 6 0f 69
+
+US 8,598,907 B2
+
+600\
+((0
+
+[
+
+H\
+IN
+\ Input Sensing
+
+P1 |C
+
+Write port
+
+615]
+N
+
+T
+
+X
+
+“i2
+
+WL]
+WRl
+
+610 /
+
+--
+
+“
+
+04}
+Storage Cell
+
+WL2
+WR2
+
+Storage Cell
+
+BL
+
+Read Port
+620
+
+Figure 6A
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 7 0f 69
+
+CLK
+
+WRl
+
+Write enabled
+
+WLl
+
+read enabled
+
+WL2
+
+IN
+
+Write
+
+BL
+
+Figure 6B
+
+US 8,598,907 B2
+
+US. Patent
+
+700
+
+Dec. 3, 2013
+
+Sheet 8 0f 69
+
+US 8,598,907 B2
+
+\
+740
+
+“i E“ P3:||°
+
+X
+
+4&4 P21 |"_
+
+Input Sensing / Pre-charge
+PRE
+
+WLl
+
+750/’ —|n1‘—4‘:::>(}
+
+'3‘
+
+Storage Cell 1
+
+WL2
+
+750 /
+
+/
+
+|_|
+
+{>6
+
+|_|
+
+Storage Cell 2
+6
+Q
+
+_
+
+BL
+
+@
+
+BL
+
+[
+
+Read/Write Port
+710
+
+Figure 7A
+
+]
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 9 0f 69
+
+US 8,598,907 B2
+
+CLK
+
+PRE
+
+WLl
+
+pre
+
+pre
+
+eval
+
+BL
+
+Figure 7B
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 10 0f 69
+
+US 8,598,907 B2
+
+800
+
+\
+
+Input Sensing / Equalization :
+p1
+
+J21?
+
+463
+
+|_m
+“dX
+|__Hn|
+lmmsS arm
+
+i
+
+Q
+r
+2E1
+
+m.
+m
+M
+VR
+E
+
+/m[
+w
+1m“ m
+F9
+
+n
+
+DAM
+.w
+
+E
+
+F
+
+]
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 11 0f 69
+
+CLK
+
+WLl
+
+eval
+
+WLZ
+
+eval
+
+BL
+
+Figure 8B
+
+US 8,598,907 B2
+
+US. Patent
+
+Dec. 3, 2013
+
+900\
+
+Sheet 12 0f 69
+
+US 8,598,907 B2
+
+Input Sensing / Pre-charge
+
+[TV
+
+4 P1
+
+/V
+
+940
+
+_<1 p2 p4 |C
+
+X
+
+M
+
+. :
+g).
+
+¢| p5 p3
+
+RW PRE
+
+SC*RW PRE
+
+RW WLl
+SC*RW WLl
+
+950 /
+
+Storage Cell
+
+950 /
+
+Storage Cell
+
+RW WL2
+SC*RW WL2
+
+a
+
+BL
+
+Figure 9A
+
+[
+
+B_L
+
+Read/371VSite Port
+
+]
+
+US. Patent
+
+Dec. 3, 2013
+
+Sheet 13 0f 69
+
+SC*RW PRE
+
+RW WLl
+
+BL
+
+Write
+
+Figure 9B
+
+read
+
+US 8,598,907 B2
+
+US. Patent
+
+1000
+
+Dec. 3, 2013
+
+\
+
+Sheet 14 0f 69
+
+US 8,598,907 B2
+
+Input Sensing / Pre-charge
+
+RW
+
+I
+
+l nl
+
+1040 /
+
+RW PRE
+
+RW WL1
+
+??‘Rw WL1
+
+.1.
+
+_u_
+
+_|_|_
+VDDCELL
+
+1050
+
+/r’
+
+RW W12
+
+Storage Cell
+--------------------------------------------------- "
+
+S—C*RW WLZ
+
+VDDCELL
+\
+
+/ ’
+
+1050 /
+
+Storage Cell
+0
+9
+
+BL
+
+0
+
+Read/Write Port
+1010
+
+Figure 10A
+
+VDDCELL
+
+\
+
+US. Patent
+
+Dec. 3, 2013
+
+US 8,598,907 B2
+
+Sheet 15 0f 69
+
+CLK
+
+RW PRE
+
+RW WLl
+
+eval
+
+read
+
+BL
+
+Figure 108
+
+US. Patent
+
+1100
+
+Dec. 3, 2013
+
+Sheet 16 0f 69
+
+US 8,598,907 B2
+
+\
+
+I
+
+\
+rr
+
+Storage Element
+BL
+
+1110
+
+B_L
+
+/\
+1140
+
+1150
+
+\_/
+1 120
+
+6
+
+Q
+I
+ml
+
+2 Stage / Decoder
+
+\
+
+I
+
+\
+
+—|E2
+
+\\
+
+//
+\
+
+V
+/ /
+
+1170
+
+'’
+
+§
+
+i
+
+Q
+
+6
+
+0
+
+0
+
+restricted
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+hold state
+
+Figure 11
+
+/
+
+US. Patent
+
+Dec. 3, 2013
+
+1200\
+rr
+
+ROWCLK
+
+Sheet 17 0f 69
+
+US 8,598,907 B2
+
+.0.
+
+Storage
+Element
+11]
+BL
+1220
+B_L
+
+3| E1
+
+p21 1»—
+1240
+1210
+
+Figure 12
+
+

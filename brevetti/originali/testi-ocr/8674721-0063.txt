@@ -1,0 +1,175 @@
+US 8,674,721 B2
+
+15
+
+may also be supplied to another destination circuit (e.g., to
+another interconnect circuit that is nearby or far away). In
+some embodiments, some combination of short-term storage
+elements and long-term storage elements of an interconnect
+circuit are performing a storage operation at any given time
+(i.e., one or more of the short-term storage elements and/or
+the long term storage element may perform a storage opera-
+tion). In some embodiments, all of the short-term and long-
+term storage elements of an interconnect circuit perform stor-
+age operations at any given time. In some embodiments, none
+of the short-term or long-term storage elements of an inter-
+connect circuit perform storage operations at any given time.
+
+Tn some embodiments, the routing fabric includes inter-
+connect circuits with at least one storage element located at
+their input stage. For a particular interconnect circuit that
+connects a particular source circuit to a particular destination
+circuit, the input of the particular interconnect circuit’s stor-
+age element connects to an output of the source circuit. When
+enabled, the storage element holds the input of the intercon-
+nect circuit fora particular duration (e.g., for one or more user
+design clock cycles or one or more sub-cycles). Such a stor-
+age element may be used to hold the value at the input of the
+interconnect circuit while the interconnect circuit is not being
+used to route data, while the interconnect circuit is being used
+to route data that is being held by the storage element, or while
+the interconnect circuit is being used to route data that the
+interconnect circuit receives along another one of its inputs.
+In some embodiments, the storage element may be a short-
+term storage element (because its storage operation prevents
+the interconnect circuit from receiving other data on that
+input).
+
+In some embodiments, the storage elements are config-
+urable storage elements that are controlled by configuration
+data. In some of these embodiments, each configurable stor-
+age element is controlled by a separate configuration data
+signal, while in other of these embodiments, multiple config-
+urable storage elements are controlled by a single configura-
+tion data signal.
+
+The storage elements described above are transparent (or
+unclocked) storage elements that can controllably store data
+for arbitrary durations of time (i.e., the control of these stor-
+age elements is not necessarily defined with reference to a
+clock signal). In some embodiments, some or all of these
+storage elements are controlled by user design signals. In
+some embodiments, some or all of these storage elements are
+configurable storage elements whose storage operation is
+controlled by a set of configuration data stored in the IC. For
+instance, in some embodiments, the set of configuration bits
+determines the configuration cycles in which a short-term or
+long-term storage element receives and/or stores data. In
+some embodiments, some or all of these transparent storage
+elements are hybrid storage elements whose storage opera-
+tion is at least partly controlled by a combination of configu-
+ration data and user design signals. In some embodiments,
+some or all of these transparent storage elements may also be
+at least partly controlled by a clock signal or a signal derived
+from a clock signal.
+
+In addition to the transparent storage elements described
+above, in some embodiments, the routing fabric includes
+clocked storage elements. In some embodiments, each
+clocked storage element includes at least one input, at least
+one output, and a series of clocked delay elements connected
+sequentially. In some embodiments, each clocked delay ele-
+ment has at least one data input and at least one data output,
+where the data supplied to the input is stored during one clock
+cycle (or sub-cycle, etc.) and the stored data is provided at the
+output one clock cycle later. For a particular clocked storage
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+16
+
+element that connects a particular source circuit to a particu-
+lar destination circuit, the input of the particular clocked
+storage element connects to an output of the source circuit,
+while the output of the particular clocked storage element
+connects to an input of the destination circuit.
+
+In some embodiments, each clocked storage element
+receives a clock signal. The clock signal controls whether the
+storage element stores a signal received at its input and pro-
+vides a previously-stored signal to its output. In some
+embodiments, the clocked storage elements allow new data to
+be stored during each clock cycle (or reconfiguration cycle,
+user design cycle, sub-cycle, etc.). For example, data at the
+input may be stored on each rising edge of the clock signal. In
+addition, some embodiments of the clocked storage element
+provide previously-stored data during each clock cycle. For
+example, new data may be provided at the output on every
+falling edge of the clock signal. In some embodiments, data
+received at the clocked storage element’s input is stored dur-
+ing a particular clock cycle, while data stored during a previ-
+ous clock cycle is simultaneously provided at its output.
+
+As noted above, the clocked storage elements of some
+embodiments include one or more clocked delay elements.
+The number of delay elements alters the performance of the
+clocked storage element. For example, in a clocked storage
+circuit including two clocked delay elements, data may be
+stored during a particular clock cycle, while the data stored.
+two clock cycles earlier is provided at the output. By using
+clocked storage elements placed between a source and desti-
+nation circuit, such storage elements may be used to continu-
+ously store data from the source circuit during each clock
+cycle while simultaneously providing previously-stored data
+to the destination circuit.
+
+In some embodiments, the routing fabric includes control-
+lable clocked storage elements. In some embodiments, each
+controllable clocked storage element includes at least one
+input, at least one output, a configurable interconnect circuit
+with multiple inputs, and a series of clocked delay elements
+connected sequentially. In addition, some embodiments con-
+nect each input of the configurable interconnect circuit to an
+output of one of the clocked delay elements. For a particular
+controllable clocked storage element that connects a particu-
+lar source circuit to a particular destination circuit, the input
+of the particular controllable storage element connects to an
+output of the source circuit, while the output of the particular
+controllable storage element connects to an input of the des-
+tination circuit.
+
+In some embodiments, the configurable interconnect cir-
+cuit has a set of inputs, a set of select lines, and at least one
+output. The configurable interconnect circuit of some
+embodiments selects an input from the set of inputs based on
+data supplied to the set of select lines. In some embodiments,
+the configurable interconnect circuit is controlled by configu-
+ration data supplied to its select lines. In some embodiments,
+the configurable interconnect circuit is controlled by user
+design data supplied to its select lines. In some embodiments,
+the configurable interconnect circuit is controlled by a com-
+bination of configuration data and user design data supplied
+to its select lines.
+
+In some embodiments, each controllable clocked storage
+element receives a clock signal and a control signal for con-
+trollably storing a signal received at its input and controllably
+providing a signal to its output. In some embodiments, the
+controllable clocked storage element allows new data to be
+stored during each clock cycle (or reconfiguration cycle, user
+design cycle, etc.). In addition, some embodiments of the
+controllable clocked storage element provide previously-
+stored data during each clock cycle. By using controllable
+

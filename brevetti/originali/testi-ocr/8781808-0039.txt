@@ -1,0 +1,52 @@
+Figure 29 $598
+
+Set the present simulation time to 0
+
+S602
+Control all of local simulations to run in expected-input/expected-output run
+mode, and obtain present simulation time of each of local simulations
+
+9606
+
+Possible roll-back occurs
+from any of local simulations
+in expected-input /expected-output
+run mode
+
+If the present
+simulation time
+of every local
+simulations
+
+reaches to the
+simulation end
+
+time, GOTO W
+
+Yes
+
+1.Determine the actual roll-back/rol!-forward time from obtaining possible roll-
+back times from local simulations, in which possible roll-backs are occurred.
+
+2.Determine the run mode between the expected-input/expected-output run mode and
+the actual-input/actual-output run mode
+
+3.For each of local simulations whose run mode will be the actual-input/actual-
+output run mode, roll-back or roll-forward is selected
+
+4.Control each of local simulations, whose run mode will be the actual-input/
+
+actual-output run mode, so that corresponding roll-back or roll-forward is
+
+exercised before the corresponding local simulation runs in actual-input/actual-
+
+| _ output run mode. From|S6i16
+W 10 S670
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 37 of 55
+
+US 8,781,808 B2

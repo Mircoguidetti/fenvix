@@ -1,0 +1,162 @@
+US 7,512,728 B2
+
+117
+
+A packet scanout logic is provided for each of the signal
+groups. In this example, three packet scanout logic 3033-
+3035 are provided to support the three signal groups 3050-
+3052 in FIG. 98A. Each packet scanout logic receives the
+header information, the signal group data from the event
+detector, and scan pointer. In this example, packet scanout
+3033 receives header information 3053, signal group data
+3050 from event detector 3030, and scan pointer control data
+3056 from Out Scan Pointer logic 3044. Packet scanout 3034
+receives header information 3054, signal group data 3051
+from event detector 3031, and scan pointer control] data 3057
+from Out Scan Pointer logic 3044. Packet scanout 3035
+receives header information 3055, signal group data 3052
+from event detector 3032, and scan pointer control data 3058
+from Out Scan Pointer logic 3044.
+
+The Out Scan Pointer 3044 is coupled to each of the packet
+scanout logic 3033-3035 via lines 3056-3058. An activation
+logic is provided in each of the packet scanout logic and a
+periodic control logic is provided in the Out Scan Pointer
+3044 for each of the 2-bit groups—[0:1], [2:3], [4:5], [6:7],
+and [8:9]. The periodic control logic is coupled to the activa-
+tion logic in each of the packet scanout logic to activate each
+of the 2-bit groups in succession. First the [0:1], then the
+[2:3], then the [4:5], then the [6:7], then the [8:9], and finally
+returns back to [0:1] where the cycle repeats all over again.
+The same 2-bit group for all of the signal groups in all the
+packet scanout logic 3033-3035 are activated together simul-
+taneously. Thus, the [0:1] data group in all of the packet
+scanout logic 3033-3035 is activated simultaneously while
+the other data groups are not activated. Next, the [2:3] data
+group in all of the packet scanout logic 3033-3035 is activated
+simultaneously while all other data groups are not activated,
+and so forth.
+
+In one embodiment, the activation logic in each packet
+scanout logic is a simple AND gate where one input is the data
+input and the other input is a control input which receives a
+logic “1” from the periodic control logic for some time period
+and a logic “O” for another time period. For this example ofa
+10-bit packet, the periodic control logic outputs a logic a “1”
+to the control input of the AND gate once every 5 cycles for
+each of the data groups. So for one cycle, data group [0:1] in
+all of the packet scanout logic is activated while all other data
+groups are not activated. In the next cycle, data group [2:3] in
+all of the packet scanout logic is activated while all other data
+groups are not activated. This cycle continues for data groups
+[4:5], [6:7], and [8:9].
+
+Because the Out Scan Pointer 3044 is actually activating
+the same set of data groups (e.g., [2:3]) in all of the packet
+scanout logic for all signal groups 3050-3052, theoretically
+all of these activated data groups can be transmitted out to the
+next chip. But in this example, because only 2 pinouts are
+available, additional logic is needed to select the particular
+signal group ([0:9], including the header), and hence the
+particular activated data group (e.g., [2:3]), that will be
+scanned out on those two pinouts in that packet cycle.
+
+Transmission Logic—Packet Scheduler
+
+In one embodiment, the packet scheduler uses a form of
+token ring technology to deliver the packets from one chip to
+another. Generally speaking, when a packet scheduler asso-
+ciated with a particular signal group receives a token and
+detects an event, the packet scheduler “grabs” the token and
+schedules the transmission of this packet in the next packet
+cycle. If, however, the packet scheduler receives the token but
+does not detect an event, it will pass the token to the next
+packet scheduler associated with another signal group. At the
+end of each packet cycle, the packet scheduler that grabbed
+
+15
+
+Ne
+ca
+
+w
+ca
+
+&
+oS
+
+118
+
+the token will pass the token to the next packet scheduler
+associated with another packet.
+
+With this implementation, the packet scheduler skips idle
+packets (i.c., those signal groups which did not change in
+value) and prevents them from being delivered to another
+chip. Also, this scheme guarantees that all event packets have
+a fair chance to be delivered to the other designated chip.
+
+Each packet scheduler receives an event input from its
+corresponding event detector and another input from the Ou
+Scan Pointer 3044. Each packet scheduler is coupled to
+another adjacent packet scheduler so that all the packet sched-
+uler is tied together in a circular loop configuration. Finally,
+each packet scheduler outputs a control output to a packe'
+selector.
+
+In this example, packet scheduler 3036 receives an even
+input from event detector 3030 via line 3062 and a scan
+pointer input from Out Scan Pointer 3044 via line 3065.
+Packet scheduler 3037 receives an event input from even
+detector 3031 via line 3063 and a scan pointer input from Ow
+Scan Pointer 3044 via line 3066. Packet scheduler 3038
+receives an event input from event detector 3032 via line 3064
+and a scan pointer input from Out Scan Pointer 3044 via line
+3067. With these inputs, each packet scheduler knows
+whether its corresponding event detector has detected an
+event and which of the 2-bit data groups is currently active.
+
+The packet schedulers collectively are also tied together in
+a circular loop configuration for token ring passing. Packe'
+scheduler 3036 is coupled to packet scheduler 3037 via line
+3068, packet scheduler 3037 is coupled to packet scheduler
+3038 via line 3069, and packet scheduler 3038 is coupled to
+packet scheduler 3036 via line 3070. Thus, when a packe
+scheduler associated with a particular signal group receives a
+token and receives an event input from its corresponding
+event detector, the packet scheduler “grabs” the token and
+schedules the transmission of this packet in the next packe
+cycle. If, however, the packet scheduler receives the token bu
+does not receive an event input from its corresponding even
+detector, it will pass the token to the next packet scheduler
+associated with another signal group. A packet scheduler wil
+only “grab” the token ifit has also received a event input from
+its corresponding event detector. If there’s no event, the
+packet scheduler will not “grab” the token; it will pass it on to
+the next packet scheduler. At the end of each packet cycle, the
+packet scheduler that grabbed the token will pass the token to
+the next packet scheduler associated with another packet.
+Each packet scheduler 3036-3038 also outputs a control
+output 3071-3073 to the packet selector 3039. This control
+output dictates which of the packets among the signal groups
+have been selected for transmission across the chip’s pinouts.
+How long does a packet scheduler grab the token before
+passing it to the next packet scheduler? The packet scheduler
+needs to grab the token for as long as necessary to transmit an
+entire packet. This implies that the packet scheduler must
+keep track of whether an entire cycle of data groups compris-
+ing the packet has been scanned out or not. How? Each packet
+scheduler receives information about the scanout pointers.
+Packet scheduler 3036 receives scanout pointer information
+via line 3065, packet scheduler 3037 receives scanout pointer
+information via line 3066, and scheduler 3038 receives
+scanout pointer information via line 3067.
+
+When a packet scheduler grabs a token, it notes the infor-
+mation from the scanout pointer to determine which data
+group has been activated for scanout. As the Out Scan Pointer
+activates data groups in succession (i.e., [0:1], [2:3], [4:5],
+[6:7], and [8:9]), the packet scheduler notes these scanout
+pointer information. When the packet scheduler notes that a
+full cycle of data groups has been activated (and hence, the
+

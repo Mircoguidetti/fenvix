@@ -1,0 +1,176 @@
+US 8,456,190 B2
+
+19
+
+output) of the reconfigurable storage element. In some
+embodiments a direct connection may include multiple wires,
+vias, buffers, and/or non-configurable circuits. In some
+embodiments, a reconfigurable storage element may be con-
+figured, based on a configuration data, to either pass-through
+a value during a particular reconfiguration cycle, or hold a
+value that it was outputting during a previous reconfiguration
+cycle. In some of these embodiments, the reconfigurable stor-
+age elements are short-term storage elements and/or long-
+term storage elements.
+
+In some embodiments, a user design that includes multiple
+user operations is received and each of the user operations is
+assigned to at least one reconfigurable circuit to be performed
+during at least one reconfiguration cycle. Some of these
+embodiments identify any reconfigurable circuits that have
+outputs that are not examined by other circuits during a par-
+ticular reconfiguration cycle. For that particular reconfigura-
+tion cycle, some embodiments define a configuration for a
+particular reconfigurable storage element associated with the
+identified reconfigurable circuit that directs the particular
+reconfigurable storage element to hold a value that it was
+outputting in a prior reconfiguration cycle, in order to prevent
+unnecessary transitions at the output of the particular recon-
+figurable storage element.
+
+In some embodiments, several of the reconfigurable cir-
+cuits are reconfigurable interconnect circuits. In some
+embodiments, each reconfigurable interconnect circuit has a
+set of inputs, a set of select lines, and at least one output. The
+reconfigurable interconnect circuit of some embodiments
+selects an input from the set of inputs based on data supplied
+to the set of select lines. In some embodiments, the reconfig-
+urable interconnect circuit is controlled by configuration data
+supplied to its select lines.
+
+In some embodiments, reconfigurable interconnect cir-
+cuits, each associated with a reconfigurable storage element,
+are identified as having an input and an output that are not
+examined during a particular reconfiguration cycle. In some
+embodiments, a configuration is defined for each reconfig-
+urable storage element associated with each identified recon-
+figurable interconnect circuit that directs the reconfigurable
+storage element to hold a value it was outputting in a recon-
+figuration cycle prior to the particular reconfiguration cycle.
+In addition, a configuration is defined for each identified
+reconfigurable interconnect circuit directing it to select an
+input that is directly connected to the particular reconfig-
+urable storage element associated with the identified recon-
+figurable interconnect circuit in order to prevent unnecessary
+transitions at the output of the identified reconfigurable inter-
+connect circuit.
+
+Although the processes above were discussed with refer-
+ence to reconfiguration cycles and circuits, some embodi-
+ments may use configurable circuits and cycles to implement
+these processes. In addition, while the processes were
+described with reference to particular circuits and specific
+combinations or arrangements of these circuits, some
+embodiments may be implemented with different combina-
+tions or arrangements of the circuit elements.
+
+Several more detailed embodiments of the invention are
+described in the sections below. Before describing these
+embodiments further, an overview of the configurable IC
+architecture used by some embodiments to implement the
+routing fabric with storage elements is given in Section IT
+below. This discussion is followed by the discussion in Sec-
+tion III of an overview of the reconfigurable IC architecture
+used by some embodiments to implement the routing fabric
+with storage elements. Next, Section IV describes various
+implementations of a configurable IC that includes storage
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+20
+
+elements in its routing fabric. This description is followed by
+the discussion in Section V of various implementations of a
+configurable IC that includes clocked storage elements. Next,
+Section VI describes the use of the different storage elements
+located within the routing fabric of a configurable IC. Last,
+Section VII describes an electronics system that has an IC
+which implements some of the embodiments of the invention.
+II. Configurable IC Architecture
+
+An IC is a device that includes numerous electronic com-
+ponents (e.g., transistors, resistors, diodes, etc.) that are
+embedded typically on the same substrate, such as a single
+piece of semiconductor water. These components are con-
+nected with one or more layers of wiring to form multiple
+circuits, such as Boolean gates, memory cells, arithmetic
+units, controllers, decoders, etc. An IC is often packaged as a
+single IC chip in one IC package, although some IC chip
+packages can include multiple pieces of substrate or wafer.
+
+A configurable IC is an integrated circuit that has config-
+urable circuits. A configurable circuit is a circuit that can
+“configurably” perform a set of operations. Specifically, a
+configurable circuit receives a configuration data set that
+specifies the operation that the configurable circuit has to
+perform in the set of operations that it can perform. In some
+embodiments, configuration data is generated outside of the
+configurable IC. In these embodiments, a set of software tools
+typically converts a high-level IC design (e.g., a circuit rep-
+resentation or a hardware description language design) into a
+set of configuration data bits that can configure the config-
+urable IC (or more accurately, the configurable IC’s config-
+urable circuits) to implement the IC design.
+
+Examples of configurable circuits include configurable
+interconnect circuits and configurable logic circuits. A logic
+circuit is a circuit that can perform a function on a set of input
+data that it receives. A configurable logic circuit is a logic
+circuit that can be configured to perform different functions
+on its input data set.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of ways. An interconnect circuit can connect two terminals or
+pass a signal from one terminal to another by establishing an
+electrical path between the terminals. Alternatively, an inter-
+connect circuit can establish a connection or pass a signal
+between two terminals by having the value of a signal that
+appears at one terminal appear at the other terminal. In con-
+necting two terminals or passing a signal between two termi-
+nals, an interconnect circuit in some embodiments might
+invert the signal (i.e., might have the signal appearing at one
+terminal inverted by the time it appears at the other terminal).
+In other words, the interconnect circuit of some embodiments
+implements a logic inversion operation in conjunction to its
+connection operation. Other embodiments, however, do not
+build such an inversion operation in some or all of their
+interconnect circuits.
+
+The configurable IC of some embodiments includes con-
+figurable logic circuits and configurable interconnect circuits
+for routing the signals to and from the configurable logic
+circuits. In addition to configurable circuits, a configurable IC
+also typically includes non-configurable circuits (e.g., non-
+configurable logic circuits, interconnect circuits, memories,
+etc.).
+
+In some embodiments, the configurable circuits might be
+organized in an arrangement that has all the circuits organized
+in an array with several aligned rows and columns. In addi-
+tion, within such a circuit array, some embodiments disperse
+other circuits (e.g, memory blocks, processors, macro
+blocks, IP blocks, SERDES controllers, clock management
+units, etc.). FIGS. 4-6 illustrate several configurable circuit

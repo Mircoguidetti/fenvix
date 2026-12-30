@@ -1,0 +1,151 @@
+US 7,512,728 B2
+
+55
+
+evaluation in the hardware model during emulation. As dis-
+cussed with respect to FIG. 4, the clock analysis is performed
+in step 305. To further elaborate on this clock analysis pro-
+cess, FIG. 16 shows a flow diagram in accordance with one
+embodiment of the present invention. FIG. 16 also shows the
+gated data analysis.
+
+The SEmulation system has the complete model of the
+user’s circuit design in software and some portions of the
+user’s circuit design in hardware. These hardware portions
+include the clock components, especially the derived clocks.
+Clock delivery timing issues arise due to this boundary
+between software and hardware. Because the complete model
+is in software, the software can detect clock edges that affect
+register values. In addition to the software model of the reg-
+isters, these registers are physically located in the hardware
+model. To ensure that the hardware registers also evaluate
+their respective inputs (i.e., moving the data at the D input to
+the Q output), the software/hardware boundary includes a
+software clock. The software clock ensures that the registers
+in the hardware model evaluate correctly. The software clock
+essentially controls the enable input of the hardware register
+rather than controlling the clock input to the hardware register
+components. This software clock avoids race conditions and
+accordingly, precise timing control to avoid hold-time viola-
+tions is not needed. The clock network and gated data logic
+analysis process shown in FIG. 16 provides a way of model-
+ing and implementing the clock and data delivery system to
+the hardware registers such that race conditions are avoided
+anda flexible software/hardware boundary implementation is
+provided.
+
+As discussed earlier, primary clocks are clock signals from
+test-bench processes. All other clocks, such as those clock
+signals derived from combinational components, are derived
+or gated clocks. A primary clock can derive both gated clocks
+and gated data signals. For the most part, only a few (e.g.,
+1-10) derived or gated clocks are in the user’s circuit design.
+These derived clocks can be implemented as software clocks
+and will stay in software. If a relatively large number (e.g.,
+more than 10) of derived clocks are present in the circuit
+design, the SEmulation system will model them into hard-
+ware to reduce I/O overhead and maintain the SEmulation
+system’s performance. Gated data is data or control input ofa
+register other than the clock driven from the primary clock
+through some combinational logic.
+
+The gated data/clock analysis process starts at step 500.
+Step 501 takes the usable source design database code gen-
+erated from the HDL code and maps the user’s register ele-
+ments to the SEmulation system’s register components. This
+one-to-one mapping of user registers to SEmulation registers
+facilitates later modeling steps. In some cases, this mapping is
+necessary to handle user circuit designs which describe reg-
+ister elements with specific primitives. Thus, for RTL level
+code, SEmulation registers can be used quite readily because
+the RTL level code is at a high enough level, allowing for
+varying lower level implementations. For gate level netlist,
+the SEmulation system will access the cell library of compo-
+nents and modify them to suit the particular circuit design-
+specific logic elements.
+
+Step 502 extracts clock signals out of the hardware model’s
+register components. This step allows the system to determine
+primary clocks and derived clocks. This step also determines
+all the clock signals needed by various components in the
+circuit design. The information from this step facilitates the
+software/hardware clock modeling step.
+
+Step 503 determines primary clocks and derived clocks.
+Primary clocks originate from test-bench components and are
+modeled in software only. Derived clocks are derived from
+
+30
+
+56
+
+combinational logic, which are in turn driven by primary
+clocks. By default, the SEmulation system of the present
+invention will keep the derived clocks in software. If the
+number of derived clocks is small (e.g., less than 10), then
+these derived clocks can be modeled as software clocks. The
+number of combinational components to generate these
+derived clocks is small, so significant I/O overhead is not
+added by keeping these combinational components residing
+in software. If, however, the number of derived clocks is large
+(e.g., more than 10), these derived clocks may be modeled in
+hardware to minimize I/O overhead. Sometimes, the user’s
+circuit design uses a large number of derived clock compo-
+nents derived from primary clocks. The system thus builds the
+clocks in hardware to keep the number of software clocks
+small.
+
+Decision step 504 requires the system to determine if any
+derived clocks are found in the user’s circuit design. If not,
+step 504 resolves to “NO” and the clock analysis ends at step
+508 because all the clocks in the user’s circuit design are
+primary clocks and these clocks are simply modeled in soft-
+ware. If derived clocks are found in the user’s circuit design,
+step 504 resolves to “YES” and the algorithm proceeds to step
+505.
+
+Step 505 determines the fan-out combinational compo-
+nents from the primary clocks to the derived clocks. In other
+words, this step traces the clock signal datapaths from the
+primary clocks through the combinational components. Step
+506 determines the fan-in combinational components from
+the derived clocks. In other words, this step traces the clock
+signal datapaths from the combinational components to the
+derived clocks. Determining fan-out and fan-in sets in the
+system is done recursively in software. The fan-in set of a net
+N is as follows:
+
+FanIn Set of a net N:
+
+find all the components driving net N;
+for each component X driving net N do:
+if the component X is not a combinational component then
+return;
+else
+for each input net Y of the component X
+add the FanIn set W of net Y to the FanIn Set of net N
+end for
+add the component X into N;
+end if
+endfor
+
+A gated clock or data logic network is determined by
+recursively determining the fan-in set and fan-out set ofnet N,
+and determining their intersection. The ultimate goal here is
+to determine the so-called Fan-In Set of net N. The net N is
+typically a clock input node for determining the gated clock
+logic from a fan-in perspective. For determining the gated
+data logic from a fan-in perspective, net N is a clock input
+node associated with the data input at hand. If the node is on
+a register, the net N is the clock input to that register for the
+data input associated with that register. The system finds all
+the components driving net N. For each component X driving
+net N, the system determines if the component X is a combi-
+national component or not. If each component X is not a
+combinational component, then the fan-in set of net N has no
+combinational components and net N is a primary clock.
+
+If, however, at least one component X is a combinational
+component, the system then determines the input net Y of the
+component X. Here, the system is looking further back in the
+circuit design by finding the input nodes to the component X.

@@ -1,0 +1,28 @@
+U.S. Patent Apr. 30, 2013 Sheet 46 of 56 US 8,434,045 B1
+
+Physical Port 4800
+
+Memory Address
+
+—Read/Write Command:
+
+Clock at 4& MHz
+
+Logical Ports 4805
+
+Data in Port 0
+—Memory Address Port 0
+—R/W Command port 0
+
+Data out Port 1———»
+
+Data in Port 2——> ‘Data out Port 2———»
+—Memory Address Port 2—>
+——R/W Command port 2—>
+
+Data in Port 3» Data out Port 3»
+
+—Memory Address Port 3—>
+——R/W Command port 3—»
+Clock at X MHz
+

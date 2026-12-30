@@ -1,0 +1,178 @@
+US 8,806,404 B2
+
+11
+
+ing. Section VI describes placement and routing processes
+that increase the number of rows that can be gated (in various
+sub-cycles). Section VII describes electronic systems that use
+such configurable ICs.
+
+Il. Configurable IC Architecture
+
+An IC is a device that includes numerous electronic com-
+ponents (e.g., transistors, resistors, diodes, etc.) that are
+embedded typically on the same substrate, such as a single
+piece of semiconductor wafer. These components are con-
+nected with one or more layers of wiring to form multiple
+circuits, such as Boolean gates, memory cells, arithmetic
+units, controllers, decoders, etc. An IC is often packaged as a
+single IC chip in one IC package, although some IC chip
+packages can include multiple pieces of substrate or wafer.
+
+A configurable IC is an integrated circuit that has config-
+urable circuits. A configurable circuit is a circuit that can
+“configurably” perform a set of operations. Specifically, a
+configurable circuit receives a configuration data set that
+specifies the operation that the configurable circuit has to
+perform in the set of operations that it can perform. In some
+embodiments, configuration data is generated outside of the
+configurable IC. In these embodiments, a set of software tools
+typically converts a high-level user design (e.g., a circuit
+representation or a hardware description language design)
+into a set of configuration data bits that can configure the
+configurable IC (or more accurately, the configurable IC’s
+configurable circuits) to implement the user design.
+
+Examples of configurable circuits include configurable
+interconnect circuits and configurable logic circuits. A logic
+circuit is a circuit that can perform a logical operation ona set
+of input data that it receives. A configurable logic circuit is a
+logic circuit that can be configured to perform different logi-
+cal operations on its input data set.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of ways. An interconnect circuit can connect two terminals or
+pass a signal from one terminal to another by establishing an
+electrical path between the terminals. Alternatively, an inter-
+connect circuit can establish a connection or pass a signal
+between two terminals by having the value of a signal that
+appears at one terminal appear at the other terminal. In con-
+necting two terminals or passing a signal between two termi-
+nals, an interconnect circuit in some embodiments might
+invert the signal (i.e., might have the signal appearing at one
+terminal inverted by the time it appears at the other terminal).
+In other words, the interconnect circuit of some embodiments
+implements a logic inversion operation in conjunction to its
+connection operation. Other embodiments, however, do not
+build such an inversion operation in some or all of their
+interconnect circuits.
+
+The configurable IC of some embodiments includes con-
+figurable logic circuits and configurable interconnect circuits
+for routing the signals to and from the configurable logic
+circuits. In addition to configurable circuits, a configurable IC
+also typically includes non-configurable circuits (e.g., non-
+configurable logic circuits, interconnect circuits, memories,
+etc.).
+
+In some embodiments, the configurable circuits might be
+organized in an arrangement that has all the circuits organized
+in an array with several aligned rows and columns. In addi-
+tion, within such a circuit array, some embodiments disperse
+other circuits (e.g. memory blocks, processors, macro
+blocks, IP blocks, SERDES controllers, clock management
+units, etc.). FIG. 3 illustrates a configurable circuit arrange-
+ment/architecture of some embodiments.
+
+The architecture of FIG. 3 is formed by numerous config-
+urable tiles 305 that are arranged in an array with multiple
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+12
+
+rows and columns. In FIG. 3, each configurable tile includes
+a configurable three-input (look-up table) LUT 310, three
+configurable input-select multiplexers 315, 320, and 325, and
+two configurable routing multiplexers (MUXes) 330 and 335.
+ICs of different embodiments have different numbers of con-
+figurable interconnect circuits (e.g., routing MUXes 330 and
+335). For instance, some embodiments may have eight con-
+figurable interconnect circuits while others may have more or
+fewer such circuits. For each configurable circuit, the config-
+urable IC 300 includes a set of storage elements (e.g., a set of
+SRAM cells) for storing a set of configuration data bits. Note
+that storage elements may alternatively be referred to as stor-
+age circuits or configuration cells.
+
+In the ICs of some embodiments, the logic circuits are
+look-up tables (LUTs) while the interconnect circuits are
+multiplexers. Also, in the ICs of some embodiments, the
+LUTs and the multiplexers are sub-cycle reconfigurable cir-
+cuits (sub-cycles of reconfigurable circuits may be alterna-
+tively referred to as “reconfiguration cycles”). The IC of some
+of such embodiments stores multiple sets of configuration
+data for a sub-cycle reconfigurable circuit, so that the recon-
+figurable circuit can use a different set of configuration data in
+different sub-cycles. Some examples of reconfigurable cir-
+cuits are described in section II]. Other configurable tiles can
+include other types of circuits, such as memory arrays instead
+of logic circuits.
+
+In FIG. 3, an input-select multiplexer (also referred to as an
+“TIMUX”) 315 is an interconnect circuit associated with the
+LUT 310 that is in the same tile as the input select multiplexer.
+One such input select multiplexer receives several input sig-
+nals for its associated LUT and passes one of these input
+signals to its associated LUT. In some embodiments, some of
+the input-select multiplexers are hybrid input-select/logic cir-
+cuits (referred to as “HMUXs”) capable of performing logic
+operations as well as functioning as input select multiplexers.
+An HMUX is a multiplexer that can receive “user-design
+signals” and configuration data along its select lines.
+
+A user-design signal within a configurable IC is a signal
+that is generated by a circuit (e.g., logie circuit) of the con-
+figurable IC. The word “user” in the term “user-design signal”
+connotes that the signal is a signal that the configurable IC
+generates for a particular application that a user has config-
+ured the IC to perform. User-design signal is abbreviated to
+user signal in some of the descriptions in this document. In
+some embodiments, a user signal is not a configuration or
+clock signal that is generated by or supplied to the config-
+urable IC. In some embodiments, a user signal is a signal that
+is a function of at least a portion of the set of configuration
+data received by the configurable IC and at least a portion of
+the inputs to the configurable IC. In these embodiments, the
+user signal can also be dependent on (i.e., can also be a
+function of) the state of the configurable IC. The initial state
+of a configurable IC is a function of the set of configuration
+data received by the configurable IC and the inputs to the
+configurable IC. Subsequent states of the configurable IC are
+functions of the set of configuration data received by the
+configurable IC, the inputs to the configurable IC, and the
+prior states of the configurable IC.
+
+In FIG. 3, a routing multiplexer (also referred to as an
+RMUX) 330 is an interconnect circuit that at a macro level
+connects other logic and/or interconnect circuits. In other
+words, unlike an input select multiplexer in these figures that
+only provides its output to a single logic circuit (i.e., that only
+has a fan out of 1), a routing multiplexer in some embodi-
+ments either provides its output to several logic and/or inter-
+connect circuits (i.e., has a fan out greater than 1), or provides
+its output to at least one other interconnect circuit.
+

@@ -1,0 +1,28 @@
+U.S. Patent Oct. 13, 1998 Sheet 29 of 46
+212
+bypass
+clk
+din[1 1:0] dout[ 11:0]
+load sout
+scan
+sin
+scan_cellx12
+FIG. 36
+2912
+i
+bypass (>
+dout[7:0]
+
+scan_cellx8 p
+
+din[11:0] =
+
+scan (9
+
+5,822,564
+
+[>dout[11:0]
+
+{> sout
+
+dout[ 11:0]

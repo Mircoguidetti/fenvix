@@ -1,0 +1,27 @@
+Figure 35
+
+Host Comput yi
+ction oftware
+
+ei
+
+Target Device Under Test
+
+43
+
+cotleins
+
+38
+
+Board-Under-Test
+(a) Overall architecture of ChipScope
+
+43
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 46 of 55
+
+US 8,781,808 B2

@@ -1,0 +1,157 @@
+US 8,674,721 B2
+
+29
+
+the routing fabric to establish a configurable storage element
+within the routing fabric outside of the routing multiplexer
+(such as multiplexer 1100).
+
+In some embodiments (e.g., some embodiments that are
+not runtime reconfigurable), the latch enable signal of FIG. 13
+or 14 (referred to as Config Data in FIG. 13 and ENABLE in
+FIG. 14) is one configuration data bit for all clock cycles. In
+other embodiments (e.g., some embodiments that are runtime
+reconfigurable), this enable signal corresponds to multiple
+configuration data sets, with each set defining the operation of
+the storage elements during differing clock cycles. These
+differing clock cycles might be different user design clock
+cycles, or different sub-cycles of a user design clock cycle or
+some other clock cycle.
+
+B. Storage Elements at Input of Routing Multiplexer
+
+FIG. 15 illustrates a circuit representation of the storage
+element 980. In some embodiments, the storage element 980
+is a latch 1505 that is built in or placed at the input stage ofa
+multiplexer 1520. In other embodiments, the latch 1505 is
+physically placed at the output of another circuit 1510, or
+within the routing fabric of the IC, and is directly connected
+to the input of the multiplexer 1520. The latch 1505 receives
+a latch enable signal. When the latch enable signal is inactive,
+the circuit simply acts as a routing circuit. On the other hand,
+when the latch enable signal is active, the circuit acts as a latch
+that holds the value that an upstream circuit 1510 was previ-
+ously outputting while the storage element 980 was serving as
+a routing circuit. Accordingly, when the multiplexer 1520 is
+not being used to route a changing input, or to select among
+inputs, the circuit 1500 can be used. By using the circuit 1500
+when the multiplexer 1520 is not being used for routing, the
+storage element 980 eliminates bit flicker along the wire
+leading to the input of multiplexer 1520. Additionally, in
+some embodiments, to conserve power, the routing multi-
+plexer may select the input 1530 where the latch 1505 has
+been placed, when the latch is enabled, which will eliminate
+bit flicker at the output 1540 of the multiplexer 1520, and
+consequently, wiring and/or any circuits connected to the
+output 1540 of the multiplexer 1520.
+
+FIG. 16 illustrates an implementation of the circuit 1600,
+where the latch is placed at the input of a routing multiplexer
+1610. In this example, the latch 1620 is placed at input 5 1630
+of the multiplexer 1610. Alternatively, the latch could be
+routed to input 5 (or any other input) through the routing
+fabric or another signal path (e.g., an interconnect circuit,
+pass transistor, buffer, or wire). Likewise, the complementary
+output of the latch 1620 is placed at (or routed to) comple-
+mentary input 5 1640 of the multiplexer 1610. In this
+example, the selection of input 5 1630 and complementary
+input 5 1640, the values stored in latch 1620 are carried along
+paths 1650 and 1660 to the outputs of multiplexer 1610. By
+holding a value in latch 1620 and selecting the corresponding
+inputs 1630 and 1640, bit flicker at the outputs of the multi-
+plexer 1610 is eliminated (and at any circuits or wires con-
+nected to those outputs).
+
+C. Storage Via a Parallel Distributed Path
+
+In different embodiments, storage elements can be defined
+at different locations in the routing fabric. FIGS. 17-33 illus-
+trate several examples, though one of ordinary skill in the art
+will realize that it is, of course, not possible to describe every
+conceivable combination of components or methodologies
+for different embodiments of the invention. One of ordinary
+skill in the art will recognize that many further combinations
+and permutations of the invention are possible.
+
+FIG. 17A presents one exemplary embodiment ofa routing
+fabric section 1700 that performs routing and storage opera-
+tions by distributing an output signal ofa routing circuit 1710
+
+35
+
+30
+
+through a parallel distributed path (“PDP”’) to a first input of
+a destination 1740, which in some embodiments might be (1)
+an input-select circuit for a logic circuit, (2) a routing circuit,
+or (3) some other type of circuit. The PDP includes a first path
+and a second path. In some embodiments, the first path 1720
+of the PDP directly connects the output of the routing circuit
+1710 to the destination 1740 (i.e., the first path 1720 is a direc
+connection that routes the output of the routing circui
+directly to the destination 1740).
+
+In some embodiments, the second parallel path 1725 runs
+in parallel with the first path 1720 and passes the output of the
+routing circuit 1710 through a controllable storage elemen
+1705, where the output may be optionally stored (e.g., when
+the storage element 1705 is enabled) before reaching a second
+input of the destination 1740. In some embodiments, the
+connection between the circuit 1710 and storage elemen
+1705 and the connection between the storage element 1705
+and the circuit 1740 are direct connections.
+
+FIG. 17A presents another exemplary embodiment of a
+routing fabric section 1760 that performs routing and storage
+operations by distributing an output signal ofa routing circut
+1710 through a PDP to a first input of a destination 1740. The
+PDP includes a first path and a second path. In some embodi-
+ments, the first path 1720 of the PDP passes the output of the
+routing circuit 1710 through a controllable storage elemen
+1705, where the output may be optionally stored (e.g. when
+the storage element 1705 is enabled) before reaching a firs
+input of the destination 1740. In some embodiments, the
+second path 1725 of the PDP passes the output of the routing
+circuit 1710 through a second controllable storage elemen
+1705, where the output may be optionally stored (e.g. when
+the storage element 1705 is enabled) before reaching a second
+input of the destination 1740. In some embodiments, the
+connection between the circuit 1710 and storage elements
+1705 and the connection between the storage elements 1705
+and the circuit 1740 are direct connections.
+
+As mentioned above, a direct connection is established
+through a combination of one or more wire segments and/or
+one or more vias. In some of these embodiments, a direc
+connection might include intervening non-configurable cir-
+cuits, such as (1) intervening buffer circuits in some embodi-
+ments, (2) intervening non-buffer, non-configurable circuits
+in other embodiments, or (3) a combination of such buffer and
+non-buffer circuits in yet other embodiments. In some
+embodiments, one or more of the connections between cir-
+cuits 1710, 1705 and 1740 are configurable connections.
+
+Because of the second parallel path, the routing circut
+1710 of FIG. 17A is used for only one clock cycle to pass the
+output into the controllable storage element 1705. Therefore,
+storage can be provided for during the same clock cycle in
+which the routing operation occurs. Moreover, the PDP
+allows the output stage of the routing circuit 1710 to remain
+free to perform routing operations (or a second storage opera-
+tion) in subsequent clock cycles while storage occurs.
+
+Some embodiments require the second parallel path of a
+PDP to reach (i.e., connect) to every destination that the first
+parallel path of the PDP reaches (i.e., connects). Some of
+these embodiments allow, however, the second parallel path
+to reach (i.e., to connect) destinations that are not reached
+(.e., that are not connected to) by the first parallel path. FIG.
+17B illustrates an example of this concept.
+
+In FIG. 17B, within routing fabric 1770, the first path 1720
+and the second path 1725 of the PDP connect to the destina-
+tion 1740. Additionally, the second path 1725 connects (e.g.,
+directly connects in some embodiments while configurably
+connecting in other embodiments) to an alternate destination
+1750. This additional connection to the destination 1750 per-
+

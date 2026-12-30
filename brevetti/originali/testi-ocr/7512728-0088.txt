@@ -1,0 +1,11 @@
+U.S. Patent Mar. 31, 2009 Sheet 87 of 102 US 7,512,728 B2
+
+Simulation target range
+
+(VCD on demand)
+aN
+t, t, b b
+
+Simulation session range
+
+FIG. 84

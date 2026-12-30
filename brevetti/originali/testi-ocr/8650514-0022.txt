@@ -1,0 +1,18 @@
+U.S. Patent Feb. 11, 2014 Sheet 20 of 29 US 8,650,514 B2
+
+Rescaled logic region
+
+input data rate = N*Ri Copy 0 of logic output data rate = N*Ro
+
+Data source :
+region
+
+1620
+
+Copy N-1 of logic
+region
+
+Clock at
+Frequency = F
+
+Figure 16

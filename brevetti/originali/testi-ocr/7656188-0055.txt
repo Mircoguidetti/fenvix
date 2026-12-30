@@ -1,0 +1,171 @@
+US 7,656,188 B2
+
+29
+
+other SiP structures are further described in United States
+patent application entitled “Method for Manufacturing a Pro-
+grammable System in Package,” filed on Mar. 15, 2005 with
+the Ser. No. 11/081,820.
+
+FIG. 54 conceptually illustrates a more detailed example of
+acomputing system 5400 that has an IC 5405, which includes
+one of the invention’s configurable circuit arrangements that
+were described above. The system 5400 can be a stand-alone
+computing or communication device, or it can be part of
+another electronic device. As shown in FIG. 54, the system
+5400 not only includes the IC 5405, but also includes a bus
+5410, a system memory 5415, a read-only memory 5420, a
+storage device 5425, input devices 5430, output devices 5435,
+and communication interface 5440.
+
+The bus 5410 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 5400. For instance, the bus
+5410 communicatively connects the IC 5410 with the read-
+only memory 5420, the system memory 5415, and the per-
+manent storage device 5425.
+
+From these various memory units, the IC 5405 receives
+data for processing and configuration data for configuring the
+IC’s configurable logic and/or interconnect circuits. When
+the IC 5405 has a processor, the IC also retrieves from the
+various memory units instructions to execute. The read-only-
+memory (ROM) 5420 stores static data and instructions that
+are needed by the IC 5410 and other modules of the system
+5400. The storage device 5425, on the other hand, is read-
+and-write memory device. This device is a non-volatile
+memory unit that stores instruction and/or data even when the
+system 5400 is off. Like the storage device 5425, the system
+memory 5415 is a read-and-write memory device. However,
+unlike storage device 5425, the system memory is a volatile
+read-and-write memory, such as a random access memory.
+The system memory stores some of the instructions and/or
+data that the IC needs at runtime.
+
+The bus 5410 also connects to the input and output devices
+5430 and 5435. The input devices enable the user to enter
+information into the system 5400. The input devices 5430 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, microphone, etc. The output devices 5435
+display the output of the system 5400.
+
+Finally, as shown in FIG. 54, bus 5410 also couples system
+5400 to other devices through a communication interface
+5440. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. One of ordinary skill in the art would appreciate that
+any other system configuration may also be used in conjunc-
+tion with the invention, and these system configurations
+might have fewer or additional components.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+
+We claim:
+
+1. An integrated circuit (IC) comprising:
+
+afirst set of configurable circuits for configurably perform-
+
+ing sets of operations based on received configuration
+data, wherein different configuration data configure a
+configurable circuit to perform different operations;
+
+a second set of configurable circuits for configurably per-
+
+forming sets of operations based on received configura-
+
+15
+
+35
+
+30
+
+tion data, wherein the first set of configurable circuits
+changes configuration data at a first frequency while a
+second set of configurable circuits changes configura-
+tion data at a second frequency that is different than the
+first frequency, wherein different configurable circuits
+change configuration data at different frequencies when
+the different configuration circuits receive configuration
+data at different frequencies;
+
+a first local signal generator for generating signals based on
+a clock signal to control the configuration frequency of
+the first set of configurable circuits; and
+
+asecond local signal generator for generating signals based
+on the clock signal to control the configuration fre-
+quency of the second set of configurable circuits.
+
+2. The IC of claim 1 further comprising data supplying
+circuitry for supplying the configuration data to the sets of
+configurable circuits, wherein a particular data supplying cir-
+cuit for the first set of configurable circuits receives configu-
+ration data at its inputs and selects a configuration data to
+supply to a configurable circuit of the first set of configurable
+circuits.
+
+3. The IC of claim 1 further comprising a set of intercon-
+nect circuits, wherein the set of interconnect circuits supply
+an output of one configurable circuit of the first set of config-
+urable circuits to an input of a configurable circuit of the
+second set of configurable circuits.
+
+4. The IC of claim 1, wherein the first set of configurable
+circuits implements an input and output interface of the IC.
+
+5. The IC of claim 4, wherein the second set of configurable
+circuits implements a user design.
+
+6. An integrated circuit (IC) comprising:
+
+a first set of configurable circuits for configurably perform-
+ing sets of operations based on received configuration
+data, wherein different configuration data configure a
+configurable circuit to perform different operations;
+
+a second set of configurable circuits for configurably per-
+forming sets of operations based on received configura-
+tion data, wherein the first set of configurable circuits
+changes configuration data at a first frequency while a
+second set of configurable circuits changes configura-
+tion data at a second frequency that is different than the
+first frequency, wherein different configurable circuits
+change configuration data at different frequencies when
+the different configuration circuits receive configuration
+data at different frequencies; and
+
+a third set of configurable circuits for configurably per-
+forming a set of operations based on received configu-
+ration data, wherein the configurable circuits of the third
+set change configuration data sets at a different fre-
+quency than the configurable circuits of the first and
+second sets.
+
+7. An electronic device comprising:
+
+an integrated circuit (IC) comprising:
+
+(a) a first set of configurable circuits for configurably
+performing sets of operations based on received con-
+figuration data, wherein different configuration data
+configure a configurable circuit to perform different
+operations;
+
+(b) a second set of configurable circuits for configurably
+performing sets of operations based on received con-
+figuration data, wherein the first set of configurable
+circuits changes configuration data ata first frequency
+while the second set of configurable circuits changes
+configuration data at a second frequency that is dif-
+ferent than the first frequency, wherein different con-
+figurable circuits change configuration data at differ-
+

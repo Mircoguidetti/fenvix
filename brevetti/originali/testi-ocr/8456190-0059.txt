@@ -1,0 +1,172 @@
+US 8,456,190 B2
+
+7
+
+Tn some embodiments, each controllable clocked storage
+element receives a clock signal and a control signal for con-
+trollably storing a signal received at its input and controllably
+providing a signal to its output. In some embodiments, the
+controllable clocked storage element allows new data to be
+stored during each clock cycle (or reconfiguration cycle, user
+design cycle, etc.). In addition, some embodiments of the
+controllable clocked storage element provide previously-
+stored data during each clock cycle. By using controllable
+clocked storage elements placed between a source and desti-
+nation circuit, such storage elements may be used to continu-
+ously store data from the source circuit during each clock
+cycle while simultaneously providing previously-stored data
+to the destination circuit. In addition, by selecting from
+among the inputs of the configurable interconnect circuit, the
+delay (in terms of the number of clock cycles) from the input
+to the output of the controllable clocked storage element may
+be selected from among several values (e.g., the data stored at
+the input during a particular clock cycle is available at the
+output either two or four clock cycles later depending on the
+state of the control signal). In some embodiments, the control
+signal is synchronous with the clock signal, while in other
+embodiments, the two signals may be asynchronous.
+
+Tn some embodiments, the routing fabric includes contig-
+urable clocked storage elements. In some embodiments, each
+configurable clocked storage element includes at least one
+input, at least one output, and a series of controllable clocked
+delay elements connected sequentially. When enabled, each
+controllable clocked delay element of some embodiments
+operates as described above in reference to the clocked delay
+element. When disabled, each controllable clocked delay ele-
+ment neither stores data supplied at its input nor provides data
+at its output. For a particular configurable clocked storage
+element that connects a particular source circuit to a particu-
+lar destination circuit, the input of the particular configurable
+clocked storage element connects to an output of the source
+circuit, while the output of the particular configurable clocked
+storage element connects to an input of the destination circuit.
+
+Each configurable clocked storage element receives a con-
+figuration signal and a clock signal for configurably storing a
+signal received at its input and configurably providing a sig-
+nal to its output. In some embodiments, the configurable
+clocked storage element allows new data to be stored during
+each clock cycle (or reconfiguration cycle, etc.). In some
+embodiments, the configurable clocked storage element pro-
+vides previously-stored data during each clock cycle. By
+using configurable clocked storage elements placed between
+asource and destination circuit, such storage elements may be
+used to continuously store data from the source circuit during
+each clock cycle while simultaneously providing previously-
+stored data to the destination circuit.
+
+In addition, in some embodiments, during each particular
+clock cycle, the configurable clocked storage element
+receives at least one configuration data signal that controls
+whether the configurable clocked storage element stores a
+signal that the configurable clocked storage element receives
+and/or whether the configurable clocked storage element
+passes a signal that the configurable clocked storage element
+received during a previous clock cycle. In other words, in
+some embodiments, configuration data may be used to pro-
+gram an arbitrary number of delay and hold clock cycles of
+the configurable clocked storage element. In some embodi-
+ments, the configuration data is provided to the control input
+of the controllable clocked delay elements. In some embodi-
+ments, the configuration signal is synchronous with the clock
+signal, while in other embodiments, the two signals may be
+asynchronous.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+8
+
+In addition to placing the clocked storage element, control-
+lable clocked storage element, or configurable clocked stor-
+age element within the routing fabric, some embodiments
+place these storage elements in other locations on the IC.
+Some embodiments include at least one configurable storage
+element, at least one controllable clocked storage element, at
+least one clocked storage element, and/or at least one config-
+urable clocked storage element in each tile of the IC. Some
+embodiments include multiple configurable storage ele-
+ments, multiple controllable clocked storage elements, mul-
+tiple clocked storage elements, and/or multiple configurable
+clocked storage elements located in the routing fabric of the
+IC, or elsewhere on the IC.
+
+In some embodiments, some or all of the clocked storage
+elements described above may be at least partly controlled by
+user design signals. In some embodiments, some or all of
+these clocked storage elements are configurable storage ele-
+ments whose storage operation is at least partly controlled by
+a set of configuration data stored in configuration data storage
+of the IC. For instance, in some embodiments, the set of
+configuration bits determines the number of clock cycles in
+which a clocked storage element presents data at its output. In
+some embodiments, the clocked storage element receives a
+signal derived from a clock signal that at least partly controls
+its storage operation.
+
+In addition to the structure and operation of the storage
+elements circuits above, some embodiments include a pro-
+cess for reducing power consumption during the operation of
+the IC by using any idle storage elements, interconnect cir-
+cuits, and/or other circuits to eliminate unnecessary toggling
+of signals in the IC. For instance, the configurable storage
+element described above that includes multiple storage ele-
+ments built in the output stage of a configurable interconnect
+circuit may be used for power savings when one or more of
+the storage elements located at its outputs is not needed for a
+routing or storage operation. The configurable storage
+element’s unused output(s) may be configured to hold its
+previous output value in order to eliminate switching at the
+output, and at any wires or other circuitry connected to the
+output (e.g., at the input of an interconnect circuit, buffer,
+etc.). Several processes to achieve reduced power consump-
+tion utilizing the storage elements discussed above are
+described below.
+
+Some embodiments of the process configure an IC that
+includes multiple reconfigurable circuits, where several of the
+reconfigurable circuits are reconfigurable storage elements
+and each of the reconfigurable storage elements has an asso-
+ciation with another reconfigurable circuit. In some embodi-
+ments, a reconfigurable storage element has an association
+with a reconfigurable circuit when an output (or input) of the
+reconfigurable circuit is directly connected to an input (or
+output) of the reconfigurable storage element. In some
+embodiments a direct connection may include multiple wires,
+vias, buffers, and/or non-configurable circuits. In some
+embodiments, a reconfigurable storage element may be con-
+figured, based on a configuration data, to either pass-through
+a value during a particular reconfiguration cycle, or hold a
+value that it was outputting during a previous reconfiguration
+cycle. In some of these embodiments, the reconfigurable stor-
+age elements are short-term storage elements and/or long-
+term storage elements.
+
+In some embodiments, a user design that includes multiple
+user operations is received and each of the user operations is
+assigned to at least one reconfigurable circuit to be performed
+during at least one reconfiguration cycle. Some of these
+embodiments identify any reconfigurable circuits that have
+outputs that are not examined by other circuits during a par-

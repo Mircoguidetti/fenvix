@@ -1,0 +1,54 @@
+U.S. Patent Jul. 24, 2012 Sheet 46 of 50 US 8,230,182 B2
+
+| Physical Port 4800
+
+——Read/Write Command
+
+Clock at 4X MHz
+
+Logical Ports 4805
+
+4810a
+4820a
+4830a
+
+Data in Port
+
+—Memory Address Port
+——R/W Command port
+
+|
+
+|
+
+|
+
+|
+
+|
+
+| 4810b
+| —Memory Address Port 1 4820b
+| ——R/W Command port 1 4830b
+|
+
+|
+
+|
+
+|
+
+|
+
+|
+
+Data in Port 2———>| 4810 Memory 4860c Data out Port 2——>
+—Memory Address Port 2—>] 4820c
+——R/W Command port 2——>| 4830c¢
+
+Data in Port 3 4810d 4860d Data out Port 3»
+
+—Memory Address Port 3 4820d
+—R/W Command port 3——>] 4830d
+Clock at X MHz: 4840a
+

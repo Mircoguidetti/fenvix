@@ -1,0 +1,92 @@
+US 8,683,410 B2
+
+27
+
+11. The non-transitory computer readable medium of claim
+10, wherein components with higher normalized metric val-
+ues are placed in later operational cycles.
+
+12. Thenon-transitory computer readable medium of claim
+9, wherein the first distance value accounts for a first number
+of intervening components between the source point of the
+signal path and the component and the second distance value
+accounts for a second number of intervening components
+between the component and the target point of the signal path.
+
+13. Thenon-transitory computer readable medium of claim
+9, wherein the first and second distance values are normalized
+topological metric values.
+
+14. The non-transitory computer readable medium of claim
+9, wherein the plurality of configurable circuits are reconfig-
+urable circuits.
+
+15. The non-transitory computer readable medium of claim
+9, wherein the operational cycle is a sub cycle of a user
+defined clock cycle.
+
+16. Thenon-transitory computer readable medium of claim
+9, wherein the set of instructions for assigning comprises a set
+of instructions for assigning an approximately equal number
+of components to each of a set of operational cycles.
+
+17. A method for mapping an integrated circuit (“IC”)
+design to an IC, the design comprising a plurality of compo-
+nents, each component in one or more signal paths, the
+method comprising:
+
+for each particular component of the plurality of compo-
+
+nents, calculating, by a computer, a normalized metric
+value based at least partially on (i) a number of compo-
+nents along a signal path that includes the particular
+component and (ii) a number of components from the
+start of the signal path to the particular component,
+
+5
+
+15
+
+28
+
+wherein the normalized metric value falls within a fixed
+numerical range to express a position of the component
+ona uniform scale that is used to express positions of all
+components with respect to each other; and
+
+assigning the plurality of components to different opera-
+
+tional cycles based at least partially on the normalized
+metric values calculated for the plurality of components,
+wherein each of the different operational cycles corre-
+sponds to a unique range of normalized metric values.
+
+18. The method of claim 17, wherein components with
+higher normalized metric values are placed in later opera-
+tional cycles.
+
+19. The method of claim 17, wherein the IC is a sub-cycle
+reconfigurable IC and the different operational cycles are
+sub-cycles of a user defined clock.
+
+20. The method of claim 17, wherein assigning the plural-
+ity of components to different operational cycles comprises:
+
+sorting the plurality of components based on the normal-
+
+ized metric values of the plurality of components; and
+assigning an approximately equal number of components
+to each operational cycle.
+
+21. The method of claim 17, wherein the normalized metric
+value for each particular component of the plurality of com-
+ponents is based at least partially on a signal path with a
+maximum number of components among all paths that
+include the particular component.
+
+22. The method of claim 17, wherein the normalized metric
+value for the particular component is further based at least
+partially on a signal delay through components along the
+signal path that includes the particular component.
+
+* * * * %

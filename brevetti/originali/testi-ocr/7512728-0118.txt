@@ -1,0 +1,148 @@
+US 7,512,728 B2
+
+29
+
+Mi; = U (mie (Vimy j)
+
+Vk
+
+A matrix is set up with all chips in the array such that each
+chip is identifiably numbered. These identifying numbers are
+set up at the top of the matrix as a column header. Similarly,
+these identifying numbers are set up along the side of the
+matrix as a row header. A particular entry at the intersection of
+a row and column in this matrix provides the direct connec-
+tivity data between the chip identified by the row and the chip
+identified by the column at which the intersections occur. For
+any distance calculation between chip i and chip j, an entry in
+the matrix M, , contains either a “1” for a direct connection or
+“OQ” for no direct connection. The index k refers to the number
+ofhops necessary to interconnect any gate in chip i to any gate
+in chip j requiring the interconnections.
+
+Initially, the connectivity matrix M,, for k-1 should be
+examined. Ifthe entry is “1,” a direct connection exists for this
+gate in chip i to the selected gate in chip j. Thus, the index or
+hop k=1 is designated as the result of M, , and this result is the
+distance between these two gates. At this point, another gate-
+to-gate connection can be examined. However, if the entry is
+“Q,” then no direct connection exists.
+
+If no direct connection exists, the next k should be exam-
+ined. This new k (i.e., k=2) can be computed by multiplying
+matrix M, , with itself; in other words, M?=M*M, where k=2.
+
+This process of multiplying M to itself until the particular
+row and column entry for chip i and chip j continues until the
+calculated result is “1” at which point the index k is selected
+as the number of hop. The operation includes ANDing mattri-
+ces M together and then ORing the ANDed results. If the
+AND operation between matrix m, ; and m, , results in a logic
+a“1” value, then a connection exists between a selected gate
+in chip i and a selected gate in chip j through any chip | within
+hop k; if not, no connection exists within this particular hop k
+and further calculation is necessary. The matrices m, ,and m, ,
+are the connectivity matrix M as defined for this hardware
+modeling. For any given gate i and gate j requiring the inter-
+connections, the row containing the FPGA chip for gate i in
+matrix m,, logically ANDed to the column containing the
+FPGA chip for gate j and m, ,. The individual ANDed com-
+ponents are ORed to determine if the resulting M,, value for
+index or hop k is a “1” or “0.” If the result is a “1,” then a
+connection exists and the index k is designated as the number
+of hops. If the result is “0,” then no connection exists.
+
+The following example illustrates these principles. Refer to
+FIGS. 35(A) to 35(D). FIG. 35(A) shows a user’s circuit
+design represented as a cloud 1090. This circuit design 1090
+may be simple or complex. A portion of the circuit design
+1090 includes an OR gate 1091 and two AND gates 1092 and
+1093. The outputs of AND gates 1092 and 1093 are coupled
+to the inputs of OR gate 1091. These gates 1091, 1092, and
+1093 may also be coupled to other portions of the circuit
+design 1090.
+
+Referring to FIG. 35(B), the components of this circuit
+1090, including the portion containing the three gates 1091,
+1092, and 1093, may be configured and placed in FPGA chips
+1094, 1095, and 1096. This particular exemplary array of
+FPGA chips has the interconnection scheme as shown; that is,
+aset of interconnections 1097 couple chip 1094 to chip 1095,
+and another set of interconnections 1098 couple chip 1095 to
+chip 1096. No direct interconnections are provided between
+chip 1094 and chip 1096. When placing the components of
+
+30
+
+this circuit design 1090 into chips, the system uses the pre-
+designed interconnection scheme to connect circuit paths
+across different chips.
+
+Referring to FIG. 35(C), one possible configuration and
+placement is OR gate 1091 placed in chip 1094, AND gate
+1092 placed in chip 1095, and AND gate 1093 placed in chip
+1096. Other portions of the circuit 1090 are not shown for
+pedagogic purposes. The connection between OR gate 1091
+and AND gate 1092 requires an interconnection because they
+are located in different chips so the set of interconnections
+1097 is used. The number of hops for this interconnection is
+a “1.” The connection between OR gate 1091 and AND gate
+1093 also requires interconnections so sets of interconnec-
+tions 1097 and 1098 are used. The number of hops is “2.” For
+this placement example, the total number of hops is “3,”
+discounting the contribution from other gates and their inter-
+connections in the remainder of circuit 1090 that are not
+shown.
+
+FIG. 35(D) shows another placement example. Here, OR
+gate 1091 is placed in chip 1094, and AND gates 1092 and
+1093 are placed in chip 1095. Again, other portions of the
+circuit 1090 are not shown for pedagogic purposes. The con-
+nection between OR gate 1091 and AND gate 1092 requires
+an interconnection because they are located in different chips
+so the set of interconnections 1097 is used. The number o
+hops for this interconnection is “1.” The connection between
+OR gate 1091 and AND gate 1093 also requires interconnec-
+tions so the set of interconnections 1097 is used. The number
+of hops is also “1.” For this placement example, the tota:
+number of hops is “2,” discounting the contribution from
+other gates and their interconnections in the remainder o
+circuit 1090 that are not shown. So, on the basis of the dis-
+tance D parameter only and assuming all other factors are
+equal, the cost function calculates a lower cost function for
+the placement example of FIG. 35(D) than the placemen
+example of FIG. 35(C). However, all other factors are no
+equal. More than likely, the cost function for FIG. 35(D) is
+also based on the gate usage/availability G. In FIG. 35(D),
+one more gate is used in chip 1095 than that used in the same
+chip in FIG. 35(C). Furthermore, the pin usage/availability P
+for chip 1095 in the placement example illustrated in FIG.
+35(C) is greater than the pin usage/availability for the same
+chip in the other placement example illustrated in FIG. 35(D).
+
+After the coarse-grain placement, a fine tuning of the place-
+ment of the flattened clusters will further optimize the place-
+ment result. This fine-grain placement operation 353 refines
+the placement initially selected by the coarse-grain placement
+operation 352. Here, initial clusters may be split up if such an
+arrangement will increase the optimization. For example,
+assume logic elements X and Y are originally part of cluster A
+and designated for FPGA chip 1. Due to the fine-grain place-
+ment operation 353, logic elements X and Y may now be
+designated as a separate cluster B or made part of another
+cluster C and designated for placement in FPGA chip 2. An
+FPGA netlist 354, which ties the user’s circuit design to
+specific FPGAs, is then generated.
+
+The determination ofhow clusters are split up and placed in
+certain chips is also based on placement cost, which is calcu-
+lated through a cost function f(P, G, D) for circuits CKTQ. In
+one embodiment, the cost function used for the fine-grain
+placement process is the same as the cost function used for the
+coarse-grain placement process. The only difference between
+the two placement processes is the size of the clusters placed,
+not in the processes themselves. The coarse-grain placement
+process uses larger clusters than the fine-grain placement
+process. In other embodiments, the cost functions for the
+coarse-grain and fine-grain placement processes are different
+

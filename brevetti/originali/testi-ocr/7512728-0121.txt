@@ -1,0 +1,154 @@
+US 7,512,728 B2
+
+35
+
+changed register values will produce different values.
+Regardless of any change in value in these combinational
+components, the system ensures that these combinational
+components evaluate these changed register values in the next
+step.
+
+Fourth, the software kernel then executes the standard
+event simulation algorithms to propagate the value changes
+from the registers to all the combinational components in the
+software model. In other words, the register values that
+changed during the before-acceleration to after-acceleration
+time interval are propagated to all combinational components
+downstream that depend on these register values. These com-
+binational components then evaluate these new register val-
+ues. In accordance with fan-out and propagation principles,
+other second-level combinational components that are
+located downstream from the first-level combinational com-
+ponents that in turn directly rely on the changed register
+values must also evaluate the changed data, if any. This pro-
+cess of propagating register values to other components
+downstream that may be affected continues to the end of the
+fan-out network. Thus, only those combinational components
+located downstream and affected by the changed register
+values are updated in the software model. Not all combina-
+tional component values are affected. Thus, if only one reg-
+ister value changed during the before-acceleration to after-
+acceleration time interval, and only one combinational
+component is affected by this register value change, then only
+this combinational component will re-evaluate its value in
+light of this changed register value. Other portions of the
+modeled circuit will be unaffected. For this small change, the
+combinational component regeneration process will occur
+relatively fast.
+
+Finally, when event propagation has completed, the system
+is ready for any mode of operation. Usually, the user desires
+to inspect values after a long run. After the combinational
+component regeneration process, the user will continue with
+pure software simulation for debug/test purposes. However,
+at other times, the user may wish to continue with the hard-
+ware acceleration to the next desired point. Still in other
+cases, the user may wish to proceed further with ICE mode.
+
+In sum, combinational component regeneration involves
+using register values to update combinational component val-
+ues in the software model. When any register value has
+changed, the changed register value will be propagated
+through that register’s fan-out network as values are updated.
+When no register value has changed, the values in the soft-
+ware model also will not change, so the system does not need
+to regenerate combinational components. Usually, the hard-
+ware acceleration run will occur for some time. As a result,
+many register values may change, affecting many combina-
+tional component values located downstream in the fan-out
+network of these registers that have the changed values. In this
+case, the combinational component regeneration process may
+be relatively slow. In other cases, after a hardware accelera-
+tion run, only a few register values may change. The fan-out
+network for registers that had the changed register values may
+be small and thus, the combinational component regeneration
+process may be relatively fast.
+
+IV. Emulation with Target System Mode
+
+FIG. 10 shows a SEmulation system architecture in accor-
+dance with one embodiment of the present invention. FIG. 10
+also shows a relationship between the software model, hard-
+ware model, the emulation interface, and the target system
+when the system is operating in in-circuit emulation mode. As
+described earlier, the SEmulation system comprises a general
+purpose microprocessor and a reconfigurable hardware board
+
+60
+
+36
+
+interconnected by a high-speed bus, such as a PCI bus. The
+SEmulation system compiles the user’s circuit design and
+generates the emulation hardware configuration data for the
+hardware model-to-reconfigurable board mapping process.
+The user can then simulate the circuit through the general
+purpose processor, hardware accelerate the simulation pro-
+cess, emulate the circuit design with the target system through
+the emulation interface, and later perform post-simulation
+analysis.
+
+The software model 315 and hardware model 325 are
+determined during the compilation process. The emulation
+interface 382 and the target system 387 are also provided in
+the system for in-circuit emulation mode. Under the user’s
+discretion, the emulation interface and the target system need
+not be coupled to the system at the outset.
+
+The software model 315 includes the kernel 316, which
+controls the overall system, and four address spaces for the
+software/hardware boundary—REG, S2H, H28S, and CLK.
+The SEmulation system maps the hardware model into four
+address spaces in main memory according to different com-
+ponent types and control functions: REG space 317 is desig-
+nated for the register components; CLK space 320 is desig-
+nated for the software clocks; S2H space 318 is designated for
+the output of the software test-bench components to the hard-
+ware model; and H2S space 319 is designated for the output
+of the hardware model to the software test-bench compo-
+nents. These dedicated I/O buffer spaces are mapped to the
+kernel’s main memory space during system initialization
+time.
+
+The hardware model includes several banks 326a-326d of
+FPGA chips and FPGA V/O controller 327. Each bank (e.g.,
+3264) contains at least one FPGA chip. In one embodiment,
+each bank contains 4 FPGA chips. In a 4x4 array of FPGA
+chips, banks 3264 and 326d may be the low bank and banks
+326a and 326c may be the high bank. The mapping, place-
+ment, and routing of specific hardware-modeled user circuit
+design elements to specific chips and their interconnections
+are discussed with respect to FIG. 6. The interconnection 328
+between the software model 315 and the hardware model 325
+is a PCI bus system. The hardware model also includes the
+FPGA I/O controller 327 which includes a PCI interface 380
+and a control unit 381 for controlling the data traffic between
+the PCI bus and the banks 326a-326d of FPGA chips while
+maintaining the throughput of the PCI bus. Each FPGA chip
+further includes several address pointers, where each address
+pointer corresponds to each address space (i.e, REG, S2H,
+H2S, and CLK) in the software/hardware boundary, to couple
+data between each of these address spaces and each FPGA
+chip in the banks 326a-326d of FPGA chips.
+
+Communication between the software model 315 and the
+hardware model 325 occurs through a DMA engine or
+address pointer in the hardware model. Alternatively, com-
+munication also occurs through both the DMA engine and the
+address pointer in the hardware model. The kernel initiates
+DMA transfers together with evaluation requests through
+direct mapped I/O control registers. REG space 317, CLK
+space 320, S2H space 318, and H2S space 319 use I/O data-
+path lines 321, 322, 323, and 324, respectively, for data deliv-
+ery between the software model 315 and the hardware model
+325.
+
+Double buffering is required for all primary inputs to the
+82H and CLK spaces because these spaces take several clock
+cycles to complete the updating process. Double buffering
+avoids disturbing the internal hardware model states which
+may cause race conditions.
+
+The S2H and CLK space are the primary input from the
+kernel to the hardware model. As described above, the hard-
+

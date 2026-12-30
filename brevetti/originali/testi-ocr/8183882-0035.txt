@@ -1,0 +1,16 @@
+U.S. Patent May 22, 2012 Sheet 29 of 35 US 8,183,882 B2
+
+4700-—_
+
+"One Hot" |”
+Decoder | $
+4330
+
+STO
+Signals
+
+ST1 "One Hot"
+Signals $| Decoder
+PL 4335
+
+Figure 47

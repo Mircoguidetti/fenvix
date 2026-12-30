@@ -1,0 +1,166 @@
+US 7,512,728 B2
+
+181
+
+When the F_RD signal goes to logic “1” again, H2S_PTR4
+goes to logic “1” and the data at internal node that is coupled
+to line 2352 is provided on LD4. This data is provided to both
+the RCC computing system and the external interface. The
+tri-state buffer 2301 allows the data to pass to the local bus
+2320 and then into the RCC computing system. As for the
+external interface, this data is driven to LD4 on line 2333 and
+2324 by the enabling H2S_PTR4 signal. In response to the
+F_RD signal, the look-up table address counter 2304 counts
+and points to row 6 of look-up table 2309 to latch in the
+appropriate data from this internal node coupled to line 2352
+to line 2328 (wire4) at the external interface.
+
+This process of driving data at the internal nodes of chip m1
+to the RCC computing system first and then to both the RCC
+computing system and the external interface continues for the
+other chips sequentially. First, the internal nodes of chip m1
+were driven. Second, the internal nodes of chip0_1 (chip
+2303) were driven. Next, the internal nodes, if any, of chip1_1
+will be driven. This continues until the last nodes in the last
+chips in the last board are driven. Thus, the internal nodes, if
+any, of chip7_8 will be driven. Finally, the internal nodes, if
+any, of chip m2 will be driven.
+
+Although FIG. 71 shows the data-out control logic for
+driving internal nodes in chip 2303 only, other chips may also
+have internal nodes that may need to be driven to the RCC
+computing system and the external interface. Regardless of
+the number of internal nodes, the data-out logic will drive the
+data from the internal nodes in one chip to the RCC comput-
+ing system and then at another cycle, drive a different set of
+internal nodes in the same chip to the RCC computing system
+and the external interface together. The data-out control logic
+then moves on to the next chip and performs the same two-
+step operation of driving data designated for the RCC com-
+puting system first and then driving data designated for the
+external interface to both the RCC computing system and the
+external interface. Even ifthe data is intended for the external
+interface, the RCC computing system must have knowledge
+of that data because the RCC computing system has a model
+of the entire user design in software that must have internal
+state information that is consistent with that of the hardware
+model in the RCC hardware array.
+
+Board Layout
+
+The board layout of the coverification system in accor-
+dance with one embodiment of the present invention will now
+be discussed with respect to FIG. 74. The boards are installed
+in the RCC hardware array. The board layout is similar to that
+illustrated in FIGS. 8 and 36-44 and described in the accom-
+panying text.
+
+The RCC hardware array includes six boards, in one
+embodiment. Board m1 is coupled to board] and board m2 is
+coupled to board8. The coupling and arrangement of board],
+board2, board3, and board8 have been described above with
+respect to FIGS. 8 and 36-44.
+
+Board m1 contains chip m1. The interconnect structure of
+board m1 with respect to the other boards is such that chip m1
+is coupled to the South interconnects to chip 0, chip 2, chip 4,
+and chip 6 of board1. Analogously, board m2 contains chip
+m2. The interconnect structure of board m2 with respect to the
+other boards is such that chip m2 is coupled to the South
+interconnects to chip 0, chip 2, chip 4, and chip 6 of board8.
+
+X. Examples
+
+To illustrate the operation of one embodiment of the
+present invention, a hypothetical user circuit design will be
+used. In structured register transfer level (RTL) HDL code,
+the exemplary user circuit design is as follows:
+
+0
+
+=
+
+bh
+vn
+
+a
+on
+
+182
+
+module register (clock, reset, d, q);
+input clock, d, reset;
+output gq;
+reg q;
+always@(posedge clock or negedge reset)
+if(~reset)
+q=0;
+else
+gad;
+endmodule
+module example;
+wire dl, d2, d3;
+wire ql, q2, q3;
+reg sigin;
+wire sigout;
+reg clk, reset;
+register regl (clk, reset, d1, ql):
+register reg2 (clk, reset, d2, q2);
+register reg3 (clk, reset, d3, q3);
+assign dl = sigin * q3;
+assign d2 = ql * q3;
+assign d3 = q2 “3;
+assign sigout = q3;
+f/aclock generator
+always
+begin
+clk = 0;
+#5;
+clk = 1;
+#5;
+end
+//a signal generator
+always
+begin
+#10;
+sigin = $random;
+end
+// initialization
+initial
+begin
+reset = 0;
+sigin = 0;
+#1;
+reset =1;
+#5;
+$monitor($time, “ %b, %b,” sigin, sigout);
+#1000 $finish;
+end
+end module
+
+This code is reproduced in FIG. 26. The particular func-
+tional details of this circuit design are not necessary to under-
+stand the present invention. The reader should understand,
+however, that the user generates this HDL code to design a
+circuit for simulation. The circuit represented by this code
+performs some function as designed by the user to respond to
+input signals and generates an output.
+
+FIG. 27 shows the circuit diagram of the HDL code dis-
+cussed with respect to FIG. 26. In most cases, the user may
+actually generate a circuit diagram of this nature before rep-
+resenting it in HDL form. Some schematic capture tools allow
+pictorial circuit diagrams to be entered and, after processing,
+these tools generate the usable code.
+
+As shown in FIG. 28, the Simulation system performs
+component type analysis. The HDL code, originally pre-
+sented in FIG. 26 as representing a user’s particular circuit
+design, has now been analyzed. The first few lines of the code
+beginning with “module register (clock, reset, d, q);” and
+ending with “endmodule” and further identified by reference
+number 900 is a register definition section.
+
+The next few lines of code, reference number 907, repre-
+sent some wire interconnection information. Wire variables
+in HDL, as known to those ordinarily skilled in the art, are

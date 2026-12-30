@@ -1,0 +1,24 @@
+U.S. Patent Mar. 31, 2009 Sheet 80 of 102 US 7,512,728 B2
+
+CLOCK GLITCH PROBLEM
+
+CLK
+
+FIG. 77(A) bt
+2424
+
+a | |
+1 1
+
+CLK 1 !
+
+CLOCK H
+'
+
+I
+
+|
+
+Clock Glitch
+
+FIG. 77(B)

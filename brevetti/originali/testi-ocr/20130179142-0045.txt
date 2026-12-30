@@ -1,0 +1,144 @@
+US 2013/0179142 Al
+
+[0114] The distributed parallel simulation requires the par-
+titioning process in which a simulation model is divided into
+at least two design objects. In accordance with the inventive
+concept, the design object that needs to be executed in a
+specific local simulation through the partition is referred to as
+a “local design object”.
+
+[0115] Distributed parallel simulation can be carried out by
+connecting at least two computers with a high-speed com-
+puter network, for example, gigabit (Gb) Ethernet and run-
+ning a simulator on each computer, or by running a simulator
+in each CPU core or processor of a multi-core or multi-
+processor computer having at least two CPU cores, illustrated
+for example at least at FIGS. 4A and 4B.
+
+[0116] In accordance with the inventive concept, simula-
+tion executed by each of at least two simulators that enables
+the distributed parallel simulation can be referred to as a
+“local” simulation. For instance, Pentium quad-core chip and
+AMD quad-core chip, which include four processor cores,
+can construct a multi-core computer using the processor
+cores. Also, a multi-processor computer can be constructed
+by installing multiple CPU chips at one or more system board.
+
+[0117] However, improvement in the performance of con-
+ventional distributed parallel simulation is limited due to
+communication overhead and synchronization overhead
+among simulators. Embodiments according to the inventive
+concept can solve such problems associated with conven-
+tional distributed parallel simulation.
+
+[0118] Indistributed parallel simulation, communication is
+a process of transferring a change in a logic value, which
+occurs during the execution of simulation in the interconnec-
+tion, i.e., that already exists in design, among local design
+objects allocated to respective local simulators through the
+partition, to other local simulations at specific simulation
+time.
+
+[0119] For instance, let’s assume a distributed parallel
+simulation for design in which 128-bit outputs A[127:0] and
+B[127:0] exist in a design object X, a 128-bit input C[127:0]
+exists in a design object Y, a 128-bit input D[127:0] exists in
+a design object Z, the output A[127:0] and the input C[127:0]
+are connected with each other, and output B[127:0] and the
+input D[127:0] are connected with each other. It is also
+assumed that three local design objects for respective first
+through third local simulations are defined as the design
+object X for a first local simulation, the design object Y fora
+second local simulation, and the design object Z for a third
+local simulation, respectively, through a partition occurring
+before the execution of the simulation. In response to the
+distributed parallel simulation being executed under these
+conditions, communication from the first local simulation to
+the second local simulation may be required to transfer a logic
+value change in the connection between the output A[127:0]
+and the input C[127:0] from the design object X to the design
+object Y. Also, communication from the first local simulation
+to the third local simulation may be required to transfer a logic
+value change in the connection between the output B[127:0]
+and the input D[127:0] from the design object X to the design
+object Z.
+
+[0120] Therefore, it can be inferred that communication
+among local simulations frequently occurs throughout the
+execution of the distributed parallel simulation. It can be
+concluded that the frequent communication is a main cause of
+hindrance with respect to the improvement in the perfor-
+mance of the distributed parallel simulation.
+
+Jul. 11, 2013
+
+[0121] During the execution of distributed parallel simula-
+tion each local simulation retains its own local simulation
+time. In distributed parallel simulation, “synchronization” is
+a process required to prevent incorrect simulation results
+from being caused by the disagreement of simulation time
+between local simulations during the execution of the simu-
+lation. There are two basic methods for synchronization used
+in the distributed parallel simulation. The first can be referred
+to as a conservative (or pessimistic) method. The second can
+be referred to as an optimistic method.
+
+[0122] Conservative synchronization guarantees that the
+causality relation among simulation events is retained among
+local simulators, so that rollback is not needed. However,
+conservative synchronization is limited in that the speed of
+distributed parallel stimulation is dictated by the slowest local
+simulation and there is excessive synchronization.
+
+[0123] Optimistic synchronization temporally allows the
+violation of the causality relation among simulation events
+and requires rollback to correct it. Accordingly, the reduction
+of the number of rollbacks is critical to the performance of the
+distributed parallel simulation. However, in conventional dis-
+tributed parallel simulation using optimistic synchronization,
+the start point of each local simulation executed without
+synchronization with other local simulations is not specially
+considered to minimize the number of rollbacks. Accord-
+ingly, simulation performance can degrade significantly due
+to excessive rollbacks.
+
+[0124] Distributed parallel simulation using a conventional
+optimistic approach and/or a conventional pessimistic
+approach is well-known to those of ordinary skill in the art,
+and is disclosed in many documents and papers. Thus,
+detailed descriptions thereof will be omitted for brevity.
+
+[0125] Itis desirable to have the same number of processors
+in distributed parallel simulation as the number of local simu-
+lations to maximize the simulation performance. However, as
+long as there are at least two processors available, i.e., at least
+two computers are connected with a network or a multi-
+processor computer includes at least two processors, even
+though there are more than two local simulations, it is still
+possible to perform a distributed parallel simulation by con-
+figuring one processor to execute two or more local simula-
+tions.
+
+[0126] In summary, the synchronization and communica-
+tion methods for both an optimistic approach and a pessimis-
+tic approach have critical problems greatly limiting the per-
+formance of distributed parallel simulation using two or more
+simulators. Therefore, embodiments of the inventive concept
+are provided to solve these problems.
+
+[0127] In the embodiments of the inventive concept, ESL-
+to-GL design, in which an implementable RTL model is
+obtained from a transaction-level model, e.g., an ESL model,
+at a system level through a progressive refinement process
+and a GL model, i.e., a GL netlist representing a connection
+structure of cells in specific implementation library with
+which the placement and routing process can be carried out,
+can be obtained from the implementable RTL model through
+the progressive refinement process, and can be described as a
+two-step process.
+
+[0128] The first step includes refining the RTL model from
+the ESL model and is referred to as an ESL-to-RTL design.
+The second step includes refining the GL model from the RTL
+model and is referred to as an RTL-to-GL design. Also, vari-
+ous models existing at different abstraction levels in the pro-

@@ -1,0 +1,65 @@
+Figure 19
+
+‘define maxDelay 5
+
+‘define Overlap_count 1
+
+‘define nemo_e Hal count_max 3
+module nemo_glbit
+
+time start_time_of_selected_slice:
+
+reg incsim_dutinput_cirl, incsim_dut_output_ctrl: reg nemo_equal_count; wire durmy_to_clk,dummy_tb_rst:
+
+initial
+begin
+
+Wr
+
+if ( Syaluesp) SAE “start_time of_selected_slice=%t" start_time_ot_selected_slice) }:
+
+end alse $cisplay 1O_ERROR] start_time_of_selected_siice is not spectied");
+n
+initial
+begin
+nemo_e coun
+pine eau OF-RELE LAE
+sorce register_state:
+‘else /7 USIN NG. orce & release
+force tb A i_dut.i-count.dout =
+endi
+#(start_time_of_selected_slice-‘maxDelay * ‘Overlap_count )
+p sim_dut ‘apa ctrl = 1;
+remaota Overlap count )
+
+‘ifdef FORC "RELEA “USING PLI
+Srelease_ register_state;
+
+se
+{elease tb.i_dut.i_count.dout:
+
+endif
+incsim_dut_output_ctrl = 1;
+#0
+begin : torever_block
+ae {to.clk or to.rst or dummy_to_clk or dummy_tb_rst }
+
+begin
+if if ( tb.clk == dummy_to_clk && tb.rst == dummy_tb_rst }
+egin
+, nemo_equal_count = nemo_equal_count + 1;
+en
+if ( nemo_equal_count > nemo_equal_count_max )
+begin
+
+force tb.i_dut.clk = clk: force tb.i_dut.rst = rst: disable forever_block:
+
+end
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 23 of 55
+
+US 8,781,808 B2

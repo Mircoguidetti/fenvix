@@ -1,0 +1,60 @@
+SCAN A WORD IN TO THE EMULATION RAM
+
+GROUP AUTOGROUP 0
+
+testbench.address[11:0]
+testbench.bypass_address
+testbench.bypass_din
+testbench.bypass_dout
+testbench.bypass_write
+testbench.clk
+testbench.din(31:0
+testbench.dout(31:0
+testbench.load_ address
+testbench.load_din
+testbench.load_dou
+testbench.load_write
+testbench.|p
+testbench.scan_address
+testbench.scan_din
+testbench.scan_dout
+testbench.scan_write
+testbench.scanned_address[11:0]
+testbench.scanned_din[31:0}
+testbench.scanned_dout[31:0]
+testbench.scanned_write
+testbench.sin_address
+testbench.sin_din
+testbench.sin_dout
+testbench.sin_write
+testbench.sout_address
+testbench.sout_din
+testbench.sout_dout
+testbench.sout_write
+testbench write
+
+SIGNAL SLICE : 1 OF 1; SIGNALS 1-30 OF 30
+TIME RANGE: [243.80, 262.12]
+
+TIME SLICE : 1 OF 1; TIME (243.80, 262.12]
+
+2500
+
+TIME (SIMTICKS}
+
+0.0 25200.0 25400.0 25600.0 25800.0
+Lititerittiiiiiy J rlitiiiitt
+
+PAGE : 1 OF 1
+
+26000.0
+
+2620
+
+U.S. Patent
+
+Oct. 13, 1998
+
+Sheet 38 of 46
+
+5,822,564

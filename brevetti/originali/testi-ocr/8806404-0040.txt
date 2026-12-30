@@ -1,0 +1,174 @@
+US 8,806,404 B2
+
+7
+
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+I. Overview
+
+Some embodiments provide an integrated circuit (“IC”)
+that implements a user designed circuit (“user design”) using
+configurable circuits. The sets of configurations that cause the
+IC to implement the user design are determined in some
+embodiments by a placement and routing process. The place-
+ment and routing process generates a layout for an IC by
+“placing” configurations that are used to implement the user
+design on available configurable circuits in a simulation of the
+IC. When a configuration has been “placed” in a configurable
+circuit in the layout, that circuit is no longer available. The
+routing process then routes connections between the circuits
+in which the configurations have been “placed”. The layout is
+used (during the runtime of the IC) to set configuration values
+that implement the user design. The IC of some embodiments
+includes circuits that are reconfigured multiple times during
+the runtime of the IC. During the runtime of the IC, the IC
+reconfigures such circuits at a reconfiguration frequency, pro-
+viding a new configuration for each reconfigurable circuit as
+often as once per reconfiguration cycle. The placement and
+routing process of such embodiments can “place” different
+configurations on the same reconfigurable circuit in different
+reconfiguration cycles. The reconfigurable circuits of some
+such embodiments are reconfigured cyclically. The IC uses
+such reconfigurable circuits to implement the user design at a
+lower frequency of operations than the reconfiguration fre-
+quency. Thus, in each clock period of the user design (some-
+times called a “cycle” or a “user clock cycle”), the IC runs
+multiple reconfiguration cycles (sometimes called “sub-
+cycles”).
+
+The reconfigurable circuits of some embodiments are con-
+figured using configuration values stored in sets of configu-
+ration cells. Each set of configuration cells stores a contigu-
+ration for one reconfigurable circuit. The reconfigurable
+circuits of such embodiments are selectively connected to the
+sets of configuration cells. In any given sub-cycle, each recon-
+figurable circuit is communicatively connected to one set of
+configuration cells out of multiple sets of configuration cells
+associated with that reconfigurable circuit. A reconfigurable
+circuit is reconfigured when its connection to one set of con-
+figuration cells is terminated and a connection with another
+set of configuration cells is established. Terminating one such
+connection and establishing another is sometimes referred to
+as switching between configuration cells.
+
+The reconfigurable circuits of some embodiments are com-
+municatively connected to a different set of configuration
+cells in each different sub-cycle in a given user clock cycle.
+For example, the reconfigurable circuit of some embodiments
+is communicatively connected to one set of configuration
+cells in a first sub-cycle, communicatively connected to a
+second set of configuration cells in a second sub-cycle, and so
+on. In other embodiments, a reconfigurable circuit may be
+communicatively connected to one set of configuration cells
+in more than one sub-cycle in a given user clock cycle.
+
+During the runtime of a reconfigurable IC, switching from
+a configuration cell that stores one value to a configuration
+cell that stores a different value consumes more energy than
+switching between configuration cells that store the same
+value. Accordingly, the placement and routing programs of
+some embodiments are designed to reduce the number of
+times that configuration bits switch from one value to a dif-
+ferent value in the course of reconfiguring the IC. A reduced
+number of configuration bit changes from one sub-cycle to
+the next in the layout results in reduced energy consumption
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+8
+
+when the layout is implemented on the IC. Accordingly, the
+placement and routing processes of some embodiments
+account for whether adding a configuration to a reconfig-
+urable circuit (e.g., a configurable look-up table (LUT)) in a
+given sub-cycle will entail flipping a configuration bit (also
+called “toggling the configuration value). Such placement
+and routing processes reduce the numbers of configuration
+bits that flip from one sub-cycle to the next by placing similar
+configurations in adjacent sub-cycles. In some embodiments,
+the placement and routing processes lower the “cost” of plac-
+ing similar configurations or increase the cost of placing
+dissimilar configurations.
+
+Select drivers in some embodiments reconfigure the recon-
+figurable circuits. Such select drivers reconfigure the circuits
+by providing configuration signals that cause different sets of
+configuration cells to communicatively connect to a particu-
+lar configurable circuit. Individual select drivers in some
+embodiments provide reconfiguration signals for (“drive”)
+multiple reconfigurable circuits. The multiple reconfigurable
+circuits driven by a given select driver are aligned in a row on
+atile of the IC of some embodiments. Accordingly, a group of
+reconfigurable circuits driven by a given select driver are
+sometimes referred to herein as a “row” of circuits. Although
+some embodiments provide individual select drivers that
+drive the configurations of multiple physically aligned recon-
+figurable circuits, one of ordinary skill in the art will under-
+stand that other embodiments provide select drivers that drive
+multiple reconfigurable circuits that are not physically
+aligned. Accordingly, the term “row” as used herein refers to
+any set of reconfigurable circuits driven by a common select
+driver, not just reconfigurable circuits that are both driven by
+a common select driver and physically aligned.
+
+Select drivers in some embodiments ordinarily reconfigure
+their associated rows (change the active select lines for the
+rows) in each sub-cycle. However, changing from one active
+select line to another active select line consumes energy. For
+example, energy can be consumed to turn one select line on
+and another select line off (e.g., by changing the voltages of
+the select lines). Therefore, the ICs of some embodiments
+contain circuits that selectively prevent a select driver from
+changing the active select line in some sub-cycles. When the
+active select line is unchanged, the reconfigurable circuits of
+some embodiments are communicatively connected to the
+same set of configuration cells for multiple sub-cycles.
+Accordingly, blocking the reconfiguration keeps the configu-
+ration of the reconfigurable circuit the same from one sub-
+cycle to the next. Preventing a configuration signal from
+changing is sometimes referred to as “clock gating”, “gating
+the select driver’, “reconfiguration signal gating”, or simply
+“gating”. Circuits that selectively stop the reconfiguration of
+reconfigurable circuits are sometimes referred to herein as
+“gating circuits”.
+
+Gating is appropriate only under certain conditions. Gating
+aselect driver causes the reconfigurable circuits driven by that
+select driver to maintain the same active configuration from
+one sub-cycle to the next. The active configuration of a recon-
+figurable circuit affects the output value of that reconfigurable
+circuit. Providing the wrong active configuration can result in
+a wrong output value. In some cases, the configuration deter-
+mined by the layout for one sub-cycle may not be the same as
+the configuration determined by the layout in the following
+sub-cycle. Accordingly, if the layout for implementing the
+user design requires that a reconfigurable circuit has different
+configurations in two consecutive sub-cycles, then keeping
+the same configuration (for that reconfigurable circuit) from
+one sub-cycle to the next could cause the reconfigurable
+circuit to produce the wrong output. Therefore, the gating
+

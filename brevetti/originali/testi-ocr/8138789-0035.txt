@@ -1,0 +1,6 @@
+U.S. Patent Mar. 20, 2012 Sheet 29 of 69 US 8,138,789 B2
+
+CLK | | | | | |
+ROWCLK | | | | | |
+
+Figure 18B

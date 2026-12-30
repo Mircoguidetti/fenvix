@@ -1,0 +1,159 @@
+5,822,564
+
+7
+
+The 32 internal signal lines are fed back from the outputs of
+the 8 HLUs 112 while the external signal lines are from 11
+external processors, each identical to the diagram of FIG. 1,
+to provide 11x32=352 signals. Thus, the total number of
+signals entering the 256 48:1 selectors 106 is 352+32=384.
+Each of the 384 signals is distributed to 32 inputs in the 256
+48:1 selectors. Thus, the total number of inputs in the 48:1
+selector group is 32x384=12,288.
+
+The 48:1 selectors output 256 signals to 256 shift registers
+108. The routing is one-to-one with each 48:1 selector
+output feeding a single 64 stage, or 64 bit, shift register
+input. The combination of 48:1 selector and shift register is
+referred to as a “pipe.” Each stage of each shift register is
+output so that the number of outputs from the shift register
+group is 64x256=16,384 outputs. The 16,384 outputs are
+provided to the 128 1K:1 selectors.
+
+The outputs of the 1K: I selectors are sent to 8 HLUs 112.
+
+Each HLU receives the outputs from 16 1K:1 selectors.
+
+FIG. 2 shows an expanded diagram of the routing of
+blocks 106-112. In FIG. 2, 384 signals at 150 are provided
+to pipes at 154. The interconnections between the 384
+signals and the pipes is at 152. A preferred interconnection
+scheme distributes each of the 384 signals to 32 different
+inputs of the 48:1 selectors. The preferred interconnection
+allows for routing each signal to 16 pairs of 64 bit shift
+registers. The pairs are separated so that the input signal
+fanouts have the smallest overlap possible. The exact con-
+nections are shown in U.S. application Ser. No. 08/496,239,
+of Chilton et al. entitled “Emulation System Having Mul-
+tiple Emulated Clock Cycles Per Emulator Clock,” filed Jun.
+28,1995, which is herein incorporated by reference.
+
+Connections between pipes at 154 and selectors at 158 are
+such that consecutive groups of 8 1K:1 selectors receive the
+same 1024 outputs from a group of 16 shift registers. For
+example, in the first group of 8 1K:1 selectors (selectors
+0-7), each selector receives the same 1024 outputs from
+shift registers 0-15. In the next group of 8 1K:1 selectors
+(selectors 8-15), each selector receives the same 1024
+outputs from the next 16 shift registers (shift register num-
+bers 16-31) and so on.
+
+Connections at 160 between 1K:1 selectors at 158 and
+HLUs at 162 are assigned by taking sixteen of the 1K:1
+selectors modulo 16. For example, HLU 90 is connected to
+1K:1 selectors 0, 16, 32, 48, ... , 112. HLU 1 is connected
+to 1K:1 selectors 1, 17, 33, 49,... , 113.
+
+FIG. 3 shows more details of the circuitry of functional
+blocks 106 and 108 of FIG. 1. Specifically, FIG. 3 shows the
+inclusion of a “shadow” shift register 180, 64:1 selector 182
+and 2:1 selector 184. 48:1 selector 186 and shift register 188
+are the same components discussed above and shown in
+FIG. 1 as 106 and 108, respectively.
+
+The use of shadow shift register 180 provides distinct
+advantages in the ability of the emulation system of the
+present invention to handle logic elements such as flipflops
+where the state of the logic element which was computed
+during the current emulated clock cycle is not required as an
+input to other logic elements until the next emulated clock
+cycle. Shift register 188 is used to store results of compu-
+tations in each of the 64 (maximum) steps in the emulation
+program. However, a special case occurs where, for
+example, a flip flop output, or any other “registered” signal,
+is not required until the next cycle. These registered signals
+must not be updated for use until the end of the current
+emulated clock cycle. Thus, the shadow register is used to
+store the values of these types of registered variables from
+the time they were generated until the time they are required
+
+40
+
+55
+
+65
+
+8
+
+as inputs to logic functions. At the end of the program cycle,
+ie., after all program steps have been executed for the
+current cycle, the values from shadow shift register 180 are
+copied into shift register 188 so that the new values for these
+registered variables are available for use as inputs to the next
+program cycle. The copying is performed by loading shift
+register 188 with the parallel outputs of shadow shift register
+180. This allows for time-independent routing of all “reg-
+istered” signals through the emulator since the signals are
+not required until the following program cycle.
+
+As can be seen from FIG. 3, values from 48:1 selector 186
+are routed both to shadow shift register 180 and, selectively,
+to shift register 188 via 2:1 selector 184. Where the value
+from 48:1 selector 186 is a registered variable, the registered
+variable is copied to shadow shift register 180, only, and no
+to shift register 188. Instead, shift register 188 receives a
+value from 64:1 selector 182 which is generated during the
+previous program cycle so that any registered variables tha
+change during the current program cycle are not updated
+until the next program cycle.
+
+64:1 selector 182 allows values from anywhere within
+shift register 188 to be routed back to stage 0 of the shift
+register. This allows flexible access to variable values thal
+are computed within a program cycle. The selection of
+variable through 64:1 selector 182 is by the six control lines
+shown connected to 64:1 selector 182 and which are con-
+trolled from the control data. Other control signals such as
+the five input multiplexer (MUX) lines to 48: 1 selector 186
+and single control line to 2:1 selector 184 also issue from the
+control data.
+
+B. Processing
+
+Next, FIGS. 4 and 5 are discussed to illustrate details of
+the Hydra logic units used for processing in the emulation
+system of the present invention.
+
+FIG. 4 shows an expanded diagram of the logic in block
+112 of FIG. 1. In FIG. 4 j one or 8 HLUs on the chip is
+shown. Sixteen inputs from 16 of the 1K:1 selectors enter
+the HLU at 202. The inverted signals are also provided so
+that a total of 32 signals is represented by the dark shaded
+line. The 16 signals are coupled through inverters and pass
+gates, also called input “wands,”11 shown in larger scale and
+more detail in FIG. 5, to the OR gates 206-212. Each of the
+16 signals can be passed through each of the input wands so
+that any of the signals can be applied to any of the inputs of
+the OR gates 206-212. Note that each of the lines to the OR
+gates is provided with a NOR gate such as NOR gate 214 so
+that each input to the NOR gates can be selectively disabled
+with the application of a zero, or low, signal.
+
+OR gates 206-212 are used to compute sum-of-products
+terms to solve boolean equations that emulate the functions
+of the user’s circuit design. The compiler converts the user
+circuit design into boolean equations which are then con-
+verted into multiple program steps. The program steps are
+loaded into the emulation architecture in the form of micro-
+code words in control data 102 of FIG. 1 and control signals
+in various select RAM throughout the system. In this
+respect, the system of the present application is similar to the
+system of copending patent application Ser. No. 08/242,164,
+now abandoned.
+
+Returning to FIG. 4, register emulation logic 220 is
+provided at the output of each of the OR gates. Register
+emulation logic 220 provides specialized control signals to
+allow the emulator to handle sequential element emulation,
+such as registers and latches, in an efficient manner. Signals
+such as “Reset,” “Preset, 11 “Clock” and ’IQ-111 represent

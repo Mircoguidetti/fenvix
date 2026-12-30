@@ -1,0 +1,210 @@
+a
+
+d
+
+Wl
+
+pm wt}
+
+d
+
+US 7,984,400 B2
+
+31
+
+15. The apparatus of claim 14, wherein the additional
+escriptions include descriptions of an access circuitry to
+
+access the memory content.
+
+16. The apparatus of claim 14, wherein the additional
+escriptions include descriptions of an input signal storage
+
+circuitry to store the memory and register input signals and to
+provide at least some of the stored signals as input signals for
+
+he simulation.
+
+17. The apparatus of claim 14, wherein the additional
+escriptions include descriptions ofa counter read circuitry to
+ead the count of the counter upon reception of a trigger
+ignal, and a control circuitry to cause the contents of the
+eplicated memory to change in response to the reception of
+he trigger signal and the value of the count.
+
+18. The apparatus of claim 14, wherein the additional
+escriptions include descriptions of a delay circuitry to
+
+10
+
+15
+
+receive and delay the memory input signals and provide them
+for the replicated memory.
+
+includes an additional design memory to receive additional
+
+19. The apparatus of claim 14, wherein the design circuitry
+20
+
+memory input signals and additional design registers to
+receive additional register input signals, and wherein the
+additional descriptions include descriptions of an additional
+replicated memory to receive at least some of the additional
+
+memory input signals and additional registers to receive snap-
+
+25
+
+shots of the additional register input signals, wherein the
+additional replicated memory and additional registers pro-
+vide additional initial condition signals for use in the simula-
+tion.
+
+20. The method of claim 14, wherein the additional regis- 30
+
+ters to receive snapshots of the design register content com-
+prises registers forming one or more level deep.
+
+21. The method of claim 14, wherein the snapshot registers
+
+forming one-level deep include a group of additional registers
+
+to receive snapshots from the design registers.
+
+35
+22. The method of claim 14, wherein the snapshot registers
+
+forming two or more levels deep comprise a first level group
+of additional registers to receive snapshots from the design
+registers and one or more level groups of additional registers
+
+to receive the snapshots from the previous level group of
+
+40
+
+additional registers.
+
+23. The apparatus of claim 22, wherein the design circuitry
+
+further includes a design memory to receive memory input
+
+5.
+
+ofa replicated memory to receive at least some of the memory
+
+ignals, and the additional descriptions include descriptions
+45
+
+input signals after they are delayed, and wherein the addi-
+tional descriptions include descriptions of a control circuitry
+to cause the contents of the replicated memory to clock for-
+ward to match the snapshot timing of the first level group of
+
+additional registers.
+
+50
+24. The apparatus of claim 14, wherein the generation of
+
+the additional descriptions is done in response to commands
+provided by a user of a computer running the at least one
+program.
+
+25. A method comprising: 55
+
+operating a chip including a replicated memory to receive
+delayed memory input signals and additional registers to
+receive snapshots of content of design registers to pro-
+vide initial condition signals for use in a simulation of
+operation of circuitry, and an input signal storage cir-
+cuitry to store the memory input signals and design
+register input signals, wherein the chip further includes
+a counter to count clock cycles of a clock signal that
+clocks at least one of the additional registers and an
+enabling circuitry to enable writing to at least some of 65
+the additional registers after a particular number of clock
+cycles;
+
+60
+
+32
+
+providing the provided initial conditions and at least some
+of the memory and design register input signals to at
+least one simulation program; and
+
+performing the simulation through the at least one simula-
+tion program.
+
+26. The method of claim 25, wherein the additional regis-
+ters to receive snapshots of the design register content com-
+prises registers forming one or more level deep.
+
+27. The method of claim 25, wherein the snapshot registers
+forming one-level deep include a group ofadditional registers
+to receive snapshots from the design registers.
+
+28. The method of claim 25, wherein the snapshot registers
+forming two or more levels deep comprise a first level group
+of additional registers to receive snapshots from the design
+registers and one or more level groups of additional registers
+to receive the snapshots from the previous level group of
+additional registers.
+
+29. The method of claim 28, wherein the design circuitry
+further includes a design memory to receive memory input
+signals, and the additional descriptions include descriptions
+ofa replicated memory to receive at least some of the memory
+input signals after they are delayed, and wherein the addi-
+tional descriptions include descriptions of a control circuitry
+to cause the contents of the replicated memory to clock for-
+ward to match the snapshot timing of the first level group of
+additional registers.
+
+30. The method of claim 25, further comprising a delay
+circuitry to receive and delay the memory input signals and
+provide them for the replicated memory.
+
+31. The method of claim 25, wherein the providing of the
+provided initial conditions and the at least some of the
+memory and register input signals to at least one simulation
+program, and the performing of the simulation are done in
+response to commands provided by a user of a computer
+running at least one program performing the simulation.
+
+32. An apparatus comprising:
+
+design registers to receive register input signals and addi-
+tional registers to receive snapshots of content of the
+design registers;
+
+a counter to count clock cycles of a clock signal that clocks
+at least one of the additional registers and an enabling
+circuitry to enable writing to at least some of the addi-
+tional registers after a particular number of clock cycles;
+
+an input signal storage circuitry to receive the register input
+signals, wherein in response to a trigger condition, the
+additional registers provide initial condition signals and
+the input signal storage circuitry provides register input
+signals;
+
+a design memory to receive memory input signals and a
+replicated memory to receive at least some of the
+memory input signals after they are delayed by a delay
+circuitry, wherein the input signal storage circuitry is to
+receive the memory input signals, and wherein in
+response to the trigger condition, the replicated memory
+provides additional initial condition signals and the
+input signal storage circuitry provides memory input
+signals.
+
+33. The apparatus of claim 32, wherein the initial condition
+signals and input signals are suitable for use in a simulation of
+a circuitry including at least part of the design memory.
+
+34. The apparatus of claim 32, further comprising a counter
+read circuitry to read the count of the counter upon reception
+ofa trigger signal, and a control circuitry to cause the contents
+of the replicated memory to change in response to the recep-
+tion of the trigger signal and the value of the count.

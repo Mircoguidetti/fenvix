@@ -1,0 +1,148 @@
+US 7,512,728 B2
+
+167
+
+bus 2171 coupling the RCC computing system 2141 and the
+RCC hardware array 2190 together. The RCC computing
+system 2141 includes the CPU, memory, an operating system,
+and the necessary software to run the single-engine coverifi-
+cation system 2140. Importantly, the RCC computing system
+2141 includes the entire model of the user’s design in soft-
+ware and the RCC hardware array 2190 includes a hardware
+model of the user’s design.
+
+As discussed above, the single-engine of the coverification
+system derives its power and flexibility from a main software
+kernel which resides in the main memory of the RCC com-
+puting system 2141 and controls the overall operation and
+execution of the coverification system 2140. So long as any
+test bench processes are active or any signals from the exter-
+nal world are presented to the coverification system, the ker-
+nel evaluates active test bench components, evaluates clock
+components, detects clock edges to update register and
+memories as well as propagating combinational logic data,
+and advances the simulation time. This main software kernel
+provides for the tightly coupled nature of the RCC computing
+system 2141 and the RCC hardware array 2190.
+
+The software kernel generates a software clock signal from
+a software clock source 2142 that is provided to the RCC
+hardware array 2190 and the external world. The clock source
+2142 can generate multiple clocks at different frequencies
+depending on the destination of these software clocks. Gen-
+erally, the software clock ensures that the registers in the
+hardware model of the user’s design evaluate in synchroni-
+zation with the system clock and without any hold-time vio-
+lations. The software model can detect clock edges in soft-
+ware that affect hardware model register values. Accordingly,
+a clock detection mechanism ensures that a clock edge detec-
+tion in the main software model can be translated to clock
+detection the hardware model. For a more detailed discussion
+of software clocks and the clock-edge detection logic, refer to
+FIGS. 17-19 and accompanying text in the patent specifica-
+tion.
+
+In accordance with one embodiment of the present inven-
+tion, the RCC computing system 2141 may also include one
+or more models of a number of I/O devices, despite the fact
+that other actual physical I/O devices can be coupled to the
+coverification system. For example, the RCC computing sys-
+tem 2141 may include a model of a device (e.g., a speaker)
+along with its driver and test bench data in software labeled as
+2143, and a model of another device (e.g., a graphics accel-
+erator) along with its driver and test bench data in software
+labeled as 2144. The user decides which devices (and their
+respective drivers and test bench data) will be modeled and
+incorporated into the RCC computing system 2141 and which
+devices will be actually coupled to the coverification system.
+
+The coverification system contains a control logic that
+provides traffic control between: (1) the RCC computing
+system 2141 and the RCC hardware array 2190, and (2) the
+external interface (which are coupled to the target system and
+the external I/O devices) and the RCC hardware array 2190.
+Some data passes between the RCC hardware array 2190 and
+the RCC computing system 2141 because some I/O devices
+may be modeled in the RCC computing system. Furthermore,
+the RCC computing system 2141 has the model of the entire
+design in software, including that portion of the user design
+modeled in the RCC hardware array 2190. As a result, the
+RCC computing system 2141 must also have access to all data
+that passes between the external interface and the RCC hard-
+ware array 2190. The control logic ensures that the RCC
+computing system 2141 has access to these data. The control
+logic will be described in greater detail below.
+
+168
+
+The RCC hardware array 2190 includes a number of array
+boards. In this particular embodiment shown in FIG. 69, the
+hardware array 2190 includes boards 2145-2149. Boards
+2146-2149 contain the bulk of the configured hardware
+model. Board 2145 (or board m1) contains a reconfigurable
+computing element (e.g., FPGA chip) 2153, which the cov-
+erification system can use to configure at least a portion of the
+hardware model, and an external I/O controller 2152 which
+directs traffic and data between the external interface (target
+system and I/O devices) and the coverification system 2140.
+Board 2145, via the external I/O controller, allows the RCC
+computing system 2141 to have access to all data transported
+between the external world (ie., target system and I/O
+devices) and the RCC hardware array 2190. This access is
+important because the RCC computing system 2141 in the
+coverification system contains a model of the entire user
+design in software and the RCC computing system 2141 can
+also control the functionality of the RCC hardware array
+2190.
+
+If stimulus from an external I/O device is provided to the
+hardware model, the software model must also have access to
+this stimulus as well so that the user of this coverification
+system can selectively control the next debug step, which may
+include inspecting internal state values of his design as a
+result of this applied stimulus. As discussed above with
+respect to the board layout and interconnection scheme, the
+first and last board are included in the hardware array 2190.
+Thus, board 1 (labeled as board 2146) and board 8 (labeled as
+board 2149) are included in an eight-board hardware array
+(excluding board m1). Other than these boards 2145-2149,
+board m2 (not shown in FIG. 69, but see FIG. 74) may also be
+provided having chip m2. This board m2 is similar to board
+m1 except that board m2 does not have any external interface
+and can be used for expansion purposes if additional boards
+are necessary.
+
+The contents of these boards will now be discussed. Board
+2145 (board m1) includes a PCI controller 2151, an external
+V/O controller 2152, data chip (m1) 2153, memory 2154, and
+multiplexer 2155. In one embodiment, this PCI controller is a
+PLX 9080. The PCI controller 2151 is coupled to the RCC
+computing system 2141 via bus 2171 and a tri-state buffer
+2179 via bus 2172.
+
+The main traffic controller in the coverification system
+between the external world (target system 2120 and I/O
+devices) and the RCC computing system 2141 is an external
+1/O controller 2152 (also known as “CTRLXM” in FIGS. 69,
+71, and 73), which is coupled to the RCC computing system
+2141, the other boards 2146-2149 in the RCC hardware array,
+the target system 2120, and the actual external I/O devices. Of
+course, the main traffic controller between the RCC comput-
+ing system 2141 and the RCC hardware array 2190 has
+always been the combination of the individual internal I/O
+controllers (e.g., I/O controllers 2156 and 2158) in each array
+board 2146-2149 and the PCI controller 2151, as described
+above. In one embodiment, these individual internal I/O con-
+trollers, such as controllers 2156 and 2158, are the FPGA I/O
+controllers described and illustrated above in such exemplary
+figures as FIG. 22 (unit 700) and FIG. 56 (unit 1200).
+
+The external I/O controller 2152 is coupled to the tri-state
+buffer 2179 to allow the external I/O controller to interface
+with the RCC computing system 2141. In one embodiment,
+the tri-state buffer 2179 allows data from the RCC computing
+system 2141 to pass to the local bus 2180 while preventing
+data from the local bus to pass to the RCC computing system
+2141 in some instances, and allows data to pass from the local
+bus 2180 to the RCC computing system 2141 in other
+instances.

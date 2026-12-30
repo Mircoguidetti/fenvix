@@ -1,0 +1,158 @@
+US 7,825,685 B2
+
+31
+
+One of ordinary skill in the art will recognize that the toggle
+latch 2010 may be implemented using different embodi-
+ments. For example, the toggle latch 2010 could be combined
+with the decoder 2030.
+
+FIG. 20B illustrates the timing diagram for the context
+switcher 2000 described in reference to FIG. 20A above. As
+shown, the timing diagram includes the signals CLK, BL, and
+Q. In the example shown in FIG. 20B, the value at the input
+(BL) of the latch 2010 is passed to its output (Q) when the bit
+line (BL) changes from logic low to logic high. When the bit
+line changes from logic high to logic low, the previously
+stored value is presented at its output.
+
+6. Equalized Bit Line Half-Swing Clock Latch
+
+FIG. 21A illustrates a half-swing clock latch 2110 that
+implements the second stage of the context switcher 2100 of
+some embodiments. As shown, the half-swing clock latch
+2110 includes a connection to a first stage 2120, a connection
+to a decoder or configurable circuits 2130, four pass transis-
+tors nl, n2, pl and p2, two pull-down transistors n3 and n4,
+two cross-coupled pull-down transistors n5 and n6, two pull-
+up transistors p3 and p4, and two cross-coupled pull-up tran-
+sistors p5 and p6.
+
+Because the clock signal only swings from a midpoint
+voltage to supply or ground, the latch 2110 uses much less
+power than a full-swing clock latch because dynamic power
+varies with the square of voltage change, all else being equal.
+Combined with the first stage 2120 and decoder 2130, the
+toggle latch 2110 shows one embodiment of the context
+switcher described above in reference to FIG. 3, element 120e
+or 120f As shown in FIG. 21, the latch takes its complemen-
+tary inputs from the bit line outputs of a first stage 2120. In
+some embodiments, the first stage may be one of the storage
+elements described above in reference to FIGS. 8A and 8B.
+The latch passes its outputs to either a decoder or the IC’s
+configurable circuits 2130. In some embodiments, the
+decoder 2130 is needed because the configuration data has
+been previously encoded. Some embodiments of the decoder
+2130 will be described below in reference to FIG. 25A, 25B,
+or 25C.
+
+As shown in FIG. 21A, the second stage 2110 takes its
+inputs, D and its complement, from the first stage’s 2120
+complementary BL outputs. The outputs of the first stage
+2120 are routed through two transmission gates, made up of
+pl and ol and p2 and nz2, respectively. In this embodiment,
+transmission gates are used instead of a single pass transistor
+because the half-swing clocks do not turn the transistors of the
+transmission gates to a hard on state. Thus, the use of trans-
+mission gates provides better signal strength once the inputs
+pass the transmission gates than would be achieved with a
+single transistor (either a pmos or an nmos).
+
+Before writing a value to the latch 2110 or reading a value
+from the latch, the bit lines are equalized as described above
+in reference to FIGS. 8A and 8B. During equalization, the
+half-swing clocks are at the low and high values, respectively,
+and the transmission gates of the second stage 2110 are both
+turned off while the bit lines are brought to the V,,.,- value.
+
+During a read/write operation, the half-swing clock signals
+(lo-mid CLK and hi-mid CLK) are brought to their midpoint
+value, turning on the transmission gates. When the D input to
+the second stage 2110 is logic high, for instance, its value is
+passed through the transmission gate made up of p1 and nl to
+the Q node of the second stage 2110. Thus, the logic high at
+node Dis present on the gates of transistors n4 and n6, driving
+Q’s complement to a logic low value. Since D’s complement
+was already at a logic low value, transistors p3 and p5 are
+turned on, and pull-up the Q node to a logic high value. When
+the value at the D’s complement inputs to the second stage
+
+50
+
+32
+
+2110s logic high, its value is passed through the transmission
+gate made up of p2 and n2 to the Q’s complement node of the
+second stage 2110. Thus, the logic high at the D’s comple-
+ment node and the Q’s complement node turns on transistors
+n3 and n§, thus driving the Q node to ground through n3 and
+nS. Since the D and Q node are both at a logic low value,
+transistors p4 and p6 are turned on, and the logic high at Q’s
+complement is reinforced.
+
+One of ordinary skill in the art will recognize that the
+second stage 2110 may be implemented using different
+embodiments. For example, the second stage 2110 could be
+placed after the decoder 2130.
+
+FIG. 21B illustrates the timing diagram for the context
+switcher 2100 described in reference to FIG. 21A above. As
+shown, the timing diagram includes the signals CLK, hi-mid
+CLK, lo-mid CLK, BL, and Q. In the example shown in FIG.
+21B, the value at the input (BL) of the latch 2110 is passed to
+its output (Q) when hi-mid CLK and lo-mid CLK are at the
+mid-logic level voltage. When hi-mid CLK switches to logic
+high and lo-mid CLK switches to logic low, the BL is equal-
+ized.
+
+C. First and Second Stage Variations
+
+In some embodiments, the two stages of the context
+switcher are combined into a single element or other variation
+of the two-stage embodiment. The following discussion
+describes some of these variation stages of some context
+switchers.
+
+1. Two-Stage 10-Input Multiplexer
+
+FIG. 22 illustrates a multiplexer 2210 used as a first and
+second stage in some embodiments of the context switcher
+2200. As shown, the multiplexer 2210 includes a first stage
+2220, a second stage 2230, input connections to a first stage or
+storage element 2240, output connections to a decoder or
+configurable circuits 2250, four inverters 2260, 2270, 2280,
+and 2290, two controllable pull-up transistors, four pull-up
+transistors, and fourteen controllable pass transistors.
+
+The multiplexer has a first stage 2220 and a second stage
+2230. Combined with the storage element 2240 and decoder
+2250, the 10-input multiplexer 2210 shows one embodiment
+of the context switcher described above in reference to FIG. 3,
+element 1207. As shown in the figure, the multiplexer takes its
+inputs from the Q node of a storage cell 2240. This storage
+element could be any one of the cells described above in
+reference to FIGS. 6A-10B. The multiplexer passes its out-
+puts to either the IC’s configurable circuits or a decoder 2250.
+In some embodiments, the decoder 2250 is needed because
+the configuration data has been previously encoded. Some
+embodiments of the decoder 2250 will be described below in
+reference to FIG. 25A, 25B, or 25C.
+
+As shown in FIG. 22, the multiplexer 2210 includes a first
+stage 2220 and a second stage 2230. The first stage includes
+aset of even inputs and a set of odd inputs. For simplicity and
+clarity, the odd section of the multiplexer will be explained.
+The multiplexer 2210 receives 12 bits of control data. 10 bits
+of control data are used to select from among the 10 inputs of
+the first stage 2220. The other two bits of control data are used
+to select the odd or even side of the second stage 2230 of the
+multiplexer 2210. The set of inputs has an optional control-
+lable pull-up transistor p1. The set of inputs also includes two
+series-connected pull-up transistors p2 and p3. Each input to
+the multiplexer has a controllable nmos pass transistor (e.g.
+nl, controlled by sello for inlo). The even set of inputs
+includes identical components as the odd set of inputs. The
+second stage of the multiplexer includes two buffering invert-
+ers 2260 and 2270. The buffering inverters are connected to
+two transmission gates, which are alternately selected using
+the selodd signal and its complement. The multiplexer also

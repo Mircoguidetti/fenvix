@@ -1,0 +1,157 @@
+US 7,984,400 B2
+
+7
+
+example, a text representation (for example, in HDL) of a
+circuit may be compiled to generate a first register transfer
+level (RTL) netlist. The RTL netlist may shows registers and
+other logic interconnected to show the flow of data through a
+circuit that was described in the text representation. An
+example of a compiler is a logic synthesis compiler, which is
+typically a computer program that operates on a general pur-
+pose computer system, although in some embodiments, the
+computer system may be a dedicated, special purpose com-
+puter system. An example of a logic synthesis compiler is the
+program “Synplify@” from Synplicity, Inc. of Sunnyvale,
+Calif.
+
+The first RTL netlist may be correlated (mapped) to a target
+architecture, such as an FPGA, to generate a prototype board
+for debugging the circuit. The target architecture is typically
+determined by a supplier of the integrated circuit. Examples
+of target architectures include FPGAs and complex program-
+mable logic devices from vendors such as Altera, Xilinx,
+Lucent Technologies, Advanced Micro Devices (AMD), and
+Lattice Semiconductor. The correlating (mapping) operation
+may convert the RTL level description of the desired circuit
+into the equivalent circuit implemented using building blocks
+of the target architecture. A technology specific netlist may be
+generated. Place and route software tools may then be used to
+generate a design of circuitry in the target architecture.
+
+The debug process may identify a problem area in the
+circuit. The designer may use a solution described herein such
+as selecting a portion of the circuit to replicate for further
+analysis. In this example, the selected portion of the circuit is
+replicated and associated circuitry is added. The text repre-
+sentation of the circuit may be recompiled to generate a
+revised (for example, second) RTL netlist. The revised RTL
+netlist may be correlated (mapped) to a target architecture,
+such as a FPGA or ASIC or other chips such as microproces-
+sors, communication chips etc. The inventions are not limited
+to these details. Various other procedures may be used. For
+example, the incorporation of the replicated circuit does not
+have to go all the way back to the source code descriptions.
+The implementation of the replicated circuit can be done in
+the RTL netlist, or possibly incrementally modifying or add-
+ing the design RTL netlist.
+
+FIG. 4 is a flow diagram for operating a chip to obtain
+initial conditions and input signals as described in this dis-
+closure. A chip is operated (block 60). A trigger signal is
+generated in response to a trigger condition (block 62). The
+initial conditions and input signals are obtained according to
+one or more of the solutions described in sections I.-VI. of this
+disclosure (block 64). The initial conditions and input signals
+are provided to a chip interface (block 66).
+
+FIG. 5 is a flow diagram for using initial conditions and
+input signals to perform simulations. The initial conditions
+and input signals that have been obtained according to one or
+more of the solutions described in sections I.-VI. of this
+disclosure are received for use by a simulator (block 70).
+Simulations are performed based on the initial conditions and
+input signals (block 72). Details regarding the circuit opera-
+tion associated with the trigger condition are identified
+through the simulations (block 74). The simulator may use
+various tests or procedures.
+
+The flow charts of FIGS. 3-5 are merely overviews for
+some embodiments. Other embodiments do not follow the
+flow charts or involve different details of them. Various addi-
+tional programs and structures may be used in actual imple-
+mentations.
+
+As used herein, the terms “design circuitry,” “design
+memory,” and “design register” refer to circuitry, a memory,
+and a register that are part of the original design (or descrip-
+
+25
+
+65
+
+8
+
+tions of the design) prior to the analysis and addition of
+circuitry (or descriptions of the additional circuitry) in one of
+the techniques described in this disclosure. The design cir-
+cuitry might be called the original circuitry or circuitry at a
+starting point. However, the design circuitry may involve well
+known features. As explained below, examples of the addition
+of circuitry (or descriptions of the circuitry) include logic
+replication and related circuitry, snap shot registers and
+related circuitry, and multiplexers and demultiplexers and
+related circuitry.
+
+II. Logic Replication Solutions
+
+Logic replication solutions for obtaining initial condition
+signals and input signals involve replicating logic to offer the
+information that the design logic does not provide. FIG. 8,
+which is similar to FIG. 3 of U.S. Pat. No. 6,904,576, illus-
+trates a system with replicated logic. FIG. 8 provides an
+example of circuitry in a chip including a design logic block
+202 anda replicated logic block 204. As an example, suppose
+debug of the original design revealed a problem with logic
+block 202. Therefore, logic block 202 was selected and rep-
+licated as replicated logic block 204 to enable further analysis
+of the problem. The program(s) of FIG. 3 (block 52) is used,
+for example, to generate replicate logic 204. Delay logic 212
+(such as a FIFO) delays the input signals provided to repli-
+cated logic block 204. Delay logic 212 may include typical
+circuit logic and elements, such as FIFO, that cause the input
+signals to arrive at replicated logic block 204 later in time than
+the inputs will arrive at design logic block 202. In this way, an
+error can be analyzed after the error is seen to occur in design
+logic block 202, since the error will appear in replicated logic
+block 204 at a later time.
+
+Trigger logic 230 is inserted into the circuit to enable the
+setup of a trigger condition that pauses the replicated portion
+of the circuit. One or more controllers may also be inserted to
+control the trigger logic. In this example, trigger logic 230 has
+two outputs: a breakpoint signal 218 which when asserted
+enables clock control logic 214 to stop advancing, and a delay
+pause signal which when asserted enables delay logic 212 to
+stop advancing. The delay pause signal also causes the repli-
+cated logic 204 to freeze its register and memory contents.
+
+Clock control logic 214 controls the clock signal(s) pro-
+vided to replicated logic block 204. Clock control logic 214
+may contain typical logic and circuit elements that allow a
+clock signal provided to replicated logic block 204 to be
+paused to stop the replicated logic from executing when cer-
+tain conditions are present. Clock control logic 214 may also
+allow for single stepping through the replicated logic on a
+clock by clock basis to analyze an error. The breakpoint 218
+may be set to pause the clock when certain conditions are
+present, such as when the trigger condition occurs. In some
+embodiments, during normal operation, the system clock that
+clocks the circuit flows through a latch in clock control logic
+214 and acts as the clock to replicated logic block 204. The
+breakpoint signal may switch the clock to a latched version of
+the system clock, which can be controlled by the clock control
+signals to allow the clock signal to be paused and single-
+stepped on a cycle by cycle basis. Initial condition signals can
+be obtained from registers and memories in replicated logic
+204 and input signals can be obtained from delay logic 212.
+The inventions are not required to include the details shown
+and described, but may be implemented in other ways.
+
+Insome embodiments, the present invention discloses vari-
+ous innovative ways to implement a logic replication solu-
+tion. In an embodiment, additional serial circuit can be pro-
+vided to serially receive data from the replicated module. For
+example, FIG. 6 includes a chip 100 that includes design
+circuitry 104 and a replication module 106. Design circuitry
+

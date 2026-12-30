@@ -1,0 +1,156 @@
+US 7,512,728 B2
+
+91
+CLK2 will experience additional delays because it traveled
+through two other chips 2413 and 2414.
+
+Referring to the timing diagram of FIG. 76(B), the internal
+clock signal CLK is generated and triggered at time t,.
+Because of wire trace delays, CLK1 does not arrive at flip-
+flop 2400 in chip 2412 until time t;, which is a delay of time
+T1. As shown in the table above, the output at Q, (or input D,)
+is at logic 0 before the arrival of the clock edge of CLK1. After
+the edge of CLK1 is sensed at flip-flop 2400, the input at D,
+must remain stable for the requisite hold time H2 (i.e., until
+time t,). At this point, flip-flop 2400 shifts in or stores the
+input logic 1 so that the output at Q, (or D5) is at logic 1.
+
+While this is taking place for flip-flop 2400, the clock
+signal CLK2 is making its way to flip-flop 2401 in chip 2415.
+The delay T2 caused by chips 2413 and 2414 were such that
+CLK2 arrived at flip-flop 2401 at time t,. The input at D, is
+now at logic | and after the hold time has been satisfied for
+this flip-flop 2401, this logic value 1 will appear at the output
+Q, (or D,). Thus, the output Q, was at logic 1 before the
+arrival of CLK2 and the output continues to be at logic 1 after
+the arrival of CLK2. This is an incorrect result. This shift
+register should have shifted in logic 0. While flip-flop 2400
+correctly shifted in the old input value (logic 1), the flip-flop
+2401 incorrectly shifted in the new input value (logic 1). This
+incorrect operation typically results when the clock skew (or
+timing delay) is greater than the hold time. In this example,
+T2>T1+Hz2. In sum, hold time violations are likely to occur
+where the clock signal is generated from one chip and dis-
+tributes it to the other logic elements that reside in different
+chips, as shown in FIG. 76(A), unless some precautionary
+measures are taken.
+
+The clock glitch problem mentioned above will now be
+discussed with reference to FIGS. 77(A) and 77(B). Gener-
+ally, when the inputs ofa circuit change, the outputs change to
+some random value for some very brief time before they settle
+down to the correct value. If another circuit inspects the
+output at just the wrong time and reads the random value, the
+results can be incorrect and difficult to debug. This random
+value that detrimentally affected another circuit is called a
+glitch. In typical logic circuits, one circuit may generate the
+clock signal for another circuit. If uncompensated timing
+delays exist in one or both circuits, a clock glitch (ie., an
+unplanned occurrence of a clock edge) may be generated
+which may cause an incorrect result. Like hold time violation,
+clock glitches arise because certain logic elements in the
+circuit design change values at different times.
+
+FIG. 77(A) shows an exemplary logic circuit where some
+logic elements generate a clock signal for another set of logic
+elements; that is, D-type flip-flop 2420, D-type flip-flop 2421,
+and exclusive-or (XOR) gate 2422 generate a clock signal
+(CLK3) for D-type flip-flop 2423. Flip-flop 2420 receives its
+data input at D, on line 2425 and outputs data at Q, on line
+2427. It receives its clock input (CLK1) from a clock logic
+2424. CLK refers to the originally generated clock signal
+from the clock logic 2424 and CLK1 refers to the same signal
+that is delayed in time when it reaches flip-flop 2420.
+
+Flip-flop 2421 receives its data input at D, on line 2426 and
+outputs data at Q, on line 2428. It receives its clock input
+(CLK2) from a clock logic 2424. As mentioned above, CLK
+refers to the originally generated clock signal from the clock
+logic 2424 and CLK2 refers to the same signal that is delayed
+in time when it reaches flip-flop 2421.
+
+The outputs from flip-flops 2420 and 2421 on lines 2427
+and 2428, respectively, are inputs to KOR gate 2422. KOR
+gate 2422 outputs data labeled as CLK3 to the clock input of
+flip-flop 2423. Flip-flop 2423 also inputs data at D, on line
+2429 and outputs data at Q,.
+
+Ne
+ca
+
+a
+on
+
+92
+
+The clock glitch problem that may arise for this circuit will
+now be discussed with reference to the timing diagram illus-
+trated in FIG. 77(B). The CLK signal is triggered at time t,.
+By the time this clock signal (.e., CLK1) reaches flip-flop
+2420, it is already time t,. CLK2 does not reach flip-flop 2421
+until time t,.
+
+Assume that the inputs to D, and D, are both at logic 1.
+When CLK1 reaches flip-flop 2420 at timet,, the output at Q,
+will be at logic 1 (as shown in FIG. 77(B)). CLK2 arrives at
+flip-flop 2421 a little late at time t, and thus, the output Q, on
+line 2428 remains at logic 0 from time t, to time t,. The XOR.
+gate 2422 generates a logic 1 as CLK3 for presentation to the
+clock input of flip-flop 2423 during the time period between
+time t, and time t,, even though the desired signal is a logic 0
+(1 XOR 1=0). This generation of CLK3 during this time
+period between time t, and time t, is a clock glitch. Accord-
+ingly, whatever logic value is present at D, on input line 2429
+of flip-flop 2423 is stored whether this is desired or not, and
+this flip-flop 2423 is now ready for the next input on line 2429.
+If properly designed, the time delay of CLK1 and CLK2
+would be minimized such that no clock glitch would be gen-
+erated, or at the very least, the clock glitch would last for such
+a short duration that it would not impact the rest of the circuit.
+In the latter case, if the clock skew between CLK1 and CLK2
+is short enough, the XOR gate delay will be long enough to
+filter out the glitch and would not impact the rest of the circuit.
+
+Two known solutions to the hold time violation problem
+are (1) timing adjustment, and (2) timing resynthesis. Timing
+adjustment, discussed in U.S. Pat. No. 5,475,830, requires the
+insertion of sufficient delay elements (such as buffers) in
+certain signal paths to prolong the hold time of the logic
+elements. For example, adding sufficient delay on the inputs
+D, and D, in the shift register circuit above may avoid hold
+time violation. Thus, in FIG. 78, the same shift register circuit
+is shown with delay elements 2430 and 2431 added to the
+inputs D, and Ds, respectively. As a result, the delay element
+2430 can be designed such that time t, occurs after time t; so
+that T2<T1+H2 (FIG. 76(B)), and hence, no hold time viola-
+tion will occur.
+
+A potential problem with the timing adjustment solution is
+that it relies on the specification sheet of the FPGA chips too
+heavily. As known to those skilled in the art, reconfigurable
+logic chips, like FPGA chips, implement logic elements with
+look-up tables. The delay of look-up tables in the chips is
+provided in the specification sheets and designers using the
+timing adjustment method of avoiding hold time violations
+rely on this specitied time delay. However, this delay is just an
+estimate and varies from chip to chip. Another potential prob-
+lem with the timing adjustment method is that designers must
+also compensate for the wiring delays present throughout the
+circuit design. Although this is not an impossible task, the
+estimation of wiring delay is time-consuming and prone to
+errors. Moreover, the timing adjustment method does not
+solve clock glitch problems.
+
+Another solution is timing resynthesis, a technique intro-
+duced by IKOS’s Virtual Wires technology. The timing resyn-
+thesis concept involves transforming a user’s circuit design
+into a functionally equivalent design while strictly controlling
+the timing of clock and pin-out signals via finite state
+machines and registers. Timing resynthesis retimes a user’s
+circuit design by introducing a single high speed clock. It also
+converts latches, gated clocks, and multiple synchronous and
+asynchronous clocks into a flip-flop based single-clock syn-
+chronous design. Thus, timing resynthesis uses registers at
+the input and output pin-outs of each chip to control the
+precise inter-chip signal movement so that no inter-chip hold-
+time violation will occur. Timing resynthesis also uses a finite

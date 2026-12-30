@@ -1,0 +1,171 @@
+US 7,512,728 B2
+
+133
+
+slice. When different users are modeling the same user
+design, no new design configuration is necessary; rather, dif-
+ferent simulation hardware states associated with the same
+design may need to be transmitted to the reconfigurable hard-
+ware unit 1172 for different simulation runs.
+
+Line 1175 carries the swapped in simulation state informa-
+tion to the reconfigurable hardware unit 1172. Line 1176
+carries the swapped out simulation state information from the
+reconfigurable hardware unit to the computing environment
+(i.e., usually memory). The swapped in simulation state intor-
+mation includes previously saved hardware model state infor-
+mation and the hardware memory state that the recontig-
+urable hardware unit 1172 needs to accelerate. The swapped
+in state information is sent at the beginning of a time slice so
+that the scheduled current user can access the reconfigurable
+hardware unit 1172 for acceleration. The swapped out state
+information includes hardware model and memory state
+information that must be saved in memory at the end ofa time
+slice upon the reconfigurable hardware unit 1172 receiving an
+interrupt signal to move on to the next time slice associated
+witha different user/process. The saving of the state informa-
+tion allows the current user/process to restore this state at a
+later time, such as at the next time slice that is assigned to this
+current user/process.
+
+Line 1177 sends the interrupt signal from the device driver
+1171 to the reconfigurable hardware unit so that the simula-
+tion jobs can be swapped. This interrupt signal is sent between
+time slices to swap out the current simulation job in the
+current time slice and swap in the new simulation job for the
+next time slice.
+
+The communication handshake protocol in accordance
+
+with one embodiment of the present invention will now be
+discussed with reference to FIGS. 53 and 54. FIG. 53 shows
+the communication handshake signals between the device
+driver and the reconfigurable hardware unit via a handshake
+logic interface. FIG. 54 shows a state diagram of the commu-
+nication protocol. FIG. 51 shows the communication hand-
+shake signals on line 1173. FIG. 53 shows a detailed view of
+the communication handshake signals between the device
+driver 1171 and the reconfigurable hardware unit 1172.
+In FIG. 53, a handshake logic interface 1234 is provided in
+the reconfigurable hardware unit 1172. Alternatively, the
+handshake logic interface 1234 can be installed external to the
+reconfigurable hardware unit 1172. Four sets of signals are
+provided between the device driver 1171 and the handshake
+logic interface 1234. These signals are the 3-bit SPACE signal
+on line 1230, a single-bit read/write signal on line 1231, a
+4-bit COMMAND signal on line 1232, anda single bit DONE
+signal on line 1233. The handshake logic interface includes
+logic circuitry that processes these signals to place the recon-
+figurable hardware unit in the proper mode for the various
+operations that need to be performed. The interface is coupled
+to the CTRL_FPGA unit (or FPGA Y/O controller).
+
+For the 3-bit SPACE signal, the data transfers between the
+Simulation system’s computing environment over the PCI
+bus and the reconfigurable hardware unit are designated for
+certain I/O address spaces in the software/hardware bound-
+ary—REG (register), CLK (software clock), S2H (software
+to hardware), and H2S (hardware to software). As explained
+above, the Simulation system maps the hardware model into
+four address spaces in main memory according to different
+component types and control functions: REG space is desig-
+nated for the register components; CLK space is designated
+for the software clocks; S2H space is designated for the
+output of the software test-bench components to the hardware
+model; and H2S space is designated for the output of the
+hardware model to the software test-bench components.
+
+20
+
+30
+
+&
+oS
+
+fon
+3
+
+134
+
+These dedicated I/O buffer spaces are mapped to the kernel’s
+main memory space during system initialization time.
+
+The following Table G provides a description of each of the
+SPACE signals
+
+TABLE G
+
+SPACE Signal
+
+SPACE DESCRIPTION
+
+000 Global (or CLK) space and software
+to hardware (DMA wr)
+
+001 Register write (DMA wr)
+
+010 Hardware to software (DMA rd)
+
+oll Register Read (DMA rd)
+
+100 SRAM Write (DMA wr)
+
+101 SRAM Read (DMA rd)
+
+110 Unused
+
+lll Unused
+
+The read/write signal on line 1231 indicates whether the
+data transfer is a read or a write. The DONE signal on line
+1233 indicates the completion ofa DMA data transfer period.
+
+The 4-bit COMMAND indicates whether the data transfer
+operation should be a write, read, configure new user design
+into the reconfigurable hardware unit, or interrupt the simu-
+lation. As shown in Table H below, the COMMAND protocol
+is as follows:
+
+TABLE H
+
+COMMAND Signal
+
+COMMAND DESCRIPTION
+0000 Write into designated space
+0001 Read from designated space
+0010 Configure FPGA design
+0011 Interrupt simulation
+0100 Unused
+
+The communication handshake protocol will now be dis-
+cussed with reference to the state diagram on FIG. 54. At state
+1400, the Simulation system at the device driver is idle. As
+long as no new command is presented, the system remains
+idle as indicated by path 1401. When a new command is
+presented, the command processor processes the new com-
+mand at state 1402. In one embodiment, the command pro-
+cessor is the FPGA I/O controller.
+
+If COMMAND=0000 OR COMMAND=0001, the system,
+reads from or writes to the designated space as indicated by
+the SPACE index at state 1403. If COMMAND=0010, the
+system to initially configures the FPGAs in the reconfigurable
+hardware unit with a user design or configures the FPGAs
+with a new user design at state 1404. The system sequences
+configuration information for all the FPGAs to model the
+portion of the user design that can be modeled into hardware.
+If, however, COMMAND=0011, the system interrupts the
+reconfigurable hardware unit at state 1405 to interrupt the
+Simulation system because the time slice has timed out for a
+new user/process to swap in a new simulation state. At the
+completion of these states 1403, 1404, or 1405, the Simula-
+tion system proceeds to the DONE state 1406 to generate the
+DONE signal, and then returns to state 1400 where it is idle
+until a new command is presented.
+
+The time-sharing feature of the Simulation server for han-
+dling multiple jobs with different levels of priorities will now
+be discussed. FIG. 52 illustrates one example. Four jobs Gob
+A, job B, job C, job D) are the incoming jobs in the simulation
+job queue. However, the priority levels for these four jobs are
+

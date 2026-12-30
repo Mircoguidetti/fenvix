@@ -1,0 +1,163 @@
+US 8,516,454 B2
+
+27
+
+accordance with an embodiment of the present invention. SID
+310 receives inter-SID variables from another SID by loading
+an inter-SID cache-line 314. In the present example, intra-
+SID variables from cache-line 314 are used by three execu-
+tion sequences 318A... 318C in SID 310. (SID 310 may well
+comprise additional execution sequences that do not use vari-
+ables from this inter-SID cache-line.)
+
+Without using intra-SID resources to transfer inter-SID
+variables, each of the three sequences 318A .. .318C would
+need to load cache-line 314 separately from the appropriate
+mailbox in device memory 56, in order to obtain its input
+variables. Thus, three separate load operations would be
+required. Alternatively, cache-line 314 may be loaded by only
+a subset of the sequences (e.g., by a single sequence), and the
+other sequences may receive the variables using intra-SID
+communication.
+
+In SID 310, for example, a SYNC 326A synchronizes a
+certain PEG in sequence 318B to a certain PEG in sequence
+318A, and a SYNC 326B synchronizes a certain PEG in
+sequence 318C to a certain PEG in sequence 318B. Each
+SYNC is associated with an intra-SID cache-line, which
+depends on the SYNC and transfers variables from the syn-
+chronizing sequence or sequences to the synchronized
+sequence (or, more accurately, from the synchronizing PEG
+or PEGs to the synchronized PEG). For example, SYNC
+326A is associated with an intra-SID cache-line that transfers
+variables from sequence 318A to 318B.
+
+Assuming the intra-SID cache-lines have free unallocated
+bandwidth, they can be used to transfer data from sequence
+318A to sequence 318B and from sequence 318B to sequence
+318C. Thus, in some cases all three sequences 318A... C
+may obtain the variables of inter-SID cache-line 314 by hav-
+ing only sequence 318A actually load the cache-line from the
+device memory, and then transfer the variables over the intra-
+SID cache-lines that depend on SYNCs 326A and 326B to
+sequences 318B and 318C.
+
+Note that this solution is feasible assuming that, in a given
+sequence, the PEGs that use the inter-SID variables are
+located after the SYNC whose intra-SID cache-line is used
+for transferring the variables to that sequence. A PEG 322A in
+sequence 318A has access to the inter-SID variables since
+sequence 318A is the sequence that actually loads the inter-
+SID cache-line from device memory 56. In sequence 318B, a
+PEG 322B has access to the transferred variables because it is
+located after SYNC 326A. In sequence 318C, a PEG 322D
+has access to the transferred variables since it is located after
+SYNC 326B. A PEG 322C, on the other hand, does not have
+access to the transferred variables since it is located before
+SYNC 326B.
+
+If PEG 322C needs to use variables from inter-SID cache-
+line 314, then sequence 318C needs to load this inter-SID
+cache-line separately, incurring an additional load operation.
+In this scenario, the intra-SID cache-line of SYNC 326B will
+not be used for variable transfer from inter-SID cache-line
+314.
+
+In some embodiments, the compiler attempts to reduce the
+number of inter-SID cache-line load operations that are per-
+formed by a given SID, by assigning available resources over
+intra-SID SYNCs for carrying inter-SID variables. This pro-
+cess is typically performed for each SID. An example process
+of this sort is described in FIGS. 16 and 17 below. Alterna-
+tively, however, any other suitable process can also be used.
+
+The process of FIGS. 16 and 17 uses two functions denoted
+F and P. For a given execution sequence s and an inter-SID
+variable a, function F(s, a) is a static function that returns the
+first entry (PEG) in sequence s that uses variable a as input. In
+other words, variable a should be provided to the shared
+
+25
+
+35
+
+28
+
+memory of sequence s no later than F(s, a). If variable a is not
+used as input anywhere in sequence s, then F(s, a)=00.
+
+Function P(s_seq, s_off, t_seq, t_off, req_size) returns a set
+of (one or more) paths through the SID, over which data of a
+given size req_size can be transferred from a source sequence
+s_seq to a target sequence t_seq. The returned paths begin in
+the source sequence at offset s_off or later, and reach the
+target sequence at an offset t_off or earlier. Function P may
+change during compilation in response to allocation of intra-
+SID communication resources. In some embodiments, P also
+receives an array of the variables that need to be used at t_off.
+Function P typically takes into account that some of the
+variables have already been transferred via the synchroniza-
+tion between sequences. In some embodiments, P returns a
+combination of multiple paths that can be used for data trans-
+fer.
+
+The process also uses a database denote H. For each inter-
+SID cache-line used by the SID, database H holds a classifi-
+cation of the sequences that use this cache-line into several
+classes. The classes are typically represented by respective
+lists. In the present example, the sequences are classified into
+six classes:
+
+Must Load (ML): Sequences that must load the cache-line
+from device memory 56 because they cannot receive the
+inter-SID variables over intra-SID SYNCs.
+
+Should Load (SL): Sequences that are requested by the
+process to load the cache-line from device memory 56,
+even though they are not ML sequences.
+
+Placed (PL): Sequences that are to receive the inter-SID
+variables from other sequences without loading the
+cache-line, and for which appropriate resources have
+been allocated over the intra-SID cache-lines.
+
+Root Dependent (RD): Sequences that are not yet assigned
+to the SL, ML or P classes, and which can be reached via
+intra-SID cache-lines at least one sequence in the SL,
+ML or PL classes.
+
+Far Dependent (FD): Sequences that cannot be reached by
+any of the sequences in the SL, ML or PL classes.
+Unresolved (U): Sequences whose class is still unre-
+
+solved. (The difference between classes FD and U is
+that sequences in class FD can be reached from
+sequences in class RD or FD, but cannot yet be
+reached from sequences in the SL, ML or PL classes.)
+
+The description that follows refers to a given inter-SID
+cache-line, which has an associated classification of
+sequences into classes. The process described below is typi-
+cally repeated for each inter-SID cache-line.
+
+Atany given time, each class may comprise any number of
+sequences, but a given sequence may appear in only one class.
+As noted above, only the sequences that use variables from
+the inter-SID cache-line in question are classified. The pro-
+cess of FIGS. 16 and 17 is an iterative process, which starts
+with all sequences in the U class. (Typically, the U class
+initially contains only the sequences that use variables carried
+over the inter-SID cache line in question. Other sequences are
+typically ignored.) The process ends with class U empty, all
+sequences assigned to the SL, ML or P classes. When the
+process ends, each sequence in the ML and SL classes is
+defined to load the inter-SID cache-line individually, and the
+sequences in the P class are defined to receive the inter-SID
+variables from other sequences without loading the cache-
+line. Appropriate resources of the intra-SID SYNCs are
+assigned to deliver the inter-SID variables to the sequences in
+the P class.
+
+FIG. 16 is a state diagram 330 that schematically illustrates
+a method for reducing inter-SID communication, in accor-
+dance with an embodiment of the present invention. State

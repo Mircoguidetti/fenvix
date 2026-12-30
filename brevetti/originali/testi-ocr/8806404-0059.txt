@@ -1,0 +1,151 @@
+US 8,806,404 B2
+
+45
+
+the select lines for those sub-cycles will not be activated.
+However, the configurations are shown in the layout 2510 as
+indicators of the configurations that the LUTs will have in
+those sub-cycles. Showing the filled in values in layout 2510
+also demonstrates that even though the LUTs are unused in
+sub-cycle 2, they are not available for gating the transition
+from sub-cycle 2 to sub-cycle 3. An unused LUT configura-
+tion can be defined to match either the configuration of the
+sub-cycle before it, or the configuration of the sub-cycle after
+it, but not detined to match two different configurations. Simi-
+larly, for a LUT with some configuration bits used and others
+not used, each unused bit can be defined to match the bit from
+the configuration before it or the configuration after it, but not
+defined to match two different bit values.
+
+While the ICs of some embodiments block reconfiguration
+for empty rows, some embodiments can also block reconfigu-
+rations for sub-cycles after an empty row. While FIG. 25
+shows sub-cycles 1 and 2 as being gated, the unused row
+(empty row) in SC2 could be filled in to match SC3 instead of
+SC1. In that case, the row in SC2 would be defined with the
+configuration of the subsequent sub-cycle, SC3 (i.e., all F's).
+Insuch acase, the unused configurations in sub-cycle 2 would
+have been defined to have configuration F. The select lines of
+sub-cycles 1 and 3 would be off for all sub-cycles. The select
+line of sub-cycle 0 would be on for sub-cycles 0 and 1; the
+select line of sub-cycle 2 would be on for sub-cycles 2 and 3.
+The process 2100 of some embodiments would match sub-
+cycle 2 with sub-cycle 3. The process 2100 of other embodi-
+ments would match sub-cycle 2 with sub-cycle 0 and sub-
+cycle 1. The process 2100 of still other embodiments would
+match sub-cycle 2 with either sub-cycles 0 and 1 or with
+sub-cycle 3, depending on the circumstances. The placement
+and routing processes of some embodiments fill in the unused
+configurations as the configurations are swapped (at 2310).
+However, the placement and routing process of some embodi-
+ments fill in the unused configurations after the rest of the
+process 2100 is performed, rather than as part of the swap (at
+2130) itself.
+
+After the swap (at 2130) and any filling in performed by the
+process 2100 the process 2100 reroutes (at 2140) any connec-
+tions to the LUTs that have swapped configurations. In the
+layout being produced by the placement and routing process,
+swapping the configurations of the two LUTs is equivalent to
+switching the positions of two circuits in the user design. The
+inputs and outputs of the circuits in the layout move with the
+circuits. Therefore, to restore circuit connections broken by
+the move, the process 2100 of some embodiments reroutes
+the connections of the configurable routing circuits.
+
+The process 2100 then determines (at 2150) whether the
+configurations of the entire row match in adjacent sub-cycles
+(i.e., the same configuration or at least one “don’t care” in
+each of the adjacent sub-cycles). If the configurations of any
+reconfigurable circuit do not match in the two sub-cycles,
+then the process 2100 loops back to identify (at 2120) the next
+circuit that is reconfigured from one of the adjacent sub-
+cycles to the next. Ifthe configurations are identical, then the
+process 2100 defines (at 2160) the SC gate bit for the row to
+block the sub-cycle clock from the select driver the later
+sub-cycle. Because the entire row of configurable circuits is
+unchanged from one sub-cycle to the next, the select line of
+the first sub-cycle will provide the same configuration as the
+select line of the second sub-cycle. Accordingly, setting the
+SC gate to block the sub-cycle clock saves energy by blocking
+an unnecessary reconfiguration. In some embodiments, the
+process 2100 also defines the static SC gate configuration to
+block the clock signal in operation 2160. As shown in FIG.
+19A, when both the static SC gate and the SC gate 1940 are set
+
+40
+
+46
+
+to block the clock signal, the clock will be blocked in the
+sub-cycles indicated by the SC gate. The process 2100 of
+some embodiments sets the bit to “1” to indicate that the clock
+should be blocked. The process 2100 of embodiments sets the
+clock to a data value other than 1 to indicate that the clock
+should be blocked.
+
+In FIG. 22, the configurations in sub-cycle 0 and sub-cycle
+Lare identical for both LUTs 2212 and 2214 in post-swap row
+2230. The whole row is unchanged from sub-cycle 0 to sub-
+cycle 1. Therefore the placement and routing process 2100
+defines the SC gate bit to “block” for that row of LUTs in
+sub-cycle 1. In FIG. 23, LUT 2314 in post-swap row of LUTs
+2330 has an identical configuration in sub-cycle 0 and sub-
+cycle 1. LUT 2312 has an identical configuration in sub-cycle
+0 and sub-cycle 1 (active in sub-cycle 0 and unused in sub-
+cycle 1), and therefore it does not need to be reconfigured
+from sub-cycle 0 to sub-cycle 1. The process 2100 then deter-
+mines (at 2170) whether more rows (or the same row ina
+different pair of sub-cycles) should be examined for potential
+elimination of reconfigurations (e.g., whether all rows/sub-
+cycles that could be emptied have been examined). If more
+rows/sub-cycles should be identified for emptying (i.e.,
+potential elimination of reconfigurations), then the process
+2100 loops back to operation 2110 and identifies a new row
+(and/or pair of sub-cycles) to examine. In some embodiments,
+the process identifies a row (in consecutive sub-cycles) with
+as many “don’t care” or matching configurations as possible.
+If no more rows/sub-cycles should be examined, then the
+process 2100 ends.
+
+The process 2100 is one example of a process that reduces
+the number of reconfigurations of a reconfigurable IC. The
+post-placement process of some other embodiments provides
+the same operations in different orders. The post-placement
+process of still other embodiments may provide additional
+operations.
+
+The process 2100 of some embodiments tries to make two
+(or more) matches with one swap. For example, ifthe process
+needs a configuration “B” (in the layout) for a particular LUT
+to make a match with the same LUT in an adjacent sub-cycle.
+Before the swap the particular LUT has configuration “C” Gn
+the layout) in one sub-cycle and configuration “B” in another
+sub-cycle. Rather than swapping out “C” with just any LUT
+with a configuration “B”, the process tries to find a LUT with
+configuration ““B” in one sub-cycle that is adjacent to a con-
+figuration “C” in another sub-cycle. Swapping “B” for “C”
+thus makes a match for the first LUT (i.e., “B” and “B”) and
+also makes a match for the second LUT (i.e., “C” and “C”).
+The process 2100 of some embodiments favors swaps that
+make one match and one close match (e.g., 6 bits out of 8 bits
+match). The process 2100 of some embodiments has multiple
+options for swapping a configuration “B”, the process swaps
+with the configuration “B” in the row that is already the
+closest to completely matching. That is, the most favored
+swap in such embodiments is one in which the swap makes
+both swapped rows empty (ie., all “don’t care” or matching).
+
+While the embodiments described above focused on gating
+that is controlled by the layout configuration, some embodi-
+ments allow a user design to determine whether to gate a
+select driver during a particular sub-cycle. The ICs of such
+embodiments support these additional operations. For
+example, a process 2100 of some embodiments that reduces
+the number of reconfigurations (empties rows) also deter-
+mines whether the outputs of a particular row of circuits will
+be irrelevant (i.e., “don’t care”) in some instances of a given
+sub-cycle but not in other instances of that sub-cycle (e.g.,
+some instances of sub-cycle 3, but not all instances of sub-
+cycle 3). In other words, the process determines whether a
+

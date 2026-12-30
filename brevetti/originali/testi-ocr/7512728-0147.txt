@@ -1,0 +1,172 @@
+US 7,512,728 B2
+
+87
+such as N[73:0], S[73:0], W[73:0], E[73:0], NH[27:0],
+SH[27:0], XH[36:0] and XH[72:37], excluding the local bus
+connections.
+
+Furthermore, connectors 1531A and 1531B are the inter-
+board connectors for the local bus. The local bus handles the
+signals between the PC] bus (via the PCI controller) and the
+FPGA bus (via the FPGA I/O controller (CTRL_FPGA)
+unit)). The local bus also handles configuration and boundary
+scan test information between the PCI controller and the
+FPGA logic devices and the FPGA I/O controller (CTRL_F-
+PGA) unit.
+
+Tn sum, the motherboard connector couples one board ina
+pair of boards to the PCI bus and power. One set of connectors
+couples the FPGA interconnects via the component side of
+one board to the solder side of the other board. Another set of
+connectors couples the local buses via the component side of
+one board to the solder side of the other board.
+
+In another embodiment of the present invention, more than
+two boards are used. Indeed, FIG. 38(B) shows a six-board
+configuration. The configuration is analogous to that of FIG.
+38(A), in which every other board is directly connected to the
+motherboard, and interconnects and local buses of these
+boards are coupled together via inter-board connectors
+arranged solder-side to component-side.
+
+FIG. 38(B) shows six boards 1526 (first board), 1525 (sec-
+ond board), 1532 (third board), 1533 (fourth board), 1534
+(fifth board), and 1535 (sixth board). These six boards are
+coupled to the motherboard 1520 via the connectors on
+boards 1526 (first board), 1532 (third board), and 1534 (fifth
+board). The other boards 1525 (second board), 1533 (fourth
+board), and 1535 (sixth board) are not directly coupled to the
+motherboard 1520; rather, they are indirectly coupled to the
+motherboard through their respective connections to their
+respective neighbor boards.
+
+Placed solder-side to component-side, the various inter-
+board connectors allow communication among the PCI bus
+components, the FPGA logic devices, memory devices, and
+various Simulation system control circuits. The first set of
+inter-board connectors 1990 correspond to connectors J5 to
+J16 in FIG. 42. The second set of inter-board connectors 1991
+correspond to connectors J17 to J28 in FIG. 42. The third set
+of inter-board connectors 1992 correspond to connectors J3
+and J4 in FIG. 42.
+
+Motherboard connectors 1521 to 1524 are provided on the
+motherboard 1520 to couple the motherboard (and hence the
+PCI bus) to the six boards. As mentioned above, boards 1526
+(first board), 1532 (third board), and 1534 (fifth board) are
+directly coupled to the connectors 1523, 1522, and 1521,
+respectively. The other boards 1525 (second board), 1533
+(fourth board), and 1535 (sixth board) are not directly
+coupled to the motherboard 1520. Because only one PCI
+controller is needed for all six boards, only the first board
+1526 contains a PCI controller. Also, the motherboard con-
+nector 1523 which is coupled to the first board 1526 provides
+access to/from the PCI bus. Connectors 1522 and 1521 are
+only coupled to power and ground. The center-to-center spac-
+ing between adjacent motherboard connectors is approxi-
+mately 20.32 mm in one embodiment.
+
+For the boards 1526 (first board), 1532 (third board), and
+1534 (fifth board) that are directly coupled to the mother-
+board connectors 1523, 1522, and 1521, respectively, the J5
+to J16 connectors are located on the component side, the J17
+to J28 connectors are located on the solder side, and the J3 to
+J4 local bus connectors are located on the component side.
+For the other boards 1525 (second board), 1533 (fourth
+board), and 1535 (sixth board) that are not directly coupled to
+the motherboard connectors 1523, 1522, and 1521, the J5 to
+
+BR
+on
+
+N
+on
+
+w
+ca
+
+bh
+vn
+
+w
+2
+
+a
+on
+
+88
+
+J16 connectors are located on the solder side, the J17 to J28
+connectors are located on the component side, and the J3 to J4
+local bus connectors are located on the solder side. For the end
+boards 1526 (first board) and 1535 (sixth board), parts of the
+J17 to J28 connectors are 10-ohm R-pack terminations.
+
+FIGS. 40(A) and 40(B) show array connection across dif-
+ferent boards. To facilitate the manufacturing process, a
+single layout design is used for all the boards. As explained
+above, boards connect to other boards through connectors
+without a backplane. FIG. 40(A) shows two exemplary
+boards 1611 (board2) and 1610 (board1). The component
+side of board 1610 is facing the solder side of board 1611.
+Board 1611 contains numerous FPGA logic devices, other
+components, and wire lines. Particular nodes of these logic
+devices and other components on board 1611 are represented
+by nodes A' (reference numeral 1612) and B' (reference
+numeral 1614). Node A' is coupled to connector pad 1616 via
+PCB trace 1620. Similarly, node B' is connected to connector
+pad 1617 via PCB trace 1623.
+
+Analogously, board 1610 also contains numerous FPGA
+logic devices, other components, and wire lines. Particular
+nodes of these logic devices and other components on board
+1610 are represented by nodes A (reference numeral 1613)
+and B (reference numeral 1615). Node A is coupled to con-
+nector pad 1618 via PCB trace 1625. Similarly, node B is
+connected to connector pad 1619 via PCB trace 1622.
+
+The routing of signals between nodes located in different
+boards using surface mount connectors will now be dis-
+cussed. In FIG. 40(A), the desired connections are between:
+(1) node A and node B' as indicated by imaginary path 1623,
+1624, and 1625, and (2) node B and node A’ as indicated by
+imaginary path 1620, 1621, and 1622. These connections are
+for paths such as the asymmetric interconnect 1600 between
+board 1551 and board 1552 in FIG. 39. Other asymmetric
+interconnects include the NH to SH interconnects 1977,
+1979, and 1981 on both sides of connectors 1589 and 1590.
+
+A-A' and B-B' correspond to symmetrical interconnections
+like interconnect 1515 (N, S). N and S interconnections use
+through hole connectors, whereas NH and SH asymmetric
+interconnections use SMD connectors. Refer to Table D.
+
+The actual implementation using surface mount connec-
+tors will now be discussed with reference to FIG. 40(B) using
+like numbers for like items. In FIG. 40(B), board 1611 shows
+node A' on the component side coupled to component-side
+connector pad 1636 via PCB trace 1620. The component-side
+connector pad 1636 is coupled to the solder-side connector
+pad 1639 via conductive path 1651. Solder-side connector
+pad 1639 is coupled to the component-side connector pad
+1642 on board 1610 via conductive path 1648. Finally, com-
+ponent-side connector pad 1642 is coupled to node B via PCB
+trace 1622. Thus, node A’ on board 1611 can be coupled to
+node B on board 1610.
+
+Likewise, in FIG. 40(B), board 1611 shows node B' on the
+component side coupled to component-side connector pad
+1638 via PCB trace 1623. The component-side connector pad
+1638 is coupled to the solder-side connector pad 1637 via
+conductive path 1650. Solder-side connector pad 1637 is
+coupled to the component-side connector pad 1640 via con-
+ductive path 1645. Finally, component-side connector pad
+1640 is coupled to node A via PCB trace 1625. Thus, node B'
+on board 1611 can be coupled to node A on board 1610.
+Because these boards share the same layout, conductive paths
+1652 and 1653 could be used in the same manner as conduc-
+tive paths 1650 and 1651 for other boards placed adjacent to
+board 1610. Thus, a unique inter-board connectivity scheme
+is provided using surface mount and through hole connectors
+without using switching components.
+

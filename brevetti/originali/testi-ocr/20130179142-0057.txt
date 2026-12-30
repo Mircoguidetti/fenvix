@@ -1,0 +1,142 @@
+US 2013/0179142 Al
+
+lation considering the timing at the GL, which is a back-end
+simulation using a less accurate s-DCP collected in an RTL
+simulation corresponding to a front-end simulation, the origi-
+nal s-DCP with the low accuracy is changed into a high-
+accuracy s-DCP using a simulation result dynamically
+obtained in the run-with-actual input/output mode. At this
+time, the simulation result is dynamic information obtained
+from the distributed-processing-based parallel simulation
+executed in the run-with-actual input/output mode and thus
+includes all accurate GL timing information. Thereafter, the
+distributed-processing-based parallel simulation is executed
+using expected inputs and outputs based on the high-accuracy
+s-DCP, so that the use of the run-with-expected input/output
+mode is maximized.
+
+[0238] Any of the above-described processes of enhancing
+the accuracy of an s-DCP can be referred to as an “s-DCP
+accuracy enhancing process”. However, when an original
+s-DCP is not dynamic information collected from a front-end
+simulation but a model at a high abstraction level, the s-DCP
+accuracy enhancing process enhances the accuracy of
+dynamic information collected during the execution of the
+original s-DCP, which is the model at the high abstraction
+level, in real time during simulation.
+[0239] In particular, any of the s-DCP accuracy enhancing
+processes described above, i.e., the process of enhancing the
+accuracy of an s-DCP obtained in a front-end simulation
+while a back-end simulation is being executed using dynamic
+information dynamically collected in an initial stage of the
+back-end simulation, the process of enhancing the accuracy
+in real-time of dynamic information collected during the
+execution ofan original s-DCP corresponding to a model at a
+high abstraction level, and the process of enhancing in real
+time the accuracy of dynamic information collected during
+the execution of an original s-DCP corresponding to a model
+at one abstraction level optimized for fast simulation can be
+referred to as an “s-DCP accuracy enhancing process using
+dynamic learning”.
+
+[0240] More specific examples of an s-DCP accuracy
+enhancing process are described below.
+
+[0241] First, when a simulation that can be executed in
+parallel with respect to DUV or design objects, which also
+exist in a model at a high abstraction level according to partial
+hierarchy matching relation, in a model, DUV, at a low
+abstraction level subjected to the original simulation is
+executed at least once using a primary s-DCP or t-DCP
+obtained from a simulation of a model at a high abstraction
+level, which has the partial hierarchy matching relation with
+the low abstraction level model subjected to the original simu-
+lation, a secondary s-DCP with enhanced accuracy can be
+obtained.
+
+[0242] Inaspecific example, a simulation may be indepen-
+dently executed in parallel with respect to each of design
+objects while an expected input is being applied to each
+design object using a primary s-DCP. A secondary s-DCP can
+be obtained by collecting outputs of the design objects during
+this simulation. Since the secondary s-DCP is obtained with
+respect to the design objects in a model subjected to an origi-
+nal simulation, it can have high accuracy.
+
+[0243] In another specific example, a simulation of DUV, a
+model at a low abstraction level, may be performed in parallel
+by a plurality of simulation time slices into which DUV
+simulation time is divided, i.e., in TPE, using a primary t-DCP
+obtained from a simulation of a model at a high abstraction
+level. A secondary s-DCP with enhanced accuracy can be
+
+Jul. 11, 2013
+
+obtained by collecting inputs and outputs of the design
+objects in the DUV during this simulation.
+
+[0244] In another specific example for s-DCP accuracy
+enhancement, an s-DCP with enhanced accuracy can be
+obtained through time alignment between at least two pieces
+of dynamic information of all design objects, which can col-
+lectively form a model at a low abstraction level, described at
+the low abstraction level. The dynamic information can be
+collected from at least two parallel simulations executed for at
+least two models at a mixed abstraction level. This can include
+a larger number of design objects described at a high abstrac-
+tion level and a smaller number of design objects described at
+the low abstraction level. The time alignment for dynamic
+information is to align all pieces of dynamic information in
+time domain when dynamic information of each of design
+objects at the low abstraction level is skewed in time domain
+due to the inaccuracy of the model at the high abstraction
+level. The time alignment can be done efficiently at a trans-
+action level because the beginning of a specific transaction
+could be a reference point. The beginning of the transaction
+can be detected from dynamic information of at least one
+design object in a model. This can be is collected from at least
+one simulation of at least one model. In another specific
+example for s-DCP accuracy enhancement, dynamic infor-
+mation of design objects in a model can be collected from a
+simulation of a model at the high abstraction level or from at
+least two parallel simulations executed for at least two models
+ata mixed abstraction level. This can include a larger number
+of design objects described at a high abstraction level and a
+smaller number of design objects described at the low
+abstraction level. This may also be used as the expected inpw
+and output of each local simulation in distributed-processing-
+based execution and compared with the actual input and
+output of the local simulation at a transaction level.
+
+[0245] The expected input and the expected output may be
+different with the actual input and the actual output, respec-
+ively, by a pin-level cycle unit but may be the same by a uni
+of multiple cycles at a transaction level. Accordingly, when
+the comparison between the expected input and the actua
+input or the comparison between the expected output and the
+actual output is performed by the unit of multiple cycles at the
+transaction level instead of the pin-level cycle unit, the accu-
+racy of an s-DCP can be enhanced. In particular, since
+enhancing the accuracy of an s-DCP incurs more overhead at
+the cycle-unit pin level than at the transaction level, when the
+comparison is performed at the accuracy of an s-DCP in
+transaction unit, the accuracy of the s-DCP can be effectively
+enhanced through, for example, a process of detecting
+whether an expected value, i.e., an expected input or output,
+violates the on-chip bus protocol and correcting the expected
+value when necessary.
+
+[0246] In detail, the comparison between an actual value
+and an expected value is performed in a transaction unit first
+to find an expected transaction matching an actual transac-
+tion. The actual transaction is compared with the matching
+expected transaction in a cycle unit to determine whether the
+expected transaction is the same as the actual transaction. In
+other words, when the expected value is compared with the
+actual value in a transaction unit, the expected transaction is
+compared with the actual transaction based on transaction
+semantics instead of absolute simulation time. For example,
+even though the start time and end time ofa specific expected
+transaction are 1,080 ns and 1,160 ns, respectively, and the
+start time and end time of a specific actual transaction are
+

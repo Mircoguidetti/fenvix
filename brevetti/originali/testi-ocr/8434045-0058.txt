@@ -1,0 +1,19 @@
+U.S. Patent Apr. 30, 2013 Sheet 53 of 56 US 8,434,045 B1
+
+_ Data in for memory block
+
+551] Memory block 5511 Data out - block 5511+
+
+_ Data in for memory block
+
+5512 Memory block 5512 Data out - block 5512+
+
+_ Data in for memory block
+
+5513 Memory block 5513 Data out - block 5513
+
+_ Data in for memory block
+
+5514 Memory block 5514 Data out - block 5514»
+
+Fig. 55

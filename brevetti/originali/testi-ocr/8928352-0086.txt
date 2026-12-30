@@ -1,0 +1,167 @@
+US 8,928,352 B2
+
+61
+7,530,044, entitled “Method For Manufacturing A Program-
+mable System In Package”, which is incorporated herein by
+reference.
+
+FIG. 52 conceptually illustrates a more detailed example of
+acomputing system 5200 that has an IC 5205, which includes
+a configurable circuit arrangement with configurable circuits,
+storage elements, and routing fabric of some embodiments of
+the invention that were described above. The system 5200 can
+be a stand-alone computing or communication device, or it
+can be part of another electronic device. As shown in FIG. 52,
+the system 5200 not only includes the IC 5205, but also
+includes a bus 5210, a system memory 5215, a read-only
+memory 5220, a storage device 5225, input device(s) 5230,
+output device(s) 5235, and communication interface 5240.
+
+The bus 5210 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 5200. For instance, the bus
+5210 communicatively connects the IC 5210 with the read-
+only memory 5220, the system memory 5215, and the per-
+manent storage device 5225. The bus 5210 may be any of
+several types of bus structure including a memory bus or
+memory controller, a peripheral bus, and a local bus using any
+of a variety of conventional bus architectures. For instance,
+the bus 5210 architecture may include any of the following
+standard architectures: PCI, PCI-Express, VESA, AGP,
+Microchannel, ISA and EISA, to name a few.
+
+From these various memory units, the IC 5205 receives
+data for processing and configuration data for configuring the
+ICs configurable logic and/or interconnect circuits. When the
+IC 5205 has a processor, the IC also retrieves from the various
+memory units instructions to execute. The read-only-memory
+(ROM) 5220 stores static data and instructions that are
+needed by the IC 5205 and other modules of the system 5200.
+
+Some embodiments of the invention use a mass-storage
+device (such as a magnetic disk to read from or write to a
+removable disk or an optical disk for reading a CD-ROM disk
+or to read from or write to other optical media) as the perma-
+nent storage device 5225. Other embodiments use a remov-
+able storage device (such as a flash memory card or memory
+stick) as the permanent storage device. The drives and their
+associated computer-readable media provide non-volatile
+storage of data, data structures, computer-executable instruc-
+tions, etc. for the system 5200. Although the description of
+computer-readable media above refers to a hard disk, a
+removable magnetic disk, and a CD, it should be appreciated
+by those skilled in the art that other types of media which are
+readable by a computer, such as magnetic cassettes, digital
+video disks, and the like, may also be used in the exemplary
+operating environment.
+
+Like the storage device 5225, the system memory 5215 is
+a read-and-write memory device. However, unlike storage
+device 5225, the system memory is a volatile read-and-write
+memory, such as a random access memory. Typically, system
+memory 5215 may be found in the form of random access
+memory (RAM) modules such as SDRAM, DDR, RDRAM,
+and DDR-2. The system memory stores some of the set of
+instructions and data that the processor needs at runtime.
+
+The bus 5210 also connects to the input and output devices
+5230 and 5235. The input devices enable the user to enter
+information into the system 5200. The input devices 5230 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, touch screen, joystick, scanner, micro-
+phone, etc. The output devices 5235 display the output of the
+system 5200. The output devices include printers and display
+
+65
+
+62
+devices, such as cathode ray tubes (CRT), liquid crystal dis-
+plays (LCD), organic light emitting diodes (OLED), plasma,
+projection, etc.
+
+Finally, as shown in FIG. 52, bus 5210 also couples system
+5200 to other devices through a communication interface
+5240. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. Through the communication interface 5240, the sys-
+tem 5200 can be a part of a network of computers (such as a
+local area network (“LAN”), a wide area network (“WAN”),
+oran Intranet) or a network of networks (such as the Internet).
+The communication interface 5240 may provide such con-
+nection using wireless techniques, including digital cellular
+telephone connection, Cellular Digital Packet Data (CDPD)
+connection, digital satellite data connection or the like.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. For
+example, many of the storage circuits can be used in ICs other
+than the ones described above, including ICs that do not
+include configurable circuits (e.g., pure ASICs, processors,
+etc.). Thus, one of ordinary skill in the art would understand
+that the invention is not to be limited by the foregoing illus-
+trative details, but rather is to be defined by the appended
+claims.
+
+What is claimed is:
+
+1. An integrated circuit CIC”) comprising:
+
+a plurality of configurable logic circuits for configurably
+
+performing computations; and
+
+a plurality of configurable interconnect circuits for config-
+
+urably passing signals to and from said configurable
+logic circuits,
+
+wherein each of the plurality of configurable interconnec
+
+circuits comprises (i) a selection circuit for selecting a
+signal from a plurality of inputs and (i1) an output stage
+that comprises a plurality of controllable storage sec-
+tions, each storage section for receiving the selected
+signal from the selection circuit without an intervening
+programmable circuit and for configurably storing the
+selected signal.
+
+2. The IC of claim 1, wherein each of the plurality o
+controllable storage sections configurably stores the selected
+signal based on a configuration data.
+
+3. The IC of claim 2, wherein each of the plurality of
+controllable storage sections is controlled by a same configu-
+ration data.
+
+4. The IC of claim 2, wherein each of the plurality o
+controllable storage sections is controlled by a different con-
+figuration data.
+
+5. The IC of claim 1 further comprising a configurable
+routing fabric that is formed at least partially by the plurality
+of configurable logic circuits and the plurality of configurable
+interconnect circuits.
+
+6. The IC of claim 1, wherein each storage section com-
+prises a latch.
+
+7. The IC of claim 1, wherein the plurality of storage
+sections are tightly coupled with the selection circuit.
+
+8. A method of configuring an integrated circuit (‘IC’)
+comprising a plurality of reconfigurable circuits, the method
+comprising:
+
+receiving a user design that specifies a plurality of user
+
+operations;
+
+assigning each of the plurality of user operations to at least
+
+one reconfigurable circuit for at least one reconfigura-
+tion cycle, wherein each reconfigurable circuit is recon-
+

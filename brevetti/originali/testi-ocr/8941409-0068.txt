@@ -1,0 +1,109 @@
+ecasy
+
+95059
+
+6530a 6530b
+
+Static RAM
+Data and Retrieval Circuit
+Macro and Local Routing Circuits
+RMUX + KMUX + Bussed KMUX
+Low Power Conduit Storage
+Macro and Local Routing Circuits
+RMUX + KMUX + Bussed KMUX
+
+ran
+
+3 Config Data and Retrieval Circuit 520
+
+Static RAM
+
+Data and Retrieval Circuit
+Macro and Local Routing Circults
+RMUX + KMUX + Bussed KMUX
+
+Low Power Conduit Storage
+
+Macro and Local Routing Circuits
+RMUX + KMUX + Bussed KMUX
+
+Config Data and Retrieval Circuit
+
+Micro Granular Routing Circuits (RMUX + YMUX) 6535
+
+OLS9
+
+Macro and Local Routing
+RMUX + KMUX + Bussed KMUX
+Low Power Conduit Storage
+
+Macro and Local Routing Circuits
+RMUX +KMUX + Bussed KMUX
+
+go1
+
+(a7 “suopesauEg jeubis yoo}D
+‘guojeiaued jeubig Byuooey
+
+‘SHINIUID OMAN Bngeq / ByUueD) SNidS
+
+te
+oY
+
+Micro Granular Routing Circuits (RMUX + YMUX)
+
+Config Data and Retrieval Circuit
+
+gO1
+
+Micro Granular Routing Circuits (RMUX + YMUX)
+IMUX + HMUX + LUT + YMUX
+
+2 Config Data and Retrieval Circuit
+
+IMUX + HMUX + LUT + YMUX
+
+Static RAM
+Vv Config Data and Retrieval Circuit
+Macro and Local Routing Circuits
+RMUX + KMUX + Bussed KMUX
+Low Power Conduit Storage
+Macro and Local Routing Circuits
+(RMUX + KMUX + Bussed KMUX)_
+
+>
+v
+
+Micro Granular Routing Circuits (RMUX + YMUX)
+
+Config Data and Retrieval Circuit
+
+IMUX + HMUX + LUT + YMUX
+
+Config Data and Retrieval Circuit
+
+IMUX + HMUX + LUT + YMUX
+Cfg network bottom
+
+Ut 6530¢ 6 530d
+
+IMUX + HMUX + LUT + YMUX
+
+. Config Data and Retrieval Circuit
+
+IMUX + HMUX + LUT + YMUX
+Cfg network bottom
+
+Figure 65
+
+qs0s9
+
+Psoso
+
+U.S. Patent
+
+Jan. 27, 2015
+
+Sheet 65 of 70
+
+US 8,941,409 B2

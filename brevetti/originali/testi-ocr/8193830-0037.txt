@@ -1,0 +1,170 @@
+US 8,193,830 B2
+
+19
+
+One of ordinary skill will realize that the configurable
+circuits, IC’s, and systems described above have numerous
+advantages. For instance, the logic and interconnect circuits
+can reconfigure and execute multiple times within one design
+or interface cycle, as they are sub-cycle configurable. By
+configuring and executing these circuits on a sub-cycle basis,
+a smaller, faster IC can be specified. Such a smaller, faster IC
+can be used to implement the design of a larger, slower IC, at
+a fraction of the cost for manufacturing the larger IC.
+
+Also, several of the invention’s logic and interconnect cir-
+cuits can be reconfigured in a non-sequential manner. Rather,
+each of these circuits can be reconfigured to perform a num-
+ber of operations in a number of arbitrary sequences. These
+circuits can be reconfigured in such a non-sequential manner
+because the sub-cycle signal generator 700 can generate a
+sub-cycle signal that has no particular pattern, which, in turn,
+allows these circuits to supply any desirable, arbitrary
+sequence of configuration data sets to their core interconnect
+or logic circuits.
+
+On the other hand, the signal generator in some embodi-
+ments generates a sub-cycle signal that has a pattern that may
+or may not sequentially increment or decrement through all
+possible values of the signal. Such flexibility in the signal
+generation and the architecture of the configurable circuits
+provides tremendous gains in speed and size of the contig-
+urable IC.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. For
+instance, although FIG. 29 illustrates an IC with homogenous
+architectures, the IC’s of other embodiments might use het-
+erogeneous architectures (e.g., SOC architectures) such as
+the one illustrated in FIG. 32.
+
+Also, the VPA circuits of FIGS. 21-28 are sub-cycle recon-
+figurable VPA interconnect circuits as they receive a sub-
+cycle signal 1150. In other embodiments, however, these
+interconnect circuits might not be sub-cycle reconfigurable.
+For instance, they might receive a different set of signals than
+the phase signal 1150.
+
+One of ordinary skill will also realize that there might be
+intervening devices between the logic and/or interconnect
+circuits described above. For instance, in the logic circuit
+1100 of FIG. 11, buffers can be placed between the multi-
+plexers 1140 and circuit 1105 and/or after the circuit 1105.
+Buffer circuits are not logic or interconnect circuits. Buffer
+circuits can be used to achieve one or more objectives (e.g.,
+maintain the signal strength, reduce noise, delay signal, etc.)
+for connections between circuits. Inverting buffer circuits
+also allow an IC design to reconfigure logic circuits less
+frequently and/or use fewer types of logic circuits. In some
+embodiments, buffer circuits are formed by one or more
+inverters (e.g., two or more inverters that are connected in
+series).
+
+Alternatively, the intermediate circuits between the logic
+and/or interconnect circuits can be viewed as a part of the
+devices illustrated in these figures. For instance, the inverters
+that can be placed after the devices 1105 and 1140 can be
+viewed as being part of these devices. Some embodiments use
+such inverters in order to allow an IC design to reconfigure
+logic circuits less frequently and/or use fewer types of logic
+circuits
+
+Also, although several of the above-described embodi-
+ments reconfigure both interconnect and logic circuits, one of
+ordinary skill will realize that some embodiments do not
+reconfigure both interconnect and logic circuits. For instance,
+some embodiments only reconfigure interconnect circuits on
+
+40
+
+20
+
+a sub-cycle basis. Some of these embodiments might never
+reconfigure the logic circuits, or might reconfigure these cir-
+cuits at a slower rate than the sub-cycle rate.
+
+In addition, although FIGS. 5 and 6 illustrate IC’s with
+dedicated interface circuits, one of ordinary skill will realize
+that IC’s of some embodiments do not have dedicated inter-
+face circuits. For instance, in some embodiments, the IC’s
+have circuits that are reconfigured into interface circuits peri-
+odically to receive or output signals.
+
+Although some of the timing diagrams show the sub-cycle
+phases as falling completely within a primary cycle, one of
+ordinary skill will understand that the sub-cycle phases might
+be offset by some amount from their associated primary
+cycles. Thus, one of ordinary skill in the art would understand
+that the invention is not to be limited by the foregoing illus-
+trative details, but rather is to be defined by the appended
+claims.
+
+We claim:
+
+1. An integrated circuit (IC) that has a first interface rate for
+exchanging signals in at least one direction with a circuit
+outside of the IC, the IC comprising:
+
+a plurality of reconfigurable circuits,
+
+each particular reconfigurable circuit in the plurality of
+
+reconfigurable circuits for reconfiguring at a second rate
+faster than the first interface rate, wherein the second
+rate is an integer multiple of the first interface rate.
+
+2. The IC of claim 1, wherein the exchanging comprises
+sending signals from circuits inside of the IC to the circuit
+outside of the IC and receiving signals from the circuit outside
+of the IC to circuits inside of the IC.
+
+3. The IC of claim 1, wherein the exchanging comprises
+one of sending signals from circuits inside of the IC to the
+circuit outside of the IC and receiving signals from the circuit
+outside of the IC to circuits inside of the IC.
+
+4. The IC of claim 1 further comprising a signal generator
+for generating a configuration signal for selecting configura-
+tion data for the plurality of reconfigurable circuits.
+
+5. The IC of claim 4, wherein the first interface rate defines
+an interface cycle, wherein the signal generator is a sub-cycle
+signal generator that generates a sub-cycle signal for each
+sub-cycle, wherein an interface cycle comprises a plurality of
+sub-cycles.
+
+6. The IC of claim 1, wherein the circuit outside of the IC
+is a memory.
+
+7. The IC of claim 1 further comprising an interface circuit
+for communicating with the circuit outside of the IC at the
+first interface rate.
+
+8. The IC of claim 7, wherein the first interface rate is a
+fastest rate that any interface circuit of the IC exchanges
+signals with a circuit outside of the IC.
+
+9. The IC of claim 7, wherein the first interface rate is a
+slowest rate that any interface circuit of the IC exchanges
+signals with a circuit outside of the IC.
+
+10. The IC of claim 1, wherein the plurality of reconfig-
+urable circuits comprises a plurality of reconfigurable logic
+circuits and a plurality of reconfigurable interconnect cir-
+cuits.
+
+11. An electronics system comprising:
+
+an integrated circuit (IC) comprising at least one reconfig-
+
+urable circuit; and
+a memory communicatively coupled to the IC at a first
+interface rate for exchanging in data with the IC,
+
+wherein a first reconfigurable circuit in the IC is reconfig-
+ured at a second rate faster than the first interface rate,
+wherein the second rate is an integer multiple of the first
+interface rate.
+

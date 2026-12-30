@@ -1,0 +1,2422 @@
+US008806404B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Huang et al.
+(54)
+
+SYSTEM AND METHOD FOR REDUCING
+
+USPC ......... .. 716/117; 716/102; 716/103; 716/116;
+
+(75) Inventors: Randy R. Huang, Morgan Hill, CA
+(US); Martin Voogel, Los Altos, CA
+
+716/118; 716/120; 716/129; 716/132; 326/38;
+326/39; 326/41
+
+(US); Jingcao Hu, Sunnyvale, CA (US);
+
+(58)
+
+Steven Teig, Menlo Park, CA (U S)
+
+Field of Classi?cation Search
+USPC
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+(56)
+
+U.S.C. 154(b) by 34 days.
+
+(Continued)
+
+Prior Publication Data
+
+US 2013/0104093 A1
+
+FOREIGN PATENT DOCUMENTS
+
+Apr. 25, 2013
+EP
+W0
+
+Related US. Application Data
+
+(63) Continuation
+
+of
+
+application
+
+2553815
+WO 2011/123151
+
+2/2013
+10/2011
+
+OTHER PUBLICATIONS
+
+No.
+
+PCT/US2010/053487, ?led on Oct. 21, 2010.
+
+International Search Report for PCT/US2010/053487, Feb. 1, 2011
+
+(60) Provisional application No. 61/320,697, ?led on Apr.
+
+(mailing date), Tabula, Inc.
+
+2, 2010, provisional application No. 61/321,128, ?led
+on Apr. 5, 2010, provisional application No.
+61/321,498, ?led on Apr. 6, 2010, provisional
+
+(Continued)
+Primary Examiner * Helen Rossoshek
+
+application No. 61/323,352, ?led on Apr. 12, 2010,
+provisional application No. 61/355,546, ?led on Jun.
+16, 2010.
+Int. Cl.
+G06F 17/50
+G06F 9/45
+H03K 19/173
+H03K 19/177
+(52) vs. C].
+
+9/1995 Dai et a1.
+8/1997 Bennett et al.
+
+5,452,239 A
+5,659,484 A
+
+Sep. 15, 2012
+
+(65)
+
+References Cited
+U.S. PATENT DOCUMENTS
+
+(21) Appl.No.: 13/621,125
+(22) Filed:
+
+....... .. 716/102,103,116,117,118,120,129,
+
+716/132; 326/38, 39, 41
+See application ?le for complete search history.
+
+(73) Assignee: Tabula, Inc., Mountain View, CA (U S)
+Notice:
+
+Aug. 12, 2014
+
+(2013.01); H03K19/17756 (2013.01); H03K
+19/1737 (2013.01); G06F 17/5054 (2013.01)
+
+RECONFIGURATION POWER USAGE
+
+(*)
+
+US 8,806,404 B2
+
+(74) Attorney, Agent, or Firm * Adeli LLP
+
+(57)
+
+(51)
+
+ABSTRACT
+
+A system and method for reducing power consumption in a
+
+(2006.01)
+(2006.01)
+(2006.01)
+(2006.01)
+
+recon?gurable integrated circuit. Some embodiments pro
+vide placement and routing programs that reduce the number
+of bits to be recon?gured. Some embodiments provide place
+ment and routing programs that increase the number of
+groups of circuits that do not need recon?guration at some
+
+times. Some embodiments include circuits that selectively
+
+CPC .... .. G06F 1 7/5081 (2013 .01); H03K 19/1 7796
+
+block recon?guration.
+
+(2013.01); G06F17/50 (2013.01); G06F
+17/5077 (2013.01); G06F 2217/78 (2013.01);
+
+20 Claims, 32 Drawing Sheets
+
+G06F 17/5072 (2013.01); H03K19/17784
+
+@
+Non eun?guruble 1c that
+
+A ?rst an
+
+A second set
+
+oropmnnus
+
+ofopcmllons
+
+X Mhl
+
+mfnl'mi
+
+;
+
+u set or operations at
+
+'
+
+X Mhz
+
+g0
+
+g5
+
+A ?lird set of
+
+A fourth set of
+
+Puruiiun into
+
+npernunni
+
+nperurinug
+
+4 different
+
+x Mhz
+
+x Mhz
+
+X “4111
+
+sets
+
+of nperunons
+
+Energy use for
+
+elrnngurg selecl
+line and value 61
+
+wn?gurnriou bit
+Energy use fur
+
+elrungi
+
+elect
+
+llncs, \1 110%
+value or
+
+con?guration nu
+Baseline energy
+lc performing n
+
+lc per-running u
+
+?rst set
+
+second ser 66
+
+of operations
+4X IVth
+
+operations
+4X Mhl
+
+nrtnnniug u
+
+:j
+
+lc perform!
+
+urn set of
+operations
+4X Mhl
+
+use for one nlr
+
+fourth se 6
+‘
+
+operati 11
+4X M
+
+‘ l‘Ksub-cycle I ansub-cycle ‘ a'drub-eyele ‘ 4thub-cycle
+Primary Cycle
+
+u
+
+1010
+
+l 20
+
+1030
+
+US 8,806,404 B2
+Page 2
+(56)
+
+References Cited
+
+8,072,234 B2*
+
+12/2011
+
+U_S_ PATENT DOCUMENTS
+
+8,089,882 B2
+8,112,731 B1
+
+1/2012 Guntur et al.
+2/2012 Shen et al.
+
+8,115,510 B2 *
+
+2/2012
+
+8,136,077 B2
+
+3/2012 Mchrchle etal
+
+5,721,703 A
+
+2/1998 Habersetzer eta1.
+
+Fox ............................... .. 326/16
+
+Redgrave et al. ............. .. 326/38
+
+5,764,525 A
+
+6/1998 Mahmood et 31,
+
+8,143,915 B2*
+
+3/2012 Hutchlngs ..................... .. 326/46
+
+5,764,954 A
+
+6/1998 Fuller et a1,
+
+8,166,435 B2*
+
+4/2012 Teig et al.
+
+716/116
+
+5,805,461 A *
+
+9/1998 pant et 31, ,,,,,,,,,,,,,,,,,,,,,,, n 703/6
+
+8,295,428 B2*
+
+10/2012 Hutchings et al.
+
+.. 377/26
+
+5,889,677 A
+
+3/1999 Yasuda et al‘
+
+8,305,110 B2* 11/2012 Schmit et al.
+
+.. 326/38
+
+6,002,861 A *
+
+12/1999 Butts et al‘ ““““““““““ H 703/16
+
+8,344,755 B2*
+
+1/2013
+
+.. 326/38
+
+6,066,178 A
+6,086,628 A
+
+5/2000 Bair et al‘
+7/2000 Dave et al‘
+
+8,412,990 B2*
+8,433,891 B2 *
+
+4/2013 Hutchings et al. ..
+4/2013 Redgrave et al.
+
+6,086,631 A
+6,088,519 A
+
+7/2000 Chaudhary et 31‘
+7/2000 Koford
+
+8,479,069 B2*
+8,525,548 B2*
+
+7/2013 Miller et al. ................ .. 714/734
+9/2013 Hutchings et al. ............ .. 326/38
+
+8,674,721 B2
+
+Chandler et al.
+
+714/725
+713/100
+
+6,173,379 B1
+
+1/2001 Poplingher eta1.
+
+6,301,696 B1*
+
+10/2001 Lien eta1. ................... .. 716/116
+
+2001/0010090 A1
+
+7/2001 B9yle etal
+
+6,459,646 B1
+
+10/2002 Yee et al‘
+
+2002/0072893 A1*
+
+6/2002 Wllson .......................... .. 703/26
+
+6,460,166 B1
+6,487,709 B1
+
+10/2002 Reddy eta1.
+11/2002 Keller et al‘
+
+2002/0125914 A1
+2002/0169990 A1
+
+9/2002 Klm
+11/2002 Sherburne, Jr.
+
+6,501,297 B1
+6,515,509 B1
+
+12/2002 Kong
+2/2003 Baxter
+
+2003/0033234 A1*
+2003/0066057 A1*
+
+2/2003 RuDusky ...................... .. 705/37
+4/2003 RuDusky .................... .. 717/140
+
+6,557,145 B2
+
+4/2003 Boyle et al‘
+
+2003/0079192 A1
+
+4/2003 Cheong et al.
+
+6,650,142 B1
+
+11/2003 Agrawalet al‘
+
+2003/0160633 A1*
+
+8/2003 Terrill et al. .................. .. 326/39
+
+6,691,301 B2
+6,711,729 B1
+6,802,049 B2
+6,851,101 B1
+
+2/2004
+3/2004
+10/2004
+2/2005
+
+2004/0008055 A1
+2004/0098630 A1
+2004/0225970 A1
+2005/0128789 A1
+
+1/2004
+5/2004
+11/2004
+6/2005
+
+Khanna et al.
+Masleid
+Oktem
+Houston
+Suarisetal
+
+Bowen
+McElvain etal.
+Teig et al‘
+Kong et al‘
+
+3/2014 Redgrave etal~
+
+6,864,712 B2*
+
+3/2005 Agarwaletal. ............... .. 326/41
+
+2005/0132316 A1
+
+6/2005
+
+6,892,369 B2
+
+5/2005 Teig et al‘
+
+2005/0193359 A1
+
+9/2005 Gupta et al.
+
+6,894,527 B1
+6,912,706 131*
+6,924,663 B2*
+
+5/2005 Donlin et al‘
+6/2005 Stamm et 31, ,,,,,,,,,,,,,,, H 716/117
+8/2005 Masuietal. .................. .. 326/38
+
+2005/0278682 A1*
+2005/0280449 A1
+2006/0010415 A1
+
+12/2005 DOWling ....................... .. 716/18
+12/2005 Kelkar et al.
+1/2006 Curtln etal
+
+6,931,616 B2
+6,964,029 B2
+6,990,598 B2
+
+8/2005 Teig et al‘
+11/2005 Poznanovic etal.
+1/2006 Sherbume, Jr,
+
+7 003 745 B2
+
+2/2006 Subasic et al‘
+
+2006/0225002 A1
+2007/0016881 A1
+2007/0192752 A1
+2007/0214445 A1
+
+10/2006
+1/2007
+8/2007
+9/2007
+
+730733158 B2
+
+7/2006 McCubbrey
+
+2008/0028347 A1
+
+1/2008 Hiraoglu eta1.
+
+7,088,134 B1
+7,107,568 B2
+
+8/2006 Agrawalet al‘
+9/2006 Cronquist
+
+2008/0061834 A1
+2008/0127000 A1
+
+3/2008 Tetsukawa et al.
+5/2008 Majumder et al.
+
+7,124,391 B1
+7,126,381 131*
+
+10/2006 Patterson .................... .. 716/117
+10/2006 Schmit et 31, ,,,,,,,,,,,,,,, n 326/101
+
+Zoos/0216040 A1
+2008/0272801 A1*
+
+9/2008
+11/2008
+
+7,129,746 B1
+
+10/2006 Balasubmmanian et 31‘
+
+2008/0276208 A1
+
+11/2008 Albrecht et al.
+
+7,143,377 B1
+7,167,025 B1*
+
+11/2006 Kudlugi et al‘
+1/2007 Schmitetal. ................. .. 326/47
+
+2009/0037862 A1*
+2009/0249276 A1
+
+2/2009 Rohe et al. ...................... .. 716/8
+10/2009 Wu etal~
+
+7,193,432 B1*
+7,193,440 131*
+7,199,608 B1*
+
+3/2007 Schmitetal. ..
+3/2007 Schmit et al‘
+4/2007 Trlmberger .
+
+2009/0254874 A1
+2009/0293028 A1
+2010/0199068 A1
+
+10/2009 B989
+11/2009 H1raoglu et al.
+8/2010 Eggeretal
+
+7,237,106 B1*
+7,340,693 132*
+7,350,173 B1
+7,353,489 B2*
+7,383,529 B2
+7,408,382 B2*
+7,417,918 B1*
+7,480,885 B2
+
+6/2007
+3/2008
+3/2008
+4/2008
+6/2008
+8/2008
+8/2008
+1/2009
+
+Tracy eta1. .
+. 713/100
+Martin et 31, ,,,,,,,,,,,,,,, n 716/102
+AIlg et al‘
+Dowling ..................... .. 716/102
+Gupta et 31,
+Schmitetal. ................. .. 326/41
+Hao etal. ............... .. 365/233.12
+Frankle et 31,
+
+2010/0281448 A1
+2011/0320998 A1*
+2012/0176155 A1*
+2012/0185809 A1
+2013/0002287 A1*
+2013/0021058 A1
+2013/0093460 A1
+2013/0097575 A1*
+
+11/2010
+12/2011
+7/2012
+7/2012
+1/2013
+1/2013
+4/2013
+4/2013
+
+He
+Perry et al.
+716/122
+Weber et al. .................. .. 326/38
+Kadiyala etal
+Pedersen et a1. ................ .. 326/9
+Huang etal~
+Voogeletal
+Weber et a1. ................ .. 716/129
+
+7,492,186 B2*
+7,546,394 B1*
+
+2/2009 Hutchingsetal. ............ .. 326/39
+6/2009 Jacobson eta1. ,,,,,,,,,,,,,, ,, 710/23
+
+2013/0099821 A1*
+2013/0135008 A1*
+
+4/2013
+5/2013
+
+Huang etal~ ~
+~~ 326/41
+Zhang etal ~~~~~~~~~~~~~~~~~~ ~~ 326/41
+
+2013/0308468 A1
+
+11/2013 Cowie
+
+326/38
+326/47
+326/38
+
+7,571,303 B2
+
+8/2009 Smith et al‘
+
+7,610,566 B1*
+7,616,027 B2*
+
+10/2009
+11/2009
+
+Caldwell et al. ............ .. 716/132
+Schmitetal. ................. .. 326/47
+
+7,620,883
+
+11/2009
+
+Carmichael et al. ........ .. 714/797
+
+B1*
+
+Hassoun et al.
+Gregory etal~
+Bhattacharya et al.
+Dehon et al.
+
+Furnish etal~
+Hutchings et al. ............ .. 326/38
+
+OTHER PUBLICATIONS
+_
+
+_
+
+_
+
+__
+
+7,656,188 132*
+
+2/2010 Teig et 31, ,,,,,,,,,,,,,,,,,,,,, H 326/38
+
+ertten Op1n10n for PCT/US2010/053487, Feb. 1, 2011 (marlrng
+
+7,657,855 B1
+
+2/2010 Manaker, Jr. et al.
+
+date), Tabula, Inc.
+
+7,667,486 B2 *
+7,694,265 B2 *
+
+2/2010 SChInit et al. ~~~~~~~~~~~~~~~~~ ~~ 326/38
+4/2010 R9119 er al~ ~~~~~~~~~~~~~~~~~~ ~ 716/126
+
+International Preliminary Report on Patentability for PCT/US2010/
+053487, Oct. 11, 2012 (mailing date), Tabula, Inc.
+
+Portions of prosecution history of US. Appl. No. 13/540,591, May
+
+7,743,354 B2
+
+6/2010 AlbreCht et 31'
+
+gtgélgééé 5;
+
+$818 331d; etal
+
+16, 2014, Voogel, Martin, et al.
+
+7,788,478 B2 >i<
+
+8/2010 Redgrave et al‘ ““““““ H 713/100
+
+$312811; Olgprosecunon hIStory 0f U~S~ APPL NO~ 13/6211124, Man
+
+,
+
+,
+
+()n
+
+a
+
+.
+
+’
+
+.
+
+7822 881 B2*
+
+10/2010 Vorbach etal. ................. .. 710/8
+
+739043867 B2
+
+3/2011 Burch et al‘
+
+7,928,761 B2*
+
+4/2011 Voogeletal. ................. .. 326/38
+
+26, 2014, Huang, Randy _R» et 91-
+
+7,941,776 B2
+
+5/2011 Majumder et 31,
+
+Portrons ofprosecutron hrstory ofEP 10849164, Dec. 4, 2012 (marl
+
+“ang’RanY Rtetal
+
+Portions of prosecution history of US. Appl. No. 13/638,934, Mar.
+
+7,971,172 B1 *
+
+6/2011 Pugh etal. .................. .. 716/117
+
+7,973,556 B1 *
+
+7/2011 Noguera Serra et al
+
+_
+
+ing date),Tabu1a, Inc,
+
+326/38
+
+Albrecht, C.,“Provably Good Global Routing by aNeWApproxima
+
+, 716/134
+703/11
+326/38
+
+tion Algorithm for Multicommodity Flow,” ISPD 2000, Month
+Unknown, 2000, pp. 19, 2-7, ACM, San Diego, CA.
+Alexander, M.J., et al., “Placement and Routing for Performance
+
+11/2011 Hutchings et al. .......... .. 716/ 103
+
+Oriented FPGA Layout,” VLSI Design: an International Journal of
+
+8,024,696 B1 * 9/2011 Srinivasan et 31,
+8,036,867 B2 * 10/2011 Prakash et al. .
+8,067,960 B2 * 11/2011 Hutchings et al. .
+8,069,425 B2 *
+
+’ .
+
+.
+
+US 8,806,404 B2
+Page 3
+(56)
+
+References Cited
+OTHER PUBLICATIONS
+
+Custom-Chip Design, Simulation, and Testing, 1998, vol. 7, No. 1,
+pp. 1-23. (Month N/A).
+Alpert, C., et al., “A Semi-Persistent Clustering Technique for VLSI
+Circuit Placement,” ISPD ’05, Apr. 3-6, 2005, pp. 200-207, ACM,
+San Francisco, California, USA.
+Axelsson, E., et al., “Wired: Wire-aware Circuit Design,” Month
+Unknown, 2005, pp. 1-15.
+Braunstein, L.A., et al., “Optimal Paths in Disordered Complex Net
+works,” Physical Review Letters, Oct. 17, 2003, pp. 168701-(1)
+168701-(4), vol. 91, No. 16, The American Physical Society.
+Braunstein, L .A., et al., “Threat Networks and Threatened Networks:
+
+Basic Principles and Practical Applications,” Apr. 4, 2005, pp. 1-31.
+Brenner, U., et al., “An Effective Congestion Driven Placement
+Framework,” ISPD ’02, Apr. 7-10, 2002, pp. 6-11, ACM, San Diego,
+California, USA.
+Butts, M., “Future Directions of Dynamically Reprogrammable Sys
+tems,” IEEE 1995 Custom Integrated Circuits Conference, May
+1995, pp. 487-494.
+
+Hurst, Aaron R, et al., “Physical Placement Driven by Sequential
+Timing Analysis,” Proc. ICCAD ’04, Month Unknown, 2004, pp.
+379-386.
+
+Hurst, Aaron R, et al., “Physical Placement Driven by Sequential
+Timing Analysis,” Proc. ICCAD ’04, Month Unknown, 2004, slides
+1-21.
+
+Hutchings, B., et al., “A CAD Suite for High-Performance FPGA
+Design,” Proceedings of the Seventh Annual IEEE Symposium on
+
+Field-Programmable Custom Computing Machines, Apr. 1999, pp.
+1-13.
+
+Hutchings, B., et al., “Designing and Debugging Custom Computing
+Applications,” IEEE Design & Test of Computers, Jan. 2000, pp.
+20-28.
+
+Hutchings, B., et al., “Unifying Simulation and Execution in a Design
+Environment for FPGA Systems,” IEEE Transactions on Very Large
+
+Scale Integration (VLSI) Systems, Feb. 2001, pp. 201-205, vol. 9,
+No. 1.
+
+Kocan, F., et al., “Logic Modules with Shared SRAM Tables for
+
+Field-Programmable Gate Arrays,” FPL 2004, Aug./Sep. 2004, pp.
+
+289-300, Springer-Verlag, Berlin Heidelberg.
+
+Cancho, R.F., et al., “The Topology of Technology Graphs: Small
+
+Lewis, D., et al., “The Stratix-II Routing and Logic Architecture,”
+Proceedings of the 2005 ACIVUSIGDA 13th International Symposium
+
+World Patterns in Electronic Circuits,” Month Unknown, 2001, pp.
+
+on Field-Programmable Gate Arrays, pp. 1-22, Feb. 20-22, 2005,
+
+1-6.
+
+Monterey, California, USA.
+Li, C., et al., “Routability-Driven Placement and White Space Allo
+cation,” Mar. 2010, 8 pages.
+Lin, J .Y, et al., “Placement-Driven Technology Mapping for LUT
+Based FPGAs,” FPGA ’03, Feb. 23-25, 2003, pp. 121-126, ACM,
+Monterey, California, USA.
+Luk, W., et al., “Compilation Tools for Run-Time Recon?gurable
+Designs,” FPGAs for Custom Computing Machines, 1997. Proceed
+
+Cancho, R.F., et al., “Topology of Technology Graphs: Small World
+Patterns in Electronic Circuits,” Physical Review E, Month
+Unknown, 2001, pp. 046119-(1)-046119-(5), vol. 64, 046119, The
+
+American Physical Society.
+Chen, H., et al., “An Algebraic Multigrid Solver for Analytical Place
+ment with Layout Based Clustering,” DAC 2003, Jun. 2-6, 2003, 6
+pages, ACM, Anaheim, California, USA.
+
+Ciemat, J .V., et al., “Annealing Placement by Thermodynamic
+Combinatorial Optimization,” ACM Transactions on Design Auto
+mation of Electronic Systems, Jul. 2004, pp. 310-332, vol. 9, No. 3,
+ACM, New York, NY.
+
+Compton, K., et al., “Recon?gurable Computing: A Survey of Sys
+
+ings., The 5th Annual IEEE Symposium on FPGA-Based Custom
+
+Computing Machines, Apr. 16-18, 1997, pp. 56-65.
+M2000, “FlexEOS Embedded FPGA Cores,” 2003 Month N/A,
+M2000, 2 pages.
+
+tems and Software,” ACM Computing Surveys, Jun. 2002, pp. 171
+210, vol. 34, No. 2, ACM, NewYork, NY.
+
+Niedzielski, D., “An Overview of Recon?gurable Computing,” NPL
+
+Cong, J ., et al., “A New Enhanced SPFD Rewiring Algorithm,” Dec.
+2002, 7 pages.
+Cong, J ., et al., “Combinational Logic Synthesis for LUT Based Field
+Programmable Gate Arrays,” ACM Transactions on Design Automa
+
+Quicksilver Technology, Inc., “Adapt2000 ACM System Platform,”
+
+tion of Electronic Systems, Apr. 1996, pp. 145-204, vol. 1, No. 2,
+ACM, Inc.
+Cong, J ., et al., “Large-Scale Circuit Placement,” ACM Transactions
+on Design Automation of Electronic Systems, Apr. 2005, pp. 389
+
+430, vol. 10, No. 2, ACM Inc., Broadway, NewYork, NY
+Cong, J ., et al., “Optimality and Stability Study of Timing-Driven
+Placement Algorithms,” ICCADi2003: International Conference
+on Computer Aided Design, Nov. 2003, 7 pages.
+Dehon, A., “Balancing Interconnect and Computation in a
+
+Date Unknown, 26 pages.
+
+Apr. 2004, pp. 1-39, QuickSilver Technology, Inc., San Jose, Cali
+fornia, USA.
+Ramachandaran, P., et al., “Optimal Placement by Branch-and
+Price,” Month Unknown, 2005, 6 pages.
+Ren, H., et al., “Sensitivity Guided Net Weighting for Placement
+Driven Synthesis,” ISPD ’04, Apr. 18-21, 2004, 8 pages, ACM, Phoe
+nix, Arizona, USA.
+Sankar, Y, “Ultra-Fast Automatic Placement for FPGAs,” A Thesis
+Submitted in Conformity with the Requirements for the Degree of
+Master of Applied Science Graduate Dept. of Electrical and Com
+puter Engineering, University of Toronto, 1999 Month N/ A, pp. ii-73.
+
+Schmit, H., “Incremental Recon?guration for Pipelined Applica
+
+Recon?gurable Computing Array (or, why don’t you really want
+
+tions,” Proceedings of the 5th IEEE Symposium on FPGA-Based
+
+100% LUT utilization),” Proceedings of the International Sympo
+
+Custom Computing Machines, Apr. 16-18, 1997, 9 pages.
+
+sium on Field Programmable Gate Arrays, Feb. 1999, pp. 125-134.
+
+Scholl, C., “Multi-output Functional Decomposition with Exploita
+
+Dehon, A., et al., “Recon?gurable Computing: What, Why, and
+
+tion ofDon’t Cares,” May 19-21, 1997, 6 pages, Tahoe City, Califor
+nia, USA.
+
+Implications for Design Automation,” DAC 1999, Jun. 1999, 6 pages,
+ACM, New Orleans, Louisiana.
+Eisenmann, H., et al., “Generic Global Placement and Floorplan
+ning,” DAC 98, Jun. 15-19, 1998, pp. 269-274, San Francisco, CA,
+USA.
+
+Fleischer, L.K., “Approximating Fractional Multicommodity Flow
+Independent of the Number of Commodities,” Proceedings of the
+40th Annual Symposium on Foundations of Computer Science,
+1999, pp. 1-16.
+
+George, V., “Low Energy Field-Programmable Gate Array,” A Dis
+sertation Submitted in Partial Satisfaction o the Requirements for the
+
+Degree of Doctor of Philosophy in Engineering-Electrical Engineer
+ing and Computer Sciences in the Graduate Division of the Univer
+sity of California, Berkeley, Fall 2000 Month N/A, pp. 1-190.
+
+Ghosh, A., et al., “Estimation of Average Switching Activity in Com
+binational and Sequential Circuits,” 29th ACM/IEEE Design Auto
+mation Conference, 1992, pp. 253-259, Paper 15.4, IEEE.
+
+Sharma, A., et al., “Accelerating FPGA Routing Using Architecture
+Adaptive A* Techniques,” Proceedings of the IEEE Conference on
+
+Field-Programmable Technology 2005, Dec. 11-14, 2005, 10 pages.
+Singh, A., et al., “Interconnect Resource-Aware Placement for Hier
+archical FPGAs,” Proceedings of the 2001 IEEE/ACM International
+Conference on Computer-Aided Design, Nov. 2001, 5 pages.
+
+Soviani, C., et al., “Optimizing Sequential Cycles through Shannon
+Decomposition and Retiming”, Design, Automation, and Test in
+Europe, Mar. 10, 2006, pp. 1085-1090.
+Taylor, R., et al., “Enabling Energy Ef?ciency in Via-Patterned Gate
+Array Devices”, Proceedings of the 41" annual conference on Design
+automation, Jun. 7-11, 2004, 4 pages, San Diego, California, USA.
+Tom, M., et al., “Clustering of Large Designs for Channel-Width
+Constrained FPGAs,” University of British Columbia, Department of
+Electrical and Computer Engineering, Jun. 2005, slides 1-39,
+Vancouver, British Columbia, Canada.
+
+US 8,806,404 B2
+Page 4
+(56)
+
+References Cited
+
+Tsay, R.-S., et al., “An Analytic Net Weighting Approach for Perfor
+mance Optimization in Circuit Placement,” 28th ACIVUIEEE Design
+
+OTHER PUBLICATIONS
+
+Tom, M., et al., “Logic Block Clustering of Large Designs for Chan
+nel-Width Constrained FPGAs” DAC 2005, Jun. 13-17, 2005, pp.
+
+726-731, ACM, Anaheim, California, USA.
+Tong, K.T., et al., “Regular Logic Fabrics for a Via Patterned Gate
+
+Automation Conference, 1991, pp. 620-625, Paper 37.2, ACM.
+Vemuri, N., et al., “BDD-Based Logic Synthesis for LUT-Based
+FPGAs,” ACM Transactions on Design Automation of Electronic
+
+Systems, Oct. 2002, pp. 501-525, vol. 7, No. 4, ACM.
+Zuchowski, P.S., “A HybridASIC and FPGA Architecture,” Proceed
+ings of the 2002 IEEE/ACM International Conference on Computer
+
+Array (VPGA),” Proceedings of the IEEE 2003 Custom Integrated
+Circuits Conference 2003, Sep. 21-24, 2003, 4 pages.
+Trimberger, S., “Effects of FPGA Architecture on FPGA Routing,”
+32nd ACIVUIEEE Design Automation Conference, Jun. 1995, ACM, 5
+
+USA.
+
+pages.
+
+* cited by examiner
+
+Aided Design, Nov. 10-14, 2002, pp. 187-194, San Jose, California,
+
+US. Patent
+
+Aug. 12, 2014
+
+C on? gura tlon
+Data
+
+1 10
+
+5
+
+US 8,806,404 B2
+
+Sheet 1 0f 32
+
+\
+
+{T
+
+_
+
+\
+
+I
+
+\
+
+210
+
+SQ
+Figure 1
+
+Figure 2
+
+Prior Art
+
+Prior Art
+300
+
+/
+3-LUT
+305
+EU
+
+DU
+
+DE
+
+DE
+
+EU
+
+DU
+
+IUD
+
+DU
+
+I
+
+DU
+
+DU
+
+DE
+
+DE
+
+DU
+
+DU
+
+WED
+
+DE
+
+EU
+
+DU
+
+DE
+
+DE
+
+DE
+
+DU
+
+DU
+
+GD
+
+DE
+
+EU
+
+DU
+
+DU
+
+DE
+
+DE
+
+DU
+
+GU
+
+GE
+
+DE
+
+FEWF'EWFEWFEWF'EWFEWFEWFE'WFD'W
+EU
+
+GB
+
+DE
+
+DE
+
+GD
+
+DU
+
+DU
+
+DU
+
+DU
+
+FE-WF-EWFDWPEWFD-WFEWFEWF'EWFD-q
+EU
+
+GD
+
+DE
+
+GD
+
+GE
+
+DU
+
+DU
+
+DU
+
+GU
+
+DU
+
+GB
+
+DU
+
+GE
+
+GE
+
+DU
+
+EU
+
+UU
+
+UU
+
+PUFF-uanununananqu
+DU
+
+GD
+
+DE
+
+DE
+
+DU
+
+DU
+
+GU
+
+DU
+
+DE
+
+EU
+
+DU
+
+DE
+
+DE
+
+DE
+
+DE
+
+DE
+
+DE
+
+DE
+
+EU
+
+DU
+
+DE
+
+DE
+
+DE
+
+DE
+
+DE
+
+DE
+
+DE
+
+FEWPuanan-WFD'WFE-WFEWFE'WF'EW
+EU
+
+DU
+
+DE
+
+DE
+
+DE
+
+DU
+
+DU
+
+DU
+
+DE
+
+FEWFEWFUWFEWFEWFEWFEWF'EWF'E?
+
+Figure 3
+
+Prior Art
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 2 0f 32
+
+US 8,806,404 B2
+
+400
+
+440
+
+IMUX-LUT
+IM UX-LUT
+
+IMUX-LUT
+IMUX-LUT
+
+IMUX-LUT
+[M U X-LU T
+
+435
+
+IMUX-LUT
+IMUX-LUT
+
+440
+
+Figure 4
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 4 0f 32
+
+US 8,806,404 B2
+
+610
+
+@
+Nun Con?gurable lC that
+
+performs
+
+5
+
+a set of operations at
+
+I
+
+X Mhz
+
+A ?rst set
+
+A second set
+
+of operations
+
+of operations
+
+X Mhz
+
+X Mhz
+
+@
+
+Q
+
+A third set of
+
+A fourth set of
+
+Partition into
+
+operations
+
+operations
+
+4 different
+
+X Mhz
+
+X Mhz
+
+sets
+
+@
+
+63—5
+
+of operations
+
+Recon?gurable
+IC performing a
+
+Recon?gurable
+_
+
+IC performing a
+
+_
+
+Recon?gurable
+
+Recon?gurable
+
+IC performing a
+
+IC performing a
+
+first set
+
+second set of
+
+third set of
+
+fourth set of
+
+of operations
+
+operations
+
+operations
+
+operations
+
+4X Mh7
+
+4X Mhz
+
+4X Mhz
+
+4X Mhz
+
+lSt sub-cycle
+
+‘
+
+2nd sub-cycle
+
+‘
+
+3rd sub-eyele
+
+Primary Cycle
+
+Figure 6
+
+‘
+
+4th sub-cycle
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 5 0f 32
+
+US 8,806,404 B2
+
+700
+
+710
+
+F7igure
+
+US. Patent
+
+Aug. 12, 2014
+
+Sub-cycle
+
+Sub-eye] 6
+
+clock
+
+counter
+
+m
+
+@
+
+Sheet 6 0f 32
+
+US 8,806,404 B2
+
+Selec
+
+drive;
+
+/ 700
+3
+
+0....0/
+
+710
+
+“
+
+735
+
+m _
+
+715
+
+NM 735
+I:
+E*__/
+
+—
+
+740
+/
+
+_£%D—__
+
+—
+
+—\
+
+}__
+
+720
+
+EFu/ \ 735
+
+2:4 decode
+
+735
+
+/
+
+00
+
+0001
+
+01
+
+0010
+
+10
+
+0100
+
+11
+
+1000
+
+T/
+
+840
+
+Figure 8
+
+US. Patent
+
+Aug. 12, 2014
+
+Storage Element /
+
+I
+
+First Stage
+
+US 8,806,404 B2
+
+Sheet 7 0f 32
+
+900
+
+920
+
+BL
+
+pTe
+sell
+inl
+
+sel2
+
+Storage Element /
+
+1st Stage
+
+inZ
+
+920
+
+sel3
+
+Storage Element /
+
+in3
+
+1St Stage
+
+sel4
+
+Q
+
+920
+
+out
+
+out
+
+in4
+se15
+
+1N0
+
+1N1
+
+Circuits
+930
+
+sel6
+
+96%
+
+M)
+
+in6
+sel7
+i117
+
+se18
+i118
+
+sel9
+
+Storage Element /
+
+1Sl Stage
+920
+
+in9
+
+lN—l
+
+Decoder / Con?gurable
+
+in5
+
+O C)
+
+Figure 9A
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 8 0132
+
+Storage Element /
+
+First Stage
+
+BL
+
+US 8,806,404 B2
+
+955
+
+920
+
+/
+
+Q
+
+BE
+
+1%
+
+c| p1
+
+sell
+_
+
+1
+
+_|_
+
+111
+
+III
+
+selZ
+Storage Element /
+
+,
+
+_|_
+
+In Stage
+
+1112
+
+|E|
+
+920
+
+8613
+
+J—
+
+Storage
+1:1 Stage
+Element Q/
+
+m3
+sel4
+
+920
+
+M
+
+Q
+
+980
+
+—|—
+
+m
+
+selS
+. 5
+
+m0
+—|—
+
+N)
+
+out
+
+|
+
+|
+
+INl
+
+m
+
+Decoder / Con?gurable
+
+m
+
+Circuits
+
+sel6
+
+930
+
+o
+
+_
+
+V
+
+_|_
+
+:
+
+1116
+
+Q
+
+sel7
+_
+
+_|_
+
+1n7
+
+|n—7|
+
+sel8
+_
+
+_|_
+
+1118
+
+|—8|
+1'1
+
+s¢l9
+Storage Element /
+
+_
+
+1“L Stage
+
+mg
+
+920
+
+Q
+
+Figure 9B
+_|_
+
+H
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 9 0f 32
+
+US 8,806,404 B2
+
+Energy use for
+
+changing select
+line and value of
+
+con?guration bit
+Energy use for
+
+changing select
+lines, but not
+value of
+
+con?guration bit
+Baseline energy
+use for one bit
+
+Figure 10
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 10 0f 32
+
+B AND C
+1110
+
+US 8,806,404 B2
+
+B AND C
+1120
+
+1112
+
+1114
+
+1116
+
+1118
+
+1122
+
+1124
+
+1126
+
+1128
+
+0
+0
+0
+0
+1
+1
+1
+1
+
+0
+0
+1
+1
+O
+O
+1
+1
+
+0
+l
+0
+1
+0
+1
+0
+1
+
+0
+0
+0
+1
+0
+0
+0
+1
+
+0
+0
+0
+0
+1
+1
+1
+1
+
+O
+O
+1
+1
+0
+O
+1
+1
+
+0
+l
+0
+1
+O
+1
+0
+1
+
+0
+0
+0
+1
+0
+0
+0
+1
+
+1226
+C
+0
+1
+0
+1
+O
+1
+0
+1
+
+1228
+
+Subcycle 1
+
+Subcycle 2
+
+Flgure 11
+
+B AND C
+1210
+
+1212
+A
+0
+0
+0
+0
+1
+1
+1
+1
+
+1214
+B
+
+B OR C
+1220
+
+1216
+C
+0
+1
+0
+1
+0
+1
+0
+1
+
+1218
+
+1232
+1234
+
+1236
+1238
+
+Subcycle 1
+
+1222
+A
+0
+0
+0
+0
+1
+l
+1
+1
+
+1224
+B
+
+Subcycle 2
+
+Figure 12
+
+0
+1
+1
+1
+0
+1
+1
+1
+
+1242
+1244
+
+1246
+1248
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 11 0f 32
+
+BANDC
+1310
+
+B NAND C
+1320
+
+Subcycle 1
+
+Subcycle 2
+
+Figure 13
+
+BANDC
+1410
+
+AANDB
+1420
+
+Subcycle 1
+
+Subcvcle 2
+
+Figure 14
+
+US 8,806,404 B2
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 12 0f 32
+
+US 8,806,404 B2
+
+1500
+
+(
+
+Start
+
+l
+
+/
+
+1510
+
+\
+—{
+
+r
+Placement - determine con?gurations of a LUT
+
+]
+
+1520
+
+\
+
+7
+Increase the cost ofplacing a new con?guration for the
+
+LUT in the previous/subsequent sub-cycle(s)
+
+1530
+
+More LUTs to place?
+yes
+
+1540
+For any LUTs that are unused in all subcycles, set all
+
+con?guration bits to default values,
+
+Set con?guration bits in unused sub-cycles to match
+con?guration of a used sub—cycle for partly unused LUTs
+
+End
+
+Figure 1 5
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 13 0f 32
+
+US 8,806,404 B2
+
+1600
+
+(
+
+Start
+
+l
+
+1610
+
+Route — determine con?gurations of an RMUX
+
+)6
+
+I620
+
+Increase the cost of de?ning a new con?guration for the J
+RMUX in a previous or subsequent sub-cycle.
+
+1630
+More RM UXs to route?
+
+yes
+
+1640
+
+/
+
+h
+
+Set all con?guration bits to default values for any RMUXS
+that are unused in all sub-cycles,
+
+1650
+
+Set configuration bits in unused sub-cycles to match
+con?guration of a used sub-cycle for partly unused RMUXS
+
+End
+
+Figure 16
+
+US. Patent
+
+Aug. 12, 2014
+
+Sheet 14 0f 32
+
+1710
+
+US 8,806,404 B2
+
+1720
+
+B] 132 B3 B4 BS B6 B7
+
+SCO
+
+u
+
+SCl
+
+u
+
+SCZ
+SC3
+SC4
+SCS
+
+u
+
+SC6
+SC7
+
+A
+u
+u
+
+B
+u
+
+SCO
+
+sma>e mct>se :UJ> CUGP ews>c :UJ> .GUCD
+
+SCl
+
+SCZ
+8C3
+SC4
+SCS
+SC6
+SC7
+
+Recon?gurable Circuit
+
+Reconfigurable Circuit
+
+1130
+
+1730
+
+B0 Bl B2 B3 B4 B5 86 B7
+SCO Bu Bu Bu Bu Bu Bu Bu Bu
+
+B0 B1 B2 B3 B4 B5 B6 B7
+SCO Bu Bu Ru Bu Bu Bu Bu Bu
+
+SCl Bu Bu Bu Bu Bu Bu Bu Bu
+
+SCl Bu Bu Bu Bu Bu Bu Bu Bu
+
+SCZ Bu Bu Bu Bu Bu Bu Bu Bu
+
+SCZ Bu Bu Bu Bu Bu Bu Bu Bu
+SC3AAAAAAAA
+SC4 Au Au Au Au Au Au Au Au
+SCS Au Au Au Au Au Au Au Au
+SCGBBBBBBBB
+SC7 Bu Bu Bu Bu Bu Bu Bu Bu
+
+SC3AAAAAAAA
+SC4 Bu Bu Bu Bu Bu Bu Bu Bu
+SCS Bu Bu Bu Bu Bu Bu Bu Bu
+SCGBBBBBBBB
+SC7 Bu Bu Bu Bu Bu Bu Bu Bu
+
+Recon?gurable Circuit 1 750
+
+Reconfigurable Circuitl
+
+Figure 1 7
+
+US. Patent
+
+1850
+
+—>
+
+Aug. 12, 2014
+
+Sheet 16 0f 32
+
+US 8,806,404 B2
+
+LUT ROW
+1851
+
+USER DESIGN
+LUTS TO PLACE
+
+LUT ROW
+1852
+
+SCI)
+SCI
+SCZ
+SC3
+
+SCI)
+SCI
+SCZ
+SC3
+
+LUT ROW
+1851
+
+1860
+
+—>
+
+—>
+
+SCO
+
++
+
+SCI
+
+SCI
+
+-
+
+SCZ
+
+SCZ
+
+'
+
+SC3
+
+SC3
+
+—>
+
+USER DESIGN
+LUTS TO PLACE
+
+LUT ROW
+1852
+
+SCO
+
+SCI)
+
+SCI
+
+SC]
+
+-
+
+_
+
+_
+
+_
+
+_
+
+SC2
+
+SCZ
+
+'
+
+'
+
+'
+
+'
+
+'
+
+'
+
+SC3
+
+SC3
+
+-
+
+—
+
+-
+
+-
+
+_
+
+_
+
+LUT ROW
+1851
+
+1880
+
+LUT ROW
+1852
+
+SCO
+
+LUT ROW
+1851
+
+1870
+
+USER DESIGN
+LUTS TO PLACE
+
+USER DESIGN
+L
+T PLA ,E
+
+SCO
+SCI
+SC2
+SCB
+
+1853
+
+Figure 183
+
+LUT ROW
+1852
+
+SCI)
+SCI
+SCZ
+SC3
+
+_
+
+

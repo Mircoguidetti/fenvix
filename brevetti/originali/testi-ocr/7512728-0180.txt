@@ -1,0 +1,76 @@
+US 7,512,728 B2
+
+153 154
+TABLE H
+MEMORY MAP
+Local
+Address
+Component Register/memory PCI Memory Address(Byte) (Byte) Description
+PLX9080 PCI Configuration 00H to 3CH _—
+Registers
+PLX9080 Local Config./ Offset from PCI base addr 0: — Offset from Accessible from PCI
+Runtime/DMA 0-FFh CS addr: 80h-180h — and Local buses
+Registers
+CTRL_FPGA[6:1] XSFR_EVAL Offset from PCI base addr 2: 0 in Local Space 0
+Register Oh
+CTRL_FPGAL CONFIG_JTAG1 Offset from PCI base addr 2: 10! in Local Space 0
+Register 10h
+CTRL_FPGA2 CONFIG _JTAG2 = Offset from PCI base addr 2: 14! in Local Space 0
+Register 14h
+CTRL_FPGA3 CONFIG_JTAG3 = Offset from PCI base addr 2: 18 in Local Space 0
+Register 18h
+CTRL_FPGA4 CONFIG _JTAG4 — Offset from PCI base addr 2: 1Ch in Local Space 0
+Register 1Ch
+CTRL_FPGAS CONFIG_ITAGS — Offset from PCI base addr 2: 20. in Local Space 0
+Register 18h
+CTRL_FPGA6 CONFIG_ITAG6 — Offset from PCI base addr 2: 24h in Local Space 0
+Register 1Cch
+CTRL_FPGAI1 Local RAM Offset from PCI base addr 2: 400h-7FFh in Local Space 0
+400h-7FFh
+FPGA[3:0] SPACEO Offset from PCI base addr for 8000 0000h DMA write transfer for
+chO DMA: 0-FFF FFFFh to 8FFF GLOBAL and S2H
+FFFFh data
+FPGA[3:0] SPACE1 Offset from PCI base addr for 9000 0000H DMA write transfer for
+chO DMA: 0-FFF FFFFh to 9FFF REGISTER_WRITE
+FFFFh data
+FPGA[3:0] SPACE2 Offset from PCI base addr for A000 0000H DMA read transfer for
+chl DMA: 0-FFF FFFFh to AFFF H28 data
+FFFFh
+FPGA[3:0] SPACE3 Offset from PCI base addr for BO00 0000H DMA read transfer for
+chil DMA: 0-FFF FFFFh to BFFF REGISTER_READ
+FFFFA data
+L_SRAM, SPACE4 Offset from PCI base addr for C000 0000H DMA write transfer for
+H_SRAM chO DMA: 0-FFF FFFFh to CFFF SRAM
+FFFFh
+L_SRAM, SPACES Offset from PCI base addr for D000 0000H DMA read transfer for
+H_SRAM chil DMA: 0-FFF FFFFh to DFFF SRAM
+FFFFh
+SPACE6 Offset from PCI base addr for E000 0000H Reserved
+chil DMA: 0-FFF FFFFh to EFFF
+FFFFh
+SPACE7 Offset from PCI base addr for FO00 0000H Reserved
+chl DMA: 0-FFF FFFFh to FFFF
+FFFFh
+
+The data format for the configuration file is shown below in the host computing system to program the EVAL period,
+Table J in accordance with one embodiment of the present control DMA read/write, and read the status of the EVAL_
+invention. The CPU sends one word through the PCI bus each DONE and XSFR_DONE fields. The host computing system
+time to configure one bit for all on-board FPGAs in parallel. also uses this register to enable memory access. The operation
+
+TABLE J
+
+CONFIGURATION DATA FORMAT
+
+bit bitl bit2 bit3 bitl 6-31
+
+word0 DO(FPGA0)  DO(FPGAI) DO(FPGA2) DO(FPGA3) control/status
+word! DI(FPGA0)  DI(FPGAI) = DI(FPGA2)_ DI(FPGA3) _control/status
+word? D2FPGA0) = D2(FPGA1)_—s D2(FPGA2)- D2(FPGA3)_control/status
+wordp3 - D3(FPGA0)—sD3(FPGA1) —«D3(FPGA2)_-D3(FPGA3)_control/status
+word4  D4(FPGA0) =—s«dD4(FPGA1) ~—s D4(FPGA2)-- D4(FPGA3)_control/status
+words DS(FPGA0)  DS(FPGAI)  DS(FPGA2) DS(FPGA3) control/status
+
+65
+The following Table K lists the XSFR_EVAL register. It of the Simulation system with respect to this register is
+
+resides in all the boards. The KSFR_EVAL register is used by described below with in conjunction with FIGS. 62 and 63.

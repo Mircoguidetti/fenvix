@@ -1,0 +1,177 @@
+US 7,930,666 B1
+
+7
+
+after barrel shifters that shift by increments of multiple bits
+(which allow long shifts). These embodiments allow shifts
+that are both long and precise, with the multi-bit increment
+shifters providing long shifts and the one-bit increment
+shifters providing precise shifts.
+
+In some embodiments, the logic circuitry of the config-
+
+urable ICs mentioned above may include look up tables
+(LUTs) and input-select multiplexers (IMUXs) that select the
+inputs of the LUTs. These LUTs can themselves be config-
+ured to actas multiplexers. Such LUTs can be used along with
+the IMUXs to implement multiplexers with larger numbers of
+inputs. For example, a 3-input LUT can be configured as a
+two-input multiplexer with the first two inputs of the LUT
+receiving data bits a third input of the LUT receiving the
+selection bit. The IMUXs connected to the first two inputs can
+be configured as two-input multiplexers. The combination of
+these elements would act as a 4x1 multiplexer. Such LUT and
+IMUX multiplexers can be used to implement barrel shifters
+like the ones mentioned above.
+Barrel shifters are used in some embodiments to present
+digital memories as being narrower and deeper than they are.
+Some embodiments provide novel techniques for accessing
+memory multiple times per user cycle. These embodiments
+may map virtual ports onto the multiple accesses. A more
+detailed overview of some features starts below.
+
+B. Detailed Overview
+
+Some embodiments of the invention provide architectures
+for configurable ICs that have configurable computational
+units (e.g., configurable logic circuits) and configurable rout-
+ing circuits for configurably routing signals between the con-
+figurable computational units. For instance, some embodi-
+ments provide a configurable IC that can be thought of as
+having numerous configurable computational tiles (e.g., hun-
+dreds, thousands, hundreds of thousands, etc. of tiles) that are
+laid out on the IC according to a particular arrangement.
+These tiles are an abstraction used to represent sections of the
+IC rather than any sort of physical object. In some embodi-
+ments, the configurable computational tiles include config-
+urable logic circuits and configurable interconnect circuits. In
+other embodiments, the only configurable circuits in the con-
+figurable computational tiles are configurable logic circuits or
+configurable interconnect circuits.
+
+The computational tiles in some embodiments are arranged
+in numerous rows and columns that form a tile array. Also, the
+tile arrangement in some embodiments results in one or more
+sets of the configurable circuits (e.g., the configurable logic
+circuits and/or configurable interconnect circuits) being
+arranged in an array with several aligned rows and columns.
+Altematively, some embodiments might organize the config-
+urable circuits in an arrangement that is not an array.
+
+For simplicity of explanation, the embodiments below are
+generally described and illustrated as being in arrays. How-
+ever, some arrangements may have configurable circuits or
+tiles arranged in one or more arrays, while other arrangements
+may not have the configurable circuits or tiles arranged in an
+array. In the tile or circuit arrangement, some embodiments
+intersperse several other circuits, such as memory blocks,
+processors, macro blocks, IP blocks, SERDES controllers,
+clock management units, etc. Alternatively, some embodi-
+ments arrange some of these other circuits (e.g., memory
+blocks) within the tile structure.
+
+In some embodiments, each routing interconnect circuit
+can receive several input signals and distribute output signals
+to several different types of circuits, such as routing or input
+select interconnect(s) of the same tile, or routing and input-
+select interconnects of other tiles. Also, routing interconnects
+can have a fan out greater than one in some embodiments
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+8
+
+In some embodiments, sets of multiple parallel connec-
+tions directly connect sets of tiles with other sets of tiles. As
+further described below, a direct connection between two
+circuits is an electrical connection between the two circuits
+that is achieved by (1) a set of wire segments that traverse
+througha set of the wiring layers of the IC, and (2) aset of vias
+when two or more wiring layers are involved. In some
+embodiments, a direct connection between two circuits might
+also include a set of buffer circuits.
+
+A particular computational tile’s input select inter-
+connect(s) can receive input signals from circuits outside or
+inside of the particular tile, and pass a set of these received
+signals to a logic circuit in the particular computational tile. In
+some of these embodiments, the particular computational
+tile’s input select interconnects have direct connections with
+circuits in tiles that are several tiles away from the particular
+tile. In some of these embodiments, one or more of these other
+tiles are not vertically or horizontally aligned with the par-
+ticular computational tile in the tile arrangement. In other
+words, some embodiments have several long direct offset
+connections for connecting the inputs of some input select
+interconnects with circuits that are in computational tiles that
+are offset from the particular computational tile by at least
+two rows and at least one column or by at least two columns
+and at least one row.
+
+Some embodiments also have several offset connections
+between interconnects in different computational tiles. For
+instance, in some embodiments, the output of a routing inter-
+connect in a particular computational tile can be supplied
+through an offset connection to the input of the routing inter-
+connect of another computational tile. Such an offset connect
+can also be used to provide the output of a routing intercon-
+nect in one computational tile to the input select interconnect
+in another computational tile. Some embodiments use long
+offset connections to connect two interconnects that are nei-
+ther in neighboring computational tiles nor in vertically or
+horizontally aligned computational tiles. Some embodiments
+also use long offset connections to provide the output of logic
+circuits to circuits that are in computational tiles that do not
+neighbor the computational tiles of the logic circuits.
+
+The use of direct offset connections in the configurable IC
+of some embodiments increases the interconnectivity
+between the circuits of the configurable IC. In addition to
+computational tiles, some embodiments include other types
+of tiles (e.g., tiles that embed memory arrays) that do not
+include some or all of the circuits of a computational tile. In
+some embodiments, these other tiles connect to each other
+and/or to computational tiles in the same manner as was
+described above for connections between computational tiles.
+The configurable IC of some embodiments is a reconfigurable
+IC. In some of these embodiments, the reconfigurable IC is a
+subcycle reconfigurable IC.
+
+Some embodiments use sets of non-neighboring offset
+connections to establish wide paths for data. In some such
+sets, the connectors are topologically parallel to one another,
+that is, parallel on a topological representation of the tiles
+and/or connectors. More detailed descriptions of such
+embodiments can be found below.
+
+Some embodiments implement a user design that includes
+the tiles configured as four-to-one multiplexers. These
+embodiments allow the user’s design to select which input of
+the four-to-one multiplexer is active. One type of device that
+may use such multiplexers is a barrel shifter. A barrel shifter
+is a device that can shift a data word by some number of bits.
+Some embodiments use barrel shifters to present the physical
+memory of the configurable IC as being narrower and deeper
+than it really is.

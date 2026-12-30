@@ -1,0 +1,160 @@
+US 7,984,400 B2
+
+13
+
+design module to the appropriate location in the replicated
+module. The additional delay circuits can provide accurate
+timing between the modules, especially for multiple clock
+domains.
+
+In some embodiments, the design module is partitioned
+into a plurality of design segments. In an aspect, the design
+segments can all be replicated, with each replicated segment
+connected to its respective design segment through a delay
+circuit. In another aspect, only a portion of the design seg-
+ments are replicated, with each replicated segment connected
+to its respective design segment through a delay circuit. The
+portions of the design segments can be separated or embed-
+ded within each other in the design module. In another aspect,
+at least one portion of the design segments is not replicated,
+and each design segment being replicated provides an output
+signal to a delay circuit wherein the output of the delay circuit
+is provided to the respective location of the replicated seg-
+ment.
+
+G. Black Boxes
+
+The design module can be partitioned into segments with at
+least one segment, for example, a black box module, not being
+replicated. Circuit design often includes black boxes, e.g.,
+modules with no knowledge of internal states or behavior,
+such as IP block or proprietary logic modules. Some embodi-
+ments of the present invention include circuitry and a method
+to handle black boxes and various proprietary logic modules
+without the need of detailed inner circuit. In some embodi-
+ments, proprietary logic with unknown behavior is not copied
+into the replicated logic. Instead, this method treats the out-
+puts of the proprietary module in the design module as addi-
+tional inputs to their respective locations within the replicated
+logic. For example, FIG. 20 includes a design module 360 and
+a replicated module 362. Design module includes logic 364,
+the output of which is provided to a black box 366. Black box
+logic 366 is circuitry that performs various functions which
+are not known, although the input and output signals are
+known. The output of black box logic 366 is provided to logic
+368 in design module 360 and also toa delay circuit FIFO 376
+in replicated module 362 to account for the overall replicated
+logic delay. The output of FIFO 376 is provided to logic 378.
+In this respect, the black box logic 366 is not directly repli-
+cated in replicated module 362. In the example of FIG. 20, the
+outputs of logic 374 are not provided to logic 378. In some
+embodiments, logic 374 is not replicated and the outputs of
+FIFO 376 are connected to their respective input locations
+within the replicated module. In response to a trigger condi-
+tion, the contents of the FIFO 376 are acquired by the com-
+puter and used to simulate the outputs of the proprietary logic
+366 in the software simulation. In an embodiment, a delay
+circuit (not shown) is provided to connect the input of logic
+364 with the input of replicated logic 374. Other embodi-
+ments do not include the details of this section or include
+variations of them.
+
+H. Multi-Clock Domains
+
+The design module can be partitioned based on clock
+domains with each clock domain receiving a separate delay
+input. Some embodiments include circuitry and a method to
+handle the timing of data transfer between two logic circuits
+clocked by two discrete asynchronous clocks. This circuit and
+method may include the use of a “synchronizer flip-flop” to
+feed a FIFO whose depth can be determined by the relative
+frequencies of the two clocks. FIG. 18 shows a synchronizer
+flip-flop 312 in design module 302. The circuitry and method
+can be expanded to be used to synchronize one or more
+signals crossing between any numbers of clock domains.
+
+Many designs use multiple independent clocks. Timing
+issues arise when signal paths cross over between one clock
+
+BR
+on
+
+45
+
+w
+2
+
+14
+
+domain to another clock domain. FIG. 18 illustrates an
+example where a signal goes from a clock 1 domain to a clock
+2 domain. In design module 302, a data signal is received by
+a flip-flop 306 clocked by a clock 1. The output of flip-flop
+312 is provided to logic 308, which is part of the clock 1
+domain. Of course, there could be many more data signals in
+parallel. Accordingly, flip-flop 306 and flip-flop 312 each
+represent multiple parallel flip-flops. The output of logic 308
+is provided to synchronizer flip-flop 312 which is clocked by
+clock 2. The output of flip-flop 312 is provided to logic 314,
+which is part of the clock 2 domain.
+
+A replicated module 304 also receives clocks 1 and 2 so
+that the data to the replicated module accurately emulates the
+data in the design module. Replicated module 304 includes a
+flip-flop 326 that receives data and is clocked by clock 1. The
+data may be the data that is received by flip-flop 306 and it
+may or may not be delayed by a delay circuit (not shown). The
+output of flip-flop 326 is provided to logic 328, which is part
+of the clock 1 domain. The output of logic 328 is provided to
+a synchronizer flip-flop 332 which is clocked by clock 2. All
+signals crossing the clock domain boundary are recognized
+by the synthesis tool.
+
+In the example of FIG. 18, the output of synchronizer
+flip-flop 332 is not passed to logic 334, which is part of the
+clock 2 domain (clocked by clock 2). However, in some
+embodiments, the output of flip-flop 332 is used to gather the
+state of the circuit, for example as an indication of the con-
+tents of register 312. In some embodiments, synchronizer
+flip-flop 332 is not included.
+
+Signals crossing the clock domain use synchronizer 312 in
+design module 302. The output of flip-flop 312 is provided to
+logic 334 after it is delayed by a FIFO 320, which is clocked
+by clock 2. This insures that logic 334 will get the same data
+as logic 314. In response to a triggering condition, FIFO 320
+is frozen so as to not accept new data and its contents can be
+scanned as part of a scan chain to obtain input signals for the
+simulator. Initial condition signals can be obtained from reg-
+isters and memory in logic 334.
+
+The FIFO may be clocked by the same clock as the data
+being clocked into the FIFO. The depth of the FIFO for one
+clock domain may be different from another FIFO in another
+domain. The depth may be calculated to provide the same
+amount of delay in time for all clocks in all domains. The
+FIFOs used to carry signals across clock domains may be
+frozen once the trigger condition is detected. The contents of
+the FIFOs may be clocked out to a scan chain for use in the
+simulations.
+
+When there are multiple clocks within a design, specific
+guidelines may be followed to insure that the timing between
+domains is correct. For example, in FIG. 19, a data signal is
+clocked into a design module 340 by a clock 1 signal (clock
+1). Within design module 340 and a replicated module 348,
+there is a clock domain running off of a clock 2. The data
+signal is also provided through an input FIFO 344 ofdepth N1
+to replicated module 348. Data from design module 340 is
+provided through an inter-domain FIFO 346 of depth N2 to
+replicated module 348. The total delay for replicated module
+346 may depend on both the period of clock 1 and the depth
+N1 of the input FIFO 346. Typically, the total delay of a delay
+circuit is inversely proportional to the period of the clock. A
+goal for inter-domain FIFO 346 may be to provide the delay
+described as follows. Assuming the clock 2 period is known,
+the depth N2 can be calculated as follows. If P1 is the period
+of clock 1 and P2 is the period of clock 2, a goal may be to
+derive an N2 so that:
+
+(P1xN1)/(P2xN2)=1 or as close to 1 as is practical.

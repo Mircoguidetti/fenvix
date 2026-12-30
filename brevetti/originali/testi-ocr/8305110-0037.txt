@@ -1,0 +1,162 @@
+US 8,305,110 B2
+
+17
+
+same circuit structure for a large set of logic circuits ora large
+set of interconnect circuits simplifies the design and manu-
+facturing of the configurable IC. Alternatively, some embodi-
+ments might use numerous different structures for their logic
+circuits and/or their interconnect circuits.
+
+Insome embodiments, the logic circuits of the configurable
+IC 2900 are not traditional processing units that use tradi-
+tional microprocessor designs (such as the Von Neumann
+design). FIG. 30 illustrates a traditional microprocessor
+design. A typical microprocessor 3000 often operates by
+repetitively performing fetch, decode, and execute opera-
+tions. Specifically, as shown in FIG. 30, a microprocessor
+typically has an instruction processing pipeline that (1)
+fetches an encoded instruction from a program 3005 in
+memory 3010, (2) decodes this instruction, (3) executes the
+decoded instruction, and (4) writes the result of the execution
+back to memory. The program is generated from a fixed set of
+encoded instructions upon which the design of the micropro-
+cessor is based. A microprocessor’s instruction processing
+pipeline often includes an instruction fetch unit 3015 for
+fetching instructions, a decoder 3020 for decoding the
+instructions, and one or more processing units 3025 for
+executing the decoded instruction. A microprocessor might
+have several instruction processing pipelines in order to per-
+form several fetch-decode-execute cycles in parallel. In such
+cases, the microprocessor often has a separate decoder for
+each pipeline. As shown in FIG. 30, a traditional micropro-
+cessor uses separate address and data buses 3030 and 3035 to
+identify locations in memory to read and write.
+
+As mentioned above, in some embodiments, the logic cir-
+cuits 2905 of the configurable IC 2900 do not use traditional
+microprocessor designs. This is because these logic circuits
+do not employ a fetch-decode-execute operational cycle.
+Instead, these logic circuits (1) can directly receive configu-
+ration data sets that configure the logic circuits to perform
+certain operations, and (2) can directly pass the results of their
+operations to other logic circuits.
+
+FIG. 31 illustrates a more detailed example of this. Spe-
+cifically, this figure illustrates a configuration data pool 3105
+for the configurable IC 2900. This pool includes N configu-
+ration data sets (CDS). This pool is stored in one or more
+memory/storage units, such as SRAMs, DRAMs, Flash, shift
+registers, disk, etc.
+
+As shown in FIG. 31, an input/output circuitry 3120 of the
+configurable IC 2900 routes different configuration data sets
+to different configurable logic and interconnect circuits of the
+IC 2900. The I/O circuitry 3120 can directly route numerous
+configuration data sets to numerous configurable circuits
+without first passing the configuration data through one or
+more decoders. Also, a configuration data set (CDS) might be
+sent to numerous (e.g., 5) different configurable circuits (e.g.,
+configurable logic circuits 3125).
+
+For instance, FIG. 31 illustrates configurable circuit 3145
+receiving configuration data sets 1, 3, and J through the I/O
+circuitry, while configurable circuit 3150 receives configura-
+tion data sets 3, K, and N-1 through the I/O circuitry. In some
+embodiments, the configuration data sets are stored within
+each configurable circuit. Also, in some embodiments, a con-
+figurable circuit can store multiple configuration data sets so
+that it can reconfigure quickly by changing to another con-
+figuration data set. In some embodiments, some configurable
+circuits store only one configuration data set, while other
+configurable circuits store multiple such data sets.
+
+In configurable IC 2900, the logic circuits can receive as
+input data the outputs of other logic circuits (i.e., the logic
+circuits can pass the result of their operations to other logic
+circuits without first writing these results in memory and
+
+BR
+on
+
+w
+2
+
+a
+on
+
+18
+
+having other logic circuits retrieve these results from
+memory). For example, in FIG. 31, the logic circuit 3150
+might pass its output to the logic circuit 3160 through the
+interconnect circuit 3155 without first storing this output in a
+memory outside of the circuit array 3100 illustrated in this
+figure.
+
+In some embodiments, some of the logic circuits 2905 of
+the configurable IC 2900 of FIG. 29 do not use traditional
+microprocessor designs, while other logic circuits 2905 use
+traditional microprocessor designs. For instance, in some
+embodiments, some logic circuits 2905 of the IC 2900 are
+Von Neumann processors that use the fetch-decode-execute
+operational cycle described above. In other embodiments, all
+the logic circuits 2905 of the IC 2900 are traditional, Von
+Neumann processors.
+
+Yet in other embodiments, the configurable IC 2900
+includes (1) an array of configurable logic circuits that do not
+use a traditional processor design, and (2) processor units
+outside of the array that use a traditional processor design.
+FIG. 32 illustrates one such example. Specifically, this figure
+illustrates the IC 2900 as having an array 3220 of non-tradi-
+tional processing units 2905 and configurable interconnects
+2910. The processing units are logic circuits that are config-
+ured and operated according to the approach illustrated in
+FIG. 31. FIG. 32 also shows the IC 2900 as having one
+on-chip processor 3205 that follows the traditional Von Neu-
+mann design that was described above in FIG. 30. This on-
+chip processor 3205 can read and write instructions and/or
+data from an on-chip memory 3210 or an offchip memory
+3215. The processor 3205 can communicate with the config-
+urable array 3220 through memory 3210 and/or 3215 through
+on-chip bus 3225 and/or off-chip bus 3230. The buses 3225
+and 3230 collectively represent all conductive paths that com-
+municatively connect the devices or components illustrated in
+FIG. 32.
+
+FIG. 33 conceptually illustrates a more detailed example of
+a computing system 3300 that includes an IC 3305 of the
+invention. This system 3300 can be a stand-alone computing
+or communication device, or it can be part of another elec-
+tronic device. As shown in FIG. 33, the system 3300 not only
+includes the IC 3305, but also includes a bus 3310, a system
+memory 3315, a read-only memory 3320, a storage device
+3325, input devices 3330, output devices 3335, and commu-
+nication interface 3340.
+
+The bus 3310 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 3300. For instance, the bus
+3310 communicatively connects the IC 3305 with the read-
+only memory 3320, the system memory 3315, and the per-
+manent storage device 3325.
+
+The configuration data pool is stored in one or more of
+these memory units in some embodiments of the invention.
+Also, from these various memory units, the IC 3305 receives
+data for processing and configuration data for configuring the
+IC’s configurable logic and/or interconnect circuits. When
+the IC 3305 has a processor, the IC also retrieves from the
+various memory units instructions to execute. The read-only-
+memory (ROM) 3320 stores static data and/or instructions
+that are needed by the IC 3305 and other modules of the
+system 3300. The storage device 3325, on the other hand, is
+read-and-write memory device. This device is a non-volatile
+memory unit that stores instruction and/or data even when the
+system 3300 is off. Like the storage device 3325, the system
+memory 3315 is a read-and-write memory device. However,
+unlike storage device 3325, the system memory is a volatile
+read-and-write memory, such as a random access memory.
+

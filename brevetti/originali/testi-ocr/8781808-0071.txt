@@ -1,0 +1,159 @@
+US 8,781,808 B2
+
+27
+
+Signals flow as shown by arrows in FIG. 8.
+
+The figure shows the components consisting of a behavior
+of the instrumentation code (62) added to a part of a model for
+verification (404) Gf each part is combined together, then a
+complete model M is formed) executed in each local simula-
+tor or local hardware-based verification platform (in this
+present invention, the hardware-based verification platform
+includes hardware emulators, simulation accelerators, or pro-
+totyping boards such as Palladium/Extreme series from
+Cadence, Vstation series, Hammer series from ‘Tharas,
+Gemini series from Fortelink, SystemExplorer series from
+Aptix, ZeBu series from EVE, HES series from Aldec,
+CHIPit series from ProDesion, HAPS series from HARDI, IP
+porter series fromS2Cine, Nitro-Sim from Liga-Systems, etc)
+in the distributed parallel simulation environment.
+
+Therefore, said instrumentation code (62) should be added
+to a model so that its functionality should be one provided by
+those components (control module of run-with-expected-
+input&output/run-with-actual-input&output (54), selection
+module of expected-input/actual-input (58), compare module
+of expected-output/actual-output (58), compare module of
+expected-input/actual-input (59), s-DCP generation/save
+module (60)) in FIG. 8.
+
+The behavior of each module will be explained next. A
+control module of run-with-expected-input & output run-
+with-actual-input & output (54) produces an output to a selec-
+tion module of expected-input/actual-input (56) so that it
+selects either expected input or actual input, or an control for
+a roll-back if roll-back is required before selecting actual
+input, by using the inputs from a compare module of
+expected-output/actual-output (58), a compare module of
+expected-input/actual-input (59), and a communication and
+synchronization module for distributed parallel simulation
+(64) and the its current status (therefore, a control module of
+run-with-expected-input & output run-with-actual-input &
+output (54) has its own status variable inside to know the
+current running mode of the local simulation is either the run
+with expected input and expected output mode or the run with
+actual input and actual output mode).
+
+That is, if the current local simulation is being executed in
+the run with expected input and expected output mode (there-
+fore, a control module of run-with-expected-input & output/
+run-with-actual-input & output (54) sends an output to a
+selection module of expected-input/actual-input (58) so that
+it selects expected input) and received an input from a com-
+pare module of expected-output/actual-output (58) such that
+the current actual output and expected output does not match,
+then a control module of run-with-expected-input & output/
+run-with-actual-input & output (54) produces an output to a
+selection module of expected-input/actual-input (56) so that
+it selects actual input, and switches its current status variable
+from the run with expected input and expected output mode to
+the run with actual input and actual output mode. At the same
+time, it controls to roll-back to a specific roll-back time if a
+specific roll-back time is given from a communication and
+synchronization module for distributed parallel simulation
+(64).
+
+Ifthe current local simulation is being executed in the run
+with actual input and actual output mode (therefore, a control
+module of run-with-expected-input & output/run-with-ac-
+tual-input & output (54) sends an output to a selection module
+of expected-input/actual-input (56) so that it selects actual
+input) and received an input from a compare module of
+expected-input/actual-input (59) such that the actual outputs
+and expected outputs match more than a certain number of
+times, then a control module of run-with-expected-input &
+output/run-with-actual-input & output (54) produces an out-
+
+15
+
+Ne
+ca
+
+w
+2
+
+28
+
+put to a selection module of expected-input/actual-input (56)
+so that it selects expected input, and switches its current status
+variable from the run with actual input and actual output
+mode to the run with expected input and expected output
+mode.
+
+Also, a control module of run-with-expected-input & out-
+put run-with-actual-input & output (54) sends two outputs
+(possibility of run_with_expected_data, and necessity of
+run_ with_actual_data) to a communication and synchroni-
+zation module for distributed parallel simulation (64) for
+notifying its current status to other local simulations, and
+controls an s-DCP generation/save module (60) so that an
+s-DCP generation/save module (60) produces expected input
+or expected output with a right timing.
+
+A compare module of expected-output/actual-output (58)
+compares the expected output stored in an s-DCP generation/
+save module (60) with the actual output generated from a part
+ofa model for design verification executed in a local simula-
+tor (404) during the local simulation. If the comparison
+matches, it informs of the match to a control module of
+run-with-expected-input & output/run-with-actual-input &
+output (54). If the comparison does not match, it informs of
+the mis-match to a control module of run-with-expected-
+input & output run-with-actual-input & output (54), and
+sends the present local simulation time for possible roll-back:
+to a communication and synchronization module for distrib-
+uted parallel simulation (64) so that a communication and
+synchronization module for distributed parallel simulation
+(64) can send it to other local simulations.
+
+A compare module of expected-input/actual-input (59)
+compares the expected input stored in an s-DCP generation/
+save module (60) with the actual input driven by other local
+simulations, which are coming from a communication and
+synchronization module for distributed parallel simulation
+(64) during the local simulation. If the comparison matches to
+certain number of times, it informs of the match to a control
+module of run-with-expected-input & output/run-with-ac-
+tual-input & output (54). A compare module of expected-
+output/actual-output (58) or a compare module of expected-
+input/actual-input (59) can compare the expected values with
+actual values not only in the unit of bit signal and the unit of
+absolute simulation time, but also in the unit of transaction
+and the unit of relative simulation time by time alignment
+method and s-DCP accuracy enhancement by transaction
+transformation method.
+
+Last, a selection module of expected-input/actual-input
+selects one of the actual input from a communication and
+synchronization module for distributed parallel simulation
+(64) and the expected input from an s-DCP generation/save
+module (60), and applies this to a part of a model for design
+verification executed in a local simulator (404) as input.
+
+Ifa part of a model for design verification executed in a
+local simulator (404) is executed in a local hardware-based
+verification platform, the instrumentation code (62) must be
+synthesizable, or a part of a model for design verification
+executed in a local simulator (404) is executed in a local
+simulator, the instrumentation code (62) must be simulation-
+executable. Therefore the instrumentation code could be writ-
+ten in HDL (for example, Verilog, VHLD, etc), SDL (for
+example, SystemC, SystemVerilog, etc), C/C++, or any com-
+bination of those. Moreover, the verification software in this
+present invention automatically generates the instrumenta-
+tion code (62). In the example depicted in FIG. 3, the instru-
+mentation code (62) is written in C/C++ or systemC so that it
+is interfaced with a part of a model for design verification
+executed ina local simulator (404) through VPI/PLI/FLI. But,
+

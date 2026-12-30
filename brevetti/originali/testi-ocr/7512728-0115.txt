@@ -1,0 +1,161 @@
+US 7,512,728 B2
+
+23
+
+respect to component type analysis and reproduced here), a
+clock component as designed by a user in the test-bench
+process is as follows:
+
+always begin
+
+Clock=0;
+
+#5;
+
+Clock=1;
+
+#5;
+
+end;
+
+The user has decided, in this clock component example,
+that a logic “0” signal will be generated first, and then after 5
+simulation times later, a logic “1” signal will be generated.
+This clock generation process will cycle continuously until
+stopped by the user. These simulation times are advanced by
+the kernel.
+
+Decision step 334 inquires whether any active clock edge is
+detected, which would result in some kind of logic evaluation
+in the software and possible hardware model (if emulation is
+running). The clock signal, which the kernel uses to detect an
+active clock edge, is the clock signal from the test-bench
+process. If the decision step 334 evaluates to “NO,” then the
+kernel proceeds to step 337. Ifthe decision step 334 evaluates
+to “YES,” resulting in step 335 updating registers and memo-
+ries, and step 336 propagating combinational components.
+Step 336 essentially takes care of combinational logic which
+needs some time to propagate values through the combina-
+tional logic network after a clock signal has been asserted.
+Once the values have propagated through the combinational
+components and stabilized, the kernel proceeds to step 337.
+
+Note that registers and combinational components are also
+modeled in hardware and thus, the kernel controls the emu-
+lator portion of the SEmulation system. Indeed, the kernel can
+accelerate the evaluation of the hardware model in steps 334
+and 335 whenever any active clock edge is detected. Hence,
+unlike the prior art, the SEmulation system in accordance
+with one embodiment of the present invention can accelerate
+the hardware emulator through the software kernel and based
+on component type (e.g., register, combinational). Further-
+more, the kernel controls the execution of the software and
+hardware model cycle by cycle. In essence, the emulator
+hardware model can be characterized as a simulation copro-
+cessor to the general-purpose processor running the simula-
+tion kernel. The coprocessor speeds up the simulation task.
+
+Step 337 evaluates active test-bench components. Step 338
+advances the simulation time. Step 339 provides the bound-
+ary for the control loop that begins at step 332. Step 339
+determines whether any test-bench processes are active. If so,
+the simulation and/or emulation is still running and more data
+should be evaluated. Thus, the kernel loops to step 332 to
+evaluate any active test-bench components. If no test-bench
+processes are active, then the simulation and emulation pro-
+cesses have completed. Step 340 ends the simulation/emula-
+tion process. In sum, the kernel is the main control loop that
+controls the operation of the overall SEmulation system. So
+long as any test-bench processes are active, the kernel evalu-
+ates active test-bench components, evaluates clocks compo-
+nents, detects clock edges to update registers and memories as
+well as propagate combinational logic data, and advances the
+simulation time.
+
+FIG. 6 shows one embodiment of a method of automati-
+cally mapping hardware models to reconfigurable boards. A
+netlist file provides the input to the hardware implementation
+process. The netlist describes logic functions and their inter-
+connections. The hardware model-to-FPGA implementation
+process includes three independent tasks: mapping, place-
+ment, and routing. The tools are generally referred to as
+“place-and-route” tools. The design tool used may be View-
+
+15
+
+24
+
+logic Viewdraw, a schematic capture system, and Xilinx Xact
+place and route software, or Altera’s MAX+PLUS II system.
+
+The mapping task partitions the circuit design into the logic
+blocks, /O blocks, and other FPGA resources. Although
+some logic functions such as flip-flops and buffers may map
+directly into the corresponding FPGA resource, other logic
+functions such as combinational logic must be implemented
+in logic blocks using mapping algorithms. The user can usu-
+ally select mapping for optimal density or optimal perfor-
+mance.
+
+The placement task involves taking the logic and I/O
+blocks from the mapping task and assigning them to physical
+locations within the FPGA array. Current FPGA tools gener-
+ally use some combination of three techniques: mincut, simu-
+lating annealing, and general force-directed relaxation
+GFDR). These techniques essentially determine optimal
+placement based on various cost functions which depend on
+total net length of interconnections or the delay along a set of
+critical signal paths, among other variables. The Xilinx
+XC4000 series FPGA tools use a variation of the mincut
+echnique for initial placement followed by a GFDR tech-
+nique for fine improvement in the placement.
+
+The routing task involves determining the routing paths
+used to interconnect the various mapped and placed blocks.
+One such router, called a maze router, seeks the shortest path
+between two points. Since the routing task provides for direct
+interconnection among the chips, the placement of the cir-
+cuits with respect to the chips is critical.
+
+At the outset, the hardware model can be described in
+either gate netlist 350 or RTL 357. The RTL level code can be
+further synthesized to gate level netlist. During the mapping
+process, a synthesizer server 360, such as the Altera MAX+
+PLUS II programmable logic development tool system and
+software, can be used to produce output files for mapping
+purposes. The synthesizer server 360 has the ability to match
+the user’s circuit design components to any standard existing
+logic elements found ina library 361 (e.g., standard adders or
+standard multipliers), generate any parameterized and fre-
+quently used logic module 362 (e.g., non-standard multiplex-
+ers or non-standard adders), and synthesize random logic
+elements 363 (e.g., look-up table-based logic that implements
+a customized logic function). The synthesizer server also
+removes redundant logic and unused logic. The output files
+essentially synthesize or optimize the logic required by the
+user’s circuit design.
+
+When some or all of the HDL is at the RTL level, the circuit
+design components are at a high enough level such that the
+SEmulation system can easily model these components using
+SEmulation registers or components. When some or all of the
+HDL is at the gate netlist level, the circuit design components
+may be more circuit design-specific, making the mapping of
+user circuit design components to SEmulation components
+more difficult. Accordingly, the synthesizer server is capable
+of generating any logic element based on variations of stan-
+dard logic elements or random logic elements that may not
+have any parallels in these variations or library standard logic
+elements.
+
+If the circuit design is in gate netlist form, the SEmulation
+system will initially perform the grouping or clustering
+operation 351. The hardware model construction is based on
+the clustering process because the combinational logic and
+registers are separated from the clock. Thus, logic elements
+that share a common primary clock or gated clock signal may
+be better served by grouping them together and placed on a
+chip together. The clustering algorithm is based on connec-
+tivity driven, hierarchical extraction, and regular structure
+extraction. If the description is in structured RTL 358, the
+

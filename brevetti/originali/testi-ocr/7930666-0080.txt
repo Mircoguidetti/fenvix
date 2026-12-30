@@ -1,0 +1,54 @@
+US 7,930,666 B1
+
+35
+
+16. A computer-implemented method of accessing
+memory in an integrated circuit (IC), said method compris-
+
+ing:
+
+mapping memory accesses in a user design to a memory in
+the IC by using a plurality of ports for the memory that
+have a particular port hierarchy with at least a first port
+that has a higher priority in the port hierarchy than a
+second port with a lower priority, wherein said plurality
+of ports for the memory are M logical ports that are
+emulated in a user design clock cycle by accessing N
+physical ports of the memory a plurality of times in the
+user design clock cycle, wherein M and N are integers
+greater than one and wherein M>N, wherein accesses to
+two or more of the M logical ports are emulated by two
+or more accesses to one of the N physical ports in the
+user design clock cycle; and
+resolving conflicts from mapping a first memory access in
+the user design to a particular user design clock cycle
+and a second memory access in the user design to the
+
+36
+
+particular user design clock cycle by assigning the first
+memory access to the higher-priority first port of the
+memory while assigning the second memory access to
+the lower-priority second port of the memory, said
+assignments of the first and second memory accesses
+setting the first memory access to occur prior to the
+second memory access, wherein said mapping and
+resolving are implemented on a computer.
+
+17. The computer-implemented method of claim 16,
+
+10 wherein the first memory access is an access to a particular
+
+15
+
+physical port in a first subcycle, while the second memory
+access is an access to the particular physical port in a second
+subcycle that is after the first subcycle in the particular user
+design clock cycle.
+
+18. The computer implemented method of claim 16,
+wherein emulating the M logical ports further comprises
+accessing each of a plurality of said N physical ports a plu-
+rality of times in the particular user design clock cycle.
+
+* * * * a

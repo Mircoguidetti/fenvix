@@ -1,0 +1,166 @@
+5,822,564
+
+9
+
+signals of their well-known counterparts in standard sequen-
+tial devices. These signals are obtained from the 16 input
+signals and their inverted signals by using 34:1 selectors as
+shown, for example, at 222. Note that the 34:1 selectors
+allow a high or low signal to be selected in addition to the
+16 input signals and their inversions. Signal “Q-1” is nor-
+mally the previous value of what was stored in a register
+being emulated.
+
+The invert control bit of register emulation logic 220
+allows inversion of the data signal according to control data.
+The P/R control signals determine whether a preset or reset
+will be controlling when both a preset and reset occur at the
+same time. The P/R control lines are coupled to control
+RAM, as are the two control bits to the 2:1 selector of
+register emulation logic 220. The 2:1 selector provides for a
+bypass of the register emulation logic when it is not needed.
+
+FIG. 6 shows more detail in functional block 124, the
+emulation memory, of FIG. 1. The emulation memory
+circuitry provides an efficient way for the values generated
+from the HLUs to be stored and used in addressing the
+emulation memory.
+
+FIG. 7 shows a board level configuration of 12 Hydra
+chips. FIG. 7 includes backplane 250 that can accommodate
+additional similar boards. Devices (16646) are register trans-
+ceivers while devices (74FB2033) are backplane interface
+transceivers.
+
+II. Logic Emulation System Compiler Operation.
+
+FIG. 8A shows a circuit 300 as an example of a circuit that
+a user wishes to emulate. Circuit 300 is a 4-bit binary
+counter with outputs QO-3, termination count inputs CO-3,
+RESET and CLOCK signals. Termination count inputs
+CO-3 are used to specify when the counter resets. When the
+count on QO-3 matches the value specified on CO-3 the
+counter resets to 0 and resumes counting up.
+
+FIG. 8B shows the timing diagram for the circuit of FIG.
+8A. In FIG. 8B, outputs QO-3 are shown to output different
+values (0, 1, 2 and 3) at different points in time according to
+the other signals CLOCK, RESET and terminal count bits
+CO-3. For example, at 302 outputs QO-3 output the value 0.
+At 304, outputs QO-3 output the value 1. At 306, outputs
+QO-3 are reset to the value 0 since terminal count bits CO-3
+specify a terminal count of 1 at 308. Similarly, QO-3 are
+shown incrementing up to the terminal count currently
+specified for subsequent portions of the timing diagram.
+Note that the count changes on the leading edge of CLOCK
+and that whenever RESET is high the count becomes 0.
+
+FIG. 9 is an illustration of a computer system suitable for
+use with the emulation system compiler of the present
+invention. FIG. 9 depicts but one example of many possible
+computer types or configurations capable of being used with
+the present invention. FIG. 9 shows computer system 1
+including display device 3, display screen 5, cabinet 7,
+keyboard 9, mouse 11, and an input device 12 accepting a
+storage medium 13 storing computer code instructions.
+Mouse 11 and keyboard 9 are “user input devices.” Other
+examples of user input devices are a touch screen, light pen,
+track ball, data glove, etc.
+
+FIG. 10 is an illustration of basic subsystems in computer
+system 1 of FIG. 9. In FIG. 10, subsystems are represented
+by blocks such as central processor 52, system memory 54,
+etc. The subsystems are interconnected via a system bus 50.
+Additional subsystems such as a printer, keyboard, fixed
+disk and others are shown. Other arrangements of sub-
+systems and interconnections are possible.
+
+The compiler accepts an electronic description of circuit
+300 as input. In the preferred embodiment, many formats for
+the electronic description of a circuit are accepted such as
+
+30
+
+35
+
+40
+
+45
+
+55
+
+60
+
+10
+
+the Verilog hardware description language. The compiler
+performs steps of “technology mapping” the circuit to map
+operations of the circuit to processors within the emulation
+system. The operations are converted to equations that one
+or more processors can solve within one cycle of the
+emulated circuit. The compiler also performs the step of
+“scheduling” the solution of the equations to insure that the
+results of equations that are needed as inputs to other
+equations are obtained before the other equations are
+executed. The steps of technology mapping and scheduling
+are performed advantageously in the present invention by
+making use of the uniform logic units and routing architec-
+ture described in section I, above.
+
+The compiler uses the results of the technology mapping
+and scheduling steps to output an emulation program that is
+loaded into the control store, multiplexer select RAM and
+other portions of the emulation system to control the emu-
+lation system to solve the equations. Note that the solution
+of the equations is performed by executing up to 64 program
+steps within a single emulated clock period (i.e., the period
+of CLOCK in FIG. 8B). The source code defining the
+technology mapping and scheduling steps of the compiler is
+included in U.S. application Ser. No. 08/496,239, of Chilton
+et al. entitled “Emulation System Having Multiple Emulated
+Clock Cycles Per Emulator Clock,” filed Jun. 28,1995,
+which is herein incorporated by reference. The compilation
+procedure is made more efficient due to the uniform con-
+nectivity of signals in the emulation system resulting in a
+“flat” programming model. This insures that, after technol-
+ogy mapping, subsequent scheduling steps will not affect the
+routability of the design being emulated. In other words, the
+technology mapping and scheduling steps are completely
+independent of the routing phase of the compilation and of
+each other. FIG. 57 is a flow chart showing a method
+performed by a compiler used in a preferred embodiment of
+the emulator.
+
+FIG. 11 shows a technology mapping of the circuit of FIG.
+8A. In FIG. 11, the circuit has been divided into 7 logic
+functions labeled A-G. Note that each logic function is a
+sub-function in the operation of the circuit of FIG. 11, and
+each logic function can be realized by one logic processor.
+Each sub-function has clearly defined inputs and outputs and
+can be computed within each emulation clock cycle, or
+program step. At most, there are three logic “stages,” or
+dependencies on signals that could arrive at different times
+in an emulation cycle.
+
+The circuit of FIG. 8A is simple enough that the technol-
+ogy mapping and scheduling can be accomplished manually
+as in the diagram of FIG. 11. For purposes of illustration,
+seven logic functions are chosen in this example. Note that
+logic functions F and G include functionality that has been
+added to the circuit. This functionality accurately accounts
+for edge transitions in the clock signal, CLOCK. Since the
+registers which generate QO-3 are positive edge sensitive,
+logic functions F and G include an emulated delay element
+coupled to emulated positive edge detection logic to gener-
+ate a signal indicating a positive CLOCK edge transition.
+
+FIG. 12 shows assignments of the logic functions to logic
+processors (there are 32 logic processors, or 8 logic units,
+per chip, as discussed above in connection with the archi-
+tecture of FIGS. 1-7), the inputs to each logic function, the
+earliest time that an input is needed (given in program steps),
+the output of the logic function and the latest time at which
+the logic function’s output must be available. For the present
+example, each logic function in FIG. 11 is assigned to a
+separate processor. Each HLU has the ability to form four
+discrete sum-of-product terms and produce four outputs

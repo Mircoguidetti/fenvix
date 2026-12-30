@@ -1,0 +1,158 @@
+US 7,984,400 B2
+
+15
+If P1xN2 is evenly divisible by P2, then:
+
+N2=(P1LxNL/P2.
+Otherwise, N2 may be the modulus portion of:
+N2=((P1xN1)/P2)41.
+
+N2 may have a sufficient amount of delay to compensate
+for the delay introduced by the input FIFO. However, there
+still may be an ambiguity with respect to what the data looks
+like from the output of FIFO 346. Depending on the relative
+alignment of the two clocks at the beginning of the simula-
+tion, the replicated hardware in the clock 2 domain may need
+to be clocked one more time. If the following criteria are met,
+then clock 2 may need to be clocked one more time for
+replicated module 348. Let Y be a number:
+
+Y=((PIxNLVP2)+1.
+Let T represent a time period:
+T=fract(Y)xP2,
+
+where fract (Y) is the factional portion of Y. Then, given a
+delay D where T<D<P2, the hardware clock 2 may need to be
+clocked one more cycle. Otherwise, whenever D falls
+between 0 and T, the additional clocking may not be neces-
+sary.
+
+The relationship of the active edges of clocks 1 and 2 may
+not be able to be determined until after a capture has been
+completed. Therefore, the following sequence may be fol-
+lowed: start process; trigger condition happens; determine
+phase relationship of the clock; pulse clock 2 if the delay
+conditions for clock 2 are met; and gather the state of registers
+and RAM. Other embodiments do not include the details of
+this section or include variations of them.
+
+J. Sampling a Slower Clock with a Faster Clock
+
+Some embodiments include circuitry and a method to cal-
+culate the relationship between two discrete asynchronous
+clocks by directly sampling a slower clock with a faster clock
+in the design. If the frequency and the duty cycle of each clock
+are known, the relationship between one clock and the other
+may be calculated by adjusting the offset of the slower clock
+to match the sampled data pattern. This process can be used to
+determine the relationship between two or more clocks. Each
+slower clock signal is compared with the fastest (highest
+frequency) clock signal. Note that although the clocks are
+generally asynchronous, in particular cases, it could turn out
+that two or more of the clocks are synchronous—but the
+circuitry and method do not require it.
+
+In multi-clock designs, the frequency of each clock is
+known. A synthesis tool may provide this information for
+each domain. The relationship of the active clock edges with
+each other at the beginning of the data capture is not known.
+For example, in FIG. 6, assume clock signal (clock) 1 and
+clock signal (clock) 2 of FIG. 12 are provided on conductors
+126 to design logic 110 and replicated logic 130. Ata time t0,
+when the clocks and data on conductors 126 and 114 are
+provided to design logic 110, clocks 1 and 2 have a particular
+phase relationship. One way to express this phase relationship
+is the time between a rising edge of clock 1 and the next
+following rising edge of clock 2. At time t0+delay, the data on
+conductors 114 reaches replicated logic 130 through delay
+circuit 134. At time t0+delay, the phase relationship between
+clocks 1 and 2 on conductors 126 will ordinarily be different
+than at time t0.
+
+The phase relationship can be approximated by analyzing
+the clock edges for each of the clock by sampling those clocks
+with the fastest clock in the design. The clock samples can be
+stored in a FIFO which can be scanned and analyzed by an
+
+15
+
+20
+
+25
+
+16
+
+analyzing logic or module, such as a circuit, a simulator or
+other software. In most cases, increasing the number o
+samples will reduce the window of ambiguity surrounding an
+edge. Sampling a clock may be handled in different ways. In
+the case in which all clocks have, for example, at leas
+approximately a 50% duty cycle, the sampled clock is
+sampled directly by the fastest clock and the results placed
+into a FIFO. For increased accuracy, the clocks may be
+sampled on both the rising and falling edges of the fastes
+clock.
+
+For example, in FIG. 11 flip-flops 270 and 272 receive
+clock 2 as inputs. Flip-flop 270 is clocked by clock 1 and
+flip-flop 272 is clocked by an inverted clock 1 through an
+inverter 274 so that flip-flop 270 samples clock 2 on the rising
+edge of clock 1 and flip-flop 272 samples clock 2 on the
+falling edge of clock 1. The sampled values in flip-flops 270
+and 272 are clocked into FIFOs 276 that may be scanned and
+analyzed by an analyzing logic or module such as a circuitry
+or a program 278 to determine the clock placement. There
+may be additional circuitry between FIFOs 276 and circuitry
+or program 278.
+
+FIG. 12 provides an example of clocks 1 and 2, and clock
+2 sampled by the rising and falling edges of clock 1. The
+circuitry and method of the present claims may include more
+than two clocks. For example, a clock 3 similar to clock 2, but
+out of phase with clocks 1 and 2 (and perhaps also at a
+different frequency) may be sampled by clock 1 in the same
+fashion as clock 2 is. The phase relationship of the first and
+second clock signals is ascertained as explained above as the
+relationship was at least one particular time (for example, a
+first time). The phase relationship of the first and third clock
+signals is ascertained for at least one particular time (for
+example, a second time, which may be the same as or different
+than the first time). Other embodiments do not include the
+details of this section or include variations of them.
+
+J. Sampling a Signal Generated from a Slower Clock with a
+Faster Clock
+
+Some embodiments include circuitry and a method to cal-
+culate the relationship between two discrete asynchronous
+clocks by detecting each of the edge transitions of the slower
+clock within a sampling period of the faster clock. If the
+frequency and the duty cycle of each clock are known, then
+the relationship between one clock and the other can be cal-
+culated by adjusting the offset of the slower clock to match the
+detected edge data pattern. This circuitry and method can be
+used to determine the relationship between 2 or more clocks.
+
+This second way to handle clocks may be applicable where
+the clock to be sampled has, for example, substantially less
+than a 50% duty cycle. If the duty cycle is too small, the
+sampler of FIG. 11 might not be able to find some samples or
+even a single sample. For example, FIG. 13 shows a clock 1
+and a clock 2 which has far less than a 50% duty cycle. Ifclock
+2 was sampled by clock 1 in the circuitry of FIG. 11, the result
+might be as shown in FIG. 13, where the output is constant
+because the duty cycle of clock 2 is too narrow to be captured
+by clock 1. No valid data is captured that can be used to align
+the clocks.
+
+In contrast to the circuitry of FIG. 11, instead of sampling
+the clock directly, the clock can be used to drive, for example,
+a divide by two circuit as in FIG. 14. This results in a signal
+that changes state only when an active edge is detected. Refer-
+ring to FIG. 14, the negative (Q*) output of a flip-flop 282
+clocked by clock 2 (Clk2) is fed back to its input. The positive
+(Q) output of flip-flop 282 is provided as the input to a flip-flip
+284, which is clocked by clock 1. The output of flip-flop 284
+is provided as the input to flip-flop 286, which is also clocked
+by clock 1, and to an exclusive-OR (XOR) gate 288. The Q
+

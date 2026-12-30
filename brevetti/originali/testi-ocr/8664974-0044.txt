@@ -1,0 +1,12 @@
+US 8,664,974 B2
+27
+
+20. The electronic device of claim 19, wherein the state
+element is configured to pass the particular signal to the
+particular configurable circuit in the first operational cycle
+and hold the particular signal for the particular configurable
+circuit in the second operational cycle. 5
+
+* a * * a
+
+28

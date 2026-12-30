@@ -1,0 +1,21 @@
+U.S. Patent Nov. 2, 2010 Sheet 67 of 69 US 7,825,685 B2
+
+4300
+
+4305
+Receive a user design /
+4310
+Define a configuration bit stream to
+implement the user design
+4315
+
+Encode the configuration bit stream VA
+
+4320
+
+Store the encoded configuration bit
+stream
+
+End
+
+Figure 43

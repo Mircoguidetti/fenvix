@@ -1,0 +1,157 @@
+US 7,512,728 B2
+
+85
+
+board 1715 contains connectors 1716 to 1733 along with
+motherboard connector 1734. FIG. 41(D) shows the connec-
+tors for board3. Thus, board 1740 contains connectors 1741 to
+1758 along with motherboard connector 1759. FIG. 41(E)
+shows the connectors for board2. Thus, board 1765 contains
+connectors 1766 to 1783 along with motherboard connector
+1784. FIG. 41(F) shows the connectors for board1. Thus,
+board 1790 contains connectors 1791 to 1812 along with
+motherboard connector 1813. As indicated on the legend on
+FIG. 43, these connectors for the six boards are various com-
+binations of (1) surface mount or through hole, (2) component
+side or solder side, and (3) header or receptacle or R-pack.
+
+In one embodiment, these connectors are used for inter-
+board communications. Related buses and signals are
+grouped together and supported by these inter-board connec-
+tors for routing signals between any two boards. Also, only
+half of the boards are directly coupled to the motherboard. In
+FIG. 41(A), board6 1660 contains connectors 1661 to 1668
+designated for one set of the FPGA interconnects, connectors
+1669 to 1674, 1676, and 1679 designated for another set of
+FPGA interconnects, and connector 1681 designated for the
+local bus. Because board6 1660 is positioned as one of the
+boards at the end of the motherboard (along with board1 1790
+in FIG. 41(F) at the other end), connectors 1675, 1677, 1678,
+and 1680 are designated for the 10-ohm R-pack connections
+for certain north-south interconnects. Also, the motherboard
+connector 1682 is not used for board6 1660, as shown in FIG.
+38(B) where the sixth board 1535 is coupled to the fifth board
+1534 but not directly coupled to the motherboard 1520.
+
+In FIG. 41(B), board5 1690 contains connectors 1691 to
+1698 designated for one set of the FPGA interconnects, con-
+nectors 1699 to 1706 designated for another set of FPGA
+interconnects, and connectors 1707 and 1708 designated for
+the local bus. Connector 1709 is used to couple board5 1690
+to the motherboard.
+
+In FIG. 41(C), board4 1715 contains connectors 1716 to
+1723 designated for one set of the FPGA interconnects, con-
+nectors 1724 to 1731 designated for another set of FPGA
+interconnects, and connectors 1732 and 1733 designated for
+the local bus. Connector 1709 is not used to couple board4
+1715 directly to the motherboard. This configuration is also
+shown in FIG. 38(B) where the fourth board 1533 is coupled
+to the third board 1532 and the fifth board 1534 but not
+directly coupled to the motherboard 1520.
+
+In FIG. 41(D), board3 1740 contains connectors 1741 to
+1748 designated for one set of the FPGA interconnects, con-
+nectors 1749 to 1756 designated for another set of FPGA
+interconnects, and connectors 1757 and 1758 designated for
+the local bus. Connector 1759 is used to couple board3 1740
+to the motherboard.
+
+In FIG. 41(E), board2 1765 contains connectors 1766 to
+1773 designated for one set of the FPGA interconnects, con-
+nectors 1774 to 1781 designated for another set of FPGA
+interconnects, and connectors 1782 and 1783 designated for
+the local bus. Connector 1784 is not used to couple board2
+1765 directly to the motherboard. This configuration is also
+shown in FIG. 38(B) where the second board 1525 is coupled
+to the third board 1532 and the first board 1526 but not
+directly coupled to the motherboard 1520.
+
+In FIG. 41(F), board] 1790 contains connectors 1791 to
+1798 designated for one set of the FPGA interconnects, con-
+nectors 1799 to 1804, 1806, and 1809 designated for another
+set of FPGA interconnects, and connectors 1811 and 1812
+designated for the local bus. Connector 1813 is used to couple
+board1 1790 to the motherboard. Because board1 1790 is
+positioned as one of the boards at the end of the motherboard
+(along with board6 1660 in FIG. 41(A) at the other end),
+
+35
+
+50
+
+86
+
+connectors 1805, 1807, 1808, and 1810 are designated for the
+10-ohm R-pack connections for certain north-south intercon-
+nects.
+
+In one embodiment of the present invention, multiple
+boards are coupled to the motherboard and to each other in a
+unique manner. Multiple boards are coupled together com-
+ponent-side to solder-side. One of the boards, say the first
+board, is coupled to the motherboard and hence, the PCI bus,
+via a motherboard connector. Also, the FPGA interconnect
+bus on the first board is coupled to the FPGA interconnect bus
+of the other board, say the second board, via a pair of FPGA
+interconnect connectors. The FPGA interconnect connector
+on the first board is on the component side and the FPGA
+interconnect connector on the second board is on the solder
+side. The component-side and solder-side connectors on the
+first board and second board, respectively, allow the FPGA
+interconnect buses to be coupled together.
+
+Similarly, the local buses on the two boards are coupled
+together via local bus connectors. The local bus connector on
+the first board is on the component side and the local bus
+connector on the second board is on the solder side. Thus, the
+component-side and solder-side connectors on the first board
+and second board, respectively, allow the local buses to be
+coupled together.
+
+More boards can be added. A third board can be added with
+its solder-side to the component-side of the second board.
+Similar FPGA interconnects and local bus inter-board con-
+nections are also made. The third board is also coupled to the
+motherboard via another connector but this connector merely
+provides power and ground to the third board, to be discussed
+further below.
+
+The component-side to solder-side connectors in the dua:
+board configuration will be discussed with reference to FIG.
+38(A). This figure shows side views of the FPGA board
+connection on the motherboard in accordance with one
+embodiment of the present invention. FIG. 38(A) shows the
+dual-board configuration where, as the name implies, only
+two boards are utilized. These two boards 1525 (board2) and
+1526 (board1) in FIG. 38(A) coincide with the two boards
+1552 and 1551 in FIG. 39. The component sides of the boards
+1525 and 1526 are represented by reference numeral 1989.
+The solder side of the two boards 1525 and 1526 are repre-
+sented by reference numeral 1988. As shown in FIG. 38(A),
+these two boards 1525 and 1526 are coupled to the mother-
+board 1520 via motherboard connector 1523. Other mother-
+board connectors 1521, 1522, and 1524 can also be provided
+for expansion purposes. Signals between the PCI bus and the
+boards 1525 and 1526 are routed via the motherboard con-
+nector 1523. PCI signals are routed between the dual-board
+structure and the PCI bus via the first board 1526 first. Thus,
+signals from the PCI bus encounter the first board 1526 first
+before they travel to the second board 1525. Analogously,
+signals to the PCI bus from the dual-board structure are sent
+from the first board 1526. Power is also applied to the boards
+1525 and 1526 via motherboard connector 1523 from a power
+supply (not shown).
+
+As shown in FIG. 38(A), board 1526 contains several com-
+ponents and connectors. One such component is an FPGA
+logic device 1530. Connectors 1528A and 1531A are also
+provided. Similarly, board 1525 contains several components
+and connectors. One such component is an FPGA logic
+device 1529. Connectors 1528B and 1531B are also provided.
+
+In one embodiment, connectors 1528A and 1528B are the
+inter-board connectors for the FPGA bus such as 1590 and
+1581 (FIG. 44). These inter-board connectors provide the
+inter-board connectivity for the various FPGA interconnects,
+

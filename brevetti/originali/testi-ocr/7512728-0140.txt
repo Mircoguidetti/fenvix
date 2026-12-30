@@ -1,0 +1,158 @@
+US 7,512,728 B2
+
+73
+
+Because the user’s design is modeled and configured in any
+number of these logic devices in the array, inter-FPGA logic
+device communication is necessary to connect one part of the
+user’s circuit design to another part. Furthermore, initial con-
+figuration information and boundary scan tests are also sup-
+ported by the inter-FPGA interconnects. Finally, the neces-
+sary Simulation system control signals must be accessible
+between the Simulation system and the FPGA logic devices.
+
+FIG. 36 shows the hardware architecture an FPGA logic
+device used in the present invention. The FPGA logic device
+1500 includes 102 top I/O pins, 102 bottom I/O pins, 111 left
+J/O pins, and 110 right I/O pins. Thus, the total number of
+interconnect pins is 425. Furthermore, an additional 45 I/O
+pins are dedicated for GCLK, FPGA bus FD[31:0] (for the
+high bank, FD[63:32] is dedicated), F_LRD, F_WR, DATAX-
+SFR, SHIFTIN, SHIFTOUT, SPACE[2:0], ~EVAL, EVAL_
+REQ_N, DEVICE_OE (signal from CTRL_FPGA unit to
+turn on the output pins of FPGA logic devices), and DEV_
+CLRN (signal from CTRL_FPGA unit to clear all the internal
+flip-flops before starting the simulation). Thus, any data and
+control signals that cross between any two FPGA logic
+devices are carried by these interconnections. The remaining
+pins are dedicated for power and ground.
+
+FIG. 37 shows the FPGA interconnect pin-outs fora single
+FPGA chip in accordance with one embodiment of the
+present invention. Each chip 1510 may have up to eight sets of
+interconnections, where each set comprises a particular num-
+ber of pins. Some chips may have less than eight sets of
+interconnections depending on their respective positions on
+the board. In the preferred embodiment, all chips have seven
+sets of interconnections, although the specific sets of inter-
+connections used may vary from chip to chip depending on
+their respective location on the board. The interconnections
+for each FPGA chip are oriented horizontally (East-West) and
+vertically (North-South). The set of interconnections for the
+West direction is labeled as W[73:0]. The set of interconnec-
+tions for the East direction is labeled as E[73:0]. The set of
+interconnections for the North direction is labeled as N[73:0].
+The set of interconnections for the South direction is labeled
+as S[73:0]. These complete sets of interconnections are for
+the connections to adjacent chips; that is, these interconnec-
+tions do not “hop” over any chip. For example, in FIG. 39,
+chip 1570 has interconnection 1540 for N[73:0], interconnec-
+tion 1542 for W[73:0], interconnection 1543 for E[73:0], and
+interconnection 1545 for S[73:0]. Note that this FPGA chip
+1570, which is also the FPGA2 chip, has all four sets of
+adjacent interconnections—N[73:0], S[73:0], W[73:0], and
+E[73:0]. The West interconnections of FPGAQ0 connects to the
+east interconnections of FPGA3 through wire 1539 via a
+torus-style interconnections. Thus, wire 1539 allows the
+chips 1569 (FPGAO0) and 1572 (FPGA3) to be directly
+coupled to each other in a manner akin to wrapping the
+west-east ends of the board to be wrapped around to meet
+each other.
+
+Returning to FIG. 37, four sets of “hopping” interconnec-
+tions are provided. Two sets of interconnections are for the
+non-adjacent interconnections running vertically —NH[27:0]
+and SH[27:0]. For example, FPGA2 chip 1570 in FIG. 39
+shows NH interconnect 1541 and SH interconnect 1546.
+Returning to FIG. 37, the other two sets of interconnections
+are for the non-adjacent interconnections running horizon-
+tally—XH[36:0] and XH[72:37]. For example, FPGA2 chip
+1570 in FIG. 39 shows XH interconnect 1544.
+
+Returning to FIG. 37, the vertical hopping interconnec-
+tions NH[27:0] and SH[27:0] have 28 pins each. The hori-
+zontal interconnections have 73 pins, XH[36:0] and XH[72:
+37]. The horizontal interconnection pins, XH[36:0] and
+
+=
+ca
+
+w
+2
+
+74
+
+XH[72:37], can be used on the west side (e.g., for FPGA3
+chip 1576, interconnect 1605 in FIG. 39) and/or the east side
+(e.g., for FPGAO chip 1573, interconnect 1602 in FIG. 39).
+This configuration allows each chip to be manufactured iden-
+tically. Thus, each chip is capable of being interconnected in
+one hop to a non-adjacent chip located above, below, left, and
+right.
+
+FIG. 39 shows a direct-neighbor and one-hop neighbor
+FPGA array layout of the six boards on a single motherboard
+in accordance with one embodiment of the present invention.
+This figure will be used to illustrate two possible configura-
+tions—a six-board system and a dual-board system. Position
+indicator 1550 shows that the “Y” direction is north-south and
+the “X” direction is east-west. In the X direction, the array is
+atorus. In the Y direction, the array is a mesh. In FIG. 39, only
+the boards, FPGA logic devices, interconnects, and connec-
+tors at a high level are shown. The motherboard and other
+supporting components (e.g., SRAM memory devices) and
+wire lines (e.g., FPGA bus) are not shown.
+
+Note that FIG. 39 provides an array view of the boards and
+
+their components, interconnects, and connectors. The actual
+physical configuration and installation involves placing these
+boards on their respective edges component-side to solder-
+side. Approximately half of the boards are directly connected
+o the motherboard while the other half of the boards are
+connected to their respective neighbor boards.
+In the six-board embodiment of the present invention, six
+boards 1551 (board1), 1552 (board2), 1553 (board3), 1554
+board4), 1555 (board5), and 1556 (board6) are provided on
+the motherboard (not shown) as part of the reconfigurable
+hardware unit 20 in FIG. 1. Each board contains an almost
+identical set of components and connectors. Thus, for illus-
+trative purposes, the sixth board 1556 contains FPGA logic
+devices 1565 to 1568, and connectors 1557 to 1560 and 1581,
+he fifth board 1555 contains FPGA logic devices 1569 to
+1572 and connectors 1582 and 1583; and the fourth board
+1554 contains FPGA logic devices 1573 to 1576, and con-
+nectors 1584 and 1585.
+
+In this six-board configuration, board1 1551 and board6
+1556 are provided as “bookend” boards that contain the
+Y-mesh terminations such as R-pack terminations 1557 to
+1560 on board6 1556 and terminations 1591 to 1594 on
+board1 1551. Intermediately placed boards (i.e., boards 1552
+(board2), 1553 (board3), 1554 (board4), and 1555 (board5))
+are also provided to complete the array.
+
+As explained above, the interconnects are arranged accord-
+ing to adjacent direct-neighbor interconnects (1.e., N[73:0],
+8[73:0], W[73:0], E[73:0]), and one-hop neighbor intercon-
+nects (i.e, NH[27:0], SH[27:0], XH[36:0], XH[72:37]),
+excluding the local bus connections, within a single board and
+across different boards. The interconnects alone can couple
+logic devices and other components within a single board.
+However, inter-board connectors 1581 to 1590 allow commu-
+nication among the FPGA logic devices across different
+boards (i.e., board1 to board6). The FPGA bus is part of the
+inter-board connectors 1581 to 1590. These connectors 1581
+to 1590 are 600-pin connectors carrying 520 signals and 80
+power/ground connections between two adjacent array
+boards.
+
+In FIG. 39, the various boards are arranged in a non-
+symmetrical manner with respect to the inter-board connec-
+tors 1581 to 1590. For example, between board 1551 and
+1552, inter-board connectors 1589 and 1590 are provided.
+Interconnect 1515 connects FPGA logic devices 1511 and
+1577 together and according to connectors 1589 and 1590,
+this connection is symmetrical. However, interconnect 1603
+is not symmetrical; it connects an FPGA logic device in the
+

@@ -1,0 +1,25 @@
+U.S. Patent Mar. 31, 2009 Sheet 72 of 102 US 7,512,728 B2
+
+CO-VERIFICATION WITH EXTERNAL I/O
+
+2120
+
+Target System
+2128
+
+2130
+
+Other External /O to
+slowed-down hardware
+1362134 2137 2135
+
+2141 =
+(TSoard mi
+
+RCC Computing
+System (with
+Software Mode!)
+
+—-» Data in
+
+= Data Out

@@ -1,0 +1,154 @@
+US 7,480,610 B2
+
+5
+
+The processing unit 205 and the system memory 207 are
+connected, either directly or indirectly, through a bus 213 or
+alternate communication structure, to one or more peripheral
+devices. For example, the processing unit 205 or the system
+memory 207 may be directly or indirectly connected to one or
+more additional memory storage devices, such as a hard disk
+drive 215, a removable magnetic disk drive 217, an optical
+disk drive 219, or a flash memory card 221. The processing
+unit 205 and the system memory 207 also may be directly or
+indirectly connected to one or more input devices 223 and one
+or more output devices 225. The input devices 223 may
+include, for example, a keyboard, a pointing device (such as a
+mouse, touchpad, stylus, trackball, or joystick), a scanner, a
+camera, and a microphone. The output devices 225 may
+include, for example, a monitor display, a printer and speak-
+ers.
+
+With some implementations, the computing unit 203 may
+be directly or indirectly connected to one or more network
+interfaces 227 for communicating with a network. The net-
+work interface 227 translates data and control signals from
+the computing unit 203 into network messages according to
+one or more communication protocols, such as the transmis-
+sion control protocol (TCP), the user datagram protocol
+(UDP), and the Internet protocol (IP). These and other con-
+ventional communication protocols are well known in the art,
+and thus will not be discussed here in more detail. An inter-
+face 227 may employ any suitable connection agent (or com-
+bination of agents) for connecting to a network, including, for
+example, a wireless transceiver, a modem, or an Ethernet
+connection.
+
+It should be appreciated that one or more of these periph-
+eral devices may be housed with the computing unit 203 and
+bus 213. Alternately or additionally, one or more of these
+peripheral devices may be housed separately from the com-
+puting unit 203 and bus 213, and then connected (either
+directly or indirectly) to the bus 213. Also, it should be appre-
+ciated that both computers and computing appliances may
+include any of the components illustrated in FIG. 2, may
+include only a subset of the components illustrated in FIG. 2,
+or may include an alternate combination of components,
+including some components that are not shown in FIG. 2.
+
+Software State Replay Tool Overview
+
+As noted above, the software state replay (SSR) tool 301
+according to various examples of the invention produces a
+database of all state values for an FPGA over a time window
+specified by a user. For example, the time window may be
+defined by specified trigger events or selected during an on-
+line debug process. The produced state values are computed
+from a sample of state values obtained from the FPGA, in
+conjunction with the inputs to the FPGA and clock traces. By
+applying this data to execute a software application that mod-
+els the operation of the circuit partition emulated in the
+FPGA, the software state replay tool 301 can faithfully simu-
+late in software the cycle-by-cycle net and state values pro-
+duced by the FPGA itself. The state values produced by the
+software state replay tool 301 then may be used by, for
+example, a reconstruction engine to display the state values as
+a waveform.
+
+Accordingly, the software state replay tool 301 produces a
+software state replay model that describes the operation of the
+circuit design partition emulated by the emulator. With vari-
+ous embodiments of the invention, the software state replay
+tool 301 may include a “kernel” portion that is linked with a
+model portion produced by the emulator control software
+(e.g., the emulator compile software, such as VSYN) to pro-
+
+5
+
+60
+
+6
+
+duce the software state replay tool 301 for each FPGA making
+up the emulated circuit design.
+
+FIG. 3 illustrates an example of a software state replay tool
+301 301 according to various examples of the invention. As
+seen in this figure, the tool 301 301 includes a model creation
+module 303 and a data sampling module 305. As will be
+discussed in greater detail below, the model creation module
+303 employs netlist information from the emulator 101 to
+create one or more software state replay models 307. As
+previously noted, each software state replay model 307 is a
+model of a partition of a circuit design. For example, each
+software state replay model 307 may correspond to the por-
+tion of a circuit being emulated on a single reconfigurable
+logic element device, such as a FPGA. The data sampling
+module 305 then provides an interface to supply input data
+from the emulator to each of the software state replay models
+307. Both the model creation module 303 and the data sam-
+pling module 305 may be implemented, for example, by
+executing software instructions on programmable computing
+device such as the device 201 discussed in detail above.
+
+The state values calculated by executing the software state
+replay models 307 with the data supplied by the data sampling
+module 305 is provided to a data output interface tool 301
+307. The data output interface tool 301 307 may be, for
+example, a data reconstruction engine of the type described in
+USS. Pat. No. 6,061,511 to Marantz et al., entitled “Recon-
+struction Engine For A Hardware Circuit Emulator,’ which
+patent is incorporated entirely herein by reference.
+
+As will be appreciated, a software state replay tool 301
+according to different aspects of the invention will addition-
+ally have various interfaces, which may be independent from
+or incorporated into the model creation module 303 or the
+data sampling module 305. For example, some implementa-
+tions of the software state replay tool 301 will have input and
+output interfaces for a user.
+
+Thus, with various embodiments of the invention, the soft-
+ware state replay tool 301 will have an input interface that a
+user may employ to distribute the software state replay mod-
+els to one or more computing resources to calculate the state
+values. The software state replay will also typically have an
+output interface in the form of a log file indicating what was
+computed by the computing resource, when and where.
+
+Still further, the software state replay tool 301 typically
+will have one or more system interfaces for interfacing with
+components of the emulation system or other related systems.
+For example, with some implementations of the software
+state replay tool 301, the tool 301 will interface with the
+emulation control system to employ the in-memory netlist
+database to determine design connectivity and attributes
+determined by the synthesis functionality of the emulation
+control system (e.g., VSYN). As noted above, the software
+state replay tool 301 can then use this information to create a
+software model 307 of the partition of the circuit design
+emulated by each FPGA.
+
+The software state replay tool 301 may also interface with
+the emulation control system to employ the inter-FPGA tim-
+ing database that specifies the timing, in virtual emulation
+clock cycles (referred to herein as “vcycles’’), of all the inter-
+connect paths between the FPGAs. As will be appreciated by
+those of ordinary skill in the art, this inter-FPGA timing
+database typically will be created by input from the place-
+and-route (PAR) functionality of the emulation control sys-
+tem, which determines how the circuit design will be parti-
+tioned and allocated among the FPGAs for emulation. The
+inter-FPGA timing database also is created from input from
+the scheduler functionality of the emulation control system,
+which determines inter-FPGA path lengths (in terms of

@@ -1,0 +1,147 @@
+US 8,230,182 B2
+
+19
+
+expanded view of tile 15 shows the inputs as shown in the
+previous description of 4-input multiplexers. As further
+described below by reference to FIG. 37, up to four connec-
+tions of the barrel shifter terminate on each tile 0-15, where
+each of those connections goes to one input of the four-input
+multiplexer.
+
+A data bit starts out as an output of tile 40. This output of
+tile 40 fans out through connection 3620 and NNOCs, 3624,
+3628, and 3632 to multiplexer inputs (not shown) on tiles 20,
+24, 28, and 32. Each of the connections 3620-3632 leads to a
+different input locus on their respective destination tiles, in
+the same manner as the connections in the 4-bit barrel shifter
+in FIG. 35. By selecting the appropriate input, tiles 20, 24, 28,
+and 32 can pass on or not pass on data from tile 40. For
+example, if tiles 20, 24, 28, and 32 all select the nghtmost
+input locus, then only tile 32 will pass on the data from tile 40,
+because tile 40 connects to the rightmost input locus only on
+tile 32. Once the data bit has passed through (in this example)
+tile 32, it comes out an output of tile 32 and fans out to tiles
+12-15. Again, each output goes to a different input locus on its
+destination tile, and again, by selecting the appropriate input,
+any of the tiles 12-15 can receive the data bit that originally
+started with tile 40.
+
+Some embodiments use NNOCs, non-NNOC connections,
+and tiles set up as four-input multiplexers to select one bit out
+of a 16-bit word, effectively creating a 16-input multiplexer.
+This is illustrated in FIG. 37. Tiles 40-43 send their outputs
+via parallel NNOCs to tiles 32-35, respectively. These con-
+nections all go to the same input locus on their respective tiles,
+in this illustration, the rightmost input. Similarly, tiles 44-47
+send their outputs via another set of parallel NNOCs to tiles
+32-35. However, these NNOCs all go to the second input
+locus from the right, on their respective tiles. Similar connec-
+tions go from the outputs of tiles 48-51 and 52-55 to their
+respective input loci on tiles 32-35. By selecting appropriate
+inputs on tiles 32-35 and tile 15, any data bit from tiles 40-55
+can be received by tile 15.
+
+Some embodiments use NNOCs to create 16-bit barrel
+shifters, such as the one illustrated in FIG. 38. In this figure,
+a 16-bit word starts in tiles 40-55, is shifted zero, four, eight,
+or twelve bits to the left by selecting the appropriate set of
+corresponding inputs on tiles 20-35 and is then shifted a
+further zero, one, two, or three bits to the left by selecting the
+appropriate set of corresponding inputs in tiles 0-15. In some
+embodiments, the selection of appropriate sets of correspond-
+ing inputs is done using parallel NNOCs or parallel non-
+NNOC connections. In some other embodiments, multiple
+selection inputs (not shown) of the MUXs (not shown) on the
+tiles come from common sources of user signals. In some of
+these embodiments, all the tiles in a particular row of the
+barrel shifter receive the same values (sometimes from the
+same sources ganged together) for the two one-bit user sig-
+nals that select the corresponding inputs.
+
+Examples of the connections selected to implement vari-
+ous word-shifts are illustrated in FIGS. 39-41. In these fig-
+ures, the thick solid lines with arrows connecting tiles are
+topological representations of direct connections going to
+active inputs, the dotted lines with arrows connecting tiles are
+topological representations of direct connections to inactive
+inputs. In FIG. 39 the leftmost input of each tile 20-35 is
+selected. The leftmost input of each destination tile 20-35 is
+connected to the output of a tile 40-55 four rows above and in
+the same column as the destination tile. Selecting the leftmost
+input of each tile 20-35 thus shifts the 16-bit word by zero
+bits, leaving the same 16-bit word on tiles 20-35 as were
+originally on tiles 40-55. Subsequently, the second input from
+the left is selected for tiles 0-15. The second input from the
+
+w
+ca
+
+40
+
+50
+
+fon
+3
+
+20
+
+left of each destination tile 0-15 is connected to the output of
+a tile 20-35 three rows above and one column to the right of
+the destination tile. Selecting the second from the left input of
+each tile 0-15 thus shifts the 16-bit word by one bit to the left.
+Thus the net result of passing through the selected connectors
+is to shift the 16-bit word one bit to the left from where it had
+been on tiles 40-55. Representing each bit as a letter, with
+gaps for clarity; the results of the shifts would be:
+
+Tiles 40-55: ABCD EFGH IIKL MNPQ
+Tiles 20-35: ABCD EFGH IJKL MNPQ
+Tiles 0-15: BCDE FGHI JKLM NPQO
+
+The zero in the bit streams indicated above indicates a
+position that has no original bit to shift into it. The zeros in the
+bit streams indicated below are there for the same reason. As
+stated above, other fill in methods besides putting in zeros are
+also within the scope of the present invention.
+
+In FIG. 40 the second from the left input of each tile 20-35
+is selected. Selecting the second from the left input of each tile
+20-35 shifts the 16-bit word by four bits to the left. Subse-
+quently, the third input from the left is selected for tiles 0-15.
+Selecting the third from the left input of each tile 0-15 shifts
+the 16-bit word by two bits to the left. Thus the net result of
+passing through the selected connectors is to shift the 16-bit
+word six bits to the left from where it had been on tiles 40-55.
+Representing each bit as a letter, with gaps for clarity, the
+results of the shifts would be:
+
+Tiles 40-55: ABCD EFGH IJKL MNPQ
+Tiles 20-35: EFGH IJKL MNPQ 0000
+Tiles 0-15: GHIT KLMN PQ00 0000
+
+In FIG. 41 selecting the third from the left input of each tile
+20-35 shifts the 16-bit word by eight bits to the left. Selecting
+the rightmost input of each tile 0-15 shifts the 16-bit word by
+three bits to the left. Thus the net result of passing through the
+selected connectors is to shift the 16-bit word eleven bits to
+the left from where it had been on tiles 40-55. Representing
+each bit as a letter, with gaps for clarity, the results of the shifts
+would be:
+
+Tiles 40-55: ABCD EFGH IIKL MNPQ
+Tiles 20-35: TIKL MNPQ 0000 0000
+Tiles 0-15; LMNP Q000 0000 0000
+
+In FIG. 42 selecting the rightmost input of each tile 20-35
+shifts the 16-bit word by twelve bits to the left. Selecting the
+leftmost input of each tile 0-15 shifts the 16-bit word by zero
+bits to the left. Thus the net result of passing through the
+selected connectors is to shift the 16-bit word twelve bits to
+the left from where it had been on tiles 40-55. Representing
+each bit as a letter, with gaps for clarity, the results of the shifts
+would be:
+
+Tiles 40-55: ABCD EFGH IIKL MNPQ
+Tiles 20-35: MNPQ 0000 0000 0000
+Tiles 0-15; MNPQ 0000 0000 0000

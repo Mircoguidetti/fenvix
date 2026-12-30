@@ -1,0 +1,148 @@
+US 2013/0179142 Al
+
+the run-with-actual input/output mode while the remaining
+local simulators are executed in the run-with-expected input/
+output mode.
+
+[0282] When every local simulation is consistently
+executed in the run-with-expected input/output mode, there is
+no communication overhead and synchronization overhead.
+When each local simulation is independently executed in the
+run-with-expected input/output, communication overhead
+and synchronization overhead may not be completely
+removed from an entire distributed parallel simulation but can
+be significantly reduced.
+
+[0283] FIG. 11 isa timing chart of signal-level cycle-accu-
+rate data and transaction-level data at a transaction level. FIG.
+11 shows aclock signal CLK, aread command READ, awrite
+command WRITE, an address ADDR, and data DATA.
+[0284] FIGS. 12A through 12C are schematic diagrams of
+design objects in the ESL model 37 shown in FIG. 5, design
+objects in the RTL model 40 shown in FIG. 5, and mixed
+design objects at a medium abstraction level. The ESL model
+37 can include a plurality of design objects DO1_es] through
+DO6_es]. The RTL model 47 can include a plurality of design
+objects DO1_rtl through DO6_rtl. A mixed model DO_t_
+mixed(1) can include a plurality of design objects DOL_rtl
+and DO2_es] through DO6_rtl. A progressive refinement pro-
+cess, for example, described herein, can be applied for refin-
+ing the design object DO1_es! the design object DOL_rtl.
+[0285] FIGS.13A through 13F are conceptual diagrams for
+illustrating a method of generating mixed design objects at
+the medium abstraction level by replacing each of the design
+objects in the ESL model 37 shown in FIG. 12A with a
+corresponding one of the design objects in the RTL model 40
+shown in FIG. 12B. Referring to FIGS. 13A through 13F,
+when a model, e.g., DO_t_mixed(2), at the mixed ESL/RTL
+abstraction level is generated from the ESL model 37 using a
+progressive refinement process, although simulation speed
+for the model at the mixed ESL/RTL abstraction level is much
+lower than simulation speed for the ESL model at the high
+abstraction level, the simulation speed for the model at the
+mixed ESL/RTL abstraction level can be increased using
+DPE according to some embodiments of the inventive con-
+cept.
+
+[0286] For instance, when two local simulations are con-
+structed for the mixed model DO_t_mixed(2) in a distributed
+parallel simulation using DPE, a transactor is executed for
+conversion from a transaction level to the RTL for the design
+object DO2_rtl in one local simulation, and the remaining
+transaction-level design objects are executed in the other
+local simulation. A simulation speed for the model DO_t_
+mixed(2) at the mixed ESL/RTL abstraction level can be
+effectively increased as compared to the model DO_t_mixed
+(2) when executed in a single simulation.
+
+[0287] The simulation speed for a mixed abstraction level
+model can be increased using three or more local simulations
+in a distributed parallel simulation using DPE.
+
+[0288] FIGS. 14A and 14B are conceptual diagrams that
+illustrate an embodiment in which six mixed simulations of
+six respective mixed design objects shown in FIGS. 13A
+through 13F are independently executed in parallel and a
+time-sliced parallel simulation of the RTL model is executed
+as a back-end simulation using state information collected at
+least one simulation time or period during the parallel simu-
+lation.
+
+[0289] FIG. 15 is a conceptual diagram of the design pro-
+cess and the verification process which proceed through a
+
+Jul. 11, 2013
+
+progressive refinement process from the initial level o
+abstraction to the final level of abstraction according to some
+embodiments of the inventive concept.
+
+[0290] FIG. 16 is a conceptual diagram of a method o
+generating a GL model from a transaction level model via an
+RTL model using a progressive refinement process according
+to some embodiments of the inventive concept.
+
+[0291] FIG. 17 is a conceptual diagram of a method o
+executing a distributed-processing-based parallel simulation
+or time-sliced parallel simulation of a model at a low abstrac-
+tion level using an s-DCP or a t-DCP in a progressive refine-
+ment process in which verification using a transaction-leve
+cycle-accurate model, verification using an RTL model and
+verification using a GL model are performed sequentially. In
+FIG. 17, DCP denotes s-DCP and/or t-DCP.
+
+[0292] FIGS. 18A and 18B are conceptual diagrams for
+explaining a combined method of DPE and singular execu-
+tion. Referring to FIG. 18A, an s-DCP is obtained in a simu-
+lation temporally prior to the combined simulation of DPE
+and singular execution. Referring to FIG. 18B, a simulation
+of a model at a specific abstraction level is executed in the
+combination of DPE and singular execution using the s-DCP
+obtained in the previous simulation.
+
+[0293] FIG. 19 is a conceptual diagram of an example of
+reducing the synchronization and communication overhead
+between a simulator and a hardware-based verification plat-
+form by carrying out a simulation with simulation accelera-
+tion using DPE according to some embodiments of the inven-
+tive concept.
+
+[0294] When simulation acceleration is used, a synthesiz-
+able design object, e.g., DUV, ina model is implemented in at
+least one FPGA or Boolean processor on the hardware-based
+verification platform, a non-synthesizable design object, e.g.,
+TB, is implemented in a simulator, The simulator and the
+hardware-based verification platform can be connected to
+each other to operate in parallel, for example, via a Peripheral
+Component Interconnect (PCI) connection or other physical
+connector. Accordingly, the simulation with the simulation
+acceleration is the same as a distributed parallel simulation
+with two local simulations.
+
+[0295] Accordingly, DPE according to some embodiments
+of the inventive concept can be applied to conventional simu-
+lation acceleration with no modification, so that communica-
+tion overhead and synchronization overhead existing
+between a hardware-based verification platform and a simu-
+lator in the conventional simulation acceleration can be mini-
+mized.
+
+[0296] Ina simulation acceleration, an expected input and
+an expected output used in specific simulation execution
+SA_run(j) are obtained from dynamic information collected
+from a previous simulation execution SA_run(i) run tempo-
+rally prior to the specific simulation execution SA_run(j), as
+described above. A partial change may occur in at least one
+design object ina model due to specification change or debug-
+ging between SA_run(i) and SA_run(j).
+
+[0297] The previous simulation execution SA_run(i) may
+be run using the hardware-based verification platform on
+which the specific simulation execution SA_run(j) is run
+together with a simulator. The previous simulation execution
+SA_run(i) may be run using only one or more simulators apart
+from the hardware-based verification platform on which the
+specific simulation execution SA_run(j) is run. In this case,
+the entire model is simulated using one or more simulators
+only. Although the abstraction level of a model simulated
+

@@ -1,0 +1,33 @@
+U.S. Patent Dec. 3, 2013 Sheet 40 of 69 US 8,598,907 B2
+
+es * 2500
+Storage Element } Storage Element ]
+BL _2520a__—=#BY BL__-2520b___—=#BYL,
+Pd Pp
+D I*Stage  D D s D
+
+Q
+D2" Stage D
+
+Q
+
+Q_ 2530a 25301
+CT
+
+D2" Stage D
+
+Q Q
+
+2540
+
+2540a
+
+Configurable Circuits
+
+2550
+
+2560
+
+OUT2 | OUT] | OUTO
+
+Figure 25A

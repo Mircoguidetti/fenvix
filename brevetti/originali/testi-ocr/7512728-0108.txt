@@ -1,0 +1,160 @@
+US 7,512,728 B2
+
+9
+
+the software and hardware models cycle by cycle; (2) auto-
+matic component type analysis during the compilation pro-
+cess for software and hardware model generation and parti-
+tioning; (3) ability to switch (cycle by cycle) among software
+simulation mode, simulation through hardware acceleration
+mode, in-circuit emulation mode, and post-simulation analy-
+sis mode; (4) full hardware model visibility through software
+combinational component regeneration; (5) double-buffered
+clock modeling with software clocks and gated clock/data
+logic to avoid race conditions; and (6) ability to re-simulate or
+hardware accelerate the user’s circuit design from any
+selected point in a past simulation session. The end result is a
+flexible and fast simulator/emulator system and method with
+full HDL functionality and emulator execution performance.
+
+A. Simulation/Hardware Acceleration Modes
+
+The SEmulator system, through automatic component type
+analysis, can model the user’s custom circuit design in soft-
+ware and hardware. The entire user circuit design is modeled
+in software, whereas evaluation components (i.e., register
+component, combinational component) are modeled in hard-
+ware. Hardware modeling is facilitated by the component
+type analysis.
+
+A software kernel, residing in the main memory of the
+general purpose processor system, serves as the SEmulator
+system’s main program that controls the overall operation and
+execution of its various modes and features. So long as any
+test-bench processes are active, the kernel evaluates active
+test-bench components, evaluates clock components, detects
+clock edges to update registers and memories as well as
+propagating combinational logic data, and advances the
+simulation time. This software kernel provides for the tightly
+coupled nature of the simulator engine with the hardware
+acceleration engine. For the software/hardware boundary, the
+SEmulator system provides a number of I/O address spaces—
+REG (register), CLK (software clock), S2H (software to
+hardware), and H2S (hardware to software).
+
+The SEmulator has the capability to selectively switch
+among the four modes of operation. The user of the system
+can start simulation, stop simulation, assert input values,
+inspect values, single step cycle by cycle, and switch back and
+forth among the four different modes. For example, the sys-
+tem can simulate the circuit in software for a time period,
+accelerate the simulation through the hardware model, and
+return back to software simulation mode.
+
+Generally, the SEmulation system provides the user with
+the capability to “see” every modeled component, regardless
+of whether it’s modeled in software or hardware. For a variety
+of reasons, combinational components are not as “visible” as
+registers, and thus, obtaining combinational component data
+is difficult. One reason is that FPGAs, which are used in the
+reconfigurable board to model the hardware portion of the
+user’s circuit design, typically model combinational compo-
+nents as look-up tables (LUT), instead of actual combina-
+tional components. Accordingly, the SEmulation system
+reads register values and then regenerates combinational
+components. Because some overhead is needed to regenerate
+the combinational components, this regeneration process is
+not performed all the time; rather, it is done only upon the
+user’s request.
+
+Because the software kernel resides in the software side, a
+clock edge detection mechanism is provided to trigger the
+generation ofa so-called software clock that drives the enable
+input to the various registers in the hardware model. The
+timing is strictly controlled through a double-buffered circuit
+implementation so that the software clock enable signal
+enters the register model before the data to these models.
+Once the data input to these register models have stabilized,
+
+15
+
+10
+
+the software clock gates the data synchronously to ensure that
+all data values are gated together without any risk of hold-
+time violations.
+
+Software simulation is also fast because the system logs all
+input values and only selected register values/states, thus
+overhead is minimized by decreasing the number of I/O
+operations. The user can selectively select the logging fre-
+quency.
+
+B. Emulation with Target System Mode
+
+The SEmulation system is capable of emulating the user’s
+circuit within its target system environment. The target sys-
+tem outputs data to the hardware model for evaluation and the
+hardware model also outputs data to the target system. Addi-
+tionally, the software kernel controls the operation of this
+mode so that the user still has the option to start, stop, assert
+values, inspect values, single step, and switch from one mode
+to another.
+
+C. Post-Simulation Analysis Mode
+
+Logs provide the user with a historical record of the simu-
+lation session. Unlike known simulation systems, the SEmu-
+lation system does not log every single value, internal state, or
+value change during the simulation process. The SEmulation
+system logs only selected values and states based ona logging
+frequency (i.e., log 1 record every N cycles). During the
+post-simulation stage, if the user wants to examine various
+data around point X in the just-completed simulation session,
+the user goes to one of the logged points, say logged point Y,
+that is closest and temporally located prior to point X. The
+user then simulates from that selected logged point Y to his
+desired point X to obtain simulation results.
+
+Also, a VCD on-demand system will be described. This
+VCD on-demand system allows the user to view any simula-
+tion target range (1.e., simulation times) on demand without
+simulation rerun.
+
+D. Hardware Implementation Schemes
+
+The SEmulation system implements an array of FPGA
+chips on a reconfigurable board. Based on the hardware
+model, the SEmulation system partitions, maps, places, and
+routes each selected portion of the user’s circuit design onto
+the FPGA chips. Thus, for example, a 4x4 array of 16 chips
+may be modeling a large circuit spread out across these 16
+chips. The interconnect scheme allows each chip to access
+another chip within 2 “jumps” or links.
+
+Each FPGA chip implements an address pointer for each of
+the I/O address spaces (i.e., REG, CLK, S2H, H2S). The
+combination of all address pointers associated with a particu-
+lar address space are chained together. So, during data trans-
+fer, word data in each chip is sequentially selected from/to the
+main FPGA bus and PCI bus, one word at a time for the
+selected address space in each chip, and one chip at a time,
+until the desired word data have been accessed for that
+selected address space. This sequential selection of word data
+is accomplished by a propagating word selection signal. This
+word selection signal travels through the address pointer in a
+chip and then propagates to the address pointer in the next
+chip and continues on till the last chip or the system initializes
+the address pointer.
+
+The FPGA bus system in the reconfigurable board operates
+at twice the PCI bus bandwidth but at half the PCI bus speed.
+The FPGA chips are thus separated into banks to utilize the
+larger bandwidth bus. The throughput of this FPGA bus sys-
+tem can track the throughput of the PCI bus system so per-
+formance is not lost by reducing the bus speed. Expansion is
+possible through piggyback boards that extend the bank
+length.
+
+In another embodiment of the present invention, denser
+FPGA chips are used. One such denser chip is the Altera

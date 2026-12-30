@@ -1,0 +1,12 @@
+U.S. Patent Mar. 31, 2009 Sheet 92 of 102 US 7,512,728 B2
+
+INTERCONNECT FOR
+THREE-ROW PER BOARD
+
+VO Signals Odd Board
+Connector-Group Connector-Group Connector-Group
+Pin-position Pin-position Pin-position
+
+ron [a ff
+
+FIG. 89

@@ -1,0 +1,159 @@
+US 8,928,352 B2
+
+49
+
+routing fabric of a configurable IC. In FIG. 34B, acomponent
+3450 is outputting a signal for processing by component 3460
+at clock cycle 3. Therefore, the signal from 3490 must be
+stored until clock cycle 3. Hence, the signal is stored within
+the storage element 3490 located within the routing fabric. By
+storing the signal from 3450 within the routing fabric during
+clock cycles 1 and 2, components 3450 and 3460 remain free
+to perform other operations during this time period. At clock
+cycle 2, component 3480 is outputting a signal for processing
+by component 3470 at clock cycle 4. At clock cycle 2, storage
+element 3490 is storing the value received at clock cycle 1,
+and receiving a value from component 3480 for storage as
+well.
+
+At clock cycle 3, 3460 is ready to receive the first stored
+signal (from cycle 1) and therefore the storage element 3490
+passes the value. At clock cycle 3, storage element 3490
+continues to store the value received in clock cycle 2. Further,
+at clock cycle 3 , storage element 3490 receives a value from
+component 3470 for future processing. At clock cycle 4,
+component 3430 is ready to receive the second stored signal
+(from clock cycle 2) and therefore the storage element 3490
+passes the value. Further, at clock cycle 4, storage element
+3490 continues to store the value received during clock cycle
+3, while also receiving a new value from component 3460. It
+should be apparent to one of ordinary skill in the art that the
+clock cycles of some embodiments described above could be
+either (1) sub-cycles within or between different user design
+clock cycles of a reconfigurable IC, (2) user-design clock
+cycles, or (3) any other clock cycle.
+
+FIG. 35 illustrates several examples of different types of
+controllable storage elements 3530-3560 that can be located
+throughout the routing fabric 3510 of a configurable IC. Each
+storage element 3530-3560 stores a series of output signals
+from a source component or components that are to be routed
+through the routing fabric to some destination component or
+components.
+
+As illustrated in FIG. 35, outputs are generated from the
+circuit elements 3520. The circuit elements 3520 are config-
+urable logic circuits (e.g., 3-input LUTs and their associated
+IMUXs as shown in expansion 3505), while they are other
+types of circuits in other embodiments. In some embodi-
+ments, the outputs from the circuit elements 3520 are routed
+through the routing fabric 3510 where the outputs can be
+stored within the storage elements 3530-3560 of the routing
+fabric. In other embodiments, the storage elements 3530-
+3560 are placed within the configurable logic circuits 3505.
+Storage element 3530 is a storage element including two
+clocked flip flops (also referred to as a “clocked delay ele-
+ment”). This storage element will be further described below
+by reference to FIG. 36, element 3640. Storage element 3540
+is a storage element including four clocked flip flops. This
+storage element will be further described below by reference
+to FIG. 36, element 3650. Storage elements 3550 and 3560
+include four clocked flip flops and an input select multiplexer
+that is controllable. Storage element 3550 will be further
+described below by reference to FIG. 36, element 3660 and
+storage element 3560 by reference to FIG. 36, element 3670.
+
+One of ordinary skill in the art will realize that the depicted
+storage elements within the routing fabric sections of FIG. 35
+only present some embodiments of the invention and do not
+include all possible variations. Some embodiments use all
+these types of storage elements, while other embodiments do
+notuse all these types of storage elements (e.g., use one or two
+of these types). In addition, the storage elements may be
+placed at other locations within the IC.
+
+N
+on
+
+30
+
+w
+2
+
+fon
+3
+
+50
+
+A. Non-Configurable Clocked Storage Elements within
+the Routing Fabric
+
+FIG. 36 illustrates several circuit representations of differ-
+ent embodiments of the storage element 3620. In some
+embodiments, the storage element 3620 is a shift register
+3640 including two clocked delay elements (e.g., flip-flops)
+3645, that is built in or placed at the routing fabric between a
+routing circuit 3610 and a first input of a destination 3630.
+The flip-flops, or clocked delay elements, are connected
+sequentially, such that the output of one clocked delay ele-
+ment drives the input of the next sequentially connected
+clocked delay element. In some embodiments, the flip-flops
+are clocked by the sub-cycle clock, such that the value at the
+input 3647 of the storage element 3640 is available at its
+output 3649 two sub-cycles later. Accordingly, when other
+circuits in later reconfiguration cycles (specitically, two sub-
+cycles later) need to receive the value of a circuit 3610 in
+earlier reconfiguration cycles (i.e., two sub-cycles earlier),
+the circuit 3640 can be used.
+
+In some embodiments, the storage element 3620 is a shift
+register 3650 including four flip-flops 3645 that is built in or
+placed at the routing fabric between the routing circuit 3610
+and a first input of a destination 3630. The flip-flops are
+clocked by the sub-cycle clock, such that the value at the input
+3657 of the storage element 3650 is available at its output
+3659 four sub-cycles later. Accordingly, when other circuits
+in later reconfiguration cycles (specifically, four sub-cycles
+later) need to receive the value of a circuit 3610 in earlier
+reconfiguration cycles (in this example, four sub-cycles ear-
+lier), the circuit 3650 can be used.
+
+One of ordinary skill in the art will recognize that the
+embodiments shown in FIG. 36 are not exhaustive. For
+instance, storage elements 3640 and 3650 could be imple-
+mented with different number of flip-flops (e.g. 3, 5, or 8
+flip-flops) in addition to the two embodiments shown, which
+utilize 2 and 4 flip-flops, respectively. Alternatively, the stor-
+age elements 3640 could be placed at the input or output ofa
+LUT or between any other circuits of the IC.
+
+B. Configurable Clocked Storage Elements within the
+Routing Fabric
+
+In some embodiments, the configurable (or controllable)
+storage element 3620 is a shift register 3660 including four
+flip-flops 3645 and a 2:1 multiplexer 3665 that is built in or
+placed at the routing fabric between the routing circuit 3610
+and a first input of a destination 3630. The flip-flops are
+clocked by the sub-cycle clock (or another clock signal), such
+that the value at the input 3662 of the storage element 3660 is
+available at a first multiplexer input 3664 two sub-cycles later,
+and is available at a second multiplexer input 3667 four sub-
+cycles later. The multiplexer 3665 is controlled by configu-
+ration data such that the value at its output 3669 may be
+selected from either the value at its first input 3664 or its
+second input 3667. In other embodiments, the multiplexer
+3665 may have more than two inputs. Accordingly, when
+other circuits in later configuration cycles (in this example,
+two or four sub-cycles later) need to receive the value of a
+circuit 3610 in earlier configuration cycles (specifically, two
+or four sub-cycles earlier), the circuit 3660 can be used.
+
+One of ordinary skill in the art will recognize that the
+circuit 3660 may be implemented with more sets of flip-flops
+than the two shown. In other words, the circuit may be imple-
+mented, for instance, with a three-input multiplexer and three
+sets of flip-flops, where each set of flip-flops has its output
+connected to each input of the multiplexer. In this example,
+the circuit would be capable of producing three different
+delays from input to output.

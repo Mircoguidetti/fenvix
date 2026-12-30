@@ -1,0 +1,31 @@
+Typical Co-Verification by Using Emulator
+
+2040
+
+TARGET SYSTEM
+
+motherboard and peripherals 2041
+
+Monitor,
+Speaker
+
+Applications  \ | ee |
+
+ethernet PCI
+add-on card
+
+PCI BUS
+
+SCSI PCI add-
+
+The rest of the target system is running at full speed.
+
+FIG. 66
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 69 of 102
+
+US 7,512,728 B2

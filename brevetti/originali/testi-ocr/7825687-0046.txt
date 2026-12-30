@@ -1,0 +1,179 @@
+US 7,825,687 B2
+
+9
+
+sub-cycle signals have rates that share a common non-even
+multiple with the rate of the primary clock.
+
+For some embodiments of the invention, the switching
+circuits 920 and 1025 and the phase signal » of FIGS. 9-11
+presents one way of providing configuration data to config-
+urable logic or interconnect circuits on a sub-cycle basis.
+Other embodiments, however, use alternative switching cir-
+cuitry and clock distribution schemes for providing configu-
+ration data to configurable logic or interconnect circuits at
+certain desired rates. Several such embodiments are
+described further below.
+
+C. Circuit Arrays and Arrangements
+
+A circuit array is an array with several circuit elements that
+are arranged in several rows and columns. One example of a
+circuit array is a configurable node array, which is an array
+where some or all the circuit elements are configurable cir-
+cuits (e.g., configurable logic and/or interconnect circuits).
+FIG. 12 illustrates an example of a configurable node array
+1200 that includes 208 configurable nodes 1205 that are
+arranged in 13 rows and 16 columns. Each configurable node
+in a configurable node array is a configurable circuit that
+includes one or more configurable sub-circuits.
+
+In some embodiments, some or all configurable nodes in
+the array have the same or similar circuit structure. For
+instance, in some embodiments, some or all the nodes have
+the exact same circuit elements (e.g., have the same set of
+logic gates and circuit blocks and/or same interconnect cir-
+cuits), where one or more of these identical elements are
+configurable elements. One such example would be a set of
+nodes positioned in an array, where each node is formed by a
+particular set of logic and interconnects circuits. Having
+nodes with the same circuit elements simplities the process
+for designing and fabricating the IC, as it allows the same
+circuit designs and mask patterns to be repetitively used to
+design and fabricate the IC.
+
+In some embodiments, the similar configurable nodes not
+only have the same circuit elements but also have the same
+exact internal wiring between their circuit elements. For
+instance, in some embodiments, a particular set of logic and
+interconnects circuits that are wired in a particular manner
+forms each node in a set of nodes in the array. Having such
+nodes further simplifies the design and fabrication processes
+as it further simplifies the design and mask making processes.
+
+In some embodiments, each configurable node in a config-
+urable node array is a simple or complex configurable logic
+circuit. In some embodiments, each configurable node in a
+configurable node array is a configurable interconnect circuit.
+In such an array, a configurable node (.e., a configurable
+interconnect circuit) can connect to one or more logic circuits.
+In turn, such logic circuits in some embodiments might be
+arranged in terms of another configurable logic-circuit array
+that is interspersed among the configurable interconnect-cir-
+cuit array.
+
+Also, some embodiments use a circuit array that includes
+numerous configurable and non-configurable circuits that are
+placed in multiple rows and columns. In addition, within the
+above described circuit arrays and/or configurable node
+arrays, some embodiments disperse other circuits (e.g.,
+memory blocks, processors, macro blocks, IP blocks, SER-
+DES controllers, clock management units, etc.).
+
+Some embodiments might organize the configurable cir-
+cuits in an arrangement that does not have all the circuits
+organized in an array with several aligned rows and columns.
+Accordingly, instead of referring to configurable circuit
+arrays, the discussion below refers to configurable circuit
+arrangements. Some arrangements may have configurable
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+10
+
+circuits arranged in one or more arrays, while other arrange-
+ments may not have the configurable circuits arranged in an
+array.
+
+Several figures below illustrate several direct connections
+between circuits in a configurable circuit arrangement. A
+direct connection between two circuits in a configurable cir-
+cuit arrangement is an electrical connection between the two
+circuits that is achieved by (1) a set of wire segments that
+traverse through a set of the wiring layers of the IC, and (2) a
+set of vias when two or more wiring layers are involved.
+
+In some embodiments, a direct connection between two
+circuits in a configurable circuit arrangement might also
+include a set of buffer circuits. In other words, two circuits in
+a configurable circuit arrangement are connected in some
+embodiments by a set of wire segments that possibly traverse
+througha set of buffer circuits and a set of vias. Buffer circuits
+are not interconnect circuits or configurable logic circuits. In
+some embodiments, buffer circuits are part of some or all
+connections. Buffer circuits might be used to achieve one or
+more objectives (e.g., maintain the signal strength, reduce
+noise, alter signal delay, etc.) along the wire segments that
+establish the direct connections. Inverting buffer circuits may
+also allow an IC design to reconfigure logic circuits less
+frequently and/or use fewer types of logic circuits. In some
+embodiments, buffer circuits are formed by one or more
+inverters (e.g., two or more inverters that are connected in
+series).
+
+FIGS. 13 and 14 illustrate examples of two connections,
+each between two circuits in a configurable circuit arrange-
+ment. Each of these connections has one or more intervening
+buffer circuits. Specifically, FIG. 13 illustrates an example of
+a connection 1315 between two nodes 1305 and 1310. As
+shown in this figure, this connection has an intervening buffer
+circuit 1320. In some embodiments, the buffer circuit 1320 is
+an inverter. Accordingly, in these embodiments, the connec-
+tion 1315 inverts a signal supplied by one of the nodes 1305
+to the other node 1310.
+
+FIG. 14 illustrates an example of a connection 1415
+between two circuits 1405 and 1410 in a configurable circui
+arrangement. As shown in this figure, this connection 1415
+has two intervening buffer circuits 1420 and 1425. In some
+embodiments, the buffer circuits 1420 and 1425 are inverters.
+Hence, in these embodiments, the connection 1415 does no
+invert a signal supplied by one of the circuits 1405 to the other
+circuit 1410.
+
+Alternatively, the intermediate buffer circuits between the
+logic and/or interconnect circuits can be viewed as a part o
+the devices illustrated in these figures. For instance, the
+inverters that can be placed between the circuits 1405 and
+1410 can be viewed as being part of these circuits. Some
+embodiments use such inverters in order to allow an IC design
+to reconfigure logic circuits less frequently and/or use fewer
+types of logic circuits
+
+Several figures below “topologically” illustrate several
+direct connections between circuits in a configurable circuit
+arrangement. A topological illustration is an illustration that
+is only meant to show a direct connection between two cir-
+cuits without specifying a particular geometric layout for the
+wire segments that establish the direct connection or a par-
+ticular position of the two circuits.
+
+II. Storage at the Interconnects
+
+Some embodiments of the invention are configurable IC’s
+that have (1) logic circuits, (2) interconnect circuits, and (3)
+storage elements for storing data computed by the logic cir-
+cuits and routed between the logic circuits by the interconnect
+circuits. Some or all of the storage elements are located at the

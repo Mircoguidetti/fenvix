@@ -1,0 +1,166 @@
+US 8,516,454 B2
+
+15
+
+warps in that they do not contain threads for execution. The
+SYNC warps imitate the latency of a SYNC operation that
+will be inserted into the sequence.) At the end of the process,
+each PE in the input sub-graph is placed in one of the warp
+slots (each warp slot may contain multiple PEs of the same
+type). The compiler then forms PEGs 176 from the warps, in
+some cases joining two or more adjacent warps in a given
+sequence to form a PEG. The grid of PEGs is output as the
+desired SID.
+
+Typically, the number of execution sequences 164 in grid
+160 is set so as not to exceed the maximum number of thread
+blocks that the GPU can run simultaneously, so that execution
+of the resulting SID will not be affected by internal GPU
+scheduling. The number of warp slots per sequence is typi-
+cally initialized as the length of the longest path in the input
+sub-graph.
+
+Because of the dependencies between PEs, each PE can
+only be placed in a certain partial subset of the columns of
+grid 160. This subset is referred to as the allocation interval of
+the PE. For example, a PE that depends on another PE cannot
+be placed in the first column of the warp grid (i.e., at the
+beginning of any execution sequence), since the driving must
+be executed first. Similarly, a PE that drives another PE can-
+not be placed in the last column of the grid.
+
+Generally, each PE in the sub-graph has a certain allocation
+interval, which defines the columns of grid 160 in which the
+PE can be potentially placed. The allocation interval of a PE
+x depends on two parameters, which are referred to as the
+backward phase (denoted BP(x)) and the forward phase (de-
+noted PF(x)) of PE x. The backward phase of a given PE is
+defined as the number of PEs along the longest path in the
+sub-graph that leads to this PE. The forward phase of a given
+PE is defined as the number of PEs along the longest path in
+the sub-graph that begins at this PE.
+
+Using this terminology, the length of the longest path in the
+sub-graph (and therefore the number of columns in warp grid
+160) is given by L=max(BP(x)+FP(x))+1, wherein the maxi-
+mum is taken over all the PEs x in the sub-graph. The alloca-
+tion interval of a PE x is given by [BP(x), L-FP(x)]. These
+allocation intervals reflect the situation at the beginning of the
+allocation process. The allocation intervals typically change
+as the allocation process progresses.
+
+FIG. 7 is a diagram that schematically illustrates allocation
+intervals for placing PEs in a grid of warps, in accordance
+with an embodiment of the present invention. FIG. 7 refers to
+an example sub-graph 180, which comprises eight PEs 76
+denoted A... .H. The PEs are to be placed in a warp grid
+having two sequences 164. Since the longest path through this
+graph is three PEs long, each sequence 164 in this example
+comprises three warp slots 168.
+
+The forward and backward phases of the eight PEs are
+given in the following table:
+
+PE
+A B Cc D E F G H
+FP 2 2 1 1 1 0 0 0
+BP 0 0 0 1 1 1 2 2
+
+At the beginning of the allocation process, i.e., when the
+warp grid is still empty, the eight PEs have allocation intervals
+184 as shown in the figure. In this example, PEs A and B can
+only be placed in the first column of the grid, since each of
+them drives a path of two PEs. PE C can be placed anywhere
+but the last column, since it drives a one-PE path. PEs D and
+
+=
+ca
+
+30
+
+bh
+vn
+
+50
+
+35
+
+60
+
+16
+
+Ecan only be placed in the second column, since each of them
+is driven by a certain PE and drives a certain PE. PE F can be
+placed anywhere but the first column, it is driven by a one-PE
+path. Finally, PEs G and H can only be placed in the last
+column, since each of them is driven by a two-PE path.
+
+The example of FIG. 7 demonstrates that some PEs are
+more heavily-constrained than others in terms of the possi-
+bilities of placing them in grid 160. A PE having a short
+allocation interval is heavily constrained, whereas a PE hav-
+ing a longer allocation interval has more degrees of freedom
+in allocation.
+
+FIG. 8 is a flow chart that schematically illustrates a
+method for generating a SID, in accordance with an embodi-
+ment of the present invention. The method begins with the
+compiler running on CPU 28 accepting a dependency sub-
+graph for conversion into a SID, at an input step 190. In some
+embodiments, the compiler also accepts the complete depen-
+dency graph from which the sub-graph was derived, which
+typically comprises additional PEs and dependencies. When
+generating a single SID irrespective of other SIDs, accepting
+the complete graph is usually unnecessary. The compiler may
+use the complete graph, however, when considering other
+SIDs of other sub-graphs of the same graph. This feature is
+addressed further below. In addition, the compiler may accept
+as input the number of execution sequences N, the latency D
+ofa SYNC in warp slot units, the warp size (1.e., the number
+of PEs per warp) and the PE types.
+
+The compiler initializes an allocation interval for each PE
+in the sub-graph, at an interval initialization step 194. As
+explained above, the initial allocation interval of a PE x is
+given by [BP(x), L-FP(x)].
+
+The compiler defines PE input and output groups, at a
+group definition step 198. An input group comprises a group
+of PEs having a common input (i.e., PEs that are driven by the
+same driving PE). The common driving PE is referred to as
+the pivot of the group. An output group comprises a group of
+PEs having a common output (i.e., PEs that drive the same
+driven PE). The common driven PE is referred to as the pivot
+of the group.
+
+For example, the compiler may create an output group for
+every PE x in the entire dependency graph, such that PE x is
+the pivot of that group. The PEs in this output group comprise
+the PEs in the sub-graph, which drive PE x. Similarly, the
+compiler may create an input group for every PE x in the
+entire dependency graph, such that PE x is the pivot of that
+group. The PEs in this input group comprise the PEs in the
+sub-graph, which are driven by PE x. Note that in this
+example the compiler creates input and output groups for
+each PE in the entire graph. The PEs in the groups, however,
+are selected only from the sub-graph and not from the entire
+graph.
+
+The reason for constructing the input and output groups is
+that it is generally desirable to place PEs having common
+inputs and/or outputs in the same execution sequence (al-
+though possibly in different warps). The reason for consider-
+ing the entire graph is that it is sometimes desirable to place in
+the same sequence PEs that serve as common inputs or out-
+puts of PEs in other SIDs. The compiler assigns each PE in the
+sub-graph a group score, which is defined as the number of
+input and output groups that contain the PE.
+
+The compiler initializes a grid of warps having N execution
+sequences, each sequence having L warp slots, at a grid
+initialization step 202.
+
+In some embodiments, the compiler pre-sorts the PEs of
+the sub-graph, at a sorting step 206. The compiler sorts the
+PEs in increasing order of the size of their allocation intervals.
+The PEs having the same allocation interval size are sorted in

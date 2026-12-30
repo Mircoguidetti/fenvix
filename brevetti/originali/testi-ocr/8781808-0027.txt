@@ -1,0 +1,31 @@
+Figure 20
+
+i) Obtaining s~OCP from a simulation executed earlier than a mixed simulation of
+istributed-processing-based-parallel-execution/singular-execution
+
+Simulation time
+
+ii) A mixed simulation of distributed~processing—based-paraliel-execution/singular~
+xecution using s-DCP obtained from the previous simulation
+
+Simulation time
+
+ti=0
+<— - - : —_~ >
+Distributed parallel simulation with no communication overhead
+
+and synchronization overhead
+
+mewemmeen Oi Mulation period executed by distributed-processing-
+based parallel simulation
+
+ween Simulation period executed by singular
+simulation
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 25 of 55
+
+US 8,781,808 B2

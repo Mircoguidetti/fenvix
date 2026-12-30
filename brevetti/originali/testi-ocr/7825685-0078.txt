@@ -1,0 +1,206 @@
+US 7,825,685 B2
+
+5
+
+in between these stages or in some cases (e.g., when master/
+slave storage elements are used) it can be inserted above the
+two stages. For instance, in some embodiments, the context
+switcher includes at least one set of storage circuits that (1)
+receives a configuration data set and (2) temporarily stores the
+received configuration data set. The context switcher’s stor-
+age circuit set receives the configuration data set from the
+configuration storage circuit and provides the received
+encoded configuration data set to the decoder in some
+embodiments. In other embodiments, the context switcher’s
+storage circuit set receives decoded configuration data from
+the decoder and supplies this decoded configuration data to
+another stage or to the configurable circuit.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for the purpose of explanation,
+several embodiments of the invention are set forth in the
+following figures.
+
+FIG. 1 illustrates a context switcher that is operating within
+the context of an integrated circuit (IC) of some embodi-
+ments.
+
+FIG. 2 illustrates several embodiments of the storage cells
+which store the configuration data of some embodiments.
+
+FIG. 3 demonstrates the components of a context switcher
+of some embodiments.
+
+FIG. 4 illustrates an example embodiment of the context
+switcher of some embodiments.
+
+FIG. 5 illustrates the timing diagram of the circuit depicted
+in FIG. 4 of some embodiments.
+
+FIG. 6A illustrates a ten transistor, dual port, no pre-charge
+storage cell of some embodiments.
+
+FIG. 6B illustrates the timing diagram of the circuit
+depicted in FIG. 6A of some embodiments.
+
+FIG. 7A illustrates a six transistor, single port, pre-charged
+storage cell of some embodiments.
+
+FIG. 7B illustrates the timing diagram of the circuit
+depicted in FIG. 7A of some embodiments.
+
+FIG. 8A illustrate a six transistor, single port, equalized
+storage cell of some embodiments.
+
+FIG. 8B illustrates the timing diagram of the circuit
+depicted in FIG. 8A of some embodiments.
+
+FIG. 9A illustrates a six transistor, single port, pre-charge,
+single-ended read storage cell of some embodiments.
+
+FIG. 9B illustrates the timing diagram of the circuit
+depicted in FIG. 9A of some embodiments.
+
+FIG. 10A illustrates a six transistor, single port, pre-charge
+write, no pre-charge read, single-ended read storage cell of
+some embodiments.
+
+FIG. 10B illustrates the timing diagram of the circuit
+depicted in FIG. 10A of some embodiments.
+
+FIG. 11 illustrates an SR latch used as a first stage of the
+context switcher of some embodiments.
+
+FIG. 12 illustrates a weak keeper pull-up latch and storage
+element as a first stage of the context switcher of some
+embodiments.
+
+FIG. 13 illustrates a ten transistor, dual port, no-pre-charge
+storage cell as a first stage of the context switcher of some
+embodiments.
+
+FIG. 14A illustrates a storage element as a first stage of the
+context switcher of some embodiments.
+
+FIG. 14B illustrates the timing diagram of the circuit
+depicted in FIG. 144A of some embodiments.
+
+FIG. 15A illustrates a Q node storage element as a first
+stage of the context switcher of some embodiments.
+
+20
+
+N
+
+5
+
+35
+
+35
+
+65
+
+6
+
+FIG. 15B illustrates a buffered Q node storage element as
+a first stage of the context switcher of some embodiments.
+
+FIG. 15C illustrates the timing diagram of the circut
+depicted in FIGS. 154A and 15B of some embodiments.
+FIG. 16A illustrates a second stage of the context switcher
+of some embodiments.
+
+FIG. 16B illustrates the timing diagram of the circui
+depicted in FIG. 16A of some embodiments.
+
+FIG. 17A illustrates a pulsed latch as a second stage of the
+context switcher of some embodiments.
+
+FIG. 17B illustrates the timing diagram of the circut
+depicted in FIG. 17A of some embodiments.
+
+FIG. 18A illustrates a pulsed latch without fight as a second
+stage of the context switcher of some embodiments.
+
+FIG. 18B illustrates the timing diagram of the circut
+depicted in FIG. 18A of some embodiments.
+
+FIG. 19A illustrates a complementary latch as a second
+stage of the context switcher of some embodiments.
+
+F 19B illustrates the timing diagram of the circui
+depicted in FIG. 19A of some embodiments.
+
+FIG. 20A illustrates an unclocked toggle latch as a second
+stage of the context switcher of some embodiments.
+
+F 20B illustrates the timing diagram of the circui
+depicted in FIG. 20A of some embodiments.
+
+FIG. 21A illustrates a half-swing clock latch as a second
+stage of the context switcher of some embodiments.
+
+FIG. 21B illustrates the timing diagram of the circui
+
+depicted in FIG. 21A of some embodiments.
+FIG. 22 illustrates a two-stage multiplexer as the first and
+second stages of the context switcher of some embodiments.
+FIG. 23A illustrates a single-stage multiplexer with
+Q-tapped storage cell as the context switcher of some
+embodiments.
+
+FIG. 23B illustrates a single-stage multiplexer with
+Q-tapped storage cell and buffered output as the context
+switcher of some embodiments.
+
+FIG. 24 illustrates a first and second stage of the context
+switcher of some embodiments.
+
+FIG. 25A illustrates a two-to-four decoder of some
+embodiments.
+
+FIG. 25B illustrates a two-to-three decoder of some
+embodiments.
+
+FIG. 25C illustrates a one-to-one decoder of some embodi-
+ments.
+
+FIG. 26 illustrates an example context switcher where the
+second stage follows the decoder of some embodiments.
+FIG. 27 illustrates an example context switcher where the
+decoder follows the second stage of some embodiments.
+
+FIG. 28 illustrates a combined decoder and latch that form
+the second stage of the context switcher of some embodi-
+ments.
+
+FIG. 294A illustrates an exemplary embodiment including a
+single-ended read, pre-charge storage cell and weak keeper as
+a first stage, toggle latch as second stage, and decoder as the
+context switcher of some embodiments.
+
+G. 29B illustrates a timing diagram for the circuit of FIG.
+29A of some embodiments.
+
+FIG. 30A illustrates an exemplary embodiment including
+an equalized storage cell as a first stage, a half-swing clock
+latch as a second stage, and a decoder as the context switcher
+of some embodiments.
+
+FIG. 30B illustrates a timing diagram for the circuit of FIG.
+30A of some embodiments.
+
+FIG. 31A illustrates a dual-column storage cell as a first
+stage, and a two-to-one multiplexer as a second stage of the
+context switcher of some embodiments.
+
+O69
+
+ag
+
+o
+
+esl
+

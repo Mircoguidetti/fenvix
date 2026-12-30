@@ -1,0 +1,159 @@
+US 8,806,404 B2
+
+37
+
+At SCO (ten user cycles later), the user design signal is
+switched off, but the select driver is still gated because the
+configuration of the SC gating bits blocks reconfiguration in
+SC 0-4. Therefore, the configurable circuit does not reconfig-
+ure immediately upon the removal of the user design signal.
+The reconfigurable circuit (because of the user design signal)
+still has the configuration set back in SC5 of the original user
+design cycle. The configuration in SC 0-4 should be the same
+as the configuration of SC7. The configuration after the user
+design signal ends is the configuration of SC5, not SC7
+(which it is supposed to be).
+
+If the entire row is “don’t care” in SC 0-4, then the mis-
+match between the intended configuration (the configuration
+of SC7) and the actual configuration (the configuration of
+SC5) does not affect the user design. However, if any recon-
+figurable circuit in the row is used in any of SC 0-4 and is
+defined in the layout as having the same configuration as in
+SC7 (e.g., the same configuration for that circuit as SC7 is
+actually needed, rather than “don’t care”), then that circuit
+may give erroneous results.
+
+The user design gating signals of some embodiments are
+sent out on a per tile basis. That is, each tile has a separate user
+design gating signal common to all rows in that tile. In such
+embodiments, an entire tile can be gated when the tile is
+unused in a particular user cycle. For example, if an entire tile
+is dedicated to a set of adding operations that are only used
+once every thirty seconds, the common user design gating
+signal for all rows on that tile blocks the entire tile from
+reconfiguring except when the tile is used (once every thirty
+seconds). Furthermore, in some embodiments, a user design
+gating signal can be used with gating circuits even when the
+IC does not gate individual sub-cycles (e.g., with no SC Gate
+1940 and NOR-gate 1990).
+
+FIG. 20 illustrates circuits of another embodiment for driv-
+ing select lines of a one-hot multiplexer that selectively main-
+tains the select line of a previous sub-cycle. The embodiment
+in this figure includes a set of decode and repair circuits 2010
+between the SC counter 1930 and the select driver 1910. In
+the IC of some such embodiments, these decode and repair
+circuits 2010 command the select driver 1910 to use a spare
+select line, rather than one of the standard select lines under
+certain conditions. For example, the IC of some such embodi-
+ments includes a select driver with 9 lines for an eight-loo-
+pered scheme. The select drivers of such embodiments use 8
+of the lines under normal circumstance (i.e., when all parts of
+the reconfiguration system for a given row of reconfigurable
+circuits are working). However, under circumstances in
+which there is some problem with one of the usual 8 lines, the
+decode and repair circuits 2010 would command the select
+driver to use the spare select line and to avoid using a damaged
+select line, damaged configuration selecting multiplexers
+along the select line to be avoided, or damaged configuration
+cells.
+
+VI. Placement and Routing for Gated Select Drivers
+
+A. Gating Entire Rows of Circuits
+
+The preceding section described a gated select driver that
+doesn’t switch select lines when the configuration of a con-
+figurable circuit is unchanged from one sub-cycle to the next.
+Each select driver in some embodiments drives multiple con-
+figurable circuits. That is, the select lines driven by a given
+select driver determine the active configuration storage cells
+for more than one configurable circuit. In the IC of some
+embodiments, these groups of circuits with common select
+lines are arranged in rows ona tile of the IC. The rows of some
+embodiments each contain multiple reconfigurable circuits
+(although the reconfigurable circuits in the rows of some
+embodiments may not be physically aligned with each other).
+
+20
+
+35
+
+38
+
+Each of the reconfigurable circuits in a row is selectably
+connected to multiple sets of configuration cells. The IC of
+some embodiments has multiple rows of configurable circuits
+on each of multiple tiles arranged in an array on the IC.
+
+The select driver gating circuits illustrated in FIG. 19A can
+be used in embodiments in which the select drivers control the
+configuration of multiple configurable circuits. In such
+embodiments, a select driver changes the active select line in
+any sub-cycle in which any configurable circuit driven by that
+select line requires a configuration change. The entire row of
+circuits driven by the gated select driver undergoes a select
+line change when even a single bit of any circuit driven by that
+gated select driver is reconfigured. Accordingly, the select
+lines of such embodiments should only be left unchanged in
+sub-cycles when no configuration bit driven by that select
+driver needs to be reconfigured.
+
+There may be rows that are empty through default behavior
+of placement and routing processes, particularly when few
+circuits need to be placed and routed in order to implement a
+particular user design. For example, if implementing the user
+design uses significantly fewer LUT than the number avail-
+able on the IC, there may be large areas of the IC that are
+unused in most sub-cycles. In such circumstances, circuitry
+for gating the reconfiguration signals would be useful even
+without placement and routing processes that increase the
+opportunities for gating. Simply gating the rows that happen
+to be empty would save power.
+
+However, user designs that require larger numbers of LUTs
+reduce the number of fortuitous opportunities to skip a recon-
+figuration of a row of LUTs. Accordingly, the placement and
+routing processes of some embodiments are designed to
+increase the number of “empty rows”. That is, the processes
+increase the number of instances in which the configurations
+ofa row of reconfigurable circuits (with a single select driver)
+are unchanged from one sub-cycle to the next. This increases
+the number of times that reconfiguration signals can be gated
+when implementing a given user design.
+
+B. Placement and Routing to Increase Gating Opportuni-
+ties
+
+As mentioned above, even a single changed configuration
+bit in an entire row of configurable circuits with a common
+select driver precludes gating. Therefore, some embodiments
+provide a modified placement and routing process to imple-
+ment a large increase in the cost of placing a different con-
+figuration from one sub-cycle to the next for any circuit in a
+row of circuits whose select lines are driven by the same select
+driver.
+
+Some embodiments provide a modified version of the
+placement and routing processes 1500 and 1600 previously
+shown in FIGS. 15 and 16. In some such embodiments, soft-
+ware that implements the placement and routing processes
+has data that identifies which groups of circuits use acommon
+select driver. A group of circuits that use a common select
+driver is called a “row”, herein, whether or not the group is
+physically in a row. FIGS. 18A and 18B, in section IV.D.,
+above illustrate placement and routing that increases the num-
+ber of empty rows in a layout. The set of sub-cycles of the
+same circuit may be referred to as a “column” of configura-
+ions.
+
+For ease of description, the configurable circuits in FIGS.
+18A and 18B were previously described as being either full or
+empty. In the description of FIGS. 18A and 18B, a “full”
+configurable circuit was a configurable circuit in the layout
+that had been assigned a configuration, while an “empty”
+configurable circuit was a configurable circuit that had not
+been assigned a configuration (i.e., a “don’t care” configura-
+tion). In the description of FIGS. 18A and 18B, the placement
+

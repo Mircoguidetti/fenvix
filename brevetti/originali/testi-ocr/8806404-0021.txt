@@ -1,0 +1,31 @@
+Static SC Gate (1 static bit)
+
+1980
+‘ae Ontoat of
+
+SC Gate
+
+1930
+
+1920 A
+
+\ ST Counter
+SC Clock -C>
+
+SC Gate
+(8 static bits)
+
+1962
+User SC Gate ‘x
+
+SC Clock
+
+Figure 19A
+
+U.S. Patent
+
+Aug. 12, 2014
+
+Sheet 17 of 32
+
+US 8,806,404 B2

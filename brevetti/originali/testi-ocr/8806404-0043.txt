@@ -1,0 +1,162 @@
+US 8,806,404 B2
+
+13
+
+In some embodiments, the RMUXs depicted in FIG. 3
+form the routing fabric along with the wire-segments that
+connect to the RMUXs, and the vias that connect to these wire
+segments and/or to the RMUXs. In some embodiments, the
+routing fabric further includes buffers for achieving one or
+more objectives (e.g., to maintain the signal strength, reduce
+noise, alter signal delay, etc.) with respect to the signals
+passing along the wire segments.
+
+Various wiring architectures can be used to connect the
+RMUXs, IMUXs, and LUTs. Several examples of the wire
+connection scheme are described in U.S. Pat. No. 7,295,037
+entitled “Configurable IC with Routing Circuits with Offset
+Connections”, issued on Nov. 13, 2007, which is incorporated
+herein by reference.
+
+In some embodiments, the examples illustrated in FIG. 3
+represent the actual physical architecture of a configurable
+IC. However, in other embodiments, the examples illustrated
+in FIG. 3 topologically illustrate the architecture of a config-
+urable IC (i.e., they conceptually show the configurable IC
+without specifying a particular geometric layout for the posi-
+tion of the circuits).
+
+In some embodiments, the position and orientation of the
+circuits in the actual physical architecture ofa configurable IC
+are different from the position and orientation of the circuits
+in the topological architecture of the configurable IC. Accord-
+ingly, in these embodiments, the IC’s physical architecture
+appears quite different from its topological architecture. For
+example, FIG. 4 provides one possible physical architecture
+of the configurable IC 300 illustrated in FIG. 3.
+
+Having the aligned tile layout with the same circuit ele-
+ments illustrated in FIG. 4 simplifies the process for design-
+ing and fabricating the IC, as it allows the same circuit designs
+and mask patterns to be repetitively used to design and fab-
+ricate the IC. In some embodiments, the similar aligned tile
+layouts not only have the same circuit elements but also have
+the same exact internal wiring between their circuit elements.
+Having such layout further simplifies the design and fabrica-
+tion processes as it further simplifies the design and mask
+making processes.
+
+Some embodiments might organize the configurable cir-
+cuits in an arrangement that does not have all the circuits
+organized in an array with several aligned rows and columns.
+Therefore, some arrangements may have configurable cir-
+cuits arranged in one or more arrays, while other arrange-
+ments may not have the configurable circuits arranged in an
+array.
+
+Some embodiments utilize alternative tile structures. For
+instance, FIG. 4 illustrates an alternative tile structure that is
+used in some embodiments. Tile 400 has two sets 435 of
+four-aligned LUTs along with their associated IMUXs. The
+tile 400 also includes six sets 440 of RMUXs and five banks
+of configuration RAM storage 445. The configuration of each
+configurable circuit (e.g., the configurable circuits of a par-
+ticular set 435 of four-aligned LUTs and associated IMUXs)
+is changed by receiving different configuration data sets from
+the configuration RAM 445 at different clock cycles. At a
+particular clock cycle, one set of bits of configuration data is
+supplied to a set 435 of LUTs and associated IMUXs. The tile
+400 has ST-gen circuits 450 for providing sub-cycle clock
+signals to each set of configuration RAM 445. These sub-
+cycle clock signals trigger circuit elements to reconfigure
+during the operation of the IC. Examples of circuits that
+provide configuration data to configurable circuits of some
+embodiments are provided in section III, below.
+
+As mentioned above, the configurable routing fabric of
+some embodiments is formed by configurable RMUXs, along
+with the wire segments that connect to the RMUXs, vias that
+
+we
+oa
+
+50
+
+65
+
+14
+
+connect to these wire segments and/or to the RMUXs and
+buffers that buffer the signals passing along one or more of the
+wire segments. In some embodiments, configuring the con-
+figurable routing fabric to route signals in a desired manner
+entails supplying RMUXs of the configurable routing fabric
+with the appropriate configuration data.
+
+One of ordinary skill in the art would appreciate that other
+organizations of LUT tiles may also be used in conjunction
+with the invention and that these organizations might have
+fewer or additional tiles. Some embodiments use multiple
+clusters of tiles like the tile in FIG. 4. For example, FIG. 5
+illustrates another tile structure 500 that is used in some
+embodiments. The tile structure 500 includes four smaller
+tiles that are each similar to the tile structure of FIG. 4, but
+have some additional features. Tile structure 500 includes
+conduits 510, ST-gen circuits 520, and static memory 530.
+Conduits 510 introduce delay when performing a storage
+operation. ST-gen circuits 520 provide sub-cycle clock sig-
+nals to each set of configuration RAM 445. Static memory
+530 stores data. In some embodiments, conduits 510 are
+implemented as single edge-triggered flip-flops. In some
+embodiments, multiple conduits 510 are chained together to
+provide longer delays, as necessary. In some embodiments,
+conduits 510 are readable, writeable, and/or stream-able from
+the secondary circuit structure.
+
+In some embodiments, some or all of the conduits 510 are
+separate from the RMUXs of the routing fabric and are
+instead at other locations in the routing fabric (e.g., between
+the wire segments connecting to the outputs and/or inputs of
+the RMUXs). For instance, in some embodiments, the routing
+fabric includes a parallel distributed path for an output of a
+source routing circuit to a destination circuit. A first path of
+the parallel distributed path, directly routes the output of the
+source routing circuit to a first input of the destination circuit.
+Asecond path running in parallel with the first path passes the
+output of the source routing circuit through a user design
+system element before reaching a second input of the desti-
+nation circuit. The storage element stores the output value of
+the routing circuit when enabled. In some embodiments, the
+second path connects to a different destination component
+than the first path. When the routing fabric includes buffers,
+some of these embodiments utilize these buffers as well to
+build such conduits 510. Conduits 510 are further described
+in PCT Publication WO 2010/033263 published on Mar. 25,
+2010, which is incorporated herein by reference. The illus-
+trated tile structure 500 shows two sets of 64x2 conduit rows
+510 on each of the four smaller tiles of the tile structure 500.
+However, some embodiments have one 64x2 conduit row on
+each of the four smaller tiles of the tile structure 500.
+
+Insome embodiments, the ST-gen 520 circuits provide one
+set of sub-cycle clock signals per row of configuration RAM.
+In some such embodiments, multiple types of circuits are
+driven by a single set of clock signals. In other embodiments,
+the ST-gen 520 circuits provide multiple sets of clock signals
+per physical row of configuration RAM. In some embodi-
+ments each provided set of clock signals is provided for one or
+more type of circuits, but not all types of circuits. For
+example, some embodiments provide one set of clock signals
+for LUTs and their associated IMUXs, and a second set of
+clock signals for RMUXs, whose configuration data is in the
+same row as the configuration data of the LUTs/IMUXs.
+
+IH. Reconfigurable IC Architecture
+
+A. Reconfigurable Circuits
+
+Some embodiments provide an IC with configurable cir-
+cuits that change their configurations (“reconfigure”) during
+the runtime of the IC. In some embodiments, these circuits
+reconfigure one or more times during each user design clock
+

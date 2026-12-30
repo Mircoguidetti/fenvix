@@ -1,0 +1,35 @@
+U.S. Patent Mar. 31, 2009 Sheet 75 of 102 US 7,512,728 B2
+
+CONTROL OF DATA-IN CYCLE
+
+DATA_XSER | |
+wR UPL LU LU LLU LU eee
+
+Global data Data from RCC Data from RCC Computing System to RCC | System to RCC
+i Aira Data fom RCC Computing System te RCC |
+
+CHIP | CHIPO_1—---_CHIP7_8 one
+mi
+
+CPU_IN a
+EXT_IN a ES
+
+Global pointers (GLB_PTR) in all CHIPs
+
+Global data
+
+LOCAL BUS
+
+o
+| on
+wo
+¥
+a
+N
+
+Software -to-Hardware (S2H_PTR) pointers in CHIFO_1
+
+S2H_PTRO | |
+$2H_PTR1 f |
+
+FIG. 72

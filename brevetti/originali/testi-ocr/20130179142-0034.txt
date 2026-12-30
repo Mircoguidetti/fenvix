@@ -1,0 +1,44 @@
+Patent Application Publication Jul. 11, 2013 Sheet 33 of 37.) = =US 2013/0179142 Al
+
+FIG. 27B
+
+$512
+
+Yes ls rollback No
+required?
+$514 $516
+=
+Perform rolloack No
+
+is roll-forward \ Yes
+
+required?
+
+1. perform simulation using actual input received fram another
+
+local simulation through S/W server module to obtain actual output,
+
+$518 send the actual output to another local simulation using the actual
+output as input, and compare actual input with expected input
+
+2. Go to F when current simulation time is equal to simulation end time
+
+$521
+—
+
+Generate checkpoint at|_ Yes
+current simulation time
+
+$522 actual rolloack
+
+time
+
+Have all
+other simulations been
+terminated?
+
+Is rollback
+
+No required?
+
+Yes

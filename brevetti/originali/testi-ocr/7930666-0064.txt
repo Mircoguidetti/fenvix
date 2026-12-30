@@ -1,0 +1,165 @@
+US 7,930,666 B1
+
+3
+
+any circuits on opposite sides of the connected circuits can
+only connect to each other if they go around the connected
+block.
+
+The problem of blocked circuits gets worse ifa user wants
+to shift a data path over, as shown in FIG. 5. This figure shows
+an attempt to shift a 3-bit data path from the logic circuits
+shown in tile set 520a over to the logic circuits in tile set 5205.
+Unless otherwise noted a “tile set” in this specification
+defines a group of tiles in the diagram, and is not itself an
+actual physical object. Circuit 505a connects to circuit 505d,
+and circuit 5055 connects to circuit 505e, but each intercon-
+nect circuit can only be used once. Each interconnect circuit
+used in those two connections is unavailable for making a
+connection between circuit 505c and circuit 505f, Once the
+path between those circuits reaches dead end 530, it has no
+available interconnect circuit to go to. In some cases, long
+routes could connect circuits 505c and 505f rather than the
+path simply being blocked outright. The long route would use
+interconnect circuits that are outside the illustrated area (be-
+low those shown in FIG. 5). However, data following such a
+route would pass through a greater number of interconnect
+circuits than data following the routes shown in FIG. 5 and
+would thus take longer to reach the destination circuit than
+data following the illustrated routes. In addition to creating
+timing problems, such long routes also become more and
+more complicated the greater the number of tiles in the tile
+sets.
+
+Other configurable ICs of the prior art attempted to solve
+this problem by making direct connections between intercon-
+nect circuits in distant rows or columns. Here, a direct con-
+nection is one which does not pass through any routing cir-
+cuitry other than that associated with the individual logic
+circuits it connects. FIG. 6 shows available direct connections
+610 between a group of circuits 620a and several groups of
+circuits 6205-6202 below.
+
+Having distant interconnects in the same row or column is
+only a partial solution. Often a user may want a long sequence
+of operations performed on a multi-bit set, each operation
+taking one logic circuit per bit. Vertical and horizontal direct
+connections still confine wide data paths to stay within one set
+of columns or rows, and ifa large number of operations needs
+to be performed, there may not be enough available space in
+a set of columns to allow for individual rows to be skipped by
+long direct connections.
+
+As FIG. 7 shows, because of the blocking effects of a row
+of occupied circuits, such a sequence of operations may result
+in a large section of the chip being occupied by a wall 730 of
+in-use circuits. With such a wall in place, circuit 705¢@ has no
+path to reach circuit 7058,
+
+One type of circuitry found on some configurable ICs is
+memory circuitry, sometimes called “digital memory” or just
+“memory”. Digital memory is accessed according to asystem
+of addresses and words. Memory typically has a set of n
+addresses which specify the location of memory words that
+are m-bits long (where m and n are integers). The total num-
+ber of bits stored in such a memory is the product of the
+number of addresses (sometimes called the depth of the
+memory) and the length of the words (sometimes called the
+width of the memory. A memory with n addresses that is
+m-bits wide contains n times m bits of information.
+
+Memory is typically accessed through memory “ports” that
+specify the address of the memory word to be read or written
+over. Such ports have pre-configured word widths. Digital
+circuits typically operate on some time scale, each operation
+of such circuits takes place in one time period, or “clock
+cycle”. A memory port can perform one access to a memory
+
+45
+
+50
+
+4
+
+per clock cycle of the memory. One access means reading or
+writing one word to the memory.
+
+Some memories have multiple ports. These ports enable
+the memory to be accessed multiple times per clock cycle.
+This allows data to be written to and read from the memory
+about twice as fast. However, multiple ports accessing the
+memory at the same time creates the possibility that two or
+more ports may try to read from or write to the same address
+at the same time. Attempts to write to the same address at the
+same time with multiple memory ports at best result in an
+ambiguous result about which port “wins” and has its word
+written to that address. Attempts to read the memory through
+one port and write to the memory from another port create an
+ambiguity about whether the word previously written in that
+address or the word currently being written to that address
+will be read from the memory.
+
+Therefore, there is a need in the art for a configurable IC
+with behavioral descriptions for dealing with the issues raised
+by multiple ports accessing the same memory.
+
+SUMMARY OF THE INVENTION
+
+Some embodiments provide a method of providing config-
+urable ICs to a user. The method provides the configurable IC
+and a set of behavioral descriptions to the user. The behavioral
+descriptions specify the effects of accesses to a memory by a
+set of memory ports given a set of parameters chosen by the
+user.
+
+Some embodiments provide a method of configuring a
+configurable IC with a set of memory ports. The method
+receives a user design. The user design includes a multi-port
+memory and specifies multiple accesses to a particular loca-
+tion in the memory in one user cycle through at least two
+ports. The multiple accesses are specified based on a particu-
+lar port priority hierarchy. The method maps the multi-port
+memory to a physical memory in the configurable IC using
+the port priority hierarchy to specify access priority to the
+physical memory based on the access port priority hierarchy.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 illustrates an example of a prior art configurable
+logic circuit.
+
+FIG. 2 illustrates an example of a prior art configurable
+interconnect circuit.
+
+FIG. 3 illustrates a portion of a prior art configurable IC.
+FIG. 4 illustrates connections of a data path in a prior art
+configurable IC.
+
+FIG. 5 illustrates connections of another data path ina prior
+art configurable IC.
+
+FIG. 6 illustrates long connections within a column of tiles
+in a prior art configurable IC.
+
+FIG. 7 illustrates circuits blocked by an extended data path
+in a prior art configurable IC.
+
+FIG. 8 illustrates an example of a tile in a configurable IC.
+FIG. 9 illustrates an example of a non-neighboring offset
+connection.
+
+FIG. 10 illustrates an example of a set of parallel non-
+neighboring offset connections.
+
+FIG. 11 illustrates a close up of two tiles from the previous
+figure.
+G. 12 illustrates an example of data path shifting.
+
+G. 13 illustrates a more detailed example of data path
+shifting.
+
+FIG. 14 illustrates the results of the logical operations from
+the previous figures.
+
+ee?
+

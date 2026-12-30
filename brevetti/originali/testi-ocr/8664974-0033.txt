@@ -1,0 +1,178 @@
+US 8,664,974 B2
+
+5
+
+FIG. 4 illustrates an example of a configurable logic circuit
+400 that can perform a set of functions. As shown in this
+figure, the logic circuit 400 has a set of input terminals 405, a
+set of output terminals 410, and a set of configuration termi-
+nals 415. The logic circuit 400 receives a set of configuration
+data along its configuration terminals 415. Based on the con-
+figuration data, the logic circuit performs a particular function
+within its set of functions on the input data that it receives
+along its input terminals 405. The logic circuit then outputs
+the result of this function as a set of output data along its
+output terminal set 410. The logic circuit 400 is said to be
+configurable as the configuration data set “configures” the
+logic circuit to perform a particular function.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of manners. FIG. 5 illustrates an example of a configurable
+interconnect circuit 500. This interconnect circuit 500 con-
+nects a set of input terminals 505 to a set of output terminals
+510, based on a set of configuration data 515 that the inter-
+connect circuit receives. In other words, the configuration
+data specify how the interconnect circuit should connect the
+input terminal set 505 to the output terminal set 510. The
+interconnect circuit 500 is said to be configurable as the
+configuration data set “configures” the interconnect circuit to
+use a particular connection scheme that connects the input
+terminal set to the output terminal set in a desired manner.
+
+An interconnect circuit can connect two terminals or pass a
+signal from one terminal to another by establishing an elec-
+trical path between the terminals. Alternatively, an intercon-
+nect circuit can establish a connection or pass a signal
+between two terminals by having the value of a signal that
+appears at one terminal appear at the other terminal. In con-
+necting two terminals or passing a signal between two termi-
+nals, an interconnect circuit in some embodiments might
+invert the signal (i.e., might have the signal appearing at one
+terminal inverted by the time it appears at the other terminal).
+In other words, the interconnect circuit of some embodiments
+implements a logic inversion operation in conjunction to its
+connection operation. Other embodiments, however, do not
+build such an inversion operation in some or all of their
+interconnect circuits.
+
+B. Circuit and Configurable Node Arrays
+
+Acircuit array is an array with several circuit elements that
+are arranged in several rows and columns. One example of a
+circuit array is a configurable node array, which is an array
+where some or all the circuit elements are configurable cir-
+cuits (e.g., configurable logic and/or interconnect circuits).
+FIG. 6 illustrates an example of a configurable node array 600
+that includes 208 configurable nodes 605 that are arranged in
+13 rows and 16 columns. Each configurable node in a con-
+figurable node array is a configurable circuit that includes one
+or more configurable sub-circuits.
+
+In some embodiments, some or all configurable nodes in
+the array have the same or similar circuit structure. For
+instance, in some embodiments, some or all the nodes have
+the exact same circuit elements (e.g., have the same set of
+logic gates and circuit blocks and/or same interconnect cir-
+cuits), where one or more of these identical elements are
+configurable elements. One such example would be a set of
+nodes positioned in an array, where each node is formed by a
+particular set of logic and interconnects circuits. Having
+nodes with the same circuit elements simplifies the process
+for designing and fabricating the IC, as it allows the same
+circuit designs and mask patterns to be repetitively used to
+design and fabricate the IC.
+
+In some embodiments, the similar configurable nodes not
+only have the same circuit elements but also have the same
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+6
+
+exact internal wiring between their circuit elements. For
+instance, in some embodiments, a particular set of logic and
+interconnect circuits that are wired in a particular manner
+form each node in a set of nodes in the array. Having such
+nodes further simplifies the design and fabrication processes
+as it further simplifies the design and mask making processes.
+
+In some embodiments, each configurable node in a config-
+urable node array is a simple or complex configurable logic
+circuit. In some embodiments, each configurable node in a
+configurable node array is a configurable interconnect circuit.
+In such an array, a configurable node (i.e., a configurable
+interconnect circuit) can connect to one or more logic circuits.
+In turn, such logic circuits in some embodiments might be
+arranged in terms of another configurable logic-circuit array
+that is interspersed among the configurable interconnect-cir-
+cuit array.
+
+Also, some embodiments use a circuit array that includes
+numerous configurable and non-configurable circuits that are
+placed in multiple rows and columns. In addition, within the
+above described circuit arrays and/or configurable node
+arrays, some embodiments disperse other circuits (e.g.,
+memory blocks, processors, macro blocks, IP blocks, SER-
+DES controllers, clock management units, etc.).
+
+Some embodiments might organize the configurable cir-
+cuits in an arrangement that does not have all the circuits
+organized in an array with several aligned rows and columns.
+Accordingly, instead of referring to configurable circuit
+arrays, the discussion below refers to configurable circuit
+arrangements. Some arrangements may have configurable
+circuits arranged in one or more arrays, while other arrange-
+ments may not have the configurable circuits arranged in an
+array.
+
+C. Reconfigurable IC
+
+Reconfigurable IC’s are one type of configurable IC’s.
+Reconfigurable IC’s are configurable IC’s that can reconfig-
+ure during runtime. In other words, a reconfigurable IC is an
+IC that has reconfigurable logic circuits and/or reconfigurable
+interconnect circuits, where the reconfigurable logic and/or
+interconnect circuits are configurable logic and/or intercon-
+nect circuits that can “reconfigure” more than once at runt-
+ime. A configurable logic or interconnect circuit reconfigures
+when it receives a different set of configuration data.
+
+FIG. 7 illustrates an example of a reconfigurable logic
+circuit 700. This logic circuit includes a core logic circuit 705
+that can perform a variety of functions on a set of input data
+710 that it receives. The core logic circuit 705 also receives a
+set of four configuration data bits 715 through a switching
+circuit 720, which in this case is formed by four four-to-one
+multiplexers 740. The switching circuit receives a larger set of
+sixteen configuration data bits 725 that, in some cases, are
+stored in a set of storage elements 730 (e.g., a set of memory
+cells, such as SRAM cells). This switching circuit is con-
+trolled by a two-bit reconfiguration signal » through two
+select lines 755. Whenever the reconfiguration signal
+changes, the switching circuit supplies a different set of four
+configuration data bits to the core logic circuit 705. The
+configuration data bits then determine the function that the
+logic circuit 705 performs on its input data. The core logic
+circuit 705 then outputs the result of this function on the
+output terminal set 745.
+
+Any number of known logic circuits (also called logic
+blocks) can be used in conjunction with the invention.
+Examples of such known logic circuits include look-up tables
+(LUT’s), universal logic modules (ULM’s), sub-ULM’s,
+multiplexers, and PAL/PLA. In addition, logic circuits can be
+complex logic circuits formed by multiple logic and intercon-
+nect circuits. Examples of simple and complex logic circuits

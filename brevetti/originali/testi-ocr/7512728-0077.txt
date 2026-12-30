@@ -1,0 +1,57 @@
+U.S. Patent
+
+Mar. 31, 2009 Sheet 76 of 102 US 7,512,728 B2
+
+CONTROL OF DATA-OUT CYCLE
+
+DATA_XSFR_| |
+pre —_| LJ LJUU UL UU Le Te
+
+LOCAL BUS
+
+Hardware-to-Software poiriters in CHIPm1
+
+CHIPO_1 to RCC
+Computing System &|
+Ext_intf
+
+:
+H2S_PTRO FOL bE
+
+'
+
+H
+Hardware-to-Software pointers in CHIPO_1
+
+Hl
+
+J
+
+'
+
+:
+H
+H
+H
+;
+i
+H
+H2S_PTR1 }
+:
+H
+;
+;
+i
+:
+H
+
+H2S_PTRO | A
+
+H2S_PTR2
+
+H2S_PTR4
+
+H2S_PTR3 a eS
+az
+
+FIG. 73

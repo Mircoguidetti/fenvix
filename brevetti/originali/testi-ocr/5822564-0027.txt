@@ -1,0 +1,48 @@
+U.S. Patent Oct. 13, 1998 Sheet 25 of 46 5,822,564
+
+load_write
+sin_write
+sin_address
+load_address
+sin_dout
+bypass_dout
+scan_address
+scan_dout
+clk
+bypass_address
+load_dout
+
+2910 > dout [31:0]
+
+2907 [> sout_dout
+
+2912
+
+{> sout_address
+
+SCAN_CELL SCAN_CELLX32 RAM_4kx32 SCAN_CELLx12} JSCAN_CELLx32
+nn
+an |__|
+nn |__|
+iL |
+it =
+_
+
+2904
+
+2906
+write >
+
+[> sout_din
+
+> sout_write
+
+din[31:01]
+bypass_din
+scan_write
+bypass_write
+load_din
+sin_din
+scan_din
+
+FIG, 29

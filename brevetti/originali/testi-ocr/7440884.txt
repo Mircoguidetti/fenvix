@@ -1,0 +1,2641 @@
+US007440884B2
+
+(12) Unlted States Patent
+
+(10) Patent N0.2
+
+Beletsky et a].
+(54)
+
+(
+
+75
+
+(45) Date of Patent:
+
+MEMORY REWIND AND
+
+5,551,013 A
+
+8/1996 Beausoleil et al.
+
+5,568,380 A
+
+10/1996 Brodnax et al. ............. .. 700/79
+
+EMULATOR
+
+5,588,113 A *
+
+12/1996
+
+Johnson .......... ..
+
+5,604,889 A *
+5,777,489 A
+
+2/1997
+7/1998
+
+Pickens et al. .............. .. 703/15
+Barbier et al.
+
+_
+
+Inventors‘ Plato“ Beletsky’ Sunnyvale’ C_A ms)’
+Alon. K?r,. San. Jose, CA (US),
+_
+
+_
+
+(73) Asslgneei Qlllcktllrll Deslgll Systems, 1119-, San
+Jose, CA (Us)
+Notice:
+
+(21)
+
+5,960,191 A
+
+9/1999 Sample et al.
+
+6,035,117 A
+
+3/2000
+
+6,051,030 A
+
+4/2000 Beausoleiletal.
+
+Beausoleil et al.
+
+6,061,511 A
+
+5/2000 MarantZ etal.
+
+6,088,773 A *
+
+7/2000
+
+Kano et a1.
+
+............... .. 711/161
+
+Subject to any disclaimer, the term of this
+
+6,148,416 A * 11/2000 Masubuchi ................ .. 714/15
+
+patent is extended or adjusted under 35
+
+6,446,249 B1
+
+9/2002 Wang et al.
+
+U_S_C_ 154(1)) by 812 days_
+
+6,622,263 B1 *
+6,766,428 B2*
+7,058,849 B2 *
+
+9/2003 Stif?er et al. ............... .. 714/13
+7/2004 Saulsbury et al. .
+711/154
+6/2006 Erstad ......................... .. 714/5
+
+APPL NO‘Z 10/373’558
+
+(22) Filed:
+
+... 714/15
+
+5,822,564 A * 10/1998 Chilton et al. .............. .. 703/28
+5 , 943 , 490 A
+8/1999 S ample
+
+Tsalr'chm L1n> Saratoga, CA (Us)
+_
+
+(*)
+
+Oct. 21, 2008
+
+RECONSTRUCTION FOR HARDWARE
+
+_
+
+)
+
+US 7,440,884 B2
+
+Feb. 24, 2003
+
+(65)
+
+(Continued)
+
+Prior Publication Data
+US 2004/0148153 A1
+
+OTHER PUBLICATIONS
+Korth, Henry, E; SilberschatZ, Abraham; “Database system con
+cepts”, Second Edition, 1991, McGraW-Hill, pp. 323-324, section
+
+Jul’ 29’ 2004
+
+*
+
+Related US. Application Data
+
+1041'
+
+(60) Provisional application No. 60/442,176, ?led on Jan.
+23, 2003.
+
+(Commued)
+Primary ExamineriPaul L Rodriguez
+Assistant ExamineriRuss Guill
+
+(51) Int- ClG06F 9/455
+
+(74) Attorney, Agent, or Firm4Orrick, Herrington &
+sutcliffe LLp
+
+(2006.01)
+
+(52)
+
+U.S.Cl. ......................................... .. 703/24; 703/14
+
+(58)
+
+Field of Classi?cation Search ..
+
+........... .. 703/24,
+
+(57)
+
+ABSTRACT
+
+703/ 14
+
+See application ?le for complete search history.
+
+Amethod and apparatus for debugging circuit designs having
+
+References Cited
+
+random access memory therein. The circuit design is emu
+lated on a hardWare logic emulator. The RAM emulated by
+the emulator can be reWound to a previous state, and then
+replayed. The RAM emulated by the emulator can also be
+
+(56)
+
+U.S. PATENT DOCUMENTS
+
+2
+
+i
+,
+
+5 guns let atl'al
+
+,
+
+5,425,036 A
+
+amp e e
+
+reconstructed to a state the RAM maintained at some point
+.
+
+.
+
+6/1995 Liu et al.
+
+5,455,929 A *
+
+10/1995
+
+5,475,830 A
+
+12/1995 Chen et al.
+
+_
+
+dunng a trace WmdOW'
+
+Bosshart et al. ............. .. 703/15
+
+10 Claims, 7 Drawing Sheets
+
+SHADOW
+READ PORT
+
+WRITE
+PORT
+
+E
+
+2V0
+
+ADDRESS
+32
+
+ADDRESS
+38
+
+22
+
+DATA
+
+DATA
+24
+
+STATE
+
+35
+
+FROM
+USER
+DES'GN
+
+MACAIEINE
+
+36
+
+ADDRESS
+
+/
+34
+
+DATA
+42
+
+CIRCULAR
+BUFFER
+
+US 7,440,884 B2
+Page 2
+Michael Butler and Yale Patt, “A Comparative Performance Evalua
+tion of Various State Maintenance Mechanisms”, 1993, Proceedings
+
+US. PATENT DOCUMENTS
+2002/0170015 A1 *
+
+11/2002
+
+Hornung et al. ........... .. 714/766
+
+2003/0163763 A1 *
+
+8/2003
+
+DeLano .... ..
+
+7l4/l5
+
+of the 26th Annual International Symposium on Microarchitecture,
+pp. 70-79.*
+
+OTHER PUBLICATIONS
+
+K-L. Wu et al., “Error recovery in shared memory multiprocessors
+
+Bob Janssens et al., “The Performance of Cache-Based Error Recov
+ery in Multiprocessors”, Oct. 1994, IEEE Transactions on Parallel
+
+using private caches”, Apr. 1990, IEEE Transactions on Parallel and
+Distributed Systems, vol. 1, issue 2, pp. 23l-240.*
+European Search Report; Jan. 23, 2006.
+
+..
+
+and Distributed Systems, vol. 5, No. 10, pp. 1033-1043.*
+Nicholas S. Bowen et al., “Processor- and Memory-Based Check
+
+point and Rollback Recovery”, Feb. 1993, IEEE Computer, vol. 26,
+Issue 2, pp. 22-31.*
+
+* cited by examiner
+
+US. Patent
+
+0a. 21, 2008
+
+Sheet 1 of7
+
+US 7,440,884 B2
+
+SHADOW
+READ PORT
+
+WRITE
+PORT
+
+5Q
+
+2.9
+
+‘ ADDRESS
+
+32
+
+ADDRESS
+
+38
+
+22
+
+DATA
+
+> / DATA
+24
+
+L
+
+r’
+
+FROM
+USER
+
+/
+
+STATE
+
+M
+
+MACHINE
+
+35
+
+4L5
+
+k
+
+F
+
+36
+
+DESIGN
+
+ADDRESS
+.
+
+_._____?\__.y
+
+,
+
+I,
+34/
+
+3 DATA
+42
+
+CIRCULAR
+BUFFER
+
+49
+
+FIG. 1
+
+US. Patent
+
+0a. 21, 2008
+
+Sheet 2 of7
+
+US 7,440,884 B2
+
+ADDRESS
+34
+
+\__—_—__>‘
+FROM USER
+DESIGN
+
+MUX
+
+/——‘
+-_-_R
+
+@
+
+DATA
+
+36
+
+> ADDRESS
+
+WRITE
+—-\
+
+PORT
+
+2g
+‘
+
+~ DATA IN
+
+MUX
+
+Q
+
+SWITCH
+NQRMAL/
+REWIND
+54
+
+STATE
+MACHINE
+54-5
+
+ADDRESS
+CIRCULAR
+BUFFER
+
+4_0
+DATA
+
+OUT —I
+FIG. 2
+
+US. Patent
+
+Oct. 21, 2008
+
+Sheet 3 of7
+
+US 7,440,884 B2
+
+PORT #1
+ADDRESS
+134a
+\
+
+A’
+
+US$294‘
+DESIGN
+
+212%);
+—
+
+PORT #1
+
+> ADDRESS
+
+DATA
+136a
+
+?‘
+
+USER
+DESIGN
+
+cé?lééR
+
+i‘gg?‘gv
+
+FOREgRT
+
+lioj
+DATA
+
+USER
+
+DESIGN
+MEMORY
+
+154
+
+MEMORY
+38
+
+ADDRESS
+
+S
+
+WRITT;
+
+POR
+
+120a
+
+Eli
+
+DATA M
+
+Q‘ DATA IN
+
+STATE
+145a
+
+3
+DATA OUT
+
+PORT #2
+
+ADDRESS
+
+SAME
+MEMORY
+INSTANCE
+
+FIG‘ 3
+
+134b
+\
+
+\ ,
+
+5222s
+
+I
+
+DESIGN A
+'
+
+PORT #2
+
+>
+
+7
+
+245%);
+
+’
+
+——-
+
+4' ADDRESS
+
+DATA
+136D
+
+USER
+
+USER
+DESIGN
+
+CEEEEIEPFER
+
+s'?pé'?gw
+
+FOFéEgJRT
+
+pqiégbm
+
+140D
+
+S
+)) ,
+
+DATA IN
+MUX
+
+' DATA IN
+
+STATE E
+
+145b
+
+PVSIQTTEZ
+12Gb
+
+DATA
+
+100/
+
+DESIGN
+MEMORY
+
+154
+
+MEMORY
+
+MACHIN
+
+ADDRESS
+
+??
+
+'
+
+ADDRESS
+DATA OuT “T
+
+?‘évg?kb
+
+3 RSE4WIND
+
+US. Patent
+
+0a. 21, 2008
+
+Sheet 4 of7
+
+US 7,440,884 B2
+
+ADDRESS
+34
+\
+
+2
+
+FROM USER
+DESIGN
+
+DATA
+
+MUX
+
+P__/L_>+
+
+ADDRESS
+
+54
+
+WRITE
+PORT
+
+36
+
+2Q
+%
+
+E DATA IN
+
+MUX
+
+S A,
+SWITCH NORMAL!
+
+54 S /RECONSTRUCTION
+STATE
+MACHINE
+
+@
+
+ADDRESS
+LINEAR
+BUFFER
+
+@
+
+FIG. 4
+
+> DATA
+
+DATA
+
+>
+
+OUT 1
+
+IN
+
+US. Patent
+
+0a. 21, 2008
+
+Sheet 5 of7
+
+US 7,440,884 B2
+
+A1———
+
+PORT1{D1_
+RAM
+PORTZ
+
+A2——
+D2
+
+‘
+
+FIG. 5
+DATA
+
+ADDRESS
+
+D1
+
+A1
+
+D1
+
+A1
+
+D2
+
+A2
+
+D2
+
+A2
+
+D2
+
+A2
+
+M
+
+FIRST
+\-»PREDETERMINED
+POINT
+
+SECOND
+
+\JPREDETERMINED
+
+FIG 6
+
+POINT
+
+)
+’[
+START
+
+FIRST
+PREDETERMINED
+POINT
+
+FIG. 7
+
+SECOND
+PREDETERMINED
+POINT
+
+US. Patent
+
+0a. 21, 2008
+
+Sheet 6 of7
+
+US 7,440,884 B2
+
+Ivw_ZNP‘mW.1FoM0EO>nm_
+
+w.OE
+
+~<3E
+
+E2S
+
+N<3E
+EIl
+
+c
+
+~<NoIl
+
+EIl
+
+US. Patent
+
+0a. 21, 2008
+
+_
+
+_
+
+Sheet 7 017
+
+_
+
+_
+
+_
+
+R
+
+_
+
+_
+
+US 7,440,884 B2
+
+_
+
+_
+
+_
+>7
+
+81
+21
+u
+m
+A
+
+PP
+
+T
+
+rA,11\<I\
+
+DRD
+w
+MM
+EA$
+w
+5,1
+m
+Es
+m
+D m
+
+w
+m
+_
+
+X
+—
+_
+
+u
+4
+|
+
+m201
+2/1
+
+"#50U>
+
+XMO
+E8_
+
+Uwi
+EW
+U%
+"
+S8
+
+U27
+Mm,
+.N|W
+n
+E8
+S
+A0
+
+M_
+
+|||—
+r1111|1|
+
+_1R
+M
+O
+
+FIG. 9
+
+_
+
+_
+
+_
+
+US 7,440,884 B2
+1
+
+2
+
+MEMORY REWIND AND
+RECONSTRUCTION FOR HARDWARE
+EMULATOR
+
+be executed by the processors on the processor chips. No
+
+logic is implemented into these processors.
+One of the main uses for hardWare logic emulation systems
+is to debug the DUV so that the user’s design, once fabricated
+in actual silicon, contains no functional errors. Circuit design
+ers have used emulators for many years noW to perform such
+
+RELATED APPLICATIONS
+
+This application claims the bene?t of U.S. Provisional
+Application Ser. No. 60/442, 176, ?led on Jan. 23, 2003. The
+contents of U.S. Provisional Application Ser. No. 60/442,176
+are incorporated herein by reference in their entirety.
+
+debugging because the alternative, simulation, is much
+sloWer than emulation. Simulation is a softWare based
+
+approach, in Which design and testbench are compiled into
+machine executable model and executed in Workstation or
+PC. The testbench in an emulator is often represented as a
+
+FIELD OF THE INVENTION
+
+target board, Which interacts With the DUV directly.
+In order to debug a DUV, the designer needs to look into
+activities of design signals over time. The reason for this is
+that digital circuits are driven by one or more clocks, and
+
+The ?eld of the invention relates generally to hardWare
+
+logic emulation systems used for veri?cation of integrated
+circuit and electronic system designs and more particularly to
+a method and apparatus for restoring data stored in the
+
+memory circuits that form part of digital circuit designs from
+any given checkpoint back in time.
+
+errors can occur at various transitions of the clocks driving the
+
+design, i.e., the DUV. The designer faces at least tWo issues
+When evaluating design signals over time. One issue is Which
+signal to observe (i.e., Which node in the DUV to observe). A
+20 second issue is When to observe the signals (i.e., at What clock
+
+BACKGROUND OF THE INVENTION
+
+transition and/or Which con?uence of eventsisometimes
+referred to as a trigger). These tWo issues impose serious
+challenges to simulation and emulation tools. First, circuit
+
+HardWare logic emulation systems are knoWn devices that
+implement a user’s design in a plurality of programmable
+designs are typically very large (e.g., in the order of million
+integrated circuits. Such logic emulation systems are avail 25 gates). Second, the number of signals the designer Would like
+able from various vendors, including Cadence Design Sys
+to observe is proportionally large. Third, since the time Win
+tems, Inc., San Jose, Calif., United States of America, and
+doW in Which design signals need to be observed (referred to
+others. Typical emulation systems utiliZe either program
+herein as the “trace WindoW”) is hard to predict prior to
+mable logic chips or processor chips Which are programma
+simulation or emulation, the designer Who is debugging a
+
+bly interconnected. In programmable logic chip (e.g., ?eld 30 design Would prefer the trace WindoW to be as large as pos
+programmable gate array, or FPGA) based emulation sys
+
+sible.
+
+tems, the logic contained in the user’s design (referred to
+
+In order to handle these issues, circuit designers have used
+
+herein as the “design under veri?cation”, or “DUV”) is pro
+
+various approaches. One such approach is to run the DUV
+lockstep in a simulator. With this approach, progress of simu
+
+grammed into the logic chip such that the logic embodied in
+the DUV takes actual operating form in the programmable 35 lation is controlled by designer in interactive operation.
+logic devices. In processor-based emulation systems, the
+Designers can run simulation, stop and observe signals, con
+user’s design is processed so that its functionality appears to
+tinue, and repeat the process. When simulation stops, design
+be created in the processors by calculating the outputs of the
+ers can check the state of any signal in the design. A second
+design. The logic itself is not implemented in a processor
+approach is to perform free running simulation With signal
+based emulation system, meaning that the DUV does not take 40 dump. With the “free running” approach, simulation is
+actual operating form in the processors. Examples of hard
+executed freely Without user intervention, and signals to be
+Ware logic emulation systems using programmable logic
+observed during simulation are dumped out during simula
+devices can be seen in, e.g., U.S. Pat. Nos. 5,109,353, 5,036,
+tion. It is important to note that the signals to be dumped out
+must be speci?ed before the simulation starts. These simula
+473, 5,475,830 and 5,960,191. U.S. Pat. Nos. 5,109,353,
+5,036,473, 5,475,830 and 5,960,191 are incorporated herein 45 tion approaches, While effective, are very sloW. A third
+
+by reference. Examples of hardWare logic emulation systems
+
+approach is to emulate the DUV using an emulator that alloWs
+full visibility for a ?xed siZe of trace WindoW. In this
+
+using processor chips can be seen in, e.g., U.S. Pat. Nos.
+
+approach, the emulator is running freely, and signals gener
+
+5,551,013, 6,035,117 and 6,051,030. U.S. Pat. Nos. 5,551,
+013, 6,035,117 and 6,051,030 are incorporated herein by
+reference.
+50
+The DUV is usually provided in the form of a netlist
+
+ated by the DUV in the emulator that alloW for full vision are
+saved for a certain period of time. A ?nal approach is to
+emulate the DUV With an emulator that provides for limited
+
+visibility and replay. With this approach, limited information
+
+description of the design. The netlist may have been derived
+from many sources, including from a hardWare description
+language. A netlist description (or “netlist”, as it is referred to
+
+is saved during emulation. Designers might need to run emu
+lation a feW times in order to get suf?cient information for
+
+by those of ordinary skill in the art) is a description of the 55 analysis.
+circuit’s components and electrical interconnections betWeen
+The design veri?cation industry has struggled for many
+years to provide visibility into DUVs. Prior art emulation
+the components. The components include all those circuit
+systems provided some functionality in this area. Most prior
+elements necessary for implementing a logic circuit, such as
+art emulators provided various different methods for “prob
+combinational logic (e.g., gates) and sequential logic (e.g.,
+?ip-?ops and latches). In prior art emulation systems such as 60 ing” various nodes in the DUV so that the signals at that node
+those manufactured and sold by Cadence Design Systems,
+Were observable. For example, in U.S. Pat. No. 5,425,036 to
+Liu et al, a method Was taught that alloWed signals to be
+Inc., the netlist is compiled such that it is placed in a form that
+can be used by the emulation system. In an FPGA-based
+probed utiliZing the “readback” function present in many
+emulator, the DUV is compiled into a form that alloWs the
+
+logic gates (both sequential and combinational) to be imple
+mented in the FPGAs. In a processor-based emulation sys
+tem, the DUV is compiled into a series of statements that Will
+
+65
+
+FPGAs. In U.S. Pat. No. 5,777,489 to Barbier et al, the FPGA
+had scan chains fabricated onto the FPGA that alloWed for
+tracing all the state elements on the FPGA. Yet another
+
+method is described in U.S. Pat. No. 5,943,490, Which pro
+
+US 7,440,884 B2
+3
+
+4
+
+grammed scan chains into the FPGA to allow tracing of
+selected subsets of state elements. In Us. Pat. No. 6,446,249
+
+stored in the selected one of the plurality of memory locations
+
+in the RAM after the transferring step.
+In another aspect, the reading the data stored at the selected
+
+to Wang et al, each of the logic elements (Which implement
+the logic in the DUV) has a corresponding probe ?ip-?op,
+
+one of the plurality of memory locations in the RAM step
+comprises, for each at least one Write port in the RAM, insert
+
+Which can be randomly accessed by a probe sequence
+memory, the contents of Which are read out in probe streams.
+
+ing a corresponding shadoW read port into the circuit design
+and conducting a read operation by the corresponding shadoW
+
+Regardless of Which method the prior art systems used for
+capturing the values of various signals created by the DUV, no
+prior system can provide any debugging facilities for those
+portions of the DUV that include memories. In fact, prior art
+emulators that even considered this problem Would only treat
+such memories as “black-boxes”, meaning that the prior art
+emulators simply ignored the memories in the DUV and only
+alloWed capture of the black-box’s output signals. See, for
+example, U.S. Pat. No. 6,061,511 to MarantZ et al (and spe
+
+read port so that the data stored at the selected one of the
+
+plurality of memory locations in the RAM is read by the
+
+corresponding shadoW read port.
+In another aspect, the storing step further comprises
+arranging the selected memory location Within the buffer so
+that data stored in the buffer is output in a last in, ?rst out
+manner.
+
+In yet another aspect, the transferring step further com
+prises decrementing an address input to the buffer so that each
+
+ci?cally, Col. 6, Lines 21-30).
+Because memories are an important part of any DUV, there
+
+of the selected memory location Within the buffer are read out
+in a last in, ?rst out manner. The method also comprises
+
+is a need for a debugging method that alloWs an emulator to
+
+restore all the data stored in any location of the memories in
+placing data from each of the selected memory location
+the DUV. There is also a need for a debugging environment 20 Within the buffer on one of the at least one Write ports on the
+that does not require interruption or sloW-doWn of the veri?
+RAM. The method also comprises Writing the data from each
+
+cation process for storing periodic snapshots.
+
+of the selected memory location Within the buffer placed on
+one of the at least one Write ports on the RAM into the selected
+
+SUMMARY OF THE INVENTION
+
+one of the plurality of memory locations in the RAM.
+25
+
+The various embodiments of the present invention provide
+a novel method for restoring memories in a circuit design that
+
+In another aspect, the observing step comprises observing
+each of the memory locations in the RAM after the Writing
+
+is being emulated, thereby alloWing visibility of the data
+
+step.
+
+point in the design occurs, memory playback is performed by
+applying the captured (i.e., stored) Write operations to the
+
+Within the buffer on one of the at least one Write ports on the
+
+In another aspect, the storing step comprises arranging the
+stored therein. These embodiments alloW memories to be
+restored for any given checkpoint (i.e., an point in at Which a 30 selected memory location Within the buffer so that data stored
+in the buffer is output in a ?rst in, ?rst out manner.
+trigger occurs) back in time Within a predetermined time
+In yet another aspect, the transferring step further com
+interval. The various embodiments can do this because,
+prises incrementing an address input to the buffer so that each
+unlike the prior art, all Write operations for each design
+of the selected memory location Within the buffer are read out
+memory are captured. In preferred embodiments, the Write
+operations are captured in a circular buffer. When a check 35 in a ?rst in, ?rst out manner. The method also comprises
+placing data from each of the selected memory location
+
+RAM. The method also comprises Writing the data from each
+DUV in reverse order (in a clock cycle by clock cycle fashion
+of the selected memory location Within the buffer placed on
+if desired). After all Write operations are played back, the
+contents of each design memory is restored to hold What it 40 one of the at least one Write ports on the RAM into the selected
+one of the plurality of memory locations in the RAM, thereby
+Was storing at the moment corresponding to the bottom (or
+restoring each memory location in the RAM to states stored
+?rst entry) of the circular buffer that captured the Write opera
+therein at a predetermined time.
+tions. The length of the time interval for restoring memories
+is determined by the depth of said circular buffer.
+In another aspect, an apparatus for verifying that a circuit
+Compared With the prior art, the various embodiments of 45 design functions as desired is disclosed. The circuit design
+the present invention alloWs visibility into more than just
+comprises a random access memory (RAM). The RAM com
+?ip-?ops and combinational signals. All memories of the
+prises a Write port having a data input and an address input, a
+DUV can be vieWed for the entire duration of the trace Win
+read port and a plurality of memory locations for storing data.
+doW. It also alloWs for replay to begin at a point Where the
+Each of the plurality of memory locations comprises an
+circuit designer Would like.
+50 address. The Write port has a data input and an address input.
+In one aspect, a method for verifying that a circuit design
+The apparatus comprises a shadoW read port corresponding to
+functions as desired is disclosed. The circuit design com
+the Write port. The shadoW read port comprises an address
+input that receives an address from the address input of the
+prises a random access memory (RAM). The RAM comprises
+at least one Write port and a plurality of memory locations for
+Write port, and a data output. The apparatus also comprises a
+storing data. Each of the plurality of memory locations com 55 buffer. The buffer is in communication With the address input
+of the RAM. The buffer also is in communication With the
+prises an address. The method comprises emulating the cir
+data output of the shadoW read port. The buffer has an address
+cuit design in a hardWare logic emulation system. Immedi
+ately prior to Writing data to a selected one of the plurality of
+output and a data output. The apparatus also comprises a ?rst
+multiplexer feeding the address input on the Write port. The
+memory locations in the RAM, the method comprises reading
+the data stored at the selected one of the plurality of memory 60 ?rst multiplexer has a ?rst input in communication With the
+locations in the RAM. The method also comprises storing
+address output of the buffer. The ?rst multiplexer has a second
+input in communication With the address input of the RAM.
+data read from the selected one of the plurality of memory
+locations in the RAM in a selected memory location Within a
+The apparatus comprises a second multiplexer feeding the
+data input on the Write port. The second multiplexer has a ?rst
+buffer. After a checkpoint, the method comprises transferring
+the data stored at the selected memory location Within the 65 input in communication the data output of the buffer. The
+second multiplexer has a second input in communication With
+buffer to the selected one of the plurality of memory locations
+the data input of the RAM. The ?rst multiplexer and the
+in the RAM. The method also comprises observing the data
+
+US 7,440,884 B2
+5
+
+6
+
+second multiplexer each have a select input that switches
+
+fourth multiplexer each having a select input that sWitches
+
+betWeen a ?rst mode and a second mode.
+
+betWeen a ?rst mode and a second mode.
+
+In another aspect, the buffer is in communication With a
+state machine.
+
+In another aspect, the ?rst mode alloWs signals from the
+address input of the RAM to be fed to the address input on the
+
+Write port by the ?rst multiplexer and signals from the data
+input of the RAM to be fed to the data input on the Write port
+
+by the second multiplexer.
+In another aspect, the second mode alloWs signals from the
+address output of the buffer to be fed to the address input on
+
+the Write port by the ?rst multiplexer and signals from the data
+output of the buffer to be fed to the data input on the Write port
+
+by the second multiplexer.
+
+In another aspect, a method for manipulating a circuit
+design comprising a RAM so that the circuit design can be
+
+debugged is disclosed. The RAM comprises a Write port and
+a plurality of memory locations for storing data. Each of the
+plurality of memory locations comprises an address. The
+method comprises inserting a shadoW read port into the cir
+cuit design corresponding to the Write port. The shadoW read
+port comprises an address input that receives an address from
+
+the integrated circuit design. The shadoW read port further
+comprises a data output. The method also comprises sched
+uling the shadoW read port to read data stored at a selected
+
+memory address immediately prior to Writing data into the
+selected memory address by the Write port. The method also
+comprises interconnecting the data output of the shadoW read
+
+In another aspect, the apparatus comprises a state machine
+in communication With the buffer.
+port to a buffer. The buffer stores data read in the scheduling
+In another aspect, the state machine controls Which data
+step in a selected memory location. The buffer comprises a
+and addresses stored in the buffer are read out of the address
+data output and an address output. The method also comprises
+output and the data output of the buffer When the apparatus is 20 inserting a ?rst multiplexer into the circuit design such that
+in the second mode.
+the ?rst multiplexer feeds an address input on the Write port.
+The ?rst multiplexer has a ?rst input in communication With
+In another aspect, an apparatus for verifying that a circuit
+an address input from the circuit design. The method also
+design functions as desired is disclosed. The circuit design
+comprises inserting a second multiplexer into the circuit
+comprises a RAM, Which comprises a ?rst Write port and a
+second Write port. The ?rst Write port comprises a ?rst data 25 design such that the second multiplexer feeds a data input on
+input and a ?rst address input. The second Write port com
+the Write port. The second multiplexer has a ?rst input in
+communication With a data input from the circuit design. The
+prises a second data input and a second address input. The
+
+RAM also comprises ?rst design data input, a ?rst design
+method also comprises interconnecting the address output of
+the buffer to a second input of the ?rst multiplexer. The
+address input, a second design data input and a second design
+address input, and a plurality of memory locations for storing 30 method also comprises interconnecting the data output of the
+data. Each of the plurality of memory locations comprises an
+address. The apparatus comprises a ?rst shadoW read port that
+corresponds to the ?rst Write port. The ?rst shadoW read port
+comprises an address input that receives an address from the
+
+buffer to a second input of the second multiplexer. After a
+
+checkpoint, the method comprises transferring the data stored
+at the selected memory location Within the buffer to the
+selected one of the plurality of memory locations in the RAM.
+
+?rst design address input. The ?rst shadoW read port further 35 Then the method comprises observing the data stored in the
+comprises a data output. The apparatus also comprises a
+second shadoW read port that corresponds to the second Write
+
+port. The second shadoW readport comprises an address input
+
+selected one of the plurality of memory locations in the RAM
+
+after the transferring step.
+In another aspect, the transferring step further comprises
+
+that receives an address from the second design address input.
+sending data stored at the selected memory locations Within
+The second shadoW read port further comprises a data output. 40 the buffer in a last in, ?rst out order such that each of the
+A ?rst buffer in communication With the ?rst design address
+selected one of the plurality of memory locations in the RAM
+is reWound to states held prior to the checkpoint.
+input and With the data output of the ?rst shadoW read port is
+also present. The ?rst buffer has an address output and a data
+
+In another aspect, the observing step further comprises
+
+output. The apparatus further comprises a second buffer. The
+second buffer is in communication With the second design
+address input. The second buffer is also in communication
+With the data output of the second shadoW read port. The
+
+sending data stored at the selected memory locations Within
+the buffer in a ?rst in, last out order such that each of the
+selected one of the plurality of memory locations in the RAM
+is restored to a state held prior to the checkpoint.
+second buffer has an address output and a data output. A ?rst
+In yet another aspect, a method for verifying that a circuit
+design functions as desired by using a functional veri?cation
+multiplexer is included that feeds the ?rst address input on the
+?rst Write port. The ?rst multiplexer has a ?rst input in com 50 system is disclosed Where the circuit design comprising a
+munication With the address output of the second buffer. The
+random access memory (RAM). The RAM comprises at least
+?rst multiplexer has a second input in communication With
+one Write port and a plurality of memory locations. The
+
+method comprises running the circuit design in the functional
+veri?cation system. Immediately prior to Writing data into the
+has a ?rst input in communication the data output of the 55 RAM, reading the data. The method also comprises storing
+the data in a buffer. At a checkpoint, the data stored in the
+second buffer. The second multiplexer having a second input
+buffer is read in reverse order from Which the data Was Written
+in communication With the ?rst design data input. A third
+
+the ?rst design address input. A second multiplexer fees the
+?rst data input on the ?rst Write port. The second multiplexer
+
+multiplexer feeds the ?rst address input on the second Write
+into the buffer. As the data is read from the buffer, the data is
+Written into the RAM.
+port. The third multiplexer has a ?rst input in communication
+With the address output of the ?rst buffer. The third multi 60
+In another aspect, the functional veri?cation system com
+plexer has a second input in communication With the second
+prises a hardWare logic veri?cation system.
+design address input. A fourth multiplexer feeds the ?rst data
+In yet another aspect, the hardWare logic veri?cation sys
+input on the second Write port. The fourth multiplexer has a
+tem can comprise a processor based emulation system. The
+?rst input in communication With the data output of the ?rst
+hardWare logic veri?cation system can also comprise a ?eld
+buffer. The fourth multiplexer has a second input in commu 65 programmable gate array (FPGA) based emulation system.
+nication With the second design data input. The ?rst multi
+In yet another aspect, the functional veri?cation system
+
+plexer, the second multiplexer, the third multiplexer and the
+
+comprises a softWare simulator. In yet another aspect, a
+
+US 7,440,884 B2
+7
+
+8
+
+method for verifying that a circuit design functions as desired
+is disclosed. The circuit design comprises a random access
+memory (RAM). The RAM comprising at least one Write port
+and a plurality of memory locations. The method comprises
+running the circuit design in a ?rst functional veri?cation
+
+can be a ?eld programmable gate array (FPGA) based emu
+lation system. The ?rst functional veri?cation system can also
+comprise a softWare simulator.
+can comprise a softWare simulator. The second functional
+
+system. Immediately prior to Writing data into the RAM, this
+
+veri?cation system can also comprise a hardWare logic veri
+
+data is read. The data is transferred to a system external from
+the ?rst functional veri?cation system. At a checkpoint, the
+data in the external system is reconstructed to create a recon
+
+?cation system.
+The above and other preferred features of the invention,
+including various novel details of implementation and com
+
+In another aspect, the second functional veri?cation system
+
+structed memory Which corresponds to the plurality of
+
+bination of elements Will noW be more particularly described
+
+memory locations of the RAM at a predetermined time. The
+
+With reference to the accompanying draWings and pointed out
+in the claims. It Will be understood that the particular methods
+and circuits embodying the invention are shoWn by Way of
+
+reconstructing step comprises reading the previously stored
+data in a last in, ?rst out order and Writing the previously
+stored data into a memory in the external system, thereby
+creating the reconstructed memory.
+
+illustration only and not as limitations of the invention. As
+
+Will be understood by those skilled in the art, the principles
+and features of this invention may be employed in various and
+
+In yet another aspect, after reconstructing the data, the
+
+numerous embodiments Without departing from the scope of
+the invention.
+
+reconstructed memory is transferred to the ?rst functional
+veri?cation system. The reconstructed memory is Written into
+the RAM.
+
+In another aspect, after reconstructing the data, the con
+
+20
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+structed memory is transferred to a second functional veri?
+
+cation system. The ?rst functional veri?cation system can
+
+Reference is made to the accompanying draWings in Which
+
+comprise a hardWare logic veri?cation system and the second
+
+are shoWn illustrative embodiments of aspects of the inven
+
+tion, from Which novel features and advantages Will be appar
+functional veri?cation system can comprise a softWare simu
+lator.
+25 ent.
+FIG. 1 is a logic diagram shoWing a memory in a DUV after
+In another aspect, a method for verifying that a circuit
+a shadoW read port has been inserted therein.
+design functions as desired by using a functional veri?cation
+FIG. 2 is a logic diagram shoWing a memory in a DUV With
+system is disclosed. The circuit design comprises a random
+reWind logic inserted therein.
+access memory (RAM) that comprises at least one Write port
+FIG. 3 is a logic diagram shoWing a multiport memory in a
+and a plurality of memory locations. The method comprises 30
+DUV With shadoW read ports and reWind logic inserted
+running the circuit design in the functional veri?cation sys
+therein.
+tem, saving all Write operations in a buffer. Each of the Write
+FIG. 4 is a logic diagram shoWing circuitry alloWing
+operations comprises an address and data to be stored at the
+memory stored in a DUV to be reconstructed.
+address. The address and the data to be stored at the address
+FIG. 5 is a block diagram illustrating a multiport memory.
+being stored in a temporal order corresponding to the order in 35
+FIG. 6 is a diagram shoWing hoW memory stored in a
+Which the Write operations took place. An image of the RAM
+circular buffer can be organiZed.
+comprised of at least the addresses Where the data changed
+FIG. 7 is a timeline shoWing illustrating hoW memory
+during the Write operation is reconstructed by replaying each
+reWind can take place over a time period.
+of the Write operations that are stored in the buffer. The image
+FIG. 8 is a table demonstrating hoW the system keeps track
+40
+is Written into the functional veri?cation system.
+of the temporal ordering or the Write operations in an embodi
+In another aspect, the functional veri?cation system can
+ment disclosed herein.
+FIG. 9 is a schematic of a circuit used to implement mul
+
+comprise a hardWare logic veri?cation system. The hardWare
+logic veri?cation system can be a processor based emulation
+system. The hardWare logic veri?cation system can also be a
+
+?eld programmable gate array (FPGA) based emulation sys
+
+tiport memories With single port RAMs.
+45
+
+tem. The functional veri?cation system can also comprise a
+softWare simulator.
+In another aspect, a method for verifying that a circuit
+
+DETAILED DESCRIPTION OF THE DRAWINGS
+
+Turning to the ?gures, the presently preferred apparatus
+
+and methods of the present invention Will noW be described.
+design functions as desired by using a ?rst functional veri?
+As Will noW be seen, one embodiment has three major
+cation system is disclosed. The circuit design comprises a 50
+components. These components are “capture”, “reWind” or
+random access memory (RAM) that comprises at least one
+“reconstruction”, and “replay”. Capture is performed While
+Write port and a plurality of memory locations. The method
+the DUV is running in the emulator and in the context of the
+comprises running the circuit design in the ?rst functional
+various embodiments of the present inventions refers to the
+veri?cation system and saving all Write operations in a buffer.
+Each of the Write operations comprises an address and data to 55 capture of memory Write operations. As Will noW be shoWn,
+memory Write operation data is captured into a circular buffer.
+be stored at the address. The address and the data to be stored
+The depth of this circular buffer determines the length of the
+at the address being stored in a temporal order corresponding
+time interval for reWind or reconstruction, i.e., the trace Win
+to the order in Which said Write operations took place. An
+doW.
+image of the RAM comprised of at least the addresses Where
+
+the data changed during the Write operation is reconstructed 60
+by replaying each of the Write operations that are stored in the
+buffer. The image is Written into a second functional veri?
+cation system.
+In yet another aspect, the ?rst functional veri?cation sys
+
+Initially, it must be noted that mo st of the discussion herein
+of the various embodiments Will be made in the context of
+
+logic gates. In processor-based emulation systems, the meth
+ods are implemented by compiling the logic into Boolean
+expressions that Will be executed by the processors. To the
+
+tem can comprise a hardWare logic veri?cation system. The 65 user of the emulation system, the output of the processor
+based emulator is similar to that of an FPGA-based emulator.
+hardWare logic veri?cation system can be a processor based
+emulation system. The hardWare logic veri?cation system
+HoWever, the manner in Which the emulator’s output Was
+
+US 7,440,884 B2
+10
+generated differs. In FPGA-based emulation systems, the
+logic referred to herein Will be implemented by the logic
+elements (sometimes referred to as con?gurable logic blocks,
+or CLBs). The various embodiments disclosed herein can be
+
+applied to both types of emulators.
+The manner in Which memory Write operations are cap
+tured Will noW be discussed With reference to FIG. 1. As
+
+shadoW read port 30 and a data input 42 on circular buffer 40.
+
+Likewise, the data pin 38 on the shadoW read port 30 outputs
+data read from the memory to data net 35, Which is then input
+to circular buffer 40.As Will be described later, circular buffer
+40 is used for memory reWind. These modi?cations are such
+that address net 34 and data net 35 must be brought off chip
+and routed to circular buffer 40, Which is preferably a separate
+
+discussed, almost every DUV today Will contain a memory
+circuit 20. Typical memory circuits 20 are arranged such that
+
+memory chip.
+
+they have a plurality of memory locations (not shoWn). Each
+ber of bits. Memory circuits are typically classi?ed by the
+number of memory locations they have (often referred to as
+the “depth” of the memory circuit) and the number of bits that
+
+ministic. Thus, While the emulator is running the DUV
+thereon, each shadoW read port 3 0 read operation is scheduled
+to be performed before the memory’s Write operation via its
+corresponding Write port 24. The reason for this is that When
+the DUV is Writing data into an address in the memory 20, the
+
+can be stored in each location (often referred to as the “Widt ”
+
+read port of that memory 20 is set to “read” that address
+
+memory location has an address that can store a certain num
+
+Note that memory access in the DUV is preferably deter
+
+before the Write occurs. The result of this shadoW read opera
+of the memory circuit). Therefore, a memory circuit having
+thirty-tWo thousand locations With each location containing
+tion is stored in circular buffer 40 (both the data stored in that
+eight bits Would be called a “thirty-two thousand by eight”
+address and address itself are stored). The result of the read
+operation is stored in the circular buffer 40. Thus, the circular
+(i.e., 32K><8) memory circuit. When the memory circuit has
+multiple ports, the memory circuit is further de?ned by the 20 buffer 40 Will hold the contents of memory in the user’s
+number of Write ports and the number of read ports. In a
+design (the data stored for each memory location along With
+its address). Note that this functions properly because the
+typical multi-port memory implemented in a DUV, data can
+Write address net 34 and output pin 38 on the shadoW read port
+be Written to memory locations through multiple Write ports
+30 Write this information into the circular buffer 40 synchro
+and read from memory locations through multiple read ports.
+In order to capture memory Write operations, the netlist of 25 nously.
+As seen in FIG. 1, circular buffer 40 has a address pin.
+the DUV is modi?ed. For every Write port 20 in each memory
+When the concepts described herein are implemented in a
+in the DUV, a shadoW read port 30 is created and inserted into
+the DUV. Creation of shadoW read ports 30 and insertion into
+processorbased emulation system, the address pin on circular
+
+the DUV preferably takes place during compilation, although
+
+buffer 40 is in communication With a state machine 45, Which
+it can take place at other times. ShadoW read port 30 com 30 controls the addressing of the data stored therein. This state
+prises an address input 32 and a data output 38. Write port 20
+machine increments the address (i.e., the locations Were the
+
+comprises a data input 24 that Will receive the data to be
+Written into the memory of the DUV and an address input 22
+
+data stored for each memory location along With its address
+from the memory 20 in the DUV) every execution cycle.
+When in reWind mode, described beloW With respect to FIGS.
+
+that Will point to the particular memory location that the data
+Will be Written to.Address data is provided to the address port 35 1-3, the state machine decrements the address every execu
+22 by an address net 34. Write data is provided to data input
+tion cycle.
+ReWind mode Will be discussed With reference to FIG. 2.
+24 by net 36.
+ReWind is performed after initial design execution reaches
+In addition, a circular buffer 40 is used. Circular buffer 40
+user de?ned checkpoints. ReWind comprises playing back
+Will preferably be a separate memory chip such as a dynamic
+random access memory (DRAM), although a processor mod 40 every memory Write operations captured during the trace
+ule or FPGA having on-chip memory could be designed such
+WindoW. Of course, in some embodiments, only a selected
+number of Write operations need be played back. In order for
+that circular buffers Were contained thereon. In a processor
+reWind to Work, the presently preferred embodiments require
+based emulator, each memory Write operation in the DUV
+that additional reWind logic be present in the DUV. Like the
+Will be captured at every step in the execution cycle through
+shadoW read ports 30. An execution cycle occurs in the pres 45 shadoW read ports 30, the presently preferred embodiments
+ently preferred processor-based emulator as folloWs. During
+insert this reWind logic into the DUV, preferably during com
+pilation.
+emulation, a sequencer on each module (e.g., integrated cir
+In addition to inserting shadoW read ports 30 into the DUV,
+cuit) that contains the processors increments through a pro
+
+grammed number of steps and may repeat, until halted by the
+
+reWind logic is inserted into the DUV, preferably at compile
+
+emulation support facilities. Each revolution of the sequencer 50 time. ReWind logic is preferably comprised of ?rst multi
+
+plexer 50 and second multiplexer 52. First multiplexer 50 is
+corresponds to a single clock cycle of the emulated design.
+preferably a tWo-input multiplexer With a ?rst input being a
+The sequencer effectively divides the emulated path clock
+data output from circular buffer 40 and a second input being
+cycle into multiple, e.g., 256, steps Where each step corre
+the address signal from the DUV. The select input 54 for the
+sponds to the evaluation of one logic gate of the emulated
+55 ?rst multiplexer 50 is a signal that is set for either normal
+design. In FPGA-based emulators, there is no execution.
+In contrast to processor based systems, FPGA based sys
+tems do not utiliZe a single central clock Which canbe used for
+
+de?ning an execution cycle. FPGA systems can usually
+accept a set of clocks that are asynchronous, meaning that
+
+emulation mode or for reWind mode. Second multiplexer 52 is
+
+also preferably a tWo-input multiplexer With a ?rst input
+
+being a data output from the circular buffer and a second input
+being a data signal from the DUV. The select input 54 is the
+each clock can generally not be derived from another clock. In 60 same as the ?rst multiplexer 50, namely a signal that selects
+betWeen normal emulation mode and reWind mode. When the
+some FPGA systems it is not even possible to knoW Which
+signals are the clock signals. Any input signal can serve as a
+emulator is in emulation mode, the ?rst multiplexer 50 and the
+clock.
+second multiplexer 52 receive a signal on their select inputs
+As also seen in FIG. 1, the DUV is modi?ed such that
+that selects the address and design signals from the DUV,
+address net 34 present in the DUV that normally communi 65 meaning that the memory 20 operates just as in FIG. 1. In
+cates With the address port 22 of the memory in the DUV is
+contrast, When the emulator is in reWind mode, the ?rst mul
+also placed in communication With address port 32 on the
+tiplexer 50 and second multiplexer 52 receive a signal on their
+
+US 7,440,884 B2
+11
+
+12
+
+select inputs that selects the address and design signals from
+
+stored memory contents that Were stored outside of the trace
+
+the circular buffer 40. At approximately the same time this
+
+WindoW. Because the value of the select input 54 is such that
+the select input 54 on ?rst multiplexer 50 and second multi
+plexer 52 is set such that the memory address and the data
+stored at that address in circular buffer 40 are passed through
+
+reWind signal is presented on the select inputs of ?rst multi
+plexer 50 and second multiplexer 52, the clock that drives the
+circular buffer 40 begins to decrement such that data and
+address information stored in the circular buffer 40 is output
+to the corresponding data input on the ?rst multiplexer 50 and
+the corresponding address input on the second multiplexer
+52.
+
+multiplexers 50 and 52 in replay mode, Write port 20 Writes
+the data stored in circular buffer 40 at the appropriate address.
+Because the circular buffer 40 has a LIFO arrangement, the
+user can reWind the state of the memory, step by step Within an
+
+Referring to both FIG. 1 and FIG. 2, the operation of a
+
+execution cycle, thereby decrementing the state of the design
+
+memory in a DUV Will noW be discussed. During a trace
+
+in the reverse order in Which the design ran through the trace
+WindoW.
+
+WindoW, the DUV is exercised by external signals such as
+signals from a target system, test vectors, simulation stimu
+
+The emulator enters replay mode after full design contents
+(i.e., data stored in the memories, data stored in state devices
+and the values of the primary inputs of the DUV) are restored
+to the values they had at the target execution cycle. The target
+through the ?rst Write port 20, the data (e. g., Word to be
+execution cycle is that point in time in the emulation of a
+stored) is input to the memory on data net 36 While the address
+for that Word Will be input to the memory on address net 34.
+design that the user needs visibility of memory states in order
+The data signal passes through data net 36 to the second input
+to debug the design. This can be many things, for example a
+on multiplexer 52 and the address passes through address net 20 speci?c point in time or a speci?c state of the memory. The
+manner in Which contents of state devices and values of
+34 to the second input on multiplexer 50. Note that during the
+primary inputs are restored is beyond the scope of this dis
+trace WindoW, the select input 54 for multiplexers 50 and 52
+closure.
+are set such that the ?rst multiplexer 50 and second multi
+The manner in Which the multiport memories are arranged
+plexer 52 select the inputs from the user design.
+To alloW for memory reWind, a shadoW read operation is 25 using the concepts disclosed herein Will be described With
+scheduled prior to every Write operation. ShadoW read opera
+reference to FIG. 3. As discussed, the various embodiments
+tion utiliZes the shadoW read port 30 and involves the same
+disclosed herein modify the DUV by inserting a shadoW read
+address that Will be Written using Write port 20. Thus, the
+port into the DUV for each Write port. In a multiport memory
+containing more than one Write port, more than one shadoW
+address being transmitted to Write port 20 is also input to
+shadoW read port 30. By sending this address to the shadoW 30 read port Will be inserted. In other Words, in the preferred
+read port 30, the data stored in that address is output through
+embodiments, there Will be one shadoW read port for each
+data output 38 of shadow read port to circular buffer 40. In the
+Write port in the memory of the user’s design. As also dis
+closed above, the various embodiments insert reWind logic
+memory reWind embodiments, the address and data are stored
+into the DUV that preferably comprises multiplexers that feed
+in the circular buffer 40 in a last in, ?rst out (“LIFO”) arrange
+ment, Which alloWs the user to decrement the state of the 35 the address and data inputs to the Write ports.
+The logic diagram of FIG. 3 shoWs an exemplary embodi
+memory in the DUV on a step by step basis (a step being a part
+of an execution cycle), until the beginning of the trace Win
+ment of a memory 100 from a DUV having tWo Write ports.
+The example of FIG. 3 is only an example, as the various
+doW is reached. As discussed above, a state machine 45 in
+communication With the address pin on the circular buffer 40
+embodiments of the present invention are not limited to a
+controls this.
+40 memory having only tWo Write ports. First Write port 12011 has
+an address input and a data input. The address input on ?rst
+Immediately after the shadoW read operation takes place
+Write port 12011 is the output of multiplexer 15011. The data
+for a particular memory address, the Write operation for that
+input on ?rst Write port 12011 is the output of multiplexer
+same memory address Will take place. HoWever, because the
+previous value stored at that memory address is noW stored in
+15211. As in the embodiments described above, multiplexer
+the circular buffer 40, it is available for restoration at a later 45 150a preferably has tWo inputs, the ?rst being a net carrying
+the Write address for the ?rst Write port in the memory in the
+time. During a Write operation, the memory address from
+DUV. The second input to multiplexer 15011 is an address
+address net 34 passes through multiplexer 50 and into the
+stored in second circular buffer 14019. The reason for placing
+address input for the Write port 20. Likewise, the data to be
+the address output from second circular buffer 140!) on the
+Written into that address passes from net 36, through multi
+plexer 52 and into Write port 20, Which Writes that data into 50 input of multiplexer 152a Will be discussed beloW. Multi
+plexer 152a preferably has tWo inputs. The ?rst input to
+the selected address of the memory.
+The emulator Will generally go into reWind mode When a
+multiplexer 15211 is a net carrying the data to be stored in the
+checkpoint is hit. Such checkpoints can be a trigger, a collec
+memory of the DUV. The second input to multiplexer 15211 is
+data stored in second circular buffer 14019. The reason for
+tion of events, a speci?c point in time that the user selects, or
+some other condition. To go into reWind mode, the select 55 placing the data that is output from second circular buffer
+140!) on the input of multiplexer 152a Will be discussed
+input 54 on ?rst multiplexer 50 and second multiplexer 52 is
+beloW. Multiplexers 150a and 15211 have as their select inputs
+set such that the memory address and the data stored at that
+a “sWitch” that selects betWeen normal mode and reWind
+address are passed through multiplexers 50 and 52, respec
+mode. Multiplexers 150a and 15211 are preferably inserted at
+tively, and through Write port 20. Once select signal is
+sWitched to reWind, the emulator Will operate in reWind mode. 60 compile time. LikeWise, ?rst shadoW read port 13011 is
+When in reWind mode, the state machine 45 communicating
+inserted into the DUV, preferably at compile time. An input to
+With the address pin on the circular buffer 40 begins to dec
+?rst shadoW read port 13011 is the net 1341) carrying the Write
+rement. This alloWs the contents of the memory in the DUV to
+address for the ?rst Write port 12011 in the memory of the
+DUV. The output of ?rst shadoW read port 13011 is input to a
+be restored, decrement by decrement, until a desired point is
+reached. Note that the contents of the memory can only be 65 data input of ?rst circular buffer 14011. First circular buffer
+lus, etc, along With one or more clock signals. When the
+design being emulated attempts to Write data into a memory
+
+reWound as far back to their state at the beginning of the trace
+WindoW. This is because the circular buffer Will not have
+
+14011 has an input that receives an output from ?rst state
+machine 14511. As discussed above, ?rst state machine 145a
+
+US 7,440,884 B2
+13
+
+14
+
+addresses the memory locations within ?rst circular buffer
+
+address in the DUV is output through data output 138 of ?rst
+
+140a during rewind. As discussed above, the output of the ?rst
+
+shadow read port 13011 to ?rst circular buffer 140a.
+
+shadow read port 13011 is the data that is stored at the memory
+
+address, along with that memory address.
+The address input on second write port 12019 is the output of
+multiplexer 15%. The data input on second write port 12019 is
+the output of multiplexer 15219. As in the embodiments
+described above, multiplexer 150!) has two inputs, the ?rst
+being a net carrying the write address for the second write port
+in the memory in the DUV. The second input to multiplexer
+150!) is an address stored in ?rst circular buffer 14011. The
+reason for placing the address output from ?rst circular buffer
+14011 on the input of multiplexer 152!) will be discussed
+below. Multiplexer 1521) also has two inputs. The ?rst input to
+multiplexer 152!) is a net carrying the data to be stored in the
+memory of the DUV. The second input to multiplexer 152!) is
+data stored in ?rst circular buffer 14011. The reason for placing
+the data that is output from ?rst circular buffer 14011 on the
+
+input of multiplexer 152!) will be discussed below. Multiplex
+
+Immediately after the shadow read operation takes place
+for a particular memory address, the write operation for that
+same memory address will take place. However, because the
+previous value stored at that memory address is now stored in
+the ?rst circular buffer 140a, it is available for restoration at a
+
+later time. During a write operation, the memory address
+from address net 134a passes through multiplexer 150a and
+into the address input for the ?rst write port 12011. Likewise,
+the data to be written into that address passes from net 13611,
+
+through multiplexer 152a and into ?rst write port 12011, which
+writes that data into the selected address of the memory.
+As discussed, when the emulator goes into rewind mode,
+the select input 154 on ?rst multiplexer 150a and second
+multiplexer 15211 is set such that the memory address and the
+data stored at that address that are stored in the ?rst circular
+
+buffer 14011 are passed through multiplexers 15019 and 152b,
+respectively, and through second write port 12019. Second
+
+ers 15019 and 1521) have as their select inputs a “switch” that 20 write port 1201) then writes this data at proper address. In
+
+selects between normal mode and rewind mode. Multiplexers
+other words, when in rewinding, the second write port 12%
+functions as the mirror write port for the ?rst write port 12011.
+15019 and 15219 are preferably inserted at compile time. Like
+The reason for using mirror write ports is as follows. When
+wise, second shadow read port 13019 is inserted into the DUV,
+preferably at compile time. An input to second shadow read
+the emulator is running through a trace window, data is being
+port 13019 is the net carrying the write address for the ?rst 25 written to locations within the memory. During each write
+operation, the data stored at these locations is read from the
+write port in the memory of the DUV. The output of second
+shadow read port 13019 is the data that is stored at the memory
+memory in the DUV by the shadow read port and stored in the
+circular buffers 140a, 140b, as is the address. When the
+address, along with that memory address.
+For memories with multiple write ports as in the example
+memory enters rewind, the execution cycle will be played
+ofFIG. 3, every write port (e.g., write ports 120a and 12019) is 30 backwards, meaning that data to be stored at a particular
+address must be written through its mirror write port.
+fed with data from a shadow read port corresponding to
+another write port that will be referred to as a mirror write
+If the mirror write port were not used, the memory writes in
+port. In the example in FIG. 3, ?rst circular buffer 140a
+a processor based emulation system would be deterministi
+captures data from ?rst shadow read port 13011 inserted into
+cally wrong. For example, assume that at some cycle, both
+the DUV for the ?rst write port of the memory in the DUV. 35 ports of a two write port memory write to the same address A.
+Further assume that port one writes data D1 followed by the
+Likewise, second circular buffer 140!) captures data from
+second shadow read port 13019 inserted into the DUV for the
+port two writing data D2. Also assume that data at address A
+before both of these write operations was D. Shadow read port
+second write port of the memory in the DUV. Second circular
+buffer 140!) has an input that receives an output from a second
+one will store data D for address A, then shadow read port two
+state machine 14519. As discussed above, second state 40 will store data D1 for this same address A. If during rewind,
+machine 1451) addresses the memory locations within second
+write ports are not mirrored, then port one will write data D
+followed by port two writing data D1. After these two write
+circular buffer 140!) during rewind. During memory rewind,
+?rst circular buffer 140a feeds the same memory instance
+operations, address A will store wrong value D1 instead of
+(e. g., memory address along with the data stored at that
+correct initial value D. On the hand, if ports are mirrored, then
+address) through second write port 1201). Thus, in this 45 during rewind port one writes data captured via shadow read
+
+example, during rewind, second write port 12019 functions as
+the mirror write port for ?rst write port 12011. Likewise, ?rst
+
+port two, which is D1, followed by port two writing data
+captured via shadow port one, namely D. Hence correct initial
+
+write port 12011 functions as the mirror write port for second
+
+data D is stored at address A after both writes.
+
+write port 12019).
+
+Note that mirroring of write ports is set up during design
+
+The reason for using mirrored write ports will now be 50 compilation according to their scheduling within a single
+execution cycle. For a write port that is scheduled to write at
+discussed. During a trace window, the DUV is exercised by
+the Nth step counting forward from the beginning of execu
+external signals such as signals from a target system, test
+tion cycle, its mirror write port to be the one that is scheduled
+vectors, simulation stimulus, etc. When the design being
+to write at the Nth step counting backward from the end of
+emulated attempts to write data into a memory through the
+
+?rst write port 12011, the data (e.g., word to be stored) is input 55 execution cycle.
+Note that the multiport memory shown in FIG. 3 is merely
+
+to the memory on data net 136a and the address for that word
+will be input to the memory on address net 134a. During the
+
+trace window, the select inputs 154 of multiplexers 150a and
+
+an example. Many more ports, including an odd number of
+ports, can be utiliZed. For example, in a multiport memory
+
+15211 are set such that the address and data for that address are
+have ?ve ports, port one, port two, port three, port four and
+passed therethrough and into the ?rst write port 12011. To 60 port ?ve, port ?ve would function as the mirror write port for
+allow for memory rewind, a shadow read operation is sched
+port one (and vise versa), port four would function as the
+uled prior to every write operation. Shadow read operation
+mirror write port for port two (and vise versa) and port three
+
+utiliZes the ?rst shadow read port 13011 and involves the same
+
+would function as the mirror write port for itself.
+
+A manner in which the contents of a memory in a DUV can
+address that will be written using ?rst write port 12011. Thus,
+the address being transmitted to ?rst write port 12011 is also 65 be restored will now be discussed with reference to FIG. 4. In
+input to ?rst shadow read port 13011. By sending this address
+this embodiment, the data and address values for each write
+port is recorded directly from beginning of emulation or
+to the ?rst shadow read port 13011, the data stored in that
+
+US 7,440,884 B2
+15
+
+16
+
+simulation time (time Zero) during the capture stage. Data can
+be captured either every main clock cycle, or only When there
+
+The same concepts discussed above are applicable to
+
+implementing the methods disclosed herein for FPGA-based
+emulation systems. There are some differences in implemen
+tation, Which Will noW be discussed. Most of the differences
+in implementation are due to the fact that in FPGA based
+systems, there is no single central clock Which can be used for
+
+is a Write request to the memory, in order to reduce the amount
+
+of recorded data. In the case Where data is only captured When
+there is a Write request, the data can be organized in blocks so
+
+that only the time for the beginning of each block needs to be
+knoWn during the restore stage.
+In this particular embodiment, shadoW read ports are not
+used. The DUV is, hoWever, modi?ed by insertion of addi
+tional logic. In this embodiment, the DUV is modi?ed by
+
+de?ning a basic cycle like that present in processor based
+systems. FPGA systems can usually accept a set of clocks that
+are asynchronous (i.e. one cannot be derived from another),
+Whereas processor based emulators, While being able to emu
+
+insertion of a ?rst multiplexer 62 and a second multiplexer 64.
+
+nously internally. In fact, in some FPGA systems, the system
+
+late designs With asynchronous clocks, operate synchro
+
+First multiplexer 62 is preferably a tWo input multiplexer, the
+output of Which feeds the address input to Write port 20.
+Second multiplexer 64 is preferably a tWo input multiplexer,
+though output of Which fees the data input of Write port 20.
+First input to ?rst multiplexer 62 is the address net 34 from the
+DUV (i.e., the user’s design). First input to second multi
+
+may not even knoW Which signals input to the emulator are
+clock signals. Any input signal can serve as a clock.
+
+The order in Which Write operations in multi-port memo
+ries takes place in an FPGA based system is also an issue
+
+because the Write order betWeen tWo Write ports that happen
+simultaneously might be determined by a miniscule time
+difference betWeen the tWo Write requests. Since Write
+
+plexer 64 is the data net 36 from the DUV. In this embodi
+ment, the emulator has installed therein a memory circuit 20 requests are not timed by a central clock, more elaborate
+(e.g., a memory chip) that functions as a linear buffer 60.
+mechanisms have to be built to handle the Write ordering
+Linear buffer 60 receives address data from address net 34
+betWeen different Write ports.
+and the data to be stored in that address from data net 36.
+There are at least tWo methods for implementing the con
+Linear buffer 60 has a ?rst output that transmits memory
+cepts disclosed herein in FPGA based systems. A ?rst
+addresses to a second input on ?rst multiplexer 62. Linear 25 method, Which Will be described With reference to FIGS. 5-7,
+buffer also a second output that outputs the data for a particu
+relies on “event driven” methodologies. FIG. 5 shoWs a mul
+lar memory address to a second input on second multiplexer
+tiport memory having tWo Write ports. Write port one is
+
+64. First multiplexer 62 and second multiplexer 64 both have
+
+a select input that selects betWeen normal mode and recon
+struction mode.
+To enter the restore stage, the select input 54 to ?rst mul
+
+comprised of an address input A1 and a data input D1. Write
+port tWo is comprised of an address input A2 and a data input
+30
+
+D2. In FPGA based systems, there is not a basic clock that
+
+de?nes a cycle (i.e., there is no execution cycle like that
+tiplexer 62 and second input 64 are sWitched to reconstruction
+discussed above). Instead, snapshots of the contents of the
+mode. This causes the ?rst multiplexer 62 and second multi
+entire state of the DUV except for the data stored in the RAMs
+plexer 64 to output data input from the linear buffer 60. Linear
+in the DUV are stored in circular buffer (FIG. 6) at speci?c
+buffer 60 is preferably arranged in a FIFO arrangement, 35 predetermined points during emulation. This is illustrated in
+meaning that the Write operations are replayed from time Zero
+FIG. 7, Which shoWs a timeline having an emulation start, a
+of the trace WindoW up to the point in time that the user Wants
+?rst predetermined point and a second predetermined point.
+to restore. Thus, unlike the circular buffer 40 described above,
+During an emulation, each Write operation is stored simulta
+the state machine 65 that drives linear buffer 60 does not need
+neously in the RAM of the DUV and in the circular buffer.
+to decrement. The state machine 65 is preferably synchro 40 Note that in some embodiments, data from Write operations
+niZed With the clock that drives the DUV so that the linear
+are stored in a different circular buffer than other contents of
+buffer 60 increments its oWn memory locations synchro
+the state of the DUV. Like in the processor based implemen
+nously With the Write operations in the memory 20 in the
+tation, shadoW read ports can be used for this operation,
+DUV. Note that the memory chip (or on chip memory, if this
+although other implementations are possible as Well. After
+arrangement is used), must be large enough to capture all of 45 each Write to the circular buffer, the circular buffer address is
+the data generated by the memories from time Zero of the
+advanced by one. At each predetermined point, a marker is
+trace WindoW. Because this method requires large amounts of
+Written into the circular buffer indicating that the Write opera
+memory, part of the linear buffer 60 may reside inside the
+tion stored at this location in the circular buffer corresponds to
+emulator While another part of the linear buffer 60 may reside
+a predetermined point. This is shoWn in FIG. 6. Note that
+in the Workstation that controls the emulator.
+50 predetermined points are preferably set by the user of the
+A variation on the embodiment described With reference to
+FIG. 4 is to periodically store the contents of the entire
+
+veri?cation system.
+When data is Written through different Write ports to the
+
+memory in the DUV (akin to taking a “snapshot” of the entire
+
+same memory location, the data is stored one after the other in
+
+the circular buffer in the same order in Which they are Written
+contents of the memory). The period for taking this snapshot
+is preferably a very large period (e. g. hundreds of thousands 55 into the memory location. In other Words, data from different
+
+or millions of cycles apart). In this embodiment, the restore
+process Would ?rst restore the memory contents from the
+
+Write ports Will be Written one after the other into the circular
+buffer according to the order in Which they Were Written into
+
+latest saved snapshot into the memory of the DUV. The snap
+the memory location of the RAM in the DUV. Thus, during
+shot that Would be restored is preferably the snapshot taken
+reWind, there is no need to knoW Which Write port Wrote the
+immediately prior to the point in time that user Wants to 60 data into the particular memory location, as the data Written
+into the DUV Was stored in the circular buffer in the correct
+restore. After restoring the memory contents With the snap
+order. This means that the reWind phase needs only one Write
+shot, the DUV is replays the Write operations using the
+method described above from the snapshot time. The advan
+port to Write the data into the RAM of the DUV being emu
+lated.
+tage of this embodiment is that it does not require the linear
+buffer 60 to store the entire history of Write operations from 65
+Note that this implementation makes it unnecessary to
+utiliZe mirror Write ports. The reason for this is that unlike
+time Zero of the trace WindoW. Thus, a smaller linear buffer 60
+can be used.
+processor based systems, correct ordering of data Written
+
+US 7,440,884 B2
+17
+
+18
+
+from the circular buffer need not be achieved during rewind
+
+for a given cycle While the second tWo columns shoW the
+
+by reconnecting the ports in the reverse order (i.e., through
+mirroring of the Write ports). In this embodiment, the tempo
+ral ordering of the Write operations stored in the circular
+
+second Write operation for a given cycle. Turning to the
+example shoWn in FIG. 8, in the ?rst cycle, Which is the ?rst
+roW, port 1 is Written before port 2. In the second cycle, only
+port 1 has a Write operation. In the third cycle, port 1 under
+
+buffer can be relied upon to achieve the correct ordering. This
+
+is especially true given that data stored in the circular buffers
+Will be Written into the RAM through only one Write port,
+regardless of hoW many Write ports the RAM in the DUV
+
+goes a Write operation. In the fourth cycle, port 2 has a Write
+operation before port 1. In the ?fth cycle, neither port 1 nor
+
+actually has. Note that if a similar structure is used in a
+
+port 2 undergoes a Write operation. In the ?nal cycle, only port
+1 undergoes a Write operation.
+
+processor based system, mirroring of Write ports Will not be
+necessary in processor based systems.
+
+In many cases, emulation systems can implement a
+memory With multi Write ports (Which We Will call here a
+
+“logic memory cell”) by using a “Wrapper” method. The
+
+It should be noted that this embodiment can also be imple
+mented in a processor based system, Which eliminates the
+need to use mirror Write ports When using processor based
+
+Wrapper uses a simpler memory structure (Which We Will call
+
+the “physical memory cell”) With feWer Write ports (typically
+just a single Write port) 200. A logic circuit that multiplexes
+the Write ports to the logic memory cell 200 using time
+
+veri?cation systems.
+In this method, the number of addresses that are Written
+into the circular buffer depends on the number of Write opera
+
+domain multiplexing is used. This means that during a single
+
+clock cycle of the design, the logic memory cells Write ports
+are multiplexed using a higher frequency clock, so each Write
+This requires that each memory instance has its oWn circular 20 port may Write to the physical memory cell using a different
+buffer, so it can advance independently of circular buffers of
+time slot. When such Wrapper method is used, any of the
+other memory instances.
+methods for reWinding and reconstructing memory contents
+An alternative embodiment Will noW be discussed. In this
+described herein can be applied either to the Write ports of the
+embodiment, a basic clock is generated internally by the
+logic memory cell, or to the Write ports of the physical
+system. This basic clock must be fast enough (e.g., have a 25 memory cell.
+high enough frequency) to sample any net Without missing
+The Wrapper method Will be explained With reference to
+any transition of the fastest clock in the system. In other
+FIG. 9. Memory cell 200 is a single port memory With an
+Words, the frequency of this basic clock must be set high
+address input A, a data input D and a Write enable input WE.
+tions (Which varies depending on What the DUV is doing).
+
+enough so that no signals in the DUV Will change more than
+To convert this memory cell 200 into a dual port memory,
+once during one cycle of the basic clock. Since the user of the 30 additional circuitry is added. A multiplexer 205 feeds the
+
+veri?cation system should knoW the DUV Well enough, the
+address input to the memory 200. A multiplexer 210 feeds the
+user should select the frequency of the basic clock. The basic
+data input to the memory cell 200. Multiplexer 205 has a ?rst
+clock can be used to de?ne “cycles”, thereby making each
+input from the address input A1 of port 1 and a second input
+cycle of the basic clock analogous to the execution-cycle of
+from the address inputA2 of port 2. Multiplexer 210 has a ?rst
+the processor based system. During each such cycle of the 35 input from the data input D1 from port 1 and a second input
+basic clock, no more than a single Write operation can be done
+from the data input D2 from port 2. A state machine 215 has
+to each Write port of any memory. Thus, Write operations are
+a ?rst input from Write enable WE1 from port 1 and a second
+stored the same Way as in processor based systems. The rest is
+input from Write enable WE2 from port 2. State machine 215
+more or less the same as What you Will do in a processor based
+
+system.
+
+has a clock input that receives a fast clock signal, Which
+40
+
+preferably has a frequency much faster than the frequency
+
+As long as each memory in the DUV has no more than one
+
+that the emulator runs at. State machine 215 has a ?rst output
+
+Write port, the methods described above With respect to pro
+cessor based systems can be used. HoWever, When memories
+in the DUV have multiple Write ports, a different approach is
+
+that drives the select inputs of multiplexers 205 and 210. State
+machine 215 has a second output that drives the select input of
+
+a multiplexer 220. Write enable WE1 from port 1 drives a ?rst
+needed. The problem arises When tWo or more Write ports are 45 input on multiplexer 220 While Write enable WE2 from port 2
+
+used to Write data into the memory in the DUV during the
+same cycle of the basic clock. As discussed above, if Write
+order through the various Write ports is not maintained, the
+
+drives a second input on multiplexer 220.
+The various embodiments described herein have been dis
+cussed in terms of utiliZing the hardWare of the emulator to
+memory reconstruction Will not be accurate.
+perform memory restore. The various embodiments disclosed
+Another variation is to add to the steering logic of the 50 herein, hoWever, can also be performed by softWare on a
+memory instance a special circuit that monitors the Write
+Workstation instead of inside the emulator hardWare. The
+operations and determines the actual Write order from the
+manner in Which softWare is used to perform memory resto
+different Write ports, and then records the data in such a Way
+ration is as folloWs. When the reconstructed memory Will be
+that the reconstruction stage can replay them in the exact
+Written to a veri?cation system other than the emulator for
+reverse order Within each cycle. This embodiment relies on 55 Which the DUV Was originally run on, the contents of the
+the temporal ordering of the Write operations in the recon
+memory in the DUV together With the data that Was recorded
+struction stage to achieve the desired effect of Writing the data
+from the Write operations during the capture stage are trans
+for the different Write ports in the correct order. FIG. 8 is a
+ferred to the Workstation that controls the emulator. A soft
+table shoWing an example of hoW the system can keep track of
+Ware program Will then reconstruct the contents of the
+the temporal ordering of the Write operations. This means that 60 memory using the method as described before, and transfer
+the reconstruction stage can actually Write back all the data
+the contents of the reconstructed memory to the alternate
+from the circular buffer into the memory instance through a
+veri?cation system. Alternative logic veri?cation system
+single Write port because the order is determined by correct
+such as softWare simulators alloW the memory operations of
+sequencing them in the time domain. Again, this eliminates
+the DUV to be analyZed using the simulator. When the recon
+the need for mirror ports.
+65 structed memory Will be Written back into the same emulator
+FIG. 8 shoWs the memory Write operations for a tWo port
+Which Was originally running the DUV, the contents of the
+RAM do not need to be read into the Workstation. The con
+memory. The ?rst tWo columns shoW the ?rst Write operation
+
+US 7,440,884 B2
+19
+tents of the buffer (trace or linear) is transferred into the
+Workstation, Where the memory is reconstructed. After recon
+
+struction, the Workstation transfers only those addresses that
+have been changed back into the emulator. Note that if this
+method is utilized, the addresses must be tracked so that the
+addresses that Were Written are knoWn, Which prevents Writ
+
+ing data into incorrect addresses. Regardless of Whether the
+reconstructed memory is transferred to an emulator or
+another veri?cation systems such as another emulator or a
+
+softWare simulator, this reconstruction process can be done
+either on the entire contents of the memory, or just on parts of
+
+the memory that Were affected by the Write operations during
+
+the capture stage (i.e., the trace WindoW). By selectively per
+forming reconstruction on only those parts of the memory in
+the DUV that Were affected by the Write operation during the
+trace WindoW, the amount of data that needs to be transferred
+back and forth betWeen the emulator and the Workstation is
+
+signi?cantly reduced. In addition, less manipulation of the
+netlist may be necessary because, for example, multiplexers 20
+(e. g., multiplexers 50, 52) Will be not be needed at the inputs
+to the Write ports.
+Also note that the methods described herein can also be
+
+used in other systems for simulating designs such as simula
+tion acceleration engines that use specialiZed hardWare, or 25
+softWare simulators. Some modi?cations may be necessary,
+
+hoWever. For example, in a softWare simulator, multiplexers
+Would not be necessary for selection betWeen original design
+
+20
+We claim:
+
+1. An apparatus for restoring memories in a circuit design
+that is being debugged, the circuit design comprising a ran
+dom access memory (RAM), the RAM comprising a Write
+port having a data input and an address input, the RAM
+further comprising a read port and a plurality of memory
+locations for storing data, each of the plurality of memory
+
+locations comprising an address, comprising:
+a shadoW read port corresponding to the Write port, said
+shadoW read port comprising an address input that
+receives an address from an address input of the RAM
+and a data output;
+a buffer, said buffer in communication With the address
+
+input of the RAM, said buffer also in communication
+With said data output of said shadoW read port, said
+buffer having an address output and a data output;
+a ?rst multiplexer feeding the address input on the Write
+port, said ?rst multiplexer having a ?rst input in com
+munication With said address output of said buffer, said
+?rst multiplexer having a second input in communica
+tion With the address input of the RAM;
+a second multiplexer feeding the data input on the Write
+port, said second multiplexer having a ?rst input in com
+munication With said data output of said buffer, said
+second multiplexer having a second input in communi
+cation With the data input of the RAM; and
+said ?rst multiplexer and said second multiplexer each
+having a select input that sWitches betWeen a ?rst mode
+
+and a second mode,
+Wherein said shadoW read port, said buffer, said ?rst mul
+data from the circular or linear buffers). In addition, When
+tiplexer, and said second multiplexer each are imple
+restoring the contents of the memories in a software simula
+mented via a hardWare logic veri?cation system selected
+tor, the memory restore method can be done by a separate
+from a group consisting of a processor-based emulation
+program that is not part of the simulator.
+system and a ?eld programmable gate array-based emu
+Thus, the various embodiments disclosed herein can be 35
+lation system.
+used for either simulating or emulating a digital design. In
+2. The apparatus of claim 1 Wherein said buffer is in com
+addition, the various embodiments disclosed herein are useful
+munication With a state machine.
+
+Write operations and restoration Write operations (i.e., Writing 30
+
+When emulating a design using test vectors or When the emu
+
+3. The apparatus of claim 1 Wherein said ?rst mode alloWs
+signals from the address input of the RAM to be fed to the
+40
+emulation).
+address input on the Write port by said ?rst multiplexer and
+signals from the data input of the RAM to be fed to the data
+The various embodiments disclosed herein may take the
+input on the Write port by said second multiplexer.
+form of a computer program comprising a series of instruc
+4. The apparatus of claim 3 Wherein said second mode
+tions. These instructions may be supplied on computer usable
+media. Common forms of computer-usable media include, 45 alloWs signals from said address output of said buffer to be fed
+to the address input on the Write port by said ?rst multiplexer
+for example: a ?oppy disk, ?exible disk, hard disk, magnetic
+and signals from the data output of said buffer to be fed to the
+tape, any other magnetic medium, CD-ROM, any other opti
+
+lator is operating With a target system (i.e., during in circuit
+
+data input on the Write port by said second multiplexer.
+cal medium, punchcards, papertape, any other physical
+5. The apparatus of claim 4 further comprising a state
+medium With patterns of holes, RAM, ROM, PROM (i.e.,
+programmable read only memory), EPROM (i.e., erasable 50 machine in communication With said buffer.
+
+programmable read only memory), including FLASH
+EPROM, any other memory chip or cartridge, carrier Waves,
+or any other medium.
+
+6. The apparatus of claim 5 Wherein said state machine
+controls Which data and addresses stored in said buffer are
+read out of said address output and said data output of said
+
+buffer When said apparatus is in said second mode.
+Thus, various embodiments of the present invention have
+7. An apparatus for restoring memories in a circuit design
+been described With reference to speci?c embodiments. It 55
+that is being debugged, the circuit design comprising a ran
+Will, hoWever, be evident that various modi?cations and
+dom access memory (RAM), the RAM comprising a ?rst
+changes may be made thereto Without departing from the
+Write port and a second Write port, said ?rst Write port com
+broader spirit and scope of the invention. For example, the
+prising a ?rst data input and a ?rst address input, said second
+reader is to understand that the speci?c ordering and combi
+nation of process actions shoWn in the process How diagrams 60 Write port comprising a second data input and a second
+address input, the RAM further comprising ?rst design data
+described herein is merely illustrative, and the invention can
+input, a ?rst design address input, a second design data input
+be performed using different or additional process actions, or
+and a second design address input, and a plurality of memory
+a different combination or ordering of process actions. The
+
+speci?cation and draWings are, accordingly, to be regarded in
+
+locations for storing data, each of the plurality of memory
+
+an illustrative rather than restrictive sense, and the invention 65 locations comprising an address, comprising:
+is not to be restricted or limited except in accordance With the
+a ?rst shadoW read port that corresponds to the ?rst Write
+
+folloWing claims and their legal equivalents.
+
+port, the ?rst shadoW read port comprising an address
+
+US 7,440,884 B2
+21
+
+22
+
+input that receives an address from the ?rst design
+address input, said ?rst shadow read port further com
+prising a data output;
+a second shadoW read port that corresponds to the second
+Write port, the second shadoW read port comprising an
+address input that receives an address from the second
+
+circuit design can be debugged, the RAM comprising a Write
+port and a plurality of memory locations for storing data, each
+of the plurality of memory locations comprising an address,
+
+the method comprising:
+m
+
+design address input, said second shadoW read port fur
+ther comprising a data output;
+a ?rst buffer, said ?rst buffer in communication With the
+?rst design address input, said ?rst buffer also in com
+munication With said data output of said ?rst shadoW
+read port, said ?rst buffer having an address output and
+
+inserting a shadoW read port into the circuit design corre
+sponding to the Write port, said shadoW read port com
+prising an address input that receives an address from the
+circuit design, the shadoW read port further comprising a
+
+data output;
+scheduling said shadoW read port to read data stored at a
+
+communication With said address output of said second
+
+selected memory address in the RAM immediately prior
+to Writing data into said selected memory address by the
+Write port;
+interconnecting said data output of said shadoW read port to
+a buffer, said buffer storing data read in said scheduling
+step in a selected memory location, said buffer compris
+ing a data output and an address output;
+inserting a ?rst multiplexer into the circuit design such that
+said ?rst multiplexer feeds an address input on the Write
+port, said ?rst multiplexer having a ?rst input in com
+munication With an address input from the circuit
+
+buffer, said ?rst multiplexer having a second input in
+communication With the ?rst design address input;
+
+inserting a second multiplexer into the circuit design such
+
+a data output;
+
+a second buffer, said second buffer in communication With
+
+the second design address input, said second buffer also
+in communication With said data output of said second
+shadoW read port, said second buffer having an address
+output and a data output;
+a ?rst multiplexer feeding the ?rst address input on the ?rst
+
+Write port, said ?rst multiplexer having a ?rst input in 20
+
+design;
+that said second multiplexer feeds a data input on the
+
+a second multiplexer feeding the ?rst data input on the ?rst
+
+Write port, said second multiplexer having a ?rst input in
+communication With a data input from the circuit design;
+
+Write port, said second multiplexer having a ?rst input in 25
+communication With said data output of said second
+
+buffer, said second multiplexer having a second input in
+communication With the ?rst design data input;
+
+interconnecting said address output of said buffer to a
+
+a third multiplexer feeding the second address input on the
+second Write port, said third multiplexer having a ?rst 30
+input in communication With said address output of said
+
+interconnecting said data output of said buffer to a second
+
+second input of said ?rst multiplexer;
+
+?rst buffer, said third multiplexer having a second input
+in communication With the second design address input;
+a fourth multiplexer feeding the second data input on the
+second Write port, said fourth multiplexer having a ?rst 35
+input in communication With said data output of said
+
+?rst buffer, said fourth multiplexer having a second input
+in communication With the second design data input;
+
+system.
+
+and
+
+said ?rst multiplexer, said second multiplexer, said third
+multiplexer and said fourth multiplexer each having a
+
+40
+
+select input that sWitches betWeen a ?rst mode and a
+
+and second buffers, and said ?rst, second, third, and
+
+45
+
+8. A method for restoring memories in a circuit design
+comprising a random access memory (RAM) so that the
+
+sending data stored at said selected memory locations
+Within said buffer in a last in, ?rst out order such that
+each of the selected one of the plurality of memory
+locations in the RAM is reWound to states held prior to
+
+said checkpoint.
+
+fourth multiplexers each are implemented via a hard
+Ware logic veri?cation system selected from a group
+consisting of a processor-based emulation system and a
+
+?eld programmable gate array-based emulation system.
+
+9. The method of claim 8 Wherein said transferring step
+
+further comprises:
+
+second mode,
+Wherein said ?rst and second shadoW read ports, said ?rst
+
+input of said second multiplexer; and
+after a checkpoint, transferring the data stored at said
+selected memory location Within said buffer to the
+selected memory address in the RAM,
+Wherein said shadoW read port, said ?rst and second muil
+ipiexers, and said buffer each are implemented via a
+hardWare logic veri?cation system selected from a
+group consisting of a processor-based emulation system
+and a ?eld programmable gate array-based emulation
+
+10. The method of claim 8 further comprising observing at
+least some of the data stored in the selected one of the plural
+
+ity of memory locations in the RAM after said transferring
+50
+
+step.
+
+

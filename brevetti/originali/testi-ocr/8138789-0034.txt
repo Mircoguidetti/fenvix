@@ -1,0 +1,14 @@
+U.S. Patent Mar. 20, 2012 Sheet 28 of 69 US 8,138,789 B2
+
+1* Stage
+1820
+
+ROWCLEK }
+
+ROWCLK |
+
+Decoder / Configurable Circuits
+
+1830
+
+Figure 18A

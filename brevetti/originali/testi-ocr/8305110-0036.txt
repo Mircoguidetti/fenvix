@@ -1,0 +1,167 @@
+US 8,305,110 B2
+
+15
+
+The VPA structure 2505 is formed by two sets of lines that
+overlap. Typically, the two sets of lines appear on two differ-
+ent wiring layers of the IC, although these lines might appear
+on three or more layers in some embodiments. The first set
+includes two lines 2510, one of which carries the 0 value,
+while the other carries the 1 value. The second set of lines is
+a set of lines 2515 that are the inputs of the multiplexers 1140.
+As shown in FIG. 25, each line in the first set overlaps each
+line in the second set at a 90° angle. In other embodiments,
+each line in the first set might not overlap every line in the
+second set, and/or each overlap might not be at a 90° angle.
+
+The VPA structure 2505 includes a potential via 2520 at
+each location where a line in the first set 2510 and a line in the
+second set 2515 overlap. When the values of the configuration
+data set stored in the memory cells 1130 are known for the
+logic circuit 1100, certain vias in the array of potential vias
+can be set (i.e., defined) to complete the definition of the logic
+circuit 2500.
+
+FIG. 26 presents an example that illustrates the setting of
+vias in a VPA structure of a logic circuit. Specifically, this
+example illustrates a particular configuration data set 1125
+for the logic circuit 1100. For this set of configuration data,
+FIG. 26 then illustrates sixteen black boxes in the VPA struc-
+ture 2505 that represent the vias that are defined in this struc-
+ture 2505. These defined vias allow the logic circuit 2500 in
+FIG. 26 to perform the same function as the logic circuit 1100
+in FIG. 26.
+
+In some embodiments, the invention’s VPA configurable
+logic circuits have phase bits as part of their VPA structure.
+FIG. 27 illustrates an example of one such embodiment.
+Specifically, this figure illustrates a VPA configurable logic
+circuit 2700 that is functionally equivalent to the VPA con-
+figurable logic circuit 2500 of FIG. 25 and, hence, function-
+ally equivalent to the non-VPA configurable logic circuit
+1100 for a known configuration data set and phase signal.
+
+The structure of the logic circuit 2700, however, has two
+differences from the logic circuit 2500. First, the 4-to-1
+switching multiplexers of logic circuit 2500 have been
+replaced by 2-to-1 switching multiplexers 2740 that are con-
+trolled by only the phase bit oj. Second, the other phase bits i
+and its complement #i' are part of the VPA structure 2705 of
+the logic circuit 2700. Specifically, the VPA structure 2705 is
+formed by two sets of overlapping lines 2710 and 2715. The
+first set 2710 includes four lines, two of which carry the 0 and
+1 values, while the other two carry the phase bit i and its
+complement i’. The second set of lines 2715 are inputs to the
+multiplexers 2740. As shown in FIG. 27, each line in the first
+set overlaps each line in the second set at a 90° angle. In other
+embodiments, each line in the first set might not overlap every
+line in the second set, and/or each overlap might not be at a
+90° angle.
+
+The VPA structure 2705 includes a potential via 2720 at the
+intersection of each first-set line 2710 and each second-set
+line 2715. For a particular configuration data set that is stored
+in the memory cells 1130 of the logic circuit 1100 or that is
+embedded in the VPA structure 2505 of the logic circuit 2500,
+certain vias in the VPA 2705 of the logic circuit 2700 can be
+set (i.e., defined) to complete the definition of the logic circuit
+2700.
+
+FIG. 28 illustrates an example of the setting of certain vias
+in the VPA 2705. In this example, the defined vias are shown
+as black boxes. In FIG. 28, the vias are defined in the VPA
+2705 to allow the logic circuit 2700 in this figure to function
+equivalently to the logic circuits 1100 and 2500 as configured
+in FIG. 26. Like logic circuit 1300, 1400, and 1500, the logic
+circuits 2500 and 2700 of FIGS. 25-28 are commutative with
+respect to the ordering of the input data set and the sub-cycle
+
+=
+ca
+
+Ne
+ca
+
+N
+on
+
+&
+oS
+
+wa
+On
+
+16
+
+signals when the core logic circuits 1105 in these circuits is a
+multiplexer or some other logic circuit that is commutative.
+Hence, in some embodiments, the invention’s VPA config-
+urable logic circuits can have input bits as part of its VPA
+structure.
+
+VII. Configurable IC and System
+
+FIG. 29 illustrates a portion of a configurable IC 2900 that
+has an array of logic circuits 2905 and interconnect circuits
+2910. A logic circuit 2905 can be any of the configurable logic
+circuits illustrated in FIGS. 11-16 and 25-28, or it can include
+several of the configurable logic circuits illustrated in FIGS.
+11-16 and 25-28. Similarly, an interconnect circuit 2910 can
+be any configurable interconnect circuit described above by
+reference to FIGS. 17-21, or it can include several of the
+configurable interconnect circuits illustrated in these figures.
+Alternatively, in some embodiments, some or all of the logic
+or interconnect circuits illustrated in FIG. 29 might not be
+configurable.
+
+As shown in FIG. 29, the IC 2900 has two types of inter-
+connect circuits 2910a and 29104. Interconnect circuits
+2910a connect interconnect circuits 29106 and logic circuits
+2905 (i.e., connect logic circuits 2905 to other logic circuits
+2905 and interconnect circuits 29106, and connect intercon-
+nect circuits 29106 to other interconnect circuits 29105 and
+logic circuits 2905). Interconnect circuits 29108, on the other
+hand, connect interconnect circuits 2910a to other intercon-
+nect circuits 2910a.
+
+As shown in FIG. 29, the IC 2900 includes several signal
+generators 2902 that control the reconfiguration of the cir-
+cuits 2905 and 2910. In some embodiments, the signal gen-
+erators are sub-cycle signal generators that generate signals
+that enable some or all of the logic circuits to be sub-cycle
+configurable, as described above. In some embodiments, the
+signal generators are not directly connected to all logic and
+interconnect circuits that they control. For instance, in some
+of these embodiments, the signals from these generators are
+routed to the appropriate configurable circuits through the
+configurable interconnect circuits 2910.
+
+Although two signal generators are illustrated in FIG. 29,
+other configurable IC’s of the invention use more or fewer
+signal generators. For instance, the configurable IC’s of some
+embodiments might only have one signal generator, or might
+not have a signal generator but instead might connect to a
+signal generator outside of the IC.
+
+In some embodiments, the configurable IC 2900 has a large
+number of logic and interconnect circuits (e.g., hundreds,
+thousands, etc. of such circuits). The configurable IC’s of
+some embodiments might employ different architectures for
+arranging their logic and interconnect circuits. For instance,
+some embodiments might use a LAB architecture (a logic-
+array-block architecture), other symmetrical or asymmetrical
+architectures. Some embodiments might also use some of the
+architectural arrangements disclosed in U.S. patent applica-
+tion Ser. No. 10/882,713, entitled “Configurable Integrated
+Circuit with Offset Connection,” filed concurrently with this
+application, now issued as U.S. Pat. No. 7,193,438. This
+application is incorporated in the present application by ref-
+erence.
+
+In some embodiments, all logic circuits or large sets (e.g.,
+hundreds) of logic circuits of the configurable IC have the
+same circuit structure (e.g., the same circuit elements and
+wiring between the circuit elements). Similarly, in some
+embodiments, the configurable IC will have all of its inter-
+connect circuits or large sets (e.g., hundreds) of its intercon-
+nect circuits have the same circuit structure. Re-using the

@@ -1,0 +1,136 @@
+US 2008/0306721 Al
+
+less in Verilog, changing some concurrent assignments to
+processes and using different sensitivity list from the original
+for being evaluated less in VHDL, changing some continuous
+assignments to procedural assignments and using sensitivity
+list being evaluated less in Verilog, changing some concurrent
+assignments to processes and using sensitivity list from the
+original for being evaluated less in VHDL, adjusting the
+sensitivity list in the corresponding always blocks and pro-
+cesses for being evaluated less, and eliminating some signals
+or variables in the original code which are unnecessary for 1°
+simulation are some of those examples. In this process, it is
+also possible to convert the design code into a structural
+description globally or partially, and temporarily or perma-
+nently using fast logic transformation or logic synthesis.
+Moreover, for the simulation efficiency it could be simulated
+after representing some parts of converted design in BDD
+(Binary Decision Diagram) or MDD(Multi-valued Decision
+Diagram). Third method is to simulate the 1° simulation run,
+which is the front-stage simulation, at the high level of
+abstraction and the post-1° simulation runs, which are the
+back-stage simulation, at the low level of abstraction using
+the simulation results at the high level of abstraction. As the
+detailed examples, if an event-driven simulation is used at the
+post-1* simulation runs, which are the back-stage simulation,
+then a cycle-based simulation which is 10 to 100 times faster
+than the event-driven simulation is used at the 1° simulation
+run, which is the front-stage simulation. For the third method,
+the original design code written in either Verilog or VHDL
+can be converted into a SystemC code either manually or
+automatically (for example using HDL2SystemC translation
+tool), and a SystemC simulator is used. In general, as the
+event scheduler in the SystemC simulators is very right, it can
+be run faster than either Verilog or VHDL simulators. In case
+of second and third methods, while the 1°% simulation run
+which is the front-stage simulation is being carried out with
+either a SystemC simulator or a cycle-based simulator, the
+simulation states, or the design states of one or more design
+objects in DUV, which need the visibility, and ifnecessary the
+states of TB as well(ifthe design states of the design objects
+in DUV are saved but the TB states are not saved, then instead
+of saving TB states all inputs and all bi-directional, input/outs
+in input mode are saved in every event, every cycle, or every
+transaction during the entire simulation period), are saved at
+the regular interval or some specific simulation times so that
+any post-1” simulation run can run in parallel with two or
+more HDL simulators on two or more computers. To do this,
+each sub-simulation in a run of one or more post-1* simula-
+tion runs is executed after initializing its initial state to a
+design state, which is saved at one or more simulation times at
+the 1° simulation run that is the front-stage simulation. For
+TB for the post-1° simulation run which is the back-stage
+simulation, same TB for the 1°” simulation run which is the
+front-stage simulation can be used. But also for the second
+and third methods, as it is not possible to use any simulation
+states as the different simulators are used for one for the 1°
+simulation run and the other for the post-1*’ simulation runs,
+all inputs and all bi-directional input/outs in input mode are
+saved, if TB states are not saved, in every event, every cycle,
+or every transaction during the entire simulation period of the
+1* simulation run (for example VCD dump or FSDB dump,
+etc) and are translated into a set of new TBs which use for the
+post-1” simulation. If newly generated a set of TBs is used
+instead of an original TB, the compilation time can be
+increased due to the increase of file size for TBs, but the
+
+Dec. 11, 2008
+
+elapsed time for running TBs in the simulation run time is
+reduced as their structure is the form of simple patterns.
+
+[0054] Moreover, the technique mentioned above can use
+the results of RTL simulation using a RTL design code effi-
+ciently in the debugging for the gate-level simulation in which
+the gate-netlist is synthesized from the RTL code, and i
+necessary the timing information is back-annotated from the
+placement and routing. More specifically, the event-driven
+simulation or cycle-based simulation is used for the firs
+simulation run, which is the front-stage simulation with a
+RTL design code while saving the design states of the design
+code at specific simulation times, then for the one or more
+post- 1" simulation as the back-stage simulation the gate-leve’
+simulation is carried out in parallel by utilizing those design
+states of the RTL design code saved at the first simulation.
+Above said gate-level simulation could be the timing simu-
+lation using SDF(Standard Delay Format), or the functiona.
+simulation at the gate level without using any timing infor-
+mation. As explained earlier, if the 1” simulation is executed
+at higher level of abstraction than the post-1° simulation
+while saving the dynamic information(for example, the mini-
+mal design state information of the design objects to be veri-
+fied and, if necessary inputs information included, or the
+complete design state information of the design objects to be
+verified) of one or more design objects in DUV which need
+visibility, the post-1* simulation as the back-stage simulation
+is using said dynamic information, and if two simulation
+results of the 1°’ simulation and post-1°’ simulation are same,
+then a pair of simulation which uses the different level of
+abstraction for the 1°’ simulation and the post-1” simulation
+(for example, cycle-based simulation at RTL for the 1° simu-
+lation and event-based simulation at RTL for the post-1°%
+simulation) can run much faster (increasing simulation per-
+formance greatly) than a pair of simulation which uses the
+same level of abstraction (for example, event-based simula-
+tion at RTL for both the 1° and post-1* simulations).
+
+[0055] Besides of the simulation performance increase
+when the two simulation results of the 1% simulation and
+post- 1" simulation are same, there is another important merit
+when two simulation results of the 1° simulation and 1°
+simulation even are not same. The top-down design method-
+ology is widely used in the most of modern designs. In this
+methodology, along to the design creation from the high-level
+of abstraction to the low-level of abstraction the verification
+should be also carried out through the same path, i.e. from the
+high-level of abstraction to the low-level of abstraction (for
+example, from behavioral to RTL, and from RTL to gate-
+level). As the method mentioned in the present invention can
+allow to use the simulation results at higher level of abstrac-
+tion to the simulation at the lower level of abstraction (for
+example, using the simulation results at behavioral level to
+the simulation at RTL, the simulation results at RTL to the
+simulation at gate level, etc), the design consistency can be
+systematically and efficiently verified during the verification
+process. Therefore, this simulation method is a new verifica-
+tion methodology which can reduce not only the total debug-
+ging time, but also the total verification and design time. The
+advantage is similar to one from the Gain-based Synthesis
+(GBS), which is using the physical synthesis, proposed by
+Magma Design Automation, Inc. which had been a big suc-
+cess in the design implementation phase. The biggest prob-
+lem in the chip designs is it is highly possible to incur too
+many iterations in the design and verification processes which
+result from the different results in the later stages of design
+

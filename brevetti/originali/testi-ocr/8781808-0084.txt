@@ -1,0 +1,152 @@
+US 8,781,808 B2
+
+53
+
+invention) and 100% visibility for SW part (by any of the
+traditional in-circuit debuggers for processor) could be syn-
+chronized.
+
+Said logic module for trigger handling, that is included in
+the instrumentation circuit for debugging or the instrumenta-
+tion code for debugging, can be generated automatically for
+the software in a computer which reads and analyzes a DUV.
+Or, if FPGA chips on a target board are Xilinx FPGA, saving
+the design state information without stopping the operation of
+the target board and obtaining the design state information is
+to use the readback capture capability of Xilinx, that uses
+Readback Capture Library Primitive such as CAPTURE_
+VIRTEX of Xilinx Virtex series.
+
+The advantage of using Xilinx’s readback capture capabil-
+ity for saving and obtaining the design state information is to
+decrease the overhead of extra logic for debugging because
+that capability is already built-in in FPGA chips, and make
+saving and obtaining the design state information of DUV or
+one or more design objects in DUV easier when there are
+more than one user clocks with no phase relation in DUV. In
+other words, when there are many user docks with no phase
+relation and a parallel-load/serial-scanout method is used for
+a general method for saving/obtaining the design state infor-
+mation, the parallel loading operation for a parallel-load/
+serial-scanout register (see FIG. 36) must use each of user
+docks as a loading dock for capturing the corresponding
+outputs of flipflops or latches in each clock domain without
+any timing errors. But, the scan-out operation for the register
+must use single scan dock. Therefore the register should be
+consisted of flipflops having dual dock inputs (we'll call this
+kind of flipflop FF-delk, in short), one for capturing and the
+other for scanning-out. However, every FPGAs in the market
+do not have such flipflops. In this situation, the readback
+capture capability of Xilinx FPGA are very useful for debug-
+ging when erroneous behavior is non-deterministic, which is
+un-repeatable, or there are two or more user dock with no
+phase relation (More detailed explanation is given later).
+Also, if the readback capture capability of Xilinx FPGA is
+used, the timing variation due to the instrumentation for
+debugging can be minimized. If CAP input port, which is one
+of inputs of Readback Capture Library Primitive, is used, one
+or more FPGA flipflop state information capturing times can
+be determined. CAP input can be driven by a trigger output of
+a trigger module in the in-circuit or in-system environment.
+
+The other way capturing and obtaining the design state
+information is to use two-level parallel-load/serial-scanout
+register. The first level of this register is a parallel-loadable
+register (see FIG. 37) for parallel load, and its second level is
+a parallel-load/serial-scanout register for parallel load and
+serial scanout. When FPGA or non-memory IC chips do not
+have readback capture capability, two-level parallel-load/se-
+rial-scanout register can be useful for debugging when erro-
+neous behavior is non-deterministic, which means it is un-
+repeatable, or there are two or more user dock with no phase
+relation (More detailed explanation is given later).
+
+When to obtain the design state information with the
+method using FPGA readback capture capability, it is neces-
+sary to extract it (design state information) from FPGA flip-
+flop state information (FPGA flipflop state information rep-
+resents the logic state of all FPGA flipflops in a chip) or FPGA
+flipflop/memory state information (FPGA flipflop/memory
+state information represents the logic state of all FPGA flip-
+flops and BlockRAMs ina chip) read by the readback capture.
+
+It is possible to obtain a FPGA flipflop state information
+using the readback capture capability without pausing DUV,
+which is running at high speed in the in-circuit or in-system
+environment. It is not possible to obtain a FPGA flipflop/
+
+w
+ca
+
+35
+
+54
+
+memory state information using the readback capture capa-
+bility without pausing DUV, which is running at high speed in
+the in-circuit or in-system environment, because the memory
+access using a dock of Readback Capture Library Primitive
+for reading the contents of memory through the readback
+capture prevents a user dock simultaneous accessing it, and
+requires DUV to be paused (Therefore, it is impossible to read
+out memory using the readback capture in the in-circuit or
+in-system environment). But, if the memory state is not read
+out when DUV, or one or more design objects in DUV have
+memory and it is implemented by the embedded memory in
+FPGA or using the external memory attached to FPGA, the
+simulation is only possible with the part of design excluding
+the memory. To solve this problem, we propose an efficient
+method (hereafter we'll call it “partial memory reconstruc-
+tion method”) explained below. In partial memory recon-
+struction method, the logical values of minimal memory
+input/output signals (such as memory address input, memory
+data input, memory read/write input, memory dock input,
+memory data out) of memories, which are either one or more
+FPGA embedded memories or one or more external memo-
+ries attached to FPGA, are saved and obtained for a specific
+time period from ta to th while FPGA is running at speed (the
+specific method for saving and obtaining is same as the
+method for saving and obtaining the input information
+explained later), and analyzed it later for partially recon-
+structing the contents of memories from ta to tb (For example,
+let’s assume a memory have addresses from 00 to FF, and the
+data is 8 bit wide. Let’s assume there are memory operations
+from ta to tb as follows. The data 16 in hex is written at the
+address 04, the data 19 in hex written at the address 06, the
+data 21 in hex read from at the address 07, and the data 20 in
+hex written at the address 03 in the order. The partial memory
+reconstruction method in this present invention reconstruct
+19 in hex at the address 06, 21 in hex at the address 07, and XX
+(X: unknown) at all remaining addresses at ta). The partially
+reconstructed memory contents at ta is used together with the
+design state information of DUV or, one or more design
+objects in DUV excluding the memory for the simulation with
+it (the memory).
+
+The process of design state information extraction for
+DUY, or one or more design objects in DUV from an FPGA
+state information needs to know that which physical elements
+in FPGA actually implement the flipflops and latches in the
+gate-level netlist ifthe simulation using the design state infor-
+mation of DUV, or one or more design objects in DUV is
+gate-level simulation using a gate-level netlist (because the
+FPGA state information read by readback capture has the
+values of said physical elements in FPGA). This information
+can be known by analyzing the result of placement by FPGA
+P&R tool because this is determined at the placement (For a
+specific example, in the case of Xilinx FPGA, this is possible
+by analyzing files whose file extension are -1l, mrp, .xdl, etc).
+Also, if the simulation using the design state information of
+DUY, or one or more design objects in DUV is RTL simula-
+tion using RTL codes, then we need to know not only which
+physical elements in FPGA actually implement the flipflops
+and latches in the gate-level netlist synthesized from RTL
+codes (this can be done be analyzing the placement result of
+FPGA P&R tool), but also what the corresponding signals or
+variables names at the gate-level of those (signals or variables
+names) at RTL for outputs of flipflops and latches, and
+address input, read/write control input, data input, data output
+Gf data is bi-directional, then data input) of memories are.
+But, it is relatively not difficult to co-relate the signals or
+variables names at RTL for outputs of flipflops and latches,
+and address input, read/write control input, data input, data

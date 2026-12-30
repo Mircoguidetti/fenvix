@@ -1,0 +1,155 @@
+US 8,093,922 B2
+
+31
+
+storage capabilities of one circuit are expanded so that the
+circuit can utilize unused storage elements of another circuit.
+One of ordinary skill in the art will recognize that eventhough
+FIG. 29 illustrates two communicatively connected circuits,
+some embodiments include several such circuits.
+
+As described above, such functionality is necessary when a
+circuit must provide long term storage for multiple destina-
+tions at the same time. Therefore, if the storage element 2730
+is already used but is needed to provide long term storage for
+a different signal and/or destination of circuit 2740, then
+storage element 2730 may release the previously stored value
+to the storage element 2940 provided that storage element
+2940 is unused. In this manner, signals originated from circuit
+2740 are stored in the storage element 2730 within its own
+feedback path and storage element 2940 within the feedback
+path of circuit 2910. Such interconnection between storage
+elements within different segments of the routing fabric
+makes available the storage resources of different segments of
+the routing fabric to circuits that otherwise would require
+additional storage elements within their own direct connec-
+tion.
+
+Though FIG. 29 has been illustrated with storage elements
+2705, 2730, 2920, and 2940, one of ordinary skill in the art
+will recognize that several other variations are possible. For
+instance, these storage elements may be located in a manner
+similar to the storage elements 2605 and 2630 of FIG. 26.
+Moreover, in some embodiments the storage elements 2605
+and 2630 may be included in addition to the existing storage
+elements of FIG. 27 or FIG. 29. In this manner the storage
+elements 2605 and 2630 can work in tandem with storage
+elements 2730 and 2770 of FIG. 27 or in tandem with the
+storage elements 2730 and 2920/2940 of FIG. 29. Similarly,
+instead of storage elements 2920 and 2940 after the routing
+circuit 2910, the storage elements that precede the routing
+circuit 2910 might be those of the PDP’s illustrated in FIGS.
+13-15.
+
+In FIG. 29, all the connections are direct connections in
+some embodiments, while one or more of them are config-
+urable connections in other embodiments. Moreover, some of
+the direction connections (e.g., the connection between cir-
+cuits 2730 and 2910) in this figure can be implemented as
+direct long offset connections.
+
+In some embodiments, direct long offset connections (also
+referred to as long-offset direct connections) are direct con-
+nections between two non-neighboring nodes that are not
+vertically or horizontally aligned. In some embodiments, the
+two nodes are two configurable circuits (e.g., circuits 2730
+and 2910), which in some of these embodiments the two
+circuits are arranged in an array with other configurable cir-
+cuits. In other embodiments, the two nodes are two config-
+urable tiles that include the two directly connected circuits
+(e.g., the tile that includes circuit 2730 and the tile that
+includes the circuit 2910). In some embodiments, two nodes
+are not neighboring nodes when they are not adjacent to each
+other in the vertical, horizontal, or diagonal directions.
+Accordingly, the two nodes that are connected by a direct long
+offset connection are two nodes that are not vertically or
+horizontally aligned and that have at least one other node
+between them.
+
+A direct long offset connection is a direct connection. As
+mentioned above, a direct connection is established through a
+combination of one or more wire segments and/or one or
+more vias. In some of these embodiments, a direct connection
+might include intervening non-configurable circuits, such as
+(1) intervening buffer circuits in some embodiments, (2)
+intervening non-buffer, non-configurable circuits in other
+
+we
+oa
+
+60
+
+32
+
+embodiments, or (3) a combination of such buffer and non-
+buffer circuits in yet other embodiments.
+
+Even though direct long offset connections were described
+above by reference to FIGS. 27 and 29, one of ordinary skill
+will realize that such connections can be used to implement
+the circuit structures illustrated in some of the other figures.
+For example, some or all the connections between the circuits
+mentioned above (e.g., between circuits 1310 and 1340, 1305
+and 1340, 2405 and 2460, 2430 and 2465, 2505 and 2560,
+2530 and 2565, 2605 and 2660, 2630 and 2665, and 2705 and
+2760) may be implemented as long offset direct connections.
+Examples for implementing long offset direct connections
+are described U.S. Pat. No. 7,193,438. U.S. Pat. No. 7,193,
+438 is incorporated herein by reference.
+
+While the above discussion has illustrated some embodi-
+ments of storage elements applicable to a configurable IC, it
+should be apparent to one of ordinary skill in the art that some
+embodiments of the storage elements and routing circuits are
+similarly applicable to a reconfigurable IC. Therein, some
+embodiments of the invention implement the components
+within FIGS. 13A, 13B, 17, 24-27, and 29 with multiple sets
+of configuration data to operate on a sub-cycle reconfigurable
+basis. For example, the storage elements for the sets of con-
+figuration data in these figures (e.g., a set of memory cells,
+such as SRAM cells) can be modified to implement switching
+circuits in some embodiments. The switching circuits receive
+a larger set of configuration data that are stored internally
+within the storage elements of the switching circuits. The
+switching circuits are controlled by a set of reconfiguration
+signals. Whenever the reconfiguration signals change, the
+switching circuits supply a different set of configuration data
+to the routing circuits, such as the multiplexers and the selec-
+tively enabled storage elements within the routing fabric sec-
+tions.
+
+The sets of configuration data then determine the connec-
+tion scheme that the routing circuits 1310, 1740, 2040, 2440,
+2540, and 2740 of some embodiments use. Furthermore, the
+sets of configuration data determine the set of storage ele-
+ments for storing the output value of the routing circuits. This
+modified set of switching circuits therefore adapts the routing
+fabric sections of FIGS. 13A, 13B, 17, 24-27, and 29 for
+performing simultaneous routing and storage operations
+within a sub-cycle reconfigurable IC.
+
+While numerous storage element circuits have been
+described with reference to numerous specific details, one of
+ordinary skill in the art will recognize that such circuits can be
+embodied in other specific forms without departing from the
+spirit of the invention. For instance, several embodiments
+were described above by reference to particular number o
+circuits, storage elements, inputs, outputs, bits, and bit lines.
+One of ordinary skill will realize that these elements are
+different in different embodiments. For example, routing cir-
+cuits and multiplexers have been described with n logica’
+inputs and only one logical output, where n is greater than
+one. However, it should be apparent to one of ordinary skill in
+the art that the routing circuits, multiplexers, IMUXs, and
+other such circuits may include n logical inputs and m logica
+outputs where m is greater than one.
+
+Moreover, though storage elements have been described
+with reference to routing circuits (RMUXs), it will be appar-
+ent to one of ordinary skill in the art that the storage elements
+might equally have been described with reference to input-
+select multiplexers such as the interconnect circuits IMUXs)
+described above. Similarly, the routing circuits illustrated in
+the figures, such as the 8-to-1 multiplexer of FIG. 11, may
+alternatively be described with reference to IMUXs.
+

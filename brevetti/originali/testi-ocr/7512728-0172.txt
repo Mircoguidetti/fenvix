@@ -1,0 +1,161 @@
+US 7,512,728 B2
+
+137
+
+chip. Thus, instead of the embodiment shown above with the
+eight Altera FLEX 10K100 chips in the array, this embodi-
+ment uses only four chips of Altera’s FLEX 10K130. The
+memory device is a synchronous-pipelined cache SRAM,
+such as a Cypress 128K x32 CY7C1335 or CY7C1336 chip.
+The logic devices include 1201 (FPGA1), 1202 (FPGA3),
+1203 (FPGA0), and 1204 (FPGA2). The SRAM chips
+include low bank memory device 1205 (L_SRAM) and high
+bank memory device 1206 (H_SRAM).
+
+These logic devices and memory devices are coupled to the
+CTRL_FPGA unit 1200 via a high bank bus 1212 (FD[63:
+32]) anda low bank bus 1213 (FD[31:0]). Logic devices 1201
+(FPGA1) and 1202 (FPGA3) are coupled to the high bank bus
+1212 via bus 1223 and bus 1225, respectively while logic
+devices 1203 (FPGA0) and 1204 (FPGAZ) are coupled to the
+low bank data bus 1213 via bus 1224 and bus 1226, respec-
+tively. High bank memory device 1206 is coupled to the high
+bank bus 1212 via bus 1220, while low bank memory device
+1205 is coupled to the low bank bus 1213 via bus 1219. The
+dual bank bus structure allows the Simulation system to
+access the devices on the high bank and the devices on the low
+bank in parallel at improved throughput rates. The dual bank
+data bus structure supports other signals, such as control and
+address signals, so that the Simulation write/read cycles can
+be controlled.
+
+Turning briefly to FIG. 61, each Simulation write/read
+cycle includes a DMA data transfer period, an evaluation
+period, and a memory access period. The combination of the
+various control signals control and indicate whether the
+Simulation system is in one period as opposed to another.
+DMA data transfer between the host computer system and the
+logic devices 1201 to 1204 in the reconfigurable hardware
+unit occurs across the PCI bus (e.g., bus 50 in FIG. 46), the
+local bus 1210 and 1236, and the FPGA bus 1212 (FD[63:32])
+and 1213 (FD[31:0]). The memory devices 1205 and 1206 are
+involved in DMA data transfer for initialization and memory
+content dumps. Evaluation data transfer among the logic
+devices 1201-1204 in the reconfigurable hardware unit
+occurs across the interconnects (as described above) and the
+FPGA bus 1212 (FD[63:32]) and 1213 (FD[31:0]). Memory
+access between the logic devices 1201 to 1204 and the
+memory devices 1205 and 1206 occurs across the FPGA bus
+1212 (FD[63:32]) and 1213 (FD[31:0]).
+
+Returning to FIG. 56, the CTRL_FPGA unit 1200 provides
+and receives many control and address signals to control the
+Simulation write/read cycles. The CTRL_FPGA unit 1200
+provides DATAXSFR and ~EVAL signals on line 1211 to
+logic devices 1201 and 1203 via line 1221, respectively, and
+logic devices 1202 and 1204 via line 1222, respectively. The
+CTRL_FPGA unit 1200 also provides memory address sig-
+nals MA[18:2] to the low bank memory device 1205 and the
+high bank memory device 1206 via buses 1229 and 1214,
+respectively. To control the mode of these memory devices,
+the CTRL_FPGA unit 1200 provides chip select write (and
+read) signals to the low bank memory device 1205 and the
+high bank memory device 1206 via lines 1216 and 1215,
+respectively. To indicate the completion of a DMA data trans-
+fer, the memory Simulation system can send and receive the
+DONE signal on line 1209 to the CTRL_FPGA unit 1200 and
+the computing system.
+
+As discussed previously with respect to FIGS. 9, 11, 12, 14,
+and 15, the logic devices 1201-1204 are connected together
+by, among other things, the multiplexed cross chip address
+pointer chain represented here in FIG. 56 by the two sets of
+SHIFTIN/SHIFTOUT lines—lnes 1207, 1227, and 1218,
+and lines 1208, 1228, and 1217. These sets are initialized at
+the beginning of the chain by Vcc at lines 1207 and 1208. The
+
+BR
+on
+
+25
+
+40
+
+50
+
+60
+
+138
+
+SHIFTIN signal is sent from the preceding FPGA logic
+device in the bank to start the memory access for the current
+FPGA logic device. At the completion of the shifts through a
+given set of chain, the last logic device generates a LAST
+signal (.e., LASTL or LASTH) to the CTRL_FPGA unit
+1200. For the high bank, logic device 1202 generates a
+LASTH shiftout signal on line 1218 to the CTRL_FPGA unit
+1200, and for the low bank, logic device 1204 generates a
+LASTL signal on line 1217 to the CTRL_FPGA unit 1200.
+
+With respect to board implementation and FIG. 56, one
+embodiment of the present invention incorporates the com-
+ponents (e.g., logic devices 1201-1204, memory devices
+1205-1206, and CTRL_FPGA unit 1200) and buses (e.g.,
+FPGA buses 1212-1213 and local bus 1210) in one board.
+This one board is coupled to the motherboard via mother-
+board connectors. Thus, in one board, four logic devices (two
+on each bank), two memory devices (one on each bank), and
+buses are provided. A second board would contain its own
+complement of logic devices (typically four), memory
+devices (typically two), FPGA I/O controller (CTRL_FPGA
+unit) and buses. The PCI controller, however, would be
+installed on the first board only. Inter-board connectors, as
+discussed above, are provided between the boards so that the
+logic devices in all the boards can be connected together and
+communicate with each other during the evaluation period,
+and the local bus is provided across all the boards. The FPGA.
+buses FD[63:0] are provided only in each board but not across
+multiple boards.
+
+In this board configuration, the Simulation system per-
+forms memory mapping between logic devices and memory
+devices in each board. Memory mapping across different
+boards is not provided. Thus, logic devices in board5 map
+memory blocks to memory devices in board5 only, not to
+memory devices on other boards. In other embodiments,
+however, the Simulation system maps memory blocks from
+logic devices on one board to memory devices on another
+board.
+
+The operation of the memory Simulation system in accor-
+dance with one embodiment of the present invention is gen-
+erally as follows. The Simulation write/read cycle is divided
+into three periods—DMA data transfer, evaluation, and
+memory access. To indicate the completion of a Simulation
+write/read cycle, the memory Simulation system can send and
+receive the DONE signal on line 1209 to the CTRL_FPGA
+unit 1200 and the computing system. The DATAXSER signal
+on bus 1211 indicates the occurrence of the DMA data trans-
+fer period where the computing system and the FPGA logic
+devices 1201-1204 are transferring data to each other via the
+FPGA data bus, high bank bus (FD[63:32]) 1212 and low
+bank bus (FD[31:0]) 1213. In general, DMA transfer occurs
+between the host computing system and the FPGA logic
+devices. For initialization and memory content dump, the
+DMA transfer is between the host computing system and the
+SRAM memory devices 1205 and 1206.
+
+During the evaluation period, logic circuitry in each FPGA
+logic device 1201-1204 generates the proper software clock,
+input enable, and mux enable signals to the user’s design
+logic for data evaluation. Inter-FPGA logic device commu-
+nication occurs in this period. The CTRL_FPGA unit 1200
+also begins an evaluation counter to control the duration of the
+evaluation period. The number of counts, and hence the dura-
+tion of the evaluation period, is set by the system by deter-
+mining the longest path of the signals. The path length is
+associated with a specific number of steps. The system uses
+the step information and calculates the number of counts
+necessary to enable the evaluation cycle to run to its comple-
+tion.
+

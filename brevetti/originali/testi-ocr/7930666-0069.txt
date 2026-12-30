@@ -1,0 +1,162 @@
+US 7,930,666 B1
+
+13
+
+output of the tile at the arrow’s tail to an input of the tile with
+the arrow head. Unless otherwise indicated, connection lines
+are topological only, and not necessarily the physical paths
+that the wires take. It will be clear to one of ordinary skill in
+the art that any of the connection types described below can be
+present in the same embodiment as other types of the connec-
+tions, including the types described below and any connec-
+tion type found in the prior art.
+
+C. Non-Neighboring Offset Connections
+
+Some embodiments include direct connections between
+tiles not in the same row or column and not neighboring each
+other. These connections can be called non-neighboring o
+set connections (“NNOC”). NNOCs can be further charac-
+terized by providing two integers indicating the amount of
+offset along each direction, in the format NNOC (m,n). One
+example is that an NNOC (1,2) is a direct connection between
+an output ofa first tile and an input ofa second tile one column
+to the left and two rows down from the first. For NNOCs
+connecting from an output of a first tile to an input of a tile
+above or to the right of the first circuit, negative numbers are
+used. One example is NNOC (-3,-1) is a direct connection
+between an output of a first tile and the input of a second tile
+three columns to the right of it and one row above it. The use
+of these two integers is a shorthand for this specification and
+leaves out information about which output locus, in the first
+tile, and which input locus, in the second tile, the NNOC
+connects. It will be clear to those skilled in the art that this
+means of characterizing the connections is a way of explain-
+ing some embodiments and other embodiments also lie
+within the scope of the invention.
+
+An illustration of an NNOC is found in FIG. 9. In this figure
+an output of tile 905a is connected to an input of tile 9055. The
+tile 9051s one column to the left and two rows down fromtile
+905a, so the NNOC 910 that connects them can be described
+as an NNOC (1,2). This is the shortest possible NNOC. Any
+tiles closer to tile 905a are either neighbors or in the same row,
+or in the same column as tile 905a.
+
+D. Parallel Non-Neighboring Offset Connections
+
+Some embodiments include multiple parallel NNOCs.
+These are NNOCs that connect outputs of a set of successive
+tiles to inputs of another set of successive tiles. Parallel
+NNOCs are illustrated in FIG. 10. FIG. 10 shows tiles 1000-
+1031. The figure also shows that NNOCs 1045a-1045d con-
+nect the outputs of the look up tables of tiles 1027-1030, in tile
+set 1040, to inputs of tiles 1004-1007, in tile set 1050.
+
+As described above, a tile of a configurable IC often has
+multiple inputs. In some embodiments, each tile in the con-
+figurable IC has inputs that are identical to the inputs of other
+tiles. In a set of parallel NNOCs, each NNOC connects to an
+input on its destination tile that corresponds to inputs on the
+destination tiles of the other NNOCs in that set of parallel
+NNOCs. FIG. 11 illustrates this by showing a close up of tiles
+1006 and 1007. NNOC 1045c connects to input locus 1106c
+on tile 1006 and NNOC 1045d connects to input locus 1107¢
+on tile 1007. Though not shown, NNOC 1045a and 10455
+also connect to the corresponding input loci on their respec-
+tive destination tiles (not shown).
+
+It will be clear to those skilled in the art that in some
+embodiments, the correspondence is topological rather than
+physical. Thus, in some embodiments, the corresponding
+input may be on a different part of the tile. In such embodi-
+ments, correspondence means that the input the NNOC con-
+nects to serves an identical function to the inputs other paral-
+lel NNOCs connect to, including its logical relationships to
+the other inputs. The corresponding input is not necessarily
+physically in the same place on the IC.
+
+we
+oa
+
+wa
+On
+
+14
+
+E. Data Paths and Data Words
+
+Some embodiments allow for chains of logical operations,
+one after another. Some such embodiments allow for multiple
+bit “words” to be used, in which all bits in the word are subject
+to similar or identical operations. In some embodiments, a tile
+can only perform logical operations on one bit of that word at
+a time. So in order to perform an operation on a multi-bit
+word, multiple tiles must be used. When several operations
+need to be performed ona multi-bit word, this occupies whole
+sets of tiles, generally with a width equal to the number of bits
+in the word, and length equal to the number of operations to be
+performed (not counting skipped rows or columns in the
+length or width). Such sets of used tiles can be called a “data
+path”. In some embodiments, data paths can be oriented hori-
+zontally or vertically. A horizontal data path is one in which
+the multi-bit words are oriented horizontally, such that an
+operation on the word takes place in one row of tiles. A
+vertically oriented data path is one in which the multi-bit
+word is oriented vertically, such that an operation on the word
+takes place in one column of tiles.
+
+1. Data Path Shifting
+
+Multiple NNOCs, parallel to each other, can be used to
+shift later parts of a data path to a different set of columns. An
+embodiment is illustrated in FIG. 12. Tile set 1230 contains 8
+tiles, 1205a-1205h. Tile set 1240 also contains 8 tiles 1215a-
+1215h. The data path includes the tiles in those tile sets, along
+with the tiles above tile set 1230 and the tiles below tile set
+1240. Connections between the tiles above tile set 1230 and
+connections between tiles below tile set 1250 go vertically
+from one row to the next and are not shown, for clarity.
+
+The output of each look up table (not shown) in tile set 1230
+is directly connected to an input of an IMUX (not shown) in
+tile set 1240 through an NNOC (2,3). Tile 1205a is connected
+to tile 1215a through NNOC (2,3) 1210a. Tile 1205¢ is con-
+nected to tile 12154 through NNOC (2,3) 12104, and so forth.
+Each of the parallel NNOCs (2,3) has the effect of moving the
+data path of one bit two columns to the left. The combined
+effect of all 8 NNOCs (2,3) is to move the 8-bit data path two
+columns to the left.
+
+2. Example of Using NNOCS
+
+One example of a specific application accomplished with
+the use of NNOCs is an adding operation followed by a
+logical AND operation. In FIG. 12, the tiles 1205a-1205h in
+tile set 1230 can be configured as an 8-bit adder (inputs not
+shown), and the tiles 1215a-1215h in tile set 1240 can take the
+results of that addition, and perform a logical AND operation
+on each bit along with a separate set of 8 bits from some other
+source (not shown).
+
+A more detailed picture of such an arrangement can be
+found in FIG. 13. Though more detailed, it will be clear to
+those skilled in the art that details have been omitted for the
+purpose of clarity, including carry-over logic for the adder
+and the source of some inputs. The tile set configured as a
+group ofeight 1-bit adders 1230 of FIG. 13 takes inputs of two
+8-bit numbers 1330-1337 and 1340-1347. These inputs come
+in as two sets of eight 1-bit numbers to the individual 1-bit
+adders 1205a-1205h. The tile set configured as a group of
+eight 1-bit adders 1230 outputs the sum of the two numbers.
+The NNOCs 1210a-1210/ connect the outputs of the tile set
+configured as a group of eight 1-bit adders to inputs of the
+individual AND gates 1215a-1215h in the tile set configured
+as a group of eight logical AND gates 1240.
+
+The combined result of the tiles and connections produces
+the same result as using a single 8-bit adder and eight logical
+AND-gates. A single 8-bit adder and eight logical and gates
+are represented in conceptual form in FIG. 14. In this figure,
+only one logical AND-gate 1440 is shown, but it represents a
+

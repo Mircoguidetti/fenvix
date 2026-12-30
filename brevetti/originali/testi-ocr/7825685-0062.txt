@@ -1,0 +1,17 @@
+U.S. Patent Nov. 2, 2010 Sheet 56 of 69 US 7,825,685 B2
+
+3400
+
+Storage
+Element
+
+3410b
+
+1* Stage
+3420b
+
+ROWCLK }
+
+3430b
+
+Figure 34A

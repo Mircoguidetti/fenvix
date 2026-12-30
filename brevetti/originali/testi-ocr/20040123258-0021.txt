@@ -1,0 +1,57 @@
+US 2004/0123258 Al
+
+a plurality of output ports, each of said plurality of output
+
+ports corresponding to one of said plurality of selectors.
+
+19. The design verification system of claim 17 wherein
+said at least one memory processor comprises:
+
+an instruction memory;
+
+a register file controlled by said instruction memory, said
+register file having outputs selectively in communica-
+tion said memory functional unit, said register file
+comprised of input registers and local registers, said
+input registers in communication with said interconnect
+architecture, said local registers in communication with
+output from said memory functional unit.
+
+20. The design verification system of claim 17 further
+comprising a general purpose processor, said general pur-
+pose processor comprising a central processing unit that
+executes computer instructions, said general purpose pro-
+cessor in communication with said logic processors and said
+at least one macro processor through said interconnect
+architecture.
+
+21. The design verification system of claim 17 wherein
+said logic processors comprise:
+
+13
+
+Jun. 24, 2004
+
+an instruction memory;
+
+a register file controlled by said instruction memory, said
+register file having outputs selectively in communica-
+tion said logic functional unit, said register file com-
+prised of input registers and local registers, said input
+registers in communication with said interconnect
+architecture, said local registers in communication with
+output from said logic functional unit.
+
+22. The design verification system of claim 17 wherein
+
+said at least one macro processor comprises:
+
+an instruction memory; and
+
+a register file controlled by said instruction memory, said
+register file having outputs selectively in communica-
+tion said macro functional unit, said register file com-
+prised of input registers and local registers, said input
+registers in communication with said interconnect
+architecture, said local registers in communication with
+output from said macro functional unit.

@@ -1,0 +1,39 @@
+Figure 31
+(b) Selection module of expected —input/actual-input
+module INPUT_SEL(Q)
+{
+process{
+if{state = run_with_actual_data_mode)
+input_sel_out = actual_inout from COMM_SYNCH():
+
+else input_sel_out = expected_input from S-OCP_BOX():}
+}
+
+(c) Compare module of expected —-output/actual -output
+module OUT_COMP()
+{
+
+process {
+if(simulation_time is advanced)
+{if(state = run_with_expected|_data_mode)
+
+{compare an actual_output and an expectec_output:
+
+if(comparison is not equal)
+{possible_rollback_time = get_current_simulation_time():
+output a signal of match to RUN_CONTROL():
+output a signal of possible_rollback_time to COMM_SYNCH();}
+
+}}
+
+end_process;
+
+}
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 41 of 55
+
+US 8,781,808 B2

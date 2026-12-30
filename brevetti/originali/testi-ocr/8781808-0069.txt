@@ -1,0 +1,149 @@
+US 8,781,808 B2
+
+23
+
+included into a model written in HDL, in C/C++/SystemC so
+that it is interfaced with a model in HDL using PLI/VPI/FLI
+or directly, or in the combination of them. Such instrumenta-
+tion code is normally instrumented outside of DUV, possibly
+in C/C++. But, if necessary, the instrumentation code can be
+instrumented into DUV. Such instrumentation can be done
+automatically by the verification software in this present
+invention, which can read all design source files containing
+the codes of DUV and TB, and all simulation environment
+files (For a specific example, refer FIGS. 16-19. For an
+example of the internal structure and functionality of instru-
+mentation code, refer FIGS. 8 and 27).
+
+Such instrumentation code should play the role which
+includes to apply the expected input to the local design object
+for a local simulation, to compare the actual output of the
+local design object produced in the simulation run with the
+expected output, and apply the next expected input if they
+match. As this is pretty similar to the primary role of normal
+testbench, automatic generation of such instrumentation code
+is not difficult.
+
+Moreover, when roll-forward is necessary, the local simu-
+lation is running in the run with expected input and expected
+output mode. When roll-back is needed (Roll-forward for a
+local simulation S(t_c) is needed when there is a mismatch
+occurred at the simulation time t_d in other local simulation
+and t_d is the later simulation time than the current simulation
+time t_e of S(t_c). S(t_c) must simulate forward from t_c to
+t_d until either t_d is reached or there is a mismatch occurred
+in S(t_c). If there is the mismatch occurred at t_b between t_c
+and t_din S(t_c), then the local simulation S(t_c) should stop
+temporally and inform the mismatch to other local simula-
+tions. Therefore, the roll-forward is not different from the run
+with expected input/output for the local simulation S(t_c)),
+then the roll-back is performed, and from this roll-back point
+the traditional distributed local simulation is performed with
+actual input and actual output, (hereafter, we will call this “the
+run with actual input and actual output mode” in this present
+invention, and the run with actual input and actual output
+mode actually performs the transfer of simulation data—
+input to each of local simulations from some other local
+simulations or output from each of local simulations to some
+other local simulations—among local simulations in the dis-
+tributed parallel simulation. In this transfer, either optimistic
+or pessimistic synchronization is needed. The data transfer
+(communication) interval and synchronization interval could
+be smallest simulation precision time, minimum simulation
+time unit (time unit), a cycle, a transaction, etc), until the next
+run with expected input/output mode will be active again. For
+control such roll-backs, roll-back methods used in traditional
+pessimistic distributed parallel simulation or save/restart
+method proposed in Korean patent application 10-2005-
+116706 can be used. It is also already well known for running
+local simulations with actual inputs and actual outputs.
+Therefore, the instrumentation code for controlling those
+operations explained above can be generated automatically
+by the verification software without difficulty (For the
+detailed example refer FIGS. 16-19. The example structure of
+instrumentation for this is in FIG. 8. The example of its
+pseudo code is in FIG. 27).
+
+Hach of local design objects executed by each of local
+simulators in the distributed parallel simulation environment
+uses the expected input obtained from s-DCP as the input for
+independently simulating the local simulation and obtaining
+the output of each of local simulations, compares this actual
+output with the expected output obtained from s-DCP, and if
+these two matches the corresponding local simulation can
+proceed with no synchronization overhead and communica-
+
+20
+
+w
+ca
+
+24
+
+tion overhead at all or minimal overheads (we'll call this
+mode of operation “the run with expected input and expected
+output mode”) so that the simulation speed can be greatly
+increased. If the actual output does not match with the
+expected output obtained from s-DCP (we’ll call this a time
+point of mismatch between expected output and actual out-
+put) at the certain simulation time during the simulation, the
+distributed parallel simulation should be carried out while the
+communication and synchronization among local simulators
+are being established after roll-back. Even after the simula-
+tion switches to the run with actual input and actual output
+mode in which the communication and synchronization
+occur, the actual inputs produced during the simulation are
+kept on being compared with the expected inputs obtained
+from s-DCP or the actual outputs produced during the simu-
+lation are kept on being compared with the expected outputs
+obtained from s-DCP. If this comparison produces the certain
+number of matches (the specific umber can be set before the
+simulation, or even can be adaptively changed during the
+simulation), then the simulation can switch back to the simu-
+lation with expected input and expected output, i.e. the run
+with expected input and expected output mode, from this
+simulation time (we will call this time a “cancellation time o
+run with actual input/output”) so that the communication
+overhead and synchronization overhead are again eliminated
+for high speed distributed parallel simulation (For the effi-
+ciency of comparison, the expected values, e.g. expected
+output or expected input, can be compared with the actua’
+values, e.g. actual output or actual input by aligning the
+abstraction level. Alignment of the level of abstraction can be
+done by adaptor modules or transactor modules. For example,
+for the comparison for a distributed parallel simulation a
+RTL, the abstraction level of actual values can be raised to
+ca-transaction level same as the level of expected values, or
+both the RTL abstraction level of actual values and the TL
+abstraction level of expected values can be raised to timed-
+transaction level as well). These processes will be repeated
+until the simulation ends. The exact time for applying the run
+with actual input/output could be any time t_advance_lock
+earlier than t_lock, which is the earliest time of mismatch
+between expected output and actual output among those of
+local simulations in distributed parallel simulation. However,
+for maximizing the simulation performance, the time for
+applying the run with actual input/output should be close to
+t_lock as much as possible. Therefore, in each of local simu-
+lations if said mismatch between expected output and actua.
+output occurs, then the time of mismatch must be broadcasted
+to other local simulations. For performing any possible roll-
+back, each of local simulations in the distributed paralle
+simulation must save the simulation state (the simulation state
+is the run-time image of simulation process at a specific
+simulation time for checkpointing. Most of commercia:
+simulators have such capability. For example, the save/restart
+feature in VCS from Synopsys, NC-Verilog from Cadence,
+ModelSim from Mentor, etc) or the state information of loca
+design object periodically or non-periodically (for example,
+if certain conditions are met). Some specific examples o
+s-DCP are; the input/output information for one or more
+design objects in DUV and TB, a simulation model includes
+DUV and TB which are described at higher level of abstrac-
+tion than that of said DUV and TB consisting of local design
+objects, or an optimized model for faster simulation includes
+DUV and TB. If the boundaries of local design objects for
+local simulations in a distributed parallel simulation are not
+same as the boundaries of design objects (for examples, mod-
+ules in Verilog, entities in VHDL, sc_modules in SystemC,
+

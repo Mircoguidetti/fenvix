@@ -1,0 +1,163 @@
+US 6,341,262 B1
+
+a
+
+then determine whether it is a token, or rollback announce-
+ment 1503. Recall that the terms token and rollback
+announcement are used interchangeably. If the message is a
+token, it is executed according to the Receive_token mod-
+ule 1505, otherwise, the message is executed normally by
+the Execute_message module 1507.
+
+Referring now to FIG. 10, the Receive_token module is
+illustrated. The received message has now been determined
+to be a token, or rollback announcement. The receiving LP
+first sends an acknowledgment 1701, and then updates its
+own incarnation end table using the contents of the token
+1703. Next, the receiving LP determines whether any of the
+messages in the message queue are orphan messages as a
+result of the roll back 1705, and if so, they are discarded
+1707. The receiving LP next determines whether it is depen-
+dent on any rolled back states 1709. If so, it must roll back
+1711. Otherwise, the receiving LP has no further action
+required.
+
+Referring to FIG. 11, the Execute_message module is
+illustrated. The message at this point 1900 is known to be not
+an acknowledgment, or a token (rollback announcement).
+Therefore it is either a valid message, or a straggler message.
+The first test makes that determination 1901. If a straggler,
+the affected LP first broadcasts a token (rollback
+announcement) 1903, and then sets a blocking flag 1905 for
+itself to prevent execution of other messages from other LPs
+until all have acknowledged receipt of the rollback
+announcement. Finally, the affected LP rolls back according
+to the Roll back module 1907. If the received message is
+determined not to be a straggler, it is processed normally.
+First, a lexicographical maximum is taken, according to the
+Lexico_max module 1909. Then the local timestamp is
+updated 1911, and the message is executed as scheduled
+1913.
+
+Referring to FIG. 12, the Roll back module is illustrated.
+This module may be called from either the affected LP, or by
+an LP that determines it is transitively dependent on a rolled
+back state. The first step is to save the incarnation end table
+2101, then restore the simulation state, such that the simu-
+lation time will accommodate the straggler message 2103.
+Then, all later states are discarded as irrelevant 2105, and the
+incarnation end table is restored 2107. Finally, the incarna-
+tion number is incremented by one to reflect the roll back
+2109.
+
+Referring to FIG. 13, the Lexico_max module is illus-
+trated. In this module, the incarnation numbers for an entry
+are first compared 2301. If the local incarnation number is
+greater, the local vector is retained unchanged. If the local
+incarnation number is less 2303, the local simulation vector
+is replaced with the message simulation vector 2305. If the
+incarnation numbers are both the same, the time stamps are
+then compared 2307. If the local time stamp is greater than
+the message time stamp, the local vector is retained
+unchanged. Otherwise, the local timestamp is replaced with
+the message timestamp 2309. This process is repeated for
+the entire simulation vector. Finally, the message timestamp
+corresponding to the receiving LP is updated with the
+message timestamp 2311.
+
+The method described above may be implemented in a
+number of different system configurations. Referring to FIG.
+14, a distributed simulation system according to the present
+invention may be implemented on a single computer with a
+central processor unit (CPU) 2401 that is capable of running
+multiple discrete simulation events in time warp, with inter-
+action between the logical processes within the CPU. To
+provide full functionality, the system also provides ports for
+input 2403 and output 2405, in addition to memory storage
+
+a
+O
+
+20
+
+30
+
+40
+
+60
+
+65
+
+12
+
+2407 that may hold the simulation code, as well as input and
+output variables. Though the example has used a traditiona.
+computer with discrete CPU, input, output and storage, this
+is not limiting. Any form of computational device which is
+capable of executing instructions based on a set of inpu
+variables and producing a resulting output is suitable to the
+present invention.
+
+The method described may also be implemented in a
+system of distributed simulation where different logica
+processes run on discrete computers. Referring to FIG. 15,
+this configuration is illustrated. Here, a number of individua
+computers 2601, cach with a CPU 2603, input 2605, outpw
+2607 and memory storage 2609, a re appropriately inter-
+connected with each other 2611, so that messages and
+interaction may be exchanged between the individual com-
+puters and logical processes. The interconnection may be
+any type customarily used to interconnect individua
+computers, including local area networks, wide area
+networks, internets and intranets. The interconnections may
+also be provided by telephone line using a modemn. Any
+interconnection means is suitable if it allows f or message
+exchange of information between the individual computers.
+Alternative Embodiments
+
+For systems with a large number of LP’s, the message
+overhead due to transmission of an SV with each message
+may be high and the delay due to the blocking can be
+substantial. One alternative aspect of the present invention is
+reduction of the message transmission overhead due to the
+appended SV. Accomplishing this aspect occurs through
+reduction of the blocking and also through reduction of the
+SV size. In the previous description of the protocol, the
+incarnation number at the LP receiving the rollback
+amouncement was incremented upon a roll back due to a
+rollback announcement, though another rollback announce-
+ment was not broadcast. The protocol still works even if the
+incarnation number at the LP receiving the rollback
+announcement is not incremented. In this first alternative
+embodiment of the present invention, using FIG. 3 to
+illustrate, P2 executes an event and makes a state transition
+from 120 313 to s22 501. If P2 does not increment its
+incarnation number on rolling back due to the rollback
+announcement from P1, then s22 will have (0, 7) as the 3rd
+entry in its SV 503, which is the same as s21’s 3rd entry 117
+in FIG. 1. If in addition, the 3rd entry of a state w of another
+LP P3 is (0, 7) 505, there must be a way to determine
+whether P3 is dependent on s21, which is rolled back, or s22,
+which is not rolled back. This is readily accomplished
+because if w is dependent on s21, its orphan status will be
+identified by the 2nd entry (0, 5), without relying on the 3rd
+entry.
+
+This first alternative embodiment of the present invention
+ensures that, for every new incarnation, a rollback
+announcement is broadcast and so every LP will have an ie
+entry for it. This allows the following optimization tech-
+nique for reducing the blocking. When P, receives a strag-
+gler message and broadcasts a rollback announcement,
+instead of requiring P,; to block until it receives al
+acknowledgments, we simply allow P; to continue its execu-
+tion in the new incarnation. A difficulty remains in tha
+dependencies on the new incarnation may reach an LP P;
+(through a chain of messages) before the rollback announce-
+ment does. If P; has a dependency entry on the old incar-
+nation and should be identified as an orphan state when the
+token arrives, overwriting the old entry with the new entry
+via the lexicographical maximum operation results in unde-
+tected orphans and hence incorrect simulation. The solution
+is to force P; to block for the rollback announcement before
+

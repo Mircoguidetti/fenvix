@@ -1,0 +1,159 @@
+5,822,564
+
+1
+
+CHECKPOINTING IN AN EMULATION
+SYSTEM
+
+RELATED APPLICATION INFORMATION
+
+This application relies on the filing date of U.S. Provi-
+sional application Ser. No. 60/019,078 of Chilton et al.,
+entitled “Checkpointing in an Emulation system,” filed Jun.
+3, 1996, which is herein incorporated by reference. This
+application relates to prior filed U.S. patent application Ser.
+No. 08/496,239, of Chilton et al., filed Jun. 28, 1995, entitled
+“Emulation System Having Multiple Emulated Clock
+Cycles and Improved Signal Routing,” which is herein
+incorporated by reference.
+
+FIELD OF THE INVENTION
+
+This application relates to a method and apparatus for
+emulating a circuit and, in particular, to a method and
+apparatus for saving a state of such an emulation for later
+use.
+
+BACKGROUND OF THE INVENTION
+
+As electronic circuit designs continue to increase in speed
+and complexity, it becomes ever more critical to test the
+developing circuit designs at various stages of development.
+Hardware emulators provide a means to test complex circuit
+designs as the designs are being developed. Such emulators
+typically provide configurable hardware that is controlled by
+software to perform the functions of a circuit being
+designed. The circuit design is specified by a set of data
+which defines the circuit structure and behavior.
+
+Emulators operate under software control. The circuit
+design is “compiled” to produce the program that controls
+the emulator. The process of compiling the design to pro-
+duce the program for the emulator is a critical and lengthy
+process. A lengthy compile time is due, in part, to the goal
+of producing a program that emulates the circuit design as
+fast as possible. Speed is of the essence in emulators because
+inevitably the emulator cannot perform the functions of the
+circuit being emulated as quickly as the actual circuit, itself.
+It is desirable to operate the emulator at speeds as close as
+possible to the target operating speed of the emulated circuit
+for purposes of accurately interfacing the design to external
+circuits or other devices and to test the circuit for timing
+problems.
+
+Another reason why the compilation step is complex and
+time consuming is that constraints in the hardware of the
+emulator make it difficult to optimize the program for speed
+without making many computations during compilation.
+Since an emulator must perform the functionality of a wide
+range of circuit designs, it should be as flexible as possible.
+This means the emulation system must contain logic pro-
+cessing hardware that is reusable for different designs. Such
+an emulation system would contain a large number of
+general purpose processing elements that are used to indi-
+rectly perform the function of the circuit being emulated. For
+example, a general purpose emulator would process multiple
+boolean logic equations to emulate a multiplier circuit rather
+than use a dedicated hardware multiplier for the same
+purpose which would then become unusable in the emula-
+tion of circuit designs which do not contain any multiplier
+functions. In order to solve these equations, many gates, or
+other devices, in the emulator must be provided with signals.
+Further, the outputs of the gates or other components must
+be routed efficiently among the various components of the
+emulator.
+
+15
+
+20
+
+60
+
+65
+
+2
+
+Emulators generally are capable of executing at close to
+real-time speeds. Thus, for example, an emulation of a
+circuit that attaches to a target system (a bus, for example)
+can be hooked to the physical bus during testing.
+Sometimes, emulation reveals errors in the emulated circuit
+that are intermittent. For example, a failure may occur
+randomly on the order of every twelve hours. Such an
+intermittent problem is very difficult to fix because each
+attempt at repair (i.e., a new version of the circuit to emulate)
+requires that the emulator execute for an average of twelve
+hours before the situation causing the failure reoccurs.
+
+During the design process, emulators and simulators are
+used for different purposes. For example, an emulator runs
+in real-time and allows the hardware designer to test his
+circuit in a real-time environment. In contrast, a simulator,
+which does not usually run in real time, allows the user to
+perform more detailed debugging processes on the circuit.
+Suppose, for example, that the designer has designed a
+circuit with a long boot sequence that requires millions of
+clock cycles to run before the design being verified is ready
+for detailed debugging. The designer desires to perform the
+detailed debugging with a software simulator, but getting
+past the boot sequence using the simulator could take years
+for conventional simulators. What is needed is a way to mix
+the functions of the simulator and emulator, drawing on the
+real-time performance of the emulator when that capability
+is useful and drawing on the extensive debugging capabili-
+ties of the simulator when that capability is useful.
+
+SUMMARY OF THE INVENTION
+
+The present invention overcomes the problems and dis-
+advantages of the prior art by allowing the user to save state
+information about a current state of a currently executing
+emulator and outputting the state information in a predeter-
+mined format. The output of the present invention can be
+used both by the emulator (to restart the emulator in the
+output state) or by a simulator, to perform detailed debug-
+ging starting with the output state of the emulator. In
+addition, the simulator can provide output using the same
+format as the emulator, so that information can be passed
+between the simulator and emulator and vice versa.
+
+In accordance with the purpose of the invention, as
+embodied and broadly described herein, the invention is
+[FIRST BROAD CLAIM HERE (IN PARAGRAPH
+FORM)]
+
+In further accordance with the purpose of this invention,
+as embodied and broadly described herein, the invention is
+[SECOND BROAD CLAIM HERE (IN PARAGRAPH
+FORM)]
+
+Objects and advantages of the invention will be set forth
+in part in the description which follows and in part will be
+obvious from the description or may be learned by practice
+of the invention. The objects and advantages of the invention
+will be realized and attained by means of the elements and
+combinations particularly pointed out in the appended
+claims and equivalents.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The accompanying drawings, which are incorporated in
+and constitute a part of this specification, illustrate several
+embodiments of the invention and, together with the
+description, serve to explain the principles of the invention.
+
+FIG. 1 is a system level block diagram of a single
+integrated circuit in the emulator of the present invention.;
+
+FIG. 2 shows an expanded diagram of the routing of some
+functional blocks in FIG. 1;

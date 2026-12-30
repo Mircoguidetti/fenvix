@@ -1,0 +1,163 @@
+US 8,941,409 B2
+
+23
+
+value from the same or different input than the input used in
+the first clock cycle, while the storage element 2005 continues
+storing the previous output. The output of the routing circuit
+2010 generated during the second clock cycle is then routed to
+the destination 2040 via the first output path 2020 (which may
+also include a storage element 2005 in some embodiments).
+
+Some embodiments use a CMOS implementation to imple-
+ment the storage element 2005 of FIG. 20. In the CMOS
+implementation, the storage element 2005 includes a pair of
+CMOS inverters and a pair of tri-state inverters that are con-
+trolled by an enable signal and its complement. The CMOS
+implementation of the storage element 2005 is further
+described in International publication No. WO 2010/033263,
+which is incorporated herein by reference.
+
+In some embodiments, the configuration data set 2030 for
+the storage element 2005 come at least partly from configu-
+ration data storage of the IC. In some embodiments (e.g.,
+some embodiments that are not runtime reconfigurable), the
+configuration data storage stores one configuration data set
+(e.g., one bit or more than one bit) for all clock cycles. In other
+embodiments (e.g., embodiments that are runtime reconfig-
+urable and have runtime reconfigurable circuits), the configu-
+ration data storage 2030 stores multiple configuration data
+sets, with each set defining the operation of the storage ele-
+ment during differing clock cycles. These differing clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle.
+
+As shown in FIG. 20, the routing operations of the routing
+circuit 2010 are controlled by configuration data. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), this configuration data is one configuration
+data set for all clock cycles. However, in other embodiments
+(e.g., some embodiments that are runtime reconfigurable cir-
+cuits), the configuration data includes multiple configuration
+data sets, each set for defining the operation of the routing
+circuit 2010 during different clock cycles. The different clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle. U.S. Pat. No. 7,342,415 discloses circuitry for retriev-
+ing configuration data sets from configuration data storage in
+order to control the operation of interconnects and storage
+elements.
+
+While the above discussion has illustrated some embodi-
+ments of storage elements applicable to a configurable IC, it
+should be apparent to one of ordinary skill in the art that some
+embodiments of the storage elements and routing circuits are
+similarly applicable to a reconfigurable IC. Therein, some
+embodiments of the invention implement the components
+within FIG. 20 with multiple sets of configuration data to
+operate on a sub-cycle reconfigurable basis. For example, the
+storage elements for the sets of configuration data in these
+figures (e.g., a set of memory cells, such as SRAM cells) can
+be modified to implement switching circuits in some embodi-
+ments. The switching circuits receive a larger set of configu-
+ration data that are stored internally within the storage ele-
+ments of the switching circuits. The switching circuits are
+controlled by a set of reconfiguration signals. Whenever the
+reconfiguration signals change, the switching circuits supply
+a different set of configuration data to the routing circuits,
+such as the multiplexers and the selectively enabled storage
+elements within the routing fabric sections.
+
+The sets of configuration data then determine the connec-
+tion scheme that the routing circuits 2010 of some embodi-
+ments use. Furthermore, the sets of configuration data deter-
+mine the set of storage elements for storing the output value of
+the routing circuits. This modified set of switching circuits
+
+bh
+vn
+
+fon
+
+0
+
+a
+on
+
+24
+
+therefore adapts the routing fabric sections of FIG. 20 for
+performing simultaneous routing and storage operations
+within a sub-cycle reconfigurable IC.
+
+While numerous storage element circuits have been
+described with reference to numerous specific details, one o
+ordinary skill in the art will recognize that such circuits can be
+embodied in other specific forms without departing from the
+spirit of the invention. For instance, several embodiments
+were described above by reference to particular number of
+circuits, storage elements, inputs, outputs, bits, and bit lines.
+One of ordinary skill will realize that these elements are
+different in different embodiments. For example, routing cir-
+cuits and multiplexers have been described with n logica
+inputs and only one logical output, where n is greater than
+one. However, it should be apparent to one of ordinary skill in
+the art that the routing circuits, multiplexers, IMUXs, and
+other such circuits may include n logical inputs and m logica’
+outputs where m is greater than one. Some examples of stor-
+age element circuits are further described in Internationa
+publication No. WO 2010/033263, which is incorporated
+herein by reference.
+
+Moreover, though storage elements have been described
+with reference to routing circuits (RMUXs), it will be appar-
+ent to one of ordinary skill in the art that the storage elements
+might equally have been described with reference to input-
+select multiplexers such as the interconnect circuits IMUXs)
+described above. Similarly, the routing circuits illustrated in
+the figures, such as the 8-to-1 multiplexer of FIG. 15, may
+alternatively be described with reference to IMUXs.
+
+The storage elements of some embodiments are state ele-
+ments that can maintain a state for one or more clock cycles
+(user-design clock cycles or sub-cycles). Therefore, when
+storing a value, the storage elements of some embodiments
+output the stored value irrespective of the value at its input.
+Even though some embodiments described above showed
+storage functionality at the output stage of the RMUXs, one
+of ordinary skill in the art will recognize that such function-
+ality can be placed within or at the input stage of the RMUXs
+or within or at the input stage of IMUXs. Similarly, the source
+and destination circuits described with reference to the vari-
+ous figures can be implemented using IMUXs. Thus, one of
+ordinary skill in the art would understand that the invention is
+not to be limited by the foregoing illustrative details. Several
+additional configurable storage elements are described in
+International publication No. WO 2010/033263, which is
+incorporated herein by reference.
+
+D. Hybrid Storage Elements
+
+As mentioned above, the configurable routing fabric of
+some embodiments is formed by configurable RMUXs along
+with the wire-segments that connect to the RMUXs, vias that
+connect to these wire segments and/or to the RMUXs, and
+buffers that buffer the signals passing along one or more of the
+wire segments. In addition to these components, the routing
+fabric of some embodiments further includes hybrid storage
+elements that can configurably act either as non-transparent
+i.e., clocked) storage elements or transparent configurable
+storage elements.
+
+Transparent storage elements have the advantage that sig-
+nals can pass through them at times other than sub-cycle
+boundaries. Long combinatorial paths with multiple transpar-
+ent storage elements can be strung together and signals can
+pass through them within a slow sub-cycle period. In other
+words, spatial reach is longer for slower frequencies. Trans-
+parent storage element also enables time borrowing, meaning
+that a signal that is passing through a transparent storage
+element that is going to close in the next sub-cycle can con-
+tinue to travel past the transparent storage element during the
+

@@ -1,0 +1,1649 @@
+US007512728B2
+
+(12) Ulllted States Patent
+
+(10) Patent N0.:
+
+Tseng
+(54)
+
+US 7,512,728 B2
+
+(45) Date of Patent:
+
+INTER-CHIP COMMUNICATION SYSTEM
+
+Mar. 31, 2009
+
+6,128,707 A
+
+10/2000 Arimilli et a1.
+
+6,601,178 B1 *
+
+7/2003
+
+(75) Inventor: Ping-Sheng Tseng, Sunnyvale, CA (US)
+
+Gulick ..................... .. 713/322
+
+FOREIGN PATENT DOCUMENTS
+
+(73) Assignee: Axis Systems, Inc, Sunnyvale, CA (US)
+
+JP
+
+(*)
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+* Cited by examiner
+
+U_S_C_ 154(1)) by 180 days_
+
+Primary ExamineriClifford H Knoll
+(74) Attorney, Agent, or FirmiMoser IP LaW Group
+
+Notice:
+
+(21) Appl.No.: 11/001,617
+(22) Filed:
+
+05014365
+
+(57)
+
+1/1993
+
+ABSTRACT
+
+Nov. 29, 2004
+
+(65)
+
+The complexity of user designs, the limited capacity of FPGA
+chips, and the limited number of chip pinouts have resulted in
+
+Prior Publication Data
+
+Us 2005/0102125 A1
+
+May 12, 2005
+
+the development of inter-chip communication technology
+that necessitates the transfer of a large amount of data across
+
+Related US Application Data
+
+a limited number of pins in the shortest amount of time. The
+
+(63) Continuation of application NO- 09/ 900,124, ?led On
+
+inter-chip communication system transfers s1gnals across
+FPGA chip boundaries only When these signals change val
+
+1111- 6, 2001, now abandoned, Which is a Continuation-
+
+ues. Thus, no cycles are Wasted and every event signal has a
+
+in‘Part of application NO~ 09/373,014, ?led On Aug-
+
+fair chance of achieving communication across chip bound
+
+11, 1999, now abandoned, Which is 2‘ Continuation-i11-
+
+aries. The inter-chip communication system includes a series
+
+Part of application NO~ 09/144,222, ?led 011 Aug- 31,
+1998,110W Pat- N0~ 6,321,366
+
+of event detectors that detect changes in signal values and
+packet schedulers Which can then schedule the transfer of
+
+these changed signal values to another designated chip.
+(51)
+
+Int‘ Cl‘
+G06F 13/00
+U-S- Cl-
+
+(58)
+
+(56)
+
+Working With a plurality of signal groups that represents
+signals at the separated connections, the event detector
+
+(2006-01)
+
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ..
+
+detects
+
+events
+
+(or Changes
+
+in Signal values)' When an event
+
+Field of Classi?cation Search ................. .. 712/38;
+
+has been detected, the event detector alerts the packet sched
+
+709/208, 230, 236; 710/100, 107, 110, 111,
+
+uler. The packet scheduler employs a token ring scheme as
+
+710/ 119; 370/450, 909
+See application ?le for complete search history.
+References Cited
+
+folloWs. When the packet scheduler receives a token and
+detects an event, the packet scheduler “grabs” the token and
+schedules the transmission of this packet in the next packet
+
+cycle. If, hoWever, the packet scheduler receives the token but
+does not detect an event, it Will pass the token to the next
+
+U.S. PATENT DOCUMENTS
+
+packet scheduler. At the end of each packet cycle, the packet
+5,031,095 A
+
+7/1991 Hara et a1.
+
+5,652,904 A
+
+7/1997 Trimberger
+
+5,940,366 A
+
+8/1999 Moriue et a1.
+9/1999 Chapin et a1.
+8/2000 Maguire et a1.
+
+5,948,073 A
+6,108,729 A
+
+scheduler that grabbed the token Will pass the token to the
+
+next logic associated With another packet.
+19 Claims, 102 Drawing Sheets
+
+[3000
+EventDetzctm-
+
+i001
+
+PlnSchcdulcr
+
+§02|
+
+300
+
+E
+D
+
+01s
+
+3017
+
+01s
+
+.
+
+a R
+
+F‘3023 3006
+3025
+
+R
+
+R=ScanStan&Tk
+m-mmawmni
+Tk0=Tk+Tki&!Ev
+
+§0o7
+3019
+
+301a
+
+\
+
+3020
+
+3024
+
+E
+
+300a
+3022
+
+11:
+
+m
+
+3026
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 1 of 102
+
+US 7,512,728 B2
+
+13
+12
+CPU
+
+LOCAL BUS
+
+MEMORY BUS
+
+HOST/PC‘
+BRIDGE
+
+______.____.____J
+
+K50
+PCI BUS O
+
+RECONFIGURABLE
+
+EMULATION '
+
+HARDWARE MODEL
+
+INTERFACE
+
+TARGET
+SYSTEM
+
+60
+nI|I.
+
+PCl/PCI
+BRIDGE
+
+FIG. 1
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 2 of 102
+
+US 7,512,728 B2
+
+100
+
+USAGE
+
+START
+
+105
+YES
+SIMULATE?
+
+110
+
+V
+
+05
+
+mu
+.91.
+n
+
+m
+/O.O..
+O
+
+Nl|||_
+rI
+
+mm
+wP
+0
+
+omT9
+
+Ma
+0E
+NY
+
+UH
+
+mm
+M
+_
+_
+
+7_
+_
+m
+_ FU._H
+NM
+WE
+N _Mm
+
+we
+Aw
+_
+R_
+
+50IL
+
+_
+_
+
+n
+wvww
+W
+w
+_
+
+mwm
+_
+_w
+/m
+_
+_
+
+0
+N
+_
+m
+
+PNUr
+
+OH
+gm
+H
+0_
+Tl
+_
+F
+ME
+5
+__RN
+
+W...
+oURYH1
+
+MM
+,MA 0?
+UGACTN
+
+0UEAA
+Pm
+ET
+
+SD
+MB
+RE0DMN_.|T1‘_ ._
+
+mm
+mw
+om
+ms
+MA Mm
+
+M@
+5
+m
+8MA
+/
+Hm
+mm
+M
+.. N
+S5S w
+
+mm
+um
+mm
+
+“mmMRHC
+
+2PAE
+END
+
+D
+.n
+_
+_
+
+0
+_
+_
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 3 of 102
+
+US 7,512,728 B2
+
+User
+
+200
+
+Designs
+
+205
+
+Compile
+
+Simulation/Emulation
+
+21o
+
+comp'le
+
+Compiler
+
+Compile
+time
+
+220
+
+225
+
+\
+
+Con?guration
+File for
+Hardware
+Models
+
+240
+
+235\
+Run
+
+time
+
+_
+
+_
+
+250
+
+\
+
+245\
+
+\
+
+General
+
+Data
+
+Recon?gurable
+
+Purpose
+
+—'\
+
+Processors
+
+‘
+
+Bus
+
+’
+
+V
+
+Workstation
+
+23o
+
+K255
+Simulation/Emulation
+
+System
+
+Hardware
+Boards
+
+or
+
+S|mulat|on
+
+>
+
+Emulation
+Interface
+
+Emulation
+
+[260
+User Target
+
+Systems
+
+FIG. 3
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 4 of 102
+
+US 7,512,728 B2
+
+300
+
+I
+
+START
+
+I/
+
+COMPILATION
+
+V
+
+301
+
+PROCESS FRONT END
+
+/
+
+- HDL PARSING
+
+v
+
+J02
+
+COMBINATIONAL
+
+COMPONENT TYPE
+ANALYSIS
+
+REGISTER
+CLOCK
+MEMORY
+TEST-BENCH
+
+‘
+
+304
+
+GENERATE SOFTWARE MODEL /
+FOR HDL COMPONENTS
+
+"
+
+30s
+
+CLOCK ANALYSIS
+
+"
+
+306
+
+RESIDENCE SELECTION - SELECT
+
+/
+
+COMPONENTS FOR HARDWARE MODELS
+
+"
+
+307
+
+MAP HARDWARE MODELS INTO
+RECONFIGURABLE BOARDS
+
+V
+
+CONTROL CIRCUITS
+
+/
+
+308
+
+/
+
+INSERTION
+
+'
+
+309
+
+FPGA COMPILATION TO GENERATE /
+CONFIGURATION FILES
+
+‘
+
+SOFTWARE KERNEL CODE
+
+310
+
+/
+
+GENERATION
+
+FIG. 4
+
+303
+
+US. Patent
+
+Mar. 31, 2009
+*
+
+Sheet 5 of 102
+
+US 7,512,728 B2
+
+330
+
+START SIMULATION!
+EMULATION
+331
+
+EVALUATE
+INITIALIZATION CODE
+
+332
+
+00012021” /
+
+50F TWARE
+
+333
+
+EVALUATE CLOCK
+COMPONENTS
+
+334
+ETECT AN
+
+ACTIVE CLOCK
+
+YES
+
+EDGE?
+
+335
+_
+
+UPDATE REGISTERS
+
+AND MEMORIES
+NO
+
+l
+
+MODELED IN
+
+PROPAGATE
+
+(EXCEPT MEMORIES)
+
+HARDWARE
+
+COMBINATIONAL
+COMPONENTS
+
+I
+
+k 336
+
+337
+
+EVALUATE ACTIVE
+TEST-BENCH
+COMPONENTS
+
+33B
+
+ADVANCE
+SIMULATION TIME
+
+339
+YES
+
+FIG. 5
+
+ANY TEST-BENCH
+PROCESSES ACTIVE?
+
+340
+
+END SIMULATION!
+
+EMULATION
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 6 of 102
+
+US 7,512,728 B2
+
+MAPPING HARDWARE MODELS
+TO RECONFIGURABLE BOARDS
+360
+
+357
+
+35°
+
+SYNTHESIZER
+
+Gate
+
+SERVER SOF‘IWARE
+
+Netlist
+
+RT‘
+361
+
+v
+
+351
+J
+
+v
+
+365
+/
+
+FPGA
+
+. - - - - - - >
+
+Component
+
+364
+
+.
+Clustenng
+
+j“
+
+/
+< - - - ' -
+
+Structured
+
+- - ;
+
+RTL
+
+-
+
+I
+
+"
+.
+
+359
+.
+
+J
+
+.
+
+v Loglc Functlon
+
+“ppm
+
+Decomposition
+
+$
+
+352
+.
+
+LIB
+
+‘
+
+366
+
+j
+
+352
+
+J
+
+1
+
+Module
+
+Generator
+
+J
+
+367
+
+Coarse-Gram
+Placement
+363
+
+‘y
+.
+
+353
+.
+
+Fme-Graln
+
+PLACE-AND-
+
+j
+
+j
+
+368
+
+‘
+
+J
+
+Placement
+
+‘
+
+Loglc
+
+Synthesizer
+
+ROUTE
+V
+
+354
+
+FPGA
+Netlist
+
+v
+
+355
+
+ROUTING TASK
+
+370
+BITSTREAM
+CONFIG FILE
+
+START-UP
+
+/ FIG 6
+,
+
+US. Patent
+
+F11 F12 F13
+F1 1
+F 12
+F13
+F 14
+F21
+F22
+F23
+F24
+F3 1
+F32
+F33
+F34
+F41
+F42
+F43
+F44
+
+0
+0
+
+0
+0
+
+1
+0
+
+1
+O
+
+0
+0
+
+0
+
+Mar. 31, 2009
+
+F14 P21
+
+F22
+
+Sheet 7 of 102
+
+F23
+
+F24
+
+F31
+
+FIG. 7
+
+F32
+
+US 7,512,728 B2
+
+F33
+
+F34
+
+F41
+
+F42
+
+F43 F44
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 8 of 102
+
+US 7,512,728 B2
+
+FPGA INTERCONNECTION
+
+[600
+
+F PGA
+F21
+
+FPGA
+F12
+
+FPGA
+F1 3
+
+FPGA
+F14
+
+FPGA
+F22
+
+FPGA
+F23
+
+FPGA
+F24
+
+60
+
+f 606
+
+61 0
+
+f 611
+FPGA
+F31
+
+F PGA
+F32
+
+603
+
+FPGA
+F33
+
+FPGA
+F34
+
+609
+
+FPGA
+F41
+
+FPGA
+F42
+
+FPGA
+F43
+
+FPGA
+F44
+
+in
+
+116 of total IIO pins of FPGA for
+interconnection
+
+F
+
+8
+,
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 9 of 102
+
+973
+
+994
+
+US 7,512,728 B2
+
+f 963
+960
+
+Q \993
+\992 13/
+
+(A)
+
+k 990
+
+& 991
+
+chip 1
+
+to next chip
+99°
+
+chip 2
+
+971
+
+95g
+
+(B)
+
+968
+
+j ( 964
+REG ‘
+
+k 996
+
+f.
+985
+
+934\
+
+974
+
+986
+
+979
+
+J
+
+\
+
+983
+
+REG
+
+/
+
+_T__TEN
+981
+
+976
+
+978
+
+r
+
+>
+
+REG
+
+_—
+
+REG
+> A
+
+from another chip
+991
+
+\
+980
+
+EN
+
+REG
+
+>
+
+960
+
+REG
+
+\995
+
+973
+
+k
+
+\ 982
+
+977 J
+
+FIG. 9
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 10 of 102
+
+US 7,512,728 B2
+
+Hardware models
+
+325\
+/ 385
+
+Emulation Interface
+
+/ 332
+
+FPGA
+
+A-azsa
+
+FPGA
+
+/- 32Gb
+
+F PGA
+
+/—
+
+FPGA
+
+/r— 326d
+
+f 383
+H21.
+
+61
+
+- 32
+
+6c
+
+buffer
+
+K 386
+
+f 384
+
+Emulation
+
+TZH
+
+"0 control
+
+buffer
+
+(“2,327
+Wig/WE
+
+comm
+
+) FPGA IIO Controller
+
+381/
+390
+
+T}
+
+f- 328
+PCI BUS
+
+Cables
+389
+CONNECTOR
+
+\
+
+,3,
+
+.@
+
+SIGNAL-IN &
+
+II 321E 321i 32:? 24
+REG
+
+_S2H
+
+H2S
+
+CLK
+
+buffer
+
+buffer
+
+buffer
+
+buffer
+
+\ 317
+
+\318
+
+\ 319
+
+K 320
+
+??'éétfé?
+SOCKET
+Simulator
+-
+
+Kernel
+
+_'_1___'_|_|_|_|_
+\ 316
+387 /
+
+Software model
+
+315 j
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 12 of 102
+
+US 7,512,728 B2
+
+ADDRESS POINTER
+INITIALIZATION
+
+460 N
+
+6
+mile
+
+Data_xsfr ==1
+
+Data_xsfr ==0
+
+461 \
+lnit addr
+
+Ptrs
+
+.
+
+7
+
+Walt O
+Data_xsfr ==1
+
+FIG. 12
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 13 of 102
+
+US 7,512,728 B2
+
+EACH SEM-FPGA CHIP
+
+F_RD
+
+\ 457
+F_WR
+
+_
+
+k 458
+452
+
+FROM
+
+FPGA-CONTROLER
+
+7-‘
+
+I
+
+D REGR_MOVE
+464
+
+453
+
+==REG
+
+REGW_MOVE
+
+/ 460
+
+/ \
+
+454
+
+==H2s
+>
+
+DECODER
+
+\ 461
+==$2H
+462
+
+456
+
+46
+
+459
+
+D S2H_MOVE
+467
+
+__
+
+"CLQi
+
+H2S_MOVE
+
+466
+
+455\
+
+K
+
+,
+
+465
+
+Q
+
+3 CLK_MOVE
+468
+
+k 451
+MOVE signal generator
+
+K 470
+
+450
+
+FIG. 13
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 14 of 102
+
+US 7,512,728 B2
+
+05.
+1/
+
+E.wi
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 15 of 102
+
+US 7,512,728 B2
+
+/-475 479 :
+MI‘
+POINTERS {MT
+ADDRESS
+
+480 '
+/ 476
+
+481
+
+OR
+
+|
+
+ADDRESS
+
+|
+
+POI NTERS
+
+MOVE|
+I
+I
+
+r477
+
+CHAIN-OUT
+TO NEXT
+|
+
+I
+
+OUT:
+ADDRESS
+
+CHIP
+
+,
+
+486
+
+:
+,
+
+POINTERS Mi.
+
+,
+
+i
+
+|
+'
+
+f‘ 478
+
+ADDRESS
+
+I
+
+|
+
+I
+
+MD
+
+485
+
+:
+
+°‘”'I
+
+:
+
+I
+I
+l
+
+I
+I
+I
+|
+
+POINTERS M’.
+
+I
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 16 of 102
+
+US 7,512,728 B2
+
+500
+
+GATED DATA/CLOCK
+ANALYSIS
+501
+
+MAP REGISTER COMPONENTS INTo J
+HARDWARE REGISTER MODEL
+CLOCK
+ExTRAcTIoN &
+
+502
+
+SEQUENTIAL
+
+J
+
+MAPP'NG
+
+EXTRACT CLOCK SIGNALS ouT OF
+REGISTER COMPONENTS
+
+s03
+
+'
+
+J
+
+DETERMINE PRIMARY CLOCKS
+AND DERIVED CLOCKS
+
+ANY DERIVED
+
+CLOCKS?
+
+CLOCK NETWORK!
+GATED DATA
+ANALYSIS
+
+FIND THE FAN-OUT COMBINATIONAL
+COMPONENTS FROM THE PRIMARY CLOCKS
+(FOR BOTH GATED CLOCK AND GATED DATA)
+506
+
+FIND THE FAN-IN COMBINATIONAL j
+COMPONENTS TO THE DERIVED
+
+CLOCKS/DATA (FOR BOTH GATED
+CLOCK AND GATED DATA)
+
+1
+
+507
+
+GATED CLOCK LOGIC OR CLOCK NETWORK J
+= FAN-IN n FAN-OUT OF CLOCKS
+GATED DATA LOGIC = FAN-INA FAN-OUT
+
+OF DATA
+
+FIG. 16
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 17 of 102
+
+US 7,512,728 B2
+
+—-—->AE
+——> A_D
+
+-——--I S_E
+
+FIG. 17
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 18 of 102
+
+Q w
+
+US 7,512,728 B2
+
+Software
+
+AE
+
+Clock
+'
+D —> AD
+
+Latch
+
+-->
+
+—> S E
+
+1/0{
+
+l/O{
+
+S D
+
+—> A E
+————> A D
+
+Software
+
+Clock_"'_> S_E
+Design FF
+
+F(D,E,S,R)
+
+(B)
+
+FIG. 18
+
+s_0
+
+US. Patent
+
+Mar. 31, 2009
+
+Sheet 19 of 102
+
+518
+
+INPUT-EN K 533
+
+~EVAL
+526 -J—
+
+.
+
+RESET Edge Reglster
+
+FIG. 19
+
+US 7,512,728 B2
+
+

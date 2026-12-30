@@ -1,0 +1,33 @@
+U.S. Patent Nov. 2, 2010 Sheet 54 of 69 US 7,825,685 B2
+
+3300
+i Storage
+[----------c i Element
+| H 3310b
+|
+I
+|
+| —
+| out
+| Single-Stage
+| out Multiplexer
+|
+| 3320b
+|
+|
+|
+|
+|
+|
+|
+|
+|
+| 3325
+
+3350
+
+3330
+y Retiming
+Circuitry
+
+Figure 33A

@@ -1,0 +1,184 @@
+US 8,683,410 B2
+
+17
+making such a reassignment. Operational time extension will
+be further described below in Section V.
+
+It should be noted that timing violations might occur even
+when the identified move is within the same sub-cycle (i.e.,
+even when the identified move is between two operational
+circuit sites in the same sub-cycle). For instance, a physical
+location reassignment of the selected circuit might result in
+the operations of the circuits in a path to exceed the
+duration(s) of one or more sub-cycles. Again, some embodi-
+ments prohibit such timing violations, while other embodi-
+ments allow such timing violations so long as they can be
+rectified through retiming or operational time extension,
+which is penalized as mentioned above.
+
+The third issue to consider in performing the computation
+and determination operations at 2020 is how the determina-
+tion is made once the cost is computed. How this determina-
+tion is made is dependent on the type of optimization tech-
+nique used to perform the operations of the process 2000. For
+instance, some optimization techniques (e.g., local optimiza-
+tion) only accept moves that improve the computed cost (e.g.,
+only accept moves that have negative delta cost or reduce the
+overall cost). Other optimization techniques (e.g., simulated
+annealing) accept moves that increase the computed cost, but
+accept fewer such worse moves over time.
+
+When the process 2000 determines (at 2020) that the
+Operation circuit site identified at 2015 should be accepted,
+the process transitions to 2025, where it moves the selected
+circuit to the newly identified operational circuit site. When
+the move identified at 2015 entails swapping the physical
+location and/or sub-cycle assignment of the selected circuit
+with the physical location and/or sub-cycle assignment of
+another circuit, the process 2000 swaps the physical location
+and/or sub-cycle assignments of the two circuits. From 2025,
+the process transitions to 2030. The process also transitions to
+2030, when it determines that the newly identified operational
+circuit site should not be accepted for the selected circuit.
+
+At 2030, the process determines whether it should stop its
+iterations. Again, how this determination is made is depen-
+dent on the type of optimization technique used to perform the
+operations of the process 2000. For instance, some embodi-
+ments stop the iterations after failing to improve the com-
+puted cost by an acceptable threshold after certain number of
+failed iterations. In some embodiments, the acceptable
+threshold and number of failed iterations changes over time
+(i.e., changes with the number of iterations).
+
+If the process determines (at 2030) that it should not stop,
+it returns to 2010 to select another circuit for moving, and then
+repeats the subsequent operations 2015-2030 for the newly
+selected circuit. When the process determines (at 2030) that it
+should stop the iterations, it ends.
+
+The invention’s optimization process was described above
+by reference to the optimization process 2000, which sets out
+one particular way of performing the optimization. One of
+ordinary skill will realize that the optimization process is
+performed differently in other embodiments of the invention.
+For instance, instead of selecting one circuit to move each
+time at 2010, some embodiments select one or more circuits
+to move at each iteration through 2010. Also, the process
+2000 first computes a score based on an identified move and
+then moves the selected circuit based on the computed score.
+Other embodiments, however, might first move the selected
+circuit, then compute a score to assess the move, and then
+move the selected circuit back to its original operational
+circuit site after an assessment that the move should not have
+been made.
+
+IV. TIMING CONSTRAINTS
+
+FIG. 25 illustrates how some embodiments define timing
+constraints that are based on signal delay in a path that is
+
+we
+oa
+
+50
+
+fon
+
+0
+
+65
+
+18
+
+executed in multiple sub-cycles. In some embodiments, the
+optimizer examines these timing constraints for a path each
+time that it tries to move one or more of the circuits on the
+path.
+
+FIG. 25 illustrates a path 2500 between two registers 2505
+and 2510. This path is implemented in four sub-cycles that are
+enabled by the three state elements 2515, 2520, and 2525,
+which maintain the signal at the sub-cycle boundaries. In this
+example, the three state elements are each an interconnect/
+storage element 1300 of FIG. 13. This element can operate as
+an interconnect or as a latch. As such, each element 2515,
+2520, or 2525 will be referred to below as a latch.
+
+Each latch 2515, 2520, or 2525 operates in two sub-cycles
+(e.g., when the latch is an interconnect/storage element, the
+latch operates as an interconnect element in one sub-cycle and
+a storage element in another sub-cycle, as mentioned above).
+However, FIG. 25 illustrates the sub-cycle boundary after the
+latch because, in this example, the sub-cycles are defined to
+start at the input ofa circuit after a latch. Other embodiments,
+however, might define the sub-cycle boundary differently.
+
+Ten timing constraints are illustrated in FIG. 25. These ten
+timing constraints include four single sub-cycle constraints
+2530, 2532, 2534, and 2536. They also include six constraints
+for six contiguously neighboring sets of sub-cycles. These six
+constraints are (1) three double sub-cycle constraints 2538,
+2540, and 2542, (2) two triple sub-cycle constraints 2544 and
+2546, and (3) a quadruple sub-cycle constraint 2548.
+
+Each single sub-cycle constraint requires the sub-cycle’s
+duration to be less than the duration allotted to the sub-cycle.
+As mentioned above, each sub-cycle starts from the first
+circuit in the sub-cycle, excluding any latch that facilitates the
+path signal flow during the sub-cycle. Each sub-cycle except
+the last ends at the start of the latch that facilitates the next
+sub-cycle, while the last sub-cycle ends at the input of the
+circuit that is the path’s destination.
+
+Similarly, each double, triple, or quadruple sub-cycle con-
+straint requires the duration of the two, three, or four sub-
+cycles to be less than the duration allotted to the two, three, or
+four sub-cycles. The start of each two, three, or four sub-
+cycles is the first circuit in the two, three, or four sub-cycles,
+excluding any latch that facilitates the path signal flow during
+the first sub-cycle in the set of sub-cycles. Each sub-cycle set
+that does not include the last sub-cycle ends at the start of the
+latch that facilitates the next sub-cycle, while any sub-cycle
+set that terminates the last sub-cycle ends at the input of the
+circuit that is the path’s destination.
+
+Accordingly, these rules define the following durations for
+the sub-cycles or the contiguously neighboring sub-cycle sets
+in FIG. 25:
+
+Duration of sub-cycle 1 is measured (for
+straint 2530) from the start of the register 2505 to
+input of the latch 2515.
+
+Duration of sub-cycle 2 is measured (for
+straint 2532) from the start of the circuit 2550 to
+input of the latch 2520.
+
+Duration of sub-cycle 3 is measured (for
+straint 2534) from the start of the circuit 2552 to
+input of the latch 2525.
+
+Duration of sub-cycle 4 is measured (for
+straint 2536) from the start of the register 2554 to
+input of the register 2510.
+
+Duration of neighboring sub-cycles 1 and 2 is measured
+(for the timing constraint 2538) from the start of the
+register 2505 to the input of the latch 2520.
+Duration of neighboring sub-cycles 2 and 3 is measured
+(for the timing constraint 2540) from the start of the
+circuit 2550 to the input of the 2525.
+
+he timing con-
+‘he
+
+he timing con-
+he
+
+the timing con-
+the
+
+he timing con-
+he
+

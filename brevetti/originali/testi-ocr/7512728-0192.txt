@@ -1,0 +1,163 @@
+US 7,512,728 B2
+
+177
+
+device to one of the ports on the external I/O expander. For
+example, the user may have decided that it is easier and more
+effective to model the monitor or speaker in software rather
+than plug an actual monitor or speaker in one of the external
+1/O expander ports. Furthermore, the data from these internal
+nodes in the hardware model must be provided to the target
+system and any other external I/O devices. In order for data in
+these output pin-out internal nodes to be delivered to the RCC
+computing system as well as the target system and other
+external I/O devices, the data-out control logic in accordance
+with one embodiment of the present invention is provided in
+the coveritication system.
+
+The data-out control logic employ data-out cycles that
+involve the transport of data from the RCC hardware array
+2190 to the RCC computing system 2141 and the external
+interface (external I/O expander 2139). In FIG. 69, the control
+logic for transporting data between the external interface
+(external I/O expander 2139) and the coverification system
+2140 is found in each board 2145-2149. The primary portion
+of the control logic is found in the external I/O controller 2152
+but other portions are found in the various internal I/O con-
+trollers (e.g., 2156 and 2158) and the reconfigurable logic
+elements (e.g., FPGA chips 2159 and 2165). Again, for
+instructional purposes, it is necessary only to show some
+portion of this control logic instead of the same repetitive
+logic structure for all chips in all boards. The portion of the
+coverification system 2140 within the dotted line 2150 of
+FIG. 69 contains one subset of the control logic. This control
+logic will now be discussed in greater detail with respect to
+FIGS. 71 and 73. FIG. 71 illustrates that portion of the control
+logic that is used for data-out cycles. FIG. 73 illustrates the
+timing diagram of the data-out cycles.
+
+One particular subset of the data-out control logic is shown
+in FIG. 71 and includes the external I/O controller 2300,
+tri-state buffer 2301, internal I/O controller 2302, a recontig-
+urable logic element 2303, and various buses and control lines
+to allow data transport therebetween. This subset illustrates
+the logic necessary for data-out operations, where the data
+from the external interface and the RCC computing system
+are delivered to the RCC hardware array. The data-out control
+logic of FIG. 71 and the data-out timing diagram of FIG. 73
+will be discussed together.
+
+In contrast to the two cycle types of the data-in cycles, the
+data-out cycle includes only one type of cycle. The data-out
+control logic requires that the data from the RCC hardware
+model be sequentially delivered to: (1) RCC computing sys-
+tem, and then (2) the RCC computing system and the external
+interface (to the target system and the external I/O devices).
+Specifically, the data-out cycle requires that data from the
+internal nodes of the hardware model in the RCC hardware
+array be delivered to the RCC computing system first, and
+then to the RCC computing system and the external interface
+second in each chip, one chip at a time in each board and one
+board at a time.
+
+Like the data-in control logic, pointers will be used to
+select (or gate) data from the internal nodes to the RCC
+computing system and the external interface. In one embodi-
+ment illustrated in FIGS. 71 and 73, a data-out pointer state
+machine 2319 generates five pointers H2S_PTR[4:0] on bus
+2359 for both the hardware-to-software data and hardware-
+to-external interface data. The data-out pointer state machine
+2319 is controlled by the DATA_XSFR and F_RD signals on
+line 2358. The internal I/O controller 2302 generates the
+DATA_XSFR and F_RD signals on line 2358. The DATA_
+XSFR is always at logic “1” whenever data transfer between
+the RCC hardware array and either the RCC computing sys-
+tem or the external interface is desired. The F_RD signal, in
+
+BR
+on
+
+w
+ca
+
+w
+2
+
+wa
+
+5
+
+178
+
+contrast to the F_WR signal, is at logic “1” whenever a read
+from the RCC hardware array is desired. If both the DATA_X-
+SFR and F_RD signals are at logic “1,” the data-out pointer
+state machine 2319 can generate the proper H2S pointer
+signals at the proper programmed sequence. Other embodi-
+ments may employ more pointer (or less pointers) as neces-
+sary for the user design.
+
+These H2S pointer signals are provided to a gating logic.
+One set of inputs 2353-2357 to the gating logic is directed to
+several AND gates 2314-2318. The other set of inputs 2348-
+2352 are coupled to the internal nodes of the hardware model.
+Thus, AND gate 2314 has input 2348 from an internal node
+and input 2353 from H2S_PTRO0; AND gate 2315 has input
+2349 from an internal node and input 2354 from H2S_PTR1,;
+AND gate 2316 has input 2350 from an internal node and
+input 2355 from H2S_PTR2; AND gate 2317 has input 2351
+from an internal node and input 2356 from H2S_PTR3; and
+AND gate 2318 has input 2352 from an internal node and
+input 2357 from H2S_PTR4. Without the proper H2S_PTR
+pointer signal, the internal nodes cannot be driven to either the
+RCC computing system or the external interface.
+
+The respective outputs 2343-2347 of these AND gates
+2314-2318 are coupled to OR gates 2310-2313. Thus, AND
+gate output 2343 is coupled to the input of OR gate 2310;
+AND gate output 2344 is coupled to the input of OR gate
+2311; AND gate output 2345 is coupled to the input of OR
+gate 2311; AND gate output 2346 is coupled to the input of
+OR gate 2312; and AND gate output 2347 is coupled to the
+input of OR gate 2313. Note that the output 2344 of AND gate
+2315 is not coupled to an unshared OR gate; rather, output
+2344 is coupled to OR gate 2311, which is also coupled to
+output 2345 of AND gate 2316. The other inputs 2360-2366
+to OR gates 2310-2313 can be coupled to the outputs of other
+AND gates (not shown), which are themselves coupled to
+other internal nodes and H2S_PTR pointers. The use of these
+OR gates and their particular inputs are based on the user
+design and the configured hardware model. Thus, in other
+designs, more pointers may be used and output 2344 from
+AND gate 2315 is coupled to a different OR gate, not OR gate
+2311.
+
+The outputs 2339-2342 of OR gates 2310-2313 are
+coupled to FD bus lines FD0, FD3, FD1, and FD4. In this
+particular example of the user design, only four output pin-
+out signals will be delivered to the RCC computing system
+and the external interface. Thus, FD0 is coupled to the output
+of OR gate 2310; FD3 is coupled to the output of OR gate
+2311; FD1 is coupled to the output of OR gate 2312; and FD4
+is coupled to the output of OR gate 2313. These FD bus lines
+are coupled to local bus lines 2330-2333 via internal lines
+2334-2338 in the internal I/O controller 2302. In this embodi-
+ment, local bus line 2330 is LDO, local bus line 2331 is LD3,
+local bus line 2332 is LD1, and local bus line 2333 is LD4.
+
+To enable the data on these local bus lines 2330-2333 to be
+delivered to the RCC computing system, these local bus lines
+are coupled to the tri-state buffer 2301. In its normal state, the
+tri-state buffer 2301 allows data to pass from the local bus
+lines 2330-2333 to the local bus 2320. In contrast, during
+data-in, data is allowed to pass from the RCC computing
+system to the RCC hardware array only when the CPU_IN
+signal is provided to the tri-state buffer 2301.
+
+To enable the data on these local bus lines 2330-2333 to be
+delivered to the external interface, lines 2321-2324 are pro-
+vided. Line 2321 is coupled to line 2330 and some latch (not
+shown) in the external I/O controller 2300; line 2322 is
+coupled to line 2331 and some latch (not shown) in the exter-
+nal I/O controller 2300; line 2323 is coupled to line 2332 and
+

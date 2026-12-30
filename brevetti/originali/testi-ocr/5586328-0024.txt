@@ -1,0 +1,184 @@
+5,586,328
+
+19
+
+wherein the step of compiling the second time comprises
+the step of:
+detecting that the dependency of the dependent module
+recorded in the import table is affected by the edit.
+3. The method of claim 2 wherein the step of compiling
+the first time comprises the step of:
+recording data in the import table entry indicative of an
+identify of the module on which the dependent module
+has the type of dependency.
+4, The method of claim 3 wherein the step of compiling
+the first time comprises the step of:
+recording data in the import table entry indicative of an
+identity of a member of the module on which the
+dependent module has the type of dependency.
+5. The method of claim 1 wherein, when the edit affects
+a layout type dependency of the dependent module on the
+edited module:
+the step of decompiling the dependent module to said
+intermediate state comprises decompiling the’ depen-
+dent module to an undeclared compilation state; and
+the step of compiling the dependent module to the com-
+plied state comprises compiling the dependent module
+form the undeclared compilation state.
+6. The method of claim 1 wherein, when the edit affects
+a frame type dependency of the dependent module on the
+edited module:
+the step of decompiling the dependent module to said
+intermediate state comprises decompiling the depen-
+dent module to a declared compilation state; and
+the step of compiling the dependent module to the com-
+piled state comprises compiling the dependent module
+from the declared compilation state.
+7. The method of claim 1 wherein, when the edit affects
+a code type dependency of the dependent module on the
+edited module:
+the step of decompiling the dependent module to said
+intermediate state comprises decompiling the depen-
+dent module to a regenerate compilation state; and
+the steps of compiling the dependent module to the
+compiled state comprises compiling the dependent
+module form the regenerate compilation state.
+8. The method of claim 1 comprising:
+where the edit affects a code type dependency of the
+dependent module on the edited module, the step of
+decompiling the dependent module to said intermediate
+state comprises decompiling the dependent module to a
+regenerate compilation state and the step of compiling
+the dependent module to the compiled state comprises
+compiling the dependent module from the regenerate
+compilation state;
+where the edit affects a frame type dependency of the
+dependent module on the edited module, the step of
+decompiling the dependent module to said intermediate
+state comprises decompiling the dependent module to a
+declared compilation state and the step of compiling the
+dependent module to the compiled state comprises
+compiling the dependent module from the declared
+compilation state, and
+wherein the edit affects a layout type dependency of the
+dependent module on the edited module, the step of
+decompiling the dependent module to said intermediate
+state comprises decompiling the dependent module to
+an undeclared compilation state and the step of com-
+piling the dependent module to the compiled state
+comprises compiling the dependent module from the
+undeclared compilation state.
+
+5
+
+20
+
+35
+
+40
+
+30
+
+55
+
+60
+
+65
+
+20
+
+9. A computer program stored on a computer readable
+storage medium and having code for performing the method
+of claim 8 on a computer.
+
+10. The method of claim 1 comprising:
+
+storing the dependent module in a first one out of the
+
+sequence of compilation states into a non-volatile stor-
+age between the steps of compiling the first time and
+compiling the second time; and
+
+wherein the step of compiling the second time comprises:
+
+decompiling the dependent module to one of the inter-
+mediate compilation state according to the type of
+the dependency upon loading the dependent module
+from the non-volatile storage.
+
+11. A computer program stored on a computer readable
+storage medium and having code for performing the method
+of claim 10 on a computer.
+
+12. A computer program stored on a computer readable
+storage medium and having code for performing the method
+of claim 1 on a computer.
+
+13. A method for incrementally compiling a program
+having a plurality of modules and a statement in a first
+module which creates an intermodule dependency on a
+second module, the intermodule dependency having one of
+a plurality of dependency types, the method comprising:
+
+compiling the program through a sequence of compilation
+
+states into code executable on a computer, the sequence
+including a plurality of intermediate compilation states;
+
+performing an edit on the program affecting the intermod-
+
+ule dependency;
+
+decompiling the first module to one of the intermediate
+
+compilation states responsive to the type of the inter-
+module dependency; and
+
+compiling the first module from the intermediate compi-
+
+lation state.
+14. The method of claim 13, comprising;
+recording data indicative of the intermodule dependency
+on the second module and its type in a table; and
+
+determining whether the edit to the second module affects
+the intermodule dependency of the first module from
+the data in the table.
+
+15. A computer program stored on a computer readable
+storage medium and having code for performing the method
+of claim 13 on a computer.
+
+16. A method of incrementally compiling source code,
+comprising:
+
+compiling the source code from one of more modules into
+
+executable code, a module having a layout, a frame,
+and code;
+
+editing the source code;
+
+for each module affected by the editing,
+
+decompiling the module to a first intermediate compi-
+lation state if the editing affected the module’s
+layout;
+
+decompiling the module to a second intermediate com-
+pilation state if the editing affected the module’s
+frame;
+
+decompiling the module to a third intermediate com-
+pilation state if the editing affected the module’s
+code; and
+
+compiling the module from its respective intermediate
+compilation state.
+
+17. A computer program stored on a computer readable
+storage medium and having code for performing the method
+of claim 16 on a computer.
+
+18. A compiler for generating executable code of a
+program having a plurality of modules, comprising:

@@ -1,0 +1,158 @@
+US 8,598,907 B2
+
+1
+CONFIGURATION CONTEXT SWITCHER
+WITH A CLOCKED STORAGE ELEMENT
+
+CLAIM OF BENEFIT TO PRIOR APPLICATIONS
+
+This application is a continuation application of U.S.
+patent application Ser. No. 12/897,778, filed Oct. 4, 2010,
+now issued as U.S. Pat. No. 8,138,789. U.S. patent applica-
+tion Ser. No. 12/897,778 is a continuation application of U.S.
+patent application Ser. No. 12/206,729, filed Sep. 8, 2008,
+now issued as U.S. Pat. No. 7,825,685. U.S. patent applica-
+tion Ser. No. 12/206,729 claims benefit to U.S. Provisional
+Patent Application 60/970,504, entitled “Space Time Context
+Register,” filed Sep. 6, 2007. U.S. Provisional Patent Appli-
+cation 60/970,504, U.S. Pat. No. 7,825,685, and U.S. patent
+application Ser. No. 12/897,778, now issued as U.S. Pat. No.
+8,138,789 are incorporated herein by reference.
+
+FIELD OF THE INVENTION
+
+The invention relates to configurable integrated circuits
+(ICs). More particularly, this invention relates to a configu-
+ration cycle data decoder and synchronization circuit.
+
+BACKGROUND
+
+An IC is a device that includes numerous electronic com-
+ponents (e.g., transistors, resistors, diodes, etc.) that are
+embedded typically on the same substrate, such as a single
+piece of semiconductor wafer. These components are con-
+nected with one or more layers of wiring to form multiple
+circuits, such as Boolean gates, memory cells, arithmetic
+units, controllers, decoders, etc. An IC is often packaged as a
+single IC chip in one IC package, although some IC chip
+packages can include multiple pieces of substrate or wafer.
+
+A configurable IC is an integrated circuit (IC) that has
+configurable circuits. A configurable circuit receives a con-
+figuration data set that specifies the operation that the config-
+urable circuit has to perform within the set of operations it is
+capable of performing. In some embodiments, the IC is a
+reconfigurable IC, meaning that the reconfigurable IC may
+receive and react to configuration data ona sub-cycle basis. In
+some embodiments, configuration data is generated outside
+of the configurable IC. In these embodiments, a set of soft-
+ware tools typically converts a high-level IC design (e.g., a
+hardware description language design) into a set of configu-
+ration data bits that can configure the configurable IC (or
+more accurately, the configurable IC’s configurable circuits)
+to implement the IC design.
+
+Configurable integrated circuits (ICs) require a method by
+which configuration data stored within random access
+memory (RAM) is retrieved from the RAM and supplied to
+the proper configurable circuits of the IC. In some embodi-
+ments, the RAM is static random access memory (SRAM).
+Usually, one set of configuration data is used for each con-
+figurable circuit. Run-time reconfigurable circuits are config-
+urable circuits that can cycle through multiple configuration
+data sets during run-time. For such reconfigurable circuits,
+it’s beneficial to be able to efficiently retrieve, decode and
+synchronize configuration data.
+
+Typically, configurable ICs utilize a dual ported RAM that
+allows for reads and writes to occur through separate ports of
+the RAM. Alternatively, the dual ported RAM can be used to
+provide configuration data at odd cycles ofa clock on one port
+and alternatively provide configuration data at even cycles on
+a different port. Such use of the dual ported RAM introduces
+additional circuit complexity, such as multiplexers and con-
+
+BR
+on
+
+20
+
+25
+
+60
+
+2
+
+figuration values to control the multiplexer in alternatively
+switching between the odd and even cycles.
+
+Furthermore, typical configurable ICs include sense ampli-
+fiers and latches in conjunction with the dual ported RAM to
+capture the read data and stabilize the data from the RAM
+before supplying the configuration data to the proper contig-
+urable circuits. However, to do so, the sense amplifiers require
+some type of clock signal or timing signal to coincide with the
+capturing of the read data from the RAM. A register coupled
+to the sense amplifier captures the data allowing the next read
+to occur while new data is output from the RAM.
+
+Attempts to reduce the size of such configuration data
+supplying circuitry include tradeoffs that ultimately have
+yielded minimal performance gain in either configuration
+setup time or resources used. As an example, the size of the
+RAM cell itself may be reduced to allow greater density of
+RAM cells on the configurable IC.
+
+Therefore, a need exists to simplify the overall circuit
+complexity for reading, decoding, synchronizing, and storing
+configuration data. Such a circuit should optimally store con-
+figuration data and optimally supply such data to the config-
+urable logic of the IC, while leaving a minimal footprint on
+the overall IC design and using minimal power.
+
+SUMMARY OF THE INVENTION
+
+Some embodiments of the invention provide an integrated
+circuit (“IC”) with configuration context switchers. The IC
+includes several configurable circuits, each of which config-
+urably performs one of a plurality of operations at any given
+time, based on the configuration data set that it receives at tha
+time. The IC includes several storage circuits for storing a
+plurality of configuration data sets for each of the contig-
+urable circuits. The IC also includes a context switching
+interconnect circuit (also referred to below as a contex
+switcher) for switchably connecting the configurable circut
+to different sets of storage circuits to receive different sets o
+configuration data sets.
+
+Different embodiments of the invention provide differen
+context switchers for retrieving configuration data from con-
+figuration data storage elements (e.g., SRAM cells) and sup-
+plying the retrieved data to a configurable circuit (e.g., con-
+figurable interconnect circuit or configurable logic circuit) o
+an IC. The context switcher of some embodiments includes
+one or more stages for re-timing the data coming from the
+configuration storage elements. These stages are different in
+different embodiments. They can simply include interconnec
+circuitry (e.g., multiplexing circuitry), or they can include
+storage circuitry (e.g., latches or registers). Some embodi-
+ments build one of the stages in the configuration data storage
+elements. Also, some embodiments encode the configuration
+data bits and hence utilize a decoder in the context switcher to
+decode the encoded configuration data that is retrieved from
+the configuration storage elements. As further described
+below, different embodiments place the decoder in different
+places of a multi-stage context switcher.
+
+More specifically, the context switcher of some embodi-
+ments includes a set of clocked storage circuits that (1)
+receives different configuration data sets from different sets
+of configuration storage circuits at different instances in time
+and (2) temporarily stores each received configuration data
+set before providing the received configuration data set to the
+configurable circuit. The context switcher of other embodi-
+ments includes a set of transparent latches that behave simi-
+larly. Specifically, the set of latches (1) receives different
+configuration data sets from different sets of configuration
+storage circuits at different instances in time and (2) tempo-
+

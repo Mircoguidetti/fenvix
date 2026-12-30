@@ -1,0 +1,161 @@
+US 7,984,400 B2
+
+23
+
+design module can also be provided, together with control
+circuitry for accessing the memory content, with optional
+delay circuit for the input of the replicated memory. When the
+trigger condition occurs, the memory and the snapshot regis-
+ters might not correlated with each other. In that case, the
+memory content is clocked a certain number of clock cycles
+to match with the timing of the snapshot registers.
+
+FIG. 27 illustrates some alternative circuitry that may be
+used in some snapshot solutions. With reference to FIG. 27,
+consider an original design including a register or memory
+element such as a flip-flop followed by logic and another
+flip-flop similar to flip-flop 544, logic 548, and flip-flop 552.
+The additional components of FIG. 27 are provided to imple-
+ment a snapshot solution.
+
+Input signals are provided to a flip-flop 544 and a FIFO
+542, both of which are clocked by a clock signal. Of course,
+there may be many signal paths, where flip-flop 544 handles
+only one of them. The output of flip-flop 544 is provided to
+logic 548, the output of which is provided to a flip-flop 552,
+which provides a data out signal. The outputs of flip-flops 552
+and 544 are provided to flip-flops 554 and 556, which in turn
+provide them to flip-flops 558 and 560. A snapshot pulse
+clocks flip-flops 554, 558, 556, and 560. In some embodi-
+ments, the designer can choose the frequency of snapshot
+pulses. Once the trigger condition is detected, the snapshot
+pulses stop. The outputs of flip-flops 558 and 560 provide
+initial condition signals and FIFO 542 holds input signals for
+the simulators in response to a trigger signal. The initial
+condition signals and input signals may be scanned out to a
+computer or other external tester equipment and reformatted
+and presented to a simulator for circuit simulation.
+
+One issue with the snapshot solution is that a trigger con-
+dition can happen at any time. In the mean time, the snapshot
+pulses may, but do not have to, occur at regular intervals. Ifthe
+buffer depth is 256, a snapshot pulse will occur every 256
+clock cycles. The trigger may happen any time between the
+1st and 255th clock cycle after a snapshot pulse. If there is
+only a single flip-flop buffer, there may be up to 255 clock
+cycles, but typically would be less before a trigger condition.
+By adding flip-flops 558 and 560, the snapshot results are
+pipelined for another snapshot period (in this case 256 cycles)
+so that between 256 and 512 cycles samples are gathered. The
+depth of FIFO 542 may likewise be double. Additional circuit
+might be further provided to fast forward the memory content
+to match the timing of the snapshot registers.
+
+The snapshot solution may be implemented in various
+other embodiments having some details different than shown
+and described above.
+
+The snapshot solutions may be used in connection with the
+features mentioned in section III. The features of some sec-
+tions may also be used in the same chip, but they might not be
+directly a part of the snapshot approach. However, an addi-
+tional feature for some embodiments of the snapshot solu-
+tions may involve a method to handle various forms of RAM
+in design (original) logic by routing the output of the RAM
+into FIFOs. In some embodiments, the FIFOs may be read by
+the system computer and used as outputs from the RAM in
+software simulation.
+
+V. Time Division Multiplexer Solutions
+
+There are various ways in which to implement time divi-
+sion multiplexer (TDM) solutions. This approach creates a
+time multiplexed channel system, and uses the second chan-
+nel to maintain the states for all of the registers and memory
+elements of the delayed replicated logic. Additional logic for
+the TDM solution can be included in the original design
+module, with the circuit surrounded by a multiplexer/demul-
+tiplexer pair. The data from the original path is connected to
+
+10
+
+45
+
+35
+
+24
+
+one input of the multiplexer, while the same data path, but
+delayed through a delay FIFO, is connected to the other input.
+The multiplexer combines both the original data and the
+delayed data into a same data path through the design logic,
+running by time multiplexing. Typically, a clock running at
+twice the speed is used to clock the design logic for both the
+data and the delayed data. For example, every even cycle, the
+original data is multiplexed into the design module pipeline
+while every odd cycle the delayed data is multiplexed in. The
+demultiplexer separates the data back into their respective
+data streams. When the trigger condition is detected, the
+circuit is frozen and the values at the delay output data stream
+are captured to serve as initial conditions for the debug simu-
+lation.
+
+In an embodiment, in a time division multiplexer solution,
+the initial conditions and input signals related to a trigger
+condition can be provided as follows. An input signal is
+delayed, such as through a FIFO. The input signal and the
+delayed input signal are multiplexed and provided to logic
+and then demultiplexed. The delayed output signal includes
+initial condition signals. The initial condition signals from the
+delayed output signal, and input signal can be examined in a
+simulator to, for example, identify the cause of a trigger
+condition. The time division multiplexer solution may be
+calleda cloning in time solution. The logic does not need to be
+replicated, which results in considerable savings in chip space
+and design time.
+
+As an example, FIG. 28 illustrates a chip 614 which is an
+example of chip 14 in FIG. 1 or chip 38 in FIG. 2. FIG. 29
+provides a timing diagram for some signals in some embodi-
+ments of FIG. 28, and FIG. 30 provides a timing diagram for
+some signals in other embodiments of FIG. 28.
+
+Referring to FIGS. 28 and 29, design circuitry (or original
+circuitry) includes registers 624, logic 638, and registers 644.
+To provide initial conditions and input signals, a FIFO 628,
+multiplexer circuitry 634, demultiplexer circuitry 642, regis-
+ters 648 and interconnections are added by at least one pro-
+gram (for example, FIG. 3, block 52) that revises and makes
+additions to the design circuitry. The program provides exter-
+nal access to the contents of FIFO 628 and registers 648 for
+use by a simulator program, for example, through JTAG.
+
+Registers 624 and FIFO 628 receive a data input signal
+(data in). FIFO 628 may have a width equal to the width of the
+input signals and a depth to provide a desired delay to the
+input signal. The registers may be flip-flops. Registers 624
+provide signals in cells (or time between possible transitions)
+T1i, T2i, T3i, ete. where T1i means the first cell of data to be
+input into logic 638. FIFO 628 provides signals in cells DT1i,
+DT2i, DT3i, etc. where DT1i means the first delayed cell of
+data to be input into logic 638. As can be seen, the length of
+cells T1i, T2i, T3i, ete. and DT1/, DT2i, DT3i, etc. are two
+clock periods. This happens if registers 624 and FIFO 624
+respond to every other clock cycle of clock 1. Circuitry can be
+added to cause this to happen.
+
+Since FIFO 628 delays signals, the signals out of FIFO 628
+for the initial delay length are invalid data. However, this will
+not bea problem if the trigger condition does not happen until
+after the initial delay is complete. For ease of illustration, in
+FIG. 29, the delay through FIFO 628 is only two clock periods
+of clock 1. However, in practice, the delay would likely be
+much greater than two clock periods. For example, it could be
+1000 clock periods or higher or lower number of clock peri-
+ods.
+
+A multiplexer 634 passes signals from registers 624 to
+logic 638 during, for example, odd numbered clock cycles
+and passes signals from FIFO 628 to logic 638 during even
+numbered clock cycles. As can be seen, the signals coming
+

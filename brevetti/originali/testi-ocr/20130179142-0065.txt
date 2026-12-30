@@ -1,0 +1,143 @@
+US 2013/0179142 Al
+
+end time, the flow ends. If the current simulation time is not
+equal to the simulation end time, then the method proceeds to
+operation $320.
+
+[0339] In operation S320, it is determined whether the
+number of matches between the actual input and the expected
+input made in operation $318 is at least a predetermined
+number (for example, three). When the number of matches is
+at least the predetermined number, the method proceeds to
+operation 8321. Otherwise, the method proceeds back to
+operation $318.
+
+[0340] In operation S322, when it is determined that all of
+other local simulations have been terminated, the current
+local simulation is terminated. Otherwise, the method pro-
+ceeds to operation S324. It is determined whether the current
+local simulation requires rollback in operation S324. If the
+rollback is required, the method proceeds to operation $326.
+Otherwise, the method proceeds back to operation S322. The
+rollback is performed after the actual roil-back time is deter-
+mined in operation $326. Subsequently, the method proceeds
+to operation $318.
+
+[0341] The control and interconnection of local simula-
+tions performed in the embodiments illustrated in FIGS. 244A
+through 26B is not performed using the S/W server module
+333, for example, FIG. 20 or 21, included in the central
+computer 353, but rather is distributed to and performed by
+local simulation run-time modules, so that the flowcharts are
+complex. When the control and interconnection of local
+simulations is performed using the S/W server module
+included the central computer 353 in distributed parallel
+simulation executed in the start topology of a network illus-
+trated in FIG. 20 or 21, operation S212, i.e., the execution of
+distributed-processing-based parallel simulation illustrated
+in FIG. 24B may be performed as shown in the embodiments
+illustrated in FIGS. 27A and 27B and FIGS. 28A and 28B.
+[0342] FIGS. 27A and 27B are flowcharts of a local simu-
+lation executed by a local simulator in the star topology ofa
+network according to some embodiments of the inventive
+concept. FIGS. 28A and 28B are flowcharts of a local simu-
+lation executed by a local simulator in the star topology ofa
+network according to other embodiments of the inventive
+concept.
+
+[9343] Referring to FIGS. 27A and 27B, there are fifteen
+operations in total excluding start and end in the execution of
+local simulation for the execution of distributed-processing-
+based parallel simulation.
+
+[0344] A current simulation time is set to 0 in operation
+$498. Current simulation time information of a local simula-
+tion is generated in operation S502. In addition, when a
+checkpoint should be generated at the current simulation time
+of a local simulation and there is no checkpoint generated
+earlier, a checkpoint is generated in operation S502 and the
+method proceeds to operation $518 when the current simu-
+lation time of the local simulation is equal to an actual roll-
+forward time or to operation $522 when the current simula-
+tion time is greater than or equal to a simulation end time. In
+otherwise cases, the simulation is run using an expected input
+to obtain an actual output and the actual output is compared
+with an expected output in operation $502, and then the
+method proceeds to operation S506.
+
+[0345] When the match between the actual output obtained
+in operation $502 and the expected output is determined in
+operation S506, the flow proceeds to operation $504. When
+the mismatch therebetween is determined, the method pro-
+ceeds to operation S508. The event time of the actual output,
+
+Jul. 11, 2013
+
+ie., time when a change occurs, is set as the current simula-
+tion time of the local simulation in operation $504. Subse-
+quently, the method proceeds to operation S502.
+
+[0346] The simulation is stopped temporarily and informa-
+tion indicating there is rollback possibility and the current
+simulation time, i.e., a possible rollback time, is transmitted
+to an S/W server module in operation 8508. Subsequently, the
+method proceeds to operation $510. In operation $510, an
+actual rollback time and an actual roll-forward time are
+obtained from the S/W server module. Subsequently, the
+method proceeds to operation S512.
+
+[0347] When it is determined that the rollback is required in
+operation $512, the method proceeds to operation S514. Oth-
+erwise, the method proceeds to operation S516. When it is
+determined that the roll-forward is required in operation
+$516, the method proceeds to operation $502. Otherwise, the
+method proceeds to operation S518.
+
+[0348] The rollback is performed for the local simulation in
+operation S514. In operation $518, a simulation is performed
+using an actual input received from another local simulation
+through the S/W server module to obtain an actual output. The
+actual output is transmitted via the S/W server module to
+another local simulation having the actual output as its input.
+The actual input and the expected input are compared with
+each other. If the current simulation time of the local simula-
+tion is equal to the simulation end time, then the flow ends. I
+the current simulation time is not equal to the simulation end
+time, the method proceeds to operation $520.
+
+[0349] In operation $520, it is determined whether the
+number of matches between the actual input and the expected
+input made in operation $518 is at least a predetermined
+number, for example, three matches. When the number o
+matches is at least the predetermined number, the method
+proceeds to operation S521. Otherwise, the method proceeds
+to operation S518.
+
+[0350] In operation $522, when it is determined that all 0
+other local simulations have been terminated, the curren
+local simulation is terminated. Otherwise, the method pro-
+ceeds to operation $524. It is determined whether the curren
+local simulation requires rollback in operation S524. If the
+rollback is required, the method proceeds to operation S526.
+Otherwise, the method proceeds back to operation $522. The
+rollback is performed after the actual roil-back time is deter-
+mined in operation $526, and then the method proceeds to
+operation $518.
+
+[0351] Referring to FIGS. 28A and 28B, there are ten
+operations in total excluding start and end in the execution of
+local simulation using a S/W server module, for example S/W
+server module 333 shown in FIGS. 20 and 21 or S/W server
+module 644 in FIG. 23 for the execution of a distributed-
+processing-based parallel simulation.
+
+[0352] Acurrent simulation time can be set to 0 in operation
+$598. A current simulation time of each of local simulations
+is examined while the local simulations are controlled to
+execute in the run-with-expected input/output mode in opera-
+tion $602. It is determined whether there is any rollback
+possibility in at least one of the local simulations run in the
+run-with-expected input/output mode in operation $606.
+When it is determined that there is any rollback possibility,
+the method proceeds to operation $604. Otherwise, the
+method proceeds to operation S608.

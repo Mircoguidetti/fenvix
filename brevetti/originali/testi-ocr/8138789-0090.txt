@@ -1,0 +1,159 @@
+US 8,138,789 B2
+
+29
+
+when ROWCLK is logic low. When ROWCLK switches to
+logic high, the previously stored value is presented at its
+output.
+
+4. Complementary Logic Latch
+
+FIG. 19A illustrates a complementary logic latch 1910 that
+
+implements the second stage of the context switcher 1900 of
+some embodiments. As shown, the complementary latch
+1910 has an input connection to a first stage 1920, an output
+connection to a decoder or configuration circuits 1930, two
+controllable pass transistors n1 and n2, a controllable pull-
+down transistor n3, two pull-down transistors n4 and n5, and
+two pull-up transistors p1 and p2.
+Combined with the first stage 1920 and decoder 1930, the
+complementary logic latch 1910 shows one embodiment of
+the context switcher described above in reference to FIG. 3,
+element 1208, 120c, 120¢ or 120 As shown in FIG. 19A, the
+latch takes its inputs from the BL outputs ofa first stage 1920.
+The first stage could be any of the differential-read first stages
+described above in reference to FIGS. 11 and 13. In other
+embodiments, the first stage is one of the storage elements
+described above in reference to FIGS. 6A-10A. The latch
+passes its outputs to either a decoder or the IC’s configurable
+circuits 1930. In some embodiments, the decoder 1930 is
+needed because the configuration data has been previously
+encoded. In some of these embodiments, the decoder may be
+placed before the complementary latch 1910. Some embodi-
+ments of the decoder 1930 will be described below in refer-
+ence to FIG. 25A, 25B, or 25C.
+
+As shown in FIG. 19A, the complementary latch 1910
+takes its inputs, D and its complement, from the first stage’s
+1920 complementary BL outputs. The outputs of the first
+stage 1920 are routed through two pass transistors, nl and n2.
+After passing through the pass transistors, the inputs to the
+complementary latch 1910 are connected to the gates of tran-
+sistors p1 and n4, and p2 and n5. During a write operation,
+ROWCLE is pulsed logic high, turning on transistors n1 and
+n2, and turning off transistor n3. When n1 and n2 are turned
+on, the values held in the first stage drive the gates of p1 and
+n4 and p2 and n5. If BL is logic high (and its complement is
+logic lo), for instance, p1 is turned off, while p2 is turned on.
+The Q output is then driven to a logic high through p2.
+
+During a storage or read operation, the ROWCLK pulse is
+released, bringing ROWCLK toa logic low. When ROWCLK
+is logic low (and its complement is logic hi), nl and n2 are
+turned off, while n3 is turned on. Thus, the gates of p1 and n4,
+and p2 and n5 are driven only by the Q node and its comple-
+ment, and are isolated from the outputs of the first stage 1920.
+Since n3 is turned on, and the Q node is high, the logic low at
+Q’s complement is reinforced by the pull-down path through
+n3 and n4. Likewise, the logic high at the Q output is rein-
+forced by the pull-up path through p2.
+
+One of ordinary skill in the art will recognize that the
+complementary latch 1910 may be implemented using differ-
+ent embodiments. For example, the transparent latch 1910
+could be implemented using transmission gates at its inputs
+instead of the pass transistors n1 and n2.
+
+FIG. 19B illustrates the timing diagram for the context
+switcher 1700 described in reference to FIG. 19A above. As
+shown, the timing diagram includes the signals CLK, ROW-
+CLK, BL, and Q. Inthe example shown in FIG. 19B, the value
+at the input (BL) of the second stage 1910 is passed to its
+output (Q) when ROWCLEK is logic high. When ROWCLK
+switches to logic low, the previously stored value is presented
+at its output, while.
+
+5. Toggle Latch
+
+FIG. 20A illustrates a toggle latch 2010 that implements
+the second stage of the context switcher 2000 of some
+
+=
+ca
+
+65
+
+30
+
+embodiments. As shown, the toggle latch 2010 includes a
+connection to a first stage 2020, a connection to a decoder or
+configurable circuits 2030, two 2:1 multiplexers 2040 and
+2050, and four inverters 2060, 2070, 2080, and 2090.
+
+Combined with the first stage 2020 and decoder 2030, the
+toggle latch 2010 shows one embodiment of the context
+switcher described above in reference to FIG. 3, element
+1206, 120c, 120e or 120f As shown in FIG. 20, the latch takes
+its single-ended input from the BL output ofa first stage 2020.
+The first stage could be any of the bit line pre-charge, single-
+ended read first stages described above in reference to FIG.
+12. In other embodiments, the first stage may be one of the
+storage elements described above in reference to FIGS.
+6A-10B. The latch passes its outputs to either a decoder or the
+IC’s configurable circuits 2030. In some embodiments, the
+decoder 2030 is needed because the configuration data has
+been previously encoded. Some embodiments of the decoder
+2030 will be described below in reference to FIG. 25A, 25B,
+or 25C.
+
+As shown in FIG. 20A, the toggle latch 2010 takes its input
+D from the first stage’s 2020 BL output. The D input drives
+the input selection controls of multiplexers 2040 and 2050.
+The operation of the toggle latch 2010 is not detined by read,
+write and storage operations. Rather, the toggle latch holds a
+value until its D input changes from logic low to high, at
+which point the outputs of the toggle latch 2010 are updated.
+
+When the bit line, BL, is pre-charged to a logic high value,
+each 2:1 multiplexer 2040 and 2050 selects its first input (i.e.
+the inputs driven by the outputs of inverters 2070 and 2060,
+respectively). The value at the first input (IN1) of the first
+multiplexer is simply its output passed through a pair of
+inverters 2060 and 2070 (i.e. its first input is the same value as
+its output). In contrast, the second input (IN2) of the first
+multiplexer is the inversion of its input because the signal is
+passed through three inverters 2060, 2080, and 2090. The
+second multiplexer 2050 has its output value provided at its
+second input (IN2) through inverters 2080 and 2090, while its
+output is also the signal present at its first (i.e. selected) input
+(IN1)
+
+During evaluation of the bit line, after pre-charging, if the
+value on BL is a logic high, there is no change to the output of
+the toggle latch, and the inputs and outputs are maintained as
+above. If however, the value on BL after pre-charge changes
+to a logic low, then the value held at the output of the toggle
+latch is updated when the bit line (BL) is pre-charged to logic
+high again. When BL is driven to a logic low, each multiplexer
+2040 and 2050 selects its second input to route to its output.
+Since the second multiplexer 2050, has its twice inverted
+output at its second input, there is no change at its output. The
+first multiplexer 2040, however, changes its output to the
+alternate logic state (e.g. high to low) when it selects its
+second input instead of its first. The output of the first multi-
+plexer 2040, then drives the input of the inverter 2060. Con-
+sequently, the value at the output of the inverter 2060 changes
+its logic state. The value at the output of inverter 2060 also
+drives the input of inverter 2070, and changes its output,
+which is placed at the first input of both multiplexers 2040 and
+2050. When the bit line goes to logic high during the next
+pre-charge cycle, the first input of both multiplexers 2040 and
+2050 is selected, thus toggling the value at the Q output, when.
+the second multiplexer 2050 selects its triple-inverted input,
+latching the values of Q and its complement. In addition, the
+inputs the multiplexer 2040 are now complementary, so its
+output will change at the next falling edge of BL (i.e. when the
+multiplexer’s other inputs is selected), while the second mul-
+tiplexer 2050 has the same value on both inputs, and doesn’t
+toggle its output on a falling edge of BL.

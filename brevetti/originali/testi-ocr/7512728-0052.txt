@@ -1,0 +1,20 @@
+U.S. Patent Mar. 31, 2009 Sheet 51 of 102 US 7,512,728 B2
+
+SIMULATION SERVER ARCHITECTURE
+
+1140
+1144 a
+
+Simulation Server Monitor
+
+1148
+1151
+USER 2/PROCESS 2 —) Simulation!
+Job Queue Priority Job
+Sorter Swapper | Driver(s) | Hardware Unit
+
+Table
+
+USER 3/PROCESS 3
+
+FIG. 48

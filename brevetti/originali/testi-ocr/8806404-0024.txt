@@ -1,0 +1,35 @@
+U.S. Patent Aug. 12, 2014 Sheet 20 of 32 US 8,806,404 B2
+
+2100
+
+2110.
+
+Identify a row with adjacent sub-cycles thal have most
+
+L configurations in common
+
+Identify a circuit in that row that is reconfigured from onc
+
+L of the adjacent sub-cycles to the next
+
+Swap the reconfiguring circuit with a matching circuit
+from another row or sub-cycle
+
+Reroute as necessary
+
+2150
+
+2140
+
+Configurations identical?
+
+2160
+
+Set SC gate bit of group to block the clock in the later sub-
+cycle
+
+2170
+
+More groups?
+
+Figure 21

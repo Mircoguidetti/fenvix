@@ -1,0 +1,151 @@
+US 8,781,808 B2
+
+21
+
+The state information of a model is the dynamic informa-
+tion containing values of all flipflop output signals or vari-
+ables, all latch output signals or variables and all combina-
+tional feedback signals or variables if there are any closed
+combinational feedback loops in the model at a specific simu-
+lation time (for example, at 29, 100, 511 nano-second simu-
+lation time) or for a specific simulation period (for example,
+1 nano-second period from 29, 100, 200 nano-second to 29,
+100, 201 nano-second). The state information of a design
+object is the dynamic information containing values of all
+flipflop output signals or variables, all latch output signals or
+variables and all combinational feedback signals or variables
+if there are any closed combinational feedback loops in the
+design object at a specific simulation time or for a specific
+simulation period.
+
+The input information of a design object is values of all
+inputs and inputs of the design objects for a specific simula-
+tion time interval (this simulation time interval can be the
+entire simulation time). The output information of a design
+object is values of all outputs and inputs of the design objects
+for a specific simulation time interval (this simulation time
+interval can be the entire simulation time). The input/output
+information of a design object is values of all inputs, outputs
+and inputs of the design objects for a specific simulation time
+interval (this simulation time interval can be the entire simu-
+lation time).
+
+The parallel simulation execution using a model at the
+specific level of abstraction in this present invention includes
+both distributed-processing-based parallel execution (hereaf-
+ter, it will be called DPE in short), and time-sliced parallel
+execution (hereafter, it will be called TPE in short) (In other
+words, DPE and TPE are our unique parallel simulation meth-
+ods in this present invention). For detailed explanation, t- DCP
+(Temporal Design Check Point) is defined first.
+
+t-DCP (Temporal Design Check Point) is defined as the
+dynamic information of DUV or one or more design objects
+in DUV which is necessary for starting the simulation for
+DUV or one or more design objects in DUV from the arbitrary
+simulation time Ta, not the simulation time 0. Therefore, the
+state information of a design object is a specific example of
+t-DCP. But, a model for simulation must have both DUV and
+TB. Therefore, to start the simulation at the arbitrary simula-
+tion time Ta, other than simulation time 0, considering not
+only DUV but also TB is necessary. There are about three
+ways to do it. First, TB is executed from simulation time 0,
+and DUV from Ta. To do so, if TB is reactive, the output
+information of DUV (it may be necessary to save this at the
+previous simulation run) drives TB to run TB only from the
+simulation time 0 to Ta, and both DUV and TB are simulated
+together from Ta. If TB is non-reactive, executing TB alone
+from the simulation time 0 to Ta and executing both TB and
+DUV from Ta is possible. Second, to restart TB at the simu-
+lation time Ta, TB is saved for restart. That is to save the TB
+state, which are values of all variables and constants at a
+specific simulation time or period in TB, or the simulation
+state, and restore it later. However, to restart the execution
+from the saved TB state, the description style of TB must be
+confined (for example, synthesizable TB) or some manual TB
+modification may be needed. Third, the algorithmic-based
+input generation subcomponent in TB, which is difficult to
+start the execution at Ta, may be replaced with the pattern-
+based input generation subcomponent, which is easy to start
+the execution at Ta using a pattern pointer.
+
+To apply one of three methods, the instrumentation code
+may need to be instrumented into a model for simulation or
+the simulation environment. Such instrumentation code can
+be automatically instrumented by the verification software in
+
+15
+
+22
+
+this present invention (the specific examples of such instru-
+mentation code are given in FIGS. 16-18 which will be shown
+later).
+
+The detailed simulation method using t-DCP suchas a state
+information of a design object is given in Korean patent
+application 10-2005-116706.
+
+FIG. 7 is a schematic diagram of an example of the execu-
+tion of a distributed-processing-based parallel simulation,
+where s-DCP is obtained at the front-end simulation with a
+model of higher level of abstraction, and back-end simulation
+is executed in spatially parallel.
+
+Regarding S-DCP, s-DCP is defined as the dynamic infor-
+mation of the equivalent model at different abstraction level
+of DUV or TB, the dynamic information of one or more
+design objects in the equivalent model at different abstraction
+level, the dynamic information of DUV and TB, the dynamic
+information of one or more design objects in DUV and TB, a
+model of DUV and TB at the higher level of abstraction than
+that of DUV and TB, or a model of DUV and TB optimized
+for faster simulation (for example, in VCS from Synopsys
+there are methods for obtaining faster simulation models such
+as two-state simulation option or using Radiant Technology,
+and NC-sim or ModelSim also has similar methods). Such
+s-DCP will be simulated together with the specific local
+design object in a local simulation by a local simulator in the
+distributed parallel simulation so that it (s-DCP) serves as the
+expected input and expected output of said local simulation
+S_1dx) for said local design object or is used for obtaining the
+expected input and expected output of said local simulation
+S_ldy for said local design object. With the expected input as
+the input stimulus, in the local simulation said local design
+object is simulated to produce the corresponding actual out-
+put without interacting with other local simulations. And
+then, the produced actual output is compared with the
+expected output. If the comparison matches, the correspond-
+ing local simulation can proceed further without interacting
+with other local simulations, therefore avoiding synchroniza-
+tion overhead and communication overhead, by being stimu-
+lated by next expected input and producing next correspond-
+ing actual output until the mismatch between the expected
+output and the actual output occurs (In this present invention,
+“the expected input and the expected output for the execution
+of local simulation” means the expected input values and the
+expected output values which are obtained before the actua’
+execution or being obtained during the actual execution. Spe-
+cifically, the expected something obtained before the actua
+execution or being obtained during the actual execution
+includes the expected one already available before the actua
+simulation starts, the expected one dynamically generated a
+the earlier than or the same time when the corresponding
+input has to be given or the corresponding output is produced
+during the actual simulation is running, or both. Therefore,
+s-DCP could be a model of DUV and TB at the higher level o
+abstraction than that of DUV and TB, an optimized model o
+DUV and TB for faster simulation, an input/output informa-
+tion for one or more design objects saved in the previous
+simulation runs). To provide said s-DCP information, which
+can be used for expected input and expected output of said
+local design object in said local simulation and control the
+execution of the simulation (such as run with expected input/
+output mode, run with actual input/output mode, roll-back
+mode, ete will be explained later), the extra code must be
+instrumented into a design code (normally written in HDL,
+C/C++, SystemC, HVL, or any combination of these) or a
+simulation environment. The extra code to be instrumented
+(hereafter, instrumentation code, in short) can be written in
+HDL such as Verilog, SystemVerilog, or WHDL so that it is
+

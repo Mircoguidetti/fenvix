@@ -1,0 +1,140 @@
+US 2008/0306721 Al
+
+tion such as behavioral level or system level, translating into
+a RTL automatically, and finally synthesizing into a net-list.
+But, their success is very unclear because most hardware
+designers opt to design at RTL, and the quality of design
+starting at more abstraction level is not good as much as one
+starting at RTL in terms of operation speed/area. Recent a
+couple of tens of million gate designs are usually SOCs which
+have one or more embedded processor. These SOCs also
+embeds significant software codes which drive those embed-
+ded processors. Therefore, in SOC design co-design and co-
+verification is absolutely needed to develop software together
+with the development of hardware concurrently. However,
+DUV described at RTL is too slow to be a platform for
+developing embedded software, but software developers need
+a platform on which their software can be executed fast
+enough for the development during the hardware design is
+under way.
+
+[0007] At present, the most widely used simulation is
+event-driven simulation. Besides, there are cycle-based simu-
+lation, and transaction simulation. In terms of abstraction
+level, event-driven technique is less abstract than cycle-based
+one, and cycle-based one is less abstract than transaction-
+based one. Cycle-based simulation is about 10-100 times
+faster than event-driven simulation, but imposes many con-
+straints on the designs. Therefore, hardware designers are
+completely ignoring any cycle-based simulations and favor-
+ably using some event-driven simulations. Also, at present
+event-driven simulation, cycle-based simulation, and trans-
+action-based simulation are used separately. Overall, these
+situations greatly hinder the verification with the high effi-
+ciency and performance.
+
+SUMMARY OF THE INVENTION
+
+[0008] The purpose of the present invention is to provide a
+simulation-based design verification apparatus and a design
+verification method by using it for designing very large scaled
+digital systems. More specifically, the technology in the
+present invention is about the verification apparatus which
+uses simulation, and if necessary, formal verification, simu-
+lation acceleration, hardware emulation, and(or) prototyping
+(called a verification platform in a common name) together to
+increase the efficiency and performance of verification for
+verifying at least multi-million gate digital designs, and the
+verification method using the same.
+
+[0009] To debug design errors after stmulation, the visibil-
+ity on signals or variables in the design code is needed. But,
+the problem is it is impossible to predict which signals or
+variables are needed for the visibility before starting the
+execution ofa verification platform. Therefore, it is usual that
+the simulation is run after choosing all signals and variables in
+the design code for probing as the candidates for dumping.
+But, dumping all signals and variables in the design code
+during the simulation easily slow down the simulation speed
+by factor of 2 to 10 times or even more than without dumping
+any signals or variables in the code. One of the objectives in
+the present invention is to provide an automatic method and a
+verification apparatus for it which can identify the locations
+of bugs in the design code while reducing the simulation time,
+compared to the traditional methods which require dumping
+all signals and variables in the design code at the beginning of
+simulation. Another objective in the present invention is to
+provide an automatic method and a verification apparatus for
+it which maintains the high visibility with the high perfor-
+mance when using test bench automation, coverage-driven
+
+Dec. 11, 2008
+
+verification, or assertion-based verification together with
+simulation in advanced verification. Still, another objective in
+the present invention is to provide an automatic method and a
+verification apparatus for it which keeps the high visibility for
+DUYV, and simultaneously reduces the total simulation time
+greatly by using the simulation results of the higher abstrac-
+ion level in the simulation at the lower abstraction level in the
+‘op-down design process. This eventually contributes to the
+efficient hardware verification, software verification, or hard-
+ware/software co-verification. Still, another objective in the
+present invention is to increase the overall verification per-
+formance and efficiency existed in the different level of
+abstractions by using the verification results of a higher level
+of design abstraction in the verification at a lower level of
+design abstraction through an automatic way, thereby accel-
+erating the verification at the lower level of design abstrac-
+tion, and if necessary increasing the verification efficiency at
+the lower level of design abstraction utilizing the verification
+results of the higher level of abstraction as a reference. Still,
+another objective in the present invention is to increase the
+overall verification performance and efficiency existed in the
+different level of abstractions by using the verification results
+of a higher level of design abstraction in the verification at a
+lower level of design abstraction through an automatic way,
+thereby accelerating the verification at the lower level of
+design abstraction, and if necessary increasing the verifica-
+tion efficiency at the higher level of design abstraction utiliz-
+ing the verification results of the lower level of abstraction as
+areference. Still, another objective in the present invention is
+to increase the overall verification performance and efficiency
+by selectively using transaction-level simulation, cycle-based
+simulation, or(and) event-driven simulation in the optimal
+way in the process of the verification flow from top level of
+design abstraction to bottom-level of design abstraction, and
+using the verification results of a specific level of design
+abstraction in the verification at a different level of design
+abstraction. Still, another objective in the present invention is
+to increase the total verification performance and efficiency
+by using at least one or more of formal verification, simula-
+tion acceleration, hardware emulation, or prototyping
+together with simulation.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+[0010] The accompanying drawings, which are included to
+provide a further understanding of the invention and which
+constitute a part of this specification, illustrate embodiments
+of the invention and together with the description serve to
+explain the principles of the invention.
+
+In the drawings:
+
+[0011] FIG. 1 is an example of the schematic view of the
+design verification apparatus in accordance with the present
+invention;
+[0012] FIG. 2 is another example of the schematic view of
+the design verification apparatus in accordance with the
+present invention;
+
+[0013] FIG. 3 is a schematic view of a simulation process
+by the method proposed in the present invention;
+
+[0014] FIG. 4 is a schematic view of a bug finding and
+removing process throughout the simulation proposed in the
+present invention, which consists of the 1% simulation as the
+front-stage simulation and the post-1° simulations as the
+back-stage simulation;
+

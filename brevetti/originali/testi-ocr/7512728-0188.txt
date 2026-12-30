@@ -1,0 +1,159 @@
+US 7,512,728 B2
+
+169
+
+The external I/O controller 2152 is also coupled to chip
+(m1) 2153 and memory/external buffer 2154 via data bus
+2176. In one embodiment, chip (m1) 2153 is a reconfigurable
+computing element, suchas an FPGA chip, that can be used to
+configure at least a portion of the hardware model of the user
+design (or all of the hardware model, if the user design is
+small enough). External buffer 2154 is a DRAM DIMM in
+one embodiment and can be used by chip 2153 for a variety of
+purposes. The external buffer 2154 provides a lot of memory
+capacity, more than the individual SRAM memory devices
+coupled locally to each reconfigurable logic element (e.g.,
+reconfigurable logic element 2157). This large memory
+capacity allows the RCC computing system to store large
+chunks of data such as test bench data, embedded code for
+microcontrollers (if the user design is a microcontroller), and
+a large look-up table in one memory device. The external
+buffer 2154 can also be used to store data necessary for the
+hardware modeling, as described above. In essence, this
+external buffer 2154 can partly function like the other high or
+low bank SRAM memory devices described and illustrated
+above in, for example, FIG. 56 (SRAM 1205 and 1206) but
+with more memory. External buffer 2154 can also be used by
+the coveritication system to store data received from the target
+system 2120 and the external I/O devices so that these data
+can later be retrieved by the RCC computing system 2141.
+Chip m1 2153 and external buffer 2154 also contain the
+memory mapping logic described in the patent specification
+herein under the section called “Memory Simulation.”
+
+To access the desired data in the external buffer 2154, both
+the chip 2153 and the RCC computing system 2141 (via the
+external I/O controller 2152) can deliver the address for the
+desired data. The chip 2153 provides the address on address
+bus 2182 and the external I/O controller 2152 provides the
+address on address bus 2177. These address buses 2182 and
+2177 are inputs to a multiplexer 2155, which provides the
+selected address on output line 2178 coupled to the external
+buffer 2154. The select signal for the multiplexer 2155 is
+provided by the external I/O controller 2152 via line 2181.
+
+The external I/O controller 2152 is also coupled to the other
+boards 2146-2149 via bus 2180. In one embodiment, bus
+2180 is the local bus described and illustrated above in such
+exemplary figures as FIG. 22 (local bus 708) and FIG. 56
+(local bus 1210). In this embodiment, only five boards (in-
+cluding board 2145 (board m1)) are used. The actual number
+of boards is determined by the complexity and magnitude of
+the user’s design that will be modeled in hardware. A hard-
+ware model of a user design that is of medium complexity
+requires less boards than a hardware model of a user design
+that is of higher complexity.
+
+To enable scalability, the boards 2146-2149 are substan-
+tially identical to each other except for some inter-board
+interconnect lines. These interconnect lines enable one por-
+tion of the hardware model of the user’s design in one chip
+(e.g., chip 2157 in board 2146) to communicate with another
+part of the hardware model in the same user’s design that is
+physically located in another chip (e.g., chip 2161 in board
+2148). Briefly refer to FIG. 74 for the interconnect structure
+for this coverification system, as well as FIGS. 8 and 36-44
+and their accompanying descriptions in this patent specifica-
+tion.
+
+Board 2148 is a representative board. Board 2148 is the
+third board in this four-board layout (excluding board 2145
+(board m1)). Accordingly, it is not an end-board that needs
+appropriate terminations for the interconnect lines. Board
+2148 includes an internal I/O controller 2158, several recon-
+figurable logic elements (e.g., FPGA chips) 2159-2166, high
+bank FD bus 2167, low bank FD bus 2168, high bank memory
+
+BR
+on
+
+Ne
+ca
+
+30
+
+60
+
+170
+
+2169, and low bank memory 2170. As stated above, the inter-
+nal I/O controller 2158 is, in one embodiment, the FPGA I/O
+controller described and illustrated above in such exemplary
+figures as FIG. 22 (unit 700) and FIG. 56 (unit 1200). Simi-
+larly, the high and low bank memory devices 2169 and 2170
+are the SRAM memory devices described and illustrated
+above in, for example, FIG. 56 (SRAM 1205 and 1206). The
+high and low bank FD buses 2167 and 2168 are, in one
+embodiment, the FD bus or FPGA bus described and illus-
+trated above in such exemplary figures as FIG. 22 (FPGA bus
+718 and 719), FIG. 56 (FD bus 1212 and 1213), and FIG. 57
+(FD bus 1282).
+
+To couple the coverification system 2140 to the target
+system 2120 and other I/O devices, an external interface 2139
+in the form of an external I/O expander is provided. On the
+target system side, the external I/O expander 2139 is coupled
+to the PCI bridge 2127 via secondary PCI bus 2132 and a
+control line 2-131, which is used to deliver the software clock.
+On the I/O device side, the external I/O expander 2139 is
+coupled to various I/O devices via buses 2136-2138 for pin-
+out data and control lines 2133-2135 for the software clock.
+The number of I/O devices that can be coupled to the I/O
+expander 2139 is determined by the user. In any event, as
+many data buses and software clock control lines are provided
+in the external I/O expander 2139 as are necessary to couple
+as many I/O devices to the coverification system 2140 to run
+a successful debug session.
+
+On the coverification system 2140 side, the external I/O
+expander 2139 is coupled to the external I/O controller 2152
+via data bus 2175, software clock control line 2174, and scan
+control line 2173. Data bus 2175 is used to pass pin-out data
+between the external world (target system 2120 and external
+I/O devices) and the coverification system 2140. Software
+clock control line 2174 is used to deliver the software clock
+data from the RCC computing system 2141 to the external
+world.
+
+The software clock present on control lines 2174 and 2131
+is generated by the main software kernel in the RCC comput-
+ing system 2141. The RCC computing system 2141 delivers
+a software clock to external I/O expander 2139 via the PCI
+bus 2171, PCI controller 2151, bus 2171, tri-state buffer 2179,
+local bus 2180, external I/O controller 2152, and control line
+2174. From the external I/O expander 2139, the software
+clock is provided as the clock input to the target system 2120
+(via the PCI bridge 2127), and other external I/O devices via
+control lines 2133-2135. Because the software clock func-
+tions as the main clock source, the target system 2120 and the
+I/O devices run at a slower speed. However, the data provided
+to the target system 2120 and the external I/O devices are
+synchronized to the software clock speed like the software
+model in the RCC computing system 2141 and the hardware
+model in the RCC hardware array 2190. Similarly, data from
+the target system 2120 and the external I/O devices are deliv-
+ered to the coverification system 2140 in synchronization
+with the software clock.
+
+Thus, I/O data passed between the external interface and
+the coverification system are synchronized with the software
+clock. Essentially, the software clock synchronizes the opera-
+tion of the external I/O devices and the target system with that
+of the coverification system (in the RCC computing system
+and the RCC hardware array) whenever data passes between
+them. The software clock is used for both data-in operations
+and data-out operations. For data-in operations, as a pointer
+(to be discussed later) latches the software clock from the
+RCC computing system 2141 to the external interface, other
+pointers will latch these I/O data in from the external interface
+to selected internal nodes in the hardware model of the RCC

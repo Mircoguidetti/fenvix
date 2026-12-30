@@ -1,0 +1,56 @@
+end
+end
+end
+
+dummy_tb i_dummy_tb (.clk(
+endmodule
+
+Figure 19 (continued)
+
+module dummy_tb( clk,rst
+
+output clk outout J e49h siele9 ist; reg [2:0] sType: reg [127:0] memTable [127000:0); reg [127:0]
+
+integer memindex; integer |:
+
+initial
+begin
+
+end
+
+memindex = 0:
+reak_flag = 0; ;
+readmemb(*ct/dummy_tb.dat",memTable 0):
+white !break_flag) begin
+
+big{ memindex]);
+sType = tmpReg[2:0];
+mémindex = memindex + 1;
+tmoReg = memtable[memlndex]:
+memindex = memindex + 1:
+case(sType)
+seks inate}
+‘d3:rst = tmpReg!0};
+3'd0:
+begin delay = tmpReg[63:0]
+ay = tmpReg[63:0):
+# delay):
+
+break_flag = 1;
+
+display("Invalid signal " $time,sType):
+
+finish:
+endcase
+
+endmodule
+
+dummy_tbo_clk). rst(dummy_tb_rst));
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 24 of 55
+
+US 8,781,808 B2

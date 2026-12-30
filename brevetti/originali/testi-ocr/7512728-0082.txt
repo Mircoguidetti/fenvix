@@ -1,0 +1,9 @@
+U.S. Patent Mar. 31, 2009 Sheet 81 of 102 US 7,512,728 B2
+
+TIMING ADJUSTMENT BY ADDING DELAY
+
+FPGA 1
+
+(Prior Art)
+
+FIG. 78

@@ -1,0 +1,153 @@
+US 8,941,409 B2
+
+39
+
+sub-cycle 4, the value stored during sub-cycle 3 is presented
+by the storage element 3110 to IP,. This process is repeated in
+this example, with the values read from OP, at sub-cycles 1,
+3, 5, ete. available for the element at IP,-during sub-cycles 2,
+4, 6, etc.
+
+FIG. 31C illustrates the use of the storage element 3110 to
+hold and pass values for multiple-cycles. As shown in this
+example, a value is read and latched from OP,-at sub-cycle 1.
+After the data is latched at sub-cycle 1, the storage element
+3110 is unable to store new data during sub-cycles 2, 3, and 4.
+During sub-cycles 2, 3, and 4, the data stored by storage
+element 3110 is continuously available at IP,.
+
+FIG. 33 illustrates the operation of storage element 3110
+through the use of a timing diagram. FIG. 33 corresponds to
+the example shown in FIG. 31C. During sub-cycle 1, the
+storage element 3110 is able to store data from OP,. During
+this time, the output of storage element 3110 is unstable and
+not available to be read at IPy. During sub-cycles 2-4, the
+value stored during sub-cycle 1 is presented by the storage
+element 3110 to IP,, and the storage element is not able to
+read new data from OP. This timing is repeated every four
+sub-cycles, as shown. Thus, the value stored from OP, during
+sub-cycle 5 is available at IP, during sub-cycles 6-8, etc.
+
+Use of configurable transparent storage elements also
+allows operational time extension. In some embodiments, a
+circuit will not finish performing its operations within one
+sub-cycle. In these instances, a configurable transparent stor-
+age element may be used to hold the value at the input of the
+circuit for a subsequent sub-cycle so that the circuit can
+complete its operations. Operational time extension is further
+described in U.S. Pat. No. 7,496,879 and U.S. Pat. No. 8,166,
+435.
+
+One of ordinary skill in the art will recognize that the two
+examples shown above are not exhaustive and are meant for
+illustrative purposes only. For instance, other implementa-
+tions may have 8-loopered instead of 4-loopered schemes.
+Other embodiments will hold the data in the storage element
+3110 for longer than 3 sub-cycles, etc.
+
+FIG. 34A illustrates one embodiment of a non-config-
+urable, non-transparent (i.e., clocked) storage element 3410.
+In some embodiments, the storage element 3410 is the same
+element described by FIG. 29, element 2940. This storage
+element is said to be non-transparent because it requires a
+clock signal. This storage element 3410 is non-configurable
+because there is no configuration data passed to the storage
+element. In FIG. 34A, OP, represents the output of some
+upstream circuitry, for instance, the output of an R-MUX. The
+input of the storage element 3410 is driven by OP,. Similarly,
+IP, represents the input of some downstream circuitry that
+will be driven by the output of the storage element 3410. The
+downstream circuitry could be an R-MUX, an I-MUX, or any
+other element of the configurable IC.
+
+As shown in FIG. 34B, the storage element 3410 is able to
+store data from OP,-at every sub-cycle. After an initial delay
+(dependent on the number of flip flops in storage element
+3410), the storage element 3410 is able to present its stored
+data to IP every sub-cycle. Unlike the storage element 3110
+described above, storage element 3410 cannot holda value at
+its output (i.e., at IP) for more than one sub-cycle.
+
+FIG. 35 illustrates the operation of storage element 3410
+through the use of a timing diagram. FIG. 35 corresponds to
+storage element 2940 (.e., element C2) using the example
+shown in FIG. 34B. During sub-cycle 1, storage element 3410
+stores the data presented to it at OP,. During sub-cycle 2,
+storage element 3410 again stores the data presented to it at
+OP,, while also internally shifting the data stored during
+sub-cycle 1. During sub-cycle 3, storage element 3410 again
+
+40
+
+stores the data presented to it at OP,, while also internally
+shifting the data stored during sub-cycle 2, and presenting the
+data stored during sub-cycle 1 at its output to IP. The steps of
+sub-cycle 3 are then repeated in each subsequent sub-cycle.
+Thus, new data is stored, the data stored during the previous
+sub-cycle is shifted internally within storage element 3410,
+and the data stored two sub-cycles earlier is presented at the
+output of the storage element to IP.
+
+FIG. 35 also shows the operation of storage element 3410
+when implemented as shown in FIG. 29, element 2950 (i.e.,
+element C4). During sub-cycle 1, storage element 3410 stores
+the data presented to it at OP,. During sub-cycle 2, storage
+element 3410 again stores the data presented to it at OP,,
+while also internally shifting the data stored during sub-cycle
+1. During sub-cycle 3, storage element 3410 again stores the
+data presented to it at OP, while also internally shifting the
+data stored during sub-cycles 1 and 2. During sub-cycle 4,
+storage element 3410 again stores the data presented to it at
+OP,, while also internally shifting the data stored during
+sub-cycles 1, 2, and 3. During sub-cycle 5, storage element
+3410 again stores the data presented to it at OP,, internally
+shifts the data stored during sub-cycles 2, 3, and 4, and pre-
+sents the data stored during sub-cycle 1 at its output to IPY.
+The steps of sub-cycle 5 are then repeated in each subsequent
+sub-cycle. Thus, new data is stored, the data stored during the
+previous 3 sub-cycles is internally shifted within storage ele-
+ment 3410, and the data stored four sub-cycles earlier is
+presented at the output of the storage element to IP,.
+
+One of ordinary skill in the art will recognize that the
+examples given above are for illustrative purposes only. Other
+embodiments may include more or fewer flip-flops than the
+two and four flip-flop circuits described in relation to FIGS.
+29 and 35.
+
+FIG. 36 illustrates one embodiment of a configurable, non-
+transparent (i.e., clocked) storage element 3610. In some
+embodiments, the storage element 3610 is the same element
+described by FIG. 30, element 3000. This storage element is
+said to be non-transparent because it requires a clock signal.
+This storage element 3610 is also configurable because there
+is configuration data passed to the storage element. In FIG.
+36, OP,-represents the output of some upstream circuitry, for
+instance, the output of an R-MUX. The input of the storage
+element 3610 is driven by OP,. Similarly, IP, represents the
+input of some downstream circuitry that will be driven by the
+output of the storage element 3610. The downstream circuitry
+could be an R-MUX, an I-MUX, or any other element of the
+configurable IC.
+
+FIG. 37 illustrates the operation of storage element 3610
+through the use of a timing diagram. FIG. 37 shows timing
+signals 3710 that illustrate the operation of storage element
+3000 (ic., element P2) using the first example configuration
+data shown in FIG. 30 (..e., configuration data is all 1s). Since
+the flip flop enable bit is always enabled, the storage element
+3000 provides the same functionality as storage element
+2940. During sub-cycle 1, storage element 3610 stores the
+data presented to it at OP. During sub-cycle 2, storage ele-
+ment 3610 again stores the data presented to it at OPy, while
+also internally shifting the data stored during sub-cycle 1.
+During sub-cycle 3, storage element 3610 again stores the
+data presented to it at OP, while also internally shifting the
+data stored during sub-cycle 2, and presenting the data stored
+during sub-cycle 1 at its output to IP,. The steps of sub-cycle
+3 are then repeated in each subsequent sub-cycle. Thus, new
+data is stored, the data stored during the previous sub-cycle is
+shifted internally within storage element 3610, and the data
+stored two sub-cycles earlier is presented at the output of the
+storage element to IP,.
+

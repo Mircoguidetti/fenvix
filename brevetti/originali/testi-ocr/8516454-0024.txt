@@ -1,0 +1,152 @@
+US 8,516,454 B2
+
+21
+
+52 according to the deterministic pattern set by the compiler.
+Typically, a similar process is carried out for each PEG
+sequence in the SID. The compiler may use any suitable data
+structures for recording the PEGs that will request the differ-
+ent variables.
+
+In some embodiments, the compiler aggregates the fetch-
+ing of multiple variables from device memory 56 into shared
+memory 52 in a single fetch command, so as to reduce the
+number of costly fetch operations from the device memory.
+As noted above, in a typical GPU the overhead of fetching a
+single variable from the device memory is similar to the
+overhead of fetching variables that occupy 512 bits, and
+therefore it is advantageous to aggregate and fetch a large
+number of variables in a single command.
+
+FIGS. 10A and 10B are diagrams that schematically illus-
+trate a variable pre-fetching scheme, in accordance with an
+embodiment of the present invention. The present example
+refers to a PEG execution sequence, which comprises nine
+PEGs denoted P1 ... P9. The PEGs use as input six variables
+denoted A ...D,S and T. Variables A... Dare used internally
+to the present SID, whereas variables S and T comprise inter-
+SID variables. In each of FIGS. 10A and 10B, each column
+corresponds to a certain PEG in the sequence, and each row
+corresponds to a certain variable.
+
+Hach variable is marked with a shaded pattern from the
+point this variable is requested as input by a certain PEG. For
+example, variable B is first requested by PEG P3, and there-
+fore this variable is marked with a shaded pattern from PEG
+P3 onwards. Vertical lines 258 indicate SYNCs between the
+present PEG sequence and some other sequence or
+sequences, which are carried out by the subsequent PEGs. In
+the present example, SYNCs are carried out by PEGs P1, P4
+and P7. For each SYNC 258, one or more marks 262 indicate
+the specific variables that are synchronized by the SYNCs.
+For example, the SYNC carried out by PEG P4 halts execu-
+tion until variables C and D are ready by another sequence.
+
+In some embodiments, the compiler scans the PEG
+sequence and sets the timing of device memory fetch com-
+mands, as well as the variables that are fetched by each
+command. Typically, the compiler attempts to set the timing
+and content of the fetch commands while considering (1) the
+distances to the PEGs that will need each variable, and (2) a
+number of fetch operations per command that is considered
+efficient. Based on this information, the compiler attempts to
+combine fetching of two or more variables in a single com-
+mand.
+
+In some embodiments, the compiler scans the PEG
+sequence in reverse order (1.e., opposite of the execution
+order). For each variable, the compiler marks a respective
+fetching interval, i.e., a time interval during which the vari-
+able can be fetched. This time interval begins at the time the
+variable becomes valid, and ends at the PEG that first requests
+this variable as input. The compiler then sets the timing and
+content of the fetch operations based on these time intervals.
+
+Typically, for each variable and for each PEG, the compiler
+marks the distance (in PEG units) of the PEG from the PEG
+that will first request this variable, as long as the variable is
+valid. A given variable can be assumed valid following the
+latest SYNC 258 that is associated with this variable. The
+distances marked by the compiler in the present example are
+shown in FIGS. 10A and 10B. For example, variable D is first
+requested by PEG P6, and may be fetched anytime starting
+from PEG P4 (following the SYNC that waits on this vari-
+able). The compiler sets the timing and content of the fetch
+operations based on the marked distances. For example, the
+compiler may scan the PEG sequence along the execution
+order, identify variables that need to be fetched, and combine
+
+22
+
+them with fetching of other variables in order to produce
+efficient fetch commands. The compiler may combine two or
+more variables whose fetching intervals overlap. The com-
+bined fetch command is positioned during this overlap.
+
+Assume, for example, that a command that fetches two
+variables is considered efficient, but a command that fetches
+only a single variable is not. In the example of FIG. 10B, no
+variables need to be fetched in preparation for PEGs P1 and
+P2. PEG P3, however, needs variable B as input, and therefore
+the compiler defines a fetch command from device memory
+56 to take place in preparation for PEG P3. In order to access
+the device memory efficiently, the compiler aggregates
+another variable fetching in the same command. The com-
+piler selects the valid variable whose distance from the cur-
+rent PEG (i.e., the distance from the current PEG to the PEG
+hat will first request this variable) is minimal.
+
+In the present example, variables S and T are valid at this
+‘ime, and variable T has a smaller distance (3 compared to 6).
+Therefore, the compiler defines the fetch command so as to
+fetch variables B and T. Once these variables are fetched, they
+are crossed out from the list so that they will not be fetched
+again. The process continues using similar logic, and the
+compiler defines two additional fetch commands—one that
+fetches variables C and D before PEG P4, and another that
+fetches variables A and S before PEG P9. Using this tech-
+nique, each variable is fetched after it becomes valid and
+before it is first needed as input, and the fetch commands are
+defined efficiently by aggregating the fetching of multiple
+variables per command.
+
+The example of FIGS. 10A and 10B refers to a specific
+sequence, specific variables, a specific number of fetches per
+command and a specific selection criterion. Generally, how-
+ever, the compiler may apply a pre-fetching scheme having
+any other suitable PEG sequence, variables, number of
+fetches per command and/or selection criterion. Typically, a
+similar process is carried out for each PEG sequence in the
+SID. The compiler may use any suitable data structures for
+recording the time intervals and distances described above.
+
+In some embodiments, the compiler delays the storage of
+variables (outputs produced by the PEGs) in device memory
+56, and aggregates multiple variables per storage command.
+Storing multiple variables per command reduces the latency
+and overhead associated with storage in device memory 56.A
+delayed storage mechanism of this sort can be carried out
+using similar criteria to the pre-fetching mechanism of FIGS.
+10A and 10B. For example, the compiler may identify, for
+each variable, the time interval from the PEG that produced
+the variable value until the point the variable is needed as
+input (e.g., by a PEG in another sequence, which possibly
+belongs to a different SID). When the variable is needed as
+input by a sequence in another SID, the compiler may regard
+the end of the sequence producing this variable (and not the
+individual PEG within this sequence) as the time at which the
+variable is ready. The compiler may then define multi-vari-
+able storage commands based on these time intervals.
+
+As shown in FIG. 9 above, when a given multiprocessor 40
+executes a given PEG sequence, the multiprocessor loads
+variables from device memory 56 in a particular deterministic
+order, caches them in the shared memory and provides them
+as input to the different PEGs in the sequence. In some
+embodiments, the compiler pre-orders the variables in device
+memory 56 according to the order in which the PEG sequence
+will load them. When using this mechanism, a given PEG
+sequence can fetch variables from device memory 56 using an
+ordered sequence of fetch operations to successive memory
+addresses.
+

@@ -1,0 +1,157 @@
+US 7,825,685 B2
+
+23
+
+storage cell is required to source current through its nmos pass
+transistor to drive the BL. Whereas in differential-read
+embodiments, the source current is provided by the cross-
+coupled pull-up devices, during a single-ended read the weak
+keeper is required.
+
+During a storage operation, the complement of SC is
+switched to a logic low level. When the complement of SC is
+switched to logic low, transistor p1 is turned on. Thus, if the
+output of the inverter 1240 is a logic low (e.g. after BL has
+been pre-charged), both transistors p1 and p2 are turned on,
+which drives the input of the inverter 1240 to a logic high,
+which reinforces the logic low at its output. Ifthe output of the
+inverter 1240 is at a logic high when the complement of SC is
+switched to a logic low, transistor p2 is not turned on, and
+there is nothing driving the input of the inverter 1240.
+
+The weak keeper 1210 may be used with any of the single-
+ended second stages described below. In addition, one of
+ordinary skill in the art will recognize that the weak keeper
+1210 may be implemented using different embodiments. For
+example, the weak keeper 1210 could be implemented with a
+different switching threshold.
+
+3. Storage Cell as First Stage
+
+FIG. 13 illustrates the use of a column of storage cells 1310
+as a first stage. Each storage element within the column 1310
+is the same as the storage element that was described above in
+reference to FIGS. 6A and 6B. As described above, the iso-
+lating transistors n5 and n6 eliminate the need to do a pre-
+charge and also prevent the storage element from being cor-
+rupted during a read operation.
+
+As shown in FIG. 13, the bit line outputs of the column of
+storage elements 1310 are passed to the second stage or
+decoder 1320 of the context switcher. This second stage or
+decoder 1320 may be any one of the embodiments described
+in reference to FIG. 3 above (e.g. 120a, 120e, 120/, 120g,
+120h, or 1207), or other embodiments of the second stage or
+decoder.
+
+The column of storage cells 1310 may be used with any of
+the differential second stages described below. In addition,
+one of ordinary skill in the art will recognize that the storage
+cell 1310 may be implemented using different configurations.
+For example, the storage cell 1310 used as the first stage may
+be single port instead of dual port.
+
+4, Odd/Even Multiplexer with Storage Cell as First Stage
+
+FIG. 14A illustrates the use of two columns of storage cells
+1410 as a first stage 1420 of a context switcher 1400. As
+shown, the context switcher 1400 includes two columns of
+storage elements 1410 that act as a first stage 1420, a second
+stage 1430, a decoder 1440, a 2:1 multiplexer 1450, and a
+transistor-level circuit description 1460 of the 2:1 multiplexer
+1450. As shown, the 2:1 multiplexer includes three inverters
+1470, 1480, and 1490, and four pass transistors n1, 02, pl and
+p2.
+
+As shown in the figure, the first stage 1420 is arranged in
+two columns 1410 in this example. The storage cells con-
+tained in the columns may be any of the storage cells
+described in reference to FIGS. 6A-10B above. For instance,
+the storage cells 1410 may be single or dual port, single-
+ended or differential read, etc. In some embodiments that use
+a single-ended read operation, a weak keeper 1210 as
+described above in reference to FIG. 12 is included. Together
+with the second stage 1430 and decoder 1440, the storage cell
+as first stage shows one embodiment of the context switcher
+described above in reference to FIG. 3, element 120a. The
+second stage of this embodiment includes a 2:1 multiplexer
+1450 which is connected to the storage cells at its inputs and
+the decoder or configuration circuits 1440 at its output.
+
+24
+
+As shown in FIG. 14A, the storage elements 1410 each
+pass the value on their respective bit lines to the odd-even
+multiplexer 1450. The odd-even multiplexer is equivalent to a
+second or re-timing stage 1430 of the context switcher
+because when one input is selected to be passed to the output
+of the multiplexer 1450, the other input does not have to be
+stabilized yet. It is only when the second input is selected to be
+passed to the output of the multiplexer 1450 that the value has
+o be stable. Once the second input is selected, the first input
+does not have to be stable, and thus can capture new data from
+the other column of storage elements.
+
+The cmos embodiment of the odd-even multiplexer is
+shown in breakout section 1460 of FIG. 14A. When the ODD/
+EVEN input is logic high, the output of inverter 1470 is driven
+to a logic low. In this manner, both transistors p2 and n2 are
+turned on, and the value at IN2 is passed to the input of
+inverter 1480. Conversely, when the ODD/EVEN input is
+logic low, the output of inverter 1470 is driven to a logic high.
+Thus, both transistors p1 and n1 are turned on, and the value
+at IN1 is passed to the input of inverter 1480. In either case,
+the value placed at the input of inverter 1480 is inverted and
+passed to the input of inverter 1490. In this manner, the
+odd-even multiplexer 1450 creates a complementary set of
+signals from the single-ended signals provided to the multi-
+plexer. These complementary signals may then be passed to a
+decoder 1440 (along with the complementary signals from a
+second storage cell output) if the original data has been
+encoded.
+
+One of ordinary skill in the art will recognize that the first
+stage 1420 may be implemented using different configura-
+tions. For example, the columns of storage elements 1410
+used as the first stage 1420 may be dual port instead of single
+port.
+
+FIG. 14B illustrates the timing diagram for the context
+switcher 1400 described in reference to FIG. 14A above. As
+shown, the timing diagram includes the signals CLK, ODD/
+EVEN, BL1, BL2, and OUT. In the example shown in FIG.
+14B, when ODD/EVEN is low, the odd input (BL1) to the
+multiplexer 1450 is selected, and the output (OUT) is at logic
+low. When ODD/EVEN changes to logic high, the even input
+(BL2) to the multiplexer 1450 is selected, and the output
+(OUT) changes its value to a logic high, which is the value on
+BL2.
+
+5. Storage Cell Q Node Tapped Directly
+
+FIG. 15A illustrates the use of a storage element 1510 as a
+first stage of the context switcher. As shown, the context
+switcher 1500 includes multiple first stages or storage ele-
+ments 1510, a second stage 1520, a decoder or configurable
+circuits 1530, two inverters 1540 and 1550 and two pass
+transistors nl and n2 for each storage element 1510, and a
+single-stage multiplexer 1570.
+
+The Q node is tapped directly because the port may be used
+for other operations and to save power. Power is saved when
+the Q node is tapped directly because the bit lines and their
+large capacitive loads do not have to be switched. In some
+embodiments, both the Q node and its complementary node
+are tapped directly. The storage cells may be any of the
+storage cells described in reference to FIGS. 6A-10B above.
+For instance, the storage cells 1510 may be single or dual port,
+single-ended or differential read, etc. An example storage cell
+is shown in breakout section 1515¢. When combined with the
+second stage 1520 and decoder 1530, the storage element as
+a first stage shows one embodiment of the context switcher
+described above in reference to FIG. 3, element 120A.
+
+As shown in FIG. 154A, the storage element 1510 passes the
+value on its Q node (i.e. the output of inverter 1550) to one
+input of the single-stage multiplexer 1570 that makes up the
+

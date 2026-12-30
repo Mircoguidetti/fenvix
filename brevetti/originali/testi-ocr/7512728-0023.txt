@@ -1,0 +1,115 @@
+711
+
+GL_CLK
+(33MHz to all SEM_FPGAs) /—
+
+Clock Buffer 724
+
+LAST_SHIFT_L
+LAST_SHIFT_H
+
+LOCAL_BUS
+
+PCI
+controller
+PCig9080
+
+CTRL_FPGA
+719
+
+| EE_INTF 703 726 +e
+
+Buffer
+: EEPROM
+i 93CS46
+
+718
+LOCAL_BUS
+
+CONF_INTF
+
+FPGA serial
+
+configuration
+interface
+
+Parallel Port ~ 721 79
+
+i
+
+to all
+705 SEM_FPGAs
+
+736
+737
+738
+
+LOCAL BUS
+i Boundary |BST_WTF
+
+| scan test
+
+interface
+
+724
+
+t
+
+732
+
+SHIFTIN, SHIFTOUT (CHAIN-OUT) 733
+71 WA HIGH_BANK FPGA
+
+F31\ F32  F33. F34
+
+SEM_
+FPGA |
+
+Fi4 F13 Fi2 F114
+Eg isace ats
+Yo fo | vu | U60lhUODd
+
+SEES
+
+F41 F42 F43 F44 | F24 F23 | F22 F2t
+730
+
+/
+
+LOW_BANK FPGA 720
+
+F_WR
+
+F_RD
+DATA_XSFR to all SEM_FPGAs
+
+EVAL
+
+SPACE[2:0]
+
+FPGA bus
+
+Parallel Port NN 722
+
+706 fo all
+
+SEM_FPGAs 739
+
+701
+FPGA I/O CONTROLLER :
+
+ne —
+
+EVAL_REQ#
+
+FIG, 22
+
+sion
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 22 of 102
+
+US 7,512,728 B2

@@ -1,0 +1,18 @@
+U.S. Patent Jul. 15, 2014 Sheet 54 of 55 US 8,781,808 B2
+
+Figure 42
+
+XX _ : Debugging reference point in time
+
+I
+
+Execution aa = Execution
+start time i Debugging window end time
+(a)
+ne fe. acco |
+Execution rr . Execution
+start time Debugging window end time
+(b)
+cnet ffi
+Execution ee A Execution
+start time Debugging window end time

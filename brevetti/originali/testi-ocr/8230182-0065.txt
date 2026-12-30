@@ -1,0 +1,164 @@
+US 8,230,182 B2
+
+17
+
+and another user signal on selection input 3335 selects
+between inputs 3406 and 3407, and passes the result to the
+output 3450. Note that in some embodiments, the user signals
+on selection inputs 3213 and 3223 may come from a single
+source (or a have a single value), and the user signal on
+selection input 3335 may come from a second source. In other
+embodiments, the selection bits on selection inputs 3213,
+3223, and 3335 may come from separate sources.
+
+For example, a selection bit with a value “0” sent to IMUXs
+3210 and 3220 activates input 3314 of IMUX 3210 and input
+3324 of IMUX 3220. A second selection bit with a value of
+“0” is sent to look-up table 805, activating input 3406. The net
+result of these two selection bits is that data coming in to input
+3314 is passed through to output 3450.
+
+J. Barrel Shifting
+
+One application of parallel NNOCs allows a section of a
+configurable IC to be configured as a barrel shifter. A barrel
+shifter is a device that can shift a data word by some number
+of bits. Some barrel shifters allow shifts of amounts ranging
+from zero to one less than the length of the word. For example,
+a four-bit barrel shifter can take as its input a four-bit word,
+“ABCD” (each letter representing one bit) and shift it to the
+left by zero, one, two, or three positions, resulting in (respec-
+tively) “ABCD”, “BCDO”, “CD00”, or “D000”. A four-bit
+barrel shifter that shifts bits to the right by zero, one, two, or
+three positions would result in (respectively) “ABCD”,
+“QABC”, “OOAB”, or “OOOA”. In each case, bits that are
+shifted outside the range of the word (left of the leftmost, or
+right of the rightmost) are lost. In the preceding example,
+positions that don’t have a corresponding bit before the shift
+are filled in with zeros, however It will be clear to one of
+ordinary skill in the art that those bits could be filled in with
+ones, or with random bits, or with the bits they started with, or
+with inversions of the bits they started with, or by any other
+method of determining which values to fill the vacated posi-
+tions.
+
+1. 4-Bit Barrel Shifter
+
+Barrel shifters are known to those skilled in the art, though
+applying NNOCs ina configurable IC to create a barrel shifter
+is not. Some embodiments create a barrel shifter with NNOCs
+and multiplexers such as the four input multiplexer described
+above. FIG. 35 illustrates the implementation of a four-bit
+barrel shifter by use of four-input multiplexers, NNOC con-
+nections, and non-NNOC connections. Tiles 3500-3503 act
+as four-input multiplexers. Connections 3510a, 3511a,
+3512a, and 3513a each connect an output on one tile to an
+input ofa tile three rows below (intermediate rows omitted for
+clarity) and in the same column as the starting tile. Speciti-
+cally, they connect outputs of tiles 3528-3531 to inputs
+35002, 3501a, 3502a, and 3503a on tiles 3500-3503. As a
+result of these connections, selecting in tandem the inputs
+3500a, 35014, 3502a, and 3503a “shifis” the data bits origi-
+nally in tiles 3528-3531 by zero. Selecting a set of inputs in
+tandem may be done by sending a common value to corre-
+sponding multiplexers on each tile, or in other embodiments
+by ganging the selection bits together so that they receive their
+user signals from a common source. If the original data word,
+in tiles 3528-3531 was “ABCD” the resulting word in tiles
+3500-3503 would be “ABCD”.
+
+NNOCs 35114, 35124, and 35134 each connect an output
+on one tile to an input of a tile three rows below and one
+column to the left of the starting tile. As a result of these
+NNOCs, selecting in tandem the inputs 35006, 35015, 3502,
+and 35036 shifts the data bits originally in tiles 3528-3531 by
+one position to the left. If the original data word, in tiles
+3528-3531 was “ABCD” the resulting word in tiles 3500-
+3503 would be “BCDO”.
+
+=
+ca
+
+15
+
+a
+on
+
+18
+
+NNOCs 3512c¢ and 3513c each connect an output on one
+tile to an input of a tile three rows below and two columns to
+the left of the starting tile. As a result of these NNOCs,
+selecting in tandem, the inputs 3500c, 3501c, 3502c, and
+3503c shifts the data bits originally in tiles 3528-3531 by two
+positions to the left. If the original data word, in tiles 3528-
+3531 was ABCD the resulting word in tiles 3500-3503 would
+be “CD00”.
+
+NNOC 35134 connects an output on one tile to an input of
+a tile three rows below and three columns to the left of the
+starting tile. As a result of this NNOC, selecting in tandem,
+the inputs 3500d, 3501¢, 3502d, and 3503d shifts the data bits
+originally in tiles 3527-3531 by three positions to the left. I
+the original data word, in tiles 3527-3531 was ABCD the
+resulting word in tiles 3500-3503 would be “D000”.
+
+In some embodiments, the barrel shifter might be charac-
+terized as including the top row of tiles. In other embodi-
+ments, it might be characterized as only including the lower
+row (or rows in multi-layer barrel shifters) of tiles and the
+connections between the upper row and the lower row(s). In
+such embodiments the tiles in the upper row could be replaced
+with a block of memory with outputs where the outputs of the
+logic circuits are in FIG. 35. A more detailed description o
+this may be found in sub-section K.2 below.
+
+2. Multi Layer Barrel Shifter
+
+In some embodiments, each multiplexer in a barrel shifter
+can select one out of n signals, where n is the number o
+selectable inputs of the multiplexer. A barrel shifter imple-
+mented with that type of multiplexer can choose n differen
+shift amounts, each shift amount corresponding to one inpu'
+of the multiplexers. Appropriate wiring would allow each o
+the specific n shift amounts allowed by a barrel shifter to be
+any arbitrary number of bits. For example, a one level barre’
+shifter could be implemented (with four bit multiplexers and
+words of more than forty bits) that would allow shitts of five,
+twelve, thirteen and forty bits, but would not allow shifts o
+any other number of bits.
+
+Some barrel shifters allow shifts from zero to some se
+number of bits (in increments of one bit). Some embodiments
+implement barrel shifters allowing shifts from zero to more
+than n-1 bits (in increments of one bit). Some such embodi-
+ments use two or more layers. One layer shifts the word by
+zero, one, two, ..., or n—1 bits. The second layer would shift
+the word by zero, n, 2n,..., or n(n-1) bits. Each layer of such
+an implementation is itself'a barrel shifter. Each layer chooses
+from n possible shift amounts, and by using various combi-
+nations of shift amounts, a total shift of any amount between
+zero andn*~1 can be chosen. It will be clear to one of ordinary
+skill in the art that still larger barrel shifter can be imple-
+mented by increasing the number of layers, or by using mul-
+tiplexers with larger numbers of inputs in one or more layers.
+
+3. 16-Bit Barrel Shifter
+
+In the figures below, the multiplexers have four inputs. The
+two layered barrel shifters implemented with such multiplex-
+ers allow shifts from zero to fifteen bits. Even a topological
+diagram of such an arrangement is complicated, so the next
+few figures provide subsets of the wiring required for an
+entire 16-bit barrel shifter. The barrel shifter diagrams also
+omit the intermediate tiles, this is for clarity of drawing, and
+not because these tiles are missing from the embodiment.
+Also for clarity, the relevant tiles in the next several diagrams
+will be numbered, but not drawn in thick lines like the thick
+lined tiles drawn in some previous figures.
+
+FIG. 36 illustrates one set of connections that can be used
+to send output from tile 40 to any selected tile 0-15. Each of
+the dotted lines between two tiles is a topological represen-
+tation of a direct connection from one tile to another. An
+

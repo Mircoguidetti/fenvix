@@ -1,0 +1,45 @@
+U.S. Patent Oct. 13, 1998 Sheet 36 of 46 5,822,564
+
+load_write [>
+sin_address [>
+bypass_dout (> |
+address[11:0] [>
+scan_address [> po
+sean out -
+PYPasS ae -—
+sin_dout
+= ————
+c
+in wri ee
+anne ene
+- yp COT
+z dy]
+470? a oT F sout dout
+= rt sout_dou
+i eS Me el
+my $< ny |
+z i—]]
+B TI > sout_dout
+4704~| *, > dout[31:0}
+z a
+=
+a l
+§ COC
+ad Pt
+= Tl
+Zz
+4706 He [> sout_din
+SST]
+¢ RRS
+S BUTT TT
+OOo Sout write
+write (> UT
+flash_save [> HL
+din[31:0] & Th
+bypass_din (5 :s
+sin_din © ||
+scan_write [>
+Hash_restore D =
+scan_din
+bypass_write [> FIG. 47
+load_din [>

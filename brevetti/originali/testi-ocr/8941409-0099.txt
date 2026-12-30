@@ -1,0 +1,160 @@
+US 8,941,409 B2
+
+51
+
+circuits by redundantly defining them in subsequent sub-
+cycles, but it is not as aggressive in allocating redundant
+resources to ensure that critical timing paths are met. Other
+embodiments might use a hybrid approach, which does not
+redundantly define configurable logic circuits in subsequent
+sub-cycles for most paths, but does do so for the most critical
+paths that have to meet timing.
+
+E. Low Power Sub-Cycle Reconfigurable Conduit
+
+The clocked storage elements described above operate at
+the rate of sub-cycle clock. These clocked storage elements
+consume power unnecessarily when performing operations
+that does not require data throughput at sub-cycle rate. ‘There
+is therefore a need for a clocked storage element that con-
+sumes less power when performing low-throughput opera-
+tions that do not require sub-cycle rate.
+
+FIG. 44 illustrates an example of such low power sub-cycle
+reconfigurable conduit. As shown in this figure, the circuit
+4400 includes a source multiplexer 4405, a destination mul-
+tiplexer 4410, a KMUX 4425, twelve registers 4430-4441,
+and two configuration storage and configuration retrieval cir-
+cuits 4415 and 4420. In some embodiments, the source mul-
+tiplexer 4405 is a sixteen-to-one multiplexer that receives
+sixteen inputs and selects one of them to send to the registers
+4430 in every sub-cycle. The selection is based on a 4-bit
+select signal provided by the configuration storage and con-
+figuration retrieval circuit 4415. In some embodiments, the
+configuration storage and configuration retrieval circuit 4415
+provides the 4-bit select signal according to the reconfigura-
+tion signals it receives at the rate of sub-cycle clock.
+
+The twelve registers 4430-4441 of some embodiments are
+master-slave flip-flops. An example implementation of mas-
+ter-slave flip-flop is described above by reference to circuit
+sections 3975 and 3980 of FIG. 39. Each of the twelve regis-
+ters 4430-4441 operates at the rate of the user clock, but at
+different phase. At each sub-cycle, one of the registers 4430-
+4441 is enabled by its clock signal to saves the signal received
+from the source multiplexer 4405 and holds it for a duration
+equals to one user clock cycle before providing the signal to
+the destination multiplexer 4410. In some embodiments, the
+registers 4430-4441 rotate and take turn at every sub-cycle to
+save the signal coming from the source multiplexer 4405. The
+low power conduit 4400 of some embodiments allows using
+user signal to enable the registers 4430-4441 so that each of
+the registers can hold a value for more than one user clock
+cycle.
+
+In some embodiments, the destination multiplexer 4410 is
+a sixteen-to-one multiplexer that receives twelve of its inputs
+from the registers 4430-4441. The destination multiplexer
+4410 selects one of its inputs to send to the KMUX 4425 in
+every sub-cycle. This allows the circuit 4400 to look back-
+wards in time for one or more user cycles. The selection is
+based on a 4-bit select signal provided by the configuration
+storage and configuration retrieval circuit 4420. In some
+embodiments, the configuration storage and configuration
+retrieval circuit 4420 provides the 4-bit select signal accord-
+ing to the reconfiguration signals it receives at the rate of
+sub-cycle clock.
+
+The KMUX 4425 receives the output of the destination
+multiplexer 4410 and stores it for one sub-cycle before send-
+ing it to some other circuits (not shown). The inclusion of the
+KMUX 4425 ensures that the path that goes from the registers
+4430-4441 through the multiplexer 4410 meet the timing
+requirement by providing a wait station of yet another storage
+element.
+
+In some embodiments, the configuration data provided by
+the configuration storage and configuration retrieval circuits
+4415 and 4420 comes at least partly from configuration data
+
+15
+
+45
+
+35
+
+52
+
+storage of the IC. In some embodiments, the data in the
+configuration data storage comes from memory devices of an
+electronic device on which the IC is a component. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), the configuration data storages store one
+configuration data set (e.g., one bit or more than one bit) for
+all clock cycles. In other embodiments (e.g., embodiments
+that are runtime reconfigurable and have runtime reconfig-
+urable circuits), the configuration data storages store multiple
+configuration data sets, with each set defining the operations
+of the storage element and destination circuit during differing
+clock cycles. These differing clock cycles might be different
+user design clock cycles, or different sub-cycles of a user
+design clock cycle or some other clock cycle.
+
+In some embodiments, almost every multiplexer in the
+
+routing fabric is followed by a timing adjustment storage
+elements, which is one of the storage elements described
+above by reference to FIGS. 21-25 and 38-41. The low power
+sub-cycle reconfigurable conduit 4400 is also a timing adjust-
+ment storage element. A timing adjustment storage element
+allows time borrowing and ensures time requirement being
+met. A timing adjustment storage element can also be used to
+handle clock skewing.
+The low power sub-cycle reconfigurable conduit 4400 is a
+clocked storage element. Because a user clock cycle is much
+longer than a sub-cycle and a substantial portion of the com-
+ponents of the circuit 4400 operates at the rate of the user
+clock cycle, the low power sub-cycle reconfigurable conduit
+4400 can efficiently hold a value for several sub-cycles while
+consuming very little power.
+
+In some embodiments, there is a low power sub-cycle
+reconfigurable conduit 4400 for every physical LUT. So
+almost all LUT outputs can be stored in a low power sub-cycle
+reconfigurable conduit by consuming little power and space.
+Since the low power sub-cycle reconfigurable conduit 4400 is
+placed throughout the routing fabric, a rich resource is avail-
+able for implementing sub-cycle reconfigurable circuits at a
+very low cost.
+
+The low power sub-cycle reconfigurable conduit 4400 can
+also provide an inexpensive way to do clock domain crossing
+in a sub-cycle reconfigurable environment. The low power
+sub-cycle reconfigurable conduit 4400 acts as the landing pad
+for the clock crossing and handles the clock synchronization.
+For example, a signal from clock domain A can be put into
+one of the registers 4430 and wait as many sub-cycles as
+needed to be synchronized with clock domain B before being
+outputted by the low power sub-cycle reconfigurable conduit
+4400.
+
+FIG. 45 illustrates an alternative low power sub-cycle
+reconfigurable conduit 4500 for some embodiments. As
+shown in this figure, the circuit 4500 includes a source mul-
+tiplexer 4405, a destination multiplexer 4410, a KMUX 4425,
+a master latch 4510, twelve slave latches 4520-4531, and two
+configuration storage and configuration retrieval circuits
+4415 and 4420. The one master latch 4510 and the twelve
+slave latches 4520-4531 effectively form twelve master-slave
+flip-flops. An example implementation of master-slave flip-
+flop is described above by reference to circuit sections 3975
+and 3980 of FIG. 39.
+
+The source multiplexer 4405, the destination multiplexer
+4410, the KMUX 4425, and the two configuration storage and
+configuration retrieval circuits 4415 and 4420 all perform the
+same operations as describe above by reference to FIG. 44. In
+some embodiments, twelve of the sixteen inputs of the desti-
+nation multiplexer 4410 come from outputs of the slave
+latches 4520-4531. The other four inputs are a bypass enable
+

@@ -1,0 +1,159 @@
+US 7,512,728 B2
+
+57
+
+For each input net Y of each component X, a fan-in set W may
+exist which is coupled to net Y. This fan-in set W of net Y is
+added to the Fan-In Set of net N, then the component X is
+added into set N.
+
+The fan-out set of anet Nis determined ina similar manner.
+The fan-out set of net N is determined as follows:
+
+FanOut Set of a net N:
+
+find all the components using the net N;
+for each component X using the net N do:
+if the component X is not a combinational component then
+return;
+else
+for each output net Y of component X
+add the FanOut Set of net Y to the FanOut Set of Net N
+end for
+add the component X into N;
+end if
+end for
+
+Again, the gated clock or data logic network is determined
+by recursively determining the fan-in set and fan-out set of net
+N, and determining their intersection. The ultimate goal here
+is to determine the so-called Fan-Out Set of net N. The net N
+is typically a clock output node for determining the gated
+clock logic from a fan-out perspective. Thus, the set of all
+logic elements using net N will be determined. For determin-
+ing the gated data logic from a fan-out perspective, net N is a
+clock output node associated with the data output at hand. If
+the node is on a register, the net N is the output of that register
+for the primary clock-driven input associated with that regis-
+ter. The system finds all the components using net N. For each
+component X using net N, the system determines if the com-
+ponent X is a combinational component or not. If each com-
+ponent X is not a combinational component, then the fan-out
+set of net N has no combinational components and net N is a
+primary clock.
+
+If, however, at least one component X is a combinational
+component, the system then determines the output net Y of the
+component X. Here, the system is looking further forward
+from the primary clock in the circuit design by finding the
+output nodes from the component X. For each output net Y
+from each component X, a fan-out set W may exist which is
+coupled to net Y. This fan-out set W of net Y is added to the
+Fan-Out Set of net N, then the component X is added into set
+N.
+
+Step 507 determines the clock network or gated clock
+logic. The clock network is the intersection of the fan-in and
+fan-out combinational components.
+
+Analogously, the same fan-in and fan-out principle can be
+used to determine the gated data logic. Like the gated clocks,
+gated data is the data or control input of a register (except for
+the clock) driven by a primary clock through some combina-
+tional logic. Gated data logic is the intersection of the fan-in
+of the gated data and fan-out from the primary clock. Thus,
+the clock analysis and gated data analysis result in a gated
+clock network/logic through some combinational logic and a
+gated data logic. As described later, the gated clock network
+and the gated data network determinations are critical to the
+successful implementation of the software clock and the logic
+evaluation in the hardware model during emulation. The
+clock/data network analysis ends at step 508.
+
+FIG. 17 shows a basic building block of the hardware
+model in accordance with one embodiment of the present
+invention. For the register component, the SEmulation sys-
+tem uses a D-type flip-flop with asynchronous load control as
+
+10
+
+15
+
+20
+
+50
+
+58
+
+the basic block for building both edge trigger (i.e., flip-flops)
+and level sensitive (i.e., latches) register hardware models.
+This register model building block has the following ports: Q
+(the output state); A_E (asynchronous enable); A_D (asyn-
+chronous data); S_E (synchronous enable); S_D (synchro-
+nous data); and of course, System.clk (system clock).
+
+This SEmulation register model is triggered by a positive
+edge of the system clock or a positive level of the asynchro-
+nous enable (A_E) input. When either of these two positive
+edge or positive level triggering events occurs, the register
+model looks for the asynchronous enable (A_E) input. If the
+asynchronous enable (A_E) input is enabled, the output Q
+takes on the value of the asynchronous data (A_D); otherwise,
+if the synchronous enable (S_E) input is enabled, the output Q
+takes on the value of the synchronous data (S_D). If, on the
+other hand, neither the asynchronous enable (A_E) nor the
+synchronous enable (S_E) input is enabled, the output Q is
+not evaluated despite the detection of a positive edge of the
+system clock. In this way, the inputs to these enable ports
+control the operation of this basic building block register
+model.
+
+The system uses software clocks, which are special enable
+registers, to control the enable inputs of these register models.
+In a complex user circuit design, millions of elements are
+found in the circuit design and accordingly, the SEmulator
+system will implement millions of elements in the hardware
+model. Controlling all of these elements individually is costly
+because the overhead of sending millions of control signals to
+the hardware model will take a longer time than evaluating
+these elements in software. However, even this complex cir-
+cuit design usually calls for only a few (from 1-10) clocks and
+clocks alone are sufficient to control the state changes of a
+system with register and combinational components only.
+The hardware model of the SEmulator system uses only reg-
+ister and combinational components. The SEmulator system
+also controls the evaluation of the hardware model through
+software clocks. In the SEmulator system, the hardware mod-
+els for registers do not have the clock directly connected to
+other hardware components; rather, the software kernel con-
+trols the value of all clocks. By controlling a few clock sig-
+nals, the kernel has the full control over the evaluation of the
+hardware models with negligible amount of coprocessor
+intervention overhead.
+
+Depending on whether the register model is used as a latch
+or a flip-flop, the software clock will be input to either the
+asynchronous enable (A_E) or synchronous enable (S_E)
+wire lines. The application of the software clock from the
+software model to the hardware model is triggered by edge
+detection of clock components. When the software kernel
+detects the edge of clock components, it sets the clock-edge
+register through the CLK address space. This clock-edge
+register controls the enable input, not the clock input, to the
+hardware register model. The global system clock still pro-
+vides the clock input to the hardware register model. How-
+ever, the clock-edge register provides the software clock sig-
+nal to the hardware register model through a double-buffered
+interface. As will be explained later, a double-buffer interface
+from the software clock to the hardware model ensures that all
+the register models will be updated synchronously with
+respect to the global system clock. Thus, the use of the soft-
+ware clock eliminates the risk of hold time violations.
+
+FIGS. 18(A) and 18(B) show the implementation of the
+building block register model for latches and flip-flops. These
+register models are software clock-controlled via the appro-
+priate enable inputs. Depending on whether the register
+model is used as a flip-flop or latch, the asynchronous ports
+(A_E, A_D) and synchronous ports (S_E, S_D) are either
+

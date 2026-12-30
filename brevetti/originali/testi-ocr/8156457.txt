@@ -1,0 +1,1670 @@
+US008156457B2
+
+(12) UnIted States Patent
+
+(10) Patent N0.:
+
+Basile et al.
+(54)
+
+(45) Date of Patent:
+
+CONCURRENT SIMULATION OF
+
+7,000,213 B2 *
+
+HARDWARE DESIGNS WITH BEHAVIORAL
+
+roug
+
+717mm
+
+a.
+
+......... ..
+
+3/2007
+
+Hattori et al. .... ..
+
+Inventors:
+
+7,257,802 B2 *
+7,480,610 B2 *
+
+8/2007
+1/2009
+
+D
+t l. .... ..
+sgliitil. . . . . .
+
+7,890,903 B2 *
+
+2/2011 Weber et a1. ................ .. 716/106
+
+Claudio Basile, Oakland, CA (US);
+
+ms)’
+
+’
+
+_
+
+’
+_
+
+_
+
+Asslgneei SYIIOPSYS, I110, Mountaln VleW, CA
+
+2004/0088691 A1
+
+Notice:
+
+3/2005
+
+A1 *
+
+6/2005
+
+Hattori et al.
+
+2006/0156260
+
+A1 *
+
+7/2006
+
+Ciesielski et al.
+
+716/104
+. . . .. 703/23
+
+Neifert et al. ............... .. 717/135
+......
+
+.
+
+. . . ..
+
+716/18
+
+..... .. 716/3
+
+2007/0169039 A1 *
+
+7/2007 Lin ,,,,,,,,,,,,,,,,,,,,,, ,,
+
+717/146
+
+(US)
+
+2008/0059621 A1 *
+
+3/2008 Raghavan et al. .
+
+709/223
+
+Subject to any disclaimer, the term ofthis
+
+2010/0218149 A1 *
+
+in??? ilssixgeltdeg?dadjusted under 35
+' '
+
+'
+
+( )
+
+y
+
+ays'
+
+Al*
+
+8/2008
+
+Koelblet al.
+
+......
+
+. . . ..
+
+703/16
+
+8/2010 Sasakl ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~ 7165
+
+FOREIGN PATENT DOCUMENTS
+WO
+
+00/22553 A2
+
+(21) Appl. No.: 12/586,724
+Filed:
+
+716/104
+
+5/2004 Hammes et a1.
+
+2005/0055675 A1 *
+2005/0125762
+
+2008/0208559
+
+(22)
+
+on e
+
+7,194,724 B2 *
+
+(US)' Keith Whisnant San Diego CA
+
+( * )
+
+gyduliletet 31g 1
+
+,
+
+CHARACTERISTICS
+
+Giacinto Paolo Saggese, San Jose, CA
+
+(73)
+
+Apr. 10, 2012
+
+2/2006 Banerjee et a1. ............ .. 716/103
+
+g; *
+,
+
+(75)
+
+US 8,156,457 B2
+
+4/2000
+
+OTHER PUBLICATIONS
+
+sep_ 24, 2009
+
+Schliebusch et al. “A framework for automated and optimized ASIP
+
+implementation supporting multiple hardware description lan
+(65)
+
+(51)
+
+Prior Publication Data
+Us 201 1/0072403 A1
+I
+Cl
+nt.
+
+(
+
+Man 24> 2011
+
+.
+
+G06F 17/50
+52
+
+guages”, Proc. of the 2005 Asia and South Paci?c Design Automation
+Conference, 2005 ACM, pp. 280-285.
+Vassiliadis et al. The MOLEN polymorphic processor, IEEE Trans.
+on Computers, vol. 53, No. 11, Nov. 2004, pp. 1363-1375.
+
+(2006.01)
+
+(Continued)
+
+US. Cl. ........ .. 716/106' 716/103' 716/104' 703/14'
+
+)
+
+(58)
+
+’
+
+’
+
+’717/144’
+
+Field of Classi?cation Search ........ .. 716/1034104,
+
+Primary Examiner * Naum Levin
+
+gsg‘jmme? 5%?“ ‘” Fm” * Bevel’ Hoffman & Harms’
+
+716/106; 703/14; 717/144
+
+See application ?le for complete search history.
+(56)
+
+’ eanette
+
+~
+
+arms
+
+(57)
+
+ABSTRACT
+
+References Cited
+
+Simulating hardware includes generating a data ?ow repre
+
+U.S. PATENT DOCUMENTS
+
+language (HDL) description. The data ?ow representation
+
+sentation of the hardware, based on a hardware description
+5,502,661 A *
+
+3/1996
+
+5,544,066 A
+5,752,000 A
+
+8/1996 Rostoker et a1.
+5/1998 McGeer et a1.
+
+GlunZ ........................... .. 703/14
+
+6,021,266 A *
+
+2/2000
+
+6,138,266 A
+
+10/2000 Ganesan et al.
+
+Kay ............................ .. 716/103
+
+6,430,732 B1
+6,539,520 B1
+
+3/2003 Hao et a1.
+
+6,694,505 B1*
+
+2/2004
+
+including compatibility information that preserves behav
+ioral and synthesiZable characteristics of the HDL descrip
+tion. Simulating hardware further includes generating code
+from the data ?ow representation, and executing the code
+
+concurrently.
+
+8/2002 Hwang et a1.
+
+26 Claims, 13 Drawing Sheets
+
+Tan ............................. .. 717/100
+
+200
+
+\\
+
+02
+HDL
+
+design
+
+5212
+HDL parser
+
+Algebraizer
+
+Elaborator
+
+Code
+generator
+
+10
+computation
+graph
+
+S214
+Boolean
+
+Executable
+
+representation
+
+instructions
+
+US 8,156,457 B2
+Page 2
+
+Choi et al., “Comparisons and Analysis of Massively Parallel SIMD
+
+Mentor Graphic Corporation, “ModelSim User’s Manual”, Software
+Version 6.3g, May 2008, pp. 139-217.
+Synopsys, “VCS/VCSi User Guide”, Version 7.0.1, Apr. 2003,
+
+Architectures for Parallel Logic Simulation,” IEEE Parallel Process
+
+p. 4-1 & 4-24.
+
+OTHER PUBLICATIONS
+
+ing Symposium, 1992, pp. 671-674.
+
+Cadence, “Af?rma NC Verilo g Simulator Help”, Product Version 3.1,
+Jun. 2000, pp. 254-290.
+
+BarZilai et al., “HSSiA High-Speed Simulator”, IEEE Transactions
+on Computer-Aided Design, Jul. 1987, vol. CAD-6, No. 4, pp. 601
+
+Quickturn, “SpeedSim DocumentationiUser Guide”, Version 3 .5 .7,
+
+617.
+
+* cited by examiner
+
+2003, pp. 1-1-13-1.
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 1 0f 13
+
+US 8,156,457 B2
+
+100\‘
+Generate a data ?ow representation of
+
+$102
+
+hardware based on the HDL description
+
+1
+Generate code based on the data ?ow
+
+S104
+
+representation
+
+i
+Execute the code concurrently
+
+FIG. 1
+
+5406
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 2 0f 13
+
+US 8,156,457 B2
+
+m?usox 265:.
+
+2mm
+
+68 5a
+wrmw.
+
+3mm
+
+wuoENBQZ
+
+528m
+
+cormSaE
+
+momm
+
+658m
+a»
+
+.652:8
+No
+
+mam
+
+cozmEwah
+
+592m
+.QEN
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 4 0f 13
+
+US 8,156,457 B2
+
+assignType = BA
+
+p°sed9e
+
+/ sensitivityList = {t1}
+,
+
+,
+
+// '
+
+B ff
+
+u er
+
+352
+
+/
+
+\
+
+354
+
+\
+
+FIG. 4
+
+)-
+
+assignType = BA
+
+sensitivityList = {t1}
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 5 0f 13
+
+US 8,156,457 B2
+
+@
+/_agsignType = CNT
+402
+
+\ 404
+
+naTssignType = CNT
+MUXType = TRN
+
+\ 414
+
+FIG. 5A
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 7 0f 13
+
+5i3"2.523
+
+H>N@OP
+
+w
+ad
+.U
+
+cowl“
+
+62m
+‘
+AL
+
+No
+
+[S
+U
+
+N
+AK
+
+US 8,156,457 B2
+
+US. Patent
+
+WM
+
+Apr. 10, 2012
+
+Sheet 8 0f 13
+
+US 8,156,457 B2
+
+H5E5
+N6A2m
+
+N5
+
+.GEmo
+
+OGDC)
+5
+
+3
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 9 0f 13
+
+US 8,156,457 B2
+
+Delay
+
+%_ciaay
+=d
+—
+gsgignType = NBA
+sensitivityList = {0,
+X, y}
+MUXType = IF
+
+gsgignType = CNT
+equal Type = CASE
+
+FIG. 7
+
+US. Patent
+
+Apr. 10, 2012
+
+US 8,156,457 B2
+
+Sheet 10 0f 13
+
+posedge
+
+<1)
+
+ggsignType = BA
+sensitivityList = {e1}
+
+Buffer
+
+a_ssignType = BA
+sensitivityList = {t1}
+
+type = event
+
+ZEéignType = BA
+sensitivityList = {e1}
+
+@
+Buffer
+
+assignType = CNT
+‘
+
+I710
+
+assignType =
+
+sensitivityList
+gignType = BA
+
+Spike / sensitivityList = {t1, e1}
+702
+type = event
+
+FIG. 8
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 12 0113
+
+US 8,156,457 B2
+
+FIG. 10
+/ 1000
+TB 1
+
+TB 2
+
+4
+
+A
+
+DUT
+
+DUT
+
+TB N
+
+DUT
+
+1010
+
+TBl
+
+TB2
+
+TBN
+
+US. Patent
+
+Apr. 10, 2012
+
+Sheet 13 0113
+
+US 8,156,457 B2
+
+FIG. 1 1
+
+/ 1100
+TB
+
+M1
+
+M1
+
+M1
+
+M1
+
+M2
+
+M2
+
+M2
+
+M2
+
+DUT
+
+1110
+TB
+
+DUT
+
+US 8,156,457 B2
+1
+
+2
+
+CONCURRENT SIMULATION OF
+HARDWARE DESIGNS WITH BEHAVIORAL
+CHARACTERISTICS
+
+FIG. 1 is a ?owchart illustrating an embodiment of a pro
+
+cess for simulating hardWare concurrently.
+FIG. 2 is a block diagram illustrating an example imple
+mentation of a concurrent simulation system.
+
+FIG. 3 is a computation graph illustrating a 2-bit counter
+
+BACKGROUND OF THE INVENTION
+
+module example.
+FIG. 4 is a computation graph illustrating an example mod
+ule that requires precedence arcs.
+
+Logic simulation is an essential step in the design How of
+
+electronic circuits. Logic simulation is usually performed
+With Electronic Design Automation (EDA) software tools
+
+FIG. 5A and FIG. 5B are tWo parts of a computation graph
+illustrating an example module With tWo concurrent HDL
+
+referred to as logic simulators, Which process hardWare
+
+statements.
+
+designs typically provided in the form of HardWare Descrip
+tion Language (HDL) code. HardWare designers perform
+
+FIGS. 6A and 6B are tWo parts of a computation graph
+illustrating an example module that includes a case statement,
+
+extensive logic simulations to verify that a hardWare design
+
+a default sensitivity list, and delay operators.
+
+complies With its speci?cations, before committing the hard
+Ware design to the physical implementation phase that pro
+
+FIG. 7 is a computation graph illustrating the use of a delay
+operator With a different conditional HDL statement.
+
+duces the actual electronic circuit. In a typical hardWare
+FIG. 8 is a computation graph illustrating an example mod
+design How, a functional veri?cation process is carried out
+ule that includes a While loop With unbounded exit condition.
+along With the design process in order to minimiZe the risk of
+FIG. 9 is a diagram illustrating the operations of an
+producing a circuit that is not compliant With its speci?ca 20 embodiment of a code generator for the example of a Verilog
+tions. A logic simulation typically generates as its results the
+expression “o:a && b”.
+Waveforms of a set of circuit signals the user is interested in
+FIG. 10 is a diagram illustrating example scenarios Where
+observing. The user can analyZe and visualiZe the generated
+N different tests are provided for a hardWare design.
+FIG. 11 is a block diagram illustrating an example scenario
+Waveforms to verify that the hardWare design operates cor
+rectly. Logic simulators also support simulating hardWare 25 in Which a single test is applied to a hardWare design With
+duplicated modules.
+designs With embedded assertions, Which use the values of
+
+the circuit signals to detect conditions resulting in circuit
+malfunctioning. A logic simulator evaluates such assertions
+While simulating the circuit, and reports their violations to the
+
+DETAILED DESCRIPTION
+
+user. Based on these violation reports, the user can uncover 30
+
+and ?x design errors in the hardWare design.
+The result of insuf?cient or inaccurate veri?cation of an
+electronic circuit can be an implemented circuit not compli
+ant With its speci?cations, Which can lead to customer dissat
+
+The invention can be implemented in numerous Ways,
+including as a process; an apparatus; a system; a composition
+of matter; a computer program product embodied on a com
+puter readable storage medium; and/ or a processor, such as a
+processor con?gured to execute instructions stored on and/or
+
+isfaction, revenue loss, increased time-to-market, and addi 35 provided by a memory coupled to the processor. In this speci
+?cation, these implementations, or any other form that the
+tional design and manufacturing effort. In a modern
+invention may take, may be referred to as techniques. In
+veri?cation process a hardWare description is typically veri
+general, the order of the steps of disclosed processes may be
+?ed against its speci?cations by testing its behavior With a
+altered Within the scope of the invention. Unless stated oth
+large set of tests. Each test generates a set of circuit stimuli,
+Which are used as inputs to the circuit design. A veri?cation 40 erWise, a component such as a processor or a memory
+
+described as being con?gured to perform a task may be imple
+mented as a general component that is temporarily con?gured
+
+process can include as many as several hundred thousands of
+tests. NeW tests are added as neW features are introduced in
+
+to perform the task at a given time or a speci?c component
+the circuit design While existing tests may be randomiZed to
+that is manufactured to perform the task. As used herein, the
+provide variation in the generated stimuli each time they are
+executed. A veri?cation process is typically executed both 45 term “processor” refers to one or more devices, circuits, and/
+
+periodically (e.g., nightly) and before ?naliZing recent
+
+or processing cores con?gured to process data, such as com
+
+changes made to the circuit design.
+
+puter program instructions.
+
+Functional veri?cation is a major contributor to a circuit
+
+A detailed description of one or more embodiments of the
+
+design’s time to market. The amount of time required for
+
+invention is provided beloW along With accompanying ?gures
+
+functional veri?cation may account for up to 70% of the 50 that illustrate the principles of the invention. The invention is
+
+described in connection With such embodiments, but the
+
+design time. Most functional veri?cation is performed using
+logic simulation. The exponential increase in complexity of
+
+invention is not limited to any embodiment. The scope of the
+
+invention is limited only by the claims and the invention
+electronic circuit designs exposes the limitations of state-of
+encompasses numerous alternatives, modi?cations and
+the-art logic simulators. The common practice of increasing
+the computing poWer of simulation Workstations is inad 55 equivalents. Numerous speci?c details are set forth in the
+folloWing description in order to provide a thorough under
+equate to keep up With the exponentially increased gate count
+standing of the invention. These details are provided for the
+of modern circuit designs. Shorter design tum-around and
+purpose of example and the invention may be practiced
+increased circuit complexity require great acceleration in the
+
+operations of logic simulators. Existing solutions, hoWever,
+are usually very inef?cient in situations Where multiple simu
+lations are required for a circuit.
+
+60
+
+according to the claims Without some or all of these speci?c
+details. For the purpose of clarity, technical material that is
+knoWn in the technical ?elds related to the invention has not
+been described in detail so that the invention is not unneces
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+sarily obscured.
+A softWare-based technique to e?iciently perform concur
+
+Various embodiments of the invention are disclosed in the 65 rent simulations of a hardWare design is described. In some
+
+folloWing detailed description and the accompanying draW
+
+embodiments, the simulation softWare processes a descrip
+
+ings.
+
+tion of the hardWare encoded as a HardWare Description
+
+US 8,156,457 B2
+3
+
+4
+
+Language (HDL) program, and generates a data ?ow repre
+sentation that preserves behavioral characteristics of the hard
+ware design. The data ?ow representation is transformed into
+
+includes x86 instructions and is executed on a processor such
+as the Intel PentiumTM processor. In some embodiments, the
+
+generated code includes instructions that allow parallel
+execution, and the code is concurrently executed. For
+example, in some embodiments, Single Instruction Multiple
+
+code such as instructions that can be executed on a processor.
+
+In some embodiments, the instructions are bitwise instruc
+
+tions that perform a given operation on the individual bits of
+the operand words. In some embodiments, the instructions
+are parallel instructions that perform a given operation on
+multiple operand words and can be executed on a parallel
+
+Data (SIMD) instructions are generated and executed on a
+
+parallel processor that supports SIMD instruction set, such as
+
+various general processors by Intel, AMD and IBM that
+include Streaming SIMD Extensions (SSE), certain Very
+Long Instruction Word (VLIW) processors such as the Intel
+
+processor such as a processor that supports Single Instruction
+
+Multiple Data (SIMD) instructions.
+
+ItaniumTM, certain Digital Signal Processors (DSPs) and
+Graphical Processing Units (GPUs). Since SIMD allows mul
+tiple sets of data to be processed using a single instruction (for
+
+FIG. 1 is a ?owchart illustrating an embodiment of a pro
+
+cess for simulating hardware concurrently. Process 100 may
+be performed on a system such as system 200 described
+below. It is assumed that a HDL description of hardware such
+
+example, 128 sets of values can be processed in a single
+
+operation), multiple simulations can be executed in parallel,
+and ef?ciency is greatly increased.
+FIG. 2 is a block diagram illustrating an example imple
+
+as a logic circuitry is already available at the time the process
+
+initiates. In some embodiments, the logic circuitry is
+described using an HDL such as Verilog, System Verilog,
+mentation of a concurrent simulation system. System 200
+VHDL, or any other appropriate programming language. The
+implements process 100. The system includes a HDL parser
+hardware description includes both behavioral and synthesiZ 20 204, an elaborator 208, an algebraiZer 212, and a code gen
+able characteristics of the hardware. As used herein, synthe
+erator 216. A circuit designer or an automated process creates
+siZable characteristics of the hardware refer to constructs in
+the hardware description that can be translated into a physical
+hardware, such as gate and wire placement. Behavioral char
+acteristics of the hardware refer to constructs in the hardware 25
+
+description that are not directly translated into physical hard
+ware, e.g., multi-level signal values (such as ‘X’ or ‘Z’ logic
+
+behavioral and synthesiZable characteristics of the hardware.
+The HDL ?le is parsed by parser 204, which generates an
+
+HDL Abstract Syntax Tree (AST) representation 206. The
+AST is sent to elaborator 208, which generates a data ?ow
+representation of the hardware based on the AST representa
+
+values, logic values with strength, etc.), loops with terminat
+ing conditions not determinable at compile time, console or
+
+?le I/O operations (e.g., $display statements), Program Lan
+
+an HDL description of certain hardware and its associated
+signals as an HDL design ?le 202. The HDL ?le includes
+
+30
+
+tion. In this example, the data ?ow representation includes a
+computation graph. Unlike a traditional netlist that includes
+gate level components and their interconnections but does not
+
+guage Interface (PLI) calls to communicate with third-party
+software components external to the simulator software, etc.
+include behavioral information, the computation graph
+At 102, a data ?ow representation of the hardware is gen
+shown is a high level representation that employs special
+erated based on the HDL description. As used herein, the data
+compatibility operators to preserve behavioral characteristics
+?ow representation refers to a representation of the hardware 35 of the HDL code. The operation of the elaborator will be
+that describes the ?ow of the data through various compo
+shown in various examples below. In some embodiments, the
+nents of the hardware. In this example, the data-?ow repre
+elaborator works on the basis of modules. The following
+sentation resembles a netlist representation of the hardware.
+As will be described in greater detail below, the data ?ow
+
+pseudocode illustrates an embodiment of an elaborator pro
+cess:
+
+representation includes compatibility information (for 40
+example special compatibility operators) that preserve
+behavioral characteristics of the HDL description typically
+lost in other existing techniques for modeling a hardware
+design with a netlist representation during the process of
+synthesiZing the hardware design onto physical hardware. 45
+One type of behavioral characteristic preserved in the data
+?ow representation is the type of the HDL variables in the
+hardware description, which in general are multi-valued, i.e.,
+they can take one of a variety of possible values (e.g., 0, l, X,
+
+Z).
+
+50
+
+Elaborate(HdlModule m) {
+create a new computation graph G
+
+foreach port p in m {
+create port variable p in G
+foreach internal variable v in m {
+create internal variable v in G
+
+foreach concurrent statement s in m {
+
+elaborate s by creating appropriate operators and variables in G
+
+At 104, code is generated from the data ?ow representa
+tion. The generated code includes processor instructions that
+can be executed on a processor. The code generation is
+
+As will be discussed in greater detail below, variables in the
+described in greater detail below. In some embodiments, the
+data ?ow representation is converted into a Boolean repre 55 hardware description and in the computation graph may be
+multi-valued. In other words, each variable can be one of a
+sentation that uses Boolean (binary) variables, i.e., variables
+with values of 0 or 1, and the Boolean representation is further
+number of possible logic values (e.g., 0, l, X, Z). AlgebraiZer
+processed to generate the desired code.
+212 processes the computation graph and encodes it into a
+Boolean representation 214. The Boolean representation is
+At 106, the code is executed concurrently on a processor. In
+other words, a single instance of the code is executed on the 60 further processed by code generator 216 to generate execut
+able simulation instructions 220.
+processor to simultaneously perform multiple simulations. In
+
+various embodiments, hardware simulations under multiple
+operating scenarios, hardware simulations under multiple test
+
+The modules described above can be implemented as soft
+ware components executing on one or more processors. In
+
+some embodiments, the modules can be embodied by a form
+conditions, hardware simulations on duplicated modules, or a
+combination thereof can be simultaneously performed on a 65 of software products which can be stored in a nonvolatile
+
+processor. Many types of generated code are possible in vari
+
+storage medium (such as optical disk, ?ash storage device,
+
+ous embodiments. In some embodiments, the generated code
+
+mobile hard disk, etc.), including a number of instructions for
+
+US 8,156,457 B2
+5
+
+6
+
+making a computer device (such as personal computers, serv
+
+Once operators are scheduled for evaluation, their evalua
+
+ers, handheld devices, etc.) implement the methods described
+
+tion order folloWs the data dependencies shoWn in the graph
+(shoWn as solid arroWs in the diagrams). In other Words, the
+operators are evaluated after their inputs have been evaluated.
+
+in the embodiments of the present invention. The modules
+may be implemented on a single device or distributed across
+
+multiple devices. The functions of the modules may be
+merged into one another or further split into multiple sub
+modules.
+
+Precedence arcs (shoWn as a dashed arroW in the diagrams
+beloW) are sometimes introduced to establish an evaluation
+
+order that takes precedence over the data-dependence order.
+When operators are evaluated, the result of their computation
+is assigned to the variables connected to their outputs.
+FIG. 3 is a computation graph illustrating a 2-bit counter
+module example. The module is described in Verilog as fol
+loWs:
+
+In various embodiments, the computation graph (and in
+some cases also the Boolean representation) includes com
+
+patibility operators and variables, and their associated
+attributes to properly preserve behavioral characteristics in
+
+the HDL description. For example, certain operators and vari
+ables are used to preserve control How information (i.e., While
+
+loops), examples include spike operators and associated
+event variables for the sensitivity list of loop body operators;
+
+5
+
+certain operators are used to preserve timing and hardWare
+
+module exl (value, clk, tc);
+input Wire clk;
+
+description of scheduling semantic information, examples
+include #delay, posedge, negedge, precedence operators; cer
+
+output reg [1:0] value = 0;
+
+tain operators are used to model hardWare description of
+
+output reg
+
+to = 0;
+
+always @(posedge clk)
+begin
+
+system calls, examples include $display for I/O operations, 20
+$time for returning the current simulation time, and many
+other types of hardWare description of system calls; certain
+
+value = value + 1;
+if (value = = 3)
+
+to <= 1;
+
+operators are used to model interactions With external soft
+
+else
+
+Ware modules, examples include Program Language Inter
+
+to <= 0;
+
+face (PLI) calls. Attributes of variables or operators are also 25
+used to preserve behavioral information. For example, infor
+
+end
+endmodule
+
+mation pertaining to HDL variable type is preserved using
+variable attributes indicating the multi-level logic values and
+The computation graph of FIG. 3 illustrates several behav
+
+strength levels that a variable can take; information pertaining
+
+to HDL assignment type is preserved using assignment 30 ioral attributes for variables and operators. Attributes are
+shoWn next to their respective operators or variables.
+
+attributes such as blocking, non-blocking, and continuous.
+
+These compatibility operators, variables, attributes, and the
+
+The “if” statement in Verilog example module exl is rep
+
+behaviors modeled by the operators, variables, and attributes
+
+resented as a multiplexer (MUX) 302 that has a “MUX type”
+
+are discussed in detail beloW.
+
+FIGS. 3-8 are computation graphs illustrating these opera
+tors, variables, and their associated attributes. In the folloW
+
+35
+
+ing examples, the computation graphs include variables (rep
+resented
+
+as
+
+circles)
+
+and
+
+operators
+
+(represented
+
+as
+
+attribute of “IF” to distinguish it from multiplexer operators
+generated from Verilog temary operators, Which have the
+form of “oIc?a:b” and Would result in a “MUX type” attribute
+With the value of “TRN”.
+
+The “posedge” Verilog statement, although does not have a
+parallelograms). Both variables and operators have attributes.
+Variable attributes convey information affecting hoW vari 40 corresponding physical device, is represented using a positive
+ables are allocated at the beginning of the simulation and hoW
+
+edge (posedge) operator 306, Which captures the folloWing
+
+they are updated during the simulation. Variable attributes
+include: name, type, siZe (e.g., number of bits), value at
+simulation startup time, etc. Operator attributes convey infor
+
+transitions of signal clk as required by the Verilog standard:
+
+mation affecting hoW the operators are expected to execute 45
+
+during the simulation. Operator attributes include: type,
+
+assignment type (e.g., continuous, blocking, nonblocking),
+sensitivity list, optional precedence arcs, optional special
+
+‘0’ to ‘l’, ‘0’ to ‘X’, ‘0’ to ‘Z’, ‘X’ to ‘l’, and ‘Z’ to ‘1’.
+
+Most operators in the computation graph represent typed
+assignments. In some embodiments, operators that generate
+intermediate values are modeled as continuous assignments
+
+(assign typeICNT) While operators assigning user-declared
+variables get their assignment type from the corresponding
+
+attributes, etc.
+In the folloWing examples that are based on the Verilog 50 HDL statement. For instance, posedge operator 306 and
+equality operator 308 both produce intermediate values, and
+hardWare description language, operators are scheduled for
+they are annotated With continuous assignments (assign
+evaluation under the folloWing conditions: a) operators mod
+typeICNT). In contrast, operators such as adder 304 and
+eling Verilog continuous assignments (denoted as type CNT
+MUX 302 generate ?nal (non-intermediate) values are
+in the diagrams beloW) do not have a sensitivity list and are
+scheduled for evaluation When any of their inputs change; b) 55 respectively modeled as a blocking assignment (assign
+
+operators modeling Verilog blocking assignments (denoted
+
+typeIBA)
+
+as type BA in the diagrams) or Verilog nonblocking assign
+ments (denoted as type NBA in the diagrams) alWays have a
+
+typeINBA).
+
+and
+
+a
+
+nonblocking
+
+assignment
+
+(assign
+
+The Verilog logic equality operator “II” is represented in
+the computation graph by using an equality operator “I” that
+the variables in their sensitivity list change. As used herein, a 60 is annotated as “logic equality” (equalTypeILOGIC), to dis
+sensitivity list and are scheduled for evaluation When any of
+
+sensitivity list refers to a list of variables and is used to capture
+transitions in the values of the variables in the sensitivity list.
+Event variables are exceptions since When they are used in a
+
+tinguish it from equality operators (annotated With
+equalTypeICASE) that originate from Verilog case equality
+operators “III .
+
+sensitivity list only O-to-l transitions are considered for them
+FIG. 4 is a computation graph illustrating an example mod
+(i.e., their l-to-O transitions are ignored). The evaluation 65
+semantics are similar for other hardWare description lan
+ule that requires precedence arcs. The module is described in
+Verilog as folloWs:
+guages such as SystemVerilog and VHDL.
+
+US 8,156,457 B2
+8
+Evaluation order must adhere to the ordering imposed by the
+original HDL code. Hence, precedence arcs such as 420 and
+422 in FIG. 5B are included in the computation graph to
+model the evaluation order in the original HDL code. The
+precedence arcs guarantee that the attached operators are
+
+module ex2 (clk, i, 01, 02);
+input wire clk, i;
+output reg 01, 02;
+
+always @(posedge clk)
+begin
+
+evaluated in the expected order and not just as soon as their
+
+01 = ~o2;
+02 = i;
+
+operands have been evaluated. In the example shown, the
+precedence arcs guarantee that 02 is displayed prior to 03,
+which is displayed prior to 04. More generally, hardware
+
+end
+endmodule
+
+description system calls and Program Language Interface
+In the description above, a buffer operator 352 is added to
+model a variable-to-variable assignment. Because the assign
+ment to 01 must be performed before the assignment to 02, in
+the computation graph this order is enforced with a prece
+dence arc 350 between the NOT operator 354 and the buffer
+
+(PLI) calls are handled in a similar way and HDL-precise
+execution order is enforced.
+
+operator 352. Without the precedence arc, the data depen
+dency from buffer 352 to NOT operator 354 would indicate
+opposite evaluation order (i.e., 02 is assigned ?rst, then of is
+
+a default sensitivity list, and delay operators. The module
+
+FIGS. 6A and 6B are two parts of a computation graph
+illustrating an example module that includes a case statement,
+
+description is as follows:
+
+assigned) of what is expected.
+FIG. 5A and FIG. 5B are two parts of a computation graph 20
+illustrating an example module with two concurrent HDL
+statements. The module description is as follows
+
+module ex4 (s, a, b, c, d, 01, 02, 03);
+input wire a, b, c, d;
+output reg 01, 02, 03;
+
+always @(*)
+begin
+module ex3 (a, b, 01, c2, 01, 02, 03, 04);
+input wire a, b, 01, 02;
+
+case (s)
+
+25
+
+2'b00: begin
+o1 <= a;
+02 <= 0;
+
+output wire 01;
+output reg 02, 03, 04;
+assign o1= c1?(a+ b) : (a- b);
+
+always @(c1, c2)
+begin
+
+end
+
+2'b11: begin
+o1 <= b;
+02 <= d;
+end
+
+30
+
+if (01)
+if (c2)
+
+default:
+01 <= #10 d;
+endcase
+
+02 = a & b;
+
+else
+
+03 = #5 02;
+
+03 = a l b;
+
+else
+
+end
+endmodule
+
+35
+
+04 = a A b;
+
+In the computation graph shown, equality operators such as
+502 and 504 have equality type of “case equality”.
+40
+Default sensitivity list (*) is resolved and operators are
+annotated accordingly. According to the Verilog standard, a
+In this example, the two concurrent Verilog statements
+default sensitivity list is resolved as the set of right hand side
+(assign and always) are elaborated separately. FIG. 5A is the
+(RHS) variables in the considered statement: a, b, c, d, s.
+part of the computational graph resulting from the elaboration
+Selector operators 506 of FIGS. 6A and 508 of FIG. 6B
+of the assign statement. FIG. 5B is the part of the computa 45
+tional graph resulting from the elaboration of the always
+have N conditions and N inputs. The output is assigned to the
+statement, which includes nested statements that are, there
+
+?rst input for which the associated condition is true. In the
+
+fore, elaborated sequentially according to their sequential
+
+example shown N:3.
+Delay operators are directly connected to the inputs of
+
+execution semantic. The sensitivity list of the always state
+ment includes more than one variable.
+
+50
+
+other operators, without intermediate variables. When a delay
+operator is connected to the input of a conditional operator
+such as a selector operator, together they indicate that the
+assignment corresponding to that input should use the current
+410 of FIG. 5B are modeled as continuous assignments.
+value fed to the delay operator but should be performed at
+Operators that output user-de?ned variables take the assign 55 some speci?ed future time. For instance, referring to FIG. 6A,
+ment type and the sensitivity list from the corresponding HDL
+if t5 is true, then variable d is sampled and the sampled value
+code. For example, MUX 416 of FIG. 5B has the assignment
+is assigned to variable 01 at 10 simulation time units in the
+type of BA.
+future.
+Further, different types of MUXes are used to represent
+In some embodiments the delay time units are speci?ed as
+different HDL expressions. For example, MUX 414 of FIG. 60
+an attribute of the delay operator. In some embodiments the
+5A based on the assign statement is annotated as a ternary
+delay time units are speci?ed as another input to the delay
+operator (MUXTypeITRN) to distinguish from an if state
+
+Again, operators that output temporary variables, for
+
+example, add operator 402 and subtract operator 404 of FIG.
+5A, AND operator 406, OR operator 408, and XOR operator
+
+ment based MUX such as MUX 416 of FIG. 5B.
+
+operator.
+
+An unconditional HDL assignment with a delay operator is
+FIG. 5B uses the $display operator, which is an example of
+a behavioral operator that is not synthesiZable. For certain 65 elaborated with a buffer. For example, in FIG. 6B, a delay
+operator 510 and a buffer 512 are used for the assignment of
+Verilog constructs such as $display statements, a data-depen
+03.
+dencies-driven evaluation order is not suf?cient or adequate.
+
+US 8,156,457 B2
+10
+FIG. 7 is a computation graph illustrating the use of a delay
+
+Another behavioral characteristic encoded in the compu
+
+operator With a different conditional HDL statement. The
+module description is as folloWs:
+
+input Wire 0, X, y;
+
+tation graph is the N-valued logic behavior of the modeled
+HDL variables. For example, Verilog variables typically can
+take one of 4 possible logic values (0, l, X, Z), Where X
+represents unknoWn, and Z represents high impedance or
+open circuit. Sometimes, Verilog logic variables also have an
+associated strength information that indicates the intensity of
+
+input integer d;
+
+the taken logic value (e.g., supply drive, strong drive, Weak
+
+module eX5 (c, X, y, d, 0);
+output reg
+
+0;
+
+drive). Other logic value representation schemes can be used
+
+always @(c, X, y) b?gin
+
+as Well, for example VHDL de?nes a 9-valued logic that
+
+if (c)
+
+represent different signal values. These types of logic value
+
+0 <= X;
+
+else
+
+schemes are collectively referred to as N-valued logic (Where
+
+0 <= #d y;
+
+N>2). For purposes of illustration, the folloWing discussion
+
+end
+endmodule
+
+uses Verilog’s 4-valued logic as an example although other
+
+N-valued logic may be similarly handled.
+In the computation graph, if c is equal to ‘ l ’, then X is
+
+To run simulation code on a processor that executes binary
+
+immediately assigned to 0; otherwise, the current value of y is
+instructions and data requires the simulation code to be
+assigned to 0 but the assignment is performed in the future, as
+binary. Thus, in some embodiments, generating code from the
+determined by the current value of variable d.
+20 data How representation includes encoding the data How rep
+FIG. 8 is a computation graph illustrating an example mod
+resentation to generate a Boolean representation that uses
+ule that includes a While loop With unbounded exit condition.
+logic values of 0 and 1 only. In example system 200, alge
+In other Words, the exit condition of the While loop is not
+braiZer
+212 encodes the computation graph representation,
+determined at compile time; instead, it is dependent on runt
+Which
+is
+expressed in terms of N-valued HDL variables, into
+ime conditions. The module description is as folloWs:
+25
+a Boolean representation. Referring to the 2-bit counter
+
+example discussed above, suppose that 4-valued logic is used
+in the HDL description, then a 4-valued scalar variable such
+as the clock clk can be expressed using three Boolean vari
+
+module eX6 (clk, n, 0);
+
+input Wire clk;
+input integer 11;
+output integer 0;
+
+30
+
+ables clk, clk', clk" according to the folloWing truth table:
+
+always @(posedge(clk))
+begin
+
+TABLE 1
+
+0 = l;
+
+i = 0;
+
+While (i < n)
+
+begin
+0 = o * i;
+
+i = i + 1;
+
+end
+end
+endmodule
+
+clk
+
+clk
+
+clk’
+
+clk"
+
+0
+
+0
+
+0
+
+0
+
+l
+
+l
+
+0
+
+0
+
+X
+
+don’t care
+
+1
+
+0
+
+Z
+
+don’t care
+
+0
+
+1
+
+35
+
+40
+
+Other HDL variables can be similarly encoded. Scalar
+signal tc can be encoded using Boolean variables tc, tc', and
+tc". Vector signal value can be encoded using Boolean vari
+
+In this example an event variable e1 is introduced. Event
+variables can be 0 or 1 and are handled in a special Way When
+
+they appear in a sensitivity list. Speci?cally, an operator sen
+sitive to an event variable Will only be sensitive to the O-to-l 45 ables value[0], value[0]', value[0]", value[l], value[l]', and
+transitions of the event variable. This is in contrast With the
+value[l]".
+more common case Where an operator is sensitive to any
+
+In some embodiments, a scalar variable such as the clock
+
+change of the variables in its sensitivity list. In this example,
+
+clk is expressed using only tWo Boolean variables clk, and clk'
+according to the folloWing truth table:
+
+e1 is used to indicate the event of detecting that i is less than
+50
+
+n.
+
+A “spike” operator 702 that is sensitive to both t1 and e1 is
+
+also introduced. In other Words, “spike” responds to both the
+positive edge of signal t1 and positive transition in event e1.
+The operator has an input t2, Which corresponds to the result
+of the comparison i<n. The spike operator performs the fol 55
+
+TABLE 2
+clk
+
+clk
+
+clk’
+
+0
+l
+X
+Z
+
+0
+0
+l
+l
+
+0
+l
+0
+l
+
+loWing operations: e1:0 and e1?2 in such a Way that a
+
+positive spike appears on the output e1 When the input t2 is
+true. Operators generated from the elaboration of the loop
+body (e.g., adder 704 and multiplier 706) are sensitive to el
+and not t1. The spike operator is sensitive to both t1 and el and
+initiates the loop on t1’s positive transition. The loop contin
+
+The N-valued operations modeled in the computation
+graph are converted in the Boolean representation as opera
+tions for the encoded Boolean variables. The conversion is
+derived based on the truth tables of the operations and of the
+
+ues to operate as long as e1 continues to have a spike (thus
+
+indicating that i<n is true). The loop exits When e1 no longer
+has a spike (thus indicating that i<n is no longer true).
+Precedence arcs such as 708 and 710 are included to guar
+
+antee that in the iterations folloWing the ?rst one, the spike
+operator is evaluated after the multiplier and the adder.
+
+65
+
+used variable encoding. For example, a Verilog AND opera
+tion (&&) performed on tWo 4-valued Verilog variables a and
+
+b results in the folloWing truth table for the Verilog expression
+“o:a && b”:
+
+

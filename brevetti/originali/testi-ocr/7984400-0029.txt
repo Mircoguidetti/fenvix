@@ -1,0 +1,156 @@
+US 7,984,400 B2
+
+9
+
+104 includes design logic under test 110 and additional logic
+112. Design logic under test 110 could be referred to as a
+design module. Design logic under test 110 and additional
+logic 112 are circuitry intended to be used in a production
+version of the chip of interest. Of course, the design circuitry
+may be changed before a production version of the design is
+completed. In the example, design logic under test 110
+includes registers 116 and 118 and could include a variety of
+other components such as additional registers, memory, vari-
+ous circuitry, and in some embodiments, firmware. Replica-
+tion module 106 includes replicated logic under test 130
+which includes circuitry like that in design logic under test
+110 including registers 138 and 140 which are like registers
+116 and 118.
+
+In operation, design logic 110 and replicated logic 130
+each receive the same inputs, but replicated logic 130 receives
+a delayed version of the inputs. For example, design logic 110
+receives input signals (including data in) from conductors 114
+and additional input signals (including additional data in sig-
+nals) from additional logic 112. Replicated logic 130 also
+receives the input signals from conductors 114 through delay
+circuits 134, and the additional input signals from additional
+logic 112 through delay circuits 136. In the example of FIG.
+6, delay circuits 134 and 136 are FIFOs that have a width
+equal to the width of the input signals and a depth equal to a
+desired delay for a given type of situation and/or signaling.
+Design logic 110, design logic 130, FIFO 134, and FIFO 136
+are clocked by one or more clock signals from conductor(s)
+126. Logic 110 and 130 may be clocked by more than one
+clock signal even though FIFOs 134 and 136 are only clocked
+by one clock signal. There may be additional FIFOs that are
+not shown in FIG. 6 that are clocked by one or more other
+clock signals.
+
+The input signals may include different types of signals
+including data, address, control, and other signals. Some-
+times, these input signals are merely referred to as data sig-
+nals although they may include more than merely traditional
+data. The design and replication modules can include
+memory and registers.
+
+The program(s) of FIG. 3 (block 52) is used, for example,
+to design replication module 106. Different implementations
+of the program have different levels of designer participation.
+For example, in some implementations, the designer gives a
+command and the program generates the replication module.
+In other implementations, the designer gives more details
+about the replication module and in some implementation
+may interactively participate in the design of the replication
+module.
+
+In operation, trigger logic 122 monitors design logic 110.
+When a particular event of interest called a trigger condition
+occurs, trigger logic 122 provides a trigger signal to FIFOs
+134 and 136 which stops the FIFOs from responding to the
+clock signal. The trigger signal also goes to the replicated
+logic 130 to freeze the register values in registers 138 and 140.
+Trigger logic 122 also provides a signal to control circuitry
+124 which causes control circuitry 124 to go into a control
+mode in which the contents of FIFOs 134 and 136 are made
+available as input signals for a simulator and certain contents
+of replicated logic 130 are made available as initial conditions
+for the simulator. Registers 138 and 140 may be chained to
+provide initial conditions. FIG. 6 shows an example in which
+registers 138 and 140, which are also affected by the trigger
+logic, provides initial condition signals through a multiplexer
+144, registers 146, multiplexer 148, and registers 150 under
+the control of control logic 124. Multiplexer 144 may also
+receive an input of a JIAG chain. Control circuitry 124 may
+be JTAG control circuitry. Control circuitry 124 or other
+
+BR
+on
+
+10
+
+circuitry may take into account any time delay between the
+output of FIFOs 134 and 136 and the contents of registers 146
+and 150. The circuit combination of multiplexers 144, 148,
+and registers 146, 150 only represent a specific way to get the
+initial conditions off the chip. Other circuitry could be used,
+such as serially scanning circuit for scanning and retrieving
+the register values in replicated logic 130.
+
+In an embodiment, the replicated module can be located in
+the same or different chip. FIG. 7 illustrates that design cir-
+cuitry 104, trigger logic 122, and control circuitry 124 may be
+in a chip 160, while the replication module 106 may be ina
+chip 162. A reason to put the replication module in a different
+chip is there may not be enough room in chip 160 for it.
+
+III. Additional Features for Some Embodiments
+
+The following are some additional features that may be
+used in connection with some embodiments of each of the
+three main solutions (in sections II, IV, and V) unless indi-
+cated otherwise. However, other embodiments in each main
+solution do not include one, some, or all of these features.
+Further, some of these additional features also may be used
+apart from the main solutions.
+
+A. Functional Equivalent but Different Replicated Circuit
+than Design Circuit
+
+In a preferred embodiment, the replicated module pre-
+serves the functionality of the design module but having
+different circuit than the design module for facilitating debug-
+ging or for simplifying the replicated circuit. The replicated
+circuit can be different from the design circuit with a focus of
+gathering the conditions or inputs to help in analyzing the
+potential failure.
+
+The replicated module can have freedom in circuit modi-
+fications to facilitate debugging. For example, circuit optimi-
+zation can be suppressed in the replicated module. An objec-
+tive of the replicated module is to provide initial conditions
+and inputs for debug simulations, thus seemingly extraneous
+circuit in term of efficiency can be actually needed for debug-
+ging purpose. In an aspect, hardware substitution is per-
+formed in replicated module. For example, proprietary circuit
+in the design module can be substituted with generic circuit in
+the replicated module for ease of debugging. Hardware sub-
+stitution can be particularly useful in providing access to
+unexposed states, which can be a difficult task for example, to
+get internal states ofa black box in the design module. Access
+to unexposed states, such as internal states, can include pro-
+viding control circuitry to retrieve the internal states of a
+module, such as the stored data in a memory. In another
+aspect, the design module can be partitioned so that the rep-
+licated module only contains a portion of the design module,
+or omits certain portions of the design module. The partition-
+ing can further include a plurality of delay circuits provided to
+the replicated module from within the design module, for
+example, to address the various timing issues.
+
+B. Correlating Initial Conditions to HDL Code in Simulator
+
+Some embodiments involve correlating (that is, mapping
+or associating) values of at least some initial conditions from
+the chips with specific locations within the HDL code in the
+simulator. The specific locations may be objects in the HDL
+such as signals, registers, conductors, memories, etc. In some
+embodiments, this involves prohibiting sequential optimiza-
+tion within the compiler software used to correlate the HDL
+design into netlists. Examples of sequential optimizations
+that should be avoided include, but not limited to, retiming,
+pipelining, placement replication and state assignment. The
+compiler software used in correlating may generate a list of
+all memory and storage elements in the module in an order
+which can be correlated (mapped or associated) with a
+sequence in which the values for initial conditions are

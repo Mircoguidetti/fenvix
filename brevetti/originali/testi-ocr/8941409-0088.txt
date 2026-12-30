@@ -1,0 +1,155 @@
+US 8,941,409 B2
+
+29
+
+lable storage element 2305 is controlled by a set of configu-
+ration data 2330. The second path 2325 of the PDP passes the
+output of the routing circuit 2310 through a second control-
+lable storage element 2306, where the output may be option-
+ally stored (e.g., when the storage element 2306 is enabled)
+before reaching a second input of the destination 2340. The
+storage operation of the controllable storage element 2306 is
+controlled by a set of configuration data 2331. In some
+embodiments, the connection between the circuit 2310 and
+storage elements 2305 and the connection between the stor-
+age elements 2305 and the circuit 2340 are direct connec-
+tions.
+
+Unlike the routing fabric section 2100 of FIG. 21 in which
+the same configuration bit 2145 controls both storage ele-
+ments 2135 and 2140 in the two parallel paths, the two storage
+elements 2305 and 2306 in the routing fabric section 2360 are
+independently controlled by different sets of configuration
+data 2330 and 2331. The two sets of configuration data 2330
+and 2331 can be inverted version of each other such that the
+routing fabric section would behave like the fabric section
+2100. The two sets of configuration data 2330 and 2331 can
+also be independent of each other such that the storage opera-
+tions of the storage element 2305 are independent of the
+storage element 2306. For example the storage elements 2305
+can store a first output signal from the routing circuit 2310
+while the storage element 2306 can simultaneously store a
+second output signal from the routing circuit 2310.
+
+Some embodiments include a bypass path such the routing
+fabric section can pass a signal without having to go through
+a transparent storage element. For some of these embodi-
+ments, FIG. 24 illustrates an example routing fabric section
+2400 that performs routing and storage operations by distrib-
+uting an output signal of an RMUX 2410 through three par-
+allel paths to inputs of a sub-cycle reconfigurable output
+multiplexer 2420. The routing fabric section 2400 is called an
+MMUX in some embodiments.
+
+The first path 2435 passes the output of the routing circuit
+2410 directly to a first input of the output multiplexer 2420. In
+some embodiments, the connection between the circuit 2410
+and the circuit 2420 is a direct connection.
+
+The second path 2440 runs in parallel with the first path
+2435 and passes the output of the routing circuit 2410 through
+aconfigurable storage element 2425, where the output may be
+optionally stored (e.g., when the storage element 2425 is
+enabled) before reaching a second input of the output multi-
+plexer 2420. In some embodiments, the connection between
+the circuit 2410 and the storage element 2425 and the con-
+nection between the storage element 2425 and the circuit
+2420 are direct connections.
+
+The third path 2445 runs in parallel with the first and
+second paths 2435 and 2440, and passes the output of the
+routing circuit 2410 through a configurable storage element
+2430, where the output may be optionally stored (e.g., when
+the storage element 2430 is enabled) before reaching a third
+input of the output multiplexer 2420. In some embodiments,
+the connection between the circuit 2410 and the storage ele-
+ment 2430 and the connection between the storage element
+2430 and the circuit 2420 are direct connections. In some
+embodiments, one or more of the connections between cir-
+cuits 2410, 2425, 2430, and 2420 are configurable connec-
+tions.
+
+A first configuration bit C, 2450 controls both storage
+element 2425 and 2430. However, the original value of con-
+figuration bit C, 2450 controls storage element 2425 while
+the negative value of it controls storage element 2430. As a
+result, when one of the storage elements 2425 and 2430 is
+enabled (closed), the other one is disabled (open), and vice
+
+40
+
+30
+
+versa. A second configuration bit C, 2460 together with the
+first configuration bit C, controls the selection of inputs of the
+output multiplexer 2420. In some embodiments, the XOR of
+configuration bits C, and C, select one of the three inputs
+from the first path 2435, the second path 2440, and the third
+path 2445 as the output of output multiplexer 2420.
+
+The routing fabric section 2400 acts as a transparent stor-
+age element when the circuit 2420 selects an input from an
+open storage element. This will enable time borrowing by
+allowing signals to travel longer distance at slower clock
+rates. When the circuit 2420 selects an input from the bypass
+path 2435, the routing fabric section 2400 behave as a trans-
+parent wire. In some embodiments, when the configuration
+bit C, 2450 and C,, 2460 are different (i.e., the select signal
+2455 is high), the input from first parallel path 2435 will be
+selected as the output of circuit 2420. When the select signal
+2455 is low, the configuration signal C, 2460 will selects one
+of the inputs from the second path 2440 and the third path
+2445 that has a closed storage element as the output of the
+circuit 2420. When the circuit 2420 selects a closed storage
+element and switching the configuration signals C, 2450 and
+C, 2460 simultaneously, the routing fabric section 2400 acts
+as a double edge triggered (DET) flip-flop.
+
+In some embodiments, the configuration bit C, 2450 and
+C, 2460 are derived at least partly from configuration data
+storage of the IC. In some embodiments, the data in the
+configuration data storage comes from memory devices of an
+electronic device on which the IC is a component. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), the configuration data storages store one
+configuration data set (e.g., one bit or more than one bit) for
+all clock cycles. In other embodiments (e.g., embodiments
+that are runtime reconfigurable and have runtime recontig-
+urable circuits), the configuration data storages store multiple
+configuration data sets, with each set defining the operations
+of the storage element and destination circuit during differing
+clock cycles. These differing clock cycles might be different
+user design clock cycles, or different sub-cycles of a user
+design clock cycle or some other clock cycle.
+
+For some embodiments, FIG. 25 illustrates an example
+implementation of the routing fabric section 2400 of FIG. 24.
+As shown in this figure, the circuit 2500 includes (1) a source
+multiplexer 2510, (2) a destination multiplexer 2520, (3) tri-
+state inverters 2525 and 2530, (4) a first inverter pair 2535, (5)
+a first transmission gate 2540, (6) a first pair of NAND gates
+2545 and 2550, (7) a second transmission gate 2555, (8) a
+second pair of NAND gates 2560 and 2565, (9) a second
+inverter pair 2570, (10) an inverter 2588, (11) an XOR gate
+2590, (12) a direct connection 2595, and (13) a delay chain
+2596. In some embodiments, the source multiplexer 2510 is a
+LUT.
+
+The sections 2575 and 2580 implement the configurable
+storage elements 2425 and 2430 on the second and third paths
+of circuit 2400 of FIG. 24. Specifically, the configurable
+storage element 2425 of FIG. 24 is implemented via the
+tri-state inverter 2525, the first transmission gate 2540, and
+the first pair of NAND gates 2545 and 2550. Similarly, the
+configurable storage element 2430 of FIG. 24 is implemented
+via the tri-state inverter 2530, the second transmission gate
+2555, and the second pair of NAND gates 2560 and 2565.
+
+In the section 2575, the tri-state inverter 2525 drives the
+output of multiplexer 2510 to one of the inputs of NAND gate
+2550, which in turn drives it to NAND gate 2545. The NAND
+gate 2550 has another input that is driven by an active-low set
+signal, while the NAND gate 2545 has another input that is
+driven by an active-low reset signal. The NAND gate 2545 in
+turn drives the transmission gate 2540. The output of trans-
+

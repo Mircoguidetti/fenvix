@@ -1,0 +1,162 @@
+US 8,516,454 B2
+
+17
+
+decreasing order of their group score. Subsequently, the com-
+piler selects PEs for placement in the grid according to the
+sorted order. Thus, the PEs having the shortest allocation
+intervals are placed in the grid first. For a given allocation
+interval size, PEs having a large group score (PEs that are
+members of a large number of input and/or output groups) are
+placed first. In an alternative embodiment, the compiler may
+select the next PE for placement in the grid by selecting the M
+PEs having the shortest allocation intervals (M denoting a
+predetined integer). From these PEs, the compiler chooses the
+PE having the largest group score. The above-mentioned
+allocation orders attempts to allocate the most heavily-con-
+strained PEs first, so as to leave as many degrees of freedom
+for subsequent allocation iterations.
+
+The compiler selects the next PE for placement in the grid
+from among the sorted PEs, at a current PE selection step 210.
+The compiler then computes a respective allocation cost for
+each possibility of placing this PE in the grid, at an allocation
+cost computation step 214. Typically, the compiler examines
+the warp slots within the PE’s allocation interval, over the N
+execution sequences. (In some cases, a certain warp is not a
+candidate for placing a given PE even though it is within the
+PE’s allocation interval. For example, the warp may already
+be fully populated, or it may comprise PEs whose type is
+different from that of the examined PE.)
+
+In some embodiments, the compiler may examine warp
+slots that lie slightly outside the allocation interval of a given
+PE. For example, in some cases it may be preferable to delib-
+erately place a PE outside beyond its allocation interval (and
+thus slightly increase the SID execution time), as opposed to
+adding a SYNC (which may incur a worse penalty in SID
+execution time). Thus, in some embodiments, the compiler
+examines the allocation interval plus a number of warp slots
+that is on the order of the latency introduced by a SYNC.
+
+The compiler computes an allocation cost for each poten-
+tial warp slot. The allocation cost is a quantitative measure,
+which indicates the potential penalty of placing the PE in a
+particular warp slot.
+
+The compiler may apply any suitable criteria or heuristic in
+computing allocation costs. In an example implementation,
+the following rules can be used:
+
+Increase the cost by 1000 for each warp-slot delay in the
+total SID execution time, which would be caused by
+placing the PE in the examined warp slot. This rule
+imposes a severe penalty for increasing the total execu-
+tion time.
+
+Reduce the cost by 10 for each PE, which is already placed
+in the same sequence as the examined warp slot and is a
+member of an input or output group that also contained
+the examined PE. This rule gives preference to placing
+members ofinput or output groups in the same sequence.
+
+Reduce the cost by 10 for each execution dependency
+(direct or indirect, forward or backward), which is asso-
+ciated with the examined PE and whose other PE resides
+in the same sequence as the examined warp slot. This
+tule gives preference to placing both ends of an execu-
+tion dependency in the same sequence (and potentially
+avoiding insertion of a SYNC between sequences).
+
+Increase the cost by the column distance from the optimal
+column of the examined PE. The optimal column ofa PE,
+x is defined as BP(x)-L/ORIG_L, wherein L denotes the
+current number of populated columns in the grid, and
+L_ORIG denotes the longest path in the sub-graph. Note
+that the optimal column may fall outside of the alloca-
+tion interval of the PE.
+
+In some embodiments, the compiler may compute the allo-
+
+cation cost by examining the different critical sub-graph paths
+
+25
+
+65
+
+18
+
+that traverse the PE and calculating their durations, assuming
+the PE were placed at a certain warp slot. This sort of calcu-
+lation would consider the additional SYNCs that would be
+added and their associated costs. Further additionally or alter-
+natively, the compiler may assign allocation costs to the dif-
+ferent warp slots in the examined PE’s allocation interval
+using any other suitable criterion or heuristic.
+
+The compiler now places the PE in the warp slot having the
+lowest allocation cost, at a placement step 218. If necessary
+due to the new placement, the compiler inserts a SYNC, at a
+SYNC insertion step 222. A SYNC has a predefined duration
+of an integer number of warp slots, e.g., two slots. Each
+SYNC comprises a list of one or more warps whose execution
+must finish before the SYNC resumes execution of its own
+sequence. The warps that are polled by a given SYNC may
+reside in any number of sequences. The list typically may not
+contain multiple warps from the same sequence.
+
+The compiler updates the allocation intervals of the
+remaining unallocated PEs to reflect the placement possibili-
+ties following the new placement, at an interval updating step
+226.
+
+In some embodiments, the compiler updates the group
+scores of the remaining PEs following the new placement, at
+a group score updating step 230. For example, the compiler
+may increase the group scores of PEs that share the same
+input or output group with the newly-placed PE. This rule
+gives preference to input or output groups whose members
+are already partially allocated. As another example, the com-
+piler may increase the group scores of PEs that share an
+execution dependency (direct or indirect, forward or back-
+ward) with the newly-placed PE.
+
+The compiler checks whether all PEs in the sub-graph have
+been placed in the warp grid, at a checking step 234. If there
+are remaining PHs for allocation, the method loops back to
+step 210 above, in which the compiler selects the next PE to
+be placed. Ifall PEs have been allocated, the compiler groups
+successive warps into PEGs, at a PEG creation step 238.
+Typically, each PEG may comprise only a certain number of
+successive warps of the same sequence, e.g., a maximum of
+two warps, plus possibly a SYNC. In addition, a PEG may
+comprise only PEs that are independent of one another, since
+there is no guarantee as to the order of PE execution within the
+PEG. InFIG. 6 above, for example, some PEGs 176 comprise
+only a single warp, some PEGs comprise two warps, and one
+of the PEGs comprises one warp and one SYNC.
+
+At this stage, the compiler outputs the resulting populated
+warp grid (a set of N PEG execution sequences) as the desired
+SID, at an output step 242.
+
+Typically, the SID generation process described above
+assumes that the warp slot duration takes into account the
+durations of the different PEG operations, such as load, syn-
+chronization, execution and store commands. In some cases,
+however, load and store command durations can be neglected.
+The description above assumes that all warps are of the same
+duration, and that the duration of a SYNC is an integer mul-
+tiple of a warp slot. The description also assumes that the
+duration of a PEG is equal to the sum of durations of its warps
+and SYNCs. All of these assumptions, however, are not man-
+datory, and alternative SID generation schemes may make
+other assumptions.
+
+In some cases, the compiler has to increase the maximum
+execution sequence length, i.e., the total SID execution time.
+Increasing L may be needed, for example, when the compiler
+is unable to place a certain PE in any of the warps in the PEs
+allocation interval. L may also be increased following inser-
+tion ofa SYNC, although some SYNC insertions do not cause
+an increase in L. An increase in L typically means that previ-

@@ -1,0 +1,1523 @@
+US006031987A
+
+Ulllted States Patent [19]
+
+[11] Patent Number:
+
+Damani et al.
+
+[45]
+
+[54]
+
+5,801,938 9/1998 Kalantery .............................. .. 364/131
+5,832,272 11/1998 Kalantery .............................. .. 395/706
+
+OPTIMISTIC DISTRIBUTED SIMULATION
+BASED ON TRANSITIVE DEPENDENCY
+
+Date of Patent:
+
+TRACKING
+
+[75]
+
+6,031,987
+Feb. 29, 2000
+
+OTHER PUBLICATIONS
+
+IIlVeIltOfSI 0111 P- Damalli; Vijay K- Garg, both
+of Austin, TeX.; Yi-Min Wang,
+Bellevlle, Wash-
+
+[73] Assignee: AT&T, NeW York, NY.
+
+Bennett, B. 5., Simulation Foundamentals, Prentice Hall,
+1995, Chapter 10, pp, 291—296.
+Fujimoto, R. M., “Parallel Discrete Event Simulation,”
+Communications oftheACM, vol. 33, No. 10, Oct. 1990, pp.
+31_53_
+
+[21] Appl. No.: 09/059,042
+
+Programming Languages and Systems, vol. 7, No. 3, Jul.
+
+Jefferson, D. R., “Virtual Time,” ACM Transactions on
+.
+
+_
+
+[22] Flled'
+
+1985, pp. 404—425.
+
+Apr‘ 13’ 1998
+
+Wang, Y. et al., “Distributed Recovery With K—Optimistic
+
+Related US‘ Application Data
+
+Eoggingjié’roci
+ystems’
+
+[51]
+[52]
+
+Int. c1.7 ...................................................... .. G06F 9/44
+US. Cl. .............................. .. 395/500.38; 395/500.34;
+
+Primary Examinet—l<evin J- Teska
+Assistant Examme’—Tha1 Phan
+
+[58]
+
+Field of Search ....................... .. 395/50034, 500.35,
+
+395/50038; 50048; 80028; 683; 568; 553;
+557; 709/201; 371 /27; 23; 714/741; 716
+[56]
+
+[57]
+
+’ pp'
+
+on Distributed Computing
+
+Provisional application No. 60/045,755, May 6, 1997.
+
+395/568; 395/800.28; 709/201; 714/741
+
+ay
+
+Intélb
+
+[60]
+
+_
+
+'
+
+ABSTRACT
+
+An optimistic distributed simulation method applicable to
+event-driven simulation that requires only a single rollback
+announcement per straggler message, With no need for other
+simulation processes to announce their roll backs. The
+
+References Cited
+
+method is accomplished by maintaining transitive depen
+U'S' PATENT DOCUMENTS
+
+dency information betWeen the simulation processes in the
+
+4,901,260
+
+2/1990 Lubachevsky ........................ .. 364/578
+
+form of a Simulation vector- The Present invention elimi
+
+4,914,612
+5,278,778
+
+4/1990 Beece et a1,
+1/1994 Akimoto et al.
+
+nates the need for output queues and also the possibility of
+multiple roll backs per simulation process and avalanche of
+
+364/578
+364/578
+
+5,377,201 12/1994 Chaksadhar et al. ................... .. 371/23
+
+antiqnessageg Alternatives [0 reduce blocking and mini
+
+5,442,772
+
+8/1995 ChlldS et al. ......................... .. 395/500
+
+miZe the Size of the Simulation Vectors are also disclosed
+
+576177561
+
+4/1997 Blaauw et a1‘
+
+395/500
+
+5,630,047
+
+5/1997 Wang ............. ..
+
+395/182.13
+
+5,649,164
+
+7/1997 Childs et al.
+
+5,652,871
+5,794,005
+
+7/1997 Steinman et al.
+395/500
+8/1998 Steinman .............................. .. 395/500
+
+395/500
+
+thereby reducing the overhead requirements for systems
+With large numbers of logical processes
+'
+
+34 Claims, 14 Drawing Sheets
+
+P0 6
+
+l
+
+505/- E
+
+(
+
+U.S. Patent
+
+Feb. 29,2000
+
+Sheet 2 0f 14
+
+///
+,\S,3
+
+6,031,987
+
+1lL/\?H|.4mw
+
+AoaV/
+AAIWV
+/as/ 2”
+cue
+MZW
+//
+2-3
+g
+21
+In:
+ms
+Em
+2
+_
+/
+\
+“so?
+;
+asA5%§32\P §
+
+a?:0327’,8.8Chev
+
+cue
+M
+
+E
+
+cue a;
+
+U.S. Patent
+
+Feb. 29, 2000
+
+Sheet 4 0f 14
+
+6,031,987
+
+FIG. 4
+INITIALIZE
+
+./ 6°‘
+
+MESSAGE(S)
+
+TO SEND TO OTHER LOGICAL
+PROCESSES ?
+
+SEND_MESSAGE
+
+(AL )
+MESSAGES
+RECEIVED FROM OTHER LOGICAL
+PROCESSES ?
+
+RECEIVE_MESSAGE
+
+607
+
+-/
+
+609
+
+U.S. Patent
+
+Feb. 29,2000
+
+Sheet 5 0f 14
+
+FIG. 5
+i = VALUE OF LP /701
+BEING INITIALIZED
+
+sv[j].ts = -1
+iet[j] = null set
+
+6,031,987
+
+U.S. Patent
+
+Feb. 29,2000
+
+Sheet 6 0f 14
+
+6,031,987
+
+FIG. 6
+
+m.sv = sv
+
+_/ 901
+
+l
+
+m.ts = TIME AT WHICH m
+
+SHOULD BE EXECUTED
+
+l
+SEND (m.dutu, m.ts, m.sv)—/ 905
+
+l
+
+U.S. Patent
+
+Feb. 29, 2000
+
+Sheet 7 0f 14
+
+FIG. '7
+RECEIVE A MESSAGE FROM
+ANOTHER LOGICAL PROCESS
+1101
+
+Is
+THE MESSAGE AN
+ACKNOWLEDGMENT
+
+/
+N0
+
+1105
+
+ADD MESSAGE TO
+MESSAGE QUEUE
+
+'2
+
+YES
+
+1103
+
+IS
+BLOCKING FLAG
+SET ?
+
+1109
+
+"I
+REVEIVE_ACKNOWLEDGMENT
+
+II
+
+( RETURN )
+
+PROCESS_QUEUE
+
+6,031,987
+
+U.S. Patent
+
+Feb. 29,2000
+
+Sheet 8 0f 14
+
+FIG. 8
+MESSAGE IS AN ACKNOWLEDGMENT
+FROM ANOTHER LOGICAL PROCESS
+
+1301
+
+ALL LOGICAL PROCESSES
+ACKNOWLEDGED RECEIPT
+
+CLEAR BLOCKING FLAG
+
+6,031,987
+
+U.S. Patent
+
+Feb. 29, 2000
+
+Sheet 9 0f 14
+
+6,031,987
+
+FIG. 9
+INPUT QUEUE HAS
+UNPROCESSED MESSAGE
+W
+
+SELECT OLDEST MESSAGE _/ 1501
+[N THE QUEUE
+
+1
+
+1530
+
+f 1507
+EXECUTE_MESSAGE
+
+1 YES
+RECEIVLTOKEN
+
+‘”
+
+1505
+
+U.S. Patent
+
+FIG.
+
+Feb. 29, 2000
+
+Sheet 10 0f 14
+
+6,031,987
+
+1O
+SEND ACKNOWLEDGMENT OF TOKEN _/ 1701
+TO THE SENDING LOGICAL PROCESS
+V
+
+UPDATE INCARNATION END TABLE x1703
+FROM CONTENTS OF TOKEN
+
+DOES STATUS
+DEPEND ON ANY ROLLED
+BACK STATES ?
+
+/17H
+ROLLBACK
+
+U.S. Patent
+
+Feb. 29,2000
+
+FI G.
+
+Sheet 11 0f 14
+
+6,031,987
+
+11
+
+OTHERWISE VALID
+
+-/"9°°
+
+MESSAGE RECEIVED
+
+‘
+
+1901
+
+f
+
+[S
+MESSAGE A STRAGGLER
+?
+
+1903
+
+1909
+
+LEXICO_MAX
+(UPDATE SIMULATION VECTOR
+WITH LEXICOGRAHICAL MAXIMUM)
+V
+
+\
+
+1905
+
+BROADCAST ROLL BACK
+ANNOUNCEMENT
+
+190v,
+
+UPDATE TIMESTAMP
+
+,
+
+\
+
+‘
+
+SET BLOCKING FLAG
+
+1913/~
+
+7
+
+ROLLBACK
+
+_/1907
+
+Ag;
+
+U.S. Patent
+
+Feb. 29,2000
+
+FIG.
+
+Sheet 12 0f 14
+
+6,031,987
+
+12
+
+SAVE THE INCARNATION END TABLE
+
+1
+RESTORE STATE s, SUCH THAT sv [2103
+Is LESS THAN OR EQUAL TO
+
+(????UP v,t,...)
+DISCARD STATES AFTER s
+
+_/~2105
+
+1
+RESTORE THE INCARNATION -/2'O7
+END TABLE
+
+1
+INCREMENT sv[l].inc BY
+1 (sv[i].inc++)
+
+@
+
+_/2109
+
+U.S. Patent
+
+FIG.
+
+Feb. 29,2000
+
+13
+
+Sheet 13 0f 14
+
+6,031,987
+
+U.S. Patent
+
+Feb. 29, 2000
+
+FIG.
+
+Sheet 14 0f 14
+
+6,031,987
+
+74
+24103
+
+2401
+
+2405
+
+\
+
+\-
+
+T
+
+INPUT
+
+CPU
+
+OUTPUT
+
+1T
+MEMORY x2407
+STORAGE
+
+FIG.
+
+15
+
+j
+
+2601
+
+2605
+
+2603
+
+2607
+
+\
+
+\
+
+8
+
+INPUT
+
+v
+
+CPU
+
+—» OUTPUT
+
+// 2601
+INPUT
+
+7
+
+T}
+
+CPU
+
+—> OUTPUT
+
+T
+
+MEMORY f2609
+STORAGE
+
+T
+
+MEMORY
+STORAGE
+
+2611/
+
+/
+INPUT
+
+/
+2611
+
+j
+
+CPU
+
+1T
+
+MEMORY
+STORAGE
+
+2601
+
+-> OUTPUT
+
+6,031,987
+1
+
+2
+
+OPTIMISTIC DISTRIBUTED SIMULATION
+BASED ON TRANSITIVE DEPENDENCY
+TRACKING
+
+as knoWn in the art, avoids stragglers thus ensuring that the
+current state Will never need to roll back. As similarly knoWn
+
+in the art of distributed simulation, optimistic simulation
+ensures that should a straggler message occur, the proper
+
+This application claims the bene?t of the provisional
+application titled “Optimistic Distributed Simulation Based
+on Transitive Dependency Tracking,” Ser. No. 60/045,755,
+?led May 6, 1997.
+FIELD OF THE INVENTION
+
+state is alWays recoverable.
+In conservative simulations, a logical process is only
+alloWed to advance in simulation time When there is no
+
+possibility of a straggler message. This constraint sloWs
+doWn the simulation, but there is no possibility of roll back
+10 and hence prior state information need not be saved.
+
+The present invention relates to the ?eld of event
+
+One simulation method uses a concept called time Warp,
+
+simulation, and in particular to event-driven optimistic
+
+based on the Virtual Time paradigm. With time Warp, time
+is someWhat distorted With the simulation advancing based
+simulation Where only a single rollback announcement per
+on the interaction of logical processes rather than rigid
+straggler message is required.
+15 simulation clock time. In this manner, a simulation advances
+BACKGROUND OF THE INVENTION
+rapidly When there are feW interactions, and more sloWly
+When there are many interactions.
+In distributed simulation, various techniques are used to
+describe, model and simulate a collection of physical sub
+In optimistic simulations, a logical process is alloWed to
+
+systems and objects that comprise a physical system. A
+critical aspect of that simulation is understanding and rep
+
+act on events in their event queue until a straggler message
+
+is received and identi?ed. On that occurrence, the logical
+process that received the straggler message typically broad
+casts a rollback message to notify other logical processes of
+the straggler message and sends anti-messages to cancel
+
+resenting the time-phased interaction of individual physical
+subsystems on each other Within the physical system.
+Changes in the states of the physical subsystems result from
+these time-phased interactions. In distributed simulation,
+logical processes (LPs) are commonly used to characteriZe
+
+improperly transmitted messages and stop erroneous com
+
+putation. When straggler messages occur infrequently, opti
+
+or mimic the time-phased interaction that occurs among
+
+mistic simulation is very time ef?cient, alloWing the distrib
+
+physical subsystems in the physical system. This includes
+
+uted simulation to advance faster than it Would under a
+
+simulation by the LP of the output states of the associated or
+
+conservative approach. As knoWn in the ?eld of optimistic
+
+corresponding physical subsystems.
+
+simulation With time Warp, a single straggler message can
+
+There are tWo general types of distributed simulation. One
+
+cause an avalanche of anti-messages as Well as multiple roll
+
+is typically called time-stepped, the other is typically called
+
+backs of each LP. It is further possible, and knoWn in the
+
+event-driven. In event-driven distributed simulation, the
+
+?eld, that the system may livelock (LP’s keep on rolling
+back each other and the anti-messages chase the messages in
+
+state of the physical subsystem results from interaction only
+
+a never ending race).
+The techniques knoWn in the art that alloW controlled roll
+
+at some special instant or event, and the happening of those
+events can only be determined through the simulation itself.
+Thus, the drive of the simulation is by means of these events,
+
+back in optimistic simulation to accommodate stragglers,
+have high message overhead.
+
+hence, the simulation being termed event-driven. The
+
+present invention is most concerned With the later type of
+It is therefore an advantage and desire to modify the time
+event-driven simulation.
+Warp to quickly stop the spread of erroneous computation
+Typically, a sequential event-driven simulation employs a
+Without requiring output queues and anti-messages. This
+results in less memory overhead and simple memory man
+queue of events, in Which events are arranged in sequential
+order of the time at Which they must happen. At simulation
+agement algorithms, With signi?cantly reduced message
+traffic.
+time T, the simulator iterates on the neXt unprocessed event
+With the loWest or earliest time stamp. At each iteration, the 45
+SUMMARY OF THE INVENTION
+simulator picks the earliest event in the queue that is
+schedule for the corresponding LP and the LP eXecutes the
+The present invention features a system and a method
+event, thereby updating the state of the LP based on the
+Whereby a rollback announcement, in response to a straggler
+event. As a result of these event eXecutions and associated
+message in a distributed simulation, is broadcast only by the
+state changes by all LPs, neW events are created Which are
+LP that receives the straggler message. Other LPs that roll
+inserted in the queue according to the time they must be
+back in response to the rollback announcement send neither
+eXecuted.
+a rollback announcement, nor anti-messages. As a result,
+
+As previously discussed, to accurately simulate the physi
+
+each LP rolls back at most once in response to the straggler,
+
+and the problems of multiple roll back and livelock are
+cal subsystem, events must be processed in a sequential
+order of time. The dif?culty is that With a distributed 55 avoided. This is accomplished through maintaining and
+appending transitive dependency information to each inter
+simulation it is easily conceivable that an LP receives, for
+inclusion in its queue, an event scheduled for a time that has
+
+LP message in the form of a simulation vector.
+
+already passed in the local simulation. This late event has
+
+In an advantageous embodiment of the present invention,
+all LP’s maintain transitive dependency information. This
+transitive dependency information includes suf?cient infor
+
+been termed a “straggler” and creates a “causality error.”
+With a causality error, a system Will improperly affect the
+past. This is unacceptable and results in a ?aWed simulation.
+With a distributed simulation of a complex physical
+
+mation to establish inter-LP dependencies, as Well as infor
+mation on past roll backs, in the form of an incarnation
+
+system comprising physical subsystems that interact in
+
+number. On receipt and identi?cation of a straggler message,
+the receiving LP broadcasts a rollback announcement, Which
+
+non-sequential fashion, provision must be made to either
+avoid causality errors or accommodate and correct the
+errors. Multiple techniques are knoWn in the art and used to
+
+avoid or accommodate stragglers. Conservative simulation,
+
+65
+
+is acknoWledged by all LPs. The rollback announcement
+includes the timestamp of the straggler message and the
+current incarnation number of the receiving LP. After receiv
+
+6,031,987
+3
+
+4
+
+ing a rollback announcement, each LP can determine
+
+FIG. 9 is an illustration of a message queue process
+
+Whether or not roll back is required by comparison of the
+time stamp and incarnation number (as appended to the
+rollback announcement), to the transitive dependency infor
+
+mation (as maintained by each LP). If roll back is required,
+the LP uses the transitive dependency information to return
+to an earlier state, such that the straggler message Will be
+
+routine according to the present invention.
+FIG. 10 is an illustration of a rollback announcement
+
+process routine according to the present invention.
+FIG. 11 is an illustration of a message execution routine
+
+according to the present invention.
+
+FIG. 12 is an illustration of a roll back routine according
+to the present invention.
+Another aspect of the present invention is reduction of the
+FIG. 13 is an illustration of a lexicographical maximum
+required memory storage overhead needed to track and 10
+
+properly executed.
+
+maintain transitive dependency. This aspect is accomplished
+through retention of only relevant transitive dependency
+information. This is advantageous because, unless a provi
+sion is made to control or limit the storage of transitive
+
+routine according to the present invention.
+
+FIG. 14 is an illustration of a single computer system
+
+according to the present invention.
+FIG. 15 is an illustration of a multiple computer system
+
+dependency information, the requirement for storage Will 15 according to the present invention.
+continue to groW inde?nitely as the simulation progresses.
+
+In the present invention, this aspect is accomplished by
+establishing a Global Virtual Time (GVT). GVT is knoWn in
+the art as a given point in the virtual time of the simulation
+de?ned such that no state of any LP Will ever be rolled back
+to a time less than the GVT. In this manner, transitive
+dependency information for states prior to GVT are no
+
+DETAILED DESCRIPTION OF THE
+EMBODIMENTS
+
+The folloWing detailed description provides an example
+of the present invention and a detailed description of steps
+
+that Will accomplish the invention objectives.
+HoWever, the examples provided are merely those, and
+
+longer relevant to the simulation and thus may be discarded.
+individuals of ordinary skill in the art Will realiZe that other
+alternatives or equivalents Will also accomplish the objec
+An alternate embodiment of the present invention pro
+vides for reduced process blocking as required to accom 25 tives Without deviating from the overall scope of the present
+invention. In particular, though a series of How charts and
+modate roll back. In this embodiment, the LP receiving the
+example code are provided in the detailed description and
+straggler message and broadcasting the rollback announce
+ment blocks action on all further messages until all other LPs
+
+?gures, they are for illustration only and those of ordinary
+
+have acknoWledged receipt of the rollback announcement.
+
+skill Will knoW that certain steps may be executed in
+different order or through different instructions Without
+
+As a result, the simulation, as regards the LP that received
+the straggler, is blocked from advancement. In this alternate
+embodiment, the blocking occurs at the other LP’s rather
+than the LP receiving the straggler message. In this manner
+the receiving LP is able to recommence simulation imme
+
+deviating from the intent and objects of this present inven
+
+tion.
+Vector clocks, knoWn in this ?eld of art, are vectors of siZe
+n Where n is the number of processes in the system. Each
+diately after accommodating the straggler message, Without 35 vector entry is a timestamp that typically counts the number
+the need to Wait for acknoWledgment receipt of the rollback
+of sending and receiving events of a process. In the present
+message from all other LPs.
+invention, the vector clock as knoWn in the art is modi?ed
+to form a Simulation Vector (SV) as described beloW. To
+An alternative embodiment of the present invention pro
+
+vides for reduced message overhead by grouping LPs into
+clusters and appending different transitive dependency infor
+mation to inter-cluster messages based on Whether the
+
+maintain causality in spite of roll backs, the present inven
+tion expands each message entry to include both a times
+tamp and an incarnation number, thus forming an SV.
+
+cluster contains optimistic or conservative simulation LPs.
+
+In the present invention, the SV has properties similar to
+a vector clock. By maintaining transitive dependency infor
+These and other advantages of the present invention Will
+be apparent to those of ordinary skill in the art by reference 45 mation for all LP’s, in the form of an SV, and comparing that
+transitive dependency information With the SV appended to
+to the folloWing detailed description and the accompanying
+
+draWings.
+
+a message, the LP can detect the causal dependencies
+betWeen non-rolled back states. In this manner, the present
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+invention can identify and accommodate straggler messages,
+
+FIG. 1 is a Pre-straggler message computation in a
+
+and ensure a reliable roll back of the affected LP states.
+In addition to an SV, each LP also maintains an incarna
+
+distributed simulation according to the present invention.
+FIG. 2 is a Post-straggler message computation in a
+
+distributed simulation according to the present invention.
+
+tion end table (IET). For LP Pi, the j”1 component of the IET
+is a set of entries of the form (k, ts) Where ts is the timestamp
+of the straggler message that caused the roll back of the k”1
+
+FIG. 3 is an alternative embodiment of the Post-straggler
+incarnation of Pi. All states of the kth incarnation of P]- With
+message computation in a distributed simulation according 55
+timestamp greater than ts have been rolled back. Thus, the
+to the present invention.
+FIG. 4 is an illustration of a main logic ?oW according to
+
+the present invention.
+FIG. 5 is an illustration of an initialiZation routine accord
+
+ing to the present invention.
+FIG. 6 is an illustration of a send message routine
+
+according to the present invention.
+
+IET alloWs an LP to detect orphan messages.
+
+Referring noW to the ?gures in detail Where like reference
+numerals indicate like elements throughout the several
+vieWs, FIGS. 1 and 2 illustrate a typical distributed simu
+lation of an advantageous embodiment of the present inven
+tion. Numbers shoWn in parentheses are either virtual times
+of states or the virtual times of scheduled events carried by
+
+messages. Solid lines indicate useful computations, While
+according to the present invention.
+65 dashed lines indicate rolled back computations.
+FIG. 8 is an illustration of an acknoWledgment routine
+As an example of inter-LP message transactions, in FIG.
+1, LP P0 100 at state’sOO 101 schedules an event for P1 103
+according to the present invention.
+FIG. 7 is an illustration of a receive message routine
+
+6,031,987
+5
+
+6
+
+at time 5 by sending message m0 105. P1 optimistically
+executes this event, resulting in a state transition from s10
+107 to s11 109, and schedules an event for P2 111 at time 7
+
+2, the incarnation number for P2 at state r20 313 is 1
+indicating that LP P2 has rolled back.
+As a further explanation, for the SV of a logical process
+
+by sending message m1 113. Then P1 receives message m2
+
+Pi, the timestamp in the i”1 entry at a given point corresponds
+
+115 Which schedules an event at time 2. This message m2 is
+detected by P1 as a straggler message.
+Determination of Whether the received message is a
+
+to the virtual time of Pi at that point. The timestamp in the
+j”1 entry corresponds to the virtual time of the latest state of
+P]- on Which Pi depends. The incarnation number in the i”1
+entry is equal to the number of times Pi rolls back. The
+straggler message requires comparison of the timestamp of
+the received message With the current simulation time of the
+incarnation number in the jth entry is equal to the highest
+LP. If the timestamp of the received message is earlier than 10 incarnation number of P]- on Which Pi depends. For example,
+the current simulator time of the LP, the message is a
+entry en is a tuple (incarnation v, timestamp t). A lexico
+graphical ordering is as folloWs:
+straggler message. OtherWise, the message may be added to
+the queue and processed in turn.
+In FIG. 1, When P1 receives message m2, the current
+simulation time of P1 is time 5, or later. HoWever, m2 Was
+to be executed at time 2, therefor P1 identi?es m2 as a
+
+15
+
+straggler message.
+In the example, to accommodate the straggler message
+m2, and correct the simulation, P1 must roll back prior to
+time 2 and process m2. HoWever, the straggler message m2,
+With timestamp 2, Was received after simulator time 5, thus
+requiring reversal of the event at time 5 (Which Was accom
+
+In the normal process of managing inter-LP messages to
+
+maintain transitive dependency information, the SV of the
+sending LP is appended to the inter-LP message. The receiv
+ing LP updates it current SV With the received message’s SV
+by taking a lexicographical maximum. Using FIG. 1 as an
+illustration, P0 100 at state s00 101 sent inter-LP message
+
+m0 105 With an appended SV (0,0; 0,—1; 0,—1) 119 and
+message time 5. On receipt of m0, P1 103 takes the
+
+maximum of the received SV 119 and its oWn SV (0,—1; 0,0;
+message by P1 also requires P1 to inform other LPs that are 25 0,—1) 121. The result is (0,0; 0,0; 0,—1). After taking this
+lexicographical maximum, P1 updates its virtual time to that
+dependent on P1 of the roll back, in order for them to also
+of the timestamp on the received message. In this case, the
+roll back if they depend on P1’s state. After sending the
+timestamp is 5, indicating that m0 is to be executed at
+rollback announcement, P1 Will then roll back to the earliest
+simulation time 5. After this update, P1’s SV at state s11 109
+event prior to time 2. In the example, this earliest event is the
+
+plished on receipt of message m0). Receipt of the straggler
+
+event at time 0.
+
+is (0,0; 0,5; 0,—1) 123.
+
+As a more detailed explanation of the process, if Pi
+schedules an event for P]- at time t, Pi attaches its current SV
+to the message carrying the event to Pj. Virtual time of
+message m denotes the scheduled time of the event. If m is
+(P0, P1 and P2) 101, 103, and 111 are all capable of
+interaction betWeen each other as represented by inter-LP 35 neither an orphan message nor a straggler message, it is kept
+in the incoming queue. When the event corresponding to m
+messages, and the contents of their respective simulation
+
+Identi?cation of a straggler message and roll back is
+accomplished through a simulation vector. In FIG. 1, a
+distributed simulation With three LPs is illustrated. The LPs
+
+vectors are illustrated in a rectangle that is associated With
+each state. The simulation vector for each LP consist of an
+
+ordered pair corresponding to each LP in the system. As
+illustrated in FIG. 1, three LPs comprise the example
+simulation, therefore three ordered pairs are illustrated for
+
+is executed, P]- updates its SV With m’s SV by taking the
+
+componentWise lexicographical maximum. Then P]- updates
+its virtual time (denoted by the j”1 timestamp in its SV) to the
+virtual time of m. A more formal description of the SV
+
+protocol folloWs:
+
+each SV. As further illustrated in FIG. 1, for state s00 at time
+TABLE 1
+
+(0) 101 the ?rst ordered pair (0,0) of the SV 119 corresponds
+to P0, the second ordered pair (0,—1) corresponds to P1 and
+the last ordered pair (0,—1) corresponds to P2. Within the 45
+ordered pair, the ?rst position corresponds to the incarnation
+
+LP Pi:
+type entry = (int inc, int ts)
+
+number, and the second position of the ordered pair corre
+
+var sv:
+
+/*incarnation, timestamp*/
+array [0..n-1] of entry
+
+sponds to the timestamp.
+As an example of the timestamp, in FIG. 1, the —1
+timestamps at state s00 101 indicate that P0 has no transitive
+dependency on either P1 or P2. As a further example, for
+
+state s11 at time (5) 109, the timestamp entry for the ?rst
+ordered pair (0,0) has changed from the earlier value of —1
+121 to indicate that s11 is transitively dependent on P0 state
+s00 at time 0. HoWever, in contrast, since the timestamp 55
+entry for the 3rd ordered pair (0,—1) remains —1, P1 is not yet
+transitively dependent on P2.
+In FIG. 1, as an example of the incarnation number,
+
+m.ts = time at Which m should be executed;
+
+send (m.data, m.ts, m.sv);
+
+Executeimessage (m.data, m.ts, m.sv):
+/* P; executes event scheduled by m*/
+Rollback:
+/* State s is restored. So, sv = s.sv */
+
+sv[i].inc ++;
+
+consider the SV 121 of P1 103 at time 0. The second ordered
+
+pair corresponding to P1 is (0, 0) and the incarnation number
+
+Referring noW to FIG. 2, execution after the arrival of the
+
+is the ?rst entry of the ordered pair, therefore 0 indicates that
+
+straggler message m2 (115 in FIG. 1) is illustrated. In order
+to execute m2, P1 103, the LP that received the straggler,
+
+LP P1 has not rolled back. Referring noW to FIG. 2, the SV
+
+must roll back 301 to a time before time
+In the example,
+315 of P1 303 after roll back is (1,0). Thus, the incarnation
+number 1 in the ?rst position of the SV indicates the number
+the only valid state for P1 prior to time (2) is the state s10
+of times that P1 has rolled back. Throughout FIG. 1, the 65 107 at time
+Therefore P1 restores s10, takes action for
+maintaining the correctness of the simulation and restarts
+incarnation numbers (the ?rst position of the ordered pair)
+are all 0, as there has been no roll back of any state. In FIG.
+from state r10 304. (The actions required for maintaining the
+
+6,031,987
+8
+
+7
+correctness of the simulation include broadcasting a rollback
+
+1. s.p=u.p and s immediately precedes u.
+
+announcement and then incrementing the incarnation
+number.) After rolling back to state s10, P1 broadcasts a
+
+2. s.p=u.p and s is the state restored after a roll back and
+
+u is the state after PM has taken the actions needed to
+maintain the correctness of simulation despite the roll
+backs.
+
+rollback announcement 305 (as shoWn by dotted arroWs).
+The rollback announcement includes the time of the strag
+
+gler message, here time (2) in the example, and also includes
+3. s is the sender of a message m and u is the state in Which
+the incarnation number of the LP receiving the straggler
+the event scheduled by m is executed.
+message, here 0 in the example. In the example, the incar
+For example, referring again to FIG. 1, s10—>s11,
+nation number Was 0 before receipt of straggler message m2.
+s00—>s21, and referring to FIG. 2, s11 +> r10. Saying s
+Thus, after broadcast of the rollback announcement, the 10 happened before u is equivalent to saying that u is transi
+incarnation number of P1 is incremented by 1 from 0 to 1.
+tively dependent on s. For the present invention, “actions
+FolloWing broadcast of the rollback announcement and
+needed to maintain the correctness of simulation” is the
+incrementing the incarnation number, P1 blocks execution
+increment of the incarnation number, as described later in
+of any more messages until receipt of acknoWledgment from
+the speci?cation. The present invention causes rollback
+all other LP’s. After the blocking is removed, P1 then acts 15 announcements to be sent among LPs, hoWever the rollback
+on m2 115 Which Was scheduled for time 2. On completion
+
+announcements do not contribute to the “happen before”
+
+of the m2 actions, the SV of P1 at state s12 is (0,—1; 1,2; 0,0)
+
+relation. Thus, if u receives a rollback announcement from
+s, u does not become transitively dependent on s due to the
+
+323. P1 then acts on m0 105 Which Was scheduled for time
+
+5. After action on m0, P1’s SV at state s13 is (0,0; 1,5; 0,0)
+rollback announcement. In the description of the present
+325. Upon receiving P1’s rollback announcement, P2 111 at 20 invention, the terms “rollback announcements” and “tokens”
+state s21 119 realiZes that it is dependent on a rolled back
+state and so it also rolls back 311, restores state s20, takes
+
+are used interchangeably.
+Virtual time and SV in the present invention are related.
+
+actions needed, and restarts from state r20 313. Finally
+The timestamp in the i”1 entry of Pi’s SV corresponds to the
+orphan message m1, 113 in FIG. 1, is identi?ed as such and
+virtual time for Pi at the given point in simulation. For
+25
+is discarded.
+example, let s.c denote the SV of PSP in state s. The ordering
+The technique for determining Whether an LP (P), in
+betWeen tWo SV c and d is de?ned in the present invention
+receipt of a rollback announcement from another LP (Pi), is
+as folloWs.
+dependent on a rolled back state involves comparison of the
+timestamp appended to the rollback message and the SV, as
+maintained at the receiving LP (Pf). If the incarnation 30
+In Pi’s SV, the j”1 timestamp denotes the maximum virtual
+numbers of the jth entry and the rollback announcement are
+time of P]- on Which Pi depends. This timestamp should not
+the same and the timestamp of the j”1 entry is greater than the
+
+be greater than Pi’s oWn virtual time. Thus, the timestamp in
+
+received timestamp, then the state of the receiving LP is
+
+the i”1 entry of the SV of a state of Pi has the highest value
+OtherWise, no roll back is required. An example of this test 35 among all the timestamps in this SV.
+
+dependent on a rolled back state and must be rolled back.
+
+In the present invention, the protocol for distributed
+
+is:
+
+simulation is further described beloW. In addition to an SV,
+each LP also maintains an incarnation end table (iet). The
+40
+
+as contained in the subroutine Receiveitoken (v,t) in Table
+2.
+
+virtual time of the straggler message that caused the roll
+back of a given incarnation of a given LP is added to the jet
+at each LP as the rollback announcement arrives. The jet
+then alloWs an LP to detect orphan messages.
+When Pi is ready for the next event, it acts on the message
+
+In the example in FIGS. 1 and 2, before P2 receives the
+With the loWest virtual time. As explained previously, Pi
+rollback announcement, the SV of n at state s21 is (0,0; 0,5; 45 updates its SV and internal state, and possibly schedules
+0,7) 117. Thus P2 depends on the state of P1 at time (5), as
+events for itself and for other LPs by sending them mes
+indicated by the timestamp 5 in the second entry of the
+sages.
+second pair corresponding to P1. When this SV 117 is
+Upon receiving a message m, Pi discards m if it is an
+compared to the rollback announcement, the incarnation
+orphan message. This is the case When, for some j, Pi’s iet
+numbers are the same, 0, and the timestamp appended to the 50 and the j”1 entry of m’s SV indicate that m is dependent on
+rollback announcement, 2, is less than the timestamp cor
+a rolled back state of Pi. If Pi detects that m is a straggler
+responding to P1, 5, as currently held at P2. This indicates
+message With virtual time t, it broadcasts a rollback
+that state s21 of P2 is transitively dependent on P1 and must
+announcement containing t and increments its incarnation
+therefore roll back to a time prior to time 2. In the example
+number, as shoWn above in Rollback( ) of Table 1. Thus, the
+that is time 0 for P2.
+55 rollback announcement basically indicates that any state of
+old incarnation With virtual time greater than t is an orphan
+The folloWing provides a more rigorous description of the
+state. Any state dependent on those orphan states is also
+transitive dependency of the present invention, Where I, j
+orphan.
+refer to LP numbers; s, u, W, x, y refer to states; Pi refers to
+When an LP receives a rollback announcement containing
+logical process I; s.p refers to the number of the LP to Which
+s belongs, that is s.p=i=>sEPl-; m refers to a message and e 60 virtual time t from P], it ?rst checks for and discards all
+orphan messages in its input queue, then rolls back all states
+refers to an event. To take roll backs into accounts, the
+
+“happen before” relations, as described in L. Lamport, Time,
+Clocks, and the Ordering of Events in a Distributed System.
+Communications of theACM, vol. 21, no. 7, 58—565, 1978,
+
+With the j”1 timestamp greater than t, and ?nally increments
+
+are extended. For tWo states s and u, sQu is the transitive 65
+
+property of the present invention. This is possible because
+
+closure of the relation de?ned by the folloWing three con
+ditions:
+
+the transitive dependencies are maintained. As an example,
+if state W of Pi is rolled back due to a token from P], then any
+
+its incarnation number if it rolled back. The LP does not need
+to broadcast a rollback announcement, Which is an important
+
+6,031,987
+9
+
+10
+
+state dependent on W must also be dependent on a rolled
+
+become dependent on u because any message causing such
+dependency is discarded: if the message arrives after the
+
+back state of Pi. Thus, the dependency will be detected as an
+orphan state when the rollback announcement from P]
+arrives, without the need for an additional rollback
+announcement from Pi. Detection of orphan messages
+
+rollback announcement, the message is discarded by the ?rst
+test in the routine Receiveimessage( ) of Table 2; if the
+message arrives before the rollback announcement, there are
+
+occurs in a similar manner.
+
+two possible cases. 1) the message is discarded by the ?rst
+test in the routine Receiveitoken( ), assuming the LP has
+
+The complete protocol of the distributed simulation of the
+present invention follows in Table 2:
+
+not acted on the message; or 2) if the LP has acted on the
+
+message, the LP simply rolls back.
+TABLE 2
+
+The embodiment of the present invention as described
+above can be described through a series of example How
+charts, as contained in FIGS. 4 through 15 Referring ?rst to
+FIG. 4, a main process How is illustrated. After initialiZation
+601 of the various tables and values, the method ?rst
+15 considers whether an LP has any outgoing messages that are
+to be transmitted to other LPs 603, and handles those
+
+10
+
+LP P;:
+type entry = (int inc, int ts)
+var sv : array [0..n-1] of entry; /* simulation vector */
+
+iet : array[O..n-1] of set of entry;
+/* incarnation end table */
+token : entry;
+/* rollback announcement */
+Initialize:
+
+messages according to the Sendimessages module 605. If
+
+Vj : sv[i].inc = O ; sv[j].ts = —1 ;
+sv[i].ts = O ;
+
+Vj : iet?] =
+
+no message are ready for transmission to other LPs, the
+invention neXt considers whether an LP has messages
+
+; /* empty set */
+
+Receiveimessage(m):
+
+received from other LPs 607, and handles those incoming
+messages according to the Receiveimessage module 609.
+In the absence of any irregularities in the Sendimessage or
+
+then discard m ;
+
+else if m.ts < sv[i].ts then
+/* m is a straggler message */
+token = (sv[i].inc,m.ts) ;
+
+Receiveimessage modules, this process continues through
+
+Broadcast(token) ;
+
+out the simulation.
+
+/* Pi receives its own broadcast and rolls back. */
+Block till all LPs acknowledge broadcast ;
+
+25
+
+Executeimessage:
+m = messages with the lowest value of m.ts ;
+
+Vj: sv?] = maX(sv[j], m.sv[j]) ;
+sv[i].ts = m.ts ;
+
+Act on the event scheduled by m ;
+
+Receiveitoken(v,t) from P]- ;
+Send acknowledgment;
+iern1=ierm u {w} ;
+
+Referring now to FIG. 5, the InitialiZe module used for
+each LP is illustrated. The variable i refers to the particular
+LP that is being initialiZed 701. For eXample, if this initialiZe
+module is being eXecuted for LP3, then i will be set to 3 and
+any value where I=3 would refer to LP3. The initialiZe
+module establishes a loop 703 for all LPs, where n is the
+total number of LPs. In this loop, the values of the simula
+tion vector corresponding to incarnation number are set to 0,
+
+Vm e inputiqueue :
+
+the values corresponding to time stamp are set to —1 and the
+
+if(m.sv[j].inc = v) A (t < m.sv[j].ts)
+
+incarnation number end table values are set to the null set
+
+then discard m ;
+
+35
+
+if(sv[j].inc = v) A (t < sv[j].ts)
+
+then Rollback(j, (v, t));
+Rollback(j, (v,t)) :
+
+705.
+Then, the time stamp values are set to 0 for the vector
+
+entries that correspond to the particular LP that is being
+
+Save the iet ;
+Restore the latest state s such that
+
+sv?] é (v,t) ...(C1)
+Discard the states that follow s ;
+Restore the saved iet ; sv[i].inc + + ;
+
+initialiZed 707.
+Referring now to FIG. 6, the Sendimessage module is
+illustrated. When an LP has a message to be transmitted to
+
+another LP, the simulation vector of the sending LP is copied
+to the message simulation vector 901. The time for eXecu
+
+tion of the message is then assigned to the message time
+stamp 903. Finally, the message simulation vector and
+it receives acknowledgments from all the other LPs. This 45 message time stamp are appended to the message data, and
+
+To accomplish the objectives, an LP must block its
+eXecution after broadcasting a rollback announcement until
+ensures that a rollback announcement for a lower incarna
+
+tion of P]- reaches all LPs before they can become dependent
+on any higher incarnation of Pi. This greatly simpli?es the
+design because, when a dependency entry is overwritten by
+
+transmitted to the other LP 905.
+Referring now to FIG. 7, when there is indication that a
+
+message has been received from another LP, the Receivei
+message module ?rst determines whether the received mes
+
+sage is an acknowledgment from another LP 1101. This is
+an entry from a higher incarnation in the leXicographical
+maXimum operation, it is guaranteed that no future roll back
+necessary because, after a rollback announcement has been
+can occur due to the overwritten entry (as the corresponding
+broadcast, the sending LP must block until all other LPs
+have acknowledged receipt. If the message is not an
+rollback announcement must have arrived).
+Speci?cally, if state u of Pi is rolled back due to the arrival
+acknowledgment, the blocking ?ag is checked 1103, and if
+of a straggler, the simulation is correct if all the states that 55 blocking is still set, the message will be added to the
+are dependent on u are also rolled back.
+
+As previously described, the routine Rollback( ) of Table
+2 is called from two places: Receiveimessage( ) and
+Receiveitoken( ) of Table 2. States that are rolled back in
+a call from Receiveimessage( ) are rolled back due to a
+
+straggler message. Suppose for eXample that Pi receives a
+
+message queue 1105, but will not be immediately processed.
+If the blocking ?ag is not set, the message will be processed
+according to the Processiqueue module 1107. If the mes
+sage was an acknowledgment, it is processed in the
+
+Receiveiacknowledgment module 1109.
+Referring to FIG. 8, the Receiveiacknowledgment mod
+
+ule is illustrated. An acknowledgment from another LP will
+arrive if an LP has previously sent a rollback announcement.
+rolled back due to this straggler message. In the call from
+After sending a rollback announcement, the broadcasting LP
+routine Receiveitoken( ), any state w not satisfying condi
+tion (I) is rolled back. Since the virtual time of u is greater 65 must block until all other LPs acknowledge the rollback
+than the virtual time of the straggler, any state w dependent
+announcement. This is ?rst checked 1301, and if all LPs
+
+straggler message and u is one of the states of Pi that are
+
+on u will not satisfy condition
+
+As a result, no state can
+
+have acknowledged, the blocking ?ag that was previously
+
+

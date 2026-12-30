@@ -1,0 +1,23 @@
+Patent Application Publication Jul. 11,2013 Sheet 27 0f37 US 2013/0179142 Al
+
+FIG. 24B
+
+Read model for distributed—processing—based parallel S200
+simulation
+
+Generate design object for each of local simulations
+by partitioning model and generate extra code for
+. : . f : $202
+design object for each local simulation or simulation
+environment
+
+Read model for front-end simulation to obtain s-DCP $204
+Compile model for front-end simulation $206
+
+Obtain s-DCP while executing front-end simulation $208
+
+Compile design object for each local simulation
+
+Execute distriputed-processing—based parallel $212
+simulation
+

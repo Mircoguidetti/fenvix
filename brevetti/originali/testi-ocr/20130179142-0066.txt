@@ -1,0 +1,143 @@
+US 2013/0179142 Al
+
+[0353] When the current simulation times of the respective
+local simulations are the same as a simulation end time in
+operation $604, the flow ends. Otherwise, the method pro-
+ceeds to operation S602.
+
+[0354] In operation S608, a possible rollback time is
+obtained from each of the local simulations having rollback
+possibility and an actual rollback time and an actual roll-
+forward time are calculated, either the run-with-expected
+input/output mode or the run-with-actual input/output mode
+is determined for each local simulation, either rollback or
+roll-forward is determined for the local simulation for which
+the run-with-actual input/output mode is determined, and/or
+the local simulation for which the run-with-actual input/out-
+put mode is determined is controlled to perform a rollback or
+roll-forward.
+
+[0355] It is determined whether at least one local simula-
+tion satisfies conditions for conversion from the run-with-
+actual input/output mode to the run-with-expected input/out-
+put mode in operation S610. Ifthe conditions are satisfied, the
+method proceeds to operation S612. Otherwise, the method
+proceeds to operation S614.
+
+[0356] The at least one local simulation is converted to the
+run-with-expected input/output mode in operation $612.
+While local simulations that can be run in the run-with-ex-
+pected input/output mode is being run in the run-with-ex-
+pected input/output mode and the remaining local simula-
+tions are being run in the run-with-actual input/output mode,
+a current simulation time of each of the local simulations can
+be examined in operation 8614.
+
+[0357] It is determined whether there is a possibility of a
+rollback at least at one local simulation, which can be run in
+the run-with-expected input/output mode in operation S616.
+When it is determined that there is a rollback possibility, the
+method proceeds to operation 8608. Otherwise, the method
+proceeds to S618. When the current simulation times of all
+local simulations are the same as the simulation end time in
+operation $618, the flow ends. Otherwise, the method pro-
+ceeds to operation S610.
+
+[0358] In the flowcharts illustrated in FIGS. 28A and 28B,
+the S/W server module controls the distributed-processing-
+based parallel simulation so that each of the local simulations
+can be independently run in the run-with-expected input/
+output mode or the run-with-actual input/output mode.
+[0359] However, as described above, in other embodi-
+ments, the S/W server module may control the distributed-
+processing-based parallel simulation such that a local simu-
+lation is run in the run-with-expected input/output mode only
+when all local simulations are run in the run-with-expected
+input/output mode and all local simulations are run in the
+run-with-actual input/output mode in other cases. These
+embodiments may provide an advantage of simple control.
+[0360] In accordance with the inventive concept, the term
+“simulation” refers to not only pure simulation using only one
+or more simulators but also simulation acceleration using one
+or more simulators and one or more hardware-based verifi-
+cation platform.
+
+[0361] Accordingly, each of local simulations forming a
+distributed-processing-based parallel simulation environ-
+ment may be executed in a local simulator, may be executed
+on a hardware-based verification platform using simulation
+acceleration, or may be executed using both the local simu-
+lator and the hardware-based verification platform. Distrib-
+uted-processing-based parallel simulation proposed in the
+embodiments of the inventive concept may be used in refine-
+
+Jul. 11, 2013
+
+ment processes from a transaction level to a GL and other
+refinement processes involving other levels.
+
+[0362] FIG. 29 is a conceptual diagram of components
+included in extra code added for a distributed-processing-
+based parallel simulation according to other embodiments of
+the inventive concept. The embodiments illustrated in FIG. 29
+are similar to those illustrated in FIG. 10. However, in the
+embodiments illustrated in FIG. 29, a design object 53 includ-
+ing both DUV and TB described at a high abstraction level,
+which is higher than the abstraction level of a local design
+object executed in a current local simulation, is placed in the
+s-DCP generation/saving module 60 and is executed in the
+current local simulation together with the local design object.
+At this time, the design object 53 may be executed using
+simulation, simulation acceleration using a hardware-based
+verification platform, or a combination thereof. Accordingly,
+an expected input and an expected output necessary to mini-
+mize communication overhead and synchronization over-
+head in the local simulation of the local design object are
+dynamically generated and used.
+
+[0363] The difference between the method illustrated in
+FIG. 29 and the method illustrated in FIG. 10 is similar to the
+difference between two methods of automatically comparing
+simulation results in conventional simulation methods, i.e., a
+method of using a golden model in which the golden model is
+simulated together with DUV anda simulation result dynami-
+cally obtained from the simulation of the golden model is
+used, and a method of using a golden vector in which a
+simulation result obtained from a previous simulation is used.
+[0364] In other words, in a local simulation in distributed-
+processing-based parallel simulation according to some
+embodiments of the inventive concept, an expected input
+and/or an expected output necessary to minimize communi-
+cation overhead and synchronization overhead during simu-
+lation execution may be obtained from dynamic information
+collected and saved during a previous simulation or may be
+dynamically obtained from a model at a high abstraction level
+while the model at the higher abstraction level than a local
+design object is executed in a local simulation together with
+the local design object. In addition, as described herein,
+instead of the design object 53 including both DUV and TB
+described at a high abstraction level, a design object including
+both DUV and TB which are at the same abstraction level as
+alocal design object but are optimized for fast simulation may
+be used.
+
+[0365] To accomplish the fast execution of only simulation
+of a model at a specific abstraction level, e.g., RTL model,
+mixed RTL/GL model, mixed TLM/RTL model, or mixed
+TLMW/RTL/GL model, in a distributed-processing-based par-
+allel simulation according to some embodiments of the inven-
+tive concept, the abstraction level of the model or at least one
+design object in the model may be automatically raised. Alter-
+natively, the model or the at least one design object may be
+optimized for fast simulation. Alternatively, a combination of
+the two methods may be used to modify the model or the at
+least one design object into a new model and the new model
+may be used as an s-DCP or dynamic information obtained
+from the simulation of the new model may be used as an
+s-DCP.
+
+[0366] According to some embodiments of the inventive
+concept, a result of the simulation ofa model at a high abstrac-
+tion model may be used when very large scale integration
+(VLSI) design is carried out at an ESL. In this manner, a
+model at a low abstraction level can be verified quickly. As a

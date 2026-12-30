@@ -1,0 +1,158 @@
+US 7,317,331 B2
+
+19
+
+transistors 2955 and 2965 and transistors 2960 and 2970, so
+that they can quickly pull up the high output of the two-to-
+one multiplexer 2615.
+
+On the other hand, when the ENABLE signal is high, the
+cross-coupling transistors 2245 and 2250 of the circuit 2200
+are ON. This, in turn, causes the circuit 2200 to latch its
+output. During this period, the high ENABLE signal turns
+off the transistors 2965 and 2970, which disables the pull-up
+functionality of the pull-up transistors of the sixth section
+2930.
+
+FIG. 30 illustrates a block diagram representation of the
+interconnect/storage circuit 2200 of FIG. 22. This block
+diagram represents this circuit in terms of an interconnect
+circuit 3010 and a latch 3005 that is built in the output stage
+of the interconnect circuit 3010. FIG. 30 illustrates the latch
+to be driven by a latch enable signal.
+
+Ill. Alternative Architectures
+
+FIGS. 15, 20, and 21 illustrated several configurable
+circuit architectures that included the invention’s circuits
+(e.g., the invention’s interconnect/storage circuits). Other
+embodiments, however, use the invention’s circuits in other
+architectures. One such architecture is illustrated in FIGS.
+31-36.
+
+As shown in FIG. 31, this architecture is formed by
+numerous configurable tiles 3105 that are arranged in an
+array with multiple rows and columns. In FIGS. 31-36, each
+configurable tile includes a sub-cycle reconfigurable three-
+input LUT 3110, three sub-cycle reconfigurable input-select
+multiplexers 3115, 3120, and 3125, and two sub-cycle
+reconfigurable routing multiplexers 3130 and 3135. Other
+configurable tiles can include other types of circuits, such as
+memory arrays instead of logic circuits.
+
+In FIGS. 31-36, an input-select multiplexer is an inter-
+connect circuit associated with the LUT 3110 that is in the
+same tile as the input select multiplexer. One such input
+select multiplexer receives several input signals for its
+associated LUT and passes one of these input signals to its
+associated LUT.
+
+In FIGS. 31-36, a routing multiplexer is an interconnect
+circuit that at a macro level connects other logic and/or
+interconnect circuits. In other words, unlike an input select
+multiplexer in these figures that only provides its output to
+a single logic circuit (i.e., that only has a fan out of 1), a
+routing multiplexer in some embodiments either provides its
+output to several logic and/or interconnect circuits (i.e., has
+a fan out greater than 1), or provides its output to other
+interconnect circuits.
+
+FIGS. 32-36 illustrate the connection scheme used to
+connect the multiplexers of one tile with the LUT’s and
+multiplexers of other tiles. This connection scheme is further
+described in U.S. Application entitled “Configurable IC with
+Routing Circuits with Offset Connections”, filed concur-
+rently with this application with the Ser. No. 11/082,193.
+This application is incorporated herein by reference.
+
+In the architecture illustrated in FIGS. 31-36, each tile
+includes one three-input LUT, three input-select multiplex-
+ers, and two routing multiplexers. Other embodiments,
+however, might have a different number of LUT’s in each
+tile, different number of inputs for each LUT, different
+number of input-select multiplexers, and/or different number
+of routing multiplexers. For instance, some embodiments
+might employ an architecture that has in each tile: one
+three-input LUT, three input-select multiplexers, and eight
+routing multiplexers. Several such architectures are further
+described in the above-incorporated patent application.
+
+10
+
+40
+
+20
+
+In some embodiments, the examples illustrated in FIGS.
+31-36 represent the actual physical architecture of a con-
+figurable IC. However, in other embodiments, the examples
+illustrated in FIGS. 31-36 topologically illustrate the archi-
+tecture of a configurable IC (i.e., they show connections
+between circuits in the configurable IC, without specifying
+1) a particular geometric layout for the wire segments that
+establish the connection, or even (2) a particular position of
+the circuits). In some embodiments, the position and orien-
+tation of the circuits in the actual physical architecture of a
+configurable IC is different from the position and orientation
+of the circuits in the topological architecture of the config-
+urable IC. Accordingly, in these embodiments, the IC’s
+physical architecture appears quite different from its topo-
+logical architecture. For example, FIG. 37 provides one
+possible physical architecture of the configurable IC 3100
+illustrated in FIG. 31. This and other architectures are further
+described in the above-incorporated patent application.
+
+IV. Clock Distribution and Sub-Cycle Signal Generation
+Schemes
+
+Several embodiments were described above by reference
+to examples of sub-cycle reconfigurable circuits that operate
+based on four different sets of configuration data. In some of
+these examples, a reconfigurable circuit receives its four
+different configuration data sets sequentially in an order that
+loops from the last configuration data set to the first con-
+figuration data set. Such a sequential reconfiguration scheme
+is referred to as a 4 “loopered” scheme.
+
+To facilitate this 4 loopered scheme, some embodiments
+use a tiered multiplexer structure that uses the clocks signals
+CLK, ST0, and ST1, as described above. Some of these
+embodiments globally distribute the differential pair of CLK.
+and CLK signals, while locally generating the differential
+signals STO, STO, ST1, and STT. FIG. 38 illustrates an
+example of how the differential pairs of clock signals CLK
+and CLK are distributed by some embodiments. As shown
+in this figure, some embodiments use a global clock gen-
+erator 3805 to generate the differential clock signals CLK
+and CLK.
+
+In the example illustrated in FIG. 38, the global clock
+generator 3805 is outside of the configurable tile arrange-
+ment 3810 (e.g., the generator 3805 might be on a differen
+circuit than the IC that includes the configurable tile arrange-
+ment 3810, or it might be partially or completely on the IC
+that includes the arrangement 3810 but positioned outside o
+the arrangement). However, in other embodiments, this
+global clock generator can be placed within the configurable
+tile arrangement 3810.
+
+Through clock distribution tree structure, the differentia
+clock signals generated by the generator 3805 are routed to
+the configurable logic and interconnect circuits in the tile
+arrangement. In some embodiments, this tree structure is a
+combination of a recursive H tree structure that at its lowes
+leaf level becomes fishbone tree structures. Other embodi-
+ments might use other well known clock distribution archi-
+tectures.
+
+In some embodiments, the globally distributed differentia
+clock signals CLK and CLK are received by two loca
+sub-cycle signal generators 3820 and 3825 in each tile, as
+illustrated in the enlarged view 3815 ofa tile in FIG. 38. The
+local generator 3825 in each tile provides the differentia.
+clock pair STO and STO, and pair ST1 and STT, for the tiered
+multiplexer structures that retrieve and provide configura-
+tion data sets to the routing multiplexers of the tile. The loca
+generates 3820 in each tile provides the differential signa’
+pair STO and STO, and pair ST1 and STI, for the tiered
+

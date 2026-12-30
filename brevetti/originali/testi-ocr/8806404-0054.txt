@@ -1,0 +1,162 @@
+US 8,806,404 B2
+
+35
+AND gate 1970 unless the output of the SC gate 1940 is “1”
+and at least one of the User SC gate (input 1962) and the Static
+SC gate (input 1964) is “1”.
+
+If the SC gate 1940 is set to “1” for a particular set of
+sub-cycles, then it is possible to block the clock signal from
+reaching the select driver 1910 in that particular set of sub-
+cycles. The clock signal of some embodiments can be blocked
+at every instance of the sub-cycles in that particular set. The
+clock can be blocked at some instances of the sub-cycles in
+that particular set and allowed to pass in other instances of the
+sub-cycles of that particular set in some embodiments. The
+gating circuitry illustrated in FIG. 19A allows the clock to be
+blocked either in every instance of any given sub-cycle or in
+instances selected by the user design.
+
+In some embodiments, the Static SC gate on input 1964
+will be defined to be “1” by the placement and routing pro-
+cesses (e.g., performed by a computer program) when there
+are no sub-cycles in which the clock input of the select driver
+1910 needs to be blocked intermittently. If the static SC-gate
+is set to “1”, then the configurable circuit will not be recon-
+figured in any sub-cycle in which the SC gate 1940 is set to
+“1, Alternatively, if there are sub-cycles in which the clock
+input of the select driver 1910 needs to be blocked intermit-
+tently, the Static SC gate 1964 will be defined to be “0” by the
+placement and routing program and the User SC gate will be
+set to “1” by a user-signal whenever the output of the config-
+urable circuit is not relevant. For example, the User SC gate
+will be set to “1” when a program running on the configurable
+IC will be unaffected by the output of that configurable cir-
+cuit, either because the circuit is never used in that particular
+sub-cycle or because the output happens to be irrelevant in a
+specific instance of that sub-cycle.
+
+While the IC ofsome embodiments use the specific circuits
+shown in FIG. 19A, in the IC of other embodiments, different
+arrangements of circuits are implemented to control when the
+clock input of the select driver will be blocked. For example,
+the gating circuitry of some embodiments uses an SC gate to
+determine in which sub-cycles to skip reconfiguration by
+blocking the clock signal without a NAND gate 1950 or OR
+gate 1960. FIG. 19B illustrates an alternate set of circuits that
+allows a signal from the user design to unilaterally block
+reconfiguration for a row of circuits. In this figure, AND-gate
+1960 and the Static SC gate input 1964 are omitted and
+NAND-gate 1950 has been replaced with NOR-gate 1990.
+Logic table 1995 shows which sets of inputs from various
+sources will allow or block the sub-cycle clock signal on input
+line 1922. Logic table 1995 replaces logic table 1980 because
+the circuits that determine whether to block the clock signal
+are different in FIGS. 19A and 19B.
+
+The set of circuits shown in FIG. 194A can skip reconfigu-
+ration of the reconfigurable circuits (not shown) driven by
+select driver 1910 in specific sub-cycles (e.g., sub-cycles 1, 3,
+and 6). This happens when the SC gate for that cycle is set to
+skip those cycles and the static SC gate (always on or always
+off according to its configuration setting) is set to allow gat-
+ing. Alternatively, it can happen when the SC gate for that
+sub-cycle is set to skip those sub-cycles and the User SC gate
+(set on or off by a user design signal) is set to allow gating.
+
+However, the set of circuits in FIG. 19A does not allow
+both (1) gating in particular sub-cycles in all user cycles and
+(2) gating all sub-cycles; unless the user design takes full
+control in every sub-cycle. For the gating circuitry illustrated
+in FIG. 19A, the only way to (1) skip reconfiguration in
+sub-cycles 1, 3, and 6 in every user cycle and (2) skip all
+sub-cycles in some user cycles is to have all the SC gate bits
+set to allow gating and turn the User SC gate on only in SC1,
+
+5
+
+15
+
+we
+oa
+
+50
+
+a
+on
+
+36
+
+SC3, and SC6 during user cycles when the circuit is in use and
+turn the User SC gate on in all sub-cycles during user cycles
+when the circuit is not in use.
+
+In contrast, in the gating circuitry illustrated in FIG. 19B,
+the sub-cycle gating bits defined in the layout of the IC gate
+the clock in the specific sub-cycles and the user design can
+send a signal to just switch off the clock for all sub-cycles. In
+the IC of some embodiments that use the gating circuitry
+illustrated in FIG. 19B, the user design signal is only activated
+for an integer number of user cycles.
+
+Gating for a full user cycle is one way to ensure that once
+the user design allows the circuits to reconfigure again, the
+configuration has the intended value. For example, configu-
+rations could be set only in SC5, SC6, and SC7. The select
+driver could be gated in SC 0-4 (in every user cycle) due to the
+sub-cycle gating bits. In such a case, the reconfigurable circuit
+driven by the select driver would reconfigure in sub-cycles
+5-7 and would maintain the configuration set in SC7 for
+sub-cycles 0-4). A user design signal that blocks reconfigu-
+ration for exactly ten user cycles blocks every reconfiguration
+from SCn in one user cycle to SC(n-1) ten user cycles later
+(where n is an integer from 0 to 7 and n-1 represents the
+previous sub-cycle e.g., if n=O then n-1=7). For ten user
+cycles, the configuration would remain as it was set in SC(n-
+1) of the user cycle in which the user design signal was first
+received. When the user signal gating ends at the beginning of
+SCn (ten user cycles later), the reconfigurable circuit still has
+the configuration of SC(n-1) (from ten user cycles before).
+The user design signal is not the only signal that can block the
+select driver from reconfiguring. Accordingly, if the user
+design signal ceases during a sub-cycle that is gated due to the
+setting of the SC gate, then the configuration will be main-
+tained until the next sub-cycle in which the reconfigurable
+circuit is scheduled to reconfigure (by the SC gate).
+
+When using the gating circuitry of FIG. 19B, if SCn is
+sub-cycle 5, 6, or 7, then the removal of the user design gating
+signal allows the circuit to reconfigure right away (to the
+configuration of SCn). IfSCn is sub-cycle 0, 1, 2, 3, or 4, then
+the row does not reconfigure because the select driver is still
+gated in SCn due to the static SC gate settings. Since the row
+has not reconfigured since SC(n-1) of ten user cycles before,
+the row is still in the same configuration as it would have been
+without the user signal gating. For example, ifnis “2” then the
+user design signal started gating the select driver after sub-
+cycle 1. In sub-cycle 1, the select driver had been gated by the
+SC gate since SCO and therefore still had the same contigu-
+ration as in SC7 (of the previous user cycle). That configura-
+tion would be maintained (because of the user design signal)
+until SC2 (ten cycles later). In SC2, the configuration is
+supposed to be the same as configuration SC7 (ordinarily
+because the SC gate settings blocked reconfiguration since
+SC7). Therefore the configuration will be what it should be
+after the user design signal is removed.
+
+In contrast, if the user design gating signal is not main-
+tained for an integer number of user cycles, some other pro-
+visions for reconfiguring after a user design gating signa
+ends can be made. Otherwise, the wrong configuration will be
+set after the user design gating signal ends. For example,
+configurations could be set in SC5, SC6, and SC7, while SC
+0-4 are gated (and thus maintain the same configuration as se
+in SC7). The user design signal could be gated from SC6 in
+one user cycle to SCO ten user cycles later (i.e., not an non-
+integer multiple of the number of user cycles).
+
+The select driver is first gated (by the user design signal) a
+SC6. Accordingly, the configuration for the select driver’s
+reconfigurable circuit is set in of SC5 and maintained until the
+user design signal is turned off in SCO (ten user cycles later).
+

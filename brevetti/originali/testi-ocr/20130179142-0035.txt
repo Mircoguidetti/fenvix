@@ -1,0 +1,41 @@
+Patent Application Publication Jul. 11,2013 Sheet 340f37 US 2013/0179142 Al
+
+FIG. 28A
+
+Set current simulation time to 0 $598
+
+$602
+
+Examine current simulation times of respective local simulations while controlling
+the local simulations to be run in run-with-expected input/output mode
+
+$604
+
+Go to W when $606
+
+current simulation
+time of respective
+local simulations
+
+there rollback
+possibility in at least
+one local simulation run in the
+
+are the same as le) run-with-expected
+simulation end input/output End
+time mode?
+$608 Yes
+
+1. Obtain possible rollback time from local simulation having rollback
+possibility and calculate actual rollback time and actual roll-forward time
+2. Determined run-with-expected input/output mode or run-with-actual
+
+input/output mode for each local simulation
+3. Determine rollback or roll-forward for each local simulation for which
+run-with-actual input/output mode has been determined
+
+4. Control each local simulation for which run-with-actual input/output
+
+mode has been determined to perform rollback or roll-forward
+
+«) O)

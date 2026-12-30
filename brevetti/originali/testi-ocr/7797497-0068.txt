@@ -1,0 +1,157 @@
+US 7,797,497 B1
+
+23
+
+piece of memory is referred to as the “depth” of the memory.
+Accordingly, such memory is 2”-bits “deep”’.
+
+Typically, memory is much deeper than it is wide. For
+example, a block of memory could have words 16-bits long
+and 1024 memory locations (2!°) to store the words in. Such
+a memory would be 16-bits wide and 1024-bits deep.
+
+Memory is accessed by use of memory ports. A memory
+port for a block of memory allows memory words to be
+written to or read from the memory, once per time unit. Some
+memory ports are read/write memory ports that handle both
+read and write operations. FIG. 47 is a representation of a
+physical memory port. The memory 4750 has a single
+memory port. The port has (1) data input lines 4710 (repre-
+sented by one line) to write data to the memory, (2) memory
+address input lines 4720 (represented by one line) to specify
+the address to be accessed, (3) a read/write input line 4730 to
+specify whether to read to or write from the memory, (4) a
+clock input 4740, and (5) a data out line 4760 to read data
+from the memory.
+
+1. Multiple Logical Memory Ports
+
+In some embodiments, memory can be accessed every
+sub-cycle. Because this can be done in a sub-cycle, the
+memory can be accessed as many times per user cycle as there
+are sub-cycles per user cycle. For example, an embodiment
+with 4 sub-cycles per user cycle can access the memory 4
+times per user cycle.
+
+In some embodiments, multiple accesses per user cycle are
+presented to the user as multiple logical memory ports.
+Though the memory may have only one physical port, the
+repeated accesses manifest as independent logical memory
+ports, all accessing the same memory address in the same user
+cycle. Each logical port corresponds to a single physical port,
+plus a sub-cycle time slot.
+
+It should be noted that in some embodiments, the user
+might perceive each logical memory port of a memory of the
+reconfigurable IC as an actual physical memory port of a
+memory in the user design. Irrespective of whether the user
+perceives multiple logical memory ports or multiple physical
+memory ports, the user specifies a design that includes a
+memory that has multiple memory ports. The software tool
+provided by some embodiments takes the user’s design and
+maps accesses to a user-design memory through multiple
+ports during one user design cycle to multiple sub-cycle
+accesses to a memory in sub-cycle reconfigurable IC.
+
+FIG. 48 illustrates memory access from the physical point
+of view of the reconfigurable IC and the effective memory
+access as seen by the user’s design. The user’s design can
+operate as though there are four ports, all four accessible in
+one clock cycle. These four ports are referred to as logical
+ports as they do not correspond to four physical ports in the
+reconfigurable IC. The reconfigurable IC operates as though
+there is one port, accessible once per sub-cycle. Data-in lines
+4810a-d correspond to data-in line 4810 during each of four
+clock sub-cycles, data-out lines 4860a-d correspond to data-
+out line 4810 during each of four clock cycles. Memory
+address inputs 4820a-d correspond to memory address 4820
+during each of four clock sub-cycles. Read/write command
+inputs 4830a-d correspond to read/write command input
+4830 during each of four clock sub-cycles. Clock input 4840
+receives the clock signals at the frequency used by the recon-
+figurable IC; clock input 4840¢ receives the clock signals at
+the frequency used by the user’s design. The clock signals
+used by the reconfigurable IC are four times the frequency of
+the clock signals used by the user design. The memory 4850
+accessed by the physical ports and the memory 4855 accessed
+by the logical ports correspond to each other. In some
+
+=
+ca
+
+20
+
+24
+
+embodiments they are physically the same. In some embodi-
+ments they may be construed as different from each other.
+
+FIG. 48 illustrates that the memories receive clock signals
+that operate at user design cycle rate and at a sub-cycle rate.
+One of ordinary skill will realize that these presentation
+merely conceptually illustrate the effective operationa
+speeds of the memories in the user design and in the recon-
+figurable IC. To get these memories to operate at these rates,
+they might receive one or more other clock signals tha
+specify that they operate at the user design cycle rate or at the
+sub-cycle rate.
+
+FIG. 49 illustrates the operation of multiple memory
+accesses, from the point of view of the IC and the point o
+view of the user, for a four sub-cycle per user cycle IC. FIG.
+49 illustrates the mapping of two read operations through two
+logical ports of a memory in the user design to two read
+operations through one physical port of a memory in the
+reconfigurable IC during the first two sub-cycles. This figure
+also illustrates the mapping of two write operations through
+two logical ports ofthe memory in the user design to two write
+operations through the physical port of the memory in the
+reconfigurable IC during the last two sub-cycles. In the figure,
+two read operations and two write operations are performed,
+however, any combination of read and write operations can be
+performed.
+
+2. Narrowing Memory
+
+In some cases, the user’s requirements for the way the IC
+memory is arranged may be different from the physical
+memory arrangement on the IC. Some embodiments use a
+barrel shifter to present the memory on the configurable IC to
+the user as being narrower and deeper than it actually is. Inthe
+example illustrated in FIG. 50 the actual memory 5010 uses
+16-bit words and is 32 memory addresses deep (using 5 bits to
+provide 2°=32 memory addresses). Note that the use of the
+letter Z for memory location “31” does not indicate that there
+are only 26 words in the memory. These embodiments can
+present the memory to the user as being a memory arrange-
+ment 5020 2-bits wide and 256 memory addresses deep (us-
+ing 8 bits to provide 28-256 memory addresses).
+
+In this example, the configurable IC receives from the user
+a read command for a 2-bit word with 8-address bits. This
+includes 5-bits that tell the configurable IC what the actual
+memory location is, and 3-bits that tell the configurable IC
+which part of the 16-bit word at that memory location is
+required. Memory 5010 includes a 16-bit word 5030 at binary
+memory location “00000”. If the user’s design wants to read
+a 2-bit word such as the one at memory location 5040 it would
+provide the binary address “Q0000 100” (note, that the space
+is for clarity, not a required part of these embodiments) to the
+configurable IC.
+
+FIG. 51 illustrates an example of the process of extracting
+the specitied 2-bit word from the actual memory. In 5110, the
+configurable IC receives the address from the user’s design.
+In 5120, the configurable IC uses the first 5-bits, “OO000”, to
+find and read word 5030 out of the configurable IC memory.
+In 5130, the word is shifted to the right using a barrel shifter.
+The length of the shift is determined by the width of the word
+(2 bits) the user’s memory arrangement uses and the last
+3-bits of the provided 8-bit binary address.
+
+The number of bits that the word is shifted by is equal to the
+product of the width of the word the user’s design seeks, times
+the value of the last 3-bits of the user provided address. In
+binary, “100” means ““4”, and the width of the word the user
+seeks is 2-bits, so the word 5030 is shifted 8-bits to the right.
+In 5140 the configurable IC passes only the final two bits

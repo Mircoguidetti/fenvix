@@ -1,0 +1,28 @@
+U.S. Patent Mar. 31, 2009 Sheet 24 of 102 US 7,512,728 B2
+
+expansion
+
+: Lowbank
+
+x
+=
+oS
+a
+<
+2
+=
+eenneg
+.
+.
+
+; Via Lowbank
+
+Piggyback Board
+
+FIG, 24
+
+742 |
+
+CHAIN ‘\
+
+DATA_XSFR

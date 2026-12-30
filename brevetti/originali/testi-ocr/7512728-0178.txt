@@ -1,0 +1,158 @@
+US 7,512,728 B2
+
+149
+
+States 1321, 1322, and 1323 relate to inter-F PGA commu-
+nication where data is evaluated by the user’s design via the
+FPGA logic devices. Here, EVALFSMx generates the signals
+input_en, mux_en, and clk_en (item 1281 in FIG. 57) to the
+user’s logic. At state 1321, EVALFSMX generates the clk_en
+signal, which enables the second flip-flop ofall the clock edge
+register flip-flops in the user’s design logic in this cycle (see
+FIG. 19). The clk_en signal is otherwise known as the soft-
+ware Clock. Ifthe user’s memory type is synchronous, clk_en
+also enables the second clock of the memory read data double
+buffer 1251 in each memory block. The SRAM data output
+for each memory block are sent to the user’s design logic in
+this cycle.
+
+At state 1322, the EVALFSMx generates the input_en sig-
+nal to the user’s design logic to latch the input signals sent
+from the CPU by DMA transfer to the user’s logic. The
+input_en signal provides the enable input to the second flip-
+flop in the primary clock register (see FIG. 19).
+
+At state 1323, EVALFSMx generates the mux_en signal to
+turn on the multiplexing circuit in each FPGA logic device to
+start the communication with other FPGA logic devices in the
+array. As explained earlier, inter-FPGA wire lines are often
+multiplexed to efficiently utilize the limited pin resources in
+each FPGA logic device chip.
+
+At state 1324, EVALFSM waits for as long as EVAL=1.
+When EVAL=9, the evaluation period has completed and so,
+state 1325 requires that EVALFSMx turn off the mux_en
+signal.
+
+Ifthe number of memory blocks M (where M is an integer,
+including 0) is zero, the EVALFSMx returns to state 1320,
+where it remains idle if EVAL=0. In most cases, M>0 and
+thus, EVALFSMx proceeds to state 1326A/1326B. “M” is the
+number of memory blocks in the FPGA logic device. It is a
+constant from the user’s design mapped and configured in the
+FPGA logic device; it does not count down. If M>0, the right
+portion (memory access period) of FIG. 59 will be configured
+in the FPGA logic devices. If M-0, only the left portion
+(EVAL period) of FIG. 59 will be configured.
+
+State 1327 keeps the EVALFSMx ina wait state as long as
+SHIFTIN-0. When SHIFTIN=1, the previous FPGA logic
+device has completed its memory access and the current
+FPGA logic device is now ready to perform its memory
+access tasks. Alternatively, when SHIFTIN=1, the current
+FPGA logic device is the first logic device in the bank and the
+SHIFTIN input line is coupled to Vcc. Regardless, the receipt
+of the SHIFTIN=1 signal indicates that the current FPGA
+logic device is ready to perform memory access. At state
+1328, the memory block number N is set at N=1. This number
+N will be incremented at the occurrence of each loop so that
+memory access for that particular memory block N can be
+accomplished. Initially, N=1 and so, EVALFSMx will pro-
+ceed to access memory for memory block 1.
+
+At state 1329, EVALFSMx generates the select signal on
+line 1285 and the output_en signal on line 1284 to the FPGA
+bus driver FDO_MUXx 1249 to put the address and control
+signals of the Mem_Block_N interface 1253 onto the FPGA
+bus FD[63:32] or FD[31:0]. Ifa write operation is required,
+wr=1; otherwise, a read operation is required so wr=0. The
+EVALFSMx receives as one of its inputs the wr signal on line
+1287. Based on this wr signal, the proper select signal on line
+1285 will be asserted.
+
+When wr=1, the EVALFSMx proceeds to state 1330.
+EVALFSMx generates the select and output_en signals for
+the FD bus driver to put the write data of the Mem_Block_N
+1253 on the FPGA bus FD[63:32] or FD[31:0]. Thereafter,
+EVALFSMx waits one cycle to let the SRAM memory device
+
+25
+
+we
+oa
+
+150
+
+to complete the write cycle. EVALFSMx then goes to state
+1335 where the memory block number N is incremented by
+one; that is, N=N+1.
+
+However, if wr=0 at state 1329, a read operation is
+requested and EVALFSMx goes to state 1332 where it waits
+one cycle and then to state 1333 where it waits another cycle.
+At state 1334, EVALFSMx generates the rd_latch signal on
+line 1286 to let the memory read data double buffer 1251 of
+memory block N fetch the SRAM data out onto the FD bus.
+EVALFSMx then proceeds to state 1335, where the memory
+block number N is incremented by one; that is, N=N+1. Thus,
+if N=1 prior to the incrementing state 1335, N is now 2 so that
+subsequent memory accesses will be applicable for memory
+block 2.
+
+If the number of the current memory block N is less than or
+equal to the total number of memory blocks M in the user’s
+design (i.e., NSM), the EVALFSMx proceeds to state 1329,
+where it generates the particular select and output_en signals
+for the FD bus driver based on whether the operation is a write
+or a read. Then, the write or read operation for this next
+memory block N will take place.
+
+If, however, the number of the current memory block N is
+greater than the total number of memory blocks M in the
+user’s design (i.e., N>M), the EVALFSMx proceeds to state
+1336, where it turns on the SHIFTOUT output signal to allow
+the next FPGA logic device in the bank to access the SRAM
+memory devices. Thereafter, EVALFSMx proceeds to state
+1320 where itis idle until the Simulation system requires data
+evaluation among the FPGA logic devices (i.e., EVAL=1).
+
+FIG. 61 shows the Simulation write/read cycle in accor-
+dance with one embodiment of the present invention. FIG. 61
+shows at reference numeral 1366 the three periods in the
+Simulation write/read cycle—DMA data transfer period,
+evaluation period, and memory access period. Although not
+shown, itis implicit that a prior DMA transfer, evaluation, and
+memory access may have taken place. Furthermore, the tim-
+ing for data transfers to/from the low bank SRAM may differ
+from that of the high bank SRAM. For simplicity, FIG. 61
+shows one example where the access times for the low and
+high banks are identical. A global clock GCLK 1350 provides
+the clocking signal for all components in the system.
+
+The DATAXSEFR signal 1351 indicates the occurrence of
+the DMA data transfer period. When DATAXSFR=1 at trace
+1367, DMA data transfer is taking place between the main
+computing system and the FPGA logic devices or SRAM
+memory devices. Thus, data is provided on the FPGA high
+bank bus FD[63:32] 1359 and trace 1369, as well as the FPGA
+low bank bus FD[31:0] 1358 and trace 1368. The DONE
+signal 1364 indicates the completion of the memory access
+period by a logic 0 to 1 signal (e.g., trace 1390) or otherwise
+indicates the duration of the Simulation write/read cycle with
+a logic 0 (e.g., combination of edge of trace 1370 and edge of
+trace 1390). During the DMA transfer period, the DONE
+signal is at logic 0.
+
+At the end of the DMA transfer period, the DATAXSFR
+signal goes from logic 1 to 0, which triggers the onset of the
+evaluation period. Thus, EVAL 1352 is at logic 1 as indicated
+by trace 1371. The duration of the EVAL signal at logic 1 is
+predetermined and can be programmable. During this evalu-
+ation period, the data in the user’s design logic is evaluated
+with the clk_en signal 1353 which is at logic 1 as indicated by
+trace 1372, the input_en signal 1354 which is also at logic 1 as
+indicated by trace 1373, and the mux_en signal 1355 which is
+also at logic 1 for a longer duration than clk_en and input_en
+as indicated by trace 1374. Data is being evaluated within this
+particular FPGA logic device. When the mux_en signal 1355
+goes from logic 1 to 0 at trace 1374 and at least one memory

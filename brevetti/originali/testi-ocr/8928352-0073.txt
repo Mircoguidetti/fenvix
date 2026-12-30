@@ -1,0 +1,154 @@
+US 8,928,352 B2
+
+35
+
+input from the output of the short term storage 2110 which is
+directly distributed to the destination 2150 at the same time
+that the output passes through the feedback path 2130. By
+distributing the output of the routing circuit 2140 through the
+feedback path 2130 which reenters the routing circuit 2140,
+the storage element 2120 within the feedback path 2130 may
+store the output value for several clock cycles with out imped-
+ing the routing functionality of the routing fabric section
+2100. The feedback path therefore clears the routing path
+while simultaneously providing storage during subsequent
+clock cycles.
+
+As mentioned above, a direct connection is established
+through a combination of one or more wire segments and/or
+one or more vias. In some of these embodiments, a direct
+connection might include intervening non-configurable cir-
+cuits, such as (1) intervening buffer circuits in some embodi-
+ments, (2) intervening non-buffer, non-configurable circuits
+in other embodiments, or (3) a combination of such buffer and
+non-buffer circuits in yet other embodiments. In some
+embodiments, the feedback path 2130 includes a config-
+urable connection (e.g., include a configurable connection
+between the long term storage 2120 and the input of the
+circuit 2140).
+
+Tn some embodiments, one configuration data set controls
+both the short term storage 2110 and the long term storage
+2120 during each clock cycle (e.g., user-design clock cycle or
+sub-cycle). Accordingly, in these embodiments, the long term
+storage 2120 stores the output value only when the short term
+storage 2110 is not storing and vice versa. For instance,
+positive logic might enable the short term storage 2110 while
+negative logic might enable the long term storage 2120. By
+using one configuration data set 2170 and its complement
+value, the total number of configuration data needed to imple-
+ment the storage elements of the routing fabric section is
+reduced. Moreover, it should be apparent to one of ordinary
+skill in the art that the configuration data set 2170 of some
+embodiments include different sets of configuration data to
+control each storage element 2110 and 2120 (1e., the con-
+figuration data need not be shared between the storage ele-
+ments 2110 and 2120). In some such embodiments, the short
+and long term storage elements would not have to be operated
+in a complementary manner in each cycle (ie., one storage
+element does not have to store a value during one cycle while
+the other storage element is transparent during that cycle, as
+both storage elements can be transparent or storing during any
+cycle).
+
+Tn some embodiments, the configuration data set that con-
+trol the short 2110 and long 2120 term storage elements come
+at least partly from configuration data storage of the IC. In
+some embodiments (e.g., some embodiments that are not
+runtime reconfigurable), the configuration data storage stores
+one configuration data set (e.g., one bit or more than one bit)
+for all clock cycles. In other embodiments (e.g., some
+embodiments that are runtime reconfigurable and have runt-
+ime reconfigurable circuits), the configuration data storage
+stores multiple configuration data sets, with each set defining
+the operation of the storage elements 2110 and 2120 during a
+different clock cycle. The different clock cycles might be
+different user design clock cycles, or different sub-cycles of a
+user design clock cycle or some other clock cycle.
+
+As shown in FIGS. 21, the routing operations of the routing
+circuit 2140 are controlled by configuration data. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), this configuration data is one configuration
+data set for all clock cycles. However, in other embodiments
+(e.g., some embodiments that are runtime reconfigurable cir-
+cuits), the configuration data includes multiple configuration
+
+60
+
+36
+
+data sets, each set for defining the operation of the routing
+circuit 2140 during different clock cycles. The different clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle. U.S. patent application 11/081,859, now issued as U.S.
+Pat. No. 7,342,415, discloses circuitry for retrieving configu-
+ration data sets from configuration data storage in order to
+control the operation of interconnects and storage elements.
+
+In the discussion below, multiple other embodiments (such
+as those illustrated in FIGS. 24, 28-31, and 33) are described
+which illustrate two storage elements that are controlled from
+the same set of configuration data. Like the embodimen
+illustrated in FIG. 21, these other embodiments do not need to
+use one set of configuration data for a pair of storage ele-
+ments. Also, like the embodiment illustrated in FIG. 21, the
+configuration data sets can include one or more bits for al
+cycles, or can include different bits for different clock cycles
+(e.g., different configuration data sets for embodiments tha’
+are runtime reconfigurable and have runtime reconfigurable
+circuits).
+
+FIG. 22 presents an embodiment for implementing the
+storage functionality of the routing fabric section 2100 of
+FIG. 21. As shown in this figure, the circuit 2200 includes (1)
+a multiplexer 2210, (2) a first pair of pull-up PMOS transis-
+tors 2220, (3) a first pair of cross-coupling transistors 2230,
+(4) a first pair of inverting output buffers 2240, (5) an outpu
+pair of inverting output buffers 2245, (6) a pair of NMOS pass
+gate transistors 2250, (7) a second pair of pull-up PMOS
+transistors 2255, (8) a second pair of cross-coupling transis-
+tors 2260, and (9) a second pair of inverting output buffer
+2270.
+
+The sections 2280 and 22890 implement the short term
+storage and long term storage elements of FIG. 21 using CPL
+implementation similar to the one discussed with respect to
+FIG. 11. The short term storage element 2110 of FIG. 21 is
+implemented via the first pair of pull-up PMOS transistors
+2220, the first pair of cross-coupling transistors 2230, and the
+first pair of inverting output buffers 2240.
+
+In some embodiments, the multiplexer 2210 is imple-
+mented in accordance with circuit representation of FIG. 11
+while omitting the set of cross-coupled transistors 1145 and
+1150 that provide storage at the output stage as well as the
+level restoring transistors 1125 and 1130. The multiplexer
+2210 of such embodiments is formed by the four stages 1105,
+1110, 1115, and 1120 of FIG. 11. In such embodiments, the
+pull-up PMOS transistors 1820 are similar to the pull-up
+transistors 1125 and 1130, as they are placed after stage 1120
+of FIG. 11 and act as level restorers to quickly restore
+degraded high levels from the multiplexer 2210 passing into
+the short term storage element 2280 and to prevent leakage in
+the inverters 2240.
+
+In some embodiments, the multiplexer 2210 internally
+includes the level restoring transistors 2220 to restore the
+output signal before passing the values across the wire seg-
+ments of the routing fabric. In other embodiments, the mul-
+tiplexer 2210 internally includes the PMOS transistors 2220,
+cross-coupled transistors 2230, and inverting buffers 2240,
+like the multiplexer 1100 which internally includes the level
+restorers 1125 and 1130, cross-coupled transistors 1145 and
+1150, and inverting buffers 1135 and 1140 of FIG. 11.
+
+The long term storage element 2290 of some of these
+embodiments remains separate from the multiplexer 2210,
+while this storage element 2290 is part of the multiplexer
+2210 in other embodiments, as illustrated in FIG. 23. Specifi-
+cally, FIG. 23 illustrates both the short and long term storages
+2280 and 2290 as part of the internal multiplexer structure
+2310.
+

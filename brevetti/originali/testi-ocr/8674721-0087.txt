@@ -1,0 +1,106 @@
+US 8,674,721 B2
+
+63
+
+receiving a user design that specifies a plurality of user
+
+operations;
+assigning each of the plurality of user operations to at least
+one reconfigurable circuit for at least one reconfigura-
+tion cycle, wherein each reconfigurable circuit is recon-
+figured to perform different operations by different con-
+figuration data sets at different reconfiguration cycles;
+
+identifying a reconfigurable circuit that has an output that
+is not used during a particular reconfiguration cycle; and
+
+for the particular reconfiguration cycle, defining a particu-
+lar configuration data set for a particular reconfigurable
+storage circuit that is associated with the identified
+reconfigurable circuit, the particular configuration data
+set directing the particular reconfigurable storage circuit
+to hold a value from a reconfiguration cycle prior to the
+particular reconfiguration cycle in order to prevent
+unnecessary transitions at the output of the particular
+reconfigurable storage circuit.
+
+9. The method of claim 8, wherein the particular reconfig-
+urable storage circuit has an input that is directly connected to
+an output of the identified reconfigurable circuit.
+
+10. The method of claim 8, wherein the particular recon-
+figurable storage circuit passes a value during a reconfigura-
+tion cycle when configured by a first configuration data set
+and holds a value from a previous reconfiguration cycle when
+configured by a second configuration data set.
+
+11. The method of claim 8, wherein the identified recon-
+figurable circuit comprises the particular reconfigurable stor-
+age circuit.
+
+12. The method of claim 8, wherein the plurality of recon-
+figurable circuits comprises a plurality of reconfigurable
+interconnect circuits, wherein the identified reconfigurable
+circuit is a particular reconfigurable interconnect circuit.
+
+13. The method of claim 12, wherein each of the plurality
+of reconfigurable interconnect circuits comprises a set of
+inputs, at least one output, and a set of select lines to select a
+particular input from the set of inputs for connecting to said
+output.
+
+5
+
+20
+
+64
+
+14. The method of claim 13, wherein the particular recon-
+figurable storage circuit has an output that is directly con-
+nected to the selected particular input of the particular recon-
+figurable interconnect circuit.
+
+15. An electronic device comprising:
+
+a memory for storing sets of configuration data; and
+
+an integrated circuit (‘IC’) comprising:
+
+a plurality of configurable logic circuits for configurably
+performing computations; and
+
+a plurality of configurable interconnect/storage circuits
+for configurably passing signals to and from said plu-
+rality of configurable logic circuits,
+
+wherein each of the plurality of configurable intercon-
+nect/storage circuits comprises an interconnect cir-
+cuit and a plurality of configurable storage elements
+for configurably storing signals, each of the plurality
+of configurable storage elements for receiving a sig-
+nal from the interconnect circuit without an interven-
+ing configurable circuit.
+
+16. The electronic device of claim 15, wherein each of the
+plurality of configurable storage elements is configured inde-
+pendently from other configurable storage elements of the
+configurable interconnect/storage circuit.
+
+17. The electronic device of claim 15, wherein at least one
+of the plurality of configurable storage elements is configured
+to pass the signal received from the interconnect circuit.
+
+18. The electronic device of claim 17, wherein at least one
+of the plurality of configurable storage element is configured
+to store a previous output signal from the interconnect circuit.
+
+19. The electronic device of claim 15, wherein a config-
+urable interconnect/storage circuit acts as a plurality of
+latches when more than one of the plurality of configurable
+storage elements are configured to store signals received from
+the interconnect circuit.
+
+20. The electronic device of claim 15, wherein the plurality
+of configurable storage elements operate in parallel.
+
+* * So * oo

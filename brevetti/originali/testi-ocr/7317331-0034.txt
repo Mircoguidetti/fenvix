@@ -1,0 +1,11 @@
+U.S. Patent Jan. 8, 2008 Sheet 30 of 35 US 7,317,331 B2
+
+4800
+
+8 loopered mode 8 loopered mode
+and 2CLK1 and 2CLK2
+
+6 loopered mode 6 loopered mode
+and 2CLK1 and 2CLK2
+
+Figure 48

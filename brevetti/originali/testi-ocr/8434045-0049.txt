@@ -1,0 +1,33 @@
+U.S. Patent Apr. 30, 2013 Sheet 44 of 56 US 8,434,045 B1
+
+4605 4610 4615
+
+A first set A second set of
+of operations operations
+X Mhz X Mhz
+
+User design that performs
+a set of operations at
+X Mhz
+
+—)
+
+Partition into 4 A third sctof | A fourth sct of
+different sets operations operations
+of operations X Mhz, X& Mhz
+
+4625 4620
+
+4630
+- Lo
+Reconfigurable Reconfigurable Reconfigurable Reconfigurable
+IC performing IC performing IC performing IC performing
+the first set the second set of the third set of the fourth set of
+of operations operations operations operations
+4X Mhz 4X Mhz 4X Mhz 4X Mhz
+
+1* sub-cycle 2" sub-cycle 3" sub-cycle 4" sub-cycle
+
+User Cycle
+
+Fig. 46

@@ -1,0 +1,149 @@
+US 7,512,728 B2
+
+77
+
+cation to a four-board configuration involves moving the
+board6 further out and pairing board1 and board? together,
+and then pairing board3 and board6 together, as mentioned
+above.
+
+As described above, each logic device is coupled to its
+adjacent neighbor logic device and its non-adjacent neighbor
+logic device within one hop. Thus, in FIGS. 39 and 44, logic
+device 1577 is coupled to adjacent neighbor logic device
+1578 via interconnect 1547. Logic device 1577 is also
+coupled to non-adjacent logic device 1579 via one-hop inter-
+connect 1548. However, logic device 1580 is considered to be
+adjacent to logic device 1577 due to the wrap-around torus
+configuration with interconnect 1549 providing the coupling.
+
+Various board layouts are possible with the present inven-
+tion. Each board may hold any number of rows of FPGA
+chips, limited only by the physical dimensions of the system
+hardware. Interconnects between adjacent boards extend the
+FPGA array uniformly in one dimension. Thus, a single board
+with one row of four FPGA chips provides a 1x4 array. By
+adding a second board with one row of four FPGA chips and
+the proper interconnects, the array has been extended to 2x4.
+If the extension is due to the addition of more rows, the
+extension is vertical. In order to achieve this expandability,
+the I/O signals of the FPGA array in each board are grouped
+into two categories—Group C and Group S.
+
+Group C signals are connected to the next board by using
+connectors on the component side of the PCB. These connec-
+tors are at one edge of the FPGA array to facilitate short trace
+lengths and provide a lower number of signal layers for this
+PCB design. Group S signals are connected to the previous
+board by using connectors on the solder side of the PCB.
+These connectors are at the other edge of the FPGA array to
+facilitate short trace lengths and provide a lower number of
+signal layers for this PCB design. For example, referring now
+to FIG. 85, board 3 includes a single with exemplary FPGA
+chip FPGA0. The Group C component side signals are rep-
+resented by C1, C2, and C3 on one edge, while the Group S
+solder side signals are represented by S4, S5, and S6 on the
+other edge.
+
+As a general rule, two adjacent boards are interconnected
+by mating connectors of Group C and Group S of these two
+boards at the same edge. In other words, these two boards are
+interconnected to each other at the top edge or the bottom
+edge. However, the interconnect must not pass through the
+motherboard or other backplane to achieve high packaging
+density, short trace lengths, and better performance. In con-
+trast, the motherboard or backplane methods require all the
+connectors to be placed at only one edge of the board, thus
+forcing all I/O signals from the other edge of the FPGA array
+to be routed across the board. Today’s FPGA chip has over
+500 I/O pins and the number of interconnect signals reaches
+thousands. It may not be feasible to design a compact inter-
+connect system by using out-of-shelf connectors. The array
+layout design of the present invention of placing two-group
+connectors at both edges of the FPGA board doubles the
+maximum possible number of interconnect signals per board.
+Furthermore, the design of the present invention reduces the
+complexity of the PCB design.
+
+For those FPGA arrays with direct and one-hop connec-
+tions, odd and even boards utilize different connections
+between the I/O signals and the connectors. FIGS. 85-88
+show the various inter-board connection schemes for those
+FPGA boards with single-, dual-, triple, and quadruple-rows.
+For simplicity, only one column is shown for each board
+layout. The mating connectors at the interconnects are pairs
+
+60
+
+78
+of Group C and Group S connectors with the same pin posi-
+tion (X, Y coordinates on the board), such as C1 and S1, C2
+and S2, etc.
+
+In the single row configuration, FIG. 85 shows eight boards
+and as mentioned above, one column. Because only one col-
+umn is shown, only the first FPGA chip FPGAO of each board
+is shown. To illustrate the interconnect scheme, the first three
+boards will be examined. The north edge of board 1 is aligned
+with the north edge of board 2 and board 3. However, the
+north edges of board 1 and board 2 are interconnected, while
+the north edges of board 2 and 3 are not interconnected. Also,
+the south edges of board 1, board 2, and board 3 are aligned.
+However, only the south edges of boards 2 and 3 are inter-
+connected. Between board 1 and board 2, direct neighbor
+north connection C1, C2, and C3 in board 1 are coupled to
+north connection S1, $2, and $3 of board 2, respectively.
+However, only the C1-S1 connection is direct. The connec-
+tion C2-S2 is one-hop (between board 1 and board 3 via
+connectors C5 and $5) and C3-S3 is another one-hop (be-
+tween board 2 and termination via connector S6). Similarly,
+between board 2 and board 3, direct neighbor south connec-
+tion C4, C5, and Cé in board 2 are coupled to south connec-
+tion S4, S5, and S6 of board 3, respectively. However, only the
+C4-S4 comnection is direct. The connection C5-S5 is one-hop
+(between board 1 and board 3 via connectors C2 and S82) and
+C6-S6 is another one-hop (between board 2 and board 4 via
+connectors C3 and S3). Because only one row is provided in
+each board, the one-hop appears to be skipping boards. How-
+ever, as more rows of chips are added, the one-hop concept
+refers to the skipping of a chip. Thus, even in one board, the
+one-shop connection is between two chips that are not adja-
+cent to each other; that is, the connection has to skip over one
+chip between the two connecting chips.
+
+In the dual row configuration, FIG. 86 shows four boards
+and as mentioned above, one column. Because only one col-
+umn is shown, only the first two FPGA chips FPGA0 and
+FPGA1 of each board are shown. To illustrate the intercon-
+nect scheme, the first three boards will be examined. The
+north edge of board 1 is aligned with the north edge of board
+2 and board 3. However, the north edges of board 1 and board
+2 are interconnected, while the north edges of board 2 and 3
+are not interconnected. Also, the south edges of board 1,
+board 2, and board 3 are aligned. However, only the south
+edges of boards 2 and 3 are interconnected. Between board 1
+and board 2, direct neighbor north connection C1, C2, and C3
+in board 1 are coupled to north connection 81, 82, and S3 of
+board 2, respectively. However, only the C1-S1 connection is
+direct. The connection C2-S2 is one-hop (between chip
+FPGAL in board 1 and chip FPA0 in board 2 via connectors
+C5 and S5) and C3-S3 is another one-hop (between chip
+FPGAI in board 2 and chip FPGAO in board 1). Similarly,
+between board 2 and board 3, direct neighbor south connec-
+tion C4, C5, and C6 in board 2 are coupled to south connec-
+tion S4, 85, and S6 of board 3, respectively. However, only the
+C4-S4 connection is direct. The connections C5-S5 and
+C6-S6 are one-hop connections (one chip between the con-
+necting chips is skipped).
+
+Note that the inter-board interconnects are provided by the
+FPGA chips at the edges of each board. Also, the intercon-
+nects at the north edges are coupled together, while the inter-
+connects at the south edges are coupled together.
+
+A similar concept is utilized for the triple-row configura-
+tion shown in FIG. 87 and the quadruple-row layout of FIG.
+88. The interconnect scheme for the triple-row layout is sum-
+marized in the table provided in FIG. 89. Generally, as odd-
+numbered boards are installed, only connectors C1, C2, C3,
+84, S5, and S6 are loaded. For even-numbered boards, only

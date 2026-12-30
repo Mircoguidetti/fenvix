@@ -1,0 +1,61 @@
+U.S. Patent Jan. 27, 2015 Sheet 53 of 70 US 8,941,409 B2
+
+5300
+
+bd
+
+X
+
+b3
+}-+- 4920)
+Pp
+Ld
+p cs
+, i
+oF |
+ppl p2p3
+4956
+/
+
+2. 3
+4915
+Y
+hax <<] KMux <J
+sd
+
+— ) > a
+x x
+TH) Jay lyre
+|)
+o
+EN
+3 \ V
+5
+> po
+G
+
+V
+Beale s
+| uo
+
+Figure 53
+
+| 4905 -
+Via
+a
+3
+_
+
+fabric_cin ,
+
+x
+compare.
+RS
+co_sel
+bd
+a
+co (-4, 0)
+es
+che
+bd
+so_sel

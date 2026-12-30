@@ -1,0 +1,154 @@
+US 7,825,685 B2
+
+17
+
+write operation) by pulling either inverter’s input to a logic
+low, before a read or write operation the bit lines are equal-
+ized. Equalization is accomplished by holding EQ in a logic
+high state. This turns off transistor p1, which leaves the
+sources and drains of transistors p2 and p3 floating. Holding
+EQ at logic high also turns on transistors n1, n2, and n3. This
+shorts both bit lines to each other and Vz,-. Because of the
+large load capacitance when driving the bit lines, to avoid
+placing a current load on Vz, through either transistor n2 or
+n3, the size of transistor n1 is often made relatively larger than
+transistors n2 or n3. Because the bit lines are at complemen-
+tary logic values before the equalization operation, one of the
+lines connected to n1 will always be logic high, while the
+other is logic low. Thus, the bit line at a logic high is able to
+source current through transistor n1 to the bit line at a logic
+low, while the bit line at logic low is able to sink current from
+the bit line at logic high. When EQ is switched to a logic low
+state, transistor pl is turned on, driving the sources of tran-
+sistors p2 and p3 to the voltage supply. In addition, when EQ
+is switched to logic low, n1, n2 and n3 are turned off, leaving
+the bit lines floating at some intermediate voltage, Vppp.
+
+During a write operation, the complementary value being
+written is placed on BL and its complement, while the word
+line (e.g. WL1 to write to the first storage cell 850 in the
+column 800) is held at a logic high state. By holding the word
+line at logic high, both n4 and n5 are turned on, passing the
+values being driven at BL and its complement to the inputs of
+cross-coupled inverters 820 and 830. During storage, WL is
+held at logic low, thus turning off transistors n4 and n5, and
+inducing reinforcing feedback between inverters 820 and 830
+as described above.
+
+During a read operation, the word line (e.g. WLI to read the
+first storage cell 850 in the column 800) is held at logic high,
+and transistors n4 and n§ are turned on. When n4 and n5 are
+turned on, the values at the outputs of the inverters 820 and
+830 are passed to the bit lines (BL and its complement). If a
+logic low is held at the output of the inverter 830, for instance,
+BL is driven to a logic low by inverter 830, while a logic high
+at the output of inverter 820 drives BL’s complement to a
+logic high.
+
+The storage cell 850 may be used with any of the stages
+described below. In addition, one of ordinary skill in the art
+will recognize that the storage cell 850 may be implemented
+using different embodiments than described above. For
+example, the storage cell 850 could be implemented with
+different values of V ppp.
+
+FIG. 8B illustrates the timing diagram for the column 800
+of storage cells described in reference to FIG. 8A above. As
+shown, the timing diagram includes the signals CLK, EQ,
+WL1, WL2, BL and BL’s complement. Before a read or write
+operation, EQ is brought to a logic high to equalize the bit
+lines of the storage cell column 800. When WL1 is brought to
+a logic high, the cell is enabled to perform a read or write
+operation as described above in reference to FIG. 8A. When
+a write operation is performed, the value on BL and its
+complement is stored in the cross coupled inverters 820 and
+830 of the storage cell 850. When a read operation is per-
+formed, the value stored by the cross-coupled inverters 820
+and 830 is provided at the outputs (BL and its complement).
+Other storage cells 850 in the column 800 are read from or
+written to by activating other word lines (e.g. WL2 for the
+second cell in the column, etc.).
+
+D. Six Transistor SRAM with Single-Ended Read and
+Pre-Charge
+
+FIG. 9A illustrates a column 900 of 6-T single port SRAM
+storage cells 950 using pre-charge of the bit lines and allow-
+ing a single-ended read operation. As shown, the column 900
+
+40
+
+18
+
+includes multiple 6-T single port SRAM storage cells 950, a
+read/write port 910, three controllable pull-up transistor p1,
+p2, and p3, two cross-coupled pull-up transistors p4 and p5, a
+read/write pre-charge input (RW PRE), a sub-cycle read/
+write pre-charge input (SC*RW PRE), and a pair of comple-
+mentary bit line outputs (BL and its complement). As shown,
+the 6-T single port SRAM storage cell using pre-charge
+includes, a pair of cross-coupled inverters 920 and 930, two
+controllable pass transistors n1 and n2, a read/write word line
+input (e.g. RW WL1), a sub-cycle read/write word line input
+(e.g. SC*#RW WL1).
+
+The single-ended read reduces the average dynamic power
+because only one bit line is switched instead of two comple-
+mentary bit lines. The six transistor embodiment uses a
+smaller area than the ten transistor embodiment, allowing
+greater density of storage cells. Because there is no second
+port, both read and write operations are performed through
+the same port. In some instances, the bit line is connected
+through the read/write port 910 to a context switcher which
+will capture and re-time the data provided on the bit line. This
+context switcher may include a single-ended second stage
+connected to the read/write port 910, as will be described in
+reference to FIGS. 20A, and 20B below. In addition to a
+single-ended second stage, the context switcher 910 may
+include a decoder as described above in reference to FIG. 3,
+element 220.
+
+In order to avoid corrupting the contents of the storage cell
+during a single-ended read operation, the bit line to be read is
+pre-charged to a logic high. The RW input controls the dif-
+ferential read and write operation while the SC input controls
+the single-ended read operation. Pre-charging of the bit line is
+accomplished by holding SC*RW PRE in a logic low state.
+This turns on pull-up transistor p2, thus bringing BL to a logic
+high. In order to avoid corrupting the contents of the storage
+cell during a differential read operation, both bit lines (BL and
+its complement) are pre-charged to a logic high. Pre-charging
+of BL’s complement is accomplished by holding RW PRE at
+a logic low state. This turns on transistor p3, driving BL’s
+complement to a logic high value. When RW is held at a logic
+low state, transistor p1 is turned on, connecting the sources of
+cross-coupled transistors p4 and p5 to the voltage supply.
+
+During a write operation, both bit lines (BL and its comple-
+ment) are accessed through the read/write port 910. When
+writing data to the cell 950, the complementary value being
+written is placed on BL and its complement, while RW WL
+and SC*RW WL are held at logic high states. By holding RW
+WL and SC*RW WL at logic high, both n1 and n2 are turned
+on, passing the values being driven at BL and its complement
+to the inputs of cross-coupled inverters 920 and 930. During
+storage, RW WL and SC*RW WL are held at logic low, thus
+turning off transistors n1 and n2, and inducing positive feed-
+back between inverters 920 and 930 as described above. By
+holding RW’s complement at a logic low, p1 is turned on,
+enabling the cross-coupled pull-up transistors p4 and p5.
+
+During a single-ended read operation, only one of the bit
+lines is accessed through the read/write port 910, while the
+second bit line (BL’s complement) is left floating and is not
+accessed through the read/write port 910. During a read
+operation, RW and SC*RW WL are held at logic high, while
+RW PRE and SC*RW PRE are held at logic high, thus turning
+on transistors nJ and turning off transistors p1 and p2. The bit
+line is driven by the output of the inverter 930 through tran-
+sistor nl. Ifa logic low is held at the output of the inverter 930,
+for instance, BL is driven to a logic low by inverter 930.
+
+The storage cell 950 may be used with any of the single-
+ended latches described below. In addition, one of ordinary
+skill in the art will recognize that the storage cell 950 may be

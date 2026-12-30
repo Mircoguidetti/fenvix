@@ -1,0 +1,161 @@
+US 8,650,514 B2
+
+19
+
+FIG. 13 illustrates an example of a reconfigurable circuit
+1300 that is used to implement a rescaled user design. As
+illustrated, the reconfigurable circuit 1300 includes a local
+sub-cycle signal generator 1310, a context switcher 1320, a
+reconfigurable logic circuit 1330, a reconfigurable intercon-
+nect circuit 1340 and a configuration data storage 1350.
+
+The sub-cycle signal generator 1310 generates a reconfigu-
+ration signal p to the context switcher 1320, which uses the
+reconfiguration signal to load different configuration data set
+from configuration data storage 1350 to reconfigure the
+reconfigurable logic circuit 1330 and reconfigurable inter-
+connect circuit 1340 on every sub-cycle. In some embodi-
+ments, the sub-cycle signal generator 1310 includes a counter
+that increments once every sub-clock cycle.
+
+The configuration data storage 1350 includes four entries
+for the four different reconfiguration cycles in this example of
+a 4-loopered scheme. For some embodiments that use recon-
+figurable circuits to implement rescaling, a rescaled set of the
+circuits having four different phases (0°, 90°, 180°, and 270°)
+can be mapped to the four configuration data entries of the
+configuration data storage 1350. The entry 1360 of the con-
+figuration data storage 1350 stores the configuration of the
+circuit when the sub-cycle clock is at the first sub-cycle,
+which contains the configuration of the rescaled subset of the
+IC when the clock is at 0° phase. Likewise, the entry 1362
+corresponds to the second reconfiguration sub-cycle and con-
+tains the configuration of the rescaled region when the clock
+is at 90°. The entry 1364 corresponds to the third reconfigu-
+ration sub-cycle and contains the configuration of the res-
+caled region when the clock is at 180°. Finally in this
+example, the entry 1366 corresponds to the fourth reconfigu-
+ration sub-cycle and contains the configuration of the res-
+caled region when the clock is at 270".
+
+FIGS. 14a-14d illustrate an example of the contents of the
+configuration data storage entries by referencing the rescaling
+example of FIGS. 24-26. FIGS. 14a-14d illustrate the rel-
+evant elements of the rescaled circuit 260 that will be mapped
+into configuration data for the reconfigurable circuit 1300 of
+FIG. 13. Some embodiments map the sequential elements to
+available storage elements in the reconfigurable logic circuits
+1330 or the reconfigurable interconnect circuit 1340. Some
+embodiments map the combinational nodes to logic resources
+in the reconfigurable logic circuits 1330 and the connections
+between combinational nodes to routing resources in the
+reconfigurable interconnect circuits 1340.
+
+FIG. 14a graphically illustrates the portions of the rescaled
+circuit 265 that are stored in the entry 1360 as the configura-
+tion data for the first reconfiguration sub-cycle (0° phase). For
+some embodiments, configuration data for 0° phase includes
+all sequential elements operating at 0° phase (203, 231, 232,
+233, 235, and 236) and all combinational elements feeding
+these sequential elements (A'‘, C', D', B', and G'). In some
+embodiments, the entry 1360 also includes the sequential
+elements that serve as data sources during the 0° phase (e.g.,
+sequential elements 202, 243, 244, 245, 247, and 248).
+
+FIG. 146 graphically illustrates the portions of the rescaled
+circuit 265 that are stored in the entry 1362 as the configura-
+tion data for the second reconfiguration sub-cycle (90°
+phase). For some embodiments, configuration data for 90°
+phase includes all sequential elements operating at 90° phase
+(234, 237, and 238) and all combinational elements feeding
+these sequential elements (B, D, and F). In some embodi-
+ments, the entry 1362 also includes the sequential elements
+that serve as signal sources during the 90° phase (e.g., sequen-
+tial elements 231, 232, 235, and 236).
+
+FIG. 14¢ graphically illustrates the portions of the rescaled
+circuit 265 that are stored in the entry 1364 as the configura-
+
+45
+
+w
+2
+
+65
+
+20
+
+tion data for the third reconfiguration sub-cycle (180° phase).
+For some embodiments, configuration data for 180° phase
+includes all sequential elements operating at 180° phase (204,
+241, 242, 243, 245, and 246) and all combinational elements
+feeding these sequential elements (A, C, D, E, and G). In
+some embodiments, the entry 1364 also includes the sequen-
+ial elements that serve as signal sources during the 180°
+phase (e.g., sequential elements 201, 233, 234, 235, 237, and
+238).
+
+FIG. 14d graphically illustrates the portions of the rescaled
+circuit 265 that are stored in the entry 1366 as the configura-
+ion data for the fourth reconfiguration sub-cycle (270°
+phase). For some embodiments, configuration data for 270°
+phase includes all sequential elements operating at 270°
+phase (244, 247, and 248) and all combinational elements
+feeding these sequential elements (B', D', and F’). In some
+embodiments, the entry 1366 also includes the sequential
+elements that serve as signal sources during the 270° phase
+e.g., sequential elements 241, 242, 243, 245, and 246).
+
+In some embodiments, the rescaled circuit 265 goes
+through a retiming or re-scheduling transformation before
+being mapped to the reconfiguration sub-cycles. A retiming
+or rescheduling transformation in some embodiments is per-
+formed by moving components in the rescaled netlist from
+one phase to another (and hence between different reconfigu-
+ration sub-cycles) while maintaining logical relationships
+between components of the rescaled circuit. In some of these
+embodiments, the retiming or rescheduling transformation is
+performed in order to find an optimal mapping between the
+rescaled circuit and the reconfiguration sub-cycles (e.g., to
+optimize timing paths or to optimize configuration storage).
+
+The example illustrated in FIGS. 14a-d is based on the
+rescaled circuit 265 of stage 260 of FIGS. 2a-c. One of ordi-
+nary skill would realize that the operation to map elements
+from a rescaled circuit to configuration data for a reconfig-
+urable circuit 1300 could be performed on the optimized
+circuit 275 of stage 270 as well. For example, combinational
+elements in paths between the remaining zero degree sequen-
+tial elements of the optimized circuit 275 could be divided
+into different reconfiguration sub-cycles of the reconfig-
+urable circuit 1300. Some embodiments could divide the
+combinational elements based on constraints on timing
+delays.
+
+While the reconfigurable circuits described above recon-
+figure in sub-cycles of a user design clock cycle, one of
+ordinary skill in the art will understand that in some embodi-
+ments, the reconfiguration cycles are not part of a larger user
+design clock cycle. Accordingly, any features described
+herein as using sub-cycles can also be implemented in some
+embodiments with reconfiguration cycles that are not sub-
+cycles of a longer user design clock cycle. In some such
+embodiments, multiple reconfigurations of the reconfig-
+urable circuits are performed cyclically based on a reconfigu-
+ration clock cycle. In some such embodiments, some recon-
+figurable circuits reconfigure sequentially through a sequence
+of configurations over the course of multiple reconfiguration
+cycles, and then repeat the sequence of configurations mul-
+tiple times.
+
+IV. Performance Enhancement using Rescaling
+A. Data Throughput
+
+For some embodiments, rescaling a particular set of cir-
+cuits in an IC allows increased data throughput without using
+clocks of higher frequencies. As mentioned above, rescaling
+in some embodiments is an operation that transforms a subset
+of a netlist that operates in an original frequency into its
+logical equivalent that operate on a fractional frequency using
+fractional clock phases. Instead of operating the transformed
+

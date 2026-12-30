@@ -1,0 +1,197 @@
+US 8,806,404 B2
+
+53
+
+forms without departing from the spirit of the invention. For
+example, many of the storage circuits can be used in ICs other
+than the ones described above, including ICs that do not
+include configurable circuits (e.g., pure ASICs, processors,
+etc.). Thus, one of ordinary skill in the art would understand
+that the invention is not to be limited by the foregoing illus-
+trative details, but rather is to be defined by the appended
+claims.
+
+What is claimed is:
+
+1. A non-transitory machine readable medium storing a
+program which when executed by at least one processing unit
+generates a layout for an integrated circuit (IC) with recon-
+figurable circuits the program comprising sets of instructions
+for:
+
+receiving a plurality of sets of configuration values for
+
+configuring the reconfigurable circuits in a plurality of
+reconfiguration cycles;
+
+to reduce power consumption of the IC, modifying the sets
+
+of configuration values by preferentially re-assigns at
+least a subset of the sets of configuration values so that
+identical or similar sets of configuration values for each
+particular reconfigurable circuit in at least a subset of the
+reconfigurable circuits are assigned to adjacent recon-
+figuration cycles of the particular reconfigurable circuit;
+and
+
+storing the modified sets of configuration values as the
+
+layout for configuring the IC.
+
+2. The non-transitory machine readable medium of claim
+1, wherein the set of instructions for modifying the sets of
+configuration values comprises a set of instruction for swap-
+ping sets of configuration values among the reconfigurable
+circuits and reconfiguration cycles of the layout.
+
+3. The non-transitory machine readable medium of claim
+2, wherein the set of instructions for swapping sets of con-
+figuration values comprises sets of instructions for:
+
+assigning a set of configuration values previously assigned
+
+to a first reconfigurable circuit in a first reconfiguration
+cycle to a second reconfigurable circuit in a second
+reconfiguration cycle; and
+
+assigning a set of configuration values previously assigned
+
+to the second reconfigurable circuit in the second recon-
+figuration cycle to the first reconfigurable circuit in the
+first reconfiguration cycle.
+4. The non-transitory machine readable medium of claim
+3, wherein the first reconfiguration cycle is a same reconfigu-
+ration cycle as the second reconfiguration cycle.
+5. The non-transitory machine readable medium of claim
+1, wherein a first set of configuration values is similar to a
+second set of configuration values when most values of the
+first set of configuration values are the same as corresponding
+values of the second set of configuration values.
+6. The non-transitory machine readable medium of claim
+1, wherein the set of instructions for preferentially re-assign-
+ing similar sets of configuration values for the particular
+reconfigurable circuit in adjacent reconfiguration cycles com-
+prises sets of instructions for:
+assigning a first set of configuration values to the particular
+reconfigurable circuit in a first reconfiguration cycle;
+
+for each set of a plurality of different sets of configuration
+values, computing a cost for placing the set of configu-
+ration values in a second reconfiguration cycle for the
+reconfigurable circuit, wherein the cost for placing the
+set of configuration values in the second reconfiguration
+cycle is based on a number of bits in the set of configu-
+ration values that are not identical to corresponding bits
+in the first set of configuration values; and
+
+5
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+54
+
+based on the computed costs, assigning a particular set of
+configuration values from the plurality of different sets
+of configuration values to the particular reconfigurable
+circuit in the second reconfiguration cycle.
+7. The non-transitory machine readable medium of claim
+1, wherein a plurality of the reconfigurable circuits are recon-
+figurable look-up tables (LUTs).
+8. A non-transitory machine readable medium that stores a
+program which when executed by at least one processor gen-
+erates a layout for implementing a user design on an inte-
+grated circuit (IC) that comprises a plurality of reconfigurable
+circuits, the program comprises sets of instructions for:
+assigning a first set of configuration values to a reconfig-
+urable circuit in a first reconfiguration cycle;
+
+computing a first cost for assigning a second set of con-
+figuration values, to the reconfigurable circuit in a sec-
+ond reconfiguration cycle, wherein the second set of
+configuration values is different from the first set of
+configuration values, wherein the first cost is computed
+based on how many values of the second set of configu-
+ration values are different from corresponding values of
+the first set of configuration values;
+
+computing a second cost for assigning a third set of con-
+
+figuration values to the reconfigurable circuit in the sec-
+ond reconfiguration cycle, wherein the third set of con-
+figuration values is different from the first set of
+configuration values and the second set of configuration
+values, wherein the second cost is computed based on
+how many values of the third set of configuration values
+are different from corresponding values of the first set of
+configuration values;
+
+selecting a set of configuration values to assign to the
+
+reconfigurable circuit in the second reconfiguration
+cycle based at least partly on the computed first and
+second costs; and
+
+assigning the selected set of configuration values to the
+
+reconfigurable circuit in the second reconfiguration
+cycle.
+
+9. The non-transitory machine readable medium of claim
+8, wherein the first cost is greater than the second cost when
+a fraction of values of the first set of configuration values that
+are different from the second set of configuration values is
+greater than the fraction of values of the first set of configu-
+ration values that are different from the third set of configu-
+ration values.
+
+10. The non-transitory machine readable medium of claim
+8, wherein the program further comprises sets of instructions
+for:
+
+for each of a plurality of different sets of configuration
+
+values, computing a cost for assigning that set of con-
+figuration values to the reconfigurable circuit in the sec-
+ond reconfiguration cycle, wherein the cost computed
+for a particular set of configuration values is at least
+partly dependent on how different the set of configura-
+tion values is from the first set of configuration values;
+and
+
+assigning a set of configuration values to the reconfigurable
+
+circuit in the second reconfiguration cycle based at least
+partly on the computed costs for the plurality of different
+sets of configuration values.
+
+11. The non-transitory machine readable medium of claim
+8, wherein the second reconfiguration cycle is between the
+first reconfiguration cycle and a third reconfiguration cycle,
+wherein the program further comprises sets of instructions
+for:
+
+assigning a fourth set of configuration values to the recon-
+
+figurable circuit in the third reconfiguration cycle; and

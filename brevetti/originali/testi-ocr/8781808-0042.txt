@@ -1,0 +1,51 @@
+Figure 30 (continued)
+
+2: run_with_actual_data_mode
+
+{
+
+output a signal INPUT_SEL() so that INPUT_SELQ selects an actual input from
+
+COMM_SYNCH():
+
+control to perform a simulation run with an input and to get an output:
+
+output an actual output to COMM_SYNCH();
+if UNPUT_COMP()
+{state = run_with_expected_data_mode:
+
+output a signal of the possibility of run_with_expected_data to COMM_SYNCH():
+
+generate a checkpoint: }
+}
+3: rollback_mode
+{
+get the rofllback_time from COMM_SYNCH(;
+if(rollback_time < current_simulation_time)
+{rollback(nearest_checkpoint)
+state = run_with_actual_data_mode:}
+elsif(rollback > current_simulation_time)
+state = rollforward_mode:
+else
+state = run_with_actuai_data_mode:
+
+}
+
+4: rollforward_mode
+{
+while(roliback_time = cuttent_simulation_time)
+state = run_with_actual_data_mode:
+
+}
+
+process_end:
+
+ralltoward():
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 40 of 55
+
+US 8,781,808 B2

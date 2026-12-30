@@ -1,0 +1,156 @@
+US 7,512,728 B2
+
+93
+
+state machine in each chip to schedule inputs from other
+chips, schedule outputs to other chips, and schedule updates
+of internal flip-flops based on the reference clock.
+
+Using the same shift register circuit introduced in the dis-
+cussion above associated with FIGS. 75(A), 75(B), 76(A),
+and 76(B), FIG. 79 shows one example of the timing resyn-
+thesis circuit. The basic three flip-flop shift register design has
+been transformed into a functionally equivalent circuit. Chip
+2430 includes the original internal clock generating logic
+2435 coupled to a register 2443 via line 2448. The clock logic
+2435 generates the CLK signal. A first finite state machine
+2438 is also coupled to the register 2443 via line 2449. Both
+the register 2443 and the first finite state machine 2438 are
+controlled by a design-independent global reference clock.
+
+The CLK signal is also delivered across chips 2432 and
+2433 before it arrives at chip 2434. In chip 2432, a second
+finite state machine 2440 controls a register 2445 via line
+2462. The CLK signal travels to register 2445 via line 2461
+from register 2443. Register 2445 outputs the CLK signal to
+the next chip 2433 via line 2463. Chip 2433 includes a third
+finite state machine 2441 which controls a register 2446 via
+line 2464. The register 2446 outputs the CLK signal to chip
+2434.
+
+Chip 2431 includes the original flip-flop 2436. A register
+2444 receives the input S,,, and outputs the input S,,, to the D,
+input of flip-flop 2436 via line 2452. The Q, output of the
+flip-flop 2436 is coupled to register 2466 via line 2454, A
+fourth finite state machine 2439 controls the register 2444 via
+line 2451, register 2466 via line 2455, and the flip-flop 2436
+via the latch enable line 2453. The fourth finite state machine
+2439 also receives the original clock signal CLK from chip
+2430 via line 2450.
+
+Chip 2434 includes the original flip-flop 2437, which
+receives the signal from register 2466 in the chip 2431 at its
+D, input via line 2456. The Q, output of the flip-flop 2437 is
+coupled to register 2447 via line 2457. A fifth finite state
+machine 2439 controls the register 2447 via line 2459, and the
+flip-flop 2437 via the latch enable line 2458. The fifth finite
+state machine 2442 also receives the original clock signal
+CLK from chip 2430 via chips 2432 and 2433.
+
+With timing resynthesis, the finite state machines 2438-
+2442, registers 2443-2447 and 2466, and the single global
+reference clock are used to control signal flow across multiple
+chips and update internal flip-flops. Thus, in chip 2430, the
+distribution of the CLK signal to other chips is scheduled by
+the first finite state machine 2438 via the register 2443. Simi-
+larly, in chip 2431, the fourth finite state machine 2439 sched-
+ules the delivery of the input S,, to the flip-flop 2436 via
+register 2444 as well as the Q, output via register 2466. The
+latching function of the flip-flop 2436 is also controlled by a
+latch enable signal from the fourth finite state machine 2439.
+The same principle holds for the logic in the other chips
+2432-2434. With such tight control of inter-chip input deliv-
+ery schedule, inter-chip output delivery schedule, and internal
+flip-flop state updating, inter-chip hold-time violations are
+eliminated.
+
+However, the timing resynthesis technique requires the
+transformation of the user’s circuit design into a much larger
+functionally equivalent circuit including the addition of finite
+state machines and registers. Typically, the additional logic
+necessary to implement this technique takes up to 20% of the
+useful logic in each chip. Furthermore, this technique is not
+immune to clock glitch problems. To avoid clock glitches,
+designers using the timing resynthesis technique must take
+additional precautionary steps. One conservative design
+approach is to design the circuit so that the inputs to a logic
+device utilizing gated clocks are not changed at the same time.
+
+40
+
+65
+
+94
+
+An aggressive approach uses the gate delays to filter the
+glitches so that they do not impact the rest of the circuit.
+However, as stated above, timing resynthesis requires some
+additional non-trivial measures to avoid clock glitches.
+
+The various embodiments of the present invention, which
+solve both the hold time and clock glitch problems, will now
+be discussed. During configuration mapping of the user
+design into the software model of the RCC computing system
+and the hardware model of the RCC array, latches shown in
+FIG. 18(A) are emulated with a timing insensitive glitch-free
+(TIGF) latch in accordance with one embodiment of the
+present invention. Similarly, design flip-flops shown in FIG.
+18(B) are emulated with a TIGF flip-flop in accordance with
+one embodiment of the present invention. These TIGF logic
+devices, whether in the form ofa latch or flip-flop, can also be
+called emulation logic devices. The updates of the TIGF
+latches and flip-flops are controlled with a global trigger
+signal.
+
+In one embodiment of the present invention, not all of the
+logic devices found in the user design circuit are replaced
+with the TIGF logic devices. A user design circuit includes
+those portions that are enabled or clocked by the primary
+clocks and other portions that are controlled by gated or
+derived clocks. Because hold time violations and clock
+glitches are issues for the latter case where logic devices are
+controlled by gated or derived clocks, only these particular
+logic devices that are controlled by gated or derived clocks are
+replaced with the TIGF logic devices in accordance with the
+present invention. In other embodiments, all logic devices
+found in the user design circuit are replaced with the TIGF
+logic devices.
+
+Before discussing the TIGF latch and flip-flop embodi-
+ments of the present invention, the global trigger signal will
+be discussed. Generally, the global trigger signal is used to
+allow the TIGF latches and flip-flops to keep its state (i.e.,
+keep the old input value) during the evaluation period and
+update its state (i.e., store the new input value) during a short
+trigger period. In one embodiment, the global trigger signal,
+shown in FIG. 82, is separate from and derived from
+the ~EVAL signal discussed above. In this embodiment, the
+global trigger signal has a long evaluation period followed by
+a short trigger period. The global trigger signal track
+s the ~EVAL signal during the evaluation period and at the
+conclusion of the EVAL cycle, a short trigger signal is gen-
+erated to update the TIGF latches and flip-flops. In another
+embodiment, the ~EVAL signal is the global trigger signal,
+where
+the ~EVAL signal is at one logic state (e.g., logic 0) during the
+evaluation period and at another logic state (e.g., logic 1)
+during non-evaluation or TIGF latch/flip-flop update periods.
+
+The evaluation period, as discussed above with respect to
+the RCC computing system and RCC hardware array, is used
+to propagate all the primary inputs and flip-flop/latch device
+changes into the entire user design, one simulation cycle at a
+time. During the propagation, the RCC system waits until all
+the signals in the system achieve steady-state. The evaluation
+period is calculated after the user design has been mapped and
+placed into the appropriate reconfigurable logic devices (e.g.,
+FPGA chips) of the RCC array. Accordingly, the evaluation
+period is design-specitic; that is, the evaluation period for one
+user design may be different from the evaluation period for
+another user design. This evaluation period must be long
+enough to assure that all the signals in the system are propa-
+gated through the entire system and reach steady-state before
+the next short trigger period.
+
+The short trigger period occurs adjacent in time to the
+evaluation period, as shown in FIG. 82. In one embodiment,

@@ -1,0 +1,151 @@
+US 8,683,410 B2
+
+11
+
+sub-cycles of a sub-cycle reconfigurable IC. In other words,
+the invention’s optimizer optimizes the assignment of IC-
+design components to different operational circuit sites,
+where some of the operational circuit sites exist in different
+sub-cycles. Accordingly, the optimizer concurrently opti-
+mizes the physical-location and sub-cycle assignments of the
+IC-design components.
+
+Assigning a particular IC-design component to a particular
+operational circuit site that is defined at a particular physical
+circuit site in a particular sub-cycle, means that the reconfig-
+urable circuit at the particular physical circuit site is contig-
+ured during the particular sub-cycle to perform the operation
+of the particular IC-design component (i.e., means that the
+reconfigurable circuit at the particular physical circuit site is
+to be assigned a configuration data set during the particular
+sub-cycle that would configure the reconfigurable circuit to
+perform the operation of the particular IC-design compo-
+nent).
+
+FIG. 19 illustrates an example of this concurrent optimi-
+zation for the examples illustrated in FIGS. 14 and 17. FIG. 19
+has numerous rows, where each row illustrate a particular
+assignment of the seventy-two components 1405 in the IC
+design 1400 of FIG. 14 to seventy-two operational circuit
+sites of the reconfigurable IC design 1700 of FIG. 17. For
+instance, the top row 1905 in this figure illustrates an initial
+assignment of the seventy-two components 1405. As shown
+in this top row, the initial assignment includes fourteen IC-
+design components in sub-cycle 1, fifteen IC-design compo-
+nents in sub-cycle 2, fourteen IC-design components in sub-
+cycle 3, and seventeen IC-design components in sub-cycle 4.
+
+The first row 1905 and the second row 1910 of FIG. 19
+illustrate the reassignment 1970 of one of the IC-design com-
+ponents from one operational circuit site within the second
+sub-cycle to another operational circuit site within the second
+sub-cycle. Similarly, the second and third rows 1910 and
+1915 illustrate the reassignment 1975 of a component from
+one operational circuit site within the third sub-cycle to
+another operational circuit site within the third sub-cycle. The
+movements illustrated between the first and second rows and
+between the second and third rows are simply movements in
+the x- and y-locations of the assignments of an IC-design
+component during a particular sub-cycle.
+
+The invention’s optimizer, however, also allows for the
+reassignment of the operation of an IC-design component to
+a different sub-cycle. In other words, the invention’s opti-
+mizer allows for the reassignment of an IC-design component
+to a different operational circuit site (that can be at the same
+physical circuit site or at a different physical circuit site) ina
+different sub-cycle.
+
+FIG. 19 illustrates two examples of such temporal move-
+ments. Specifically, the third and fourth rows 1915 and 1920
+illustrate the reassigning 1960 ofa design component from an
+operational circuit site in the first sub-cycle to an operational
+circuit site in the second sub-cycle. This reassignment is
+simply a reassignment in time as both operational circuit sites
+are at the same physical circuit site in the reconfigurable IC.
+
+The fourth and fifth rows 1920 and 1925, on the other hand,
+illustrate an example ofa reassignment that is in both time and
+x-/y-location of the operational circuit sites. Specifically,
+these two rows illustrate the reassigning 1965 of acomponent
+from a first operational circuit site 1930 in the third sub-cycle
+to a second operational circuit site 1935 in the fourth sub-
+cycle, where the second operational circuit site is three rows
+above and three columns to the left of the first operational
+circuit site.
+
+The fourth and fifth rows 1920 and 1925 also illustrate an
+example of a move that interchanges the time and x-/y-loca-
+
+65
+
+12
+
+tions of two components in the IC design. Specifically, this
+figure illustrates the interchanging 1980 of the position of two
+components at two operational circuit sites 1940 and 1945 in
+two different sub-cycles (i.e., the second and third sub-
+cycles). This interchanging pictorially illustrates the swap-
+ping of the sub-cycle and physical-location assignment of two
+IC-design components that are implemented by two recon-
+figurable circuits in the reconfigurable IC.
+
+II. OVERALL FLOW OF SOME EMBODIMENTS
+
+FIG. 20 conceptually illustrates an optimization process
+2000 that the optimizer of some embodiments performs. The
+optimization process 2000 assigns the circuits in an IC design
+to different locations (i.e., different physical circuit sites)
+and/or different sub-cycles of a sub-cycle reconfigurable IC
+that will implement the IC design. In other words, this process
+simultaneously optimizes the physical-location and sub-
+cycle assignments of the IC-design components within the
+reconfigurable IC.
+
+In some embodiments, this optimization process is per-
+formed by a placer that identifies the physical-location and
+sub-cycle assignment of the [C-design components. In other
+embodiments, a combined placer/router tool performs the
+optimization process 2000 (1) to specify the design compo-
+nent’s physical-location and sub-cycle assignments, and
+simultaneously (2) to specify the interconnections between
+these circuits (e.g., to specify the interconnect circuits
+between the assigned design components).
+
+As shown in FIG. 20, the process 2000 initially identifies
+(at 2005) a starting operational circuit site (i.e., an initial
+physical location and sub-cycle) for each design component
+that it has to place. This identification entails assigning an
+initial sub-cycle for each circuit in each path in the IC design.
+The initial sub-cycle assignment in some embodiments
+involves (1) performing a topologic sort of the components
+based on their positions in their respective paths, and (2)
+dividing the sorted components between the different sub-
+cycles based on this sort.
+
+An IC-design component might be on multiple paths.
+Accordingly, in some embodiments, the topological sort
+entails computing for each component a topological metric
+value that accounts for all the paths that contain the particular
+component. Some embodiments compute the topological
+metric value for a particular component by (1) identifying the
+maximum distance Dy, iysec between the particular compo-
+nent to the source point of any path that contains the particular
+component, (2) identifying the maximum distance Dy syrey
+between the particular component to the target point of any
+path that contains the particular component, and (3) express-
+ing the topological metric value as a normalized distance
+metric equal to
+
+Dataxsrc
+Dutaxsrc + Ditaxrer
+
+Different embodiments express distance values (e.g., the
+distance between a component and a source or target point of
+a path) differently. For instance, some embodiments express
+the distance between a particular component and a point in the
+path (1) in terms of the number of intervening components
+between the particular component and the point, (2) in terms
+of the overall signal delay through the intervening compo-
+nents, or (3) in terms of a combination of the number, signal
+delay, or other attributes of the intervening components.

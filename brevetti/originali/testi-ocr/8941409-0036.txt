@@ -1,0 +1,53 @@
+bse] Invalid/Unstable/Unreadable Data
+Figure 33
+
+IP.
+Config Bit
+(Latch Enable)
+
+1
+
+CLK
+CLK
+STO
+ST
+Sub-cycle
+
+3(11)
+
+Figure 32
+
+Invalid/Unstable/Unreadable Data
+
+By en
+
+3
+x
+
+(Latch Enable)
+
+CLK
+STO
+STI
+
+Sub-cycle
+
+1(1)
+
+fo Bi---------------y.4----| -------->
+
+1(9)
+
+2(10)
+
+3(11)
+
+CLK
+
+U.S. Patent
+
+Jan. 27, 2015
+
+Sheet 33 of 70
+
+US 8,941,409 B2

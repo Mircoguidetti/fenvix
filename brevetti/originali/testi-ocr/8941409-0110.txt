@@ -1,0 +1,165 @@
+US 8,941,409 B2
+
+73
+
+generation, and netlist optimization. The compiler 6410 iden-
+tifies logic elements that are disabled during the same sub-
+cycles and puts them into the same subset. For example, logic
+elements in user design subset 1 can be disabled in the same
+sub-cycles together; logic elements in user design subset 2
+can be disabled in the same sub-cycles together, etc. Conse-
+quently, the user design is divided into several user subsets of
+logic elements 6450, each of which contains a set of logic
+elements that can be disabled during the same sub-cycles by
+a corresponding consort signal.
+
+The routing and placement engine 6420 of some embodi-
+ments assigns elements of the user design to different contig-
+urable circuits by generating the configuration data for the
+different configurable logic circuits. The routing and place-
+ment engine 6420 of some embodiments routes signals
+between logic elements by generating configuration data for
+configurable routing circuits. In some embodiments, the rout-
+ing and placement engine 6420 receives a netlist that contains
+several user design subsets 6450 and assigns each user design
+subset to a row of configurable circuits on the IC 6430. There
+are several rows of configurable circuits 6460 in the IC 6430.
+Each user design subset is assigned to one of those rows of
+configurable circuits 6460 so that the row of configurable
+circuits can be put to sleep during the same sub-cycles by a
+consort signal that controls the configuration controller for
+that row.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. For
+example, the number of data storages associated with each
+configuration retrieval multiplexer can be 12, 16, or some
+other numbers instead of 8. The init input can be the 13”, 17”,
+or some other input instead of being the 9” input of the
+configuration retrieval multiplexer. Thus, one of ordinary
+skill in the art would understand that the invention is not to be
+limited by the foregoing illustrative details, but rather is to be
+defined by the appended claims.
+
+VII. Configurable IC and System
+
+Some embodiments described above are implemented in
+configurable ICs that can compute configurable combina-
+tional digital logic functions on signals that are presented on
+the inputs of the configurable ICs. In some embodiments,
+such computations are state-less computations (i.e., do not
+depend on a previous state of a value). Some embodiments
+described above are implemented in configurable ICs that can
+perform a continuous function. In these embodiments, the
+configurable IC can receive a continuous function at its input,
+and in response, provide a continuous output at one of its
+outputs.
+
+A. Configurable Tile
+
+FIG. 65 illustrates a configurable tile 6500 that is used by
+the integrated circuit of some embodiments. In some embodi-
+ments, the configurable tile 6500 is defined in a configurable
+tile array on the integrated circuit with other identical tiles or
+similar tiles. The configurable tile array includes multiple
+rows and multiple columns, with the intersection of each row
+and column being a configurable tile that is identical to tile
+6500 or similar to it.
+
+This configurable tile is a 16-LUT configurable tile that
+includes four 4-LUT tiles 6505a-d that are placed about a
+common spine 6510. Each 4-LUT tile includes (1) a static
+RAM block 6515 for storing data, and (2) three sets 6520 of
+configuration data storages for storing configuration data and
+their associated configuration retrieval circuits for retrieving
+the configuration data on a sub-cycle basis and supplying the
+configuration data to nearby configurable circuits.
+
+10
+
+Ne
+
+0
+
+50
+
+fon
+3
+
+74
+
+Each 4-LUT tile is topologically viewed as a 4x1 nibble
+wide set of LUTs. However, each topological nibble wide set
+of LUTs is physically arranged into two pairs of LUTs, with
+one pair defined in configurable logic group 6525a@ and
+another pair defined in configurable logic group 6525, Each
+configurable logic group includes routing fabric resources as
+further described below. Each 4-LUT tile also has a logic
+carry block (LCB) 6530, which will be further described
+below.
+
+To facilitate communication between the configurable
+LUTs of the same 16-LUT tile or between the configurable
+LUTs of different 16-LUT tiles, the tile 6500 in some embodi-
+ments employs three different types of configurable storage
+elements and three different sets of routing circuits (e.g.,
+RMUXs) and wiring. The three different types of config-
+urable storage elements are YMUXs, KMUXs, and low
+power conduits. The three different sets of routing circuits/
+wiring are (1) a micro-level routing fabric, (2) a local-area
+routing fabric, and (3) a macro-level routing fabric. The
+YMUXxX is described above by reference to FIGS. 21-23. The
+KMUxX is described above by reference to FIGS. 38-43.
+
+As shown in FIG. 65, each 4-LUT tile has one area 6535 in
+which the micro-level routing fabric circuits are placed, and
+two areas 6540a and 65404 in which the local-area and
+marco-level routing fabric circuits are placed. Each 4-LUT
+tile also has one area 6545 in which the low power conduits
+are placed. The other configurable storage elements, the
+KMUX and the YMUX, are placed in several other areas. For
+instance, the KMUXs are placed in the local-area and macro-
+level regions 6540a and 65406 as they are part of these rout-
+ing resources. The YMUXs are placed in the micro-level
+routing region 6535, as they form micro-level routing fabric
+with RMUXs as further described below. Also, as further
+described below, the YMUXs are placed in the configurable
+logic groups 6525. Other arrangements of these circuits are
+also possible. For instance, in some embodiments, RMUXs
+that are associated with the micro-level routing fabric or
+local-area routing fabric are placed in the area that also con-
+tains the configurable logic groups when additional space is
+needed for these RMUXs.
+
+The micro-level routing fabric provides local neighboring
+interconnect for each nibble wide set of LUTs (i.e., each
+4-LUT tiles 6505). Specifically, in some embodiments, the
+micro-level routing fabric provides direct connections
+between each 4-LUT tile and the other 4-LUT tiles that are a
+topological distance of one away from it in the north, south,
+east and west directions. In other words, the micro-level rout-
+ing resources of one particular 4-LUT tile connect this tile’s
+circuits (e.g., LUTs) with the circuits (e.g., RMUXs, IMUXs,
+etc.) of the 4-LUT tiles that are one away and immediately to
+the north, south, east and west of the particular tile.
+
+In some embodiments, the micro-level routing fabric
+includes several pairs of RMUXs and YMUXs. For instance,
+in some embodiments, the micro-level routing fabric of a
+particular 4-LUT tile includes four RMUX/YMUX pairs for
+each of its 4 LUTs. For each LUT, the four RMUX/YMUX
+pairs traverse in the four directions (i.e., north, south, east and
+west) serviced by this fabric. In other words, for one LUT,
+these embodiments have an A-north RMUX that provides the
+north topological 1 connection, an A-north YMUX for the
+north RMUX, an A-south RMUX that provides the south
+topological 1 connection, an A-south YMUX for the A-south
+RMUX, and so on.
+
+As mentioned above, YMUXs are one type of configurable
+storage elements. They can capture and hold a signal indefi-
+nitely, while allowing the RMUXs that they are a part of to be
+used for other routing operations. They can also be used to
+

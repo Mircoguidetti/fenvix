@@ -1,0 +1,1913 @@
+US007979820B1
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Patzer et a].
+(54)
+
+US 7,979,820 B1
+Jul. 12, 2011
+
+TEMPORAL REPLICANT SIMULATION
+
+OTHER PUBLICATIONS
+
+(75) Inventors: Aaron T. Patzer, Sunnyvale, CA (U S);
+John F. CroiX, Austin, TX (US)
+
+“Using Hierarchy and Isomorphism to Accelerate Circuit Simula
+tion,” White Paper, Cadence Design Systems, Inc., 2004, 14 pages.
+
+(73) Assignee: Cadence Design Systems, Inc., San
+Jose, CA (U S)
+
+U.S. Appl. No. ll/257,272, ?led Oct. 24, 2005, 54 pages.
+Of?ce Action from US. Appl. No. ll/257,272, mailed Apr. 13,2007.
+Of?ce Action from US. Appl. No. ll/257,272 mailed Sep. 24, 2007.
+
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+USC 154(b) by 1196 days.
+
+Primary Examiner * Stacy A Whitmore
+
+(74) Attorney, Agent, or Firm *Holland & Knight LLP;
+Brian J Colandreo, Esq.; Mark H Whittenberger, Esq
+
+(21) Appl. No.: 11/257,31s
+
+(22)
+
+Filed:
+
+(51)
+
+Int. Cl.
+G06F 17/50
+G06F 9/455
+
+(52)
+(58)
+
+(57)
+
+Oct. 24, 2005
+
+ABSTRACT
+
+In one embodiment, a method comprises retaining at least a
+
+portion of simulation results corresponding to a ?rst simu
+
+(2006.01)
+(2006.01)
+
+lateable partition from a previous simulation time; and using
+
+US. Cl. ......................... .. 716/106; 716/107; 703/13
+Field of Classi?cation Search .............. .. 703/1, 13;
+
+716/45, 7, 106*107, 136
+See application ?le for complete search history.
+
+the simulation results for a second simulateable partition (or
+the ?rst simulateable partition) at a current simulation time if
+
+the second simulateable partition is equivalent to the ?rst
+simulateable partition and one or more input stimuli to the
+
+second simulateable partition at the current simulation time
+
+References Cited
+
+are approximately the same as the input stimuli to the ?rst
+
+U.S. PATENT DOCUMENTS
+
+puter accessible media storing instructions that implement
+
+(56)
+
+simulateable partition at the previous simulation time. Com
+6,577,992 B1
+
+6/2003 Tcherniaev et a1.
+
+7,181,383 B1
+2005/0149312 A1
+
+2/2007 McGaughy et a1.
+7/2005 McGaughy
+
+2005/0273298 A1
+
+12/2005 Shah
+
+the method are also contemplated.
+
+21 Claims, 12 Drawing Sheets
+
+Partition
+Circuit
+
+/—20
+
+1
+Sort Partitions by
+Equivalence and Load
+
+into Replicant Groups
+
+l
+Allocate Replicant
+Group and Partition
+Data Structures
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 1 0f 12
+
+Circuit
+
+Description 2
+Simulator _1_Q
+Simulation
+Result _1_4_
+
+Partition
+Circuit
+
+/—20
+
+Sort Partitions by
+Equivalence and Load
+
+into Replicant Groups
+
+Allocate Replicant
+Group and Partition
+Data Structures
+
+Fig. 2
+
+/——22
+
+US 7,979,820 B1
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 2 0f 12
+
+US 7,979,820 B1
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 3 0f 12
+
+QoEtm qN#EedoEcmoQ
+
+QOEAH E835mg
+
+ES AH
+3
+
+US 7,979,820 B1
+
+I‘\l /
+
+835
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 4 0f 12
+
+US 7,979,820 B1
+
+Partition
+
+Partition
+
+Partition
+
+-
+
+Def: Def#1
+
+'
+
+Def= Def#1
+
+'
+
+Def= Def#1
+
+'
+
+ReplicantGroup =
+
+'
+
+ReplicantGroup =
+
+'
+
+ReplicantGroup =
+
+RG1
+
+RG1
+
+RG2
+
+\— 56A
+
+56B 3
+\
+
+56C A
+
+V
+
+ReplicantGroup: RG1
+'
+
+RefCount = 2
+
+'
+
+Internal State
+
+' Next-state edge(s) (Input/RG
+
+pairl
+52A
+i
+
+v
+
+iv
+
+.
+
+‘
+
+PartitionDef: Partition Def#1
+
+ReplicantGroup: RG2
+
+'
+
+Elements
+
+'
+
+RefCount = 1
+
+'
+
+Structure
+
+'
+
+Internal State
+
+' Element Values
+
+° Next~state edge(s) (Input/RG
+
+Qairl
+L 54
+
+50 \d/
+
+52B
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 5 0f 12
+
+US 7,979,820 B1
+
+C Start- Simulate Partition )
+Replicant Group?
+
+60
+
+No
+
+Yes
+
+66
+
+nuts Match Next-State Ede.
+
+l r 68
+Simulate
+Partition
+
+l
+
+:8
+
+Y
+
+7
+
+62
+
+Alias Partition to Replicant Group
+Corresponding to Next State
+
+Simulate
+Partition
+
+l
+
+l
+
+70
+
+Allocate New
+
+Increment New
+
+Replicant
+
+Replicant Group's
+
+Group
+
+RefCount
+
+I
+
+80
+
+82
+
+l
+
+for Partition
+‘
+
+72 ~—————>4,
+
+Record Result
+
+Deerement Old
+
+in Replicant
+
+Replicant Group's
+
+Group
+
+RefCount
+
+FY“
+Destroy Old
+Replicant
+
+Group
+
+64 -—/
+74
+
+’
+
+76
+78
+
+’
+
+NO
+
+————tll
+
+L End - Simulate Partition
+
+Fig. 6
+
+Record Result
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 6 0f 12
+
+90
+
+Quiescent?
+Yes
+Y
+
+92 ——\
+
+Compare Input
+
+Stimuli, Outputs,
+and Internal State
+
+96
+
+N0
+
+Y
+
+_\ is
+Merge Into
+Quiescent
+
+Replicant Group
+
+@
+
+US 7,979,820 B1
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 7 0f 12
+
+Partltlon A
+
+US 7,979,820 B1
+
+12fF
+
+Partition B
+
+1.2iF
+
+Partltlon C
+104
+
+12fF
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 8 0f 12
+
+US 7,979,820 B1
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 9 0f 12
+
+US 7,979,820 B1
+
+Partition
+
+Partition
+
+Partition
+
+'
+
+Def=Def#1
+
+'
+
+Def: Def#1
+
+'
+
+ReplicantGroup =
+
+'
+
+ReplicantGroup =
+
+'
+
+'
+
+RG1
+
+RG1
+
+\' 146A
+
+Def=Def#1
+ReplicantGroup =
+
+RG2
+
+l [146B 146C A
+Rep1icantGr0up:- RG1
+'
+
+RefCount = 2
+
+'
+
+Internal State
+
+' Next-state edge(s) (Input/RG
+
+pair)
+142A
+
+V
+V
+i!
+PartitionDef: Partition Def#1
+
+ReplicantGroup: RG2
+
+'
+
+Elements
+
+'
+
+RefCount = 1
+
+'
+
+Structure
+
+'
+
+Internal State
+
+' Element Values
+
+1
+
+' Next-state edge(s) (Input/RG
+
+pair)
+
+\_ 144
+
+140 \j
+
+142B
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 10 0f 12
+
+US 7,979,820 B1
+
+C Start - Simulate Partition 3
+150
+nuts Match Next-State Ede.
+
+1 52
+
+\
+
+154
+
+1
+
+l
+
+Yes
+
+Simulate
+
+Alias Partition to Replicant Group
+
+Partition
+
+Corresponding to Next State
+
+i
+
+l
+
+\ Allocate New
+
+Increment New Replicant
+
+Replicant
+
+Group's RefCount and Update
+
+Group
+
+Retention Metric
+
+l
+56
+
+1 60
+
+i
+
+162
+
+‘—~—_—4
+
+\ Record Result
+
+Decrement Old
+
+in Replicant
+Group
+
+Replicant Group's
+RefCount
+
+i—--_—
+
+164
+efCount=0 .
+
+166
+
+N0
+
++
+
+168 '—\ Destroy Old
+Replicant
+Group
+L
+
+158
+/
+
+N0
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 11 0112
+
+,4 ‘
+
+/
+
+US 7,979,820 B1
+
+4%
+
+90% 88A) g/yé/
+\
+//
+%/Z
+10%
+'
+
+/
+
+w
+
+US. Patent
+
+Jul. 12, 2011
+
+Sheet 12 0112
+
+US 7,979,820 B1
+
+Computer Accessible Medium 200
+_
+
+Simulation
+
+Simulator lQ
+
+Result M
+
+Circuit
+
+Data Structures
+
+Description ll
+
+Q2
+
+Computer System QQ
+
+Processor 21_2
+
+Peripheral
+Devices Z1_6
+
+H
+‘
+
+Memory M
+
+US 7,979,820 B1
+1
+
+2
+
+TEMPORAL REPLICANT SIMULATION
+
+currents, etc.) Will match betWeen tWo arbitrary partitions at
+
+BACKGROUND
+
+an arbitrary point in time is typically too loW to make that
+search WorthWhile.
+Traditional SPICE takes no advantage of either spatial or
+
+1. Field of the Invention
+This invention is related to the ?eld of electronic circuit
+simulation.
+
+temporal repetition in simulation. Instead, the entire design is
+simulated simultaneously in a single monolithic matrix. US.
+Pat. No. 6,577,992 byA. Tcherniaev, et. al. takes advantage of
+the spatial repetition inherent in hierarchical microelectronic
+circuit design. In the Tchemiaev mechanism, the user-de?ned
+hierarchical structure limits the matching to only those cir
+
+2. Description of the Related Art
+Circuit simulation tools provide a Way for the circuit
+
+designer to simulate the behavior of a complex design, iden
+tify any problems, and make alterations and enhancements to
+the circuit before arriving at a ?nal design. That iterative
+design process has in turn improved the reliability of the end
+products that incorporate a given circuit design. One of the
+most popular circuit simulation tools is the Simulation Pro
+
+cuits having identical hierarchy. This precludes matching, for
+example, tWo NAND gates Which are in entirely different
+subcircuits, but are loaded similarly (or are structurally dif
+ferent, but behave similarly from a functional standpoint).
+Furthermore, the Tchemiaev method compares the dynamic
+voltage state of a particular instance to all other dynamic
+voltage states associated With the corresponding subcircuit
+
+gram With Integrated Circuit Emphasis (or SPICE). Many
+commercial versions of SPICE are available. In addition to
+
+SPICE-like simulators, functional simulators (Which prima
+
+de?nition for isomorphism. Since the number of potential
+
+rily are used to verify logical function of circuits) are often
+
+used, such as high level description language (HDL) simula
+
+20
+
+tors. HDL simulators include both event-driven simulators
+
+and cycle-based simulators.
+While considered highly accurate, traditional SPICE is
+typically too sloW for the analysis of large circuits, as the
+single design matrix that SPICE uses to solve the system of 25
+equations describing the circuit can groW quadratically With
+the number of circuit elements. To Work around this limita
+tion, so called “Fast-Spice” simulators in part achieve greater
+
+speed by intelligently partitioning a single design matrix into
+
+dynamic voltage states is essentially in?nite, the probability
+that tWo states match at an arbitrary point during transient
+simulation is low. US. Patent Application Publication 2005/
+0149312 describes another mechanism that relies on hierar
+
+chy.
+SUMMARY
+
+In one embodiment, a method comprises retaining at least
+a portion of simulation results corresponding to a ?rst simu
+
+many smaller matrices. These small partition matrices are 30 lateable partition from a previous simulation time; and using
+solved independently, and their solutions combined to form
+the simulation results for a second simulateable partition (or
+an overall solution. Design partitioning is often based on
+the ?rst simulateable partition) at a current simulation time if
+either channel-connected components or user-de?ned design
+the second simulateable partition is equivalent to the ?rst
+hierarchy. A channel-connected component consists of non
+simulateable partition and one or more input stimuli to the
+linear elements Which are graph-connected through their 35 second simulateable partition at the current simulation time
+channel terminals, along With graph-connected linear ele
+are approximately the same as the input stimuli to the ?rst
+
+simulateable partition at the previous simulation time. Com
+A modern silicon chip may contain millions of gates, ?ip
+puter accessible media storing instructions that implement
+?ops, registers, and cells. Many of these design primitives are
+the method are also contemplated.
+electrically identical or nearly soithat is, they have the same 40
+BRIEF DESCRIPTION OF THE DRAWINGS
+transistor con?gurations and siZing and are driving an equiva
+lent (or nearly equivalent) load. For example, a design may
+contain thousands of identical NAND gates all driving a
+The folloWing detailed description makes reference to the
+accompanying draWings, Which are noW brie?y described.
+capacitive load of betWeen 1.2 and 1.4 femto-Farads (fF).
+FIG. 1 is a block diagram of one embodiment of a simula
+Often, these electrically equivalent entities see the same 45
+input transitionsia rising or falling edge of the same shape,
+tor, a circuit description, and a simulation result.
+
+ments.
+
+FIG. 2 is a ?owchart illustrating operation of one embodi
+ment of the simulator during initialiZation.
+FIG. 3 is a block diagram of an exemplary circuit descrip
+trically equivalent entity that are separated by space undergo
+identical state transitions. The phenomenon of spatial repeti 50 tion illustrating one embodiment of partitioning the circuit for
+simulation.
+tion is particularly common in N-bit Wide logic, Where adja
+cent electrical partitions see identical transitions from the
+FIG. 4 is a block diagram of exemplary partition de?nitions
+and partitions.
+prior stage data-path logic. Further, over the course of a long
+FIG. 5 is a block diagram of one embodiment of data
+transient simulation, partitions Will often see the same input
+stimulus transitions many times. This is referred to as “tem 55 structures that may be implemented by the simulator.
+FIG. 6 is a ?owchart illustrating operation of one embodi
+poral repetition” or repetition across time. A partition may
+ment of the simulator to simulate a partition.
+generally refer to any portion of an overall circuit design.
+FIG. 7 is a ?oWchart illustrating operation of one embodi
+In the prior art, it has been impossible (or at least imprac
+ment of the simulator to merge partitions into a quiescent
+tical) to fully exploit spatial and temporal repetition in a
+direction, and durationiat the same time. This is referred to
+as “spatial repetition,” as tWo different instances of an elec
+
+simulation. By attempting to match only against states 60 replicant group.
+FIG. 8 is a block diagram illustrating exemplary partitions
+and inputs.
+niaev method described beloW), the opportunity to match
+partitions from different de?nitions Which are exactly or
+FIG. 9 is a block diagram illustrating exemplary replicant
+derived from the same hierarchical de?nition (e. g. the Tcher
+
+groups during a portion of a simulation of the partitions
+nearly equivalent is lost. Further, attempting to match a tran
+sient partition state against all other partition states in the 65 shoWn in FIG. 7.
+FIG. 10 is a block diagram of another embodiment of data
+design is too time-consuming. The probability that all internal
+structures that may be implemented by the simulator.
+state variables (node voltages, capacitor charges, inductor
+
+US 7,979,820 B1
+3
+
+4
+
+FIG. 11 is a ?owchart illustrating operation of another
+embodiment of the simulator to simulate a partition.
+
+ally, the timestep is the granule of time by which the simula
+tion progresses, and a state of the circuit, input stimulus,
+and/or output at each timestep is recorded as part of the
+simulation result 14. The input stimulus may comprise a
+voltage and/or current wave form (e. g. a piecewise linear
+
+FIG. 12 is a block diagram illustrating exemplary replicant
+groups.
+FIG. 13 is a block diagram of one embodiment of a com
+
+(PWL) wave form other wave form). The output may com
+prise one or more signals, each of which may comprise a
+voltage or current wave form. In other embodiments, simu
+
+puter accessible medium.
+FIG. 14 is a block diagram of one embodiment of a com
+
+puter system.
+
+lation may progress in other fashions (e. g. cycle-based,
+dependent on a clock cycle de?ned for the circuit, etc.).
+
+While the invention is susceptible to various modi?cations
+and alternative forms, speci?c embodiments thereof are
+shown by way of example in the drawings and will herein be
+described in detail. It should be understood, however, that the
+drawings and detailed description thereto are not intended to
+limit the invention to the particular form disclosed, but on the
+contrary, the intention is to cover all modi?cations, equiva
+lents and alternatives falling within the spirit and scope of the
+present invention as de?ned by the appended claims.
+DETAILED DESCRIPTION OF EMBODIMENTS
+
+Simulation Overview
+
+Spatial Replicant Simulation
+In one embodiment, the simulator 10 may detect spatial
+
+replication of simulateable partitions and their input stimulus,
+and may take advantage of the replication to speed the simu
+
+lation. A representative partition of the spatially replicated
+partitions may be simulated, and the result may be used as the
+
+result for the other replicant partitions. Particularly, the simu
+lator 10 may be con?gured to partition the circuit described in
+the circuit description 12 into simulateable partitions inde
+20 pendent of any hierarchy that may be speci?ed in the circuit
+description 12. That is, the partitions may be de?ned without
+regard to the user-speci?ed hierarchy in the circuit descrip
+
+Turning now to FIG. 1, a block diagram of one embodiment
+of a simulator 10 is shown. The simulator 10 is coupled to
+receive a circuit description 12 corresponding to a circuit, and 25
+is con?gured to simulate the circuit and generate a simulation
+
+result 14. The simulation result 14 represents operation of the
+circuit under the stimulus applied during the simulation.
+
+tion 12. For example, partitions may be de?ned that cross
+user-de?ned hierarchical boundaries. A typical user-de?ned
+hierarchy includes multiple blocks, each of which may them
+selves include hierarchy, that de?ne various functions imple
+mented in the circuit. In such cases, the simulateable parti
+tions may be de?ned to cross block boundaries. Simulateable
+
+Generally, the simulator 10 may comprise software (e.g.
+
+partitions may include other non-linear elements (like pass
+sequences of instructions) which, when executed on a com 30 gates). Generally, a simulateable partition may be any portion
+puter, simulate a circuit described in the circuit description
+
+of a circuit description that can be divided from the descrip
+
+12. Any type of simulation may be performed. For example,
+
+tion and which may be simulated, by applying input stimuli to
+
+in one embodiment, the simulator 10 may be a SPICE-like
+
+one or more inputs of the simulateable partition and deter
+
+simulator that performs various electrical/timing simulations
+
+mine the resulting output of the simulateable partition and
+for the circuit. In other embodiments, the simulator 10 may be 35 internal state of the simulateable partition. The term partition
+may be used to more succinctly refer to a simulateable parti
+tion.
+In one embodiment, the simulator 10 may implement spa
+The simulator 10 may initially sort the simulateable parti
+tial replicant simulation, as described in more detail below. In
+tions into replicant groups. Each simulateable partition
+another embodiment, the simulator 10 may implement tem
+poral replicant simulation, as described in more detail below. 40 within a given group is equivalent to other simulateable par
+titions in the group. A group may include only one partition,
+In still another embodiment, the simulator 10 may implement
+both spatial and temporal replicant simulation.
+in some cases, if no other partition is equivalent to that parti
+tion within the speci?ed tolerance. The partitions need not be
+The circuit description 12 may comprise one or more ?les
+that contain the description of the circuit for simulation. For
+identical, but may be equivalent if their operation in the simu
+example, in SPICE-like embodiments, the circuit description 45 lation in response to input stimuli is within a speci?ed toler
+may describe the elements of a network and their connections
+ance, so that the error introduced in the simulation by equat
+to nodes in the network. The circuit description in some such
+ing the results is minimal. Furthermore, simulateable
+embodiments may also describe the simulation to be per
+partitions may be equivalent even if not included in the same
+a functional simulator such as an HDL simulator.
+
+level of the user-de?ned hierarchy. For example, partitions
+formed (e.g. type, length, outputs to record in the simulation
+result 14, etc.), the input stimuli, etc. In other embodiments, 50 from a multiplier may be equivalent to partitions from an
+adder or other circuitry. The tolerance may be speci?ed in any
+the description may be an HDL description (e.g. Verilog,
+desired fashion (e.g. percentage difference, standard devia
+VHDL, etc.). Other circuit descriptions may include detailed
+standard parasitic format (DSPF) or standard parasitic
+tion, etc.). The tolerance may be programmable or ?xed, in
+various embodiments. Other tolerances described herein may
+exchange format (SPEF). Generally, any circuit description in
+55 similarly be speci?ed in any fashion and may be ?xed or
+any language/format may be used.
+The simulator 10 may read the circuit description 12 and
+programmable.
+The simulator 10 may simulate a ?rst partition from the
+simulate the circuit, producing a simulation result 14 that
+represents the operation of the circuit according to various
+replicant group in response to input stimuli, producing a new
+replicant group updated to a state determined from simulating
+applied input stimuli (e. g. voltages, currents, etc.). In one
+embodiment, the simulation result 14 may comprise one or 60 the ?rst partition. The new replicant group may be linked to
+more ?les that may be stored (eg on a computer accessible
+the previous replicant group the included the ?rst partition,
+and the input stimuli used to simulate the ?rst partition is also
+medium 200, shown in FIG. 13). The user may use the simu
+lation output to enhance the circuit design, validate that the
+recorded with respect to the link. When other partitions in the
+previous replicant group are ready to be simulated, the input
+design operates as intended, etc.
+In one embodiment, the simulation may be performed as a 65 stimuli to such partition is compared to the links. If the input
+series of timesteps. The increment of time between timesteps
+stimuli is the same (or approximately the same, e. g., within a
+speci?ed tolerance) as the input stimuli associated with one of
+may be ?xed, or may vary from timestep to timestep. Gener
+
+US 7,979,820 B1
+5
+
+6
+
+the links, the partition may not be simulated and may instead
+by moved to the replicant group indicated by the link.
+
+lation such as cycle simulation, functional equivalence may
+be su?icient and electrical equivalence may be ignored.
+
+In one embodiment, no comparison of internal state in a
+group may be needed to determine if a given partition’ s simu
+lation can be avoided. The determination may be based on
+
+compared for equivalence. In general, the method Which
+
+There are numerous other Ways in Which partitions may be
+
+ously simulated for another member of the replicant group.
+
+matches the most partitions into the feWest replicant groups
+While minimizing any error introduced through the “fuZZy
+matching” of equivalence may be preferred. Other Ways to
+
+Since the given partition and the previously simulated parti
+
+measure equivalence may include, for example, one or more
+
+tion Were in the same replicant group, the internal state is
+
+of the folloWing:
+In the strictest embodiments, partitions are structurally
+
+comparing only inputs of the given partition to inputs previ
+
+knoWn to match. Furthermore, comparison to other partitions 10
+that are similar but are knoWn not to have the same state (since
+
+they are in different replicant group s) may be avoided. In this
+manner, the “cost” (e.g. measured in execution time) of
+
+implementing replicant simulation may be relatively loW.
+VieWed in another Way, replicant simulation may be ef?cient
+in these embodiments.
+Spatial replicants may occur in many circuit designs. For
+
+example, many designs include N-bit Wide data-path logic.
+N-bit Wide data path logic performs the same function on each
+of N-bits (usually comprising an N-bit value that has some 20
+
+assigned meaning as a Whole). For example, shifting, mask
+ing, or other arithmetic/logic operations may be performed on
+N-bit data. Partitions in the N-bit data path often have the
+same circuitry and the same load. A subset of the N-bits may
+transition from Zero to one (or vice versa) approximately 25
+
+simultaneously, With approximately the same Waveform, and
+may be identi?ed as spatial replicants. As another example, in
+synchronous designs, the clock pulse is often seen by many
+?ip-?ops, registers, and clock-buffers at the same time. Thus,
+many of the partitions containing these primitives Will also 30
+
+identical With identical element values.
+Partitions may be structurally identical With element values
+equal to Within a con?gurable tolerance.
+The linear load portion of the partition may not be strictly
+identical in either element values or topological arrange
+ment. HoWever, from an electrical perspective, the load
+presented to the non-linear elements may be “close
+enough” to alloW tWo instances to be deemed equivalent.
+For example, the RC equivalent for the loads may be
+determined, and the RC equivalents may be Within a
+con?gurable tolerance of each other.
+The load may be altered and only the signi?cant portion of
+the load may be compared. For example, the load may be
+converted to poles/residues form and a comparison of
+
+only the signi?cant poles may be made. Viewed in
+another Way, the topology need not be strictly physical
+for the purposes of comparison. Other examples of alter
+ing the loads may include using a PI model for the load.
+The load may be altered in form Without signi?cantly
+
+changing its electrical behavior. For example, capacitors
+coupled to another load may be broken from that load
+
+see the same input transitions at the same time.
+
+and tied to ground.
+
+Turning noW to FIG. 2, a ?owchart illustrating operation of
+one embodiment of the simulator 10 to initialiZe a simulation
+
+The load may or may not take into account the cell or block
+
+is shoWn. The simulator 10 includes instructions Which, When
+
+being driven by the partition. In other Words, the topo
+
+executed, implement the operation shoWn in FIG. 2. While 35
+
+logical sorting may occur strictly as a function of inter
+
+the blocks are shoWn in a particular order, other orders may be
+used. Other initialiZation operations may be supported as
+
+connect.
+
+The interconnect may be ignored and the load used for
+sorting may strictly be a function of the cell or block
+
+Well, in various embodiments.
+The simulator 10 may read the circuit description 12 and
+
+being driven by the partition.
+
+may partition the circuit into simulateable partitions (block 40
+20). As mentioned previously, the partitioning may be per
+
+Non-linear drivers and linear loads may be separated and
+matched into non-linear and linear equivalence groups,
+
+formed Without regard to any user-de?ned hierarchy in the
+circuit description (or any other hierarchy that may be in the
+circuit description, for that matter). The partitioning may use
+
+Partitions may be characterized and matched according to
+
+respectively.
+
+any desired partitioning algorithm (e.g. channel-connected 45
+
+their “black-box” functional equivalence.
+The sensitivity of the driving circuitry to variations in the
+
+components, a min-cut algorithm, user de?ned subcircuit
+
+load may be used to determine Which loads are equiva
+
+boundaries, division at standard cell inputs, etc.). By using
+
+lent. If the operation of the driving circuitry is approxi
+
+either pattern recognition of common transistor con?gura
+tions, or user-de?ned subcircuits, primitive gates or “cells”
+
+mately the same for tWo loads, the loads may be deemed
+
+such as AND, OR, and INV may be identi?ed. In CMOS
+
+50
+
+embodiments, cell inputs are those ports leading only to tran
+sistor gate terminals. Transistor gate terminals are high
+impedance boundaries, and thus there may be less correlation
+betWeen the outputs that are connected to such inputs and the
+55
+operation of the partition that includes those inputs.
+The simulator 10 may sort the partitions by equivalence
+and load into replicant groups (block 22). That is, the parti
+
+tions included in a given replicant group are equivalent and
+
+to be equivalent.
+Accordingly, the variation in loads that are deemed equiva
+lent may vary from partition to partition.
+Partitions may be equivalent even if they are not topologi
+cally equivalent, if the have equivalent macro models.
+For example, a large inverter consisting of tWo large
+transistors may be one partition, and another large
+
+inverter consisting of several parallel smaller transistors
+may be another partition. The tWo may be electrically
+
+equivalent in terms of drive strength though topologi
+
+have equivalent load (or nearly equivalent load). The sort may
+
+cally different. If the tWo are replaced by the same macro
+
+be a topological sort based on the circuitry and load included 60
+
+model, they may be vieWed as equivalent and may be
+
+in the partitions, for example. The topological sort may be
+based on cell de?nition, pattern matching transistors to stan
+dard functionality, or matching non-linear elements in the
+
+partitions, for example.
+The equivalence may be measured in a variety of Ways. For 65
+
+example, partitions may be electrically and functionally
+equivalent, Within a de?ned tolerance. For functional simu
+
+sorted into the same replicant group.
+
+Equivalence may be determined by matching the driving or
+
+non-linear circuitry of a partition (e.g. ignoring load).
+Per-instance variations in load may later be used to
+
+modify (or scale) the output Waveform produced for a
+replicant group, in some embodiments. For example, if
+the representative partition that is simulated for a repli
+
+US 7,979,820 B1
+7
+cant group has a 1.0 fF capacitive load, another partition
+in the group having a smaller load (e.g. 0.5 fF) may have
+
+an output Waveform generated by contracting the output
+Waveform from the representative partition to model the
+smaller load. Similarly, another partition in the group
+having a larger load (e.g. 2.0 fF) may have an output
+
+Waveform generated by expanding (or stretching) the
+output Waveform of the representative partition to model
+the larger load.
+If a load on a partition includes an input pin to a cell in
+another partition (eg the load includes one or more gate
+
+terminals of transistors in the other partition, for CMOS
+embodiments), the input pin load may be modeled in a
+
+8
+partition 32 is de?ned in block A, and a partition 34 is de?ned
+that includes elements from blocks B and A as Well.
+Turning noW to FIG. 4, a block diagram is shoWn illustrat
+
+ing exemplary partition de?nitions and exemplary partitions
+that are equivalent to the partition de?nition, for one embodi
+ment. In the illustrated embodiment, for example, a partition
+de?nition 40 is generated that includes an inverter driving a
+1.4 fF load. Partitions 42A-42C are considered to be equiva
+lents to the partition de?nition 40 in this example. The struc
+tural con?guration of each partition 42A-42C is identical to
+
+the partition de?nition 40 (inverters driving capacitors).
+HoWever, the load element value varies (e.g. 1.4 fF for parti
+tion 42A, 1.2 fF for partition 42B, and 1.3 fF for partition
+42C). A second partition de?nition 44 is shoWn, With one
+partition 46 equivalent to the de?nition.
+
+variety of fashions. For example, the input pin load may
+be represented by an input pin capacitance (Cin), a non
+linear capacitance, or by the actual cell load (and poten
+
+the partition de?ned in the corresponding partition de?nition
+
+tially the load on that cell).
+In some embodiments, replicant groups may be formed
+
+may be the partition that is simulated for that equivalence
+group, in one embodiment. For example, if the partitions
+
+When partitions are included in the same replicant group,
+
+and/or tracked in a someWhat hierarchical fashion. For 20 42A-42C are included in a replicant group, the partition in the
+
+example, replicant groups may be formed ?rst by logical
+
+partition de?nition 40 may be simulated. Thus, a partition
+
+function or active structure (e. g. transistor structure), then by
+
+de?nition data structure may be de?ned that includes the
+
+differing loads underneath that logical function. The differing
+
+elements and element values to be simulated, and the partition
+data structures may include a pointer to the partition de?ni
+tion data structure.
+Turning noW to FIG. 5, a block diagram is shoWn illustrat
+ing one embodiment of data structures 50 that may be used by
+one embodiment of the simulator 10 for replicant simulation.
+
+loads may be deemed equivalent (or grouped) Within a con
+
+?gurable tolerance (e.g. any capacitive load betWeen 0.5 fF 25
+
+and 1.0 fF may be deemed equivalent and may be included in
+the same group). If desired, the result for a givenpartition may
+be scaled according to actual load, as mentioned above. If
+The data structures 50 include one or more replicant group
+replicant groups are tracked in this fashion, all replicants that
+have the same logical function and no input transition in a 30 data structures 52A-52B, a partition de?nition data structure
+
+given timestep may be grouped into the same quiescent group
+at the function level, for example, even though loads may
+
+54, and one or more partition data structures 56A-56C.
+
+differ signi?cantly.
+
+structures 52A-52B each include a reference count (Ref
+
+In the illustrated embodiment, the replicant group data
+
+Count), the internal state corresponding to the partition for
+In some embodiments, an additional factor that may affect
+the initial sorting is any initial conditions that may be 35 this replicant group, and Zero or more next-state edges. The
+reference count is the number of partitions that are currently
+assigned to a partition (or subcomponent of the partition). The
+initial replicant groups created by the sort may be “quiescent
+referencing the corresponding replicant group (eg tWo for
+groups”, since the simulation may begin With all circuitry in
+replicant group 52A and one for replicant group 52B in this
+a quiescent state. If an initial condition that is different from
+example). That is, each referencing partition has the internal
+the internal state of the quiescent group is assigned to an 40 state maintained by the replicant group data structure 52A
+52B as its internal state. In the example of FIG. 5, partitions
+otherWise equivalent partition, that partition is no longer
+corresponding to partition data structures 56A-56B are in
+equivalent and may be assigned to its oWn replicant group.
+Other partitions that are equivalent and have the same initial
+replicant group RG1, and thus reference replicant group data
+structure 52A. The partition corresponding to partition data
+condition may be added to this additional replicant group.
+In one embodiment, the partitions in a replicant group 45 structure 56C is in replicant group RG2, and thus references
+share the same internal state data. That is, the internal state
+the replicant group data structure 52B.
+The internal state of the replicant group data structures
+may not be copied for each partition. Instead, each partition
+52A-52B is the internal state of the partitions in that replicant
+may be aliased to the same internal state. For example, a data
+group that resulted from the input stimuli that lead to that
+structure associated With each partition may include a pointer
+to a data structure that includes the internal state. By sharing 50 replicant group. The internal state may comprise any set of
+data that represents the state. For example, in one embodi
+the internal state, the amount of memory consumed in the
+simulation may be reduced. Other embodiments may copy
+ment for SPICE-like simulation, the internal state may
+the internal state, if desired.
+include one or more of: node voltages, companion currents,
+The simulator 10 may allocate data structures for each
+error calculations, prior history, etc. In some embodiments,
+replicant group and for each partition (block 24). Addition 55 combinatorial logic partitions may not have an “intemal
+ally, a per-equivalent-partition data structure may include a
+state”, since the state is determined by the input stimulus.
+
+de?nition of the data structure (eg elements, values, and
+
+The next-state edges identify transitions to other replicant
+
+groups that have occurred due to previous simulations of
+connection of the elements). This data structure is referred to
+beloW as the partition de?nition data structure.
+partitions that Were in the replicant group. That is, a partition
+FIG. 3 is a block diagram of an example illustrating the 60 that Was previously a member of the replicant group Was
+
+partitioning of a circuit independent of hierarchy de?ned in
+
+simulated, and the result of that simulation Was created as a
+
+the circuit de?nition. The circuit includes a block A that
+
+neW replicant group. In the illustrated embodiment, each
+next-state edge may each comprise an input stimuli identi?er/
+
+includes a block B and a block C, as Well as various elements.
+
+Various elements included in the blocks B and C are also
+replicant group pointer pair. The input stimuli identi?er may
+illustrated. Partitions are illustrated by dotted circles around 65 describe the input stimuli that Was previously simulated to
+
+elements. Thus, in the example of FIG. 3, a partition 30 is
+
+create the replicant group that is pointed to by the replicant
+
+de?ned that includes elements from block B and block A. A
+
+group pointer. For example, an input stimulus may be one
+
+US 7,979,820 B1
+9
+
+10
+
+section of a piecewise linear waveform. Such a stimulus may
+be described as a slope and duration. Other input stimuli may
+
+ment the operation illustrated in FIG. 6. While the blocks are
+shown in a particular order, other orders may be used.
+The simulator 10 may determine if the partition is a mem
+
+be described in any suitable manner, such as one or more
+
+values, an equation, etc.
+In this embodiment, the equivalent partitions derive from a
+
+ber of a replicant group (decision block 60). If the partition is
+
+single representative partition de?nition, described in the par
+
+leg), then the partition is simulated and the result is recorded
+
+tition de?nition data structure 54. The equivalent partitions
+
+for the partition (blocks 62 and 64).
+
+may use the same partition de?nition data structure 54 even if
+
+If the partition is a member of a replicant group (decision
+block 60, “yes” leg), the simulator 10 may determine if the
+input stimulus to the partition matches any of the next-state
+edges in the replicant group (decision block 66). As men
+tioned previously, the input stimuli may be matched to within
+
+they are included in different replicant groups because of
+different input stimuli. The partition de?nition data structure
+54 may describe the elements included in the partition, the
+structure of those elements, and element values.
+Each partition data structure 56A-56C corresponds to a
+different one of the equivalent partitions that share the parti
+tion de?nition data structure 54. In this embodiment, each
+partition data structure 56A-56C may include a de?nition
+
+pointer (Def) that points to the partition de?nition data struc
+ture 54 and a replicant group pointer (ReplicantGroup) that
+
+not a member of a replicant group (decision block 60, “no”
+
+a con?gurable tolerance to the stimuli described in the next
+state edges. For example, a PWL section may be matched if
+the duration and slope are both within a tolerance (eg a few
+
+percentage points) of each other. If the input stimuli does not
+match any of the next-state edges for the replicant group
+(decision block 66, “no” leg), then the input stimulus of the
+
+points to the replicant group data structure 52A-52B to which 20 partition is differing from previously simulated partitions that
+
+the partition currently belongs.
+While FIG. 5 illustrates data structures that may be used in
+one embodiment of the simulator 1 0, other embodiments may
+
+were members of the replicant group. Accordingly, the parti
+tion will be included in a newly-created replicant group. The
+
+simulator 10 simulates the partition (block 68), and allocates
+a new replicant group data structure for the partition (block
+implement any desired set of data structures, including sub
+sets and/or supersets of those shown in FIG. 5. For example, 25 70). The simulator 10 may set the reference count in the
+newly-created data structure to one and update the replicant
+embodiments may implement the partition de?nition data
+structure 54 and instead include a description of the partition
+group pointer in the partition data structure corresponding to
+structure in the partition data structures 56A-56C or the rep
+the partition to point to the newly-created data structure. The
+licant group data structures 52A-52B. Similarly, the internal
+simulator 10 may also update the old replicant group (of
+state may not be stored in the replicant group data structures 30 which the partition was a member prior to simulating) with a
+
+52A-52B, and may instead be in the partition data structures
+56A-56C. In such an embodiment, if a given partition is
+
+new next-state edge to point to the newly-created replicant
+
+group for the input stimuli provided to the partition. Addi
+
+determined to be in a new replicant group with a previously
+
+tionally, in some embodiments, the simulator 1 0 may copy the
+simulated partition, the internal state from the previously
+internal state from the old replicant group to preserve internal
+simulated partition’s data structure 56A-56C would be cop 35 state that may not be modi?ed due to the input stimuli. In
+ied to the given partition’s data structure 56A-56C. Any
+other embodiments, the simulator 10 may calculate the entire
+desired data structures may be used in various embodiments.
+internal state when simulating the partition, and no internal
+state need be copied. The simulator 10 may record the result
+Additionally, in some embodiments, partitions for which
+of the simulation in the internal state of the newly-created
+there are no equivalents in the circuit may not use the same
+data structures 50, since there are no replicants. For example, 40 replicant group data structure (block 72) and may decrement
+the reference count in the old replicant group’s data structure
+a single data structure with the partition’s structure and inter
+nal state may be su?icient for such partitions. Other embodi
+(block 74) to re?ect removal of the partition from that repli
+ments may use the same data structures 50 in these cases.
+cant group. If the old replicant group’s reference count is Zero
+(that is, there are no more members of the old replicant
+In one embodiment, a graph of state (represented by repli
+
+cant groups) and state transitions (represented by next-state 45 groupidecision block 76, “yes” leg), the simulator 10 may
+edges between replicant groups) is constructed for each set of
+destroy the old replicant group’s data structures to reclaim the
+equivalent partitions. Generally, simulation of a partition at a
+memory consumed by those data structures (block 78).
+particular point in time proceeds as follows: if the input
+Destroying the replicant group may include removing any
+next-state edges that point to the replicant group from other
+stimuli to the partition matches (or nearly matches) input
+stimuli described in a next-state edge of the replicant group 50 replicant groups and unallocating the memory allocated to the
+that includes the partition, alias the partition to the replicant
+replicant group.
+group indicated by that next-state edge; if no matching input
+On the other hand, if the partition is a member of a replicant
+stimuli exists, simulate the partition instance, then create a
+group (decision block 60, “yes” leg), and if the input stimuli
+connection from the prior replicant to the new replicant group
+matches a next-state edge for the replicant group (decision
+so that future simulations having the same input stimuli may 55 block 66, “yes” leg), a result of a previous simulation of a
+avoid simulation.
+partition may be used for this partition. The simulator 10 may
+Turning now to FIG. 6, a ?owchart is shown illustrating
+alias the partition to the replicant group indicated by the
+operation of one embodiment of the simulator 10 to simulate
+next-state edge that was matched (block 80). For example, the
+a partition. The ?owchart of FIG. 6 may be performed, for
+pointer to the replicant group in the partition’s data structure
+example, each time that a partition is scheduled to simulate. 60 may be updated to point to the replicant group (eg copied
+from the next-state edge). The simulator 10 may increment
+The simulator 10 may implement any partition scheduling
+
+algorithm. In general, any partition whose input stimuli are
+available and which hasn’t yet been simulated may be eligible
+
+the reference count in the new replicant group ’ s data structure
+
+to be scheduled. The partitions may all be simulated for a
+
+replicant group’s data structure (block 74). Additionally, the
+
+(block 82), and decrement the reference count in the old
+
+given timestep before progressing to the next timestep, in 65 simulator 10 may check if the reference count is Zero in the
+some embodiments. The simulator 10 may comprise instruc
+old replicant group’s data structure and may destroy the old
+tions which, when executed on a computer system, imple
+replicant group’s data structure if so (blocks 76 and 78).
+
+US 7,979,820 B1
+11
+
+12
+
+In one embodiment, creating a neW replicant group for a
+
+partitions may be replaced With current sources to represent
+
+partition may, in some cases, involve simulating the partition
+
+any current ?oW betWeen ports (including poWer and ground)
+
+from the beginning of the simulation (repeating the input
+
+Without loss of accuracy.
+Turning next to FIGS. 8 and 9, an example of equivalent
+partitions and a portion of a simulation for those partitions is
+
+stimuli at each time step up to the current simulation time).
+For example, the partition in the neW replicant group may
+have been deemed equivalent to the other partitions in the old
+replicant group, but may not be identical to the representative
+partition that Was simulated for the replicant group. A more
+
+accurate simulation result may be obtained by repeating the
+simulation for the actual partition that is noW in a different
+
+replicant group.
+In addition to simulating partitions, the simulator 10 may
+also detect When partitions have reached a quiescent state
+(eg the input stimuli are constant and the internal state is
+constant over one or more timesteps). Such operation is illus
+
+shoWn. FIG. 8 illustrates the equivalent partitions A through
+D, Which each comprise an inverter driving a 1.2 fF load in
+
+this example. The input stimulus Wave forms for each parti
+tion are also shoWn in FIG. 8. Particularly, the input Wave
+
+form 100 is in the input stimulus for partition A; the input
+Wave form 102 is the input stimulus for partition B; the input
+Wave form 104 is the input stimulus for partition C; and the
+input Wave form 106 is the input stimulus for partition D. The
+partitions A-D each start at the same quiescent state Q, and
+
+respond to the input stimuli during the simulation. Dotted
+lines 108, 110, and 112 are illustrated in FIG. 8 as reference
+
+trated in the ?owchart of FIG. 7. The simulator 10 may
+comprise instructions Which, When executed on a computer
+
+time points. The difference betWeen dotted lines 108 and 110
+is 10 picoseconds (ps), and the difference betWeen dotted
+system, implement the operation illustrated in FIG. 7. While
+lines 110 and 112 is 20 ps in this example.
+the blocks are shoWn in a particular order, other orders may be 20
+FIG. 9 illustrates various replicant groups at different
+used.
+points as the simulation progresses, and the large arroWs
+If one or more partitions have reached a quiescent state
+
+betWeen sets of states illustrate a progression to the next event
+
+in the simulation, beginning in the upper left hand comer of
+(decision block 90, “yes” leg), the simulator 10 may compare
+FIG. 9. The arroW into the diamond “Z” at the bottom left hand
+the input stimuli of equivalent partitions and the internal state
+associated With the partitions (block 92). If both the input 25 corner of FIG. 9 and the arroW exiting the diamond “Z” at the
+stimuli and the internal state match (Within a con?gurable
+
+top right hand corner of FIG. 9 illustrates transition from the
+
+bottom of the left side of FIG. 9 to the top of the right side of
+toleranceidecision block 94, “yes” leg), the simulator 10
+FIG. 9. Each replicant group is shoWn as a circle in FIG. 9,
+may merge the partitions into a quiescent replicant group
+With the name of the group and the reference count included
+(block 96). The replicant group data structures may be
+merged, and the duplicate data structures may be destroyed to 30 in the circle.
+At the beginning of the simulation, the four partitions A, B,
+reclaim the memory consumed by those data structures. In
+
+C, and D are aliased to an initial quiescent replicant group
+one embodiment, replicant groups Which correspond to qui
+QGO (reference numeral 120). In the example, the simulator
+escent states (“quiescent replicant groups”) may be tracked
+10 simulates partition A ?rst. Because there are no outgoing
+by the simulator 10. If a partition reaches a quiescent state, the 35 edges from QGO leading to a potential next-state, the simu
+simulator 10 may search the quiescent states into Which the
+lator 10 simulates partitionA. In order to simulate partitionA,
+
+partition may be merged. If no matching quiescent replicate
+
+the simulator 10 may assign a non-shared version of the
+
+group is found, a neW quiescent replicant group is created and
+the partition is included in the neW quiescent replicant group.
+
+internal state from group QGO (e.g. copying the state vari
+ables from QGO), apply the input stimulus (lasting for 10 ps
+
+Replicant groups Which correspond to changing input stimuli 40 and having a de?ned slope as shoWn in FIG. 8) and solving
+and/or internal state are referred to as “transient replicant
+
+partition A. The simulation of partition A uses a 10 ps
+
+groups”).
+
+timestep in this example.
+
+The simulator 10 creates a neW transient replicant group
+In one embodiment, searching for a matching quiescent
+TG2 for the partition A and the internal state of partition A is
+group may be accomplished using a tWo-tiered approach. If
+the quiescent input and output values do not match, the inter 45 the internal state of TG2. The simulator 10 adds a next-state
+nal state cannot match. Therefore, input stimuli and output
+edge betWeen QGO and TG2 (reference numeral 122). In the
+illustrated embodiment, the edge contains the time-step of
+values may be matched ?rst (possibly Within some tolerance).
+If a match is found for inputs and outputs, a full matching of
+simulation (10 ps), along With the slope of each input (leaving
+internal state may be performed. If a match is still found, the
+aside poWer and ground for the purpose of illustration, an
+partitions may be included in the same quiescent replicant 50 inverter has only one input). The reference count at QGO
+decreases by one (from 4 to 3) to re?ect that partitionA is no
+group. In some cases, internal state matching may not be
+
+required (eg for combinatorial logic partitions).
+In one embodiment, quiescence of the partitions may be the
+
+longer aliased to QGO. The reference count at TG2 is set to 1
+
+since only partition A is included there at this point.
+
+only time that equivalent partitions that have been separated
+Next, the simulator schedules partition B to simulate. The
+into different replicant groups (because their input stimuli 55 simulator 10 compares the input stimulus of partition B over
+the outgoing next- state edges of QGO, and determines that the
+diverged during the simulation) are merged back into the
+input stimulus of partition B matches the slope contained in
+same replicant group. Once equivalent partitions have
+diverged into different transient replicant groups, the likeli
+hood that their internal state matches may be relatively loW,
+
+the next-state edge to TG2. Accordingly, the simulator 10
+avoids simulating partition B and aliases it to group TG2
+and thus comparing the internal state may be a Waste of 60 (reference numeral 124). The simulator 10 reduces the refer
+ence count at QGO from 3 to 2, and increases the count at TG2
+resources. In other embodiments, merging may be attempted
+from 1 to 2.
+at other times (e.g. once simulation in a given timestep is
+The simulator 10 schedules partition C to simulate. Com
+complete).
+paring the input stimulus of partition C to the outgoing next
+Quiescent partitions need not be simulated as long as their
+input stimuli do not change. In some embodiments, non 65 state edge of QGO, the simulator 10 determines that partition
+equivalent quiescent partitions may be grouped together
+C has a different input stimulus. Therefore, the simulator 10
+under a special quiescent group to avoid simulation. Such
+simulates partition C for 30 ps (the length of its segment of the
+
+US 7,979,820 B1
+13
+
+14
+
+PWL input 104) and creates a new replicant group TG3 using
+partition C’s internal state. Additionally, the simulator 10
+adds a next-state edge betWeen QGO and TG3 (reference
+numeral 126). The count at QGO decreases from 2 to l, and
+
+lator 10 may advance time by timestep increments, calculat
+ing results for each time step as a function of the state from
+
+previous timesteps and the input stimulus in the current
+
+timestep. Alternatively, cycle-based simulators may advance
+simulation time by a clock cycle at a time (i.e. one period of
+
+the count at TG3 is set to 1.
+
+the clock signal).
+
+Moving to the top right comer of FIG. 9, the simulator 10
+
+schedules partition D to simulate (reference numeral 128).
+The simulator 10 determines that the input stimulus to par‘ti
+tion D matches that contained in the next-state edge leading to
+TG2. The simulator 10 aliases partition D to TG2 and avoids
+simulation of partition D. The count at QGO decreases from 1
+
+In one embodiment, the simulator 10 may use replicant
+
+groups and graphs (of replicant groups and next-state edges),
+similar to the spatial replicant simulation described above.
+HoWever, When the reference count of a replicant group drops
+to Zero, the group may not be destroyed. Thus, the simulation
+
+to 0, and the count at TG2 increases from 2 to 3 since par‘ti
+tions A, B, and D are aliased to TG2. Since the reference count
+
+results recorded in the replicant group are retained, as Well as
+
+next-state edges to other replicant groups. If memory usage in
+
+of QGO has dropped to Zero, the QGO is destroyed to reclaim
+
+the computer system permits, all replicant groups may be
+
+memory (illustrated at reference numeral 128 With cross
+
+retained. Since the replicant groups are retained, if the simu
+
+hatching).
+
+lation causes a partition to return to the same replicant group
+
+The simulator 10 schedules partition A to simulate again.
+Since there are no outgoing edges from TG2, the simulator 10
+
+at a later simulation time, the replicant group may still exist
+and thus simulation may still be avoided. HoWever, in many
+
+simulates partition A and creates a neW transient group TG4
+
+cases, at least some replicant groups are destroyed to reclaim
+
+(reference numeral 130), and adds a next-state edge betWeen 20 memory for use as other replicant groups. Many transient
+TG2 and TG4. The simulator 10 decreases the reference count
+at TG2 from 3 to 2, and sets the count at TG4 to 1.
+
+need not be retained. In such embodiments, the simulator 10
+
+For brevity, the rest of the simulation of the example is not
+
+may track one or more retention metrics to determine Which
+
+states occur once, and only once, in a simulation and thus
+
+shoWn. Generally, the simulation continues, With simulation
+
+replicant groups to retain and Which to destroy.
+being avoided for a partition in a replicant group if an outgo 25
+In some embodiments, the amount of currently-unused
+ing edge With the same input stimuli is found. When no
+replicant groups that are saved by the simulator 10 may be
+con?gurable. For example, the amount of memory storing
+matching transition is found, a neW replicant group and edge
+are created so that subsequently simulated partitions may
+currently-unused replicant groups may be con?gurably lim
+ited to a maximum amount.
+have the opportunity to avoid simulation. When the reference
+In one embodiment, the same partitioning and grouping of
+count of any replicant group drops to Zero, the group may be 30
+
+equivalent partitions described With respect to FIG. 2 above
+
+erased from the replicant graph and its memory reclaimed.
+In one embodiment, the simulator 10 may additionally
+record input stimuli for a given replicant group that caused no
+
+may be implemented by the simulator 10 for temporal repli
+cant simulation as Well. The data structures used by the simu
+lator 10 may be similar to those described above for spatial
+
+change to the internal state of the partition nor the outputs of
+
+the partition. Such stimuli need not be simulated, since they 35 replicant simulation as Well, in one embodiment. FIG. 10 is a
+had no effect. The simulator 10 may detect subsequent reoc
+
+block diagram of one embodiment of the data structures 140
+
+currence of the stimuli, and may avoid simulating the parti
+
+that may be used for temporal replicant simulation. The data
+
+tion in such cases. For example, a next-state edge may be
+created that points to the same replicant group for such cases.
+
+structures include one or more replicant group data structures
+
+Temporal Replicant Simulation
+
+142A-142B, a partition de?nition data structure 144, and one
+40
+
+or more partition data structures 146A-146C. The data struc
+
+tures 140 may generally be similar to the data structures 50
+In one embodiment, the simulator 10 may be con?gured to
+shoWn in FIG. 5, in one embodiment. Speci?cally, the repli
+detect temporal replicants in a simulation, and may be con
+?gured to avoid simulation of partitions if a previous simula
+cant group data structures 142A-142B may be similar to the
+tion of the partition or an equivalent partition has been per
+replicant group data structures 52A-52B, the partition de?ni
+formed for the same (Within a given tolerance) input stimulus. 45 tion data structure 144 may be similar to the partition de?ni
+tion data structure 54, and the partition data structures 146A
+Temporal replicants are displaced in simulation time, rather
+than having the same input stimulus at the same simulation
+146B may be similar to the partition data structures 56A-56C.
+time, as described above. In order to implement temporal
+Accordingly, the description With respect to FIG. 5 may gen
+erally apply to the data structures 140 also.
+replicant simulation, the simulator 10 may be con?gured to
+retain simulation results for previously simulated partitions, 50
+The replicant group data structures 142A-142B may also
+and may use these results in later simulation times if an
+
+include one or more retention metrics, in this embodiment.
+
+equivalent partition (or the same partition) experiences the
+
+The retention metrics may be used, if a replicant group is to be
+
+same input stimulus.
+
+In some cases, exploiting the temporal repetition that may
+
+destroyed, to select Which replicant group to destroy. Any set
+of one or more retention metrics may be used, in various
+
+be found in a simulation may result in a single simulation of 55 embodiments. Some examples of retention metrics are given
+a particular partition for a given input stimulus during the
+beloW, but any desired retention metrics may be used. In
+general, the retention metrics may measure various indica
+entire course of simulation. The equivalent partitions may
+then reuse this result for each occurrence of the same input
+tions to determine, either alone or in conjunction With metrics
+corresponding to other replicant groups, Which replicant
+stimulus, even if it occurs at different points in simulation
+time. As an extreme example, an inverter partition may be 60 group having a reference count of Zero should be destroyed.
+stimulated With a pulse train input. Because the inverter
+Exemplary retention metrics for some embodiments may
+comprise one or more of:
+arrives back at the same state it started from, a loop is created
+in the replicant graph. Subsequent pulses may simply
+A usage count. The usage count represents hoW frequently
+“replay” previously computed results and avoid simulation
+the replicant group is used. The usage count may be
+65
+incremented each time a partition is aliased to the repli
+altogether.
+Generally, simulation time may refer to time as measured
+cant group, or each time the replicant group is reused
+after the reference count has been reduced to Zero (e.g.
+by the simulator 10 for the circuit being simulated. The simu
+
+

@@ -1,0 +1,166 @@
+US 8,305,110 B2
+
+9
+
+During each phase (i.e., each sub-cycle), the switching
+circuit 1725 supplies two of the eight configuration data bits
+1730 as the configuration data set 1720 to the interconnect
+circuit 1705. In FIG. 17, two multiplexers 1740 form the
+switching circuit. During each sub-cycle, each multiplexer
+1740 supplies one of four configuration bits that it receives to
+the interconnect circuit 1705. In FIG. 17, a two-bit phase
+value is written next to each configuration bit that is received
+by each switching multiplexer 1740. These two-bit values
+identify the configuration bit associated with each pair of
+phase bits. One of ordinary skill will realize that other switch-
+ing circuits and/or sub-cycle signal generators can be used in
+other embodiments of the invention.
+
+Based on the set of configuration data 1720 that it receives,
+the interconnect circuit 1705 connects the input terminal set
+1710 to the output terminal set 1715. As the switching circuit
+1725 can supply different configuration data sets 1720 to the
+interconnect circuit 1705 during different sub-cycles, the
+interconnect circuit 1705 can differently connect the input
+terminal set 1710 to the output terminal set 1715 during
+different sub-cycles. The output terminal set 1715 provides
+the output of the overall interconnect circuit 1700 in some
+embodiments.
+
+The core interconnect circuit is different in different
+embodiments of the invention. Any number of known inter-
+connect circuits (also called interconnects or programmable
+interconnects) can be used in conjunction with the invention.
+Examples of such interconnect circuits include switch boxes,
+connection boxes, switching or routing matrices, full- or par-
+tial-cross bars, etc. Such interconnects can be implemented
+using a variety of known techniques and structures. Examples
+of interconnect circuits can be found Architecture and CAD
+for Deep-Submicron FPGAs, Betz, et al., ISBN 0792384601,
+1999.
+
+As shown in FIG. 17, the input terminal set 1710 is a first
+set of lines, while the output terminal set 1715 is a second set
+of lines. The second set of lines might be collinear with the
+first set of lines, or might be in a direction that is offset (e.g.,
+is at 90°) from the first set of lines. Alternatively, some of the
+second set of output lines might be collinear with some of the
+first set of input lines, while other second-set lines might be at
+an angle with respect to some of the first-set lines.
+
+In some embodiments, the interconnect circuit 1700 is
+bi-directional. Specifically, in these embodiments, the inter-
+connect circuit can use some or all of the terminal set 1710 to
+receive input data signals during some sub-cycles, while
+using the same terminals to supply output data signals during
+other sub-cycles. Similarly, in these embodiments, the inter-
+connect circuit can use some or all of the terminal set 1715 to
+supply output data signals during some sub-cycles, while
+using the same terminals to receive input data signals during
+other sub-cycles.
+
+Although the interconnect circuit 1700 is shown as a sub-
+cycle configurable interconnect circuit in FIG. 17, this circuit
+1700 is not sub-cycle configurable in other embodiments of
+the invention. In these other embodiments, in place of the
+phase signal » 1150, this circuit receives a control signal
+whenever a new configuration data set needs to be supplied to
+the core interconnect circuit 1705. In some embodiments, this
+control signal has a frequency that is as fast as or faster than
+the primary clock rate. In other embodiments, this control
+signal’s rate is slower than the primary clock rate. Alterna-
+tively, the control signal might not have any predictable rate.
+
+FIGS. 18 and 19 illustrate two examples 1800 and 1900 of
+interconnect circuit 1700. In FIG. 18, the core interconnect
+circuit 1805 is a 4-to-1 multiplexer that connects during any
+given sub-cycle one of its four input lines 1710 to its one
+
+we
+oa
+
+w
+2
+
+wa
+
+5
+
+fon
+
+0
+
+10
+
+output line 1718, based on the configuration data set 1720 thar
+the multiplexer receives along its select lines. By having the
+ability to change the configuration data set 1720 during each
+sub-cycle, the multiplexer 1805 can be configured to connec
+a different input line to its output line during each sub-cycle.
+
+In FIG. 19, the core interconnect circuit 1905 is a 1-to-4
+decoder. Based on the configuration data set 1720 that 1
+receives along its configuration lines, this decoder connects
+during any given sub-cycle its input line 1710 to one or more
+of its output lines 1715, while having the outputs that are no
+connected to the input set at a constant value (e.g., ground or
+VDD) or to a high impedance state. By having the ability to
+change the configuration data set 1720 during each sub-cycle,
+the decoder 1905 can be configured to connect a different se
+of output lines to its input line during each sub-cycle.
+
+FIG. 20 illustrates another embodiment of the invention.
+This embodiment is an interconnect circuit 2000 that, like the
+interconnect circuit 1700 of FIG. 17, can be reconfigured in
+each sub-cycle. However, unlike the interconnect circuit 1700
+that can be configured in a non-sequential manner when the
+sub-cycle signal generator 700 provides a non-sequential sig-
+nal, the interconnect circuit 2000 can only be configured ina
+sequential manner. Specifically, the interconnect circuit 2000
+has a core interconnect circuit 1705 and a sequential circuit
+1610. In this example, the sequential circuit 1610 is identical
+to the sequential circuit 1610 of FIG. 16. In other words, it is
+formed by four-shift registers 1615, where each shift register
+(1) stores one configuration data set during each sub-cycle
+and (2) passes its configuration data set to another shift reg-
+ister in a counterclockwise direction (that is shown in FIG.
+20) at the start of each sub-cycle. Also, at the start of each
+sub-cycle period, the configuration data set in the register
+1615d is supplied to the interconnect circuit 1705 of the
+circuit 2000.
+
+The interconnect circuit 1705 then connects the input data
+set 1710 to the output data set 1715 based on the set of
+configuration data that this circuit receives. As the sequential
+circuit 1610 can supply different configuration data sets to the
+interconnect circuit 1705 during different sub-cycles, the
+interconnect circuit 1705 can be configured to connect the
+input and output data sets differently during different sub-
+cycles.
+
+V. Configurable Interconnect Cicrcuit with Via
+Programmable Structure
+
+Sections V and VI describe several interconnect and logic
+
+circuits with via programmable structures. This description
+refers to vias, potential vias, via programmable arrays, and
+VPGA’s. A via is connection between two wires (e.g., two
+conductive lines) on two different wiring layers. Vias can be
+defined in an IC in a variety of ways (e.g., by defining a cut
+between two layers, by defining two electrical structures or
+devices on two different layers that can establish an electrical
+connection at runtime, etc.) Ifthe wires are on two layers that
+have one or more intervening wiring layers, the via might be
+formed as a set of stacked vias, where each via in the stack is
+between two adjacent layers.
+A potential via is a site in an IC design for possibly detining
+a via. A via programmable array (VPA) is a set of vias or
+potential vias for a particular configurable interconnect or
+logic circuit. A configurable VPA interconnect or logic circuit
+is an interconnect or logic circuit that has an associated VPA.
+In some of the embodiments described below, configuration
+data for a configurable interconnect or logic circuit is pro-
+vided to the circuit by defining certain vias in the circuit’s
+associated VPA.
+

@@ -1,0 +1,30 @@
+U.S. Patent Jan. 6, 2015 Sheet 38 of 52 US 8,928,352 B2
+
+New Data only
+available to next
+
+TV Latch Opened, Meee” input every other
+Able to store new data ~, , subcycle (at best)
+
+Sub-cycle 2, OP3. —_>x P|
+
+TV Latched, Unable Senet Benne °
+to storenewdata [Po 7
+
+Space
+
+Figure 38B
+
+em geet, .
+
+Sub-cycle 4 OPx,; ex [|
+
+Data available to
+next input cvcry
+subcycle after
+latched (until
+released)
+
+Space
+
+Figure 38C

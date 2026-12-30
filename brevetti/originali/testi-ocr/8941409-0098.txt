@@ -1,0 +1,160 @@
+US 8,941,409 B2
+
+49
+
+ing the logic elements 4313. The third computational path
+4363 starts at the KMUX 4335 and ends at the KMUX 4340
+while including the logic elements 4314-4316. The fourth
+computational path 4364 starts at the KMUX 4340 and ends
+at the destination circuit 4325 while including the logic ele-
+ments 4317-4318. The computational path 4361 is therefore
+adjacent to the computation path 4362, and the computation
+path 4362 is adjacent to the computation path 4363, etc.
+Hither or both source circuit 4320 and destination circuit 4325
+are storage elements.
+
+In the example of FIG. 43, the clock signal used to operate
+the storage elements (i.e, KMUXs) in the path 4300 is a
+sub-cycle clocks with a period of 5 ns. In other words, a
+computation path between two storage element has a 5 ns
+budget to complete its operation. A particular computation
+that exceeds its 5 ns budget within a given sub-cycle will not
+yield correct computational result unless it is able to borrow
+time from an adjacent computational path. Some embodi-
+ments therefore configure the KMUX feeding the particular
+computation path to operate as a transparent data passage to
+allow time borrowing from the adjacent computational path.
+
+Time borrowing operation will now be described by refer-
+ence to the three stages 4301-4303. At the first stage 4301
+(sub-cycle 0), the logic elements 4311 and 4312 in the first
+computational path 4361 is performing a computation that is
+within its budget of 5 ns. The result of this computation will
+be successfully stored by the KMUX 4330 at the end of
+sub-cycle 0.
+
+At the second stage 4302 (sub-cycle 1), the second com-
+putational path 4362 is performing a computation that takes
+only 2 ns by using its logic element 4313. This means that it
+has a surplus of 3 ns available for borrowing by a subsequent
+operation performed in an adjacent computational path. In
+this instance, the third computation path 4363 will have to
+perform an operation that takes 6 ns before the end of the next
+sub-cycle (sub-cycle 2), which is 1 ns over the 5 ns budged for
+the sub-cycle. The third computation path 4363 therefore has
+to borrow time from the second computation path 4362 dur-
+ing the current sub-cycle (sub-cycle 1). The configuration
+data controlling the KMUX 4335 allows this to happen by
+supplying configuration data to configure the KMUX 4335 to
+act as a transparent data passage during sub-cycle 1.
+
+When the KMUX 4335 is acting as a transparent data
+passage, the result of the computation performed by the sec-
+ond computation path 4362 become available to the third
+computation path 4363 during sub-cycle 1. The computation
+of the third computational path 4363 that is slotted to take
+place in sub-cycle 2 is thus able to start computation at sub-
+cycle 1, i.e., borrow time from sub-cycle 1. Since the compu-
+tation performed by the second computation path 4362 takes
+only 2 ns of sub-cycle 1, the third computation path 4362 will
+able to receive its input 3 ns before the start of sub-cycle 2.
+With the extra 3 uns, the third computation path 4363 will have
+a budget of 8 ns to complete its 6 ns operation using the logic
+elements 4314-4316. In order to start the computation of the
+third computation path 4363 ahead of time, some or all of the
+logic elements 4314-4316 must be identically configured to
+perform the same 6 ns operation in both sub-cycle 1 and
+sub-cycle 2.
+
+At the third stage 4303 (sub-cycle 2), the third computation
+path 4363 uses the 5 ns of sub-cycle 2 to complete its com-
+putation that started in sub-cycle 1. With 3 ns worth of com-
+putation already taken place, the third computation path 4363
+will complete its 6 ns operation before the end of sub-cycle 2.
+The KMUX 4335 is configured to be a conduit in this stage to
+hold the data from the previous sub-cycle such that the
+required input for the third computation path 4363 remain
+
+10
+
+we
+oa
+
+w
+2
+
+50
+
+available. The second computation path 4362 is free to per-
+form other operations in this third stage 4303 and will not
+affect the operation of the third computation path 4363.
+
+The KMUXs illustrated in FIG. 43 is similar to the KMUX
+3800 illustrated in FIGS. 38-39. One of ordinary skill in the
+art would realize that the KMUXs of FIG. 43 can also be
+implemented according to KMUX 4000 of FIGS. 40-42,
+which is without a destination multiplexer but yet still capable
+of configurably performing either storage or transparen’
+operations according configuration data.
+
+FIG. 43 also illustrates a routing multiplexer (RMUX) a
+the input of each of the KMUXs 4330, 4335, and 4340. In
+some embodiments, the routing multiplexer is for purpose o
+illustrating a source circuit for the KMUX and not considered
+as part of the KMUX. As described above, the input RMUXs
+are the source circuit that feeds the two inputs of a KMUX in
+some embodiments. In some embodiments, these inpu'
+RMUXs are 16-to-1 input RMUXs, while the KMUX outpu
+RMUXs (for the KMUX embodiments that have such
+RMUXs) are 2-to-1 RMUXs. As further described below by
+reference to FIG. 65, the routing fabric of some embodiments
+includes local-area routing circuits and macro-level routing
+circuits that are formed by pairing RMUXs with KMUXs. In
+some of these embodiments, each RMUX/KMUX pair has
+one input 16-to-1 RMUX paired with one KMUX, as further
+described below.
+
+One of ordinary skill in the art would realize that the time
+borrowing example provided above by reference to the data
+path 4300 is purely exemplary. In some embodiments, each
+sub-cycle operate at much shorter period (or faster rate) than
+5 ns such as 500 ps or less. Moreover, the datapath that
+traveres the LUTs and the KMUXs include other circuits in
+some embodiments. For example, as further described below
+by reference to FIG. 65, the tile architechture of some
+embodiments includes a YMUX at the output of each LUT.
+Accordingly, in these embodiments, a YMUX is between
+each LUT and KMUX. These YMUX can also be used to
+facilitate time borrowing operations. They are not illustrated
+in FIG. 43 because this figure illustrates an example of using
+KMUxXs for time borrowing. One advantage of using
+KMUkxXs for time borrowing is that KMUXs use less configu-
+ration bits than YMUX. However, the time borrowing
+example provided in FIG. 43 can be equally performed with
+YMUX.
+
+In the time borrowing example illustrated in FIG. 43, both
+configurable logic and routing circuits that are needed in
+sub-cycle 2 are defined in sub-cycle 1 to perform their opera-
+tion in sub-cycle 2. Other than KMUX 4335, other contig-
+urable routing circuits might be used to route the output of
+LUT 4313 to LUT 4314 in sub-cycle 1, and then in sub-cycle
+2. Accordingly, in this example, both routing and logic
+resources are redundantly defined in sub-cycles 1 and 2 to
+allow the displayed path to borrow time for sub-cycle 2 from
+sub-cycle 1.
+
+However, other embodiments might not both configurable
+logic and routing circuits in an earlier sub-cycle to facilitate
+time borrowing by a later sub-cycle. For instance, some
+embodiments place a premium on the configurable logic cir-
+cuits (e.g., configurable LUTs) and do not burn in an earlier
+sub-cycle a LUT for use in the earlier processing of a signal
+for a later sub-cycle. If such an approach is used in the
+example of FIG. 43, the LUT 4314 would not be defined in
+sub-cycle 1 to operate the function that it performs in sub-
+cycle 2. Instead, some embodiments simply redundantly
+define the configurable routing circuits that are needed in
+sub-cycle 2 to route an input to LUT 4314 during sub-cycle 1.
+This latter approach wastes less of the configurable logic
+

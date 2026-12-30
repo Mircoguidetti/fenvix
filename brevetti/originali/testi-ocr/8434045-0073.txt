@@ -1,0 +1,163 @@
+US 8,434,045 Bl
+
+23
+
+data coming from tile set 4510 passes through one RMUX
+before reaching an IMUX in tile set 4530, just as the data in
+FIG. 44 passed through one RMUX on its way from tile set
+4410 to tile set 4430. This is one way of ensuring that the
+amount of time it takes for data to reach tile set 4530 is very
+close to the same as it takes data to reach tile set 4430 whether
+the data originates with tile set 4410 or tile set 4510.
+
+K. Memory Ports
+
+Reconfigurable ICs are one type of configurable ICs. Spe-
+cifically, reconfigurable ICs are configurable ICs that can
+reconfigure during runtime. FIG. 46 conceptually illustrates
+an example of a subcycle reconfigurable IC (1.e., an IC that is
+reconfigurable on a subcycle basis). In this example, the
+subcycle reconfigurable IC implements a user design 4605
+that operates at a clock speed of X MHz. Typically, an IC
+design is initially specified in a hardware description lan-
+guage (HDL), and a synthesis operation is used to convert this
+HDL representation into a circuit representation. After the
+synthesis operation, the IC design includes numerous elec-
+tronic circuits, which are referred to below as “components.”
+As further illustrated in FIG. 46, the operations performed by
+the components in the IC design 4605 can be partitioned into
+four sets of operations 4610-4625, with each set of operations
+being performed at a clock speed of X MHz.
+
+FIG. 46 then illustrates that these four sets of operations
+4610-4625 can be performed by one subcycle reconfigurable
+IC 4630 that operates at 4X MHz. In some embodiments, four
+cycles of the 4X MHz clock correspond to four subcycles
+within a cycle of the X MHz clock. Accordingly, this figure
+illustrates the reconfigurable IC 4630 reconfiguring four
+times during four cycles of the 4X MHz clock (i.e., during
+four subcycles of the X MHz clock). During each of these
+reconfigurations (i.e., during each subcycle), the recontig-
+urable IC 4630 performs one of the identified four sets of
+operations. In other words, the faster operational speed of the
+reconfigurable IC 4630 allows this IC to reconfigure four
+times during each cycle of the X MHz clock, in order to
+perform the four sets of operations sequentially at a 4X MHz
+rate instead of performing the four sets of operations in par-
+allel at an X MHz rate. Other embodiments perform even
+faster, with more subcycles per user cycle.
+
+One possible operation during a subcycle is accessing
+memory on the IC. Typically, electronic memory is stored in
+memory circuits as binary data. Data is put into the memory
+circuits as “words” of data of a set length, dependent on the
+design of the memory circuits. The length of the words is
+referred to as the “width” of the memory. An example of a
+memory width is 16-bits. Each word of data is stored at a
+particular memory address. A memory address is an n-bit
+binary number. The total number of memory addresses in a
+piece of memory is 2”. The number of memory addresses in a
+piece of memory is referred to as the “depth” of the memory.
+Accordingly, such memory is 2”-bits “deep”.
+
+Typically, memory is much deeper than it is wide. For
+example, a block of memory could have words 16-bits long
+and 1024 memory locations (2!°) to store the words in. Such
+a memory would be 16-bits wide and 1024-bits deep.
+
+Memory is accessed by use of memory ports. A memory
+port for a block of memory allows memory words to be
+written to or read from the memory, once per time unit. Some
+memory ports are read/write memory ports that handle both
+read and write operations. FIG. 47 is a representation of a
+physical memory port. The memory 4750 has a single
+memory port. The port has (1) data input lines 4710 (repre-
+sented by one line) to write data to the memory, (2) memory
+address input lines 4720 (represented by one line) to specify
+the address to be accessed, (3) a read/write input line 4730 to
+
+=
+ca
+
+w
+ca
+
+wa
+On
+
+24
+specify whether to read to or write from the memory, (4) a
+clock input 4740, and (5) a data out line 4760 to read data
+from the memory.
+
+1. Multiple Logical Memory Ports
+
+In some embodiments, memory can be accessed every
+subcycle. Because this can be done ina subcycle, the memory
+can be accessed as many times per user cycle as there are
+subcycles per user cycle. For example, an embodiment with 4
+subcycles per user cycle can access the memory 4 times per
+user cycle.
+
+Insome embodiments, multiple accesses per user cycle are
+presented to the user as multiple logical memory ports.
+Though the memory may have only one physical port, the
+repeated accesses manifest as independent logical memory
+ports, all accessing the same memory address in the same user
+cycle. Each logical port corresponds to a single physical port,
+plus a subcycle time slot.
+
+It should be noted that in some embodiments, the user
+might perceive each logical memory port of a memory of the
+reconfigurable IC as an actual physical memory port of a
+memory in the user design. Irrespective of whether the user
+perceives multiple logical memory ports or multiple physica
+memory ports, the user specifies a design that includes a
+memory that has multiple memory ports. The software too
+provided by some embodiments takes the user’s design and
+maps accesses to a user-design memory through multiple
+ports during one user design cycle to multiple subcycle
+accesses to a memory in subcycle reconfigurable IC.
+
+FIG. 48 illustrates memory access from the physical poin
+of view of the reconfigurable IC and the effective memory
+access as seen by the user’s design. The user’s design can
+operate as though there are four ports, all four accessible in
+one clock cycle. These four ports are referred to as logica
+ports as they do not correspond to four physical ports in the
+reconfigurable IC. The reconfigurable IC operates as though
+there is one port, accessible once per subcycle. Data-in lines
+4810a-d correspond to data-in line 4810 during each of four
+clock subcycles, data-out lines 4860a-d correspond to data-
+out line 4810 during each of four clock cycles. Memory
+address inputs 4820a-d correspond to memory address 4820
+during each of four clock subcycles. Read/write command
+inputs 4830a-d correspond to read/write command input
+4830 during each of four clock subcycles. Clock input 4840
+receives the clock signals at the frequency used by the recon-
+figurable IC; clock input 4840a receives the clock signals at
+the frequency used by the user’s design. The clock signals
+used by the reconfigurable IC are four times the frequency of
+the clock signals used by the user design. The memory 4850
+accessed by the physical ports and the memory 4855 accessed.
+by the logical ports correspond to each other. In some
+embodiments they are physically the same. In some embodi-
+ments they may be construed as different from each other.
+
+FIG. 48 illustrates that the memories receive clock signals
+that operate at user design cycle rate and at a subcycle rate.
+One of ordinary skill will realize that these presentations
+merely conceptually illustrate the effective operationa
+speeds of the memories in the user design and in the recon-
+figurable IC. To get these memories to operate at these rates,
+they might receive one or more other clock signals tha
+specify that they operate at the user design cycle rate or at the
+subcycle rate.
+
+FIG. 49 illustrates the operation of multiple memory
+accesses, from the point of view of the IC and the point o
+view of the user, fora four subcycle per user cycle IC. FIG. 49
+illustrates the mapping of two read operations through two
+logical ports of a memory in the user design to two read
+operations through one physical port of a memory in the
+

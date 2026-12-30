@@ -1,0 +1,13 @@
+U.S. Patent Apr. 19, 2011 Sheet 46 of 56 US 7,930,666 B1
+
+Physical Port 4800
+
+Data in Port 2———>| 48 10c ieee 4860c
+—Memory Address Port 2—>| 4820c
+—R/W Command port 2—>| 4830c
+
+Data in Port 3 >] 48 10d 4860d
+—Memory Address Port 3—>] 4820d
+——R/W Command port 3—»| 4830d
+Clock at X MHz
+

@@ -1,0 +1,167 @@
+US 8,806,404 B2
+
+49
+
+LUT row layout 2712 has one entirely empty row. LUT row
+layout 2714 has no entirely empty rows. In an embodiment in
+which the IC can only gate empty rows, LUT row layout 2712
+(when implemented on a reconfigurable IC with gating cir-
+cuitry) can be gated once and LUT row layout 2714 can’t be
+gated at all. After the post-placement and routing process,
+LUT row layout 2722 has two empty rows and can be gated
+twice; LUT row layout 2724 has six empty rows and can be
+gated six times.
+
+In FIG. 27, LUT row layout 2712 and LUT row layout 2714
+
+can conceptually represent layouts for reconfigurable circuits
+on the same tile, on a different tile within the same 4-tile set,
+or on a different 4-tile set. The illustrated example shows
+reconfigurable LUTs, but other types of configurable circuits
+can have their configurations set in the same way. Inthe ICs of
+some embodiments, each select line drives only one type of
+configurable circuit. In the IC of other embodiments, indi-
+vidual select lines drive multiple types of configurable cir-
+cuits (e.g., the same row has LUTs and RMUXs).
+FIG. 28 illustrates a process 2800 that implements multiple
+features of the embodiments described herein. The figure
+shows the process 2800 from initial placement and routing to
+operation of the IC. The processes of some embodiments
+include all the described operations shown in the figure. How-
+ever, other embodiments do not include all the described
+operations of process 2800. The process 2800 begins when a
+user runs (at 2810) a placement and routing process for gen-
+erating a layout by defining configurations of circuits of an
+FPGA. The placement and routing process of some embodi-
+ments automatically penalizes placements that call for recon-
+figurations and incentivizes placements that do not call for
+reconfigurations. The placement and routing processes of
+some embodiments account for individual bit-toggling. The
+placement and routing processes of some other embodiments
+account for reconfigurations of any circuit in a row. Finally,
+the placement and routing processes of some embodiments
+account for both bit toggling and reconfigurations of any
+circuit in a row. Some embodiments use a placement and
+routing process as shown in FIGS. 15-16.
+
+The process 2800 continues when either the placement and
+routing processes or the user runs (at 2820) a post-placement
+and routing program. The post-placement and routing pro-
+gram tries to decrease the number of reconfigurations needed
+(for bits and/or circuit rows). The post-placement and routing
+program of some embodiments moves logical don’t care con-
+figurations around to decrease the number of reconfigura-
+tions. The post-placement and routing program of some
+embodiments moves specific configurations among rows to
+match configurations in preceding or subsequent sub-cycles
+of the rows. The post-placement and routing program of still
+other embodiments moves both don’t care configurations and
+specific configurations.
+
+The process 2800 then defines (at 2830) the SC gate bits
+that identify which sub-cycles should be gated for each row
+(e.g., the bits used to configure SC gate 1940 in FIGS. 19A,
+19B, and 20). The placement and routing process of some
+embodiments defines the SC gate bits. A post-placement and
+routing process of some embodiments defines the SC gate
+bits. In other embodiments, a process other than the place-
+ment and routing processes or post-placement and routing
+program define the SC gate bits.
+
+The process 2800 then implements (at 2840) the layout on
+an IC. The layout of some embodiments includes the SC gate
+bits to identify which rows are gated in which cycle. The
+layouts are implemented by the IC architectures described
+above in some embodiments. For example, the ICs of some
+
+20
+
+we
+oa
+
+40
+
+w
+2
+
+wa
+On
+
+a
+on
+
+50
+
+embodiments implement a layout using the reconfigurable IC
+architectures described in section ITI, above.
+
+The IC then commences (at 2850) operation according to
+its layout. That is, the configuration bits generated for the
+layout by process 2800 are stored on the IC as configuration
+values in configuration cells of the IC. The IC gates the rows
+according to the defined SC gate bits and/or as commanded by
+user design signals. Sets of circuits such as those illustrated in
+FIGS. 19A and 19B gate the reconfigurations of the rows in
+some embodiments. The process 2800 then ends.
+
+VIL. Configurable IC and System
+
+Some embodiments described above are implemented in
+configurable ICs that can compute configurable combina-
+tional digital logic functions on signals that are presented on
+the inputs of the configurable ICs. In some embodiments,
+such computations are state-less computations (i.e., do not
+depend on a previous state of a value). Some embodiments
+described above are implemented in configurable ICs that can
+perform a continuous function. In these embodiments, the
+configurable IC can receive a continuous function at its input,
+and in response, provide a continuous output at one of its
+outputs.
+
+FIG. 29 illustrates a portion of a configurable IC 2900 of
+some embodiments of the invention. As shown in this figure,
+this IC has a configurable circuit arrangement 2905 and I/O
+circuitry 2910. The configurable circuit arrangement 2905
+can include any of the above described circuits, storage ele-
+ments, and routing fabric of some embodiments of the inven-
+tion. The I/O circuitry 2910 is responsible for routing data
+between the configurable nodes 2915 of the configurable
+circuit arrangement 2905 and circuits outside of this arrange-
+ment (i.e., circuits outside of the IC, or within the IC but
+outside of the configurable circuit arrangement 2905). As
+further described below, such data includes data that needs to
+be processed or passed along by the configurable nodes.
+
+The data also includes, in some embodiments, a set of
+configuration data that configures the nodes to perform par-
+ticular operations. FIG. 30 illustrates a more detailed example
+of this. Specifically, this figure illustrates a configuration data
+pool 3005 for the configurable IC 3000. This pool includes N
+configuration data sets (“CDS”). As shown in FIG. 30, the
+input/output circuitry 3010 of the configurable IC 3000 routes
+different configuration data sets to different configurable
+nodes of the IC 3000. For instance, FIG. 30 illustrates con-
+figurable node 3045 receiving configuration data sets 1,3, and
+J through the I/O circuitry, while configurable node 3050
+receives configuration data sets 3, K, and N-1 through the I/O
+circuitry. In some embodiments, the configuration data sets
+are stored within each configurable node. Also, in some
+embodiments, a configurable node can store multiple con-
+figuration data sets for a configurable circuit within it so that
+this circuit can reconfigure quickly by changing to another
+configuration data set for a configurable circuit. In some
+embodiments, some configurable nodes store only one con-
+figuration data set, while other configurable nodes store mul-
+tiple such data sets for a configurable circuit.
+
+A configurable IC of the invention can also include circuits
+other than a configurable circuit arrangement and I/O cir-
+cuitry. For instance, FIG. 31 illustrates a system on chip
+(“SoC”) implementation of a configurable IC 3100. This IC
+has a configurable block 3150, which includes a configurable
+circuit arrangement 3105 and I/O circuitry 3110 for this
+arrangement. It also includes a processor 3115 outside of the
+configurable circuit arrangement, a memory 3120, and a bus
+3125, which conceptually represents all conductive paths
+between the processor 3115, memory 3120, and the config-
+urable block 3150. As shown in FIG. 31, the IC 3100 couples

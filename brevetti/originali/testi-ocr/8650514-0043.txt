@@ -1,0 +1,168 @@
+US 8,650,514 B2
+
+23
+360° apart (e.g., 0°, 45°, 90°, 135°, 180°, 225°, 270°, and
+315°; these angles are with respect to the 400 MHz clock used
+by the original design).
+
+The rescaling operation that transforms the user specified
+design 1800 to the rescaled design 1850 also transforms the
+original configuration data set 1910 into configuration data
+sets 1970 and 1980. Configuration data set 1970 is for cycli-
+cally reconfiguring the first replica set of circuits 1870 (copy
+0 of logic region) in the rescaled set of circuits 1860. Con-
+figuration data set 1980 is for cyclically reconfiguring the
+second replica set of circuits 1880 (copy 1 of logic region) in
+the rescaled set of circuits 1860. According to equation (1),
+the fractional phases for copy 0 of the logic region 1870 is
+thus 0°, 22.5°, 45°, 67.5°, 90°, 112.5°, 135°, and 157.5° with
+respect to the 200 MHz rescaled user clock, while the frac-
+tional phases for copy 1 of the logic region 1880 is thus 180°,
+202.5°, 225°, 247.5°, 270°, 292.5°, 315°, and 337.5° with
+respect to the 200 MHz rescaled user clock. (The example
+resealing operation illustrated in FIG. 18 has a rescaling
+factor of k=2; copy 0 of the logic region has the index i=0; and
+copy 1 of the logic region has the index i=1.)
+
+Even though the rescaled design is running at the 200 MHz
+rescaled user clock, some embodiments specify the fractional
+phases of the rescaled design with respect to the 400 MHz
+user clock. In these instances, as illustrated in FIG. 19, the
+fractional phases for the first configuration data set 1970
+becomes 0°, 45°, 90°, 135°, 180°, 225°, 270°, and 315°, while
+the fractional phases for the second configuration data set
+1980 becomes 360°, 405°, 450°, 495°, 540°, 585°, 630°, and
+675°.
+
+In some embodiments, the original configuration data set
+1910 is never generated. In some of these embodiments, the
+rescaling operation transforms the original set of circuits into
+the rescaled set of circuits and directly generates configura-
+tion data sets 1970 and 1980 based on the rescaled set of
+circuits. In some other embodiments, the original configura-
+tion data set 1910 is generated first and the rescaling operation
+processes the configuration data set 1910 for generating the
+rescaled configuration data sets 1970 and 1980.
+
+One of ordinary skill would recognize that the choice of
+frequencies, data rate, order of looperness, and rescaling fac-
+tor discussed above by reference to FIGS. 18-19 are only
+illustrative examples. Other frequencies, data rates, orders of
+looperness, and rescaling factors could also be used. For
+example, to implement a 16-loopered scheme at 300 MHz
+data rate in an IC that only supports up to 800 MHz of clock
+rate, a rescaling operation can be performed with a rescaling
+factor of 6. In this example, each of the six replica sets of
+circuits can operate a 16-loopered scheme at 800 MHz and
+process data at 50 MHz data rate. The rescaled set of circuits
+will be able to support an overall data rate of 300 MHz (50
+MHzx6) while maintaining logic density afforded by the
+16-loopered scheme.
+
+V. Rescaling during Physical Design of the IC
+
+Rescaling in some embodiments is undertaken during the
+design process of an IC. In some embodiments, after receiv-
+ing an original design of an IC, the IC design process incor-
+porates rescaling by applying the rescaling operation to at
+least some of the circuits in the IC and producing anew design
+for the IC. In some embodiments, the rescaling operation is
+performed as part of a physical design process that produces
+a physical design for the IC.
+
+A physical design of an IC is a specification of the IC that
+can be used to manufacture or configure an IC. In some
+embodiments, such a specification can include identifications
+of circuit components and interconnections, descriptions of
+the behaviors of the IC, specifications of the types of circuit
+
+BR
+on
+
+30
+
+40
+
+bh
+vn
+
+fon
+3
+
+65
+
+24
+
+components to be used, specifications on placement of circuit
+components in the IC, and other specifications and descrip-
+tions that can be used in producing a complete physical design
+of the IC. For non-configurable circuits in an IC, a physical
+design may specify types of logic gates, locations of transis-
+tors, widths of interconnects, dimensions of semi-conducting
+materials, and other information needed for manufacturing
+the IC. For configurable circuits in an IC, a physical design
+may specify configuration data that can be loaded into the IC
+for configuring the configurable circuits to perform user
+defined operations.
+
+In some embodiments, the physical design process is per-
+formed by a physical design tool. A physical design tool is a
+tool that transforms higher level descriptions of the IC (e.g., in
+a hardware description language such as Verilog, VHDL or
+SystemC) into lower level physical descriptions of the IC
+(e.g., in gate level netlists or physical layouts). A physical
+design tool can be one or a collection of tools that performs
+various phases of the physical design process, such as logic
+synthesis, timing closure, and place and route. In some
+embodiments, a physical design tool also receives informa-
+tion on various constraints and directives to be applied to the
+circuit during the physical design process such as scripts for
+synthesis and placement and route.
+
+In some embodiments, the physical design process per-
+forms rescaling on the IC design according to a set of rescal-
+ing parameters. In some embodiments, such rescaling param-
+eters include identifications of the set of circuits to be
+rescaled, a rescaling factor that specifies how many replica
+sets of circuits are to be included in the rescaled set of circuits,
+and a clock specification (e.g., frequency) for operating the
+rescaled set of circuits.
+
+For some of these embodiments, FIG. 20 conceptually
+illustrates an example process 2000 that can be performed by
+a physical design process or a physical design tool to imple-
+ment rescaling. The process 2000 starts when the physical
+design tool receives a command to start a physical design
+process for the IC or a portion of the IC.
+
+The process 2000 receives (at 2010) an original design of
+the IC. In some embodiments, the original design of the IC is
+in the form ofa high level description (e.g., hardware descrip-
+tion language) that describes the behavior of at least a portion
+of the IC. In some embodiments, the original design of the IC
+can also be in the form of a lower level description (such as a
+netlist) that expressly identifies at least some of the compo-
+nents and interconnections of the IC design. In some embodi-
+ments, the physical design tool processes the received origi-
+nal design of the IC by performing elaboration. Elaboration is
+a process in which the physical design tool creates a control-
+flow or data flow representation of the received design. Along
+with the original design of the IC, some embodiments of the
+physical design tool also receive physical design scripts and
+other required inputs to the physical design process.
+
+The process next receives (at 2020) rescaling directives.
+For some of these embodiments, a directive to rescale a circuit
+can be text embedded in the high level behavioral description
+of the circuit, a GUI command to the physical design tool, a
+textual command embedded ina physical design script, or any
+other form of communication to the physical design tool
+executing process 2000. In some embodiments, the rescaling
+directives identify which groups of circuits are to be rescaled.
+In some of these embodiments, the rescaling directives also
+specify the rescaling factor and the frequency of the clock to
+be applied to the rescaled circuits.
+
+After receiving the original design and the rescaling direc-
+tives, the process identifies (at 2030) the set of circuits in the
+design to be rescaled by using the rescaling directives

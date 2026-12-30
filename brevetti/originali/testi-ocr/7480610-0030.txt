@@ -1,0 +1,174 @@
+US 7,480,610 B2
+
+7
+
+veycles) when the partitions of the circuit design are allocated
+among FPGAs. Still further, the software state replay tool 301
+may also interface with the emulation control system to
+employ the intra-FPGA timing database that specifies the
+timing in veycles of all the interconnect paths that lie entirely
+within an FPGA. This database also is created from input
+from the scheduler functionality of the emulation control
+system.
+
+Still further, as described above, the software state replay
+tool 301 receives a state snapshot and input trace stream as
+input for each FPGA being analyzed. The state snapshot,
+provided by the emulator 100, are the state values obtained for
+the FPGA at intervals over a specitied time period. The input
+trace stream, also provided by the emulator 100, includes
+clock input timestamps for each veycle of the clock for the
+FPGA, and the complete set of input values to the FPGA
+associated with each clock edge. With various examples of
+the invention, the software state replay tool 301 will then
+provide a streaming output of all state values for all cycles
+within the time period for each FPGA. Some implementa-
+tions of the software state replay tool 301 may additionally
+provide the original input and memory output traces for each
+FPGA, as desired. With some embodiments of the software
+state replay tool 301, the tool 301 will provide this output
+stream on demand, without persistently storing the data.
+Other examples of the invention, however, may alternately
+store the output stream in a waveform file for future analysis.
+This waveform file may be created in any desired file format,
+such as the “VRC” file format.
+
+Software State Replay Models
+
+As previously discussed, the software state replay tool 301
+employs a software model of a circuit design partition (e.g.,
+the portion of a circuit design that is implemented on a single
+FPGA) in order to calculate state values for the circuit design
+partition at each cycle. With various implementations of the
+invention, the cycle simulation algorithm employed by the
+software state replay model relies on 32-bit CPU logical
+operators (e.g., bitwise logical OR, AND, XOR, and Negate
+operation) to compute 32 bits in parallel. Each bit of a 32-bit
+word represents a state value at a different point in time.
+
+For example, a single 32-bit word could represent a net
+value (i.e., the state value of a particular net) at points in time
+separated by 512 cycles, as follows:
+
+(.512. 1024... .31*512)
+
+Re-computing this net value with a 32-bit logical operation
+based upon the software state replay model of the partition in
+which the net is located then will result in a computation of
+values at the next point in time for each bit:
+
+(1.513. 1025... .31*512+1)
+
+Thus, 512 iterations of this type of computation will cal-
+culate all of the state values of the net for 16,384 (i.e., 32*512)
+points in time.
+
+Advantageously, a 513” iteration will offer a confirmation
+check for the computation, since the 513th iteration of calcu-
+lations will provide time points:
+
+(512 . 1024. 1536... .31*512.32*512)
+
+All of these but the last are duplicates of the bits from the
+starting point (that was obtained by physically sampling the
+circuit design emulation), and thus be used to verify that the
+software state replay model simulation was correct.
+
+It should be appreciated, however, that various examples of
+the invention may employ other spacings (that is, other inter-
+vals between the capture of state values from the circuit
+design emulation are possible). Still further, some examples
+of the invention may alternately or additionally employ other
+starting points as well. For example, the replay could be of
+
+BR
+on
+
+30
+
+45
+
+50
+
+65
+
+8
+
+some set of time points in the middle of the capture buffer.
+(These could also be executed in parallel ifmultiple sets of 32
+time points are desired to be replayed.) Still further, compu-
+tational words of other sizes may be employed. For example,
+some implementations of the invention may use 16-bit,
+64-bit, or 128-bit words to represent a net value over time.
+
+Typically, the software state replay model will evaluate all
+of the combinational paths of the circuit design partition be
+evaluated in terms of the logical operations OR, AND, XOR,
+and Negation. Depending upon the circuit design, this may
+require that some netlist modifications be performed by the
+synthesis functionality of the emulator control system. For
+example, the synthesis functionality of the emulator control
+system may convert latches in the partition of the original
+circuit design into an equivalent module consisting of a by-
+pass mux and a flop. Thus, when the synthesis functionality of
+the emulator control system creates the software state replay
+models for each partition (e.g., each FPGA) of the circuit
+design, it has replaced all of the structures in the original
+circuit design with software representations of logic ame-
+nable to parallel simulation. In addition to converting latches
+into flops, this process also may include, for example, con-
+verting tristate structures into logic trees, inserting no-flows,
+separating bidirectional input/output connections, and break-
+ing clock-based flops into combinational loops.
+
+With various embodiments of the invention, the model
+creation module 303 will not create the code for a software
+state replay model 307 directly from the information obtained
+from the emulator 100. Instead, it may first create a structure
+in memory (a “code IR” or “intermediate representation”)
+whose nodes correspond to control and arithmetic structures
+and their operands. The model creation module 303 will then
+generate the executable code for the software state replay
+model 307 by walking through this structure. Thus, multiple
+code generation back-ends can co-exist with a single model
+creation kernel through the use of this intermediate form for
+code generation.
+
+If the entire netlist in a partition is sensitive to the positive
+edge ofa single clock, then the cycle simulation of the parti-
+tion may be very simple:
+
+initialize_states( )
+
+for cycle=1 to <number of cycles between state captures>:
+
+inputs-from trace(inputs)
+combinational_compute( )
+state_update( )
+
+The cycle simulation may become more complex, how-
+ever, if any flop in the partition design is clocked at a negative
+edge of the clock. Typically, the synthesis functionality of the
+emulator control system will provide timing analysis of every
+flop and net, so that the following information is known:
+
+For each net, whether its value needs to be calculated on the
+
+negative edge of the clock, the positive edge of the clock,
+or both. More particular, the synthesis functionality of
+the emulator control system will usually provide edge
+sensitivity to determine when to potentially transport a
+net value through the virtual wires of the emulation
+system. “Transport” and “calculate” are isomorphic
+concepts, however so edge sensitivity determined for
+one purpose is identical to the edge sensitivity deter-
+mined for the other.
+
+For each flop, whether it is sensitive to the positive or
+
+negative edge of the clock.
+
+Based upon this information, the regions of the netlist can
+be computed in an order that makes sense both for the topo-
+logical order (i.e., what net values depend on other net values)
+and the sensitivity to a particular clock edge.

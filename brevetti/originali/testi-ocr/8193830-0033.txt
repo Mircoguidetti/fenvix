@@ -1,0 +1,158 @@
+US 8,193,830 B2
+
+11
+
+2110. As shown in FIG. 21, each line in the first set overlaps
+each line in the second set at a 90° angle. In other embodi-
+ments, each line in the first set might not overlap every line in
+the second set, and/or each overlap might not be at a 90°
+angle.
+
+As shown in FIG. 21, the VPA structure 2105 includes a
+potential via 2125 at each location where a line in the first set
+2115 overlaps a line in the second set 2120. When the values
+of the phase signals 1150 and the configuration data set 1730
+are known for the interconnect circuit 1700, certain vias in the
+array of potential vias can be set (i-e., defined) based on these
+values to complete the definition of the interconnect circuit
+2100.
+
+FIG. 22 presents an example that illustrates the setting of
+vias ina VPA structure 2204. Specifically, this example illus-
+trates how a non-VPA interconnect circuit 2250 can be trans-
+formed into a sub-cycle configurable VPA interconnect cir-
+cuit 2200. The non-VPA interconnect circuit 2250 is similar
+to the above described interconnect circuit 1805 of FIG. 18.
+Just like the interconnect circuit 1805, the interconnect circuit
+2250 includes (1) a set of configuration storage elements
+1130, (2) aswitching circuit 1725 that is formed by two 4-to-1
+multiplexers 1740, and (3) a core 4-to-1 multiplexer 1805.
+
+The interconnect circuit 2200 includes a 4-to-1 multiplexer
+2202 and a VPA 2204. The multiplexer 2202 and the VPA
+2204 together subsume all the functionalities of the switching
+multiplexers 1740, configuration storage elements 1130, and
+4-to-1 multiplexer 1805 of the interconnect circuit 2250,
+when the configuration data set 1730 has the values illustrated
+in FIG. 22 and the phase signal has values 00, 01, 10, and 11.
+In FIG. 22, a two-bit value is written next to each bit that is
+received by a 4-to-1 multiplexer 1740 to identify the bit
+associated with each received pair of bits. Similarly, a two-bit
+configuration value is written next to each input line that is
+received by the core multiplexer 1805 to identify the input
+line associated with each possible configuration data set.
+
+At any given time, the 4-to-1 multiplexer 1805 connects
+one of its four input lines 1710 to its one output line 1715,
+based on the configuration data set 1720 that the multiplexer
+receives along its select lines. For the configuration data set
+1730 illustrated in FIG. 22, the interconnect circuit 1805
+receives 01, 00, 10, and 11 as the configuration data set 1720
+as the phase signal ¢ cycles through the values 00, 01, 10, and
+11. The phase signal @ does not need to proceed through the
+values 00, 01, 10, and 11 in any particular order or frequency.
+However, in some embodiments, this signal passes through
+these values in sequence and changes values in each sub-
+cycle.
+
+Based on the configuration data set 1720 that it receives,
+the interconnect circuit 1805 connects one of its input lines to
+its output line 1715. Specifically, it connects its output line
+1715 to (1) input 12 when the phase is 00 (as this circuit
+receives the configuration data 01 during this phase), (2) input
+I1 when the phase is 01 (as this circuit receives the configu-
+ration data 00 during this phase), (3) input 13 when the phase
+is 10 (as this circuit receives the configuration data 10 during
+this phase), and (4) input 14 when the phase is 11 (as this
+circuit receives the configuration data 11 during this phase).
+
+In FIG. 22, the vias that are defined in the VPA structure
+2204 are illustrated as black boxes. These defined vias allow
+the interconnect circuit 2200 to connect its input and output
+sets 2115 and 2225 in the same manner as the interconnect
+circuit 1805 in FIG. 22, for the phase signal values 00, 01, 10,
+and 11. Specifically, like the output line 1715 of the intercon-
+nect circuit 1805, the output line 2225 connects (1) to input
+line 12 through via 2205 during phase 00, (2) to input line IL
+
+we
+oa
+
+wa
+On
+
+12
+
+through via 2210 during phase 01, (3) to input line 13 through
+via 2215 during phase 10, and (4) to input line 14 through via
+2220 during phase 11.
+
+The migration from a non-VPA interconnect structure to a
+VPA interconnect structure not only eliminates the configu-
+ration bits and switching circuit, but it can also change the
+core interconnect circuit. FIG. 23 presents an example that
+more clearly illustrates this transformation. This figure illus-
+trates a VPA interconnect circuit 2300 and a non-VPA inter-
+connect circuit 2305 that are functionally equivalent for a
+given phase signal and configuration data set.
+
+The non-VPA circuit 2305 is similar to the non-VPA inter-
+connect circuit 2250 illustrated in FIG. 22, except that instead
+of the 4-to-1 multiplexer 1805 and two switching multiplex-
+ers 1740, it uses an 8-to-1 multiplexer 2310 and three switch-
+ing multiplexers 1740. Each of the three switching multiplex-
+ers 1740 is controlled by the two-bit phase signal » of the
+sub-cycle signal generator 700. As before, in some embodi-
+ments, this phase signal has the values 00, 01, 10, and 11,
+although it can have a different set of phases in other embodi-
+ments as described above. The three switching multiplexers
+act as a switching circuit 2380 that outputs four 3-bit configu-
+ration values during the four phases. (As before, the two-bit
+phase values are written next to each configuration bit that is
+received by each 4-to-1 multiplexer to show the configuration
+bit associated with each pair of phase bits.) The 8-to-1 mul-
+tiplexer 2310 receives these 3-bit values 2325 on its select
+lines, and, based on each set of three values, connects one of
+its 8 inputs 2315 to its output 2320. (A three-bit configuration
+value is written next to each input line of the 8-to-1 multi-
+plexer to show the input bit associated with possible configu-
+ration data set.)
+
+For the configuration data set 2330 illustrated in FIG. 23,
+the multiplexer 2310 receives 001, 100, 110, and 011 as the
+configuration data set 2325, while the phase signal » cycles
+through the values 00, 01, 10, and 11. As before, the phase
+signal @ does not need to proceed through all the values or
+through the values 00, 01, 10, and 11 in any particular order or
+frequency. However, in some embodiments, this signal passes
+through these values in sequence and changes values in each
+sub-cycle.
+
+Based on the configuration data set 2325 that it receives,
+the interconnect circuit 2310 connects one of its input lines
+2315 to its output line 2320. Specifically, it connects its output
+line 2320 to (1) input 12 when the phase is 00 (as this circuit
+receives the configuration data 001 during this phase), (2)
+input I5 when the phase is 01 (as this circuit receives the
+configuration data 100 during this phase), (3) input I7 when
+the phase is 10 (as this circuit receives the configuration data
+110 during this phase), and (4) input 14 when the phase is 11
+(as this circuit receives the configuration data 011 during this
+phase).
+
+As mentioned above, the VPA interconnect circuit 2300
+illustrated in FIG. 23 is equivalent to the non-VPA intercon-
+nect circuit 2305 for the configuration data set and phase bits
+illustrated in this figure. The interconnect circuit 2300
+includes a 4-to-1 multiplexer circuit 2350 and a VPA 2355,
+which together subsume all the functionalities of the switch-
+ing multiplexers 1740, configuration storage elements 1130,
+and 8-to-1 multiplexer 2310.
+
+The VPA structure 2355 is formed by two sets of lines that
+overlap. Typically, the two sets of lines appear on two differ-
+ent wiring layers of the IC, although these lines might appear
+on three or more layers in some embodiments. The first set of
+overlapping lines is a set of eight input lines 2315, while the
+second set of overlapping lines is a set of four lines 2360 that
+are the inputs of the multiplexer 2350. As shown in FIG. 23,

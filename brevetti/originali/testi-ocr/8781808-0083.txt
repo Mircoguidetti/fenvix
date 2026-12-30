@@ -1,0 +1,160 @@
+US 8,781,808 B2
+
+51
+
+code for debugging including a parallel-load/serial-scanout
+register added to a user design.
+
+By a instrumentation circuit for debugging or instrumen-
+tation code for debugging like this, 1-loading is possible
+when there are two or more user clocks with no phase relation.
+
+With regard to the present invention, after a DUV is refined
+at synthesizable RTL, synthesized GL, or mixed RTL/GL
+from a VP, which models DUV or one or more design objects
+in DUV at TL, a physical prototype instead of VP is built for
+verifying in the in-circuit or in-system environment instead of
+with TB. In this case, the verification speed with physical
+prototypes is very high (for example, VP can run at 1 MHz at
+most, but physical prototype can run at multiple MHz at least
+and more than 100 MHz at best), but the debugging becomes
+extremely difficult due to the very limited visibility and con-
+trollability. The main reason for limited visibility and con-
+trollability of physical prototypes basically comes from the
+fact that they are operated in the in-circuit or in-system envi-
+ronment so that the control for getting the visibility and con-
+trollability is much more difficult than simulation or simula-
+tion acceleration. The debugging for DUV in the prototype
+which is running in the in-circuit or in-system environment
+needs to set the debugging window for the visibility in which
+there is a debugging reference point in time, and to examine
+the values of one or more signals in DUV within the debug-
+ging window. It may be necessary the debugging reference
+point in time must be located at the end part of the debugging
+window (hereafter, we’ll call this pre-trigger debugging
+mode), at the middle part of the debugging window (hereafter,
+we’ll call this mid-trigger debugging mode), or at the begin-
+ning part of the debugging window (hereafter, we’ll call this
+post-trigger debugging mode) to debug a particular design
+error, Therefore, in the verification using physical prototypes,
+one of three debugging modes (pre-trigger debugging mode,
+mid-trigger debugging mode, or post-trigger debugging
+mode) could be chosen arbitrarily during the debugging pro-
+cess. Also, it is necessary to provide 100% visibility for the
+fast debugging of DUV or one or more design objects in DUV
+where there are one or more user clocks having no phase
+relationship.
+
+To achieve the said objectives, the debugging method in the
+verification using physical prototypes (hereafter we'll call
+this PP-debugging method) instruments an instrumentation
+circuit for debugging or instrumentation code for debugging
+(to be defined later) into DUV, which is implemented in one
+ormore FPGA ornon-memory IC chips on the target board so
+that the input information (the values of all inputs and inputs
+of a specific design object for a specitic time period) can be
+saved, and simultaneously the design state information (the
+values of all flipflop outputs, latch outputs, memory contents,
+and combinational feedback signals or variables in each ofall
+closed combinational feedback loops at a specific time in the
+execution) can be saved while the target board is running at
+speed, and they (the input information and the design state
+information) are obtained later (for a simulation in a com-
+puter). Here, we’d like to emphasize the separation of design
+state information saving and design state information obtain-
+ing. Saving design state information means to save the state
+information of DUV or one or more design objects in DUV
+into a separate storage in said FPGA or non-memory chips at
+the specific time while the target board is running at full speed
+in the in-circuit or in-system environment. Obtaining design
+state information means to read the design state information
+saved in said chips into a computer so that it can be used for
+simulating DUV or one or more design objects in DUV (with
+Verilog simulator, VHDL simulator, SystemVerilog simula-
+tor, SystemC simulator, virtual prototype, etc). Saving input
+
+=
+ca
+
+w
+ca
+
+we
+oa
+
+40
+
+a
+on
+
+52
+
+information and obtaining input information are similarly
+defined. To read the design state information and input infor-
+mation saved in said FPGA and non-memory IC chips (here-
+after we'll call them chips, in short) to computer, said chips
+and said computer are connected with a cable (for example, a
+USB cable connection between a JTAG port of FPGA and a
+USB port of computer, or a parallel cable connection between
+a JTAG port of FPGA and a parallel port of computer) and
+said chips are controlled by a software running in said com-
+puter (For detail, refer to JTAG interface document for Xilinx
+EPGA or Altera FPGA).
+
+Itis possible to choose the some part of a design module or
+subblock in a user design as a design object (for example, if
+memories exist in the design module or subblock, the design
+object could be its remaining part except the memories), the
+design state information of said design object is the values of
+all sequential elements at the specific time if there is no closed
+combinational feedback loop. For example, it a specific
+design object is constructed by excluding memories, the
+design state information of said design object does not have
+any memory value, but if some outputs and inputs of memo-
+ries are inputs and inputs of said design object, then the values
+of some outputs and inputs of memories are used for con-
+structing the input information of said design object. In this
+present invention, a method for simulating a design object
+including memory from a specific period without reading the
+contents of memory in DUV implemented in FPGA operated
+in the in-circuit or in-system environment will be explained
+later (refer to the partial memory reconstruction method). The
+emphasis is put on the fact that the input information is
+defined fora specific time period (t1, t2) (that is, from tl to t2),
+and the design state information is defined at a specific time ti
+(Therefore, the every input event changes are recorded in the
+input information). Of course, the input information can be
+defined at the specific time if tl=t2 for the period (11, t2).
+However, if this is the case, we will use the terminology of
+input information at the specific time, not fora period. That is,
+as the input information implies the input information at the
+specific period, the terminology of input information at the
+specific time should be used for the input information at the
+specific time.
+
+The method to determine the saving time of design state
+information is to use trigger IP (Intellectual Property) or some
+logic module providing similar feature (For example, ILA/
+IBA core provided in ChipScope from Xilinx, or trigger mod-
+ule provided SignalTap from Altera. Those can include some
+assertion logic which will be explained later). Also, the firing
+time of one or more triggers can be determined by the asser-
+tion logic, which is synthesized and implemented from one or
+more assertion statements using OVL (Open Verification
+Library), PSL (Property Specification Language), SVA (Sys-
+temVerilog Assertion), or proprietary assertion technique. In
+this case, it can be thought the assertion logic does the role of
+trigger module, and the time at which the assertion is fired
+could be the debugging reference point in time. Moreover, the
+debugging reference point in time in HW/SW co-verification
+could be determined by the occurrence of special situation
+(for example, a privilege instruction executed) which is
+resulted from the SW execution, or one (for example, an
+interrupt occurred) which is resulted from the HW execution.
+If the debugging reference point in time is determined by the
+occurrence of special situation from SW side or HW side,
+100% visibility for HW part implemented in one or more
+FPGA or non-memory chips is provided within a debugging
+window. Therefore, the debugging reference point in time
+could be a reference point for both HW part and SW part so
+that 100 visibility for HW part (by the method in this present

@@ -1,0 +1,160 @@
+US 8,305,110 B2
+
+13
+
+illustrated in this figure. The interconnect circuit 2300
+includes a 4-to-1 multiplexer circuit 2350 and a VPA 2355,
+which together subsume all the functionalities of the switch-
+ing multiplexers 1740, configuration storage elements 1130,
+and 8-to-1 multiplexer 2310.
+
+The VPA structure 2355 is formed by two sets of lines that
+overlap. Typically, the two sets of lines appear on two differ-
+ent wiring layers of the IC, although these lines might appear
+on three or more layers in some embodiments. The first set of
+overlapping lines is a set of eight input lines 2315, while the
+second set of overlapping lines is a set of four lines 2360 that
+are the inputs of the multiplexer 2350. As shown in FIG. 23,
+each line in the first set is at a 90° angle to each line in the
+second set. In other embodiments, each line in the first set
+might not overlap every line in the second set, and/or each
+overlap might not be a 90° angle.
+
+As shown in FIG. 23, the VPA structure 2355 includes a
+potential via 2365 at the overlap of each first-set line 2315 and
+each second-set line 2360. FIG. 23 identifies as black boxes
+the vias that need to be defined in the VPA structure 2355, so
+that the interconnect circuit 2300 can connect its input and
+output sets 2315 and 2370 in the same manner as the inter-
+connect circuit 2305. Specifically, with these defined vias, the
+output line 2370 of the VPA interconnect circuit 2300 con-
+nects to (1) input line 12 through via 2372 during phase 00, (2)
+input line I5 through via 2374 during phase 01, (3) input line
+17 through via 2376 during phase 10, and (4) input line 14
+through via 2378 during phase 11. This connection scheme is
+identical to the connection scheme of the interconnect circuit
+2305 as described above.
+
+VPA interconnect circuits (such as circuits 2100, 2200, and
+2300) have several advantages. For instance, they do not use
+costly SRAM cells to store configuration data. Instead, they
+encode such configuration data in their VPA’s. VPA intercon-
+nects are also very efficient switching circuits, as they avoid
+much of the transistor switch logic of non-VPA interconnect
+circuit by using vias for their switching. In other words,
+non-VPA interconnect circuits supply configuration data
+through switching and storage circuits that have many tran-
+sistors on the IC substrate. Such switching requires signals to
+traverse back and forth between the higher wiring layers and
+the IC substrate. VPA interconnects avoid these space- and
+time-consuming switching and storage circuits by defining
+vias that act as switches between two wiring layers. Hence,
+IC’s that use VPA interconnects can be smaller and faster than
+traditional configurable IC’s (e.g., FPGA’s) while having
+cheaper masks than traditional ASIC’s.
+
+B. Process for Transforming a Non-VPA Configurable
+Interconnect Circuit to a VPA Configurable Interconnect Cir-
+cuit
+
+FIG. 24 conceptually illustrates a process 2400 that trans-
+forms a non-VPA configurable interconnect circuit into a
+VPA configurable interconnect circuit. This process will be
+explained by reference to the above-described example that
+was illustrated in FIG. 23. As shown in FIG. 24, the process
+2400 initially selects (2405) a sub-cycle configurable non-
+VPA interconnect circuit to transform to a VPA configurable
+interconnect circuit. For instance, at 2405, the process selects
+non-VPA configurable interconnect circuit 2305 of FIG. 23.
+The selected non-VPA interconnect circuit typically includes
+acore interconnect circuit (e.g., the interconnect circuit 2310
+of FIG. 23) and a switching circuit (e.g., the switching circuit
+2380 of FIG. 23) that supplies a configuration data set to the
+core interconnect circuit during each sub-cycle.
+
+Next, at 2410, the process specifies a VPA interconnect
+circuit, which includes a core interconnect circuit and a VPA
+structure. The core interconnect circuit and the VPA structure
+
+=
+ca
+
+30
+
+50
+
+fon
+3
+
+14
+
+ofthe VPA circuit are specitied based on the core interconnect
+circuit of the selected non-VPA circuit, the number of sub-
+cycles, and the number of inputs. In the example illustrated in
+FIG, 23, there are only four sub-cycles. During each of these
+four cycles, the core interconnect circuit 2310 relays the
+signal from one of its input lines 2315 to its one output line
+2320. Accordingly, for this example, the process specifies (at
+2410) a core interconnect circuit that has at least one output
+line and at least four input lines. Also, given that the core
+interconnect circuit 2310 receives eight input lines, the VPA
+structure that is specified at 2410 needs to be eight lines wide
+in the input signal direction. Accordingly, these minimum
+requirements result in the specification (at 2410) of the 4-to-1
+multiplexer 2350 and VPA structure 2355 of FIG. 23.
+
+After specifying (at 2410) the structure of the VPA inter-
+connect circuit, the process 2400 (at 2415) selects one of the
+sub-cycles and identifies the configuration data set that is
+received during this sub-cycle by the core interconnect circuit
+of the non-VPA circuit. For instance, in the example illus-
+trated in FIG. 23, the process could (at 2415) select the sub-
+cycle 00 and thus identify 001 as the configuration data set
+2325 during this sub-cycle.
+
+Next, at 2420, the process 2400 identifies the state of the
+core interconnect circuit during the selected sub-cycle for the
+identified configuration data set. For instance, in the example
+illustrated in FIG. 23, the process determines (at 2420) that
+the core interconnect circuit 2310 relays the signal from the
+input line 12 to its output line 2320 when it receives the
+configuration data set 001 during the sub-cycle 00.
+
+Based on the state of the interconnect circuit that it identi-
+fied at 2420, the process 2400 then defines (at 2425) one or
+more vias in the VPA structure that was specified at 2410. In
+the example illustrated in FIG. 23, the process defines (at
+2425) the via 2372 to allow the input I2 to be communica-
+tively coupled to the output line 2370 of the VPA circuit 2300
+during the sub-cycle 00.
+
+After 2425, the process determines (at 2430) whether it has
+examined all of the sub-cycles. If not, the process (at 2415)
+selects another sub-cycle and identifies the configuration data
+set that is received during this sub-cycle by the core intercon-
+nect circuit of the non-VPA circuit. The process then transi-
+tions back to 2420 to identify the state of the core interconnect
+circuit during the selected sub-cycle for the identified con-
+figuration data set and then to 2425 to define a via in the VPA
+structure to account for this state. In this manner, the process
+2400 loops through 2415-2430 until it defines a via in the
+VPA structure to account for all the possible states of the
+non-VPA interconnect circuit. For example, after identifying
+via 2372 in the example illustrated in FIG. 23, the process
+loops through 2415-2430 three more times to define vias
+2374, 2376, and 2378 to account for the connection of inputs
+15, 17, and 14 during sub-cycle phases 01, 10, and 11. When
+the process 2400 determines (at 2430) that ithas examined the
+non-VPA circuit’s operation during all potential sub-cycles,
+the process 2400 terminates.
+
+VI. Configurable Logic Circuit with VPA Structure
+
+Some embodiments of the invention are VPA configurable
+logic circuits. FIG. 25 illustrates an example of one such logic
+circuit 2500. As shown in this figure, the VPA configurable
+logic circuit 2500 is functionally equivalent to the logic cir-
+cuit 1100 of FIG. 11. The only structural difference between
+the logic circuits 2500 and 1100 is that the memory cells 1130
+of the logic circuit 1100 have been replaced by a VPA struc-
+ture 2505 in logic circuit 2500.

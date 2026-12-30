@@ -1,0 +1,2392 @@
+US008183 882B2
+
+(12) Ulllted States Patent
+
+(10) Patent N0.:
+
+Teig et al.
+(54)
+
+(45) Date of Patent:
+
+RECONFIGURABLE IC THAT HAS
+
+5,245,575 A
+
+SECTIONS RUNNING AT DIFFERENT
+
+,
+
+RECONFIGURATION RATES
+
+,
+
+Herman Schmit, Palo Alto, CA (US);
+
+noue e
+
+a .
+
+5,357,153 A
+
+10/1994 (?ning et a1,
+
+5,365,125 A
+
+11/1994 Goetting et a1.
+
+5,369,622 A
+
+11/1994 McLaurY _
+
+12/1994 Kobayashl
+
+5,426,378 A *
+
+6/1995
+
+5,521,835 A
+
+5/1996 T '
+
+Notice:
+
+2201569
+
+6/2010
+
+(Continued)
+
+Dec. 21, 2009
+
+OTHER PUBLICATIONS
+
+Prior Publication Data
+
+US 2010/0194429 A1
+
+b
+
+FOREIGN PATENT DOCUMENTS
+
+EP
+
+(21) App1.No.: 12/644,008
+(65)
+
+Ong .............................. .. 326/39
+
+_ nm erger
+
+(Continued)
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+U.S.C. 154(b) by 0 days.
+
+US. Appl. No. 12/676,892, ?led Mar. 5, 2010, Chandler, Trevis, et
+al., Non-Published Application of commonly owned U.S. Appl. No.
+
+Aug. 5, 2010
+
+12/676,892.
+
+Related US. Application Data
+
+(Continued)
+
+Continuation of application No. 11/ 871,944, ?led on
+
+Oct.‘ 12, ‘2007, noW'Pat'. No. 7,656,188, Which is a
+
+Primary Examinerivibol Tan
+
+iznmilgagggsof
+applécetmlsln
+B7103‘ 1171521377’
+?led on
+ar.
+,
+,noW
+a.
+o.,
+,
+.
+
+(74) Attorney, Agent, or Firm * Adeli & Tollen LLP
+
+Provisional application No. 60/626,322, ?led on Nov.
+
+8, 2004
+(51)
+
+fakamltlri
+
+7/1994 Greenstein
+9/1994 N
+
+5,371,708 A
+
+(*)
+
+(60)
+
+9/1993 Sasaki et a1.
+
+1%;
+
+(Us)
+Assignee: Tabula, Inc., Santa Clara, CA (US)
+
+(63)
+
+May 22, 2012
+
+Jason Redgrave, Mountain View, CA
+
+(73)
+
+Filed:
+
+2
+
+5,329,498 A
+5,349,250 A
+
+(75) Inventors: Steven Teig, Menlo Park, CA (US);
+
+(22)
+
+US 8,183,882 B2
+
+(57)
+
+Int CL
+H03K19/173
+
+ABSTRACT
+
+Some embodiments provide a recon?gurable IC that includes
+several sections. Each section includes several con?gurable
+
+(200601)
+
+(52)
+
+us. Cl. .......................................... .. 326/38,. 326/39
+
+circuits,
+_'
+' eac h o 1? Wh'1c h con?gura
+_ bly P eIforms_ a set 0 f oP era
+
+(58)
+
+Fi61 d of Classi?cation Search
+
+t1ons. Each section stores multiple con?guration data sets for
+
+3266841
+
+326/47. 713606355575 400 506
+
+each con?gurable circuit. Each con?guration data set for a
+
+See application ?le for gomplete gearcil hist’ory ’
+
+particular con?gurable circuit speci?es the operation that the
+
+References Cited
+
+particular con?gurable circuit has to perform from the cir
+cuit’s set of operations, Where the con?gurable circuits of at
+
+US. PATENT DOCUMENTS
+
+least tWo different sections change con?guration data sets at
+tWo different recon?guration rates.
+
+(56)
+
+4,873,459 A
+
+10/1989 El Gamal et a1.
+
+5,021,690 A *
+
+6/1991
+
+5,150,326 A
+
+9/1992 Aoki
+
+LinZ .............................. .. 326/39
+
+20 Claims, 35 Drawing Sheets
+
+mu
+
+US 8,183,882 B2
+Page 2
+US. PATENT DOCUMENTS
+7/1996 Jiang et al.
+5,532,958
+
+5,544,078
+5,552,721
+5,581,500
+5,596,743
+5,600,263
+5,610,829
+5,629,637
+5,631,578
+5,640,106
+5,646,544
+5,646,545
+5,659,484
+5,682,107
+5,692,147
+5,694,057
+5,701,441
+5,719,889
+5,721,498
+5,732,246
+5,734,622
+5,737,235
+5,745,422
+5,745,734
+5,760,602
+5,761,483
+5,764,954
+5,768,178
+5,777,360
+5,802,003
+5,815,726
+5,825,662
+5,847,577
+5,889,411
+5,914,616
+5,914,906
+5,940,603
+5,944,813
+5,970,240
+5,982,655
+5,991,191
+6,002,991
+6,023,421
+6,038,192
+6,044,031
+6,054,873
+6,057,707
+6,069,490
+6,075,745
+6,084,429
+6,086,631
+6,091,263
+6,091,645
+6,107,821
+6,110,223
+6,111,779
+6,118,707
+6,130,854
+6,134,154
+6,140,839
+6,150,838
+6,163,168
+6,166,946
+6,172,521
+6,173,379
+6,175,247
+6,184,707
+6,184,709
+6,204,687
+6,205,076
+6,229,337
+6,233,191
+6,255,849
+6,275,064
+6,292,019
+6,326,651
+6,326,807
+6,346,824
+
+8/1996
+9/1996
+12/1996
+1/1997
+2/1997
+3/1997
+5/1997
+5/1997
+6/1997
+7/1997
+7/1997
+8/1997
+10/1997
+11/1997
+12/1997
+12/1997
+2/1998
+2/1998
+3/1998
+3/1998
+4/1998
+4/1998
+4/1998
+6/1998
+6/1998
+6/1998
+6/1998
+7/1998
+9/1998
+9/1998
+10/1998
+12/1998
+3/1999
+6/1999
+6/1999
+8/1999
+8/1999
+10/1999
+11/1999
+11/1999
+12/1999
+2/2000
+3/2000
+3/2000
+4/2000
+5/2000
+5/2000
+6/2000
+7/2000
+7/2000
+7/2000
+7/2000
+8/2000
+8/2000
+8/2000
+9/2000
+10/2000
+10/2000
+10/2000
+11/2000
+12/2000
+12/2000
+1/2001
+1/2001
+1/2001
+2/2001
+2/2001
+3/2001
+3/2001
+5/2001
+5/2001
+7/2001
+8/2001
+9/2001
+12/2001
+12/2001
+2/2002
+
+Podkowa
+Gould
+D’SouZa
+Bhat et al.
+
+Trimberger et al.
+
+Trimberger
+Trimberger et al.
+Clinton et al.
+Erickson et al.
+IadanZa
+
+Trimberger et al.
+Bennett et al.
+Tavana et al.
+Larsen et al.
+
+Gould
+
+Trimberger
+IadanZa
+Mason et al.
+Gould et al.
+Furumochi et al.
+Kean et al.
+IadanZa
+Craft et al.
+Tan
+
+Trimberger
+Fuller et al.
+
+McLaury
+Ro stoker et al.
+IadanZa et al.
+Cliff
+
+Trimberger
+Trimberger
+Chaudhary
+Young et al.
+IadanZa et al.
+
+Huang
+Trimberger
+Chen et al.
+
+Doyle
+Rao
+
+Conn, Jr.
+Clinton et al.
+Clinton et al.
+IadanZa et al.
+Laramie
+Schleicher et al.
+Ochotta et al.
+Gould et al.
+
+Trimberger
+Chaudhary et al.
+New et al.
+
+IadanZa
+Kelem et al.
+
+Southgate et al.
+You
+Gould et al.
+Gould et al.
+Iwaki et al.
+Kaviani et al.
+
+Wittig et al.
+Nguyen et al.
+
+Naffziger
+Motomura
+
+Poplingher et al.
+Scalera et al.
+Norman et al.
+New
+Schultz et al.
+
+Wakayama et al.
+Xiao et al.
+Gould et al.
+Mohan
+
+Agrawal et al.
+New et al.
+
+Manabe
+Veenstra et al.
+New
+
+6,348,813
+6,381,732
+6,404,224
+6,411,128
+6,414,880
+6,430,736
+6,469,540
+6,469,553
+6,480,954
+6,487,709
+6,490,707
+6,496,041
+6,496,918
+6,501,698
+6,515,505
+6,515,509
+6,526,559
+6,529,040
+6,545,501
+6,552,949
+6,560,139
+6,593,771
+6,601,227
+6,603,330
+6,603,345
+6,629,308
+6,636,070
+6,642,744
+6,643,173
+6,650,142
+6,657,911
+6,667,635
+6,668,361
+6,675,309
+6,686,769
+6,703,861
+6,714,041
+6,717,436
+6,724,648
+6,732,068
+6,747,478
+6,768,337
+6,791,352
+6,798,688
+6,806,730
+6,809,979
+6,829,756
+6,831,479
+6,838,902
+6,894,527
+6,903,962
+6,911,842
+6,920,627
+6,924,663
+6,925,025
+6,937,172
+6,937,535
+6,956,399
+6,970,374
+6,990,598
+6,992,505
+6,998,872
+7,010,667
+7,027,346
+7,028,281
+7,030,651
+7,061,941
+7,064,577
+7,075,333
+7,088,136
+7,107,568
+7,109,752
+7,110,317
+7,112,992
+7,113,421
+7,116,131
+7,126,372
+7,126,856
+7,129,746
+
+2/2002
+4/2002
+6/2002
+6/2002
+7/2002
+8/2002
+10/2002
+10/2002
+11/2002
+11/2002
+12/2002
+12/2002
+12/2002
+12/2002
+2/2003
+2/2003
+2/2003
+3/2003
+4/2003
+4/2003
+5/2003
+7/2003
+7/2003
+8/2003
+8/2003
+9/2003
+10/2003
+11/2003
+11/2003
+11/2003
+12/2003
+12/2003
+12/2003
+1/2004
+2/2004
+3/2004
+3/2004
+4/2004
+4/2004
+5/2004
+6/2004
+7/2004
+9/2004
+9/2004
+10/2004
+10/2004
+12/2004
+12/2004
+1/2005
+5/2005
+6/2005
+6/2005
+7/2005
+8/2005
+8/2005
+8/2005
+8/2005
+10/2005
+11/2005
+1/2006
+1/2006
+2/2006
+3/2006
+4/2006
+4/2006
+4/2006
+6/2006
+6/2006
+7/2006
+8/2006
+9/2006
+9/2006
+9/2006
+9/2006
+9/2006
+10/2006
+10/2006
+10/2006
+10/2006
+
+Agrawal et al. ............... .. 326/41
+
+Burnham et al.
+
+AZegami et al.
+Maeda
+Yabe et al.
+Levi et al. ..................... .. 716/17
+
+Nakaya
+Sung et al.
+Trimberger et al.
+Keller et al.
+Baxter
+Hirairi
+DeHon et al.
+
+Mobley
+Rees
+Baxter
+Schiefele et al.
+
+Carberry et al.
+Bailis et al.
+Silla et al.
+Ma et al.
+Bailis et al.
+
+Trimberger
+Snyder
+Takahashi
+Baxter
+Altaf
+Or-Bach et al.
+Takemura
+
+Agrawal et al.
+Yamaoka et al.
+Pi et al.
+Bailis et al.
+Baxter
+
+Nguyen et al.
+
+Ting
+Darling et al.
+Kress et al.
+Khellah et al.
+
+Sample et al.
+Madurawe
+Kohno et al.
+Verdoorn et al.
+Joshi
+Bailis et al.
+
+Tang
+Trimberger
+Lo
+Elftmann et al.
+Donlin et al. ................... .. 326/8
+
+Nii
+Ghia et al.
+
+Blodget et al.
+Masui et al.
+
+Deng et al.
+Lowe et al.
+Ahn et al.
+Bauer
+Lin
+Sherburne, Jr. ............. .. 713/600
+
+Zhou
+Chirania et al.
+Vorbach et al.
+Houston et al.
+
+Agrawal et al.
+Madurawe
+
+Zheng
+Lee
+
+............................... ..
+
+Chaudhary et al.
+Lewis
+
+Cronquist
+Schmit et al.
+
+Song et al.
+Guzman et al.
+Maeda et al.
+Chirania et al.
+Vadi et al.
+Sun et al.
+Balasubramanian et al.
+
+326/38
+
+US 8,183,882 B2
+Page 3
+7,135,886 B2
+
+11/2006 Schlacter
+
+7,136,308 B2
+
+11/2006 Kant et al.
+
+7,138,827 B1
+7,143,329 B1
+7,145,829 B1
+
+11/2006 Trimberger
+11/2006 Trimberger et al.
+12/2006 Kim et al.
+
+W0
+
+7,154,299 B2
+
+12/2006 Swami er a1~
+
+U.S. Appl. N0. 12/901,487, ?led Oct. 8, 2010, Redgrave, Jason,
+
+7,157,933 B1
+
+FOREIGN PATENT DOCUMENTS
+WO 2009/035586
+
+3/2009
+
+OTHER PUBLICATIONS
+
+7,167,025 B1
+
+1/2007
+
+1/2007 Schm1t et al.
+
+N
+
+7,193,440 B1
+
+3/2007 Schmit et al.
+
+12901148?
+
+7,200,235 B1
+7 ,203, 100 B2
+
+4/2007 Trimberger
+4/2007 Kant et 31,
+
+U.S.Appl. No. 12/965,812, ?led Dec. 10, 2010, Schmit, Herman, et
+al., Non-Published Application of commonly owned U.S. Appl. No.
+
+7,209,404 B2
+
+4/2007 Chen et al.
+
+12/965,812.
+
+7,212,448 B1
+
+5/2007 Trimberger
+
+U.S.Appl. No. 13/083,491, ?ledApr. 8, 2011, Schmit, Herman, et al.,
+
+7,218,137 B2
+7,224,181 B1
+
+5/2007 Vadi et a1~
+5/2007 Schmit et al.
+
+Non-Published Application of commonly owned U.S. Appl. No.
+l3/083A91‘
+
+7,268,586 B1
+
+Schmit et al.
+
+on
+
+_P b1. h d A
+u
+
+‘S e
+
+l.
+
+t.
+
+PP ‘Ca ‘on 0
+
+f
+
+1
+
+Common y Owne
+
+d US A
+'
+
+'
+
+1 N
+
+PP '
+
+0'
+
+9/2007 ReFlgmVe
+
+U.S.Appl. N0. 13/089,265, ?ledApr. 18, 2011,v66ge1, Martin, etal.,
+
+7’276’933 Bl
+
+10/2007 Telg et a1‘
+
+Non-Published Application of commonly owned U S Appl No
+
+7,304,904 B2
+
+12/2007
+
+Lambrache et al.
+
+l3/089 265
+
+7,310,757 B2
+
+12/2007
+
+Ngo et al.
+
+.
+
+’
+
+'
+'
+
+.
+
+'
+
+'
+
+'
+
+.
+
+7,317,331 B2
+
+V2008 Teig et a1‘
+
+'7 325 179 B2
+
+1/2008 Sasakura
+
+Port1ons of prosecut1on h1story ofU.S. Appl. No. 10/882,583, dated
+Aug. 21, 2006, Schm1t, Herman, et al.
+
+733283384 B1
+7,330,050 B2
+
+Z/goog Kulkami et a1,
+2/2008 Redgrave
+
+Portions of prosecution history ofU.S. Appl. No. 11/565,592, dated
+Jun. 27, 2008, Schmit, Herman, et al.
+Portions of prosecution history ofU.S. Appl. No. 10/883,276, dated
+
+7,330,985 B2
+
+2/2008 Ohneda et al. .............. .. 713/320
+
+7,342,415 B2
+
+3/2008 Teig et a1.
+
+Apr. 24, 2006, Schmit, Herman, et a1.
+
+7,398,414 B2
+7,408,382 B2
+
+7/2008 sherbllme, JP ~~~~~~~~~~~~~ ~~ 713/600
+8/2008 Schm1t et al.
+
+Portions ofprosecution history ofU.S. Appl. No. 11/467,918, dated.
+Dec‘ 31, 2008, Schmit, Herman, et a1‘
+
+7’4l7’9l8 B1
+
+8/2008 Hao er 31'
+
+Portions of prosecution history ofU.S. Appl. No. 10/883,486, dated
+
+7,420,389 B2
+7,424,655 B1
+7,425,841 B2
+7,461,279 B2
+7,492,187 B2
+7,493,511 B1
+7,525,342 B2
+7,532,030 B2
+
+9/2008
+9/2008
+9/2008
+12/2008
+2/2009
+2/2009
+4/2009
+5/2009
+
+Schm1t et al.
+Trlmberger
+Schmit et a1‘
+Ohneda et al. .............. .. 713/320
+Kamp et a1‘
+Yin et al.
+Teig et a1,
+Redgrave
+
+Aug 4 2008 Schmit Herman et 31
+.' ’
+’
+. ’
+.
+'
+Port1ons of prosecution h1story ofU.S. Appl. No. 12/200,867, dated
+Dec; 3’ 2010’ SchmlF HGFm‘m’ et a1~
+Port1ons of prosecut1on h1story ofU.S. Appl. No. 10/882,946, dated
+Sep- 28, 2006, Schmit, Herman, er 91
+Portions of prosecution history ofU.S. Appl. No. 11/617,671, dated
+Jun. 23, 2009, Schmit, Herman, et al.
+
+7,532,032 B2
+7,545,167 B2
+7,570,077 B2
+7,616,027 B2
+7’656’l88 B2
+
+5/2009
+6/2009
+8/2009
+11/2009
+2/2010
+
+Schmit et a1.
+Teig et a1~
+Redgrave
+Schm1t et al.
+Telg e.t a1‘
+
+Portions ofprosecution history ofU.S. Appl. No. 10/883,051, dated.
+Sep. 7, 2006, Schmit, Herman, et al.
+Portions of prosecution history ofU.S. Appl. No. 11/608,790, dated
+Sep' 30, 2009, Schmit, Herman, et a1‘
+Portions of prosecution history ofU.S. Appl. No. 12/685,673, dated
+
+7,825,687 B2
+
+11/2010 Redgrave
+
+7,667,486 B2
+
+7,872,496 B2
+7,928,761 B2
+7,948,266 B2
+2001/0007428 A1
+2001/0013797 A1
+2001/0038552 A1
+2002/0008541 A1
+2002/0010853 A1
+2002/0049955 A1
+
+2/2010 Schm1t et al.
+
+V2011
+4/2011
+5/2011
+7/2001
+8/2001
+11/2001
+1/2002
+1/2002
+4/2002
+
+Schmit et a1‘
+Voogel et al.
+Schmit et a1,
+Young et a1.
+Hirairi
+Ishimaru
+Yopng et 31~
+Trlmberger et al.
+Yamashlta et 31'
+
+.
+
+M1529’ 2011’ 5011111“, Herman’ et 31'
+
+Port1ons of prosecut1on h1story ofU.S. Appl. No. 11/082,230, dated
+Jul 27, 2007, Redgrave, Jason
+Portions of prosecution history ofU.S. Appl. No. 11/781,224, dated
+Dec. 30, 2008, Redgrave, Jason.
+Portions of prosecution history ofU.S. Appl. No. 11/081,877, dated
+Oct. 10, 2007, Teig, Steven, et al.
+Portions of prosecution history ofU.S. Appl. No. 11/871,944, dated
+Sep‘ 14, 2009, Teig, Steven, et a1‘
+Portions of prosecution history ofU.S. Appl. No. 11/052, 196, dated
+
+2002/0113619 A1
+
+8/2002 Wong
+
+2002/0125910 A1
+
+9/2002
+
+New et a1.
+
+2002/01259 14 Al
+2002/0157071 A1
+2002/0161568 A1
+2002/0163357 A1
+
+9/2002
+10/2002
+10/2002
+11/2002
+
+Kim
+Schiefele et a1.
+Sample et a1‘
+Ting
+
+2002/0169990 A1
+
+11/2002 Sherburne, Jr, ,,,,,,,,,,,,, ,, 713/300
+
+Portions of prosecution history ofU.S. Appl. No. 11/733, 158, dated
+
+2003/0042931 A1
+2003/0080777 A1
+2003/0101419 A1
+2003/0110430 A1
+
+3/2003
+5/2003
+5/2003
+6/2003
+
+May 30, 2008, Schmit, Herman, et al.
+Portions of prosecution history ofU.S. Appl. No. 11/082,203, dated
+Dec, 6, 2007, Redgrave, Jason,
+Portions of prosecution history ofU.S. Appl. No. 11/963,771, dated
+
+Ting
+Baxter
+Yamashita et a1.
+B3111? et 31'
+
+5381851332521 Z5333
+24555512111
+5/2004 Sikh
+
+2004/0l03265 Al
+2004/0105207 A1
+
+6/2004 Spaderna et a1.
+
+Au
+
+10 2007 Tei
+g:
+
+’
+
+’
+
+Steven et a1
+g1
+
+.
+
+’
+
+'
+
+Port1ons of prosecut1on h1story ofU.S. Appl. No. 11/840,963, dated
+Dec; 15, 2008’ Telgzstevéna et a1~
+Port1ons of prosecut1on h1story ofU.S. Appl. No. 11/082,201, dated
+Jan 4, 2007, Schmit, Herman, er a1
+
+“48201200936998,
+Port1ons ofprosecut1on h1story ofU.S.Appl. No. 12/498,356, dated
+5e99, 2010’ Redgriwe’ 1.3301"
+
+2004/0l96066 A1
+
+100004 Ting
+
+Port1ons of prosecut1on h1story ofU.S. Appl. No. 12/206,718, dated
+
+2004/0222817 A1
+200200233758 A1
+
+11/2004 Madurawe
+11/2004 Kim et al‘
+
+Feb 24, 2011, Voogel, Martln, er a1
+International Search Resport ofPCT/US2008/010526, Dec. 10,2008
+
+2005/0125478 A1
+2005/012g7g9 A1
+
+6/2005 Ng
+6/2005 Houston
+
+2005/0134308 A1
+2005/0254315 A1
+2006/0158217 A1
+
+6/2005 Okada et a1.
+11/2005 salters
+7/2006 Madurawe
+
+2006/0250168 A1
+
+11/2006 Starr et al.
+
+2007/0143577 A1
+2009/ 0172351 A1
+2009/0196602 A1
+
+6/2007 Smith
+7/ 2009 Vorbach et al.
+8/2009 Saunders et a1.
+
+(mailing date), Tabula, I119
+Written Opinion of PCT/US2008/010526, Dec. 10, 2008 (mailing
+date), Tabula, I119
+International Preliminary Report on Patentability of PCT/US2008/
+010526, Mar. 9, 2010 (issuance date), Tabula, Inc.
+“§3 Programmable Logic Devices,” Digital System Design, 2001
+Month N/A, slides 31-328.
+“Design for Low Power in Actel Antifuse FPGAs”, Actel Application
+Note, 2000 Actel Corporation, Sep. 2000, pp. 1-8.
+
+US 8,183,882 B2
+Page 4
+“The Effect of SRAM Table Sharing and Cluster Size on FPGA
+Area”, NPL Date Unknown, pp. 1-10.
+“The Xilinx Virtex Series FPGA,” Jan. 22, 2001, slides 1-22.
+
+“Unifying Sequential and Spatial Computing with a Single Instruc
+tion Set Architecture,”ISCA '04, Jun. 19-23, 2004, ACM, Munchen,
+
+Oberbayern, Germany.
+
+Dehon, A., et al., “DPGA-Coupled Microprocessors: Commodity
+ICs for the Early 21‘’ Century,” FCCM '94-IEEE Workshop on
+
+FPGAs for Custom Computing Machines, Apr. 1994, Napa Valley,
+California, USA.
+
+Dehon, A., et al., “Recon?gurable Computing: What, Why, and
+Implications for Design Automation,” DAC 1999, Jun. 1999, ACM,
+
+Agrawal, O., et al., “An Innovative, Segmented High Performance
+FPGA Family with Variable-Grain-Architecture and Wide-gating
+Functions,” FPGA 99, Feb. 1999, pp. 17-26, ACM, Monterey, CA,
+
+New Orleans, Louisiana.
+Enzler, R., et al., “Virtualizing Hardware with Multi-Context
+
+USA.
+
+2003, pp. 151-160.
+
+Ahmed, E., et al., “The Effect of LUT and Cluster Size on Deep
+Submicron FPGA Performance and Density,” FPGA 2000, Feb.
+
+Gayasen, A., et al., “Reducing Leakage Energy in FPGAs Using
+Region-Constrained Placement,” FPGA '04, Feb. 22-24, 2004, pp.
+51-58, ACM, Monterey, California, USA.
+George, V., “Low Energy Field-Programmable Gate Array,” A Dis
+
+2000, ACM, Monterey, CA, USA.
+Altera Corp., “6. DSP Blocks in Stratix II Devices,” SII52006-I.0,
+Feb. 2004, pp. 1-32.
+Altera, “Stratix II DSP Performance,” White Paper, Feb. 2004, pp.
+1-9, ver. 1.0, Altera Corporation, San Jose, CA.
+Amerson, R., et al., “Plasma: An FPGA for Million Gate Systems,”
+Proceedings of the 1996 ACM 4’h International Symposium on
+
+FPGAs, Feb. 11-13, 1996, pp. 10-16, Monterey, California, USA.
+Backus, J ., “Can Programming be Liberated from the Von Neumann
+
+Style? A Functional Style and its Algebra of Programs,” Communi
+cations oftheACM, Aug. 1978, pp. 613-641, vol. 21, No. 8, ACM.
+
+Barker, R., “QuickSilver ACM SilverStream Design Methodology
+with the Inspire SDK Tool Set,” A Technology Application
+
+Whitepaper, Jan. 26, 2004, pp. 1-8, QuickSilver Technology, Inc.,
+San Jose, California.
+
+Butts, M., “Future Directions of Dynamically Reprogrammable Sys
+tems,” IEEE 1995 Custom Integrated Circuits Conference, May
+1995, pp. 487-494, IEEE.
+Camposano, R., “The Growing Semiconductor Zoo: ASICs,
+
+CSSP, ASSP, ASIP, Structured Arrays, FPGAs, Processor Arrays,
+Platforms . . . And Other Animalia,” Aug. 29, 2003, pp. 1-74,
+
+Synopsys, Inc.
+Caspi, E., et al., “A Streaming Multi-Threaded Model,” MSP-3, Dec.
+2, 2001, pp. 1-23.
+Caspi, E., et al., “Stream Computations Organized for
+Recon?gurable Execution (SCORE): Introduction and Tutorial,”
+Aug. 25, 2000, pp. 1-31, Version 1.0.
+Compton, K., et al., “An Introduction to Recon?gurable Computing,”
+IEEE Computer, Apr. 2000.
+Compton, K., et al., “Recon?gurable Computing: A Survey of Sys
+tems and Software,” ACM Computing Surveys, Jun. 2002, pp. 171
+210, vol. 34, No. 2, ACM, NewYork, NY.
+Cong, J ., et al., “Combinational Logic Synthesis for LUT Based Field
+Programmable Gate Arrays,” ACM Transactions on Design Automa
+
+Recon?gurable Arrays,” Lecture Notes in Computer Science, Sep.
+
+sertation Submitted in Partial Satisfaction o the Requirementsfor the
+
+Degree of Doctor of Philosophy in EngineeringiElectrical Engi
+neering and Computer Sciences in the Graduate Division of the
+
+University of California, Berkeley, Fall 2000 Month N/A, pp. 1-190.
+Giraud-Carrier, C., “A Recon?gurable Data Flow Machine for Imple
+menting Functional Programming Languages”, SIGPLAN Notices,
+Sep. 1994, vol. 29 (9): 22-28.
+Goldstein, SC, et al., “PipeRench: A Coprocessor for Streaming
+MultimediaAcceleration”, In International Symposium on Computer
+Architecture (ISCA), pp. 28-39, May 1999.
+Goldstein, SC, et al., “PipeRench: A Recon?gurable Architecture
+and Compiler,” Apr. 2000, pp. 70-77, IEEE.
+Hauck, S., et al., “Montage: An FPGA for Synchronous and Asyn
+chronous Circuits,” Field-Programmable GateArrays.‘ Architectures
+and Toolsfor Rapid Prototyping, 1993 Month N/A, Springer-Verlag,
+Berlin.
+
+Hauck, S., et al., “Totem: Domain-Speci?c Recon?gurable Logic,”
+IEEE Transactions on VLSI Systems, 2006 Month N/A, pp. 1-25.
+
+Heidari, G., et al., “Introducing a Paradigm Shift in the Design and
+Implementation of Wireless Devices,” A Wireless Devices
+Whitepaper, Apr. 28, 2004 but © 2003, pp. 1-10, QuickSilver Tech
+
+nology, Inc., San Jose, California.
+Hofstee, H.P., “Cell Broadband Engine Architecture from 20,000
+Feet,” Aug. 24, 2005, pp. 1-6.
+Huang, A.S., “Tao: An Architecturally Balanced Recon?gurable
+Hardware Processor,” Submitted to theDept. ofElectrical Engineer
+ing and Computer Science in Partial Ful?llment ofthe Requirements
+for the Degrees of Bachelor of Science in Electrical Science and
+Engineering and Master of Engineering in Electrical Engineering
+and Computer Science at the Massachusetts Institute of Technology,
+May 23, 1997, pp. 1-86, 107-109.
+IBM, “Cell Broadband Engine Architecture, Version 1.0,” Aug. 8,
+2005, pp. 1-319, USA.
+
+tion ofElectronic Systems, Apr. 1996, pp. 145-204, vol. 1, No. 2,
+
+IBM, “SPU Application Binary Interface Speci?cation, Version 1.3,”
+
+ACM, Inc.
+Davare, A., et al., “The Best of Both Worlds: The Ef?cient Asynchro
+nous Implementation of Synchronous Speci?cations,” DAC '04, Jun.
+
+sium on Field Programmable Gate Arrays, Feb. 1999, pp. 125-134.
+
+CBEA JSRE Series, Aug. 1, 2005, pp. iv-26, USA.
+IBM, “SPU Assembly Language Speci?cation, Version 1.2,” CBEA
+JSRE Series, Aug. 1, 2005, pp. iii-22, USA.
+IBM, “Spu C/C++ Language Extensions, Version 2.0” CBEA JSRE
+Series, Aug. 1, 2005, pp. iv-84, USA.
+IBM, “Synergistic Processor Unit Instruction Set Architecture, Ver
+sion 1.0,” Aug. 1, 2005, pages 1-257, USA.
+Kaviani, A., et al., “Computational Field Programmable Architec
+
+Dehon, A., “DPGA Utilization and Application,” Proceedings of the
+
+ture,” Custom Integrated Circuits Conference, 1998, Proceedings of
+
+7-11, 2004, ACM, San Diego, California, USA.
+Dehon, A., “Balancing Interconnect and Computation in a
+
+Recon?gurable Computing Array (or, why don’t you really want
+100% LUT utilization),” Proceedings of the International Sympo
+1 996 ACM Fourth International Symposium on Field-Programmable
+
+the IEEE 1998, May 11-14, 1998.
+
+GateArrays FPGA, Feb. 11-13, 1996, Monterey, California, USA.
+Dehon, A., “Dynamically Programmable Gate Arrays: A Step
+Toward Increased Computational Density,” Proceedings of the
+Fourth Canadian Workshop on Field-Programmable Devices, May
+
+Kaviani, A., et al., “Hybrid FPGA Architecture,” Proceedings of the
+
+1996, pp. 47-54.
+
+Dehon, A., “Recon?gurable Architectures for General-Purpose
+Computing,” A.I. Technical Report No. 1586, Oct. 1996, pp. i-353.
+
+Dehon, A., “The Density Advantage of Con?gurable Computing,”
+
+1 996 ACM Fourth International Symposium on Field-Programmable
+
+GateArrays, Feb. 11-13, 1996, pp. 3-9, Monterey, California, USA.
+Keutzer, K., “Overview of *con?gurable* architectures,” Feb. 28,
+2002, slides 1-29.
+Kocan, F., et al., “Logic Modules with Shared SRAM Tables for
+
+Field-Programmable Gate Arrays,” FPL 2004, Aug/Sep. 2004, pp.
+289-300, Springer-Verlag, Berlin Heidelberg.
+
+Apr. 2000, pp. 41-49, IEEE.
+
+Lehn, D.I., et a1 ., “Evaluation of Rapid Context Switching on a CSRC
+
+Dehon, A., “Transit Note #121: Notes on Programmable Intercon
+nect,” MIT Transit Project, Feb. 1995, pp. 1-13.
+
+Device,” Proceedings of the International Conference on Engineer
+ing ofRecon?gurable Systems and Algorithms, Jun. 24-27, 2002.
+Lemieux, G., et al., “Generating Highly-Routable Sparse Crossbars
+for PLDs,” FPGA 2000, Feb. 2000, ACM, Monterey, California,
+
+Dehon, A., et al., “Design Patterns for Recon?gurable Computing,”
+Proceedings of the IEEE Symposium on Field-Programmable Cus
+tom Computing Machines, Apr. 2004.
+
+USA.
+
+US 8,183,882 B2
+Page 5
+Lemieux, G., et al., “Using Sparse Crossbars within LUT Clusters,”
+FGPA 2001, Feb. 11-13, 2001, ACM, Monterey, CA.
+
+Lertora, F., et al., “Handling Different Computational Granularity by
+a Recon?gurable IC Featuring Embedded FPGAs and a Network
+
+On-Chip," 13”‘ Annual IEEE Symposium on Field-Programmable
+Custom Computing Machines (FCCM 2005)2005 , Apr. 18-20, 2005.
+Lewis, D., et al., “The Stratix-II Routing and Logic Architecture,”
+Proceedings ofthe 2005 ACM/SIGDA 13’h International Symposium
+on Field-Programmable Gate Arrays, pp. 1-22, Feb. 20-22, 2005,
+Monterey, California, USA.
+Ling, A., “The Search for the Optimal FPGA Logic Block," 2001
+Month N/A, ACM.
+M2000, “FlexEOS Embedded FPGA Cores," 2003 Month N/A,
+M2000.
+
+Mandal, C., et al., “Use of Multi-port Memories in Programmable
+Structures for Architectural Synthesis”, Proceedings of 8’h Annual
+IEEE International Innovative Systems in Silicon, Oct. 9-11, 1996,
+pp. 341-351.
+
+Markovskiy, Y., et al., “Analysis of Quasi-Static Scheduling Tech
+niques in a VirtualiZed Recon?gurable Machine,” FPGA '02, Feb.
+
+24-26, 2002, ACM, Monterey, California, USA.
+Master, P., “The Next Big Leap in Recon?gurable Systems,"A Tech
+nology I/lsion Whitepaper, Apr. 28, 2004 but © 2003, pp. 1-8,
+QuickSilver Technology, Inc., San Jose, California.
+Mathstar, Inc., “MathStar FPOA Architecture: A New Approach to
+
+High Throughput, Scalable, and Reprogrammable Design," Technol
+ogy Overview, 2003 Month N/A, MathStar, Inc.
+Mirsky, E., et al., “MATRIX: A Recon?gurable Computing Archi
+tecture with Con?gurable Instruction Distribution and Deployable
+Resources,” Proceedings of the IEEE Workshop on FPGAs for Cus
+tom Computing Machines, Apr. 1996.
+Mirsky, E., et al., “MATRIX: A Recon?gurable Computing Device
+with Con?gurable Instruction Distribution and Deployable
+
+Plunkett, B., et al., “Adapt2400 ACM Architecture Overview,” A
+Technology Whitepaper, 2004 Month N/A, pp. 1-9, QuickSilver
+Technology, Inc.
+Quicklogic Corp., “Ultra-Low Power FPGA Combining Perfor
+mance, Density, and Embedded RAM", Eclipse IIFamily Data Sheet,
+Nov. 2005, pp. 1-92, QuickLogic Corporation, US.
+
+Quicksilver Technology, Inc., “Adapt2000 ACM System Platform,”
+Apr. 2004, pp. 1-39, QuickSilver Technology, Inc., San Jose, Cali
+fornia.
+
+Quicksilver Technology, Inc., “InSpire SDK Tool Set," Product
+Brief 2004 Month N/A, QuickSilver Technology, Inc., San Jose,
+California, USA.
+
+Quicksilver Technology, Inc., “QS2412 Adaptive Computing
+Machine,"ProductBrieJ’, 2004 Month N/ A, QuickSilver Technology,
+Inc., San Jose, California, USA.
+Rahman, A., et al., “Wiring Requirement and Three-Dimensional
+Integration Technology for Field Programmable Gate Arrays," IEEE
+Transactions on Very Large Scale Integration (VLSI) Systems, Feb.
+2003, pp. 44-54, vol. 11, No. 1, IEEE.
+Rose, 1., “Hard vs. Soft: The Central Question of Pre-Fabricated
+
+Silicon,” 34’h International Symposium on Multiple-Valued Logic
+(ISMVL '04), May 2004, pp. 2-5.
+Sambhwani, S., et al., “Implementing W-CDMA Transceiver Struc
+ture on an Adaptive Computing Platform,"A TechnologyApplication
+
+Whitepaper, Apr. 28, 2004 but © 2003, pp. 1-12, QuickSilver Tech
+nology, Inc., San Jose, California.
+Scalera, S.M., et al., “A Mathematical Bene?t Analysis of Context
+
+Switching Recon?gurable Computing,” Proceedings of the 5th
+Recon?gurable Architectures Workshop (RAW), Mar. 30, 1998, vol.
+1388 of Lecture Notes in Computer Science, pp. 73-78.
+
+Schaumont, P, et al., “A Quick Safari Through the Recon?guration
+Jungle," 38 m Design Automation Conference, Jun. 2001, pp. 172
+
+1997.
+
+177, Las Vegas, Nevada, USA.
+Schmit, H., “Extra-Dimensional Island-Style FPGAs," Field Pro
+grammable Logic andApplication (FPL 2003), Sep. 2003, pp. 406
+
+Morris, K., “Lattice Launches XP: Non-Volatility at the Forefront of
+
+415.
+
+FPGA," FPGA and Programmable Logic Journal, Mar. 1, 2005, pp.
+1-5, Techfocus Media, Inc.
+
+grammable Logic and Application (FPL 2003), Sep. 2003, slides
+
+Morris, K., “RationaliZing Recon?gurability: The Importance of
+Being Programmable,” FPGA and StructuredASIC Journal, Sep. 27,
+
+Schmit, H., “Incremental Recon?guration for Pipelined Applica
+
+Resources (Extended Abstract)," Hot Chips Symposium 1997, Aug.
+
+2005.
+
+Nelson, B.E., “Recon?gurable Computing: An Introduction and
+Overview,” Sep. 23, 1998, pp. 1-43.
+NiedZielski, D. “An Overview of Recon?gurable Computing,” NPL
+Date Unknown.
+
+Ochotta, E.G.. et al., “A Novel Predictable Segmented FPGA Routing
+Architecture,” FPGA 98, Feb. 1998, pp. 3-11, ACM, Monterey, CA,
+USA.
+
+Schmit, H., “Extra-dimensional Island-Style FPGAs," Field Pro
+1-26.
+
+tions," Proceedings of the 5’h IEEE Symposium on FPGA-Based
+Custom Computing Machines, Apr. 16-18 1997.
+Schmit, H., et al., “FPGA Switch Block Layout and Evaluation,”
+FPGA ’02, Feb. 24-26, 2002, ACM, Monterey, California, USA.
+Schmit, H., et al., “PipeRench: A VirtualiZed Programmable
+Datapath in 0.18 Micron Technology,"Proceedings ofthe IEEE 2002
+Custom Integrated Circuits Conference, May 12-15, 2002, pp. 63-66.
+
+Ohkura, J ., et al., “Data?ow in the Adaptive Computing Machine
+
+Schmit, H., et a1 ., “Queue Machines: Hardware Compilation in Hard
+ware," Proceedings of the 10th Annual IEEE Symposium on Field
+
+(ACM),"A TechnologyApplication Whitepaper, Apr. 28, 2004 but ©
+2003, pp. 1-9, QuickSilver Technology, Inc., San Jose, California.
+
+Programmable Custom Computing Machines, Apr. 22-24, 2002.
+Sharma, A., et al., “Accelerating FPGA Routing Using Architecture
+
+Parhami, B., “Part IV: Low-Diameter Architectures,” ECE 2548.‘
+
+Adaptive A* Techniques,"Proceedings of the IEEE Conference on
+Field-Programmable Technology 2005, Dec. 11-14, 2005.
+
+Advanced Computer Architecture.‘ Parallel Processing, UCSB,
+Spring 2005 Month N/A, slides 1-93, BehrooZ Parhami, Santa Bar
+bara, California, USA.
+Patel, C., et al., “An Architectural Exploration of Via Patterned Gate
+Arrays," Proceedings ofthe 2003 International Symposium on Physi
+cal Design, Apr. 6-9, 2003, pp. 184-189, Monterey, California, USA.
+Patel, C., et al., “An Architectural Exploration of Via Patterned Gate
+Arrays," Carnegie Mellon University Center for Silicon System
+Implementation, NPL Date Unknown.
+
+Pedram, M., “IEEE Circuits and Systems Society Distinguished Lec
+turer Program,” NPL Date Unknown.
+
+Pedram, M., et al., “A New Design for Double Edge Triggered Flip
+?ops", Feb. 10-13, 1998.
+Perissakis, S., et al., “Embedded DRAM for a Recon?gurable Array,"
+Proceedings of the 1999 Symposium on VLSI Circuits, Jun. 1999,
+slides 1-24.
+
+Perissakis, S., et al., “Embedded DRAM for a Recon?gurable Array,"
+Proceedings of the 1999 Symposium on VLSI Circuits, Jun. 1999.
+
+Plunkett, B., “In Search of the SDR Holy Grail,"A TechnologyAppli
+cation Whitepaper, Apr. 28, 2004 but © 2003, pp. 1-7, QuickSilver
+Technology, Inc., San Jose, California.
+
+Singh, A., et al., “Interconnect Pipelining in a Throughput-Intensive
+FPGA Architecture,"FPGA 2001, Feb. 11-13, 2001, pp. 153-160,
+ACM, Monterey, CA, USA.
+Singh, A., et al., “PITIA: An FPGA for Throughput-Intensive Appli
+cations,” IEEE Transactions on Very Large Scale Integration (VLSI)
+Systems, Jun. 2003, pp. 354-363, vol. 11, No., 3, IEEE.
+
+Slade, AL, et al., “Recon?gurable Computing Application Frame
+works," 11’h Annual IEEE Symposium on Field-Programmable Cus
+tom Computer Machines, Apr. 9-11, 2003.
+
+Snider, G., “Performance-Constrained Pipelining of Software Loops
+onto Recon?gurable Hardware,” FPGA '02, Feb. 24-26, 2002, pp.
+
+177-186, ACM, Monterey, California, USA.
+Soviani, et al., “Optimizing Sequential Cycles through Shannon
+Decomposition and Retiming", Design, Automation, and Test in
+Europe, Mar. 10, 2006, pp. 1085-1090.
+Tau, E., et a1 ., “A First Generation DPGA Implementation," Proceed
+
+ings of the Third Canadian Workshop on Field-Programmable
+Devices, May 1995, pp. 138-143.
+Tau, E., et al., “Transit Note #114: A First Generation DPGA Imple
+mentation," MIT Transit. Project, Jan., 1995, pp. 1-8.
+
+US 8,183,882 B2
+Page 6
+Taylor, R., et al., “Enabling Energy Efficiency in Via-Patterned Gate
+
+Tsu, W., et al., “HSRA: High-Speed, Hierarchical Synchronous
+
+Array Devices”, Proceedings ofthe 41 5’ annual conference on Design
+automation, Jun. 7-11, 2004, San Diego, California, USA.
+Teifel, J ., et al., “Highly Pipelined Asynchronous FPGAs,” Proceed
+ings ofthe 2004 ACM/SIGDA 12th International Symposium on Field
+
+Recon?gurable Array,”Proceedings of the International Symposium
+
+Programmable Gate Arrays, Feb. 22-24, 2004, ACM, Monterey,
+California, USA.
+Tessier, R., et al., “Balancing Logic Utilization and Area Efficiency in
+
+FPGAs,” Proceedings oftheRoadmap toRecon?gurable Computing,
+10’h International Workshop on Field Programmable Logic and
+Applications, Aug. 27-30, 2000, pp. 535-544.
+Tom, M., et al., “Clustering of Large Designs for Channel-Width
+Constrained FPGAs,”University of British Columbia, Department of
+Electrical and Computer Engineering, Jun. 2005, slides 1-39,
+Vancouver, British Columbia, Canada.
+Tom, M., et al., “Logic Block Clustering of Large Designs for Chan
+nel-Width Constrained FPGAs” DAC 2005, Jun. 13-17, 2005, pp.
+
+726-731, ACM, Anaheim, California, USA.
+Tong, K.T., et al., “Regular Logic Fabrics for a Via Patterned Gate
+
+Array (VPGA),”Proceedings of the IEEE 2003 Custom Integrated
+Circuits Conference 2003, Sep. 21-24, 2003.
+Trimberger, S., “Effects of FPGA Architecture on FPGA Routing,”
+
+32'“! ACM/IEEE Design Automation Conference, Jun. 1995, ACM.
+
+on Field Programmable GateArrays, Feb. 1999, pp. 69-78.
+WaWrZynek, J ., “EECS150-Digital Design: Lecture 5iField Pro
+
+grammable Gate Arrays (FPGAs),” Feb. 4, 2002, slides 1-20.
+Weaver, N., et al., “The SFRA: A Corner-Turn FPGA Architecture,”
+
+FPGA '04, Feb. 22- 24, 2004, ACM, Monterey, California, USA.
+Wilton, S.J.E., “Memory-to-Memory Connection Structures in
+FPGAs With Embedded Memory Arrays,” FPGA 97, Feb. 1997, pp.
+10-16, ACM, Monterey, California, USA.
+Xilinx, Inc., “VirteX-4 Family Overview,” Advance Product Speci?
+cation, Sep. 10, 2004, pp. 21-30, v1.1, XilinX, Inc.
+Zhang, M., et al., “Design of Soft Error Tolerant Logic Circuits,” pp.
+1-4. (NFL Date Unknown).
+Zhang, M., et al., “Design of Soft Error Tolerant Logic Circuits,”
+
+Ming Zhang, University of Illinois at Urbana-Champaign, 2005,
+2005, pp. 1-23.
+Zilic, Z. et al., “Using BDDs to Design ULMs for FPGAs,” Proceed
+ings of the 1996 ACM Fourth International Symposium on Field
+
+Programmable GateArrays (FPGA '96), Feb. 11-13, 1996, pp. 1-10,
+Monterey, California, USA.
+ZuchoWski, P.S., “A Hybrid ASIC and FPGA Architecture,” 2002
+Month N/A, IEEE.
+
+* cited by examiner
+
+US. Patent
+
+May 22, 2012
+
+Sheet 1 0f 35
+
+US 8,183,882 B2
+
+n
+
+E3\
+
+I
+
+,0I..I
+
+:QES1Q l%i%lHf\'? ~
+
+Wm. DIT- Itm2/-12:
+
+2
+
+1?.w .8X
+
+MW_
+I\
+
+_II ll-0
+I
+
+0
+
+m
+U]?
+
+_\
+mm
+b
+m pum
+
+Figure 1
+
+Figure 2
+
+Prior Art
+
+Prior Art
+
+52
+
+w
+
+US. Patent
+
+May 22, 2012
+
+Sheet 2 0f 35
+
+US 8,183,882 B2
+
+300
+
+x
+
+. . .
+
+.
+,
+
+.-
+
+,
+
+~~
+
+.
+-
+
+Q
+
+I
+
+\
+
+§
+
+——‘ LUT
+
+E
+:
+
+———-—
+
+:
+
+Figure 3A
+
+'
+
+Prior Art
+U,
+
+320
+
+g
+
+D
+Q
+> 325
+
+I~
+315a
+
+Select between
+LUT or Register:
+
+US. Patent
+
+May 22, 2012
+
+Sheet 3 0f 35
+
+US 8,183,882 B2
+
+LUT
+Se orbetween
+Register
+
+E115?’.......................................................................... ..
+
+Figure 3B
+Prior Art
+400
+
+500
+
+/
+405
+
+D
+
+415
+
+E
+
+Q
+
+410
+
+505
+
+D
+
+Q
+
+515
+
+Figure 4
+
+Figure 5
+
+620
+
+Figure 6
+Prior Art
+
+510
+
+US. Patent
+
+May 22, 2012
+
+Sheet 4 0f 35
+
+US 8,183,882 B2
+
+US. Patent
+
+May 22, 2012
+
+Sheet 5 0f 35
+
+US 8,183,882 B2
+
+800
+
+805
+
+I!
+
+Figure 8
+
+5:9320
+
+Ema
+
+Figure 10
+1 clock period
+
+1110*
+
+1 clock period V
+
+mm
+EHIHIHZHIHIHIHIH
+
+j-
+
+(p0
+
+00
+
+'
+
+(p1
+
+Ol
+
+'
+
+(p2
+
+10
+
+'
+
+(p3
+
+I
+
+cpO '
+
+cpl
+
+ll
+
+I
+
+O0
+
+()1
+
+'
+
+q>2
+
+10
+
+'
+
+q>3
+
+ll
+
+Figure 11
+
+US. Patent
+
+May 22, 2012
+
+120\
+
+Sheet 6 0f 35
+
+US 8,183,882 B2
+
+IIIEIEIUEIIIIDEIEIDUUEIUUEI
+
+[:HIIIIJII][IL-.1IIIIIIIIIIIIIIIEIIIIIIIIIIU)2
+
+EIEIUEIDEIEIEIEIEIEIEIEIEIUEI
+EIEIEIEIUUEIEIEIEIEIEIDUUU
+EIEIUEIEIEIEIIIIIIIEIEIEIDUEIU
+EIUEIUEIUDEIUUUUDEIEIEI
+UEIEIUEIUEIUEIEIDUEIEIEIEI
+IIIEIEIEIEIUEIUEIEIUEIEIEIEIEI
+IIIEIEIEIUUIIIEIEIEIUEIEIEIUEI
+DEIEIDEIDEIDEIUEIEIEJUDD
+EIEIEIIIIUEIEIUEIDUUEIEIUEI
+EIEJUUEIEIUEIEIUUEIEIEIUU
+EIEIEIEIUUEIEIEIEIEIDEIEIEIEI
+
+Figure 12
+
+/1315 /
+
+1305
+
+1310
+
+./
+
+Figure 13
+1320
+1415
+
+2105
+1420
+
+/
+
+/1410
+
+1425
+
+Figure 14
+
+O5
+
+US. Patent
+
+May 22, 2012
+
+Sheet 7 0f 35
+
+US 8,183,882 B2
+
+1505
+
+@555‘ Ii510 El
+
+[1
+
+II
+
+\II
+
+II
+
+II
+
+III
+
+U
+
+[:I
+
+III
+
+E
+
+1&50
+
+@
+
+1515
+
+.00
+
+I:
+
+II
+
+U
+
+E
+
+E
+
+III
+
+@Anterconnect/Storage Circuit
+
+[1
+
+II
+
+III
+
+E
+
+III
+
+@
+
+1:]
+
+1;)5f
+
+I:
+
+Figure 15
+
+US. Patent
+
+May 22, 2012
+
+Sheet 8 0135
+
+US 8,183,882 B2
+
+1700
+
+/
+1610
+
+1615 /" c
+.
+
+1715
+
+o
+
+Flgure 16
+
+Flgure 1 7
+
+\.
+
+1800
+/
+
+1825
+
+Figure 18
+1825
+
+1900
+
+\
+
+/
+1835
+
+Figure 19
+1710 \
+
+/ 3000
+
+1715
+
+S0 5
+Figure 30
+latch enable
+
+US. Patent
+
+E
+
+May 22, 2012
+
+@
+
+E
+
+Sheet 9 0f 35
+
+@
+
+Cl
+
+US 8,183,882 B2
+
+@
+
+1515
+
+0.0
+
+III
+
+@
+
+Bx
+
+E
+
+@
+
+E?
+
+E
+
+E]
+
+D
+
+E@
+
+E
+
+III
+I:
+
+@
+
+E
+
+?-Interconnect/Storage Circuit
+
+@
+
+E
+
+@
+
+I:
+
+Figure 2 0
+
+US. Patent
+
+May 22, 2012
+
+Sheet 10 0f 35
+
+US 8,183,882 B2
+
+Ii510 @
+
+S
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+III
+
+X
+
+III
+
+X
+
+III
+
+X
+
+I:
+
+X
+
+X
+
+X
+
+X
+
+1515
+
+ODD
+
+III
+
+X
+
+E
+
+X
+
+I:
+
+X
+
+I:!
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+E
+
+X
+
+E
+
+X
+
+|___|
+
+X
+
+I:
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+Cl
+
+[2
+
+E
+
+X
+
+D
+
+X
+
+E
+
+‘C.
+
+@Anterconnect/Storage Circuit
+
+0.
+
+US. Patent
+
+2205
+
+May 22, 2012
+
+2210
+
+2215
+
+Sheet 11 0135
+
+2220
+
+US 8,183,882 B2
+
+2200
+
+Figure 22
+
+US. Patent
+
+May 22, 2012
+
+Sheet 12 0f 35
+
+US 8,183,882 B2
+
+2300
+
+Figure 23
+Prior Art
+
+US. Patent
+
+May 22, 2012
+
+2255
+
+Sheet 13 0f 35
+
+223i
+
+US 8,183,882 B2
+
+2280
+
+2260
+
+2285
+
+Figure 24
+
+2535
+
+*IIE
+
+/2505 /
+
+2255
+
+o
+
+o
+2510
+
+._H:/ 2515
+/
+
+2260
+
+2540
+__
+
+/
+
+]|—EN
+
+252°
+
+v
+
+2285/256O
+
+2530
+
+V
+
+Figure 25
+
+US. Patent
+
+May 22, 2012
+
+Sheet 14 0f 35
+
+US 8,183,882 B2
+
+Figure 26
+___
+
+__¢
+
+

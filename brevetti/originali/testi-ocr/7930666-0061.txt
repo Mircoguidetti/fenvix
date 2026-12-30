@@ -1,0 +1,25 @@
+U.S. Patent Apr. 19, 2011 Sheet 55 of 56 US 7,930,666 B1
+
+Receive a user design with multiple user design
+memory blocks
+
+Map multiple user design memory blocks to
+different memory locations in a single physical
+memory of a configurable IC
+
+|
+
+Map the ports of the multiple user design memory
+blocks to different subcycles of a physical memory
+port of the single physical memory of the
+configurable IC
+
+End
+
+Fig. 57
+
+5710
+
+3720
+
+5730

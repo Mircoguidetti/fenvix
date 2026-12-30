@@ -1,0 +1,19 @@
+U.S. Patent Jul. 15, 2014 Sheet 51 of 55 US 8,781,808 B2
+
+Figure 39
+
+User clocks
+
+trigger
+signals
+
+Trager with
+External or
+Internal Signal
+
+Synhronize
+to External or
+Internal Clock
+
+CAPTURE_VIRTEX
+

@@ -1,0 +1,32 @@
+U.S. Patent Oct. 13, 1998 Sheet 31 of 46 5,822,564
+
+3907
+_"
+
+bypass
+clk
+din[1:0] cout[1:0]
+load sout
+scan
+sin
+
+scan_cellx2
+
+FIG. 40
+
+clk [> dout[1:0]
+scan_cell
+
+4102
+
+scan_cell
+
+din(1:0]
+4102
+
+sinf>
+load D>
+
+scan [_)
+
+FIG. 41

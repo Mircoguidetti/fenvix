@@ -1,0 +1,150 @@
+US 8,456,190 B2
+
+57
+
+pass to another set of reconfigurable circuits 4640 and 4655.
+After processing by the elements 4640 and 465, the resulting
+data is passed to the configurable, unclocked storage element
+4660 and the non-configurable, clocked storage element
+4670. In some embodiments, the storage element 4660 is
+storage element 1300 described above in reference to FIG. 13,
+while the storage element 4670 is storage element 3640
+described above in reference to FIG. 36. Storage element
+4660 stores the value passed from reconfigurable circuit 4640
+in both of its output latches. Thus, the output of reconfig-
+urable circuit 4640 is stored for further processing in subse-
+quent reconfiguration cycles. Likewise, storage element 4670
+receives the output of reconfigurable circuit 4655 for process-
+ing in subsequent reconfiguration cycles. In addition, after
+storing the value from reconfigurable circuit 4640, the storage
+element 4660 can select its input where a latch has been
+placed, and latch that input to prevent bit flicker during sub-
+sequent operations.
+
+As shown, in reconfiguration cycle 2, the data value stored
+by the storage element 4660 is received by reconfiguration
+circuits 4630a and 4645a. The processing proceeds in a simi-
+lar manner as reconfiguration cycle. Storage element 4670a is
+the same storage element used in reconfiguration cycle 1. The
+storage element 4670 is capable of storing new data every
+reconfiguration cycle. Thus, by routing the output of recon-
+figuration circuit 4655a to the storage element 4670 already
+used in reconfiguration cycle 1, the storage element 4670 is
+able to store new data during reconfiguration cycle 2 while
+still holding the value obtained in reconfiguration cycle 1.
+Also during reconfiguration cycle 2, the storage element
+4660a receives the value from reconfigurable circuit 4640a
+and stores that value at both output latches for further pro-
+cessing in reconfiguration cycle 3 by reconfiguration circuits
+46305 and 4645¢. In this example, the data is passed to
+storage element 4660¢ on an input that does not include a
+latch. In some embodiments, after storing the value passed by
+reconfigurable circuit 4640a the storage element 4660a
+would select the input where a latch has been placed, and latch
+that input to prevent bit flicker.
+
+As further shown, during reconfiguration cycle 3, the data
+stored by the storage element 4660a is received by reconfig-
+urable circuits 46306 and 46455. Reconfigurable circuit
+46456 also receives from storage element 4670 the output
+data from reconfigurable circuit 4655 that was stored during
+reconfiguration cycle 1. In the example shown, during recon-
+figuration cycle 3, reconfigurable circuit 46404 does not have
+sufficient time to perform its operations before cycle 3
+expires. To compensate for this timing issue, storage element
+46606 holds the value stored during reconfiguration cycle 3
+until reconfigurable circuit 46406 is able to finish its opera-
+tions and provide a valid output to reconfiguration circuit
+4630c. This process, called operational time extension was
+briefly described in Section VI. A., above.
+
+Further in the example of FIG. 46, during reconfiguration
+cycle 5, the value from storage element 46705, which corre-
+sponds to the output of reconfigurable circuit 46555 during
+reconfiguration cycle 3, is passed to storage element 4660c
+and stored at both its latched outputs. In this manner, the value
+may be passed to reconfigurable circuit 4645c and also held
+for an extra reconfiguration cycle to be processed by recon-
+figurable circuit 4645d during reconfiguration cycle 6.
+
+In the example, the processing continues in a similar man-
+ner until reconfiguration cycle 8. After reconfiguration cycle
+8, the processing is complete, and the reconfigurable circuits
+4640c and 4655c pass their output values to the user register
+4620 where they may be stored for output or further opera-
+tions in subsequent reconfiguration cycles, etc.
+
+58
+
+In addition to the mixed use of different types of storage
+elements, some embodiments use a combination of storage
+and interconnect circuits to perform storage operations or
+other functions. For instance, FIG. 47A illustrates a process
+4700 for using the storage element of FIG. 15 to prevent bi
+flicker at the output of the storage element, thus reducing
+power consumption. As shown, a user design is received (a
+4705) that includes multiple user operations. The user opera-
+tions are assigned (at 4710) to the reconfigurable circuits of
+the IC (for example, the reconfigurable circuits 1510 and
+1520 of FIG. 15). Next, the process 4700 identifies (at 4715)
+and compiles a list of any reconfigurable circuits that have
+unexamined outputs during particular reconfiguration cycles
+(e.g., the circuit 1510 from the example of FIG. 15) and tha
+are associated with one or more reconfigurable storage cir-
+cuits (e.g., the circuit 1505 from the example of FIG. 15). A
+storage element is defined to have an association with a recon-
+figurable circuit when an output of the reconfigurable circuit
+is directly connected to an input of the reconfigurable storage
+circuit, or when an output of the reconfigurable storage circui
+is directly connected to an input of the reconfigurable circuit.
+
+The process then retrieves (at 4720) the first reconfigurable
+circuit in the list and identifies (at 4725) an associated storage
+circuit. The process 4700 next defines (at 4730) a configura-
+tion for the storage circuit such that it holds the value that it
+was outputting in a reconfiguration cycle prior to the particu-
+lar reconfiguration cycle. The storage circuit may be config-
+ured to either pass-through a value from its input to its output
+during a particular reconfiguration cycle, or hold a value that
+it was outputting during a previous reconfiguration cycle.
+This prevents unnecessary transitions at the output of the
+identified storage element, for instance at the output of stor-
+age circuit 1505 from the example of FIG. 15. In some cases,
+the load presented by the section of wire leading from the
+output of the latch 1505 to the input 1530 of the next circuit
+1520 is significant, and thus eliminating unnecessary transi-
+ions can produce substantial power savings.
+
+Finally, the process 4700 determines (at 4735) whether
+there are any other reconfigurable circuits in the list. If so, the
+process repeats the operations 4720-4735 until all the recon-
+figurable circuits in the list have been addressed, at which
+point the process ends.
+
+FIG. 47B illustrates a process 4750 for using the storage
+element of FIG. 15 to prevent bit flicker at the output of a
+reconfigurable interconnect circuit associated with the stor-
+age element. Each reconfigurable interconnect circuit
+includes a set of inputs, at least one output, and a set of select
+lines to select a particular input from the set of inputs for
+connecting to the output. As shown, the process 4750 receives
+(at 4755) a user design that includes multiple user operations.
+The user operations are assigned (at 4760) to the reconfig-
+urable circuits of the IC (for example, the reconfigurable
+circuits 1510 and 1520 of FIG. 15). Next, the process 4750
+identifies (at 4765) and lists any reconfigurable interconnect
+circuits that have unexamined inputs and outputs during par-
+ticular reconfiguration cycles (for instance, the circuit 1520
+from the example of FIG. 15), and that are associated with one
+or more reconfigurable storage circuits (e.g., the circuit 1505
+from the example of FIG. 15).
+
+The process 4750 then retrieves (at 4770) the first recon-
+figurable interconnect circuit in the list and identifies (at
+4775) an associated storage circuit. The process next defines
+(at 4780) a configuration for the storage circuit such that it
+holds the value that it was outputting in a reconfiguration
+cycle prior to the particular reconfiguration cycle. The pro-
+cess then defines (at 4785) a configuration for the reconfig-
+urable interconnect circuit such that it selects the input that is
+

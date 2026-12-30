@@ -1,0 +1,184 @@
+US 8,751,211 B2
+
+25
+
+CPU is arranged to group the PEs in PE Groups (PEGs) and
+to cause the multiprocessor device to execute each PEG by a
+respective module.
+
+43. The apparatus according to claim 42, wherein the CPU
+is arranged to cause the processors to synchronize access to
+the device memory by the PEs within a given PEG.
+
+44. The apparatus according to claim 43, wherein the CPU
+is arranged to cause the processors to communicate among
+the PEs in the given PEG via a shared memory of the module
+that executes the given PEG, so as to synchronize the access
+to the device memory.
+
+45. The apparatus according to claim 44, wherein the CPU
+is arranged to cause the processors to communicate among
+the PEs in the given PEG via a hardware synchronization
+mechanism provided by the module that executes the given
+PEG, so as to synchronize the access to the device memory.
+
+46. The apparatus according to claim 44, wherein the CPU
+is arranged to cause the processors to cause the PEs in the
+given PEG to access successive addresses in the device
+memory.
+
+47. The apparatus according to claim 42, wherein the CPU
+is arranged to identify PEs that use input produced by a
+common PE, and to group the identified PEs in a given PEG.
+
+48. The apparatus according to claim 42, wherein the CPU
+is arranged to sub-divide a given PEG into subsets of the PEs,
+each subset comprising the PEs that provide output to a com-
+mon PEG,
+
+49. The apparatus according to claim 33, wherein all the
+processors in the multiprocessor device execute the same
+instruction, and wherein the CPU is arranged to select each
+PE from a predefined set of PE types, and to indicate the PE
+types to the respective processors by providing data to the
+instruction.
+
+50. The apparatus according to claim 33, wherein the
+design comprises multiple electronic components that are
+interconnected according to a circuit topology, wherein the
+PEs simulate an operation of the electronic components, and
+wherein the CPU is arranged to identify a first subset of the
+PEs that respectively simulate a second subset of the elec-
+tronic components that are not directly connected to one
+another in the circuit topology, and to cause at least some of
+the processors to execute the PEs in the first subset concur-
+rently.
+
+51. Apparatus according to claim 50,
+
+wherein the atomic software PEs each include a single
+
+atomic execution task belonging to one of the task types
+from the group including Look-Up Table lookups, Flip-
+Flop operations, buffering operations, memory access
+operations, multiplexing operations, arithmetic opera-
+tions and logical operations.
+
+52. The apparatus according to claim 33, wherein the CPU
+is arranged to execute the PEs responsively to receiving an
+external event.
+
+53. Apparatus for design simulation, comprising:
+
+an interface, which is coupled to accept a definition of a
+
+verification task of a design to be simulated; and
+
+a Central Processing Unit (CPU), which is arranged to
+
+partition the definition into a first plurality of atomic
+Processing Elements (PEs) having execution dependen-
+cies, each execution dependency specifying that a
+respective first PE is to be executed before a respective
+second PE, to compute an order for executing the PEs on
+a multiprocessor device, which comprises a second plu-
+rality of processors operating in parallel and schedules
+the PEs for execution by the processors according to a
+built-in scheduling policy of the microprocessor device,
+such that each second PE depending on a first PE is
+
+20
+
+30
+
+50
+
+26
+
+located in the order at least a predetermined number of
+slots after the respective first PE so that the order induces
+concurrent execution of the PEs by different ones of the
+processors without violating the execution dependen-
+cies irrespective of the scheduling policy of the multi-
+processor device, and to cause the processors to execute
+the PEs in accordance with the computed order and the
+scheduling policy so as to simulate the design,
+
+wherein the CPU is arranged to preserve the execution
+
+dependencies by inserting dummy PEs into the order.
+
+54. The apparatus according to claim 53, wherein the CPU
+is arranged to identify multiple subsets of the PEs, such that
+each subset comprises the PEs that are affected by a respec-
+tive external event applied to the design, and to compute
+respective orders for executing the PEs within each of the
+subsets.
+
+55. The apparatus according to claim 54, wherein the exter-
+nal event comprises an asynchronous signal.
+
+56. The apparatus according to claim 55, wherein the asyn-
+chronous signal comprises one of a clock signal and a reset
+signal.
+
+57. Apparatus for design simulation, comprising:
+
+an interface, which is coupled to accept a definition of a
+
+verification task of a design to be stimulated; and
+
+a Central Processing Unit (CPU), which is arranged to
+
+partition the definition into a first plurality of atomic
+Processing Elements (PEs) having execution dependen-
+cies, each execution dependency specifying that a
+respective first PE is to be executed before a respective
+second PE, to compute an order for executing the PEs on
+a multiprocessor device, which comprises a second plu-
+rality of processors operating in parallel and schedules
+the PEs for execution by the processors according to a
+built-in scheduling policy of the microprocessor device,
+such that each second PE depending on a first PE is
+located in the order at least a predetermined number of
+slots after the respective first PE so that the order induces
+concurrent execution of the PEs by different ones of the
+processors without violating the execution dependen-
+cies irrespective of the scheduling policy of the multi-
+processor device, and to cause the processors to execute
+the PEs in accordance with the computed order and the
+scheduling policy so as to simulate the design,
+
+wherein the processors in the multiprocessor device are
+
+arranged in modules, such that the processors in each
+module access a device memory of the multiprocessor
+device jointly, and wherein the CPU is arranged to group
+the PEs in PE Groups (PEGs) and to cause the multipro-
+cessor device to execute each PEG by a respective mod-
+ule,
+wherein the CPU is arranged to group the PEs by maxi-
+mizing respective sizes of the PEGs while minimizing
+respective numbers of inputs provided to the PEGs.
+
+58. The apparatus according to claim 57, wherein the CPU
+is arranged to iteratively merge pairs of the PEGs so as to
+maximize the sizes while minimizing the numbers of the
+inputs and a number of memory access operations performed
+by each of the PEGs.
+
+59. The apparatus according to claim 57, wherein the CPU
+is arranged to group the PEs by maximizing respective sizes
+of the PEGs while minimizing respective numbers of outputs
+provided to the PEGs.
+
+60. Apparatus for design simulation, comprising:
+
+an interface, which is coupled to accept a definition of a
+
+verification task of a design to be simulated; and
+
+a Central Processing Unit (CPU), which is arranged to
+
+partition the definition into a first plurality of atomic
+

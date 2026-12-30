@@ -1,0 +1,190 @@
+US 8,516,454 B2
+
+39
+
+and input groups that contain the PE, and to define the order
+based on the group scores of the PEs.
+
+56. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to compute, for a given PE and
+for a set of potential positions within the execution sequences,
+respective allocation costs that would be incurred by placing
+the given PE at the potential positions, and to place the given
+PE at one of the potential position having a lowest allocation
+cost.
+
+57. The apparatus according to claim 56, wherein the CPU
+is arranged to evaluate an allocation cost of a given potential
+position within a given execution sequence responsively to at
+least one factor selected from a group of factors consisting of:
+
+an increase in execution time of the invocation data struc-
+ture that would be caused by placing the given PE in the
+given potential position;
+
+a first number of the PEs in the given execution sequence
+that share a common driving PE with the given PE;
+
+a second number of the PEs in the given execution
+sequence that share a common driven PE with the given
+PE;
+
+a third number of the PEs in the given execution sequence
+that share a common execution dependency with the
+given PE; and
+
+a distance from an optimal position computed for the given
+PE.
+
+58. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to arrange the PEs within each
+execution sequence in warps, each warp comprises one or
+more PEs ofa given type.
+
+59. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to define, for a given execution
+sequence, a deterministic caching pattern of fetching vari-
+ables from a device memory of the multiprocessor device into
+acache memory and discarding at least some of the variables
+from the cache memory during execution of the given execu-
+tion sequence, and to cause the multiprocessor device to carry
+out the deterministic caching pattern when executing the
+given execution sequence.
+
+60. The apparatus according to claim 59, wherein the PEs
+in the given execution sequence are grouped into PE Groups
+(PEG), and wherein the CPU is arranged to define the caching
+pattern by:
+
+for each variable that is present in the cache memory during
+execution of a given PEG, identifying a respective next
+PEG in the given execution sequence that will use the
+variable;
+
+upon a need to discard one or more of the variables from the
+cache memory following execution of the given PEG,
+selecting one of the variables whose respective next PEG
+has a largest distance from the given PEG along the
+given execution sequence; and
+
+defining in the caching pattern that the selected variable is
+to be discarded following the execution of the given
+PEG.
+
+61. The apparatus according to claim 59, wherein the CPU
+
+is arranged to combine fetching of two or more variables in a
+single fetch command.
+
+62. The apparatus according to claim 61, wherein the CPU
+is arranged to define, for each variable, a fetching interval
+along the given execution sequence that begins when the
+variable becomes valid and ends when the variable is first
+used, to define the single fetch command to contain at least
+two variables whose respective fetching intervals have an
+overlap, and to position the single fetch command to occur
+during the overlap.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+40
+
+63. The apparatus according to claim 62, wherein the CPU
+is arranged to select a given variable to be combined into the
+single fetch command by identifying the given variable hav-
+ing a smallest distance between a position of the single fetch
+command and a time at which the given variable is first used.
+
+64. The apparatus according to claim 59, wherein the CPU
+is arranged to combine storage of two or more variables ina
+single store command.
+
+65. The apparatus according to claim 59, wherein the deter-
+ministic caching pattern of the given execution sequence
+fetches the variables from the device memory ata given order,
+and wherein the CPU is arranged to pre-order the variables in
+the device memory in successive addresses according to the
+given order.
+
+66. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to cause a first execution
+sequence to provide one or more variables as input to a second
+execution sequence by accessing a device memory of the
+multiprocessor device.
+
+67. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to produce multiple invocation
+data structures, each comprising one or more execution
+sequences, and to cause at least some of the execution
+sequences to exchange variables between different invocation
+data structures by accessing a device memory of the multi-
+processor device.
+
+68. The apparatus according to claim 67, wherein each of
+the variables exchanged between the different invocation data
+structures is produced by one or more source execution
+sequences and used by one or more target sequences, and
+wherein the CPU is arranged to aggregate the variables into
+groups according to the source and target execution
+sequences, and to store each of the groups in consecutive
+addresses in the device memory.
+
+69. The apparatus according to claim 68, wherein the CPU
+is arranged to cause the execution sequences to read the
+variables from the device memory in read commands, each
+read command reading data of a predefined size from one of
+the groups.
+
+70. The apparatus according to claim 69, wherein, when
+the variables in two or more of the groups jointly do not
+exceed the predefined size, the CPU is arranged to define a
+combined read command that reads the variables from the
+two or more of the groups.
+
+71. The apparatus according to claim 67, wherein, when a
+set of multiple execution sequences ina given invocation data
+structure use a group of the variables, the CPU is arranged to
+cause only a partial subset of the multiple execution
+sequences to read the group of the variables from the device
+memory and to transfer the variables to the other execution
+sequences in the set.
+
+72. The apparatus according to claim 71, wherein the CPU
+is arranged to identify at least one execution sequence in the
+set that is unable to receive the variables from other execution
+sequences in the invocation data structure, and to add the
+identified sequence to the partial subset.
+
+73. The apparatus according to claim 71, wherein the CPU
+is arranged to identify synchronization elements in the given
+invocation data structure, which connect the partial subset to
+the other execution sequences in the set, and to allocate com-
+munication resources associated with the synchronization
+elements for transferring the variables.
+
+74. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to run, jointly with the multi-
+processor device, an event-driven simulation that simulates
+the computing task.

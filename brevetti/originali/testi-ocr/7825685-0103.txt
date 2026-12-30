@@ -1,0 +1,24 @@
+US 7,825,685 B2
+
+55
+
+an interconnect circuit for switchably connecting the con-
+figurable circuit to different sets of storage circuits to
+receive different configuration data sets, said intercon-
+nect circuit comprising a set of clocked storage circuits
+for temporarily storing configuration data sets, wherein
+at least one clocked storage circuit comprises a storage
+cell for storing configuration data, wherein the clocked
+storage circuit receives a clock signal that enables the
+
+56
+
+storage cell to store and receive configuration data, the
+clock signal having a first state and a second state,
+wherein (1) during the first state, the clock signal enables
+the storage cell to receive configuration data that the
+clocked storage circuit receives, and (ii) during the sec-
+ond state, the storage cell stores the configuration data
+received while the clock signal was in the first state.
+
+* * * * a

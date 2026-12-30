@@ -1,0 +1,162 @@
+US 7,707,021 B2
+
+11
+
+nication with the block 1322 a trace memory 1324 in signal
+communication with the de-compressor 1323 and the output
+of the trace chains 1314, M-bit de-multiplexers 1326 in signal
+communication with the trace memory 1324, with first out-
+puts of the de-multiplexers in signal communication with
+seconds inputs of the multiplexers 1312, and second outputs
+of the de-multiplexers 1326 in signal communication with a
+data compressor 1327, and a block 1328 in signal communi-
+cation with the compressor 1327 for providing trace data
+output to the compressed external memory 1329.
+
+In operation, the extracted states of the storage units in the
+target logic circuit may be compressed and stored into a trace
+memory or an external memory. The data compressor and
+de-compressor may be located at both ends of the trace
+memory.
+
+Anexemplary application includes rollback emulation. Ifit
+is desired to stop a simulation/emulation and rollback the
+current states of simulation to the past states of a particular
+past times the emulator must store some primarily necessary
+states of the target logic circuit. If all of the states of all input
+ports of top level and all output ports of memory or macro
+modules are stored at every clock cycle, the system can
+restore the states of the target logic at any particular past
+cycle.
+
+For example, if all of the states of all storage units have
+been saved at every clock cycle, the system may restore the
+states of the target logic at a particular clock cycle from the
+trace memory, which has the past states of the storage units. If,
+on the other hand, all the states of all storage units are not
+saved at every clock cycles but at a fixed time interval, the
+system must save all of the states ofall input ports of top level
+and all of the output ports of the memory or macro modules at
+the time of the state changes to rollback the past input stimu-
+lus to the top level input port for a test bench reenactment of
+a past clock cycle, and then the rollback can proceed to the
+nearest time preceding the desired return time. If it is desired
+to rollback the past input stimulus to the top level input port
+for a test bench reenactment of a past clock cycle, a trace
+chain may be assigned to the input port of the top level and
+this chain may be merged into the total chains of the target
+logic circuit.
+
+The states of the storage units in the target logic circuit may
+include information regarding the operating clock. Further,
+the extracted states of the storage units from an emulator may
+be transferred to a computer via PCI bus or any kind of bus
+interface for simulation and/or analysis. In addition, the
+stored states of the storage units may be changed by a user,
+and then may be updated to test the target logic circuit with the
+changed states of storage units.
+
+In an exemplary test procedure, the system performance
+for the extraction of storage unit states was analyzed. The test
+used a Pentimum4 2.6 GHz main CPU, 512 MB main
+memory, an interface to an emulator using a PCI Bus (Ver-
+sion2.0, 32 bit/33 MHz), an operating clock of the target logic
+in the Emulator (PCI transfer clock) of 33 MHz, a gate count
+of 2.5M (pure glue logic=1M), 32,000 flip-flops each, with a
+transfer rate of input data to the emulator comprising PCI bus
+burst mode and AX] Bus data transfer (real operating speed or
+the emulator) with no data compression, number of trace
+chains is 50, depth of a trace chain is 640 (32,000/50), data
+bus width of 32-bit (assuming that PCI bus can transfer data
+in 32-bit at every clock cycle in burst mode, total trace data of
+32,000 bits, minimum number of necessary cycles is 1,000
+cycles (32,000/32), bus utilization ratio of 66.7% number of
+real necessary cycles is 1,500 cycles (1,000x100/66.7), and
+soft emulation speed of 30 cps based on the Pentium 4 com-
+puter.
+
+10
+
+15
+
+we
+oa
+
+fon
+
+0
+
+12
+
+The performance for extracting states in a first test case
+included transferring all of the storage units from the emula-
+tor to a computer. No consideration of a rollback or a what if
+analysis was needed during the test time. No overlap between
+the state extract operation and state transfer operation was
+implemented. The total number of clock cycles to 1 step was
+2140 cycles=(1 normal clock(33 MHz)+640 shifting clocks
+(33 Mhz)+5 time index information header clocks+1,500
+transfer clocks(33 Mhz)). Ifthe PCI BUS is 32 bit at 33 Mhz,
+the resulting emulation speed is 15.2k cps (3M cycle/2140
+cycle). If the PCI BUS is 64 bit at 33 Mhz, the resulting
+emulation speed is 30.4k cps (33M cycle/2140 cycle*2). If
+the PCI BUS is 64 bit at 66 Mhz, the resulting emulation
+speed is 60.8k cps (66M cycle/2140 cycle*2).
+
+The performance for extracting states in a second test case
+included transferring a portion of the storage units (320 bits)
+from the emulator to a computer. No consideration of a roll-
+back or a what if analysis was required during the test time.
+The total number of clock cycles to 1 step is 340 cycles~(1
+normal clock(33 MHz)+320 shifting clocks(33 MHz)+5
+clock information header clocks+15 transfer clocks(33
+Mhz)). If the PCI BUS is 32 bit at 33 Mhz, the resulting
+emulation speed is 97k eps (33M cycle/340 cycle). Ifthe PCI
+BUS is 64 bit at 33 Mhz, the resulting emulation speed is 194k
+cps 33M cycle/340 cycle*2). If the PCI BUS is 64 bit at 66
+Mhz, the resulting emulation speed is 388k cps (66M cycle/
+340 cycle*2).
+
+Thus, digital circuit emulation systems in accordance with
+the present disclosure provide a remarkable increase in the
+emulation speed compared to software simulation speeds.
+The presently disclosed debugging architecture to quickly
+extract states of storage units, including memory cells or
+macro cells, is applicable to a reconfigurable hardware emu-
+lator. The changes to the target logic comprise adding addi-
+tional Net Tracers to the original target logic. Exemplary
+system embodiments provide an expedient what if type of
+analysis without requiring an additional simulation from
+scratch, and provide an easy rollback method without need
+for a new simulation. Using embodiments of the present
+disclosure, debugging may now be accomplished in real time.
+In addition, saving, restoring, and modifying all of the states
+of the storage units of a target logic circuit is an available
+option at any time.
+
+It is to be understood that the teachings of the present
+disclosure may be implemented in various forms ofhardware,
+software, firmware, special purpose processors, or combina-
+tions thereof. Moreover, the software is preferably imple-
+mented as an application program tangibly embodied in a
+program storage device. The application program may be
+uploaded to, and executed by, a machine comprising any
+suitable architecture. Preferably, the machine is implemented.
+on acomputer platform having hardware such as one or more
+central processing units (“CPU”), a random access memory
+“RAM”) and input/output (“T/O”) interfaces. The computer
+platform may also include an operating system and microin-
+struction code. The various processes and functions described
+herein may be either part of the microinstruction code or part
+of the application program, or any combination thereof,
+which may be executed by a CPU. In addition, various other
+peripheral units may be connected to the computer platform
+such as an additional data storage unit and a display unit. The
+actual connections between the system components or the
+process function blocks may differ depending upon the man-
+ner in which the embodiment is programmed.
+
+Although illustrative embodiments have been described
+herein with reference to the accompanying drawings, it is to
+be understood that the present disclosure is not limited to
+

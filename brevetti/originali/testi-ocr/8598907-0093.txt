@@ -1,0 +1,157 @@
+US 8,598,907 B2
+
+41
+second stages 3020¢ and 30206 hold the data at their comple-
+mentary Q outputs to be read by the decoder 3030. The
+decoder then decodes the signals at its inputs, and provides
+the decoded data to the configurable circuits 3040.
+
+One of ordinary skill in the art will recognize that the
+context switcher 3000 may be implemented using different
+embodiments. For example, the second stages 3020a and
+30208 could be placed after the decoder 3030.
+
+3. Single Port Storage, Differential Read with Bit line
+Equalization, with Odd/Even Multiplexer Driving Decoder
+
+FIG. 31A illustrates another exemplary embodiment of a
+partial context switcher using several of the circuit blocks
+described above. As shown, the context switcher 3100
+includes two pairs of columns of storage cells 3110a and
+31104, and 3110c and 3110d, two odd-even multiplexers
+3120a and 31204, a half decoder 3130, and a set of config-
+urable circuits 3140.
+
+As shown in the figure, the context switcher 3100 captures
+data from the single-port equalized storage elements 3110a,
+31104, 3110c, and 3110d that also act as the first stage in
+some embodiments. The storage elements are arranged in two
+columns for each multiplexer in this configuration. The
+operation of the storage elements was described in detail
+above in reference to FIGS. 8A and 8B. The context switcher
+3100 includes two odd/even multiplexers 3120a and 31205
+that alternately select and store the output from either storage
+element 3110¢ or 31108 in the case of multiplexer 3120a
+(while multiplexer 31206 alternately selects and stores the
+output from either storage element 3110c or 3110d). The
+transistor-level embodiment of the multiplexers is shown i
+breakout section 3125. The operation of the odd/even multi-
+plexer as a second stage of the context switcher was described
+in detail above in reference to FIGS. 21A and 21B. The
+complementary outputs of the odd/even multiplexers are
+passed to the decoder 3130. For clarity, only one-half of a full
+decoder is shown. The operation of the decoder is describedin
+detail above in reference to FIG. 25A, 25B, or 25C. The
+outputs of the decoder drive the configurable circuits of the IC
+3140.
+
+The operation of the complete circuit is described by the
+partial timing diagram of FIG. 31B. Note that the timing
+diagram is for illustrative purposes and is not meant to accu-
+rately reflect setup time, slew rate, or sample-and-hold times,
+etc. As shown in the diagram 3150, the EQ signal is used to
+pre-charge the bit lines of the storage elements 3110a, 31104,
+3110c, and 3110d to some mid-level voltage, Vz,,.. The
+equalization operation is described in greater detail in refer-
+ence to FIGS. 8A and 8B above. Also, as shown in the dia-
+gram, when WLI is driven to logic high, the nmos pass
+transistors of the storage element are turned on, and the
+complementary bit lines from storage element 3110@ may be
+evaluated (i.e. read) by the second stage odd/even multiplexer
+3120a. In addition, when WL1 is at logic high, the odd/even
+selection bit is at logic low, thus selecting the input of the
+multiplexer 3120a corresponding to BL1. In the example
+shown, BL is logic high during the WL1 evaluation, while its
+complement is logic low. When WL2 is activated (reading the
+data held in storage element 31108), the BL signal again goes
+to logic high in this example, while its complement goes to
+logic low. In addition, when WL2 is at logic high, the odd/
+even selection bit is at logic high, thus selecting the input of
+the multiplexer 31204 corresponding to BL2. The operation
+of the odd/even multiplexers during an evaluation cycle is
+described in detail above in reference to FIG. 14. The multi-
+plexers then pass their complementary outputs to the decoder
+
+30
+
+35
+
+40
+
+50
+
+42
+
+3130. The decoder then decodes the signals at its inputs, and
+provides the decoded data at its outputs to the configurable
+circuits 3140.
+
+One of ordinary skill in the art will recognize that the
+context switcher 3100 may be implemented using different
+embodiments. For example, the multiplexers 3120a and
+31204 could include complementary inputs for differential-
+reading of the storage elements.
+
+4. Single Port Storage with Tapped Q Node and Two-Stage
+Multiplexer Driving Decoder
+
+FIG. 32A illustrates another exemplary embodiment of a
+partial context switcher using several of the circuit blocks
+described above. A shown, the context switcher includes two
+columns of storage elements 3210a and 32106, two two-stage
+multiplexers 3220¢ and 32206, a half-decoder 3230, anda set
+of configurable circuits 3240.
+
+As shown in the figure, the context switcher 3200 captures
+data directly from the Q nodes of the storage elements 3210a
+and 32106 that also act as the first stage in some embodi-
+ments. The storage elements are arranged in two columns for
+each multiplexer in this configuration. The operation of the
+storage elements in this configuration was described in detail
+above in reference to FIGS. 15A, 15B, and 15C. The context
+switcher 3200 includes two two-stage multiplexers 3220a
+and 32206. Within the multiplexers, as shown in breakout
+section 3225, the first stage selects from among four storage
+element inputs on the “even” side, and four storage element
+inputs on the “odd” side. As shown, the storage element
+3210a is connected to the inlo input of the multiplexer 3220a,
+while another storage element may be connected to input
+inle. In some embodiments, the inputs of the multiplexers
+3220 may be arranged such that the inputs alternate between
+the even and odd side (i.e. inlo is followed by in1e, etc.), in
+other embodiments, the order of the inputs may be arranged in
+a different manner (e.g. with all odd inputs placed next to each
+other, and all even inputs next to each other). The second stage
+of the multiplexers then selects either the odd or even branch
+for evaluation. The operation of the two-stage multiplexer
+was described in detail above in reference to FIG. 22. The
+complementary outputs of the two-stage multiplexers are
+passed to the decoder 3230. For clarity, only one-half of a full
+decoder is shown. The operation of the decoder is described in
+detail above in reference to FIG. 25A, 25B, or 25C. The
+outputs of the decoder drive the configurable circuits of the IC
+3240.
+
+The operation of the complete circuit is described by the
+partial timing diagram of FIG. 32B. Note that the timing
+diagram is for illustrative purposes and is not meant to accu-
+rately reflect setup time, slew rate, or sample-and-hold times,
+etc. As shown in the example of diagram 3250, when selle is
+logic high, the input inle is selected and passed through the
+inverter to node mux5e. When selle is brought to logic low,
+and sel2e is brought to logic high, input in2e is selected on the
+even side of the first stage of the multiplexers. When the even
+signal is also logic high, the value at node muxSe is passed
+through the transmission gate to the outputs of the multiplexer
+(the signal is also inverted once more). By switching the
+inputs (from inle to in2e) while the even signal is logic low,
+the two-stage multiplexer allows the data to stabilize at node
+muxSe. Once the even signal is brought to logic high, the
+second stage of the multiplexer passes the value to its comple-
+mentary outputs. The two-stage multiplexer operates in the
+same manner when reading from the odd column of storage
+elements, except the odd signal is logic high, while the even
+signal is logic low. The operation of the two-stage multiplex-
+ers during an evaluation cycle is described in detail above in
+reference to FIG. 22. The multiplexers pass their complemen-
+

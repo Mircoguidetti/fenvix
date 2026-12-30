@@ -1,0 +1,180 @@
+US 8,516,454 B2
+
+33
+
+Tn some embodiments, the CPU and GPU jointly run an
+event-driven (EDE) simulator that simulates the dependency
+problem. Event-driven operation is addressed, for example, in
+section 6.8 of U.S. Provisional Patent Application 61/079,
+461, cited above, and in sections 5.1-5.3 of U.S. Provisional
+Patent Application 61/086,803, cited above. In particular, the
+compiler may identify cases in which executing a certain SID
+would trigger execution of another SID within a requirement
+for immediate update of a simulation running on the CPU.
+This scheme saves the latency of interaction between the
+GPU and CPU. This technique is addressed, for example, in
+section 5.2.1 of U.S. Provisional Patent Application 61/086,
+803, cited above.
+
+It will be appreciated that the embodiments described
+above are cited by way of example, and that the present
+invention is not limited to what has been particularly shown
+and described hereinabove. Rather, the scope of the present
+invention includes both combinations and sub-combinations
+of the various features described hereinabove, as well as
+variations and modifications thereof which would occur to
+persons skilled in the art upon reading the foregoing descrip-
+tion and which are not disclosed in the prior art.
+
+The invention claimed is:
+
+1. A computing method, comprising:
+
+accepting a definition of a computing task, which com-
+
+prises multiple atomic Processing Elements (PEs) hav-
+ing execution dependencies, each execution dependency
+specifying that a respective first PE is to be executed
+before a respective second PE;
+
+compiling the computing task for concurrent execution on
+
+a multiprocessor device, which comprises multiple pro-
+cessors that are capable of executing a first number of the
+PEs simultaneously, by arranging the PEs, without vio-
+lating the execution dependencies, in an invocation data
+structure comprising a second number of execution
+sequences that is greater than one but does not exceed
+the first number; and
+
+invoking the multiprocessor device to run software code
+
+that executes the execution sequences in parallel respon-
+sively to the invocation data structure, so as to produce a
+result of the computing task.
+
+2. The method according to claim 1, wherein the comput-
+ing task comprises a verification task of a design.
+
+3. The method according to claim 1, wherein the comput-
+ing task comprises one of a signal processing task, an image
+processing task, a packet processing task and an Error Cor-
+rection Coding (ECC) task.
+
+4. The method according to claim 1, wherein the multipro-
+cessor device comprises a Graphics Processing Unit (GPU).
+
+5. The method according to claim 1, wherein the multipro-
+cessor device comprises at least one device type selected from
+a group of types consisting of a Digital Signal Processor and
+a multi-core Central Processing Unit (CPU).
+
+6. The method according to claim 1, wherein compiling the
+computing task comprises grouping the PEs in each of the
+execution sequences into PE Groups (PEGs).
+
+7. The method according to claim 1, wherein the multipro-
+cessor device schedules the PEs for execution by the proces-
+sors according to a built-in scheduling policy, and wherein
+invoking the multiprocessor device comprises causing the
+multiprocessor device to execute the second number of the
+execution sequences in parallel, as arranged in the execution
+data structure, irrespective of the built-in scheduling policy.
+
+8. The method according to any of claims 1-7, wherein the
+multiple processors are arranged in groups, each of the groups
+assigned to execute one or more blocks of threads provided to
+the multiprocessor device, and wherein invoking the multi-
+
+35
+
+60
+
+34
+
+processor device comprises providing each execution
+sequence as a respective block of threads that is to be executed.
+by the processors within one of the groups.
+
+9. The method according to claim 8, wherein the processors
+within each of the groups access a respective shared memory,
+and wherein compiling the computing task comprises causing
+the PEs in a given execution sequence to exchange data viaa
+shared memory ofa group of the processors that is assigned to
+execute the given execution sequence.
+
+10. The method according to any of claims 1-7, wherein
+arranging the PEs in the invocation data structure comprises
+minimizing a length of a longest execution sequence, while
+not exceeding the first number and without violating the
+execution dependencies.
+
+11. The method according to any of claims 1-7, wherein a
+given execution dependency specifies that a driving PH is to
+be executed before a driven PE, and wherein arranging the
+PEs in the invocation data structure comprises placing the
+driven PE subsequent to the driving PE in a given execution
+sequence.
+
+12. The method according to any of claims 1-7, wherein a
+given execution dependency specifies that a driving PH is to
+be executed before a driven PE, and wherein arranging the
+PEs in the invocation data structure comprises placing the
+driving PE ina first execution sequence, placing the driven PE
+ina second execution sequence, different from the first execu-
+tion sequence, and inserting into the second execution
+sequence a synchronization element that halts execution of
+the second execution sequence until the given driving PE is
+fully executed.
+
+13. The method according to any of claims 1-7, wherein
+compiling the computing task comprises extracting from the
+computing task multiple a-cyclic sub-graphs, and compiling
+the multiple sub-graphs to produce respective multiple invo-
+cation data structures.
+
+14. The method according to any of claims 1-7, wherein
+arranging the PEs in the invocation data structure comprises
+defining an order in which the PEs are to be selected for
+placement in the execution sequences, and populating the
+execution sequences with the PEs in accordance with the
+order.
+
+15. The method according to claim 14, wherein defining
+the order comprises, for each PE:
+
+determining a first length of a longest chain of the execu-
+
+tion dependencies that leads to the PE;
+determining a second length of a longest chain of the
+execution dependencies that begins at the given PE;
+
+determining, based on the first and second lengths, an
+allocation interval comprising possible positions of the
+PE along the execution sequences; and
+
+ordering the PEs in ascending order of respective lengths of
+
+the allocation intervals.
+
+16. The method according to claim 15, wherein populating
+the execution sequences comprises placing each PE within
+the respective allocation interval in one of the execution
+sequences.
+
+17. The method according to claim 14, wherein defining
+the order comprises:
+
+identifying output groups, each output group comprising
+
+two or more PEs that drive a respective driven PE;
+identifying input groups, each input group comprising at
+least two PEs that are driven by a respective driving PE;
+
+assigning each PE a respective group score based on a
+
+number of output and input groups that contain the PE;
+and
+
+defining the order based on the group scores of the PEs.
+

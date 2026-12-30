@@ -1,0 +1,60 @@
+Figure 28 (continued)
+
+4 From sy 8 2 To
+— No $502
+
+Yes
+
+18 == Rol I-back
+
+ee y S516
+v $514 '
+
+TojS502
+| Perform rol l-back {v
+S518 |
+LSimitation with actual input is performed, and pass its actual output, that 3]
+|
+
+BT LY Yes
+- eT Rol l-forward =~
+
+ae
+
+the result of the simulation, to other local simulation which is the actual
+
+H output as its input through SW server module and compare the actual input and
+
+{ the expected input.
+
+2.1f the present simulation time of local simulation is equal to the simulation
+end time, GOTO F
+
+; a $520
+: — LW
+
+Produce checkpoint at the Yes tat thes between the No
+
+present simulation time << actual input and the expected >
+
+ao ~~ fmput_predetermined times”
+
+Perform roli-back:
+after determining
+$522 S526 the actual roll-
+
+back time,
+No $524 | me
+ee Oe wae, A
+~=-Attother local simulations terminatéed——=— % pho Hack is needet=—
+- — } — es
+
+fe} Se
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 36 of 55
+
+US 8,781,808 B2

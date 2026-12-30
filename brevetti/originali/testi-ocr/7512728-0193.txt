@@ -1,0 +1,154 @@
+US 7,512,728 B2
+
+179
+
+latch 2305 in the external I/O controller 2300; and line 2324
+is coupled to line 2333 and latch 2306 in the external I/O
+controller 2300.
+
+Each output of these latches 2305 and 2306 is coupled to a
+buffer and then to the external interface, which is then
+coupled to the appropriate output pin-outs of the target system
+or the external I/O devices. Thus, the output of latch 2305 is
+coupled to buffer 2307 and line 2327. Also, the output of latch
+2306 is coupled to buffer 2308 and line 2328. Another output
+of another latch (not shown) can be coupled to line 2329. In
+this example, lines 2327-2329 correspond to wirel, wired,
+and wire3, respectively, of the target system or some external
+I/O device. Ultimately, during a data transfer from the hard-
+ware model to the external interface, the hardware model of
+the user design is configured so that the internal node coupled
+to line 2350 corresponds to wire3 on line 2329, the internal
+node coupled to line 2351 corresponds to wirel on line 2327,
+and the internal node coupled to line 2352 corresponds to
+wired on line 2328. Similarly, wire3 corresponds to LD3 on
+line 2331, wire1 corresponds to LD1 on line 2332, and wire4
+corresponds to LD4 on line 2333.
+
+A look-up table 2309 is coupled to the enable inputs to
+these latches 2305 and 2306. The look-up table 2309 is con-
+trolled by the F_RD signal on line 2367 which triggers the
+operation of the look-up table address counter 2304. At each
+counter increment, the pointer enables a particular row in the
+look-up table 2309. Ifan entry (or bit) in that particular row is
+at logic “17” a LUT output line that is coupled to that particular
+entry in the look-up table 2309 will enable its corresponding
+latch and drive the data into the external interface and ulti-
+mately, to the desired destination in the target system or some
+external I/O device. For example, LUT output line 2325 is
+coupled to the enable input to latch 2305 and LUT output line
+2326 is coupled to the enable input to latch 2306.
+
+Tn this example, rows 0-3 of the look-up table 2309 are
+programmed for enabling the latch(es) corresponding to the
+output pin-out wire(s) for the internal nodes in chip m1.
+Similarly, rows 4-6 are programmed for enabling the latch(es)
+corresponding to the output pin-out wire(s) for the internal
+nodes in chip0_1 (.e., chip 0 in board 1). In row 4, bit 3 is at
+logic “1.” Inrow 5, bit Lis at logic “1.” In row 6, bit 4is at logic
+“1” All other entries or bit positions are at logic “0” For any
+given bit position (or column) in the look-up table, only one
+entry is at logic “1” because a single output pin-out wire
+cannot drive multiple I/O devices. In other words, a output
+pin-out internal node in the hardware model can provide data
+to only a single wire coupled to the external interface.
+
+As mentioned above, the data-out control logic requires
+that the data in each reconfigurable logic element in each chip
+in the RCC hardware model be sequentially delivered to: (1)
+the RCC computing system, and then (2) the RCC computing
+system and the external interface (to the target system and the
+external I/O devices) together. The RCC computing system
+needs these data because it has models of some I/O devices in
+software and for those data that are not intended for one of
+these modeled I/O devices, the RCC computing system needs
+to monitor them so that its internal states are consistent with
+that of the hardware model in the RCC hardware array. In this
+example illustrated in FIGS. 71 and 73, only seven internal
+nodes will be driven for output to the RCC computing system
+and the external interface. Two of those internal nodes are in
+chip m1 and the other five internal nodes are in chip0_1 (.e.,
+chip 0 in board 1). Of course, other internal nodes in these and.
+other chips may be required for this particular user design but
+FIGS. 71 and 73 will only illustrate these seven nodes only.
+
+During data transfer, the DATA_XSFR signal is at logic
+“1.” During this time, the local bus 2330-2333 will be used by
+
+a
+on
+
+180
+
+the coverification system to transport data from each chip in
+each board in the RCC hardware array sequentially to both the
+RCC computing system and the external interface. The
+DATA_XSFR and F_RD signals control the operation of the
+data-out pointer state machine for generating the proper
+pointer signals H2S_PTR[4:0] to the appropriate gates for the
+output pin-out internal nodes. The F_RD signal also controls
+the look-up table address counter 2304 for delivery of the
+internal node data to the external interface.
+
+The internal nodes in chip m1 will be handled first. When
+F_RD rises to logic “1” at the beginning of the data transfer
+cycle, H2S_PTRO in chip m1 goes to logic a “1.” This drives
+the data in those internal nodes in chip m1 that rely on
+H2S_PTRO to the RCC computing system via tri-state buffer
+2301 and local bus 2320. The look-up table address counter
+2304 counts and points to row 0 of look-up table 2309 to latch
+in the appropriate data in chip m1 to the external interface.
+When the F_RD signal goes to logic “1” again, the data at the
+internal nodes that can be driven by H2S_PTR1 are delivered
+to the RCC computing system and the external interface.
+H2S_PTRI1 goes to logic “1” and in response to the second
+F_RD signal, the look-up table address counter 2304 counts
+and points to row 1 of look-up table 2309 to latch in the
+appropriate data in chip m1 to the external interface.
+
+The five internal nodes in reconfigurable logic elemen
+2303 (.e., chip 0_1, or chip 0 in board 1) will now be handled.
+In this example, data from the two internal nodes associated
+withH2S_PTRO0andH2S_PTR1 will be delivered to the RCC
+computing system only. Data from the three internal nodes
+associated with H2S_PTR2, H2S_PTR3, and H2S_PTR4
+will be delivered to the RCC computing system and the exter-
+nal interface.
+
+When F_RD rises to logic “1”, H2S_PTRO in chip 2303
+goes to logic “1.” This drives the data in those internal nodes
+in chip 2303 that rely on H2S_PTRO to the RCC computing
+system via tri-state buffer 2301 and local bus 2320. In this
+example, the internal node coupled to line 2348 relies on
+H2S_PTRO on line 2353. When the F_RD signal goes to logic
+“1” again, the data at the internal nodes that can be driven by
+H2S_PTRI1 are delivered to the RCC computing system.
+Here, the internal node coupled to line 2349 is affected. This
+data is driven to LD3 on line 2331 and 2322.
+
+When the F_RD signal goes to logic “1” again, H2S_PTR2
+goes to logic “1” and the data at internal node that is coupled
+to line 2350 is provided on LD3. This data is provided to both
+the RCC computing system and the external interface. The
+tri-state buffer 2301 allows the data to pass to the local bus
+2320 and then into the RCC computing system. As for the
+external interface, this data is driven to LD3 on line 2331 and
+2322 by the enabling H2S_PTR2 signal. In response to the
+F_RD signal, the look-up table address counter 2304 counts
+and points to row 4 of look-up table 2309 to latch in the
+appropriate data from this internal node coupled to line 2350
+to line 2329 (wire3) at the external interface.
+
+When the F_RD signal goes to logic “1” again, H2S_PTR3
+goes to logic “1” and the data at internal node that is coupled
+to line 2351 is provided on LD1. This data is provided to both
+the RCC computing system and the external interface. The
+tri-state buffer 2301 allows the data to pass to the local bus
+2320 and then into the RCC computing system. As for the
+external interface, this data is driven to LD1 on line 2332 and
+2323 by the enabling H2S_PTR3 signal. In response to the
+F_RD signal, the look-up table address counter 2304 counts
+and points to row 5 of look-up table 2309 to latch in the
+appropriate data from this internal node coupled to line 2351
+to line 2327 (wirel) at the external interface.
+

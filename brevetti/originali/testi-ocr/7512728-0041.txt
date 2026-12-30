@@ -1,0 +1,17 @@
+U.S. Patent Mar. 31, 2009 Sheet 40 of 102 US 7,512,728 B2
+
+SIX-BOARD CONFIGURATION
+DIRECT-NEIGHBOR AND ONE-HOP FPGA ARRAY —- X TORUS, Y MESH
+
+Se
+——
+
+eae mn
+
+600-pin
+
+S20csigaators pwrignd
+
+1580
+cite 1981
+

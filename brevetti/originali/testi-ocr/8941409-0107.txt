@@ -1,0 +1,155 @@
+US 8,941,409 B2
+
+67
+
+storage elements 5825 and 5830 is enabled (closed or storing
+a signal), the other one is disabled (open or passing a signal),
+and vice versa. A configuration bit retrieved from the con-
+figuration retrieval multiplexer 5870 selects either the output
+from storage element 5825 or the output from storage element
+5830 as the output of destination circuit 5820.
+
+The four configuration retrieval multiplexers 5875 provide
+configuration bits to the routing circuit 5810 for selecting one
+of 16 inputs of the routing circuit 5810 as output to the parallel
+path that includes 5825 and 5830. The configuration retrieval
+multiplexer 5865 provides configuration bit to the storage
+elements 5825 and 5830 for enabling one of the two storage
+elements. Since one of the storage elements 5825 and 5830
+receives an inverted version of the configuration bit provided
+by the configuration retrieval multiplexer 5865, one of the
+storage elements is enabled while the other one is disabled,
+and vice versa. The configuration retrieval multiplexer 5870
+provides configuration bit to the destination circuit 5820 for
+selecting a signal from one of the storage elements 5825 and
+5830 as the output of the destination circuit 5820.
+
+As illustrated in FIG. 58, each of the configuration retrieval
+multiplexers is associated with eight configuration data stor-
+ages. Each of the eight associated configuration data storages
+stores a configuration data bit for a particular reconfiguration
+sub-cycle. The configuration retrieval multiplexers receive a
+set of select lines 5855 from the row configuration controller
+5850. Based on the received select lines 5855, cach of the
+configuration retrieval multiplexers (5875, 5865, and 5870)
+selects one of the associated configuration bits as its output.
+
+The row configuration controller 5850 includes a select
+driver 5845 and a consort processor 5840. The select driver
+5845 drives select lines 5855 for selecting among the stored
+configuration bits (e.g., configuration bits 1-8) for the con-
+figuration retrieval multiplexers 5875, 5865, and 5870. Runt-
+ime flicker prevention is accomplished by the consort signal
+5880. When the consort signal 5880 is asserted, the consort
+processor 5840 drives the select driver 5845 into the consort
+mode. The consort processor 5840 receives the consort signal
+5880 and decides whether to pass on the consort signal to the
+select driver 5845 based on one or more configuration and/or
+status bits.
+
+The select driver 5845 in consort mode drives the select
+lines 5855 so the configuration retrieval multiplexers 5865
+and 5870 each select their “init” inputs. An “init” input is an
+input that is hardwired to a default value (e.g., ground) rather
+than from a loadable configuration data storage circuit. In
+some embodiments such as the example circuit 5800 in which
+there are 8 associated configuration data storages for each of
+configuration retrieval multiplexers 5865 and 5870, the init
+inputs are the 9” input of the configuration retrieval multi-
+plexers. The init inputs of configuration retrieval multiplexers
+keep storage elements in the routing fabric at a known state
+before the chip is configured. When the init inputs of configu-
+ration retrieval multiplexers 5865 and 5870 are selected dur-
+ing runtime (i.e., consort mode), zeros are outputted as the
+configuration bits to the RMUX/YMUX 5815. The zeroed
+configuration bits under consort mode force the storage cir-
+cuit 5825 to be open and the storage circuit 5830 to be closed.
+The zeroed configuration bits also force the destination cir-
+cuit 5820 to select the closed storage elements 5830 as its
+output 5860. Consequently, the output 5860 remains stable
+and bit flicker is prevented. The consort signal 5880 essen-
+tially forces zeros out of the configuration retrieval multiplex-
+ers without actually having zeros stored in their associated
+configuration data storages.
+
+In some embodiments, further power saving at the RMUX/
+YMUX pair 5815 can be accomplished by selecting the init
+
+20
+
+65
+
+68
+
+inputs of the configuration during certain sub-cycles. Some of
+these embodiments make compile time determination as to
+during which sub-cycles the init inputs is to be selected. For
+several consecutive sub-cycles that the RMUX/YMUX pair
+5815 needs to be put into sleep to save power consumption,
+the init inputs of configuration retrieval multiplexers 5865
+and 5870 are selected in the first of the consecutive sub-cycle
+to force the output multiplexer to select the closed storage
+element 5830. The select lines 5855 are then frozen in the
+subsequent consecutive sub-cycles to further save power.
+
+The consort signal 5880 is a signal that is routed and placed
+by routing and placement software. The software determines
+which logic circuits can be put to sleep together as a group
+during certain sub-cycles and generates the consort signal
+accordingly. Unlike compile time flicker prevention which
+control flicker prevention at component level by setting spe-
+cific configuration bits, the consort signal 5880 in some
+embodiments overrides the configuration bits to an entire row
+of components. This is because the select signals from the
+select lines 5855 are generated for the entire row of configu-
+ration retrieval multiplexers 5875, 5865, and 5870. Anytime
+the consort signal 5880 is asserted, the entire row of contigu-
+ration retrieval multiplexers 5875, 5865, and 5870 are forced
+to select their init inputs. The routing of the consort signal
+5880 is thus constrained by hardware architecture that deter-
+mines which components are in the same row. In some
+embodiments, the placement and route software also makes
+sure that a circuit that generates the consort signal to put a
+group of circuits into sleep cannot itself be put into sleep by
+another consort signal.
+
+FIG. 59 illustrates another example runtime flicker preven-
+tion circuit that forces an output multiplexer of a KMUX to
+select a quiet path. The KMUX includes a parallel distributed
+output path for controllably providing a clocked storage ele-
+ment and a direct connection. As shown in FIG. 59, the
+circuitry 5900 includes a KMUX, a row configuration con-
+troller 5950, and a set of configuration retrieval multiplexers
+5975 and 5970 for selecting configuration data from associ-
+ated configuration data storages.
+
+The RMUX/YMUX pair 5905 performs routing and stor-
+age operations by distributing an output signal of a routing
+circuit 5910 through a parallel path (including a clocked
+storage element 5930 and a direction connection 5935) to
+inputs of a destination circuit 5920, which in some embodi-
+ments can be an input-select circuit for a logic circuit, a
+routing circuit, or some other type of circuit. The parallel path
+includes a first path and a second path. The first path passes
+the output of the routing circuit 5910 through the clocked
+storage element (i.e., conduit) 5930, where the output will be
+stored every clock cycle (or sub-cycle, configuration cycle,
+reconfiguration cycle, etc.) before reaching a first input of the
+destination circuit (output multiplexer) 5920. The second
+parallel path 5935 runs in parallel with the first path and
+passes the output of the routing circuit 5910 directly to a
+second input of the destination circuit 5920.
+
+A clock signal controls the conduit 5930. A configuration
+bit retrieved from the configuration retrieval multiplexer 5970
+selects from either the first path or the second path as the
+output 5960 of destination circuit 5920.
+
+The four configuration retrieval multiplexers 5975 provide
+configuration bits to the routing circuit 5910 for selecting one
+of 16 inputs of the routing circuit 5910 as output to the parallel
+path (5930 and 5935). The configuration retrieval multiplexer
+5970 provides configuration bit to the destination circuit 5920
+for selecting a signal from either the direction connection
+5935 or the conduit 5930 as the output 5960 of the destination
+circuit 5920.

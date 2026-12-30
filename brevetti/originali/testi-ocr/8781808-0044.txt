@@ -1,0 +1,38 @@
+Figure 31 (continued)
+(d) Compare module of expected — input/actual—input
+module IN-COMP()
+{
+initia!
+count = 0;
+end_initial:
+process {
+if(simulation_time is advanced)
+{if(state = run_with_actual_data_mode)
+{compare an actual_inout and an expected_input:
+if(comparison is equal) count = count+ 1: else count=0;
+if(count = threshold) output a signal of match to RUN_CONTROLO:
+}
+
+}
+
+end_process:
+
+}
+
+(e) s-DCP generation/save module
+module s-DCP_BOX()
+{process{
+if(there is a request from RUN_CONTROL())
+
+{if(request is for expected_input) provide an expected_inout:
+if(request is for expected_output) provide an expected_output:
+
+}
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 42 of 55
+
+US 8,781,808 B2

@@ -1,0 +1,50 @@
+U.S. Patent Mar. 18, 2014 Sheet 47 of 52 US 8,674,721 B2
+
+4750
+
+\
+
+Receive user design that includes multiple user operations
+
+4755
+
+Assign the user operations to multiple reconfigurable circuits for
+multiple reconfiguration cycles
+
+4760
+Identify list of any reconfigurable interconnect circuits whose
+outputs are not examined during one or more reconfiguration cycles,
+that do not examine their inputs, and are associated with one or more
+reconfigurable storage circuits
+
+4765
+
+Retrieve next identified reconfigurable interconnect circuit from list
+
+Identify an associated reconfigurable storage circuit
+
+Define the configuration of the associated reconfigurable storage
+circuit to hold its output value
+
+4770
+
+4775
+
+4780
+
+Define the configuration of the reconfigurable interconnect circuit to
+select its input connected to the identified corresponding
+reconfigurable storage circuit in order to prevent unnecessary
+transitions at the output of the reconfigurable interconnect circuit
+
+4785
+
+Other reconfigurable interconnect
+
+circuits in list?
+4790
+
+No
+End
+
+Figure 47B

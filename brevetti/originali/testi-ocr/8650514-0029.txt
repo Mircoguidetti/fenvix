@@ -1,0 +1,13 @@
+U.S. Patent Feb. 11, 2014 Sheet 27 of 29 US 8,650,514 B2
+
+E I/O Circuit |_|
+
+Processor
+2315
+
+Memory
+2320
+
+2330
+
+Figure 23

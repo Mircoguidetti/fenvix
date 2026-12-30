@@ -1,0 +1,160 @@
+US 10,990,730 B2
+
+3
+
+FIG. 12 depicts a flow chart of the operation of the
+runtime in which each module has a queue.
+
+FIG. 13 depicts a flow chart of the drain function Draw
+(m, events) used in FIG. 12.
+
+FIG. 14 depicts the pipeline of the runtime system.
+
+FIG. 15 depicts a flow chart of a procedure for in-lining
+modules executed in one or more engines.
+
+DETAILED DESCRIPTION
+
+Embodiments disclosed herein include a process which
+combines a runtime, along with one or more software
+engines and one or more hardware engines to create just-
+in-time hardware for FPGAs. As used herein, a runtime is a
+software environment that contains a collection of proce-
+dures such as software modules and functions, input and
+output functions, and interfaces therebetween that cooperate
+to support the running of the modules and functions.
+
+FIG. 1 depicts a design 100 of a number of functional
+modules 102, 104, 106, 108, 110, 122 to be loaded and
+executed on hardware such as an FPGA. In FIG. 1, each of
+the functional modules 102, 104, 106, 108, 110, 122 can be
+independent or can include sub-modules, thus creating a
+hierarchy of modules. For example, module 104 includes
+two sub-modules 112 and 114, while module 106 includes
+sub-module 116 which further includes sub-module 118.
+Module 108 includes sub-module 120 and module 110 has
+no sub-modules. In addition, each of the functional modules
+104, 106, 108, 110 has access to IO module 122 so that the
+module can communicate with items external to the func-
+tional modules, such as buttons, switches, lights, transducers
+and the like.
+
+FIG. 2 depicts a parsing 200 of design 100 in FIG. 1 to
+capture the hierarchy of functional modules in the design.
+The root module in the hierarchy is module 102, which has
+sub-modules 104, 106, 108, 110, 116 and leaves 118, 112,
+114, 120. In addition, each of the sub-modules is parsed into
+an abstract syntax tree to represent the design of the sub-
+module.
+
+FIG. 3 depicts a physical distributed system 300 that
+implements the hierarchical set of functional modules 102,
+104, 106, 108, 110, 112, 114, 116, 118, 120 in the design of
+FIG. 2. Thus, the design of FIG. 2 is realized in hardware as
+a distributed system comprising a set of components 102,
+104, 106, 108, 110, 112, 114, 116, 118, 120, each of which
+communicates with one or more other components.
+
+FIG. 4A depicts a system 400 in which embodiments
+described herein may be practiced. System 400 includes a
+computer system 401 having one or more general or special
+purpose processors 402, 404, 406 coupled to which are a bus
+405, main memory 408, a storage interface 410 that connects
+to storage 414, a user terminal interface 412 that connects to
+auser terminal 416 and an FPGA interface 418 for connect-
+ing to a bank of FPGAs.
+
+FIG. 4B depicts processing modules in a system 450 used
+to develop and implement the design of FIG. 1 in one
+embodiment. System 450 includes computer system 401,
+such as the one described in FIG. 4A. Computer system 401
+includes an FPGA interface 418 which connects to a bank
+472 of FPGAs, which in turn is coupled to I/O 474. Also
+connected to the computer system 401 are a user terminal
+416 and storage 414. In computer system 401, main memory
+408 includes instructions, which when processed by one or
+more processors 402, 404, 406, execute a runtime 452.
+Runtime 452 includes a parser 454, a type checker 464, a
+generator 456, a dispatcher 458, a hardware compiler 478, a
+communications memory 460, engine monitors 462, one or
+
+uw
+
+oN
+
+4
+
+more hardware engines 486, 488, 490 and one or more
+software engines 466, 468, 470.
+
+Parser 454, type checker 464, generator 456 and dis-
+patcher 458 are configured to receive user input from user
+terminal 416 or a request from dispatcher 458 and to
+generate and store a representation of a hardware design to
+be loaded into bank 472 of FPGAs.
+
+Dispatcher 458, hardware compiler 478, communications
+memory 460, engine monitors 462, hardware engines 486,
+488, 490 and software engines 466, 468, 470 are configured
+to execute and simulate a hardware design to be loaded into
+bank 472 of FPGAs. In particular, hardware compiler 478
+places and routes the design, performs timing checks on the
+design and checks regarding the target FPGA into which the
+design is to be loaded. Each of the hardware engines 486,
+488, 490 is configured to execute the placed and routed
+design of a component of the design. Each of the software
+engines 466, 468, 470 is configured to simulate a software
+version (HDL) of a component of the design. Communica-
+tions memory 460 permits software engines 466, 468, 470,
+hardware engines 486, 488, 490, and FPGAs in bank 472 of
+FPGAs to communicate with each other by receiving mes-
+sages from engine monitors 462.
+
+FIG. 5A depicts a flow chart 500 for processing a design
+change in one embodiment. In step 502, upon receiving
+design input from the user, the runtime calls a function,
+ParseCheck 550, in step 504, which is further described in
+reference to FIG. 5B and in step 506 stores a representation
+of the distributed system 300 in FIG. 3 in storage 414.
+Alternatively, upon receiving a request to fuse a sub-tree of
+the design as depicted in FIG. 2 from dispatcher 458,
+runtime 452 stores the updated representation distributed
+system 300 in storage 414. The fusing of sub-trees is
+discussed further below.
+
+FIG. 5B depicts a flow chart of the ParseCheck function
+550 in one embodiment. Upon the function being called in
+FIG. 5A, parser 454 parses the design of FIG. 1 in step 552
+into the representation depicted in FIG. 2. i.e. a tree of
+modules. If there is an error in the design input from the user,
+as determined in step 554, the user input is dropped and a
+notice is sent in step 562 to the user via terminal 416. Next,
+in step 566, type checker 464 in ParseCheck function 550
+type checks each module of the design and if there is any
+error as determined in step 558, again the user input is
+dropped and a notice is sent in step 562 to the user via
+terminal 416. After parsing and type checking the design
+input, generator 456 in the ParseCheck function 550 gener-
+ates a representation of the design as a set of components of
+distributed system 300 depicted in FIG. 3 and the function
+returns the representation in step 564.
+
+FIG. 6A depicts a flow chart 600 of an aspect of dispatcher
+458 of runtime system 452 in FIG. 4B according to an
+embodiment. In FIG. 6A, upon detecting in step 602 that one
+of the components of the stored representation of distributed
+system 300 has been changed, dispatcher 458 sends the
+changed component in step 604 to hardware compiler 478
+and at the same time to one of the available software engines
+466, 468, 470 in step 606. In addition, if one of the hardware
+engines 486, 488, 490 was running the component prior to
+the change, then dispatcher 458 sends in step 608 a stop
+notice to that hardware engine. Thus, one of the software
+engines 466, 468, 470 simulates the changed component
+while at the same time hardware compiler 478 compiles the
+changed component.
+
+FIG. 6B depicts a flow chart 620 of another aspect of
+dispatcher 458 of runtime system 452 in FIG. 4B according
+to an embodiment. In FIG. 6B, when dispatcher 458 receives
+

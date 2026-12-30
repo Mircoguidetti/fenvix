@@ -1,0 +1,187 @@
+US 7,930,666 B1
+
+5
+
+FIG. 15 illustrates an example of actual wire paths for
+parallel non-neighboring offset connectors where each wire
+path is identical.
+
+FIG. 16 illustrates an example of actual wire paths for
+parallel non-neighboring offset connectors where some wire
+paths are not identical to the other wire paths.
+
+FIG. 17 illustrates a different topological layout of the set
+of tiles illustrated in FIG. 10.
+
+FIG. 18 illustrates a close up of four tiles from the previous
+figure.
+
+FIG. 19 illustrates an example of longer non-neighboring
+offset connections shifting a horizontal 8-bit data path by
+eight bits.
+
+FIG. 20 illustrates two sets of parallel NNOCs starting on
+different rows ending on the same row.
+
+FIG. 21 illustrates two sets of parallel NNOCs with each
+set ending on a different input locus of the same tile set.
+
+FIG. 22 illustrates two successive rows of tiles witha set of
+NNOCs connecting them to two other successive rows of
+tiles.
+
+FIG. 23 illustrates two successive rows of tiles with two
+sets of NNOCs connecting them to another rows of tiles.
+
+FIG. 24 illustrates parallel NNOCs shifting a vertical data
+path.
+
+FIG. 25 illustrates non-parallel NNOCs re-orienting a data
+path from horizontal to vertical.
+
+FIG. 26 illustrates two sets of parallel NNOCs interlacing
+data from different sets of tiles.
+
+FIG. 27 illustrates direct connections, parallel offset con-
+nections and non-parallel NNOCs consolidating an 8-bit data
+path into a 4-bit data path.
+
+FIG. 28 illustrates a set of four tiles with two sets of
+NNOCs coming out of it and going to two other sets of four
+tiles.
+
+FIG. 29 illustrates multiple sets of NNOCs going from one
+output locus on a tile set to multiple input loci on another tile
+set.
+
+FIG. 30 illustrates multiple sets of NNOCs going from
+multiple output loci on a tile set to multiple input loci on
+another tile set.
+
+FIG. 31 illustrates intra-tile connections.
+
+FIG. 32 illustrates an example of a logic circuit with three
+input multiplexers.
+
+FIG. 33 illustrates a user design implemented with the
+logic circuit and multiplexers of the previous figure.
+
+FIG. 34 illustrates a more detailed user design imple-
+mented with the logic circuit and multiplexers of the previous
+figure.
+
+FIG. 35 illustrates a 4-bit barrel shifter.
+
+FIG. 36 illustrates some of the connections used ina 16-bit
+barrel shifter.
+
+FIG. 37 illustrates a 16-to-1 multiplexer.
+
+FIG. 38 illustrates a 16 bit barrel shifter.
+
+FIG. 39 illustrates a 16-bit barrel set to shift a 16 bit word
+by one bit to the left.
+
+FIG. 40 illustrates a 16-bit barrel set to shift a 16 bit word
+by six bits to the left.
+
+FIG. 41 illustrates a 16-bit barrel set to shift a 16 bit word
+by eleven bits to the left.
+
+FIG. 42 illustrates a 16-bit barrel set to shift a 16 bit word
+by twelve bits to the left.
+
+FIG. 43 illustrates a topological wiring diagram to imple-
+ment a 16-bit barrel shifter for shifting to the left and a 16 bit
+barrel shifter for shifting to the right.
+
+FIG. 44 illustrates use of multiple sets of parallel NNOCs
+passing a signal through an interconnect circuit on a set of
+tiles.
+
+10
+
+15
+
+20
+
+40
+
+45
+
+35
+
+6
+FIG. 45 illustrates use of a set of parallel NNOCs coupled
+with use of parallel intra-tile connections.
+FIG. 46 illustrates the use of subcycles in a reconfigurable
+integrated circuit.
+FIG. 47 illustrates memory and a memory port.
+FIG. 48 illustrates a memory with more logical ports than
+physical ports.
+FIG. 49 illustrates multiple accesses of a memory location
+during one user cycle.
+G. 50 illustrates a virtual memory presented as narrower
+and deeper than the physical memory.
+FIG. 51 illustrates a flowchart of an example of virtual
+memory presented as being narrower and deeper than the
+physical memory.
+FIG. 52 illustrates a barrel shifter and outputs presenting a
+narrowed memory.
+FIG. 53 illustrates a conceptual diagram of an example of
+a memory with two ports.
+FIG. 54 illustrates a user design with multiple memory
+blocks.
+FIG. 55 illustrates a conceptual diagram of multiple
+memory blocks and memory ports for those memory blocks.
+FIG. 56 illustrates a conceptual diagram of an example of
+user design memory blocks mapped to different locations is a
+physical memory.
+FIG. 57 illustrates a flow chart for mapping user design
+memories to a physical memory accessed on a subcycle basis.
+FIG. 58 illustrates a flow chart for determining the sub-
+cycles in which to map memory port accesses.
+
+ial
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+In the following description, numerous details are set forth
+for the purpose of explanation. However, one of ordinary skill
+in the art will realize that the invention may be practiced
+without the use of these specific details. For instance, not all
+embodiments of the invention need to be practiced with the
+specific number of bits and/or specific devices (e.g. multi-
+plexers) referred to below. In other instances, well known
+structures and devices are shown in block diagram form in
+order to not obscure the description of the invention with
+unnecessary detail.
+
+I. Overview
+
+A. Brief Overview
+
+Some embodiments provide novel wiring architectures for
+configurable integrated circuits (ICs). In some embodiments,
+the configurable resources of the IC include configurable
+logic circuitry and configurable interconnect circuitry. In
+some embodiments such configurable circuitry can be con-
+ceptually grouped into tiles that are arranged in some arrange-
+ment such as an array with a number of rows and columns of
+tiles. The configurable IC includes a first tile and a second tile
+that is offset from the first tile by at least one row and at least
+two columus or by at least one column and at least two rows.
+The configurable IC also includes a non-neighboring offset
+connection (NNOC) that directly connects an output of the
+first tile to an input of the second tile. Some embodiments use
+multiple parallel NNOCs to directly connect a first set of tiles
+to a second set of tiles that are offset from the first set of tiles
+in a similar manner to the one described above for individual
+tiles.
+
+Some embodiments use NNOCs to implement a variety of
+useful circuit designs. For example, NNOCs, along with other
+connections and circuits, can be used to implement barrel
+shifters which shift data words by specified numbers of bits.
+In some embodiments, barrel shifters that shift by increments
+of one bit (which allow precise shifts) are placed before or

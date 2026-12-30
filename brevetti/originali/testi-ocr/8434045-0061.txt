@@ -1,0 +1,49 @@
+U.S. Patent
+
+Apr. 30, 2013 Sheet 56 of 56
+
+Start
+
+v
+
+Select a user design memory block
+
+v
+
+Determine the maximum potential number of
+operations the user design allows during a user
+design clock cycle, but before an access of the
+
+user design memory block
+
+Determine the maximum potential number of
+operations the user design allows during a user
+design clock cycle, but after an access of the
+user design memory block
+
+Last user
+design memory
+block to be assigned to
+a particular physical
+memory?
+
+5840
+
+Generate a set of subcycle assignments that
+allows for all possible combinations of
+operations before and after each memory block’s
+assigned subcycle
+
+End
+
+Fig. 58
+
+US 8,434,045 B1
+
+3810
+
+5820
+
+5830
+
+5850

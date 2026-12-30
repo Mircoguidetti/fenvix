@@ -1,0 +1,190 @@
+US 7,656,188 B2
+
+3
+
+Accordingly, there is a need for a configurable IC that has
+amore flexible approach for storing data and passing the data.
+More generally, there is a need for better data accessing, data
+operations, and clock distribution in a configurable or recon-
+figurable IC.
+
+SUMMARY OF THE INVENTION
+
+Some embodiments provide a reconfigurable IC that
+includes several sections. Each section includes several con-
+figurable circuits, each of which configurably performs a set
+of operations. Each section stores multiple configuration data
+sets for each configurable circuit. Each configuration data set
+for a particular configurable circuit specifies the operation
+that the particular configurable circuit has to perform from the
+circuit’s set of operations, where the configurable circuits of
+at least two different sections change configuration data sets
+at two different reconfiguration rates.
+
+In some embodiments, the reconfigurable IC further
+includes at least first and second clock signals, where the first
+clock signal sets the reconfiguration rate in the first section
+while the second clock signal sets the reconfiguration rate in
+the second section. In some embodiments, the first and sec-
+ond clocks are clocks globally distributed to the configurable
+circuits of the reconfigurable IC.
+
+In some embodiments, the reconfigurable IC further
+includes for each particular configurable circuit, configura-
+tion data supplying circuitry for supplying configuration data
+sets to the particular configurable circuit. The reconfigurable
+IC also includes in the first section, at least a first local signal
+generator for generating signals based on the first clock to
+control the configuration data supplying circuitry in the first
+section. The reconfigurable IC further includes in the second
+section, at least a second local signal generator for generating
+signals based on the second clock to control the configuration
+data supplying circuitry in the second section.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for purpose of explanation, sev-
+eral embodiments of the invention are set forth in the follow-
+ing figures.
+
+FIG. 1 illustrates an example ofa configurable logic circuit.
+
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 3A illustrates a portion of a prior art configurable IC.
+
+FIG. 3B illustrates an alternative way of constructing half
+a slice in a logic circuit of FIG. 3A.
+
+FIG. 4 illustrates an example of a D-latch.
+
+FIG. 5 illustrates an example of a register, which is a D flip
+flop.
+
+FIG. 6 illustrates a prior art implementation of a register
+with a pair of latches.
+
+FIG. 7 illustrates an example ofa configurable logic circuit
+that can perform a set of functions.
+
+FIG. 8 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 9 illustrates an example of a reconfigurable logic
+circuit.
+
+FIG. 10 illustrates an example of'a reconfigurable intercon-
+nect circuit.
+
+FIG. 11 illustrates an example of a primary clock signal
+and a sub-cycle clock signal.
+
+FIG. 12 illustrates an example ofa configurable node array
+that includes configurable nodes that are arranged in rows and
+columns.
+
+25
+
+50
+
+60
+
+4
+
+FIG. 13 illustrates an example of a connection between two
+nodes.
+
+FIG. 14 illustrates an example of a connection between two
+circuits in a configurable circuit arrangement.
+
+FIG. 15 illustrates a configurable node array formed by
+numerous configurable interconnect circuits arranged in
+numerous rows and columns.
+
+FIG. 16 illustrates an interconnect circuit configured as a
+latch.
+FIG. 17 illustrates an interconnect circuit configured as a
+latch that includes a multiplexer.
+
+FIG. 18 illustrates an interconnect circuit that is formed by
+a seven-to-one multiplexer, a latch and a logic gate.
+
+G. 19 illustrates an interconnect circuit that includes the
+multiplexer and latch of FIG. 18, as well as two reconfigura-
+tion multiplexers.
+
+FIG. 20 illustrates a configurable node arrangement that
+has interconnect/storage circuits appearing throughout the
+arrangement according to a particular pattern.
+
+FIG. 21 illustrates another configuration circuit arrange-
+ment.
+FIG. 22 illustrates another alternative implementation of
+an intercomnect/storage circuit.
+
+FIG. 23 illustrates a traditional complementary pass logic
+(CPL) implementation of an eight-to-one multiplexer.
+
+FIG. 24 illustrates an alternative implementation of an
+output stage of a multiplexer/latch.
+
+FIG. 25 illustrates yet another implementation of the out-
+put stage of the multiplexer/latch.
+
+FIG. 26 illustrates a CPL implementation of a two tier
+multiplexer structure that generates a second signal and its
+complement
+
+FIG. 27 illustrates an example of the signals CLK, STO,
+and ST1.
+
+FIG. 28 illustrates a circuit that generates the ENABLE and
+ENABLE signals that are used to drive the cross-coupling
+transistors of the multiplexer of FIG. 22.
+
+FIG. 29 illustrates a CPL implementation of how some
+embodiments generate the signals that drive the third-set pass
+transistors in FIG. 22.
+
+FIG. 30 illustrates a circuit representation of a storage/
+interconnect circuit.
+
+FIGS. 31-36 illustrate a configurable circuit architecture
+that is formed by numerous configurable tiles that are
+arranged in an array with multiple rows and columns.
+
+FIG. 37 provides one possible physical architecture of the
+configurable IC illustrated in FIG. 31.
+
+FIG. 38 illustrates an example of how the differential pairs
+of clock signals CLK and CLK are distributed by some
+embodiments
+
+FIG. 39 illustrates a reconfigurable IC that includes three
+global clock generators, two for generating the clock signals
+associate with the two bus interfaces and one for receiving the
+design clock signal.
+
+FIG. 40 illustrates a CPL-implementation of a local sub-
+cycle signal generator of some embodiments.
+
+FIG. 41 illustrates the timing between the CLK signals and
+the two sets of four one-hot signals.
+
+FIG. 42 illustrates an example ofa CPL-implementation o
+eight storage elements and two modified multiplexers, which
+are driven by two sets of four “one-hot” signals.
+
+FIG. 43 illustrates an example ofa CPL-implementation o
+a local sub-cycle signal generator that is used by some
+embodiments to generate the two sets of four one-hot signals.
+
+FIG. 44 illustrates the timing between the CLK signals and
+the two sets of three one-hot signals.
+
+ial
+
+i}
+

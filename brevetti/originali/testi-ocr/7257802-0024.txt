@@ -1,0 +1,172 @@
+US 7,257,802 B2
+
+11
+
+loop may be transformed from a behavioral model (shown
+on the left) into an RTL model FSM:
+
+i=0;
+count_tmp = count;
+i_tmp = i;
+sum_tmp = sum;
+while (i_tmp < count_tmp);
+begin
+itmp =i_tmp + 1;
+
+i=0
+while (i < count)
+
+begin .
+sum_tmp = sum_tmp + 1 tmp;
+
+@ (posedge behavioral_clk);
+end
+i=i_tmp:
+
+—j
+
+i=itl
+
+sum =sum + 1;
+
+end
+sum = sum_tmp;
+
+out] = outl_tmp;
+
+end
+
+Named Events
+
+Named events may be converted from a behavioral model
+to an RTL model FSM, as illustratively shown below.
+
+event el; reg e1;//initialized to 0
+
+always @ (posedge clk) always @ (posedge clk)
+
+el; el =~el;
+always @ (e1) —_ always
+out = in; begin
+@tel);
+out = in;
+end
+
+Hierarchical References
+
+Verilog, for example, allows hierarchical references and
+access to wires and registers. During verification it may be
+desirable to maintain the hierarchy of the input design.
+
+Both hierarchical reads and writes for all registers/wires/
+2-D arrays/memories may be implemented. Hierarchical
+reads are straightforward and no transformation is required
+(except for preserving the nets) as they generate a gate level
+netlist and therefore can be treated as any identifiers and
+compiled. Hierarchical wire assignments also do not require
+any transformation. Also, for hierarchical register assign-
+ments, if the assignment is from a unique scope, then no
+transformation is required. However, if the assignment is
+from other scopes (from its local scope and other scope) than
+a different strategy needs to be adopted. In this strategy, all
+the assignments may be made to a register visible in the local
+scope and then the same technique is applied that is used for
+multiple procedural assignments.
+
+This transformation requires a pre-processing of the com-
+plete design before compilation. On a hierarchical write, a
+new register “‘bypass_val,’ for example, is created that is
+used to hold the new value that is being assigned. An event
+“bypass_trig,’ for example, is also created that is triggered
+whenever a hierarchical write occurs. An always block is
+
+15
+
+20
+
+30
+
+40
+
+45
+
+60
+
+65
+
+12
+added in the destination scope, which updates the actual
+register ‘bypass’ with “bypass_val’ based on the signal from
+“bypass_trig’.
+
+In the case of blocking assignments, all of the reads to the
+hierarchal registers within the assigning block refer to the
+local temporary register. This means that the local temporary
+register is updated with the actual register value after every
+timing control statement in the block. This need not be done
+for a hierarchical non-blocking write. An example of a
+transformation of a hierarchical reference is shown below:
+
+module top; module top;
+
+middle u_middle(..); middle u_middle(..);
+
+always always
+begin begin
+i; —» 4:
+
+3 // O-delay-blk1
+u_middle.u_bottom.reg = expr;
+..5 // 0-delay-blk2
+
+top_reg = u_middle.u_bottom.reg;
+3 // 0-delay-blk3
+
+reg value =u_middle.u_bottom.reg;
+wo // O-delay-blk1
+
+reg_value = expr;
+
+->Teg_event;
+
+..3 4 O-delay-blk2
+
+#2; top_reg = reg_value;
+end «5 Hf 0-delay-blk3
+endmodule #2;
+reg value =u_middle.u_bottom.reg;
+end
+endmodule
+
+Module bottom will have a extra block:
+always @ (top.reg_event)
+
+reg = top.reg_value;
+
+Force-Release and Procedural Assign/De-Assign
+
+Force-release and procedural assign/de-assign constructs
+are semantically the same except that in case of both force
+and assign being active on the same register, the forced value
+takes precedence. Once a register is forced using a force
+statement, all procedural assignments on the register are
+skipped until the register is released again using a release
+statement.
+
+To compile the construct, the force-release constructs may
+be transformed into a multiplexer (MUX) 1201 and a
+controlling finite state machine (FSM) 1202 that generates
+various select signals for the MUX. Illustrative embodi-
+ments of the MUX 1201 and the FSM 1202 are shown in
+FIG. 12. Inputs to the MUX 1201 are the normally assigned
+values of the register and forced value of the register. A
+select input is asserted whenever the control flow reaches a
+force statement on the register. When the control reaches a
+release statement on the register, the FSM 1202, the FSM
+1202 moves to a “released” state. When another normal
+assignment occurs on the register, the normal input of the
+MUX 1201 is updated and the select input is de-asserted.
+FIG. 12 illustrates the above transformation for force-release
+statements on a register. At any given point, the register can
+be in one of the three states, normally assigned (SN), forced
+(SF), or released (SREL). The register is initialized in the SN

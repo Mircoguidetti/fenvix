@@ -1,0 +1,163 @@
+US 7,825,685 B2
+
+43
+
+tary outputs to the decoder 3230. The decoder then decodes
+the signals at its inputs, and provides the decoded data at its
+outputs to the configurable circuits 3240.
+
+One of ordinary skill in the art will recognize that the
+context switcher 3200 may be implemented using different
+embodiments. For example, the first stage of the multiplexers
+3220a and 32206 could include transmission gates instead of
+nmos pass transistors at the inputs.
+
+5. Single Port Storage with Tapped Q Node with One-Stage
+Multiplexer Driving Decoder
+
+FIG. 33A illustrates another exemplary embodiment of a
+partial context switcher using several of the circuit blocks
+described above. As shown, the context switcher 3300
+includes two columns of storage elements 3310a and 33104,
+two single-stage multiplexers 3320a and 33206, a half
+decoder 3330, and a set of configurable circuits 3340.
+
+As shown in the figure, the context switcher 3300 captures
+data directly from the Q nodes of the storage elements 3310a
+and 33106 that also act as the first stage in this embodiment.
+The operation of the storage elements in this configuration
+was described in detail above in reference to FIGS. 15A-15C.
+The context switcher 3300 includes two single-stage multi-
+plexers 33204 and 33206. Within the multiplexers, as shown
+in breakout section 3325, a single input is selected and passed
+to the output as a complementary signal. The operation of the
+single-stage multiplexer was described in detail above in
+reference to FIGS. 23A and 23B. The complementary outputs
+of the single-stage multiplexers are passed to the decoder
+3330. For clarity, only one-half ofa full decoder is shown. The
+operation of the decoder is described in detail above in refer-
+ence to FIG. 25A, 25B, or 25C. The outputs of the decoder
+drive the configurable circuits of the IC 3340.
+
+The operation of the complete circuit is described by the
+partial timing diagram of FIG. 33B. Note that the timing
+diagram is for illustrative purposes and is not meant to accu-
+rately reflect setup time, slew rate, or sample-and-hold times,
+etc. As shown in the example of diagram, the multiplexer
+cycles through its inputs by first activating sell, then sel2,
+then sel3. When sell is at a logic high, inl is selected and
+passed to the output of the multiplexer. When sel2 is at a logic
+high, in2 is selected, and so on. The output of the multiplexer
+is simply the selected input and its logical complement. The
+operation of the single-stage multiplexers during an evalua-
+tion cycle is described in detail above in reference to FIG. 23.
+The multiplexers pass their complementary outputs to the
+decoder 3330. The decoder then decodes the signals at its
+inputs, and provides the decoded data at its outputs to the
+configurable circuits 3340. In some embodiments, because of
+the nmos pass delay and decoder delay, the decoder 3330
+passes its outputs to re-timing circuitry 3350 before it is
+passed to the configurable circuits.
+
+One of ordinary skill in the art will recognize that the
+context switcher 3300 may be implemented using different
+embodiments. For example, the multiplexers 3320a and
+33204 could include transmission gates instead of nmos pass
+transistors at its inputs.
+
+6. Single Port Storage with Single-Ended Read without Bit
+Line Pre-Charge, Sense Latch Followed by SR Latch Driving
+Decoder
+
+FIG. 34A illustrates another exemplary embodiment of a
+partial context switcher 3400 using several of the circuit
+blocks described above. As shown, the context switcher
+includes two columns of storage elements 3410a and 34108,
+two single-ended pulse latches 3420a and 34206, two SR
+latches 3430a and 34306, a half decoder 3440 and a set of
+configurable circuits 3450.
+
+10
+
+25
+
+30
+
+60
+
+44
+
+As shown in the figure, the context switcher 3400 captures
+data from the single-port pre-charge storage elements 3410¢
+and 3410b. The operation of the storage elements was
+described in detail above in reference to FIGS. 10A and 10B.
+The context switcher 3400 includes two pre-sense latches
+3420a and 34206 that capture the data from BL after a pre-
+charge operation. The operation of the pre-sense latches was
+described in detail above in reference to FIG. 24. The comple-
+mentary outputs of the pre-sense latches are passed to the SR
+second stages 3430a@ and 3430. The operation of the SR
+second stages was described in detail above in reference to
+FIG. 24. The outputs of the SR second stages are passed to the
+decoder 3440. For clarity, only one-half of a full decoder is
+shown. The operation of the decoder is described in detail
+above in reference to FIG. 25A, 25B, or 25C. The outputs of
+the decoder drive the configurable circuits of the IC 3450.
+
+The operation of the complete circuit is described by the
+partial timing diagram of FIG. 34B. Note that the timing
+diagram is for illustrative purposes and is not meant to accu-
+rately reflect setup time, slew rates, or sample-and-hold
+times, etc. As shown in the diagram, the single-ended first
+stage embodiment of 3400 does not use BL’s complement, so
+hat signal is at the pre-charge voltage during the operation of
+his circuit. As shown in the diagram, when WL1 is driven to
+logic high, the nmos pass transistors of the storage element
+3410a are turned on, and the bit lines from storage element
+3410a may be evaluated (i.e. read) by the subsequent circuitry
+in this example, WL1 is used for simplicity, whereas the
+actual signal is SC*RW WL). In the example shown, BL is
+high during the WL1 evaluation, so there is no change to the
+value held in latch 3430a at node Q. When WL2 is activated
+reading the data held in storage element 34106), the BL
+signal goes to logic low in this example, where it is read by the
+first stage 34206 and subsequently passed to the second stage
+34306. The second stage then latches the value while itis read
+by the decoder 3440. The decoder in turn decodes the data
+placed at its inputs and provides its decoded outputs to the
+configurable circuits 3450.
+
+One of ordinary skill in the art will recognize that the
+context switcher 3400 may be implemented using different
+embodiments. For example, the second stages 3430¢ and
+34306 could be NAND-based SR latches instead of NOR-
+gate based.
+
+7. Single Port Storage with Differential Read with Bit Line
+Pre-Charge, SR Latch First Stage Followed by Decoder Driv-
+ing Transparent Latch Second Stage
+
+FIG. 35A illustrates another exemplary embodiment of a
+partial context switcher 3500 using several of the circuit
+blocks described above. As shown in the figure, this embodi-
+ment includes two storage elements 3510a and 35108, two
+SR latches, 3520a and 35204, a decoder 3530, two transpar-
+ent latches as the second stages 3540a and 35406, and a set of
+configurable circuits 3550.
+
+The components and operation of this embodiment of the
+storage elements 3510a and 35106 are described above in
+reference to FIGS. 7A and 7B. The components and operation
+of this embodiment of the SR latches 3520a and 35205 are
+described above in reference to FIG. 11. The components and
+operation of this embodiment of the transparent latches
+3540¢ and 35406 are described above in reference to FIGS.
+16A and 16B, while the components and operation of this
+embodiment of the decoder 3530 are described in reference to
+FIG. 25A, 25B, or 25C.
+
+As shown in FIG. 35A, the storage elements 3510a and
+35105 provide differential bit lines signals (BL and its
+complement) to the pair of SR latches 3520a and 35206
+acting as the first stage of the context switcher, where they are
+

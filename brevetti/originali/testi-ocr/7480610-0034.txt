@@ -1,0 +1,158 @@
+US 7,480,610 B2
+
+15
+
+repetitively scheduled nets are inherently ambiguous in the
+input samples provided for the software state replay tool 301.
+
+Repetitively scheduled nets are comparatively rare. The
+software state replay tool 301 must find an FPGA input
+sample that drives the cone of logic, where that input is not
+repetitively scheduled. The synthesis functionality of the
+emulator control system can also strive to reduce the prob-
+ability that an input is a repetitively scheduled net. If a con-
+figuration like the netlist shown in FIG. 16 is observed by the
+software state replay too] 301, the cone of logic in FPGA 3
+would have to be included in the software state replay model
+for the FPGA 4, and the input samples for nets A and B would
+have to be included in order to properly evaluate the cone of
+logic. Input B would be a cross-domain net to which the
+previously described handling of cross domain nets would
+apply.
+
+Combinational loops represent another situation where
+veycle-based races may affect the outcome of evaluating a
+circuit. While combinational loops are rare, combinational
+loops in general require some evaluation for every vcycle in
+which values may potentially change. With various examples
+of the invention, the synthesis functionality of the emulator
+control system may break up combinational loops with a
+vclocked flop. This flop acts as a delay buffer to ensure that
+the circuit has predictable behavior. Placement of this delay is
+arbitrary except insofar as it breaks the loop.
+
+It should be noted that combinational loops can inadvert-
+ently create latches, such as shown in FIG. 19 where two
+logical NOR circuits are wired together. In this figure, the
+circuit outputs A and B assume the following values depend-
+ing on the inputs I and J:
+
+I a A B
+1 1 0 )
+1 0 0 1
+0 1 1 0
+0) 0) unchanged
+
+If the pair of values (I,J) fall on the same user clock edge
+from (1,1) to (0,0), the output of the circuit depends on
+whether the pair of values passes through (1,0) or (0,1) first. In
+short, the output of the circuit depends on the outcome of the
+race between I and J each falling to 0. If falls first, then the
+(LJ) pair will momentarily pass through the value (0,1), so
+that the (A,B) output latches as (1,0). If J falls first, then (J)
+passes through (1,0), which latches the output as (0,1).
+
+Some combinational loops will oscillate, and since they
+may introduce an inconsistency, they must be recognized by
+the software state replay tool 301. FIG. 19 illustrates one
+example of an oscillating loop. As seen in this figure, ifinputs
+to the illustrated circuit are (1,1), then the output value will
+oscillate between 0 and 1. If simulated on a software simula-
+tor, a zero-delay loop would be detected for this circuit. With
+various implementations of the invention, the synthesis func-
+tionality of the emulation control system will insert a vclock-
+based flop on one of the feedback paths, so that the circuit will
+oscillate with a period of 2 vcycles. If the oscillating output is
+sampled after an odd number of vcycles, the result would be
+different than if sampled after an even number of veycles. In
+other words, clock jitter alone could produce an indetermin-
+istic result.
+
+Thus, modeling combinational loops has the following
+difficulties. First, combinational loops depend on the veycle
+path lengths of inputs to a loop, as well as the path lengths
+within the loop. Second, the path lengths are not known until
+
+35
+
+40
+
+w
+2
+
+16
+
+FPGA place and route operation is performed. To address
+these difficulties, various implementations of the software
+state replay tool 301 will reevaluate a combinational loop for
+every vcycle on which its values may potentially change.
+
+More particularly, as will be appreciated by those of ordi-
+nary skill in the art, combinational loops can oscillate, glitch,
+and latch. It is not in general possible to predict the behavior
+ofa combinational loop without simulating it. Combinational
+loops can oscillate temporarily (i.e., as two or more inputs are
+racing each other) while still ultimately stabilizing within the
+user clock cycle. The results of any oscillation and glitching
+could potentially influence latching behavior, which affects
+the output of the circuit. Thus, various implementations ofthe
+software state replay tool 301 will simulate a combinational
+loop on a veycle basis. Some embodiments, however, may
+minimize the number of vcycles to be evaluated.
+
+For example, with some implementations of the software
+state replay tool 301, the tool 301 would identify the set of
+nets that are part of the same combinational loop. A net is part
+of a loop (hereafter referred to as a “loopback path”) if it has
+acombinational path that can be traced back to itself. Nets are
+part of the same loop if any of their loopback paths intersect.
+There may be, for example, a reconvergent fan-out within a
+loopback path, in which case all paths along the reconvergen'
+fan-out belong to the same loop. The software state replay
+001 301 will also identify the set of inputs and outputs to the
+loop.
+
+Still further, the software state replay tool 301 will expand
+the combinatorial loop “region” to include any combinationa
+loops that lie along input or output paths. That is, the region
+would thus include all combinational paths that may affec
+each other through oscillation, glitching, or latching in com-
+binational loops. After the region is fully expanded, the soft-
+ware state replay tool 301 can determine a final set of inpu
+and output nets. For example, FIG. 18 illustrates a set of group
+of combination loops. Loop 1 contains reconvergent fan-ou
+along the loopback path. Loop 2 is disjoint from Loop 1, bu
+must be considered as part of the “combinational loop region’
+because glitches produced as outputs of Loop 1 may affect the
+evaluation of Loop 2.
+
+>
+
+It should be appreciated that the synthesis functionality o
+the emulation control system typically will perform most 0
+this analysis, creating a level of hierarchy per loop in what is
+referred to as “loop encapsulation”, so that feedback is buried
+within the hierarchy and loop I/O identified as I/O to the
+hierarchy. It may not typically include, however, adjacen
+loops (such as “Loop 1” and “Loop 2” illustrated in FIG. 18)
+in the same loop encapsulation.
+
+Next, the software state replay tool 301 will identify path
+lengths into and within combinational loop region. Typically,
+from the place and route functionality of the emulation con-
+trol system for a FPGA the software state replay tool 301
+should receive the vcycle path length of input nets to the
+combinational loop region, as discussed above. It also should
+receive an identification of the nets within the combinational
+loop region that have non-zero path lengths. Typically, the
+netlist produced by the synthesis functionality of the emula-
+tion control system will identify the location of the loop-
+breaking vclocked flop inserted to break the loop. This effec-
+tively creates a path length of 1 along the path in which the
+flop was inserted.
+
+The software state replay tool 301 will then identify the
+veycle path lengths through the combinational loop region by
+summing the vcycle path lengths along each non-looping
+path from input to output of the combinational loop region.
+

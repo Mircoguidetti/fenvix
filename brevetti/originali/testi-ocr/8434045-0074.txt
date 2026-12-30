@@ -1,0 +1,171 @@
+US 8,434,045 Bl
+
+25
+
+reconfigurable IC during the first two subcycles. This figure
+also illustrates the mapping of two write operations through
+two logical ports of the memory in the user design to two write
+operations through the physical port of the memory in the
+reconfigurable IC during the last two subcycles. In the figure,
+two read operations and two write operations are performed,
+however, any combination ofread and write operations can be
+performed.
+
+2. Narrowing Memory
+
+In some cases, the user’s requirements for the way the IC
+memory is arranged may be different from the physical
+memory arrangement on the IC. Some embodiments use a
+barrel shifter to present the memory on the configurable IC to
+the user as being narrower and deeper than it actually is. In the
+example illustrated in FIG. 50 the actual memory 5010 uses
+16-bit words and is 32 memory addresses deep (using 5 bits to
+provide 2°=32 memory addresses). Note that the use of the
+letter Z for memory location “31” does not indicate that there
+are only 26 words in the memory. These embodiments can
+present the memory to the user as being a memory arrange-
+ment 5020 2-bits wide and 256 memory addresses deep (us-
+ing 8 bits to provide 2°=256 memory addresses).
+
+Tn this example, the configurable IC receives from the user
+a read command for a 2-bit word with 8-address bits. This
+includes 5-bits that tell the configurable IC what the actual
+memory location is, and 3-bits that tell the configurable IC
+which part of the 16-bit word at that memory location is
+required. Memory 5010 includes a 16-bit word 5030 at binary
+memory location “00000”. If the user’s design wants to read
+a 2-bit word such as the one at memory location 5040 it would
+provide the binary address “00000 100” (note, that the space
+is for clarity, not a required part of these embodiments) to the
+configurable IC.
+
+FIG. 51 illustrates an example of the process of extracting
+the specitied 2-bit word from the actual memory. In 5110, the
+configurable IC receives the address from the user’s design.
+In 5120, the configurable IC uses the first 5-bits, “O0000”, to
+find and read word 5030 out of the configurable IC memory.
+In 5130, the word is shifted to the right using a barrel shifter.
+The length of the shift is determined by the width of the word
+(2 bits) the user’s memory arrangement uses and the last
+3-bits of the provided 8-bit binary address.
+
+The number of bits that the word is shifted by is equal to the
+product of the width of the word the user’s design seeks, times
+the value of the last 3-bits of the user provided address. In
+binary, “100” means “4”, and the width of the word the user
+seeks is 2-bits, so the word 5030 is shifted 8-bits to the right.
+In 5140 the configurable IC passes only the final two bits
+A.A, on to the user’s design. As seen in FIG. 50, this is the
+word found in memory address 5040, which is what the
+design was trying to read.
+
+FIG. 52 illustrates use of a barrel shifter to narrow the
+memory of some embodiments. A simplified barrel shifter
+5210 is shown in the figure. In some embodiments this barrel
+shifter may be the type illustrated earlier in this specification,
+in other embodiments it may be a variation of that type of
+barrel shifter or some other type of barrel shifter entirely.
+
+The barrel shifter takes as its input the word selected by the
+first five bits of the 8-bit memory address. In this example, the
+8-bit address was “00000100” (as indicated in FIG. 51). The
+first five bits are “Q0000”, which is an address in the physical
+memory that holds the word.
+“ArsA A 3A 2A Ai pAoAgAAcAsAJA,AZA Ag”.
+
+The barrel shifter 5210 shifts the word by the required
+number of bits. The size of the required shift depends on the
+width of the narrowed memory and the number indicated by
+the last part of the address. The number of bits in the last part
+
+10
+
+15
+
+N
+on
+
+w
+ca
+
+fon
+3
+
+26
+
+of the address is dependent on the ratio of the width of the
+words in the physical memory to the width of the words in the
+narrowed memory. In this example, the width of the physical
+memory is sixteen bits and the width of the narrowed memory
+is two bits, so the ratio is eight-to-one. Each 16-bit word in the
+physical memory contains eight 2-bit words. Therefore to
+specify any particular 2 bit word within a particular 16-bit
+word requires a number between zero and seven. When shift-
+ing to get to the specitied 2-bit word, the shifts must be in
+multiples of two. A shift of zero provides the first narrow
+word, a shift of two (2=2*1) provides the second narrow
+word, a shift of four (4=2*2) provides the third narrow word,
+and so on.
+
+Expressing numbers from zero to seven in binary requires
+three bits. In this example, the 3-bit binary number is “100”.
+In binary, “100” means four. Thus the shift here must be eight
+(8=2*4). In this illustration, the shift is eight bits to the right.
+The barrel shifter then passes the two least significant bits out
+of outputs 5220 to another set of tiles 5230. The amount ofthe
+shift, here, by 8 bits determines what bits show up at the set of
+tiles 5230.
+
+In some embodiments, as mentioned previously the top
+tiles shown in the barrel shifter may be replaced with the
+physical memory itself, with the outputs of the memory tak-
+ing the place of the outputs of the tiles. This would reduce the
+number of connections necessary to perform such memory
+shifts. In some embodiments (with or without such reduced
+connection sets) memory narrowing may be performed in a
+single user cycle.
+
+L. Memory Port Hierarchies
+
+1. Overview
+
+As described previously, some embodiments provide mul-
+tiple memory ports for accessing one digital memory on the
+configurable IC. As indicated in the background section,
+problems arise when two or more ports are trying to access the
+same memory location at the same time. For example, with-
+out some way of deciding which memory port has priority
+over the other(s), there is no way to decide which memory
+port will have its word written to the memory address when
+more than one port is trying to write to that address during the
+same clock domain. Another example is that without some
+specified priority, there is no way to decide whether a port that
+is reading a memory address will read the data written to that
+address by the other port, or will read the data as it was before
+the other port wrote to that address. Some embodiments that
+deal with these issues are described below.
+
+In some embodiments the configurable IC has multiple
+physical memory ports for one memory. In other embodi-
+ments the configurable IC may have one physical memory
+port for one memory and have multiple memory ports in the
+user design, either implemented as described in the previous
+section or otherwise.
+
+2. Behavioral Descriptions
+
+Some embodiments provide a user with a set of behavioral
+descriptions that specify the results of multiple accesses to the
+same memory address by multiple ports. This enables the user
+to predict the results of setting particular priority levels for
+different ports. For purposes of illustration, FIG. 53 illustrates
+a conceptual diagram of an example of a memory with two
+ports and Table 1 provides a set of behavioral descriptions that
+specify the results of accesses to the memory port. The
+memory illustrated in FIG. 53 has two ports, port A and port
+B. Port A has a set of data inputs 5310, a set of memory
+address inputs 5320, a read command input 5330, a write
+command input 5340, and a set of data outputs 5350. Port B
+has a set of data inputs 5311, a set of memory address inputs
+5321, a read command input 5331, a write command input
+

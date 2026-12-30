@@ -1,0 +1,23 @@
+U.S. Patent May 4, 2021 Sheet 27 of 27 US 10,997,338 B2
+
+4 880 ae UL
+
+Received(compiled hardware component’
+from runtime)
+
+1882
+
+oa detect( ~~
+ ‘display(sy?_~
+NS oa
+
+NN 4
+x
+
+Ne
+
+1854 Yes
+ar 7 1
+| pause execution |
+
+FIG. 18B

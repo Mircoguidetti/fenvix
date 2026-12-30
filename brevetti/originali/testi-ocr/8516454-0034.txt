@@ -1,0 +1,154 @@
+US 8,516,454 B2
+
+41
+
+75. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to place the PEs in the execution
+sequences in accordance with at least one factor selected from
+a group of factors consisting of:
+
+lengths of respective longest chains of the execution
+
+dependencies that begin at the PEs;
+
+respective occupancy levels of the execution sequences;
+
+and
+
+synchronization elements that are incurred by placement of
+
+the PEs.
+
+76. A computing apparatus, comprising:
+
+an interface, which is coupled to accept a definition of a
+
+computing task, which comprises multiple atomic Pro-
+cessing Elements (PEs) having execution dependencies,
+each execution dependency specifying that a respective
+first PE is to be executed before a respective second PE;
+and
+
+a Central Processing Unit (CPU), which is arranged to
+
+compile the computing task for concurrent execution on
+a multiprocessor device, which comprises multiple pro-
+cessors operating in parallel and schedules the PEs for
+execution by the processors according to a built-in
+scheduling policy of the microprocessor device, by
+arranging the PEs, without violating the execution
+dependencies, in an invocation data structure compris-
+ing multiple execution sequences, and to invoke the
+multiprocessor device to run software code that executes
+the execution sequences in parallel responsively to the
+invocation data structure and irrespective of the sched-
+uling policy of the multiprocessor device so as to pro-
+duce a result of the computing task.
+
+77. A computing apparatus, comprising:
+
+amultiprocessor device, which comprises multiple proces-
+
+sors that are capable of executing a first number of
+atomic Processing Elements (PEs) simultaneously; and
+
+a Central Processing Unit (CPU), which is arranged to
+
+accept a definition of a computing task, which comprises
+multiple PEs having execution dependencies, each
+execution dependency specifying that a respective first
+PE is to be executed before a respective second PE, to
+compile the computing task for concurrent execution on
+the multiprocessor device by arranging the PEs, without
+violating the execution dependencies, in an invocation
+data structure comprising a second number of execution
+sequences that is greater than one but does not exceed
+the first number, and to invoke the multiprocessor device
+to run software code that executes the execution
+sequences in parallel responsively to the invocation data
+structure so as to produce a result of the computing task.
+
+78. A computing apparatus, comprising:
+
+amultiprocessor device, which comprises multiple proces-
+
+sors operating in parallel and schedules atomic Process-
+ing Elements (PEs) for execution by the processors
+according to a built-in scheduling policy of the micro-
+processor device; and
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+42
+
+a Central Processing Unit (CPU), which is arranged to
+accept a definition ofa computing task, which comprises
+multiple PEs having execution dependencies, each
+execution dependency specifying that a respective first
+PE is to be executed before a respective second PE, to
+compile the computing task for concurrent execution on
+the multiprocessor device by arranging the PEs, without
+violating the execution dependencies, in an invocation
+data structure comprising multiple execution sequences,
+and to invoke the multiprocessor device to run software
+code that executes the execution sequences in parallel
+responsively to the invocation data structure and irre-
+spective of the scheduling policy of the multiprocessor
+device so as to produce a result of the computing task.
+
+79.A computer software product, the product comprising a
+computer-readable medium, in which program instructions
+are stored, which instructions, when read by a computer,
+cause the computer to accept a definition of a computing task,
+which comprises multiple atomic Processing Elements (PEs)
+having execution dependencies, each execution dependency
+specifying that a respective first PE is to be executed before a
+respective second PE, to compile the computing task for
+concurrent execution on a multiprocessor device, which
+includes multiple processors that are capable of executing a
+first number of the PEs simultaneously, by arranging the PEs,
+without violating the execution dependencies, in an invoca-
+tion data structure comprising a second number of execution
+sequences that is greater than one but does not exceed the first
+number, and to invoke the multiprocessor device to run soft-
+ware code that executes the execution sequences in parallel
+responsively to the invocation data structure so as to produce
+a result of the computing task.
+
+80. A computer software product, the product comprising a
+computer-readable medium, in which program instructions
+are stored, which instructions, when read by a computer,
+cause the computer to accept a definition of a computing task,
+which comprises multiple atomic Processing Elements (PEs)
+having execution dependencies, each execution dependency
+specifying that a respective first PE is to be executed before a
+respective second PE, to compile the computing task for
+concurrent execution on a multiprocessor device, which com-
+prises multiple processors operating in parallel and schedules
+the PEs for execution by the processors according to a built-in
+scheduling policy of the microprocessor device, by arranging
+the PEs, without violating the execution dependencies, in an
+invocation data structure comprising multiple execution
+sequences, and to invoke the multiprocessor device to run
+software code that executes the execution sequences in par-
+allel responsively to the invocation data structure and irre-
+spective of the scheduling policy of the multiprocessor device
+so as to produce a result of the computing task.
+
+* * * * %

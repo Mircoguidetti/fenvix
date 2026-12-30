@@ -1,0 +1,142 @@
+US 2013/0179142 Al
+
+using the one or more simulators may be the same as the
+abstraction level of a design object executed on the hardware-
+based verification platform, it may be higher than the abstrac-
+tion level of the design object executed on the hardware-based
+verification platform in order to increase simulation speed.
+[0298] For instance, when a design object DUV executed
+on the hardware-based verification platform is at an RTL, the
+abstraction level of a model, including DUV, for simulation
+may be a ca-transaction level. When a design object DUV
+executed on the hardware-based verification platform is at a
+GL, the abstraction level of a model, including DUV, for
+simulation may be an RTL.
+
+[0299] In other words, DPE according to some embodi-
+ments of the inventive concept can be used even in conven-
+tional simulation acceleration, so that at least one time of
+run-with-expected input/output and when necessary at least
+one time of run-with-actual input/output may be alternately
+executed throughout the simulation acceleration. In addition,
+high-accuracy expected inputs/outputs obtained from
+dynamic information collected from a previous simulation
+are used so that the simulation acceleration can be mostly
+executed in the run-with-expected input/output mode. As a
+result, communication overhead and synchronization over-
+head can be greatly reduced and the speed of simulation
+acceleration can be significantly increased.
+
+[0300] In this case, when the capacity of memory in the
+hardware-based verification platform is large enough to store
+expected inputs and expected outputs, all of the expected
+inputs and outputs can be stored in the memory in the hard-
+ware-based verification platform. However, when the capac-
+ity of memory in the hardware-based verification platform is
+not large enough, some or all of expected inputs and outputs
+may be stored in a large-capacity storage device, e.g., hard
+disk or main memory, at a computer connected with the
+hardware-based verification platform, a buffer in a predeter-
+mined size enough to store some of the expected inputs and
+outputs may be provided for the hardware-based verification
+platform. Only necessary expected inputs and outputs are
+dynamically transferred from the large-capacity storage
+device on the computer to the buffer in burst during a simu-
+lation acceleration.
+
+[0301] Ina simulation acceleration using DPE according to
+some embodiments of the inventive concept, a design object
+(DUV) DO_on_hwp is executed in the hardware-based veri-
+fication platform using an expected input from a simulation
+time 0 to a simulation time T_diff(1) when an actual output
+and an expected output of the design object DO_on_hwp are
+different from each other while the actual output of the design
+object DO_on_hwp is compared with the expected output
+thereof. Thereafter, a design object (usually TB) is executed
+in a simulator from a simulation time 0 to a simulation time
+Tdiff(1).
+
+[0302] In other words, DUV is executed in the run-with-
+expected input/output mode from the simulation time 0 to the
+simulation time Tdiff(1). Then TB is executed in the run-
+with-expected input/output mode. TB and DUV are indepen-
+dently executed but TB cannot be executed prior DUV. In a
+cycle, DUV and TB are simultaneously executed in the run-
+with-actual input/output mode during a period from T_diff1)
+to T_match(1), DUV is executed first in the run-with-ex-
+pected input/output mode. Then TB is executed in the run-
+with-expected input/output mode during a period from
+T_match(1) to T_diff(2), in which TB and DUV are indepen-
+dently executed but TB execution cannot come before DUV
+
+Jul. 11, 2013
+
+execution. DUV and TB are simultaneously executed in the
+run-with-actual input/output mode during a period from
+T_diff(2) to T_match(2), and DUV is executed first in the
+run-with-expected input/output mode. Then TB is executed in
+the run-with-expected input/output mode during a period
+from T_match(2) to T_diff(3), in which TB and DUV are
+independently executed but TB execution cannot come before
+DUV execution. This cycle may be repeated at least once.
+[0303] In this case, since TB is not executed prior to DUV,
+rollback for TB is not necessary.
+
+[0304] Inaddition, when an expected input and an expected
+output are collected from a simulation executed before the
+simulation acceleration using the DPE, at least one design
+object in DUV and TB is changed due to debugging or speci-
+fication change since the execution of the simulation. The at
+least one design object that has been changed is included ina
+local simulation executed in the hardware-based verification
+platform. Rollback for the local simulation on the hardware-
+based verification platform is not necessary.
+
+[0305] Those methods described above may be applied to
+DPE using only simulators as well as the simulation accel-
+eration using the DPE, so that rollback is not necessary in at
+least one local simulation. However, as compared to a case
+requiring rollback, simulation speed may be decreased due to
+constraints on the execution order of local simulations.
+[0306] For rollback of a design object executed in a hard-
+ware-based verification platform, a rollback feature provided
+by a commercial hardware-based verification platform, e.g.,
+Palladium series/Extreme series from Cadence Design Sys-
+tems, Vstation series from Mentor, ZeBu series from EVE,
+Gemini series from Fortelink, Inc., or Hammer series from
+Tharas, Inc. can be used, the output-probing input-probing
+method disclosed in U.S. Pat. No. 6,701,491, incorporated by
+reference herein in its entirety, can be used, or the shadow
+register for flip-flops or latches in the design object can be
+used.
+
+[0307] Each local simulation in a distributed parallel simu-
+lation environment presented in this inventive concept can be
+executed by a simulator, or executed in a hardware-based
+verification platform, e.g., a simulation accelerator, hardware
+emulator, or FPGA board, ifa part ofa model for verification,
+which is executed in the local simulation, is synthesizable. If
+the simulator is used for the local simulation, the simulator
+may be an event-driven Verilog simulator, an event-driven
+SystemVerilog simulator, an event-driven VHDL simulator,
+an event-driven SystemC simulator, a cycle-based SystemC
+simulator, a cycle-based VHDL simulator, a cycle-based Ver-
+ilog simulator, a cycle-based System Verilog simulator, a Vera
+simulator, an e-simulator, or any type of simulator for semi-
+conductor design. Accordingly, in distributed parallel simu-
+lation, some local simulations may be event-driven simula-
+tions while other local simulations may be cycle-based
+simulations. For instance, as described with reference to FIG.
+5, the on-chip bus design object 420 may be executed in a
+cycle-based simulation while the other design objects 380
+through 385 are executed in event-driven simulations. Also,
+local simulations may be event-driven simulations, such
+event-driven distributed parallel simulation being referred to
+as parallel distributed event-driven simulation (PDES), or all
+local simulations may be cycle-based simulations.
+
+[0308] FIG. 20 is a diagram of the logical topology of a
+network of a plurality of local computers for a simulation
+using DPE according to some embodiments of the inventive
+concept. FIG. 21 is a diagram of the logical topology of a
+

@@ -1,0 +1,30 @@
+U.S. Patent May 22, 2012 Sheet 15 of 35 US 8,183,882 B2
+
+$1: 2630a ; $1:2630c ; SI: 2630b ; S1:2630d . SI: 2630a ; S1:2630c - SI: 2630b
+51: 2635a : Si:2635¢ : Si: 2635b : Si: 2635d : S31: 2635a : Si: 2635e : Si: 2635b
+
+CLK
+
+STO
+
+STL
+
+Figure 27
+
+2620
+2605 : / 0 / 2800
+
+ENABLE
+
+N
+ON
+LUN)
+wn
+Qa
+iv)
+|
+ie)
+c
+nm
+
+Figure 28

@@ -1,0 +1,149 @@
+US 8,093,922 B2
+
+21
+embodiments, the feedback path 1730 includes a config-
+urable connection (e.g., include a configurable connection
+between the long term storage 1720 and the input of the
+circuit 1740).
+
+In some embodiments, one configuration data set controls
+both the short term storage 1710 and the long term storage
+1720 during each clock cycle (e.g., user-design clock cycle or
+sub-cycle). Accordingly, in these embodiments, the long term
+storage 1720 stores the output value only when the short term
+storage 1710 is not storing and vice versa. For instance,
+positive logic might enable the short term storage 1710 while
+negative logic might enable the long term storage 1720. By
+using one configuration data set 1770 and its complement
+value, the total number of configuration data needed to imple-
+ment the storage elements of the routing fabric section is
+reduced. Moreover, it should be apparent to one of ordinary
+skill in the art that the configuration data set 1770 of some
+embodiments include different sets of configuration data to
+control each storage element 1710 and 1720 (i.e., the con-
+figuration data need not be shared between the storage ele-
+ments 1710 and 1720). In some such embodiments, the short
+and long term storage elements would not have to be operated
+in a complementary manner in each cycle (i.e., one storage
+element does not have to store a value during one cycle while
+the other storage element is transparent during that cycle, as
+both storage elements can be transparent or storing during any
+cycle).
+
+Tn some embodiments, the configuration data set that con-
+trol the short 1710 and long 1720 term storage elements come
+at least partly from configuration data storage of the IC. In
+some embodiments (e.g., some embodiments that are not
+runtime reconfigurable), the configuration data storage stores
+one configuration data set (e.g., one bit or more than one bit)
+for all clock cycles. In other embodiments (e.g., some
+embodiments that are runtime reconfigurable and have runt-
+ime reconfigurable circuits), the configuration data storage
+stores multiple configuration data sets, with each set defining
+the operation of the storage elements 1710 and 1720 during a
+different clock cycle. The different clock cycles might be
+different user design clock cycles, or different sub-cycles of a
+user design clock cycle or some other clock cycle.
+
+As shown in FIG. 17, the routing operations of the routing
+circuit 1740 are controlled by configuration data. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), this configuration data is one configuration
+data set for all clock cycles. However, in other embodiments
+(e.g., some embodiments that are runtime reconfigurable cir-
+cuits), the configuration data includes multiple configuration
+data sets, each set for defining the operation of the routing
+circuit 1740 during different clock cycles. The different clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle. U.S. patent application Ser. No. 11/081,859 discloses
+circuitry for retrieving configuration data sets from configu-
+ration data storage in order to control the operation of inter-
+connects and storage elements.
+
+Tn the discussion below, multiple other embodiments (such
+as those illustrated in FIGS. 20, 24-27, and 29) are described
+which illustrate two storage elements that are controlled from
+the same set of configuration data. Like the embodiment
+illustrated in FIG. 17, these other embodiments do not need to
+use one set of configuration data for a pair of storage ele-
+ments. Also, like the embodiment illustrated in FIG. 17, the
+configuration data sets can include one or more bits for all
+cycles, or can include different bits for different clock cycles
+
+22
+
+(e.g., different configuration data sets for embodiments that
+are runtime reconfigurable and have runtime reconfigurable
+circuits).
+
+FIG. 18 presents an embodiment for implementing the
+storage functionality of the routing fabric section 1700 of
+FIG. 17. As shown in this figure, the circuit 1800 includes (1)
+a multiplexer 1810, (2) a first pair of pull-up PMOS transis-
+tors 1820, (3) a first pair of cross-coupling transistors 1830,
+(4) a first pair of inverting output buffers 1840, (5) an output
+pair of inverting output buffers 1845, (6) a pair of NMOS pass
+gate transistors 1850, (7) a second pair of pull-up PMOS
+transistors 1855, (8) a second pair of cross-coupling transis-
+tors 1860, and (9) a second pair of inverting output buffer
+1870.
+
+The sections 1880 and 1890 implement the short term
+storage and long term storage elements of FIG. 17 using CPL
+implementation similar to the one discussed with respect to
+FIG. 11. The short term storage element 1710 of FIG. 17 is
+implemented via the first pair of pull-up PMOS transistors
+1820, the first pair of cross-coupling transistors 1830, and the
+first pair of inverting output butters 1840.
+
+In some embodiments, the multiplexer 1810 is imple-
+mented in accordance with circuit representation of FIG. 11
+while omitting the set of cross-coupled transistors 1145 and
+1150 that provide storage at the output stage as well as the
+level restoring transistors 1125 and 1130. The multiplexer
+1810 of such embodiments is formed by the four stages 1105,
+1110, 1115, and 1120 of FIG. 11. In such embodiments, the
+pull-up PMOS transistors 1820 are similar to the pull-up
+transistors 1125 and 1130, as they are placed after stage 1120
+of FIG. 11 and act as level restorers to quickly restore
+degraded high levels from the multiplexer 1810 passing into
+the short term storage element 1880 and to prevent leakage in
+the inverters 1840.
+
+In some embodiments, the multiplexer 1810 internally
+includes the level restoring transistors 1820 to restore the
+output signal before passing the values across the wire seg-
+ments of the routing fabric. In other embodiments, the mul-
+tiplexer 1810 internally includes the PMOS transistors 1820,
+cross-coupled transistors 1830, and inverting buffers 1840,
+like the multiplexer 1100 which internally includes the level
+restorers 1125 and 1130, cross-coupled transistors 1145 and
+1150, and inverting buffers 1135 and 1140 of FIG. 11.
+
+The long term storage element 1890 of some of these
+embodiments remains separate from the multiplexer 1810,
+while this storage element 1890 is part of the multiplexer
+1810 in other embodiments, as illustrated in FIG. 19. Specifi-
+cally, FIG. 19 illustrates both the short and long term storages
+1880 and 1890 as part of the internal multiplexer structure
+1910.
+
+The first pair of PMOS transistors 1820 receives the output
+of the routing circuit 1810 and its complementary value. As
+discussed above, the PMOS transistors 1820 regenerate the
+voltage levels that may have been degenerated by passing
+through the NMOS transistors at the output stage of the mul-
+tiplexer 1810 which results in a threshold drops. A low volt-
+age on the complementary output of Mux_Out turns on the
+pull-up transistor 1820 connected to the non-complementary
+Mux_Out, which in turn, accelerates the pull-up of the non-
+complementary Mux_Out and drives those values to the posi-
+tive rail. After passing through the pull-up transistors 1820,
+the outputs continue through the first pair of inverting output
+buffers 1840, but also through the output pair of inverting
+buffers 1845 which restore the output of the multiplexer to its
+original value.
+
+When the enable bit is active (e.g., high in this example),
+the short term storage section 1880 will act as a latch storing

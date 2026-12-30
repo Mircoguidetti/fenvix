@@ -1,0 +1,14 @@
+U.S. Patent Jun. 4, 2013 Sheet 37 of 52 US 8,456,190 B2
+
+3710
+11111111— C2, usable every subcycle
+10000000— Transmit a value 16 subcycles later, and hold for 8 subcycles
+Config bit
+10001 000— Transmit a value 8 subcycles later, and hold for 4 subcycles
+Daewoo tcHe 3700
+
+3755
+
+~~ ee ad
+
+Figure 37

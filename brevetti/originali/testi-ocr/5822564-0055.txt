@@ -1,0 +1,162 @@
+5,822,564
+
+13
+
+FIG. 24 is a block diagram of selectors 106 and registers
+108 of the emulator in accordance with the first embodiment.
+FIG. 24 shows multiple bits of a “shift register 188 and a
+“shadow” shift register 180. Together registers 188 and 180
+form a single “shift/shadow register pair.” There are 255
+other shift/shadow register pairs in the system. FIG. 24 also
+shows 64:1 selector 182, 2:1 selector 184, 48:1 selector 186,
+2:1 selector 187, and 2:1 selector 198.
+
+During normal operation, as indicated by value of the
+SCAN line, values from 48:1 selector 186 are routed both to
+shadow shift register 180 and, selectively, to shift register
+188 via 2:1 selector 184. Where the value from 48:1 selector
+186 is a registered variable, the registered variable is copied
+to shadow shift register 180, only, and not to shift register
+188. Instead, shift register 188 receives a value from 64:1
+selector 182 which is generated during the previous program
+cycle so that any registered variables that change during the
+current program cycle are not updated until the next program
+cycle. 64:1 selector 182 allows values from anywhere within
+shift register 188 to be routed back to stage 0 of the shift
+register. This allows flexible access to variable values that
+are computed within a program cycle. The selection of
+variable through 64:1 selector 182 is by the six control lines
+shown connected to 64:1 selector 182 and which are con-
+trolled from the control data. Other control signals such as
+the five input multiplexer (MUX) lines to 48: 1 selector 186
+and single control line to 2:1 selector 184 also issue from the
+control data.
+
+During checkpointing, the SCAN line is set to a prede-
+termined value, either automatically or by a human operator.
+When the SCAN line indicates SCAN mode, then 2:1
+selector 187 selects input from the 255th shift/shadow
+register pair. At subsequent scan_clock cycles (not shown),
+each bit of shift register 188 is shifted to the next bit of
+register 188. The last bit of register 188 is shifted into the
+first bit of shadow register 180 via 2:1 selector 198. The last
+bit of shadow register 180 is shifted into the first bit of the
+next shift/shadow register pair. The last bit of the last shift
+shadow register pair is shifted out on a SCAN_OUT line
+(not shown) and is also shifted into the first bit of the first
+shift register 180, via selector 187. Thus, a checkpointing
+operation is non-destructive, since the bits shifted out on
+SCAN_OUT are also shifted back into the shift/shadow
+register pairs.
+
+To read checkpointed data back into the system, 2:1
+selector 187 selects input from the SCAN_IN data stream.
+At subsequent scan_clock cycles (not shown), each bit of
+shift register 188 is shifted to the next bit of register 188. The
+last bit of register 188 is shifted into the first bit of shadow
+register 180. The last bit of shadow register 180 is shifted
+into the first bit of the next shift/shadow register pair. The
+last bit of the last shift shadow register pair is shifted out on
+a SCAN_OUT line (not shown) and is also shifted into the
+first bit of the first shift register 180, via selector 187. Once
+all values have been loaded into each shift/shadow register
+pair, normal operation can continue using the newly loaded
+values.
+
+FIG. 25 is a block diagram of an order in which check-
+pointed data is input or output from the registers of the
+emulator in accordance with a second embodiment of the
+present invention. As discussed above in connection with
+FIGS. 3A and 24, the described embodiment preferably
+includes 256 64 bit registers and 256 63 bit shadow registers.
+FIG. 25 shows a second embodiment of the invention in
+which each shift register 188 and each shift shadow register
+180 has its own checkpointing register 189 that holds
+duplicate data. During normal operation, each time a value
+
+25
+
+30
+
+40
+
+45
+
+50
+
+60
+
+14
+
+is input to either a bit of the shift register 188 or into a bit
+of the shadow shift register 180, a corresponding check-
+pointing register 189 also receives the bit. During
+checkpointing, however, the input to the shift/shadow reg-
+ister pairs is not input to checkpointing register 189. Instead,
+the contents of checkpointing registers 189 can be shifted
+out on the one bit SCAN OUT line. Thus, the checkpoint-
+ing registers 189 “freeze” and save the contents of the
+registers 180 and 188 during checkpointing so that the
+emulator can continue normal operation at the same time
+that checkpointing is occurring. Thus, while it still takes
+(63+64)x256=32,512 cycles to clock checkpointed data out
+on the SCAN_OUT line, the emulator can continue in
+normal operation during checkpointing. During SCAN
+mode, as data is clocked out of SCAN_OUT, some imple-
+mentations simultaneously clocked the checkpointed data
+back into the checkpointing registers 189.
+
+To reload previously checkpointed data, a one bit SCAN __
+IN line inputs a bit stream that replaces the contents of each
+checkpointing register 189. Thus, it takes (63+64)x256=32,
+512 cycles to clock checkpointed data into the checkpointing
+registers 189 on the SCAN_IN line. Once new data is
+loaded into the checkpointing registers 189, the data is
+clocked into each shift/shadow register pair in a single cycle
+and normal operation of the emulator continues. In an
+alternative embodiment of the present invention, the system
+could simply clock the checkpointed data into the shift/
+shadow register pairs.
+
+FIG. 26 is a block diagram of the registers of the emulator
+in accordance with the second embodiment of FIG. 25. FIG.
+26 shows multiple bits of a “shift” register 188 and a
+“shadow” shift register 180. Together registers 188 and 180
+form a single “shift/shadow register pair.” FIG. 26 also
+shows bits of two checkpointing registers 189, one for shift
+register 188 and one for shadow register 180. There are 255
+other shift/shadow register pairs in the system, cach having
+their own checkpointing registers 189. FIG. 26 also shows
+64:1 selector 182, 2:1 selector 184, 48:1 selector 186 and 2:1
+selector 187, as shown in FIG. 24. In addition, FIG. 26
+shows a 2:1 selector 190 for each bit of shift register 188, a
+2:1 selector 192 for each bit of checkpointing register 189,
+a 2:1 selector 194 for each bit of shadow register 180 and a
+2:1 selector 196 for each bit of checkpointing register 189.
+
+During normal mode, input to shift register 188 from
+selector 184 is also input to shadow register via selectors 190
+and 192.
+
+During checkpointing, the contents of all checkpointing
+registers 189 are shifted out through SCAN_OUT in a
+manner similar to that described in connection with FIG. 24.
+The last bit of the last checkpointing register 189 is shifted
+out on a SCAN_ OUT line (not shown) and is also shifted
+into the first bit of the first shift register 180, via selector 187.
+Normal operation of the emulator can continue during
+checkpointing, since the values at the beginning of the
+checkpointing operation are “frozen” in checkpointing reg-
+isters 189 at the beginning of the operation.
+
+To read checkpointed data back into the system, 2:1
+selector 187 selects input from the SCAN_IN data stream.
+At subsequent scan_clock cycles (not shown), each bit of
+checkpointing registers 189 is shifted to the next bit of
+registers 189. The last bit of register 189 for register 188 is
+shifted into the first bit of checkpointing register 189 for
+shadow register 180. The last bit of checkpointing register
+189 for shadow register 180 is shifted into the first bit of the
+checkpointing registers 189 for the next shift/shadow reg-
+ister pair. Once all bits have been loaded into the check-
+pointing registers 189 for each of the 256 shift/shadow

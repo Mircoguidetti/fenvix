@@ -1,0 +1,156 @@
+US 7,512,728 B2
+
+53
+
+cross chip address pointer chain which allows the hardware
+model to use only one wire between chips and only 1 input pin
+and 1 output pin in each chip (2 V/O pins in a chip). One
+embodiment of the multiplexed cross chip address pointer
+chain is shown in FIG. 14.
+
+In the embodiment shown in FIG. 14, the user’s circuit
+design had been mapped and partitioned in three FPGA chips
+415-417 in the reconfigurable hardware board 470. The
+address pointers are shown as blocks 421-432. Each address
+pointer, for example address pointer 427, has a structure and
+function similar to the address pointer shown in FIG. 11,
+except that the number of words Wn and hence the number of
+flip-flops may vary depending on how many words are imple-
+mented in each chip for the user’s custom circuit design.
+
+For the REGR address space, the FPGA chip 415 has
+address pointer 421, FPGA chip 416 has address pointer 425,
+and FPGA chip 417 has address pointer 429. For the REGW
+address space, the FPGA chip 415 has address pointer 422,
+FPGA chip 416 has address pointer 426, and FPGA chip 417
+has address pointer 430. For the S2H address space, the
+FPGA chip 415 has address pointer 423, FPGA chip 416 has
+address pointer 427, and FPGA chip 417 has address pointer
+431. For the H2S address space, the FPGA chip 415 has
+address pointer 424, FPGA chip 416 has address pointer 428,
+and FPGA chip 417 has address pointer 432.
+
+Hach chip 415-417 has a multiplexer 418-420, respec-
+tively. Note that these multiplexers 418-420 may be models
+and the actual implementation may be a combination of reg-
+isters and logic elements, as known to those ordinarily skilled
+in the art. For example, the multiplexer may be several AND
+gates feeding into an OR gate as shown in FIG. 15. The
+multiplexer 487 includes four AND gates 481-484 and an OR
+gate 485. The inputs to the multiplexer 487 are the OUT and
+MOVE signals from each address pointer in the chip. The
+output 486 of the multiplexer 487 is a chain-out signal which
+is passed to the inputs to the next FPGA chip.
+
+In FIG. 15, this particular FPGA chip has four address
+pointers 475-478, corresponding to I/O address spaces. The
+outputs of the address pointers, the OUT and MOVE signals,
+are inputs to the multiplexer 487. For example, address
+pointer 475 has an OUT signal on wire line 479 and a MOVE
+signal on wire line 480. These signals are inputs to AND gate
+481. The output of this AND gate 481 is an input to OR gate
+485. The output of the OR gate 485 is the output of this
+multiplexer 487. In operation, the OUT signal at the output of
+each address pointer 475-478 in combination with their cor-
+responding MOVE signals and the SPACE index serve as a
+selector signal for the multiplexer 487; that is, both the OUT
+and MOVE signals (which are derived from the SPACE index
+signals) have to be asserted active (e.g., logic “1”) to propa-
+gate the word selection signal out of the multiplexer to the
+chain-out wire line. The MOVE signal will be asserted peri-
+odically to move the word selection signal through the flip-
+flops in the address pointer so that it can be characterized as
+the input MUX data signal.
+
+Returning to FIG. 14, these multiplexers 418-420 have four
+sets of inputs and one output. Each set of inputs includes: (1)
+the OUT signal found on the last output Wn-1 wire line for
+the address pointer (e.g., wire line 413 in the address pointer
+shown in FIG. 11) associated with a particular address space,
+and (2) the MOVE signal. The output of each multiplexer
+418-420 is the chain-out signal. The word selection signal Wn
+through the flip-flops in each address pointer becomes the
+OUT signal when it reaches the output of the last flip-flop in
+the address pointer. The chain-out signal on wire lines 433-
+435 will become “1” only when an OUT signal and a MOVE
+
+25
+
+45
+
+54
+
+signal associated with the same address pointer are both
+asserted active (e.g., asserted “1’”).
+
+For multiplexer 418, the inputs are MOVE signals 436-439
+and OUT signals 440-443 corresponding to OUT and MOVE
+signals from address pointers 421-424, respectively. For mul-
+tiplexer 419, the inputs are MOVE signals 444-447 and OUT
+signals 452-455 corresponding to OUT and MOVE signals
+from address pointers 425-428, respectively. For multiplexer
+420, the inputs are MOVE signals 448-451 and OUT signals
+456-459 corresponding to OUT and MOVE signals from
+address pointers 429-432, respectively.
+
+In operation, for any given shift of words Wn, only those
+address pointers or chain of address pointers associated with
+a selected I/O address space in the software/hardware bound-
+ary are active. Thus, in FIG. 14, only the address pointers in
+chips 415, 416, and 417 associated with one of the address
+spaces REGR, REGW, 82H, or H2S are active for a given
+shift. Also, for a given shift of the word selection signal Wn
+through the flip-flops, the selected word is accessed sequen-
+tially because of limitations on the bus bandwidth. In one
+embodiment, the bus is 32 bits wide and a word is 32 bits, so
+only one word can be accessed at a time and delivered to the
+appropriate resource.
+
+When an address pointer is in the middle of propagating or
+shifting the word selection signal through its flip-flops, the
+output chain-out signal is not activated (e.g., not “1”) and
+thus, this multiplexer in this chip is not yet ready to propagate
+the word selection signal to the next FPGA chip. When the
+OUT signal is asserted active (e.g., “17"), the chain-out signal
+is asserted active (e.g., “1””) indicating that the system is ready
+to propagate or shift the word selection signal to the next
+FPGA chip. Thus, accesses occur one chip at a time; that is,
+the word selection signal is shifted through the flip-flops in
+one chip before the word selection shift operation is per-
+formed for another chip. Indeed, the chain-out signal is
+asserted only when the word selection signal reaches the end
+of the address pointer in each chip. In code, the chain-out
+signal is:
+
+Chain-out=(REGR-move & REGR-out)|(REGW-
+
+move & REGW-out)|(S2H-move & S2H-out)!
+(H2S-move & H2S-out);
+
+In sum, for X number of I/O address spaces (i.e., REG,
+H2S, S2H, CLK) in the system, each FPGA has X address
+pointers, one address pointer for each address space. ‘The size
+of each address pointer depends on the number of words
+required for modeling the user’s custom circuit design in each
+FPGA chip. Assuming n words for a particular FPGA chip
+and hence, n words for the address pointer, this particular
+address pointer has n outputs (i.e., WO, W1, W2,..., Wn-1).
+These outputs Wi are also called word selection signals.
+When a particular word Wi is selected, the Wi signal is
+asserted active (i.e., “1”’). This word selection signal shifts or
+propagates down the address pointer of this chip until it
+reaches the end of the address pointer in this chip, at which
+point, it triggers the generation of a chain-out signal that starts
+the propagation of the word selection signal Wi through the
+address pointer in the next chip. In this way, a chain of address
+pointers associated with a given I/O address space can be
+implemented across all of the FPGA chips in this reconfig-
+urable hardware board.
+
+C. Gated Data/Clock Network Analysis
+
+The various embodiments of the present invention perform
+clock analysis in association with gated data logic and gated
+clock logic analysis. The gated clock logic (or clock network)
+and the gated data network determinations are critical to the
+successful implementation of the software clock and the logic

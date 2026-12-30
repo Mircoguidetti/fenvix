@@ -1,0 +1,169 @@
+US 7,480,610 B2
+
+19
+
+input bits would not have changed, as the simulation is of 32
+bits of data at different points in time). Also, the simulation of
+the combinational loop region can be incorporated as a sub-
+routine called by a combinational compute section of the
+software state replay model software.
+
+Some latches and flops have asynchronous preset or clear
+inputs (or potentially both a preset and a clear) that force a Q
+output immediately to 1 (preset) or 0 (clear) when asserted.
+With various implementations of the invention, these may be
+modeled asynchronously. As soon as the veycle arrives at
+which the preset or clear input is valid, ifthat input is asserted,
+the Q output of the latch or flop is preset or cleared immedi-
+ately, and propagates combinationally forward.
+
+Because the state element only responds to the assertion of
+preset or clear, a glitch in the logic cone driving preset or clear
+have an effect in that the transient transition 0->1->0 has the
+same result as 0->1 because only the positive edge matters. If
+a glitch matters to the design state, that is a design bug, but it
+is important that the software state replay model take such
+conditions into account. The software state replay models
+glitches on a veycle basis, with input signals racing based on
+veycle path length The following Verilog descriptions set
+forth the operation ofa flop and a latch with a preset and clear:
+
+Verilog for a flop with both preset (PRE) and clear (CLR):
+
+always @(posedge CLK or posedge CLR or posedge PRE)
+
+begin
+
+if (CLR)
+Q< 0;
+else if (PRE)
+
+<=1;
+else
+Q<=D;
+end
+
+Verilog for a latch (enabled latch) with both preset and
+clear:
+
+always @(ENA or D or GATE or CLR or PRE) begin
+
+if (CLR)
+Q<=0;
+else if (PRE)
+Q<=1;
+else if (ENA && GATE)
+Q<=D;
+end
+
+FIG. 21 illustrates a simple example of a circuit having an
+asynchronous preset. In this figure, the numbers associated
+with the inputs on the left hand side represent the path lengths
+(in veycles) into the logic cone driving preset. The cone and
+the state element then are evaluated as many times as there are
+distinct path lengths through the logic cone. Accordingly, the
+software state replay model will employ a technique to rep-
+resent older values and newer values at inputs to the cone,
+with older values overridden by newer values as required by
+the order of evaluation. Also, the software state replay model
+will evaluate the state element as follows:
+
+state[/]-(PRE&0xFFFFFFFF)|(~PRE&state[/])
+
+This will have the effect of sticking the state at 1 as soon as
+preset is asserted for each bit.
+
+Ne
+
+0
+
+30
+
+35
+
+40
+
+45
+
+50
+
+65
+
+20
+
+It should be noted that, if the example circuit involved an
+asynchronous clear operation rather than a preset, the logic
+would differ only in the constant logically ANDed with the
+CLR value, as follows:
+
+state[/]+(CLR.&0x00000000)|(~CLR&state[i])
+
+Likewise, if the “CONE” in the FIG. 21 were a three-way
+AND, an example evaluation would be:
+
+for ( paths=0; paths<3; paths++ ) {
+
+“/ Apply inputs in the order of path
+
+lengths: switch(paths) {
+case 0: C = new__C; break; // first set input changes
+case 1: B = new_B; break; // second set case 2: A
+= new__A; break; // third set
+
+// Evaluate the cone:
+
+Cl = A&B&C:
+
+// Evaluate the state element based on preset:
+
+state[i] = (C1 &0xFFFFFFFF)|(~C1 &state[i]);
+
+The result of the third iteration would represent the syn-
+chronous (settled) evaluation of the cone, but if positive
+glitches were created in earlier evaluations, the state evalua-
+tion would stick at 1.
+
+There is some possibility that flops and latches with both
+presets and clears will be implemented in some fashion that
+has simpler behavior than if a flop or latch really had both
+features implemented asynchronously. However, various
+examples of the invention may model PRE and CLR asyn-
+chronously. With these embodiments, the PRE and CLR driv-
+ing logic cones are evaluated in vcycle order, as above. Also,
+the state is evaluated for both PRE and CLR, and precedence
+is given to the appropriate action: preset or clear. In the
+Verilog description above, the CLR signal takes precedence.
+This may be modeled in the software state replay tool 301 by
+evaluating the CLR second, so that if both PRE and CLR are
+asserted on the same iteration, the CLR would take effect.
+
+FIG. 22 illustrates a more complex example of a circuit
+with preset paths. As seen in this figure, two preset paths share
+the same logic cone: F1/PRE and F2/PRE. This circuit also
+includes a preset path with another preset: F3/PRE, F4/PRE,
+and F6/PRE, and a preset path with reconvergent fan-out:
+F4/PRE, a preset path with preset and other inputs: F6/PRE.
+Still further, it has a “normal” combinational logic cone
+including a preset path: CONE3.
+
+The modeling solutions for some of these are easily
+described. When two or more presets share a path, their states
+must be evaluated as follows:
+
+F'1_state=(C1 &0xFFFFFFFF)I(~C1&F1_state);
+
+F2_state=(C1&0xFFFFFFFF)\(~C1&F2_state);
+
+after evaluation of the logic cone producing the path value.
+The ordering of these state evaluations does not matter. There
+would be as many evaluations of these states as paths through
+the cone driving C1.
+
+When a preset path is driven by a single signal, whether that
+signal comes from a primary input to the FPGA, or from
+another preset, as F3/PRE is driven by the output of F1 in the
+example above, it only need be evaluated once. This is the
+same as a “normal” cone of combinational logic that might be
+driven from the output ofa flop with preset. It should be noted,
+however, that the evaluations of simple paths must occur after
+the iterative evaluation of the more complex preset path:

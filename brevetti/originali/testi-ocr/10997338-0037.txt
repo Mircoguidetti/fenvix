@@ -1,0 +1,162 @@
+US 10,997,338 B2
+
+13
+
+engine. In step 1508, runtime system 1102 receives the
+requested state from the target engine. This state reflects the
+state of one or more modules being executed by the target
+engine, the state comprising any auxiliary software, such as
+call backs, and state data identifying the module or modules
+therein, and which the runtime system uses to communicate
+with the module or modules. In step 1510, runtime system
+1102 releases (i.e., deletes) the runtime system state of the
+target engine and in step 1512, stops the target engine. Next,
+as specified by iterator 1514, runtime system 1102 executes
+steps 1516-1522 for each source engine in the set deter-
+mined in step 1504. In step 1516, runtime system 1102 sends
+the get_state( ) request to the current source engine and in
+step 1518 receives the requested state (i.c., the state of all of
+the stateful elements) for the current source engine. In step
+1520, runtime system 1102 stops the current source engine
+and in step 1522 releases the runtime system state of the
+current source engine. After performing steps 1516-1522 for
+each source engine in the set, runtime system 1102 in step
+1524 creates content of a new engine by combining the
+content of source engines in the set with the content of target
+engine. For example, if the source set includes module a and
+module b, and the target engine has module 1402, as in stage
+iii of FIG. 14, then runtime system combines module a and
+module b with that of module 1402, as in stage iv of FIG. 14.
+In step 1526, runtime system 1102 recompiles the new
+engine (now containing module 1404 in FIG. 14) and in step
+1528 sends the set_state() request to the new engine. In step
+1530, runtime system 1102 starts the new engine, which now
+contains the combined modules, i.e., module 1404, of the
+source engines and the target engine.
+
+FIG. 16A depicts a flowchart of operations performed by
+the runtime system during an ‘open_loop(n)’ function, in an
+embodiment. In step 1602, runtime system 1102 compiles
+the hardware component with code that supports the ‘open_
+loop(n)’ function. In step 1604, runtime system 1102 sends
+the compiled code to an available hardware engine. In step
+1606, runtime system 1102 invokes the ‘open_loop(n)’
+function with a parameter n, specifying the number of steps
+in open loop operation of the component in the hardware
+engine. In step 1608, runtime system 1102 receives a ‘dis-
+play(s)’ function from the hardware engine. In step 1610,
+runtime system 1102 enqueues the ‘display(s)’ function onto
+interrupt queue 1106. In step 1612, runtime system 1102
+determines whether scheduler 1136 is between clock ticks,
+which means that scheduler 1136 has finished all updates
+and evaluates and is able to handle interrupts (e.g., step 1366
+in FIG. 13A). If so, then in step 1614, runtime system 1102
+sends the string “s’ specified in the “display(s)’ function to
+user terminal 416, where “Send(item to destination)’ uses an
+underlying communication mechanism, such as a mailbox,
+shared memory location, or high-speed serial link, to send
+the ‘item’ to the specified destination. In step 1616, runtime
+system 1102 invokes an ‘end_step( )’ function to the hard-
+ware engine indicating that the requested string ‘s’ was
+displayed. In step 1618, runtime 1102 determines that a
+‘finish( )’ function was invoked by the hardware engine. In
+step 1620, runtime 1102 invokes an ‘end( )’ function to all
+of the hardware engines, thereby stopping all of the hard-
+ware engines in response to the ‘finish( )’ function.
+
+FIG. 16B depicts a flowchart of operations performed by
+a hardware engine during an ‘open_loop(n)’ function, in an
+embodiment. In step 1652, the hardware engine receives a
+compiled hardware component from runtime system 1102
+having code for the ‘open_loop(n)’ function. In step 1654,
+the hardware engine receives an invocation of the ‘open_
+loop(n)’ function via the ABI. In step 1656, the hardware
+
+°
+
+wn
+
+20
+
+25
+
+we
+an
+
+40
+
+60
+
+14
+
+engine determines whether the number of steps executed by
+the hardware engine is greater than the specified number n.
+If not, then in step 1658, the hardware engine executes the
+component and, in step 1660, updates the number of execu-
+tion steps. In step 1662, the hardware engine determines
+whether it has encountered a ‘display(s)’ function in the
+engine code. If so, then in step 1664, the hardware engine
+pauses execution, and in step 1666 invokes the ‘display(s)’
+function by calling the function via the ABI to runtime
+system 1102. In step 1668, the hardware engine receives an
+‘end_step( )’ function from runtime system 1102 indicating
+that the string ‘s’ specified in the ‘display(s)’ function has
+been sent to user terminal 416. If, in step 1656, the hardware
+engine determines that the number of executed steps exceeds
+the specified number n, then the hardware engine, in an
+embodiment, invokes the ‘finish( )’ function to runtime
+system 1102. In step 1674, the hardware engine receives an
+‘end( )’ function and, in step 1676, stops execution of the
+hardware engine in response to the ‘end( )’ function.
+
+FIG. 17A depicts a flowchart of operations performed by
+the runtime system during a ‘forward( )’ function, in an
+embodiment. In step 1702, runtime system 1102 compiles a
+hardware component with a standard library component and
+a ‘forward( )’ function. In step 1704, runtime system 1102
+sends the compiled code to an available hardware engine. In
+step 1706, runtime system 1102 invokes the ‘forward( )’
+function.
+
+FIG. 17B depicts a flowchart of operations performed by
+a hardware engine during a ‘forward( )’ function, in an
+embodiment. In step 1708, the hardware engine receives a
+compiled component for execution. In step 1710, the hard-
+ware engine receives a ‘forward( )’ function from runtime
+system 1102. In step 1712, the hardware engine determines
+whether the ‘forward( )’ function is active and if so, then in
+step 1714 determines whether ‘there_are_any_updates( )’ is
+true for the standard library component. If so, then in step
+1716 the hardware engine itself performs the updates on the
+standard library component and in step 1718, the hardware
+engine performs any needed evaluates on the standard
+library component caused by the updates.
+
+FIG. 18A depicts a flowchart of operations performed by
+the runtime system during a ‘display(s)’ function, in an
+embodiment. In step 1802, runtime system 1102 compiles a
+hardware component with code for a ‘display(s)’ function,
+e.g., by adding a directive that supports the ‘display(s)’
+function. In step 1804, runtime system 1102 sends the
+compiled hardware component to an available hardware
+engine, e.g., for execution under the control of a scheduler
+that is part of a runtime system having a user output
+interface. In step 1806, runtime system 1102 receives a
+‘display(s)’ function from the hardware engine. In step 1808,
+runtime system 1102 enqueues the ‘display(s)’ function on
+interrupt queue 1106. In step 1810, runtime system 1102
+determines whether scheduler 1136 is between clock ticks.
+If so, then in step 1812, runtime system dequeues the
+‘display(s)’ function from interrupt queue 1106 and in step
+1814 sends the string ‘s’ to user terminal 416. In step 1814,
+runtime 1102 invokes an ‘end_step( )’ function to the
+hardware engine and then returns to step 1806 to await
+another ‘display(s)’ function.
+
+FIG. 18B depicts a flowchart of operations performed by
+a hardware engine during a ‘display(s)’ function, in an
+embodiment. In step 1850, the hardware engine receives a
+compiled hardware component from the runtime. In step
+1852, the hardware engine determines if it has detected a
+‘display(s)’ function in the code to display a specified value
+s on a user output interface in response to the directive for

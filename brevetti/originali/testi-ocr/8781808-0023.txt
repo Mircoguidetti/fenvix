@@ -1,0 +1,37 @@
+U.S. Patent Jul. 15, 2014 Sheet 21 of 55 US 8,781,808 B2
+
+Figure 18 (continued)
+endcase
+
+end
+endmodule
+
+#include <stdio.h>
+#include <string.h>
+#include <veriuser.h>
+#include <vxl_veriuser.h>
+#include <acc_user.h>
+int load_register_state_misctf(int data, int reason)
+{
+register int 1;
+switch(reason)
+{
+case REASON_ENDOFCOMPILE:
+break
+case REASON_FINISH:
+break;
+
+int ReleaseSignal(handle hndi )
+
+{
+s_setval_value valueStruct;:;
+s_setval_delay delayStruct;
+Ss_acc_time timeStruct;
+timeStruct.type = accTime;
+timeStruct.low = timeStruct.high = 0;
+delayStruct.model = accReleaseFlag;
+delayStruct.time = timeStruct;
+valueStruct.value.str = NULL;
+valueStruct.format = accBinStrval;
+acc_set_value(sig, &valueStruct, &delayStruct);
+return O;

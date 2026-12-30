@@ -1,0 +1,161 @@
+US 8,598,907 B2
+
+35
+
+gate receives the Q’s complement value from the first stage
+2410 at one input, and the output of the first NOR gate at its
+other input. Each NOR gate’s output is connected to one of
+the other NOR gate’s inputs.
+
+When combined with the storage element 2430 and the
+decoder 2440, the latches 2410 and 2420 show one embodi-
+ment of the context switcher described above in reference to
+FIG. 3, element 120c. As shown in FIG. 24, the first stage
+2410 takes its input from the bit line of the storage element
+2430. This storage element could be any one of the cells
+described above in reference to FIGS. 6A-10B. The first stage
+2410 passes its outputs to the inputs of the SR latch second
+stage 2420. The SR latch second stage 2420 then passes its
+outputs to either the IC’s configurable circuits or a decoder
+2440. In some embodiments, the decoder 2440 is needed
+because the configuration data has been previously encoded.
+Some embodiments of the decoder 2440 will be described
+below in reference to FIG. 25A, 25B, or 25C.
+
+The first stage 2410 shown in FIG. 24 takes its input from
+the BL output of the storage element 2430. Prior to a write
+operation to the first stage 2410, a pre-sense operation is
+performed. When ROWCLEK is pulsed to logic high, transis-
+tors n1 and n2 are turned on, and both the Q output of the first
+stage and its complement are pulled to logic low through n1
+and n2. Since both the Q output and its complement are pulled
+to logic low, transistors n3 and n4 are turned off. The ROW-
+CLK pulse operation also pulls the gate of transistor p3 to a
+logic low value through transistor nl and turns transistor p3
+on. When ROWCLE is logic high, however, both p1 and p2
+are turned off, so there is no active pull-up path at the Q’s
+complement output. When the ROWCLK pulse is released
+and ROWCLK goes to a logic low value, transistors n1 and n2
+are turned off, and transistors p1 and p2 are turned on. When
+pl is turned on, the value at the BL output of the storage
+element 2430 is placed at the Q output of the first stage 2410.
+If the passed value is a logic low, there is no change to the
+value at the Q node, and transistors p2 and p3 are both turned
+on, thus pulling Q’s complement to a logic high value through
+p2 and p3. If the passed value is a logic high, the value of the
+Q node is pulled to logic high, and transistor p3 is turned off,
+while n4 is turned on. In this manner, Q’s complement is
+pulled to a logic low.
+
+The second stage 2420 shown in FIG. 24 takes its input
+from the complementary outputs of the first stage 2410. The
+second stage 2420 in this case is simply a NOR-gate based SR
+latch, whose operation is described by the truth table 2450.
+Thus, when the first stage’ s 2410 Q output (tied to the R input)
+is at a logic high, while the first stage’s Q’s complement
+output (tied to the 8 input) is at a logic low, the second stage
+2420 stores a logic high at its Q output node, and a logic low
+at its Q’s complement output node. During an evaluation
+operation, when ROWCLEK is pulsed to logic high, both S and
+Rare pulled to logic low through nl and n2, thus holding the
+value previously stored in the SR latch second stage 2420.
+
+The first stage 2410 may be used with any of the single-
+ended read storage cells, while the second stage 2420 may be
+used with any first stage that provides complementary out-
+puts. In addition, one of ordinary skill in the art will recognize
+that the master-slave combination of FIG. 24 may be imple-
+mented using different configurations. For example, the stor-
+age cell 2420 used as the master may be dual port instead of
+single port.
+
+D. Decoder
+
+The decoder converts one or more bits of encoded input
+data into 1 or more bits of decoded output data. In some
+embodiments, the decoder follows the second stage of the
+context switcher and drives the configuration circuits of the
+
+N
+on
+
+we
+oa
+
+fon
+3
+
+36
+
+IC. In other embodiments, the decoder receives its inputs
+from the first stage of the context switcher and passes its
+outputs to the second stage of the context switcher. Some
+embodiments of the context switcher do not use a decoder.
+The embodiment of various decoders is described below. In
+some embodiments, the decoder is a 2:4 decoder (i.e. two
+input bits are decoded into four output bits), in other embodi-
+ments, the decoder is a 2:3 decoder, in other embodiments, the
+decoder is a 1:1 decoder. Some embodiments use multiple
+different types of decoders for one set of configuration data
+for different types of configurable circuits within the IC. In
+addition to the specific decoder embodiments discussed in
+reference to FIGS. 25A, 25B, and 25C below, the encoding
+and decoding operations are further discussed in reference to
+FIGS. 43-45 below.
+
+FIG. 25A illustrates an embodiment of a 2:4 decoder cir-
+cuit 2510 introduced in reference to FIG. 3 element 220. As
+shown, the decoder 2510 includes four NAND gates 2565,
+2570, 2575, and 2580.
+
+Two columns of storage elements 2520a and 25206 drive
+the context switcher, which in this example consists of
+decoder 2510, two first stages 2530a and 25306, two second
+stages 2540a and 25400. The first stages drive the two second
+stages 2540a and 25406, which in turn drive the decoder 2510
+which operates on two complementary inputs at a time before
+feeding its output to the configurable circuits 2550. The
+operation of the decoder is described by the truth table 2560.
+Combined with the first stages 2530a and 25306 and the
+second stages 2540a and 25406, the decoder 2510 illustrates
+one embodiment of the context switcher described above in
+reference to FIG. 3, element 120a, 1205, 120c, 120e, 120for
+120h.
+
+As shown in FIG. 25A, the decoder 2510 includes four
+NAND gates 2565, 2570, 2575, and 2580. Each NAND gate
+is a standard cmos NAND gate as shown in breakout section
+2590. Thus, each NAND gate has two pull-up transistors
+connected in parallel and two pull-down transistors con-
+nected in series.
+
+As shown in FIG. 25A, in some embodiments the decoder
+2510 takes its two sets of complementary inputs from the
+complementary outputs of the two second stages 2540a and
+25408. The second stages could be any of the second stages
+described in reference to FIGS. 16A-21B or the master/slave
+variations described in reference to FIGS. 22-24. The first
+stages 2530a and 2530 could be any of the first stages
+described in reference to FIGS. 11-15 or any of the master/
+slave variations described in reference to FIGS. 22-24. The
+storage elements 2520a and 25206 may be any of the ele-
+ments discussed above in reference to FIGS. 6A-10B that is
+appropriate to drive the first stages. The outputs of the
+decoder 2510 drive the inputs of the configurable circuits
+2550. In some embodiments, the decoder takes its inputs from
+the first stages and provides its outputs to the second stages in
+the context switcher 2500. In other embodiments, the decoder
+is combined with the second stages to form the context
+switcher 2500.
+
+The two-to-four decoder’s operation is described by the
+truth table 2560. The two input bits are used to select one of
+the four outputs, as shown. As shown in FIG. 25A, the
+decoder 2510 is made up of 4 NAND gates 2565, 2570, 2575,
+and 2580. The NAND gates are all standard cmos NAND
+gates as shown in breakout section 2590. As an example, for
+NAND gate 2580, when INO and IN1 are both logic high, the
+output of the NAND gate is pulled-down to ground by n1 and
+n2, causing the NAND gate to output a logic low. For all other
+combinations of the inputs INO and INI (i.e. when either INO
+or INI is a logic lo) one of the nmos transistors nl or n2 is

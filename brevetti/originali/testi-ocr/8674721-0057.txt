@@ -1,0 +1,174 @@
+US 8,674,721 B2
+
+3
+
+manner, e.g., in groups of the circuits (or “tiles”) that include
+multiple inputs and outputs. In some embodiments, the con-
+figurable circuits and/or storage elements are sub-cycle
+reconfigurable circuits and/or storage elements that may
+receive different configuration data in different sub-cycles. A
+sub-cycle in some embodiments may be a division of a clock
+cycle (i.e., there are multiple sub-cycles for each clock cycle)
+while in other embodiments a sub-cycle and a clock cycle
+may be the same duration. Sub-cycles of reconfigurable cir-
+cuits may be alternatively referred to as “reconfiguration
+cycles.”
+
+Tn some embodiments, the routing fabric provides a com-
+munication pathway that routes signals to and from source
+and destination components (e.g., to and from configurable
+circuits of the IC). The routing fabric of some embodiments
+provides the ability to selectively store the signals passing
+through the routing fabric within the storage elements of the
+routing fabric. In this manner, a source or destination com-
+ponent continually performs operations (e.g., computational
+or routing) irrespective of whether a previous signal from or
+to such a component is stored within the routing fabric. The
+source and destination components include configurable
+logic circuits, configurable interconnect circuits, and various
+other circuits that receive or distribute signals throughout the
+configurable IC.
+
+In some embodiments, the routing fabric includes config-
+urable interconnect circuits, the wire segments (e.g., the
+metal or polysilicon segments) that connect to the intercon-
+nect circuits, and/or vias that connect to these wire segments
+and to the terminals of the interconnect circuits. In some of
+these embodiments, the routing fabric also includes buffers
+for achieving one or more objectives (e.g., maintaining the
+signal strength, reducing noise, altering signal delay, etc.)
+with respect to the signals passing along the wire segments. In
+conjunction with or instead of these buffer circuits, the rout-
+ing fabric of some of these embodiments might also include
+one or more non-contigurable circuits (e.g., non-configurable
+interconnect circuits).
+
+Different embodiments place storage elements at different
+locations in the routing fabric or elsewhere on the IC.
+Examples of such locations include storage elements coupled
+to or within the input stage of interconnect circuits, storage
+elements coupled to or within the output stage of interconnect
+circuits, storage elements coupled to, cross-coupled to, or
+adjacent to buffer circuits in the routing fabric, and storage
+elements at other locations of the routing fabric or elsewhere
+on the IC.
+
+Tn some embodiments, the routing fabric includes inter-
+connect circuits with multiple storage elements located at
+their output stage. For a particular interconnect circuit that
+connects a particular source circuit to a particular destination
+circuit, the output of the particular interconnect circuit’s stor-
+age element connects to an input of the destination circuit.
+When enabled, this storage element holds the output of the
+source circuit for a particular duration (e.g., for one or more
+user design clock cycles or one or more sub-cycles). Typi-
+cally, such a storage element is used to store data for a rela-
+tively small amount of time as its storage operation prevents
+the interconnect circuit from performing its routing opera-
+tion. Accordingly, at times, this storage element is referred to
+below as a “short-term” storage element.
+
+In addition to placing a short-term storage element at the
+output stage of an interconnect circuit, some embodiments
+place a “long-term” storage element in a feedback path
+between an output and input of the interconnect circuit. Such
+a storage element is referred to as a long-term storage element
+as it can be used to store data for a time duration that can be
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+4
+
+relatively long as the storage element does not disable the
+interconnect circuit’s routing operation. In other words, the
+placement of the storage element in a feedback path of the
+interconnect circuit allows the interconnect circuit to con-
+tinue performing its routing operations even when the storage
+element stores data. In some embodiments, either the short-
+term or long-term storage element ofan interconnect circuit is
+performing a storage operation at any given time. In some
+embodiments, both the short-term and long-term storage ele-
+ments of an interconnect circuit perform storage operations a
+any given time. In some embodiments, neither the short-term
+nor the long-term storage elements of an interconnect circui
+perform storage operations at any given time (i.e., both the
+short-term and long-term storage elements of an interconnec
+circuit perform routing operations at any given time).
+
+Some embodiments place the long-term storage elemen
+and the feedback path in series with the short-term storage
+element. For instance, in some embodiments, the output o
+the interconnect circuit that passes through the short-term
+storage element (1) is distributed to a destination componen
+and (2) is distributed along the feedback path through the
+long-term storage element to an input of the interconnec
+circuit.
+
+Other embodiments position the long-term storage ele-
+ment and the feedback path in parallel with the short-term
+storage element. For instance, the output of the interconnec
+circuit can be distributed along two separate output paths. The
+first output path passes the output of the interconnect circui
+through the short-term storage before reaching the input ofa
+destination circuit (where in some embodiments this path
+reaches the destination circuit’s input possibly through one or
+more wire segments, vias, and/or buffers). The second paral-
+lel output path passes the output of the interconnect circut
+through the long-term storage element along the feedback
+path before passing this output back to an input of the inter-
+connect circuit.
+
+Some embodiments do not utilize any short-term storage ai
+the output of an interconnect circuit, but only utilize a long-
+term storage in a feedback path between the output and inpu
+of an interconnect circuit. Other embodiments utilize a long-
+term storage that receives the output of an interconnect circui
+but does not supply its output back to the same interconnec
+circuit.
+
+Some embodiments utilize multiple short-term storage ele-
+ments (e.g., two) at the outputs of each of several interconnec
+circuits. In some embodiments, the multiple short-term stor-
+age elements are built into the output stage of a particular
+interconnect circuit, while in other embodiments one or more
+of the multiple short-term storage elements are placed after a
+particular interconnect circuit (1.e., the input of a storage
+element receives a signal that is supplied by the output of the
+particular interconnect circuit). For a particular interconnect
+circuit that connects a particular source circuit to a particular
+destination circuit (or circuits), the output of each of the
+particular interconnect circuit’s short-term storage elements
+connects to an input of one or more of the destination circuit
+(s). When enabled, each storage element holds the output of
+the source circuit for a particular duration (e.g., for one or
+more user design clock cycles or one or more sub-cycles).
+When disabled, each storage element allows the particular
+interconnect circuit to route its output signal to the particular
+destination circuit through the storage element. By using
+multiple short-term storage elements at the output of the
+interconnect circuit, such storage elements may be used to
+store data for either a relatively small amount of time, or a
+relatively long period of time, because one element’s storage
+

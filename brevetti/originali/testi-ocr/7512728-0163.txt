@@ -1,0 +1,169 @@
+US 7,512,728 B2
+
+119
+
+entire packet has been transmitted), the packet scheduler
+releases the token to the next packet scheduler. Remembering
+the particular data group at the time it grabbed the token
+allows the packet scheduler to determine whether a full cycle
+has passed.
+
+A more detailed view of the packet scheduler is shown in
+FIG. 97. Packet scheduler 3001 receives the event detection
+indication from the event detector 3000 via line 3016. A D
+flip-flop 3005 is provided which receives the event detection
+indication as the CLK input. Its D input is tied to a logic “1”
+source such as Vcc via line 3015. The output of the D flip-flop
+3005 is provided to the token algorithm unit 3007 via line
+3017. This output on line 3017 represents the event detection
+indicator. The value of this indicator is a logic “1” when the
+packet scheduler detects an event. It receives its reset input
+from the token algorithm unit 3007 via line 3018. So long as
+a packet is being delivered, the event detection indicator on
+line 3017 should output a logic a “1” to the packet scheduler
+3001.
+
+The D flip-flop 3006 is used to indicate whether its asso-
+ciated packet scheduler 3001 is the current token holder or
+not. D flip-flop 3006 receives an input from the token algo-
+rithm unit 3007 via line 3024, an enable input from the scan
+pointer 3008 via line 3019, and a clock input via line 3023.
+The enable input on line 3019 is also the ScanEnd signal. The
+ScanEnd signal represents whether or not the last data group
+in the packet has been sent. Thus, if the last data group in the
+packet has been sent out, then ScanEnd=logic “1.” The D
+flip-flop 3006 outputs a Tk output on line 3026 and another
+output to the token algorithm via line 3025. Tk represents the
+current token value. If Tk=logic “1,” then this packet sched-
+uler is the current token holder, otherwise, Tk—logic “0.”
+
+The token algorithm unit 3007 receives an input from the D
+flip-flop 3005 via line 3017, a Tki input on line 3021, a
+ScanStart input from the scan pointer 3008 via line 3020, and
+the output of D flip-flop 3006 via line 3025. The token algo-
+rithm unit 3007 outputs the reset signal to D flip-flop via line
+3018, the Tko signal on line 3022, and the input to the D
+flip-flop 3006 via line 3024.
+
+The token algorithm unit essentially answers these ques-
+tions: Who is the current token holder? Who is the next token
+holder? Should I be the token holder if the token comes my
+way? Should I pass the token to another? The token algorithm
+is as follows:
+
+R=ScanStart&Tk
+Tkn=Tki&Ev+Tk&Tki
+
+Tko=Tk+Tki&!Ev
+
+ScanStart is at logic “1” when the header has been sent, and
+logic “0” otherwise. ScanStart is delivered by the scan pointer
+3008. Certain bit groups at the beginning of a packet is des-
+ignated for the header and the scan pointer logic can deliver
+this information to the token algorithm unit 3001.
+
+ScanEnd is at logic “1” if the last data group in the packet
+was sent out, and logic “0” otherwise. Together, ScanStart and
+ScanEnd represent the beginning and end transmission of the
+packet.
+
+“Tki” represents an input token. The packet scheduler is
+receiving a token from another packet scheduler.
+
+“Tko” represents an output token. The packet scheduler is
+passing this token to another packet scheduler.
+
+“Tk” indicates whether a any given packet scheduler holds
+the current token. This Tk value is communicated to the
+packet selector 3039 (see FIG. 98A) as the control signal in
+
+40
+
+45
+
+50
+
+35
+
+60
+
+120
+
+determining which signal group to select for scan out. When.
+Tk=logic “1,” the corresponding packet scheduler is the cur-
+rent token holder.
+
+“Tkn” represents the next token. If Tkn is at logic “1,” the
+corresponding packet scheduler represents the next token
+holder.
+
+“Ev” represents an indication that an event has been
+detected. “!Ev” represents an indication that an event has no
+been detected.
+
+The “R=ScanStart&Tk” portion of the token algorithm
+guarantees that flip-flop 3005 will be reset so that the outpu
+3017 will show a logic “1.” This is necessary because the
+packet scheduler, and hence the signal group, that grabbed the
+token needs to reset the event detector flip-flop 3005 before
+sending the packet out. If it does not reset the flip-flop, it wil
+attempt to grab the token for the next packet cycle. How is this
+accomplished? Because the header was sent, ScanStart—logic
+“1” Tk=1 also because the packet scheduler is the curren
+token holder. Thus, R=1, which resets the flip-flop 3005.
+
+The “Tkn=Tki&Ev+Tk&Tki” portion of the token algo-
+rithm attempts to determine who the next token holder is. If
+the given packet scheduler is receiving a token (Tki=1) AND
+an event has been detected, then that packet scheduler is the
+next token holder. This is embodied by the “Tkn=Tki&Ev”
+portion of the Tkn token algorithm.
+
+In addition, ifthe given packet scheduler is also the current
+token holder and it is also receiving the token (because no
+other packet scheduler wants the token), then this packet
+scheduler will continue to be the token holder. It is also the
+“next” token holder. This is embodied by the “Tkn=Tk&Tki”
+portion of the Tkn token algorithm.
+
+The “Tko=Tk+Tki&!Ev” attempts to determine whether
+the given packet scheduler should pass the token to the next
+packet scheduler. First and foremost, the given packet sched-
+uler cannot a pass a token to another if it does not have the
+token. Thus, if the given packet scheduler is the current token
+holder, it will also output the token to another packet sched-
+uler. This is embodied by the “Tko=Tk” portion of the Tko
+token algorithm.
+
+In addition, if the given packet scheduler is receiving a
+token from another but it has not detected an event, then this
+packet scheduler does not need the token and should pass it to
+another packet scheduler. This is embodied by the
+“Tko=Tki&!Ev” portion of the Tko token algorithm.
+
+Transmission Logic—Packet Selector
+
+The packet selector serves as one big multiplexer which
+receives packet data at its data inputs and control input from
+the packet scheduler to select which of the many packet data
+to select for output across the chip’s pinouts. The packet
+selector 3039 receives the packet data via lines 3059-3061
+and control input from each of the packet schedulers 3036-
+3038. Thus, packet selector 3039 receives packet data from
+packet scanout 3033 via line 3059 and its corresponding
+control input 3071 from packet scheduler 3036. Packet selec-
+tor 3039 receives packet data from packet scanout 3034 via
+line 3060 and its corresponding control input 3072 from
+packet scheduler 3037. Packet selector 3039 receives packet
+data from packet scanout 3035 via line 3061 and its corre-
+sponding control input 3073 from packet scheduler 3038.
+
+Based on the packet scheduler’s own algorithm of deter-
+mining whether an event has been detected and whether it has
+received a token, the packet scheduler outputs a contro] data
+to the packet selector 3039. If packet scheduler 3036 has
+received an event detection indication from the event detector
+3062 and has received a token, the packet scheduler 3036
+grabs the token and outputs control output to the packet
+selector 3039 via line 3071. This alerts the packet selector
+

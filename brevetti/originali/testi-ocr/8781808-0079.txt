@@ -1,0 +1,161 @@
+US 8,781,808 B2
+
+43
+
+present simulation times of local simulations, in which the
+possible roll-back occurred, are obtained and the necessity of
+roll-back/roll-forward and the roll-back/roll-forward time for
+the local simulation is determined, from the all rollback pro-
+duce possibility local simulations. ‘Then, the flow proceeds to
+step $312.
+
+Inother words, every local simulation times T_rb=(t_rb(1),
+t_rb(2),..., t_rb(N-1D), t_rb(N)), (where, t_rb(i) indicates the
+possible roll-back time for local simulation i, in which the
+possible roll-back occurred) become a set of possible roll-
+back times. The actual roll-back time T_rb(FINAL) is the
+smallest value among t_rb(1), t_rb(2), . .. , t_rb(N-1), and
+t_rb(N). i.e. the earnest time among them (in equation, T_rb
+(FINAL)=min(t_rb(1), t_rb(2), . . . , t_rb(N-1), t_rb(N))). If
+the present simulation time of a specific local simulation
+LPck), t_c(k), is equal or greater than T_rb(FINAL), a roll-
+back requires for said local simulation LP(k). It t_c(k) is
+smaller than T_rb(FINAL), then a roll-forward requires for
+LP(k).
+
+At step S312 if roll-back is needed, the flow proceeds to
+$314. Or, the flow proceeds to 8316. At step S316, if roll-
+forward is needed, the flow proceeds to step $302, otherwise,
+the flow proceeds to step $318. At step $314, the roll-back for
+the local simulation is executed, and then the flow proceeds to
+step 8318. At step S318, the simulation with actual input is
+performed, and passes its actual output, that is the result of the
+simulation, to other local simulation which is the actual out-
+putas its input. At the same time, the comparison is made with
+the actual input and the expected input. If the present simu-
+lation time of local simulation is equal to the simulation end
+time, then the flow proceeds to the end for termination. Ifnot,
+the flow proceeds to step S320. At step S320, the number of
+matches of the comparison between the actual input and the
+expected input made at step S318 is equal to a predetermined
+number (for example, three times), then the flow proceeds to
+step S321. Otherwise, the flow proceeds to step $318. At step
+$322, if all of other local simulations end, then terminate the
+local simulation. Otherwise, the flow proceeds to step $324.
+At step S324, if the roll-back is required, then the flow pro-
+ceeds to step S326. Otherwise, the flow proceeds to step S322.
+At step $326, the roll-back is performed after determining the
+actual roll-back time, then proceed to step S318.
+
+Because the examples in FIG. 26 and FIG. 27 do not use
+SW sever model, that existed in a central computer, control-
+ling and connecting local simulations in the distributed-pro-
+cessing-based parallel simulation (refer FIG. 22), the role of
+controlling and connecting local simulations should be dis-
+persed to a run-time module in each of local simulations,
+which makes the flow complex.
+
+FIG. 28 and FIG. 29 show other examples of the flow
+diagrams of the execution of the distributed-processing-
+based parallel simulation using a SW sever module, which
+exists in acentral computer that is in charge of controlling and
+connecting local simulation during the execution of the dis-
+tributed-processing-based parallel simulation (S212 in FIG.
+25) in the star connection topology (refer FIG. 22).
+
+FIG. 28 is an example of the overall flow diagram for the
+execution of a local simulation by a local simulator. FIG. 29
+is an example of the overall flow diagram of the SW sever
+module in said central computer.
+
+As these examples are shown, there can be many different
+flow diagrams for the execution of the distributed-processing-
+based parallel simulation.
+
+Also, the execution order of the sub-blocks can be changed
+if itis not disturb the correct execution of the entire processes,
+
+15
+
+20
+
+25
+
+35
+
+40
+
+65
+
+44
+
+or more than one sub-block can be executed at the same time
+if it is also not disturb the correct execution of the entire
+processes.
+
+In FIG. 28, the flow diagram is consisted of fifteen sub-
+blocks excluding start and end. At step $598, the present
+simulation time is set to 0, and the flow proceeds to step S502.
+At step $502, the information of present simulation time is
+generated. If a checkpoint should be generated at the present
+simulation time and there is no checkpoint generated earlier,
+then a checkpoint is generated at the present simulation time.
+The flow proceeds to step $518 ifthe present simulation time
+of local simulation is equal to the actual roll-forward time, or
+it proceeds to step S522 if it is greater than or equal to the
+simulation end time. If none of these holds, run forward a
+local simulation with an expected input, obtain an actual
+output, and compare the actual output with an expected out-
+put. Then, the flow proceeds to step S506. At step S506, ifthe
+correct output and the expected output obtained at step $502
+match, proceed to step S504, or proceed to step $508 if no
+match. At step $504, set the present simulation time of the
+local simulation to the event time of actual output (the time of
+actual output change happening), and proceed to step S502.
+At step 5508, pause the simulation temporarily, send an
+occurrence of possible rollback and the present simulation
+time (the possible roll-back time) to SW server module, then
+proceed to step S510. At step S510, actual roll-back/roll-
+forward is determined from SW server module. Then, the
+flow proceeds to step $512. At step $512 if roll-back is
+needed, the flow proceeds to $514. Or, the flow proceeds to
+$516. At step $516, if roll-forward is needed, the flow pro-
+ceeds to step $502, otherwise, the flow proceeds to step S518.
+At step $514, the roll-back for the local simulation is
+executed, and then the flow proceeds to step S518. At step
+8518, the simulation with actual input is performed, and
+passes its actual output, that is the result of the simulation, to
+other local simulation which is the actual output as its input
+through SW server module. At the same time, the comparison
+is made with the actual input and the expected input. If the
+present simulation time of local simulation is equal to the
+simulation end time, then the flow proceeds to the end for
+termination. If not, the flow proceeds to step $520. At step
+$520, the number of matches of the comparison between the
+actual input and the expected input made at step $518 is equal
+to a predetermined number (for example, three times), then
+the flow proceeds to step $521. Otherwise, the flow proceeds
+‘o step S518. At step S522, if all of other local simulations
+end, then terminate the local simulation. Otherwise, the flow
+proceeds to step S524. At step S524, if the roll-back is
+required, then the flow proceeds to step $526. Otherwise, the
+flow proceeds to step $522. At step $526, the roll-back is
+performed after determining the actual roll-back time, then
+proceed to step S518.
+FIG. 29 is a schematic diagram of an example of a flow for
+SW server module of for local simulations in distributed-
+processing-based parallel simulation. In FIG. 29, the flow
+diagram is consisted of ten sub-blocks excluding start and
+end.
+
+At step $598, the present simulation time is set to 0, and the
+flow proceeds to step $602. At step S602, a control is given to
+run all of local simulations in expected-input/expected-out-
+put run mode, and to obtain present simulation time ofeach of
+local simulations. Then, the flow proceeds to step S606. At
+step S606, if any possible roll-back occurs in any of local
+simulations in expected-input/expected-output run mode, the
+flow proceeds to step S608. Otherwise, the flow proceeds to
+step S604. At step S604, if the present simulation time of
+every local simulations reaches to the simulation end time,
+

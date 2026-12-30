@@ -1,0 +1,166 @@
+5,822,564
+
+15
+
+register pairs, the BYPASS line is activated and the values
+from registers 189 are shifted into respective registers 188
+and 180. Once all values have been loaded into each
+shift/shadow register pair, normal operation can continue
+using the newly loaded values.
+
+FIG. 27 is a block diagram of 4Kx32 emulation memory
+124 of the emulator. FIGS. 28-45 are diagrams showing
+various details of emulation memory 124. FIG. 28 shows
+details of the input and output lines of the emulation
+memory. FIG. 29 shows additional detail of the emulation
+memory. As shown in FIG. 29, the emulation memory
+includes a first plurality of scan cells 2902, a 4kx32 RAM
+2904, and a second plurality of scan cells 2906. Scan cells
+2906 control the writing and loading of data into the
+emulation memory. This data may be either 32-bit write data
+or 1-bit load data that was previously checkpointed. Scan
+cells 2902 control the reading and checkpointing of data
+from the emulation memory. This data may be either 32-bit
+read data or 1-bit checkpointed data.
+
+FIGS. 30 and 31 show details of a 32 bit scan cell 2910
+of FIG. 29. Scan cell 2910 includes two scan cells 3102.
+FIGS. 32 and 33 show details of 16-bit scan cell 3102 of
+FIG. 31. Scan cell 3102 includes two scan cells 3302. FIGS.
+34 and 35 show details of an 8-bit scan cell 3302 of FIGS.
+33 and 37. Scan cell 3302 includes two scan cells 3502.
+FIGS. 36 and 37 show details of a 12-bit scan cell 2912 of
+FIG. 29. Scan cell 2912 includes a scan cell 3302 (see FIGS.
+34 and 35) and a scan cell 3502. FIGS. 38 and 39 show
+details of 4-bit scan cell 3502 of FIGS. 35 and 37. Scan cell
+3502 includes two scan cells 3902. FIGS. 40 and 41 show
+details of 2-bit scan cell 3902 of FIG. 39. Scan cell 3902
+includes two scan cells 4102. FIGS. 42 and 43 show details
+of single bit scan cell 4102 of FIG. 41. Scan cell 4102
+includes a first selector 4302, a second selector 4304, a first
+inverter 4306, an OR gate 4308, a second inverter 4310, and
+a D-type flip flop 4312.
+
+FIG. 44 is a block diagram showing several write scan
+cells connected together in a preferred embodiment of the
+present invention. A first flip flop 4402 receives from a
+selector 4400 cither a first bit of the 32 bit WRITE data
+(Write_data_in_0) or a bit from the SCAN_IN line
+(scan_data_in), depending on a value of the scan_ enable
+line. Selector 4410 receives the WRITE bit and the output of
+flip flop 4402 and outputs one of them in accordance with a
+SCAN_ BYPASS line that controls when data is written to
+the RAM. In the described embodiment, data is not written
+to RAM while previously checkpointed data is being
+scanned into the san cells. Other implementations may omit
+the bypass line. The output of flip flop 4402 also is input to
+a selector 4403, which sends to second flip flop 4404 either
+a second bit of the 32 bit Write data (Write__data_1) or the
+output of flip flop 4402, depending on a value of the
+scan_enable line. Selector 4412 receives the WRITE bit and
+the output of flip flop 4404 and outputs one of them in
+accordance with the SCAN_ BYPASS line. The output of a
+thirty-first flip flop (not shown) is input to a selector 4405,
+which sends to thirty-second flip flop 4406 either a thirty-
+second bit of the 32 bit WRITE data (Write__data 31) or the
+input from the thirty-first flip flop, depending on a value of
+the scan-enable line. Selector 4414 receives the WRITE bit
+and the output of flip flop 4406 and outputs one of them in
+accordance with the SCAN _ BYPASS line. Thus, during a
+normal write, each of the 32 flip flops 4402 through 4406
+outputs a respective bit of the 32-bit WRITE data. During a
+checkpointing operation, it takes 32 cycles to fill the 32 flip
+flops 4402 through 4406. The data is clocked out of Write
+port 2700 on scan_data_out in accordance with the
+SCAN_ CLOCK line.
+
+20
+
+30
+
+35
+
+40
+
+45
+
+50
+
+60
+
+16
+
+FIG. 45 is a block diagram showing several read scan
+cells connected together in a preferred embodiment of the
+present invention. A first flip flop 4502 receives from a
+selector 4500 either a first bit of the 32 bit READ data
+(Read_data_0) or a bit from the SCAN_IN line (scan__
+data_in), depending on a value of the scan_enable_line.
+The output of flip flop 4502 is input to a selector 4503, which
+sends to second flip flop 4504 either a second bit of the 32
+READ data (Read_data 1) or the output of flip flop 4502,
+depending on a value of the scan_enable line.
+
+The output of a thirty-first flip flop (not shown) is input to
+a selector 4505, which sends to thirty-second flip flop 4506
+either a thirty-second bit of the 32 READ data (Read_data__
+31) or the input from the thirty-first flip flop, depending on
+a value of the scan_enable line. During a normal read, each
+of the 32 flip flops 4502 through 4506 also outputs a
+respective bit of the READ data. During a checkpointing
+operation, it takes 32 cycles to fill the 32 flip flops 4502
+through 4506. The data is clocked out of read port 2702 in
+accordance with the SCAN_CLOCK line. Other implemen-
+tations of the present invention may use a bypass line, as
+shown in FIG. 44.
+
+FIGS. 48 and 49 are, respectively, timing diagrams show-
+ing a scanin operation and a scanout operation of the
+emulation memory of FIG. 27. In general, the signal lines of
+FIGS. 27-45 are as follows: a clk line is a clock; a din line
+is 32-bit data_in line used in a write operation; an sin line
+is a 1-bit scan_data in line for data to be loaded into the
+emulation memory; a scan line indicates a scan mode in
+which data is checkpointed out of the emulation memory; a
+load line indicates a load mode in which previously check-
+pointed data is scanned into the emulation memory; a bypass
+line indicates a bypass mode in which, once data has been
+loaded into the scan cells, the data is loaded into the
+emulation memory in a single cycle; a 32-bit data line is data
+output from the emulation memory during a read operation;
+an sout line is a 1-bit scan-out line for data being check-
+pointed from the emulation memory.
+
+Scan cells 2906 of FIG. 29 (read/checkpoint) are arranged
+similarly to scan cells 2902 and will not be described in
+detail.
+
+FIG. 46 is a block diagram of a 4Kx32 emulation memory
+4602 having “checkpoint” memory locations analogous to
+“checkpoint” registers 189 of FIG. 26. FIG. 47 is a diagram
+showing various details of the emulation memory 4602. As
+shown in FIG. 47, the emulation memory includes a first
+plurality of scan cells 4702, a 4kx32 RAM 4704 (which also
+contains a 4kx32 checkpoint RAM), and a second plurality
+of scan cells 4706.
+
+Apreferred embodiment of the present invention includes
+separate scan-in and scan-out lines for the shift/shadow
+registers and the memory. Another preferred embodiment
+includes a single scan-in and scan-out line for the entire
+system. The emulation memory circuitry provides an effi-
+cient way for the values generated from the HLUs to be
+stored and used in addressing the emulation memory.
+
+FIG. 50 is an example of how a retained bus in a design
+to be emulated is implemented in the emulator of the present
+invention. A retained bus is a bus that holds its current value
+until another bus driver changes the current value. A retained
+bus represents a state value in a circuit and therefore needs
+to be checkpointed. As is shown in the Figure, the compiler
+of the present invention converts the tri-state elements 5002,
+5004 to binary logic elements. The last output of the binary
+circuit is retained in a register of the emulator. The register
+value will be stored in one of the 256 shift/shadow register
+pairs, depending on the actions of the compiler when it
+

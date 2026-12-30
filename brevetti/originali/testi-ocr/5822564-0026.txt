@@ -1,0 +1,33 @@
+U.S. Patent Oct. 13, 1998 Sheet 24 of 46 5,822,564
+
+address[1 1:0]
+bypass_address
+bypass_din
+bypass_dout
+bypass_write
+clk
+
+din[31:0]
+load_address
+load_din
+load_dout
+load_write
+scan_address
+scan_din
+scan_dout
+scan_write
+sin_address
+sin_din
+sin_dout
+sin_write
+write
+
+dout[31:0]
+sout_address
+sout_din
+sout_dout
+sout_write
+
+EMULATION RAM WITH SCAN
+
+FIG. 28

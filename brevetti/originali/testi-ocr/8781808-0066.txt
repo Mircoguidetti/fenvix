@@ -1,0 +1,162 @@
+US 8,781,808 B2
+
+17
+
+Tn general, it is important to have a same or similar hierar-
+chical structure between a model at higher level of abstrac-
+tion, MODEL_DUV(HIGH), and a model at lower level of
+abstraction, MODEL_DUV(LOW) (Refer FIG. 3 and FIG.
+4). In SOC design, as the complexity of DUV is high, models
+at different levels of abstraction naturally have a same or
+similar hierarchical structure from the top hierarchy to a
+certain hierarchy. In this situation, there are corresponding
+design objects among the models. We’ll call this partial hier-
+archy matching relation among the models. Therefore, a
+design by a progressive refinement can be thought as the
+process in which one or more design objects in a model at
+higher level of abstraction are replaced by their correspond-
+ing design objects in a model at lower level of abstraction that
+have said partial hierarchy matching relation. At the final
+stage of refinement process for a specific design object B(i)_
+refined, the verification for correct refinement of BG)_refined
+is needed. But it is possible that other design objects are not
+refined yet. In such case, the design object B(i)_refined
+replaces the corresponding design object B(i)_abst ina model
+at high level of abstraction MODEL_DUV(HIGH) to make a
+model at mixed level of abstraction MODEL_DUV(MIXED)
+(we will call this kind of progressive refinement “partial
+refinement”, where as the refinement process from MOD-
+EL_DUV(HIGH) to MODEL_DUV(LOW) is called “com-
+plete refinement”), and MODEL_DUV(MIXED) is executed
+for comparing its result with that of MODEL_DUV(HIGH).
+Ina model MODEL_DUV(MIXED) there are already refined
+design object B(i)_refined and un-refined design objects
+B(k)_ abst. But as the input/output port of B(i)_refined has
+different abstraction from those ports of B(k)_abst, the addi-
+tional interface may be needed to connect those ports between
+BG)_ refined and B(k)_abst.
+
+For example, in the case of ESL to RTL refinement, trans-
+actors are needed because the port at ESL is transaction-level
+on the transaction and the port at RTL is cycle-level on the
+pins or signals. The transactors can be different upon the
+degree of abstraction of the transaction, for example if a
+transaction at ESL is cycle accurate, the transactor may be
+simple, and if a transaction is cycle-count accurate, then the
+transactor may be relatively quite complex. Also, even though
+there is no need to have an extra interface between the input/
+output port at RTL and the input/output port at GL because
+they are the same as pins or signals, some timing adjustor may
+be needed to generate some signals with correct timing at the
+port boundaries ifthe verification at GL is to verify the timing
+(The delay values used in the timing adjustor can be obtained
+by analyzing SDF or delay parameters in the library cells,
+performing a very short gate-level timing simulation using
+SDF or a static timing analysis, or both).
+
+The correctness of design can be verified by comparing the
+simulation result of a model at lower level of abstraction,
+MODEL_DUV(LOW), by a complete refinement process
+with the simulation result of a model at higher level of
+abstraction, MODEL_DUV(HIGBH), or with the simulation
+result of a model at mixed level of abstraction, MODEL_DU-
+V(MIXED), if necessary. However, the simulation speed ofa
+model at mixed level of abstraction MODEL_DUV(MIXED)
+is lower than that of a model at higher level of abstraction
+MODEL_DUV(HIGH), and the simulation speed of a model
+at lower level of abstraction MODEL_DUV(LOW) is even
+lower than that of a model at higher level of abstraction
+MODEL_DUV(MIXED). This simulation speed degradation
+is one of main problems of the verification in the progressive
+refinement process.
+
+During the partial refinement or complete refinement, the
+speeds of simulation with MODEL_DUV(MIXED) or
+
+BR
+on
+
+w
+ca
+
+we
+oa
+
+50
+
+65
+
+18
+MODEL_DUV(LOW) drop significantly compared to the
+speed of simulation with MODEL_DUV(HIGH), and this
+results in the increase of total verification time. For example,
+the speed of a RTL model is 10 to 10,000 times slower than
+that of a ESL model, and the speed of a GL model is 100 to
+300 times slower than that of a RTL model.
+
+In systematically progressive refinement verification
+method (hereafter, it will be called SPR in short) proposed in
+this present invention, a RTL verification run with an imple-
+mentable RTL model at RTL can be executed in parallel or
+partially (partially execution can be possible by the incremen-
+tal simulation method which will be explained later) by using
+the result of ESL verification runs with an ESL model at ESL
+or the result of ESL/RTL verification runs with a mixed
+ESL/RTL model MODEL_DUV(MIXED)_i at mixed ESL/
+RTL of abstraction, which is made of in the progressive
+refinement process. Moreover, in SPR method proposed in
+this present invention, a GL verification run with a GL mode
+at GL can be executed in parallel or partially (partially execu-
+tion can be possible by the incremental simulation method
+which will be explained later) by using the result of RTL
+verification runs with a RTL model at RTL or the result of
+RTL/GL verification runs with a mixed RTL/GL mode
+MODEL_DUV(MIXED)_i at mixed RTL/GL of abstraction,
+which is made of in the progressive refinement process. Also,
+in SPR method proposed in this present invention, a ESL
+verification run with an ESL model at the specific transaction-
+level can be executed in parallel or partially (partially execu-
+tion can be possible by the incremental simulation method
+which will be explained later) by using the result of ESL
+verification runs with an ESL model at higher transaction-
+level or the result of ESL verification runs with a mixed ESL
+model MODEL_DUV(MIXED)_i at mixed high transaction
+and low transaction level of abstraction, which is made of in
+the progressive refinement process.
+
+The verification runs mentioned above are basically
+executed by simulation using one or more simulators, but it is
+also possible to execute them by simulation acceleration
+using one or more simulation accelerators, hardware emula-
+tors, or prototyping boards with simulators. As the simulation
+acceleration is simply to increase the speed of simulation by
+using hardware-based verification platform such as simula-
+tion accelerators, hardware emulators, or prototyping boards
+(in this case, the prototyping boards are controlled to operate
+in simulation acceleration mode by software, and are not in
+the in-circuit or in-system environment), we will include it
+(simulation acceleration) in simulation too in this present
+invention. Also, as in this present invention we do not con-
+sider any formal verification techniques, the verification in
+this present invention actually means the simulation. There-
+fore, in this present invention, the verification can be thought
+as a synonym for the simulation.
+
+FIG. 5 is a schematic diagram of an example of the execu-
+tion of a distributed parallel simulation whose environment
+consists of two or more computers connected a computer
+network.
+
+In FIG. 5, a plurality of computers 35 are connected to
+computer network. Reference numeral 343 denotes simulator
+executing a local simulation in an environment of distributed
+parallel simulation. Computer 35 includes simulator 343 and
+verification software 32. Simulator 343 may include specific
+design object 380, 381, 382, 383, 384, 385 in a RTL model.
+
+FIG. 6 is a schematic diagram of an example of the execu-
+tion of a time-sliced parallel simulation, where t-DCP is
+obtained at the front-end simulation with a model of higher
+level of abstraction, and back-end simulation is executed in
+temporally parallel.
+

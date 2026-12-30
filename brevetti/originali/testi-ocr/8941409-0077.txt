@@ -1,0 +1,176 @@
+US 8,941,409 B2
+
+7
+
+configuration data in different sub-cycles. A sub-cycle in
+some embodiments is a fraction of another clock cycle (e.g.,
+auser design cycle). In some embodiments, the configurable
+circuits described above and below reconfigure at a different
+rate than the sub-cycle rate. For instance, in some embodi-
+ments, these circuits reconfigure at the user-design clock rate
+or any arbitrary reconfiguration cycle rate that is smaller than
+the sub-cycle or user-design clock rate. Accordingly, recon-
+figurable circuits generally reconfigure at a reconfiguration
+rate associated with a reconfiguration cycle.
+
+In some embodiments, the routing fabric provides a com-
+munication pathway that routes signals to and from source
+and destination components (e.g., to and from configurable
+circuits of the IC). The routing fabric of some embodiments
+provides the ability to selectively store the signals passing
+through the routing fabric within the storage elements of the
+routing fabric. In this manner, a source or destination com-
+ponent continually performs operations (e.g., computational
+or routing) irrespective of whether a previous signal from or
+to such a component is stored within the routing fabric. The
+source and destination components include configurable
+logic circuits, configurable interconnect circuits, and various
+other circuits that receive or distribute signals throughout the
+configurable IC.
+
+Tn some embodiments, the routing fabric includes contig-
+urable interconnect circuits, the wire segments (e.g., the
+metal or polysilicon segments) that connect to the intercon-
+nect circuits, and/or vias that connect to these wire segments
+and to the terminals of the interconnect circuits. In some of
+these embodiments, the routing fabric also includes buffers
+for achieving one or more objectives (e.g., maintaining the
+signal strength, reducing noise, altering signal delay, etc.)
+with respect to the signals passing along the wire segments. In
+conjunction with or instead of these buffer circuits, the rout-
+ing fabric of some of these embodiments might also include
+one or more non-contigurable circuits (e.g., non-configurable
+interconnect circuits).
+
+Different embodiments place storage elements at different
+locations in the routing fabric or elsewhere on the IC.
+Examples of such locations include storage elements coupled
+to or within the input stage of interconnect circuits, storage
+elements coupled to or within the output stage of interconnect
+circuits, storage elements coupled to, cross-coupled to, or
+adjacent to buffer circuits in the routing fabric, and storage
+elements at other locations of the routing fabric or elsewhere
+on the IC.
+
+Tn some embodiments, the routing fabric includes inter-
+connect circuits with at least one storage element located at
+their input stage. For a particular interconnect circuit that
+connects a particular source circuit to a particular destination
+circuit, the input of the particular interconnect circuit’s stor-
+age element connects to an output of the source circuit. When
+enabled, the storage element holds the input of the intercon-
+nect circuit fora particular duration (e.g., for one or more user
+design clock cycles or one or more sub-cycles). Such a stor-
+age element may be used to hold the value at the input of the
+interconnect circuit while the interconnect circuit is not being
+used to route data, while the interconnect circuit is being used
+to route data that is being held by the storage element, or while
+the interconnect circuit is being used to route data that the
+interconnect circuit receives along another one of its inputs.
+
+In some embodiments, the storage elements are config-
+urable storage elements that are controlled by configuration
+data. In some of these embodiments, each configurable stor-
+age element is controlled by a separate configuration data
+signal, while in other of these embodiments, multiple config-
+urable storage elements are controlled by a single configura-
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+8
+
+tion data signal. In some embodiments, the storage elements
+are configurable storage elements that can controllably store
+data for arbitrary durations of time. In other words, some or
+all of these storage elements are configurable storage ele-
+ments whose storage operation is controlled by a set of con-
+figuration data stored in the IC. For instance, in some embodi-
+ments, the set of configuration bits determines the
+configuration cycles in which a storage element receives and/
+or stores data. In some embodiments, some or all of these
+transparent storage elements may also be at least partly con-
+trolled by a clock signal or a signal derived from a clock
+signal.
+
+In addition to the transparent storage elements described
+above, in some embodiments, the routing fabric includes
+clocked storage elements. In some embodiments, each
+clocked storage element includes at least one input, at least
+one output, and a series of clocked delay elements connected
+sequentially. In some embodiments, each clocked delay ele-
+ment has at least one data input and at least one data output,
+where the data supplied to the input is stored during one clock
+cycle (or sub-cycle, etc.) and the stored data is provided at the
+output one clock cycle later.
+
+In some embodiments, some or all of the clocked storage
+elements described above may be at least partly controlled by
+user design signals. In some embodiments, some or all of
+these clocked storage elements are configurable storage ele-
+ments whose storage operation is at least partly controlled by
+aset of configuration data stored in configuration data storage
+of the IC. For instance, in some embodiments, the set of
+configuration bits determines the number of clock cycles in
+which a clocked storage element presents data at its output. In
+some embodiments, the clocked storage element receives a
+signal derived from a clock signal that at least partly controls
+its storage operation.
+
+In addition to the structure and operation of the storage
+elements circuits above, some embodiments reduce power
+consumption during the operation of the IC by using any idle
+storage elements, interconnect circuits, and/or other circuits
+to eliminate unnecessary toggling of signals in the IC. For
+instance, the configurable storage element described above
+that includes multiple storage elements built in the output
+stage of a configurable interconnect circuit may be used for
+power savings when one or more of the storage elements
+located at its outputs is not needed for a routing or storage
+operation. The configurable storage element’s unused
+output(s) may be configured to hold its previous output value
+in order to eliminate switching at the output, and at any wires
+or other circuitry connected to the output (e.g., at the input of
+an interconnect circuit, buffer, etc.). Several processes to
+achieve reduced power consumption utilizing the storage ele-
+ments discussed above are described below.
+
+Some embodiments provide a configurable integrated cir-
+cuit (IC) having a routing fabric that includes configurable
+storage element in its routing fabric. In some embodiments,
+the configurable storage element includes a parallel distrib-
+uted path for configurably providing a pair of transparent
+storage elements. The pair of configurable storage elements
+can configurably act either as non-transparent (i.e., clocked)
+storage elements or transparent configurable storage ele-
+ments.
+
+In some embodiments, the configurable storage element in
+the routing fabric performs both routing and storage opera-
+tions by a parallel distributed path that includes a clocked
+storage element and a bypass connection. In some embodi-
+ments, the configurable storage element perform both routing
+and storage operations by a pair of master-slave latches but
+without a bypass connection. The routing fabric in some
+

@@ -1,0 +1,211 @@
+I
+W
+
+tl
+tl
+s
+
+to FIGS. 10 and 11. Storage element 940 includes a rou
+circuit with a parallel distributed output path in which one of
+
+US 8,456,190 B2
+
+25
+
+MUXs as shown in expansion 905), while they are other
+
+types of circuits in other embodiments. In some embodi-
+ments, the outputs from the circuit elements 920 are routed
+
+hrough the routing fabric 910 where the outputs can be
+
+controllably stored within the storage elements 930-980 of 5
+
+he routing fabric. Storage element 930 is a storage element
+hat is coupled to the output of a routing multiplexer. This
+torage element will be further described below by reference
+ing
+
+tl
+S)
+
+he parallel distributed paths includes a storage element. This
+torage element will be further described below by reference
+
+to FIGS. 17A and 17B. Storage elements 950 and 960 include
+
+a routing circuit with a set of storage elements in which a
+
+5
+
+econd storage element is connected in series or in parallel to
+
+the output path of the routing circuit. Storage element 950
+will be further described below by reference to FIG. 21 and
+
+Ss
+
+970 has multiple storage elements coupled to the output of a
+
+r
+
+torage element 960 by reference to FIG. 20. Storage element
+
+outing multiplexer. Storage element 970 will be further
+
+described below by reference to FIGS. 13 and 14. Storage
+element 980 is a storage element that is coupled to the input of
+a routing multiplexer. Storage element 980 will be further
+
+described below by reference to FIGS. 15-16.
+
+S
+
+25
+One of ordinary skill in the art will realize that the depicted
+torage elements within the routing fabric sections of FIG. 9
+
+only present some embodiments of the invention and do not
+include all possible variations. Some embodiments use all
+
+these types of storage elements, while other embodiments do
+
+not use all these types of storage elements (e.g., some
+embodiments use only one or two of these types of storage
+elements). Some embodiments may place the storage ele-
+
+ments at locations other than the routing fabric (e.g., between
+
+or adjacent to the configurable logic circuits within the con-
+figurable tiles of the IC).
+
+element 930. In some embodiments, the storage element 930
+
+A. Storage Elements at Output of a Routing Multiplexer
+FIG. 10 illustrates a circuit representation of the storage
+40
+
+is a latch 1005 that is built in or placed at the output stage of
+a multiplexer 1010. The latch 1005 receives a latch enable
+
+5.
+5.
+
+latch enable signal is active, the circuit acts as a latch that
+
+ignal. When the latch enable signal is inactive, the circuit
+imply acts as a routing circuit. On the other hand, when the
+
+outputs the value that the circuit was previously outputting
+while serving as a routing circuit. Accordingly, when another
+circuit in a second later configuration cycle needs to receive
+the value of circuit 1000 in a first earlier configuration cycle,
+
+the circuit 1000 can be used. The circuit 1000 may receive and
+
+latch the value in a cycle before the second later configuration
+cycle (e.g., in the first earlier cycle) and output the value to the
+
+5
+
+where the latch is built into the output stage of the multiplexer
+
+econd circuit in the second later sub-cycle.
+FIG. 11 illustrates an implementation of the circuit 1000,
+
+1010 by using a pair of cross-coupling transistors. As shown
+in this figure, the circuit 1100 includes (1) one set of input
+buffers 1105, (2) three sets 1110, 1115, and 1120 of NMOS
+pass gate transistors, (3) two pull-up PMOS transistors 1125
+
+and 1130, (4) two inverting output buffers 1135 and 1140, and
+
+(
+
+5) two cross-coupling transistors 1145 and 1150.
+The circuit 1100 is an eight-to-one multiplexer that can
+
+also serve as a latch. The inclusions of the two transistors
+1145 and 1150 that cross couple the two output buffers 1135
+
+and 1140 and the inclusion of the enable signal with a signal
+
+that drives the last set 1120 of the pass transistors of the
+eight-to-one multiplexer allow the eight-to-one multiplexer
+
+26
+
+1100 to act as a storage element whenever the enable signal is
+active (which, in this case, means whenever the enable signal
+is high).
+
+In a complementary pass-transistor logic (“CPL”) imple-
+
+mentation of a circuit, a complementary pair of signals rep-
+resents each logic signal, where an empty circle at or a bar
+over the input or output of a circuit denotes the complemen-
+ary input or output of the circuit in the figures. In other words,
+the circuit receives true and complement sets of input signals
+and provides true and complement sets of output signals.
+Accordingly, inthe multiplexer 1100 of FIG. 11, one subset of
+he input buffers 1105 receives eight input bits (0-7), while
+another subset of the input buffers 1105 receives the comple-
+ment of the eight inputs bits. These input buffers serve to
+buffer the first set 1110 of pass transistors.
+The first set 1110 of pass transistors receive the third select
+bit S2 or the complement of this bit, while the second set 1115
+of pass transistors receive the second select bit $1 or the
+complement of this bit. The third set 1120 of pass transistors
+receive the first select bit or its complement after this bit has
+been “AND’ed” by the complement of the enable signal.
+When the enable bit is not active (i.e., in this case, when the
+enable bit is low), the three select bits S2, S1, and SO cause the
+pass transistors to operate to pass one of the input bits and the
+complement of this input bit to two intermediate output nodes
+1155 and 1160 of the circuit 1100. For instance, when the
+enable signal is low, and the select bits are 011, the pass
+transistors 1165a, 1170a, 1175a, and 11655, 1170, and
+11756 turn on to pass the 6 and 6 input signals to the inter-
+mediate output nodes 1155 and 1160.
+
+In some embodiments, the select signals $2, S1, and S0 as
+well as the enable signal are a set of configuration data stored
+in configuration data storage ofthe IC. In some embodiments,
+the configuration data storage stores multiple configuration
+data sets. The multiple configuration data sets define the
+operation of the storage elements during differing clock
+cycles, where the clock cycles of some embodiments include
+user design clock cycles or sub-cycles of a user design clock
+cycle of a reconfigurable IC. Circuitry for retrieving a set of
+configuration data bits from configuration data storage is
+disclosed in U.S. patent application Ser. No. 11/081,859.
+
+The pull-up PMOS transistors 1125 and 1130 are used to
+pull-up quickly the intermediate output nodes 1155 and 1160,
+and to regenerate the voltage levels at the nodes that have been
+degenerated by the NMOS threshold drops, when these nodes
+need to be at a high voltage. In other words, these pull-up
+transistors are used because the NMOS pass transistors are
+slower than PMOS transistors in pulling a node to a high
+voltage. Thus, for instance, when the 6” input signal is high,
+the enable signal is low, and the select bits are 011, the pass
+transistors 1165-1175 start to pull node 1155 high and to push
+node 1160 low. The low voltage on node 1160, in turn, turns
+on the pull-up transistor 1125, which, in turn, accelerates the
+pull-up of node 1155.
+
+The output buffer inverters 1135 and 1140 are used to
+isolate the circuit 1100 from its load. Alternatively, these
+buffers may be formed by more than one inverter, but the
+feedback is taken from an inverting node. The outputs of these
+buffers are the final output 1180 and 1185 of the multiplexer/
+latch circuit 1100. It should be noted that, in an alternative
+implementation, the output buffers 1135 and 1140 are fol-
+lowed by multiple inverters.
+
+The output of each buffer 1135 or 1140 is cross-coupling to
+the input of the other buffer through a cross-coupling NMOS
+transistor 1145 or 1150. These NMOS transistors are driven
+by the enable signal. Whenever the enable signal is low, the
+cross-coupling transistors are off, and hence the output of
+

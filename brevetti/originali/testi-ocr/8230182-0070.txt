@@ -1,0 +1,102 @@
+US 8,230,182 B2
+
+27
+
+11. The non-transitory computer readable medium ofc
+10, wherein the single user design clock cycle has only
+rising edge and only one falling edge.
+
+12. Thenon-transitory computer readable medium of claim
+10, wherein the reconfigurable circuits reconfigure once in a
+reconfiguration period, wherein the single user design clock
+cycle comprises a plurality of reconfiguration periods.
+
+13. Thenon-transitory computer readable medium of claim
+12, wherein a physical port of said second memory is for
+accessing said second memory at least once per reconfigura-
+tion period.
+
+14. The non-transitory computer readable medium of claim
+13, wherein a port of the multi-port first memory of the user
+design corresponds to both a particular port of the second
+memory and a first reconfiguration period within the single
+user design clock cycle.
+
+15. The non-transitory computer readable medium of claim
+14, wherein the port of the multi-port first memory is a first
+port, wherein a second port of the multi-port first memory
+corresponds to both the particular port of the second memory
+and a second reconfiguration period within the single user
+design clock cycle.
+
+16. The non-transitory computer readable medium of claim
+15, wherein the first port of the multi-port first memory is
+identified by a first logical port number and the second port of
+the multi-port first memory is identified by a second logical
+port number, wherein a port with a higher logical port number
+corresponds to a later reconfiguration period within said
+single user design clock cycle than a port with a lower logical
+port number.
+
+17. The non-transitory computer readable medium of claim
+15, wherein the first port of the multi-port first memory is
+identified by a first logical port number and the second port of
+the multi-port first memory is identified by a second logical
+port number, wherein a port with a higher logical port number
+
+aim
+one
+
+5
+
+15
+
+20
+
+25
+
+30
+
+28
+
+corresponds to an earlier reconfiguration period within said
+single user design clock cycle than a port with a lower port
+number.
+
+18. An integrated circuit (IC) comprising:
+
+a plurality of reconfigurable circuits for implementing a
+user design by reconfiguring one or more times during
+each user design clock cycle; and
+
+a semiconductor memory with a physical port for simulat-
+ing a multi-port memory of the user design by receiving
+multiple accesses to the physical port during a user
+design clock cycle, wherein each access of said multiple
+accesses of the physical port in said user design clock
+cycle corresponds to one access of one port of said
+multi-port memory during the user design clock cycle.
+
+19. The IC of claim 18, wherein the physical port is a first
+physical port, said IC further comprising a second physical
+port for performing multiple accesses of the semiconductor
+memory in said user design clock cycle.
+
+20. The IC of claim 18, wherein the plurality of reconfig-
+urable circuits reconfigures once in a reconfiguration period,
+wherein said user design clock cycle comprises a plurality of
+reconfiguration periods.
+
+21. The IC of claim 20, further comprising circuits for
+sending a set of data to said physical port multiple times per
+user design clock cycle.
+
+22. The IC of claim 20, wherein the port of said multi-port
+memory corresponds to both said physical port and a first
+reconfiguration period within the user design clock cycle.
+
+23. The IC of claim 22, wherein the port of said multi-port
+memory is a first port, wherein the multi-port memory com-
+prises a second port corresponding to both the physical port
+and a second reconfiguration period within the user design
+clock cycle.

@@ -1,0 +1,167 @@
+US 10,997,338 B2
+
+7
+
+when hardware compiler 478 completes a compilation of a
+component in step 752, hardware compiler 478 sends the
+previously generated bitstream for the component to FPGA
+interface 418 in step 754 and sets up an available hardware
+engine to execute the component in step 756. In step 758,
+hardware compiler 478 sends notice of completion to dis-
+patcher 458 via path 480 in FIG. 4B.
+
+FIG. 8 depicts a flowchart 800 of operations performed by
+a hardware engine in runtime system 452 of FIG. 4B
+according to an embodiment. Upon transfer of a component
+o one of the hardware engines 486, 488, 490 in step 802, the
+hardware engine begins simulation of the component in step
+804. If, in step 806, the hardware engine receives a stop
+notice from hardware compiler 478 via path 484, then the
+hardware engine ends execution of the component in step
+810. Otherwise, it continues executing the component in
+step 808.
+
+FIG. 9 depicts a flowchart 900 of operations performed by
+one of the software engines 466, 468, 470 in runtime system
+452 of FIG. 4B according to an embodiment. In step 902,
+when the software engine receives a component from dis-
+patcher 458 or a stop notice from dispatcher 458 via path
+487, it stops simulation of any current component it is
+simulating in step 904 If a new component was received, the
+software engine starts the simulation of the just received
+component in step 906. While continuing simulation in step
+912, it receives messages from communication memory in
+step 908 and sends messages to communications memory in
+step 910. Simulation continues until dispatcher 458 sends a
+new component in step 902 for simulation.
+
+FIG. 10 depicts a timeline in one embodiment for the
+activities of generator 456, dispatcher 458, hardware com-
+piler 478, one of the software engines 466, 468, 470, one of
+the hardware engines 486, 488, 490 and engine monitors 462
+of FIG. 4B. At time tl, generator 456 generates components
+of a design or modified design in accordance with the steps
+of FIGS. 5A, 5B. At time t2, generator 456 stores the design
+or modified design in storage. At time 13, dispatcher 458
+receives the modified design and at time t4 sends a modified
+component to hardware compiler 478, to one of the software
+engines 466, 468, 470 and a notice to stop one of the
+hardware engines 486, 488, 490 currently simulating the
+component in accordance with the steps of FIG. 6A. A time
+15, during the simulation of the component, one of the
+software engines 466, 468, 470 sends communication mes-
+sages to one of the engine monitors 462 to communicate
+with other components of the design. At time t6, hardware
+compiler 478 indicates that the compilation of the compo-
+nent is completed. At time t7, hardware compiler 478 sends
+the bitstream for the component to FPGA interface 418 so
+that it can be downloaded into one or more FPGAs. At time
+18, FPGA interface 418 sends messages to one of monitoring
+engines 462 so that one or more of the FPGAs can com-
+municate with other components of the design. At time 19,
+hardware compiler 478 notifies dispatcher 458 that the
+compilation of the component is complete. At time 110,
+dispatcher 458 sends the component to one of the available
+hardware engines 486, 488, 490 and, at time t11, stops
+simulation of the component in the software engine. At time
+t12, one of the hardware engines 486, 488, 490 running the
+component sends messages to one of engine monitors 462 to
+communicate with the other components of the design. At
+time t13, dispatcher 458 notifies the user of a stable set of
+components and a request to inline the set of components
+into a single component and, at time t14, sends the modified
+design to storage 414. The process then repeats until the
+entire design is inlined into a single component.
+
+°
+
+30
+
+40
+
+4
+
+vn
+
+uw
+a
+
+8
+
+Several advantages arise from the above-described sys-
+tem. First, because components of the design can reside in
+either hardware engines or software engines, the design can
+be moved to a different set of hardware and software engines
+residing on a runtime system of a different computer system.
+Second, because the hardware compiler can be configured to
+generate bit streams for any target FPGA, not all of the
+FPGAs need to be of the same type. Mixing of different
+FPGAs from different vendors is possible. Third, the FPGAs
+available on one computer system can be different on
+another computer system to which the design is moved.
+Execution With Software and Hardware Engines
+
+A simple model for execution of a Verilog® program
+requires that all changes to the stateful components in the
+module, such as registers, and all changes to the stateless
+components, such as logic gates and wires, be tracked.
+Changes to stateful components are referred to as update
+events and changes to stateless components are referred to as
+evaluation events.
+
+One implementation of this execution model is a sched-
+uler, which uses a central queue to cause updates and
+evaluations to be performed among the several components
+in the software and/or hardware engines. Updates are those
+events that change storage registers while evaluations are
+those events that evaluate combinational logic.
+
+This simulation model has limited throughput and awk-
+ward communication between modules because of the cen-
+tral queue.
+
+FIG. 1A depicts details of a runtime system 1102 for
+management of the execution of software and hardware
+engines, according to an embodiment. Runtime system 1102
+highlights additional aspects of runtime system 452 and
+includes an interrupt queue 1106, a data/control plane con-
+taining dispatcher 458, communication memory 460 and
+engine monitors 462. Dispatcher 458 contains a simulation
+queue 1104 which contains a separate queue 1105 for each
+module running in a software engine or hardware 1116, 118,
+1120, 1122, 1124 and a scheduler 1136 described in more
+detail in reference to FIGS. 12A, 12B, 13A, 13B and 13C.
+Software engines are event-driven and have a performance
+approximately equivalent to Icarus Verilog (iVerilog). Hard-
+ware comprises hardware engines and FPGAs or re-pro-
+grammable fabric. Interrupt queue 1106, connected between
+user terminal 416 and parser 454, aids in the interaction of
+the user with runtime system 1102 so that user input can
+affect the parser at precise times during execution of the
+modules. Separate queues 1105 for each module improve
+performance by allowing each module to be concurrently
+executed.
+
+Runtime system 1102 architecture communicates with
+either software engines or hardware 1116, 1118, 1120, 1122,
+1124, respectively for module a, module b, module c,
+module d and module e via the data/control plane 1108 with
+each module having a standardized Application Binary
+Interface (ABI), which in one embodiment includes the
+following functions.
+
+ABI function
+
+there_are_updates( ) as bool
+evaluate( )
+
+update( )
+
+read(e as Event)
+
+write(e as Event)
+
+io(e as Event)
+
+get_state( ) as State
+set_state(s as State)

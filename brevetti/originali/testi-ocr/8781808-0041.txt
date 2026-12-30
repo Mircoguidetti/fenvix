@@ -1,0 +1,39 @@
+Figure 30
+
+(a) Contro! module of run-with-expected-input&output/run-with-actual-input&output
+module RUN_CONTROL()
+{Initial
+state = run_with_expected_data_mode:
+Initial_end:
+process {
+if each of all local simulations reaches the simulation_end_time, then STOP:
+case(state){
+1: run_with_expected_data_mode
+{
+i((checkpoint_time()) generate a checkpoint:
+output a signal INPUT_SEL() so that INPUT_SEL() selects an expected input, and
+output a signal s-DCP_BOX() to obtain an expected input from s-DCP_BOX():
+control to perform a simulation run with an input and to get an output:
+if(the actual output is matched with the expected output)
+
+{output a signal INPUT_SEL() so that INPUT_SEL() selects an expected input and
+output a signal s-DCP_BOX to provide an expected input from s-DCP_BOX();
+control to perform a simulation run with the input and to get an output: }
+
+else
+
+{state = rollback_mode:
+
+current_simulation_time = get_current_simulation_time():
+
+output the current_simulation_time to COMM_SYNCH() as a possible_rollback_time:
+
+output a signal of the necessity of run_with_actual_data to COMM_SYNCH();}
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 39 of 55
+
+US 8,781,808 B2

@@ -1,0 +1,149 @@
+US 7,512,728 B2
+
+89
+
+F. Timing-Insensitive Glitch-Free Logic Devices
+
+One embodiment of the present invention solves both the
+hold time and clock glitch problems. During configuration of
+the user designs into the hardware model of the recontig-
+urable computing system, standard logic devices (¢.g.,
+latches, flip-flops) found in the user designs are replaced with
+emulation logic devices, or timing-insensitive glitch-free
+(TIGF) logic devices, in accordance with one embodiment of
+the present invention. In one embodiment, a trigger signal that
+has been incorporated into the ~EVAL signal is used to update
+the values stored in these TIGF logic devices. After waiting
+for the various input and other signals to propagate through
+the hardware model of the user design and reach steady-state
+during the evaluation period, the trigger signal is provided to
+update the values stored or latched by the TIGF logic devices.
+Thereafter, a new evaluation period begins. This evaluation
+period-trigger period is cyclical, in one embodiment.
+
+The hold time problem mentioned above will now be
+briefly discussed. As known to those ordinarily skilled in the
+art, acommon and pervasive problem in logic circuit design is
+hold time violation. Hold time is defined as the minimum
+amount of time that the data input(s) of a logic element must
+be held stable after the control input (e.g. clock input)
+changes to latch, capture or store the value indicated by the
+data input(s); otherwise, the logic element will fail to work
+properly.
+
+A shift register example will now be discussed to illustrate
+the hold time requirement. FIG. 75(A) shows an exemplary
+shift register in which three D-type flip-flops are connected
+serially; that is, the output of flip-flop 2400 is coupled to the
+input of flip-flop 2401, whose output is in turn coupled to the
+input of flip-flop 2402. The overall input signal S,,, is coupled
+to the input of flip-flop 2400 and the overall output signal 8,,,,
+is generated from the output of flip-flop 2402. All three flip-
+flops receive a common clock signal at their respective clock
+inputs. This shift register design is based on the assumption
+that (1) the clock signal will reach all the flip-flops at the same
+ime, and (2) after detecting the edge of the clock signal, the
+input of the flip-flop will not change for the duration of the
+hold time.
+
+Referring to the timing diagram of FIG. 75(B), the hold
+time assumption is illustrated where the system does not
+violate hold time requirements. The hold time varies from one
+logic element to the next but is always specified in the speci-
+fication sheets. The clock input changes from logic 0 to logic
+1 at time ty. As shown in FIG. 75(A), the clock input is
+provided to each flip-flop 2400-2402. From this clock edge at
+t,, the input S,,, must be stable for the duration of the hold time
+T,,, which lasts from time t, to time t, . Similarly, the inputs to
+flip-flops 2401 (i.e., D,) and 2402 (ie., D;) must also be
+stable for the duration of the hold time from the trigger edge
+ofthe clock signal. Since this requirement is satisfied in FIGS.
+75(A) and 75(B), input Sin is shifted into flip-flop 2400, input
+at D, (logic 0) is shifted into flip-flop 2401, and input at D,
+(logic 1) is shifted into flip-flop 2402. As known to those
+ordinarily skilled in the art, after the clock edge has been
+triggered, the new values at the input of flip-flop 2401 (logic
+1 at input D,) and flip-flop 2402 (logic 0 at input D,) will be
+shifted into or stored in the next flip-flop at the next clock
+cycle assuming hold time requirements are satisfied. The
+table below summarizes the operation of the shift register for
+these exemplary values:
+
+o
+
+w
+ca
+
+we
+oa
+
+bh
+vn
+
+dD, Dz Ds Q3
+Before clock edge 1 0 1 0)
+After clock edge 1 1 0 1
+
+In an actual implementation, the clock signal will not reach
+all the logic elements at the same time; rather, the circuit is
+designed such that the clock signal will reach all the logic
+elements in almost the same time or substantially the same
+time. The circuit must be designed such that the clock skew, or
+the timing difference between the clock signals reaching each
+flip-flop, is much smaller than the hold time requirement.
+Accordingly, all the logic elements will capture the appropri-
+ate input values. In the example above illustrated in FIGS.
+75(A) and 75(B), hold time violation due to clock signals
+arriving at different times at the flip-flops 2400-2402 may
+result in some flip-flops capturing the old input values while
+another flip-flop capturing a new input value. As a result, the
+shift register will not operate properly.
+
+In a reconfigurable logic (e.g., FPGA) implementation of
+the same shift register design, ifthe clock is directly generated
+from a primary input, the circuit can be designed so that the
+low skew network can distribute the clock signal to all the
+logic elements such that the logic elements will detect the
+clock edge at substantially the same time. Primary clocks are
+generated from self-timed test-bench processes. Usually, the
+primary clock signals are generated in software and only a
+few (ie., 1-10) primary clocks are found in a typical user
+circuit design.
+
+However, if the clock signal is generated from internal
+logic instead of the primary input, hold time becomes more of
+an issue. Derived or gated clocks are generated from a net-
+work of combinational logic and registers that are in tum
+driven by the primary clocks. Many (.e., 1,000 or more)
+derived clocks are found in a typical user circuit design.
+Without extra precautions or additional controls, these clock
+signals may reach each logic element at different times and
+the clock skew may be longer than the hold time. This may
+result in the failure ofa circuit design, such as the shift register
+circuit illustrated in FIGS. 75(A) and 75(B).
+
+Using the same shift register circuit illustrated in FIG.
+75(A), hold time violation will now be discussed. This time,
+however, the individual flip-flops of the shift register circuit
+are spread out across multiple reconfigurable logic chips
+(e.g., multiple FPGA chips) as shown in FIG. 76(A). The first
+FPGA chip 2411 contains the internally derived clock logic
+2410 which will feed its clock signal CLK to some compo-
+nents of FPGA chips 2412-2416. In this example, the inter-
+nally generated clock signal CLK will be provided to flip-
+flops 2400-2402 of the shift register circuit. Chip 2412
+contains flip-flop 2400, chip 2415 contains flip-flop 2401, and
+chip 2416 contains flip-flop 2402. Two other chips 2413 and
+2414 are provided to illustrate the hold time violation con-
+cept.
+
+The clock logic 2410 in chip 2411 receives a primary clock
+input (or possibly another derived clock input) to generate an
+internal clock signal CLK. This internal clock signal CLK
+will travel to chip 2412 and is labeled CLK1. The internal
+clock signal CLK from clock logic 2410 will also travel to
+chip 2415 as CLK2 via chips 2413 and 2414. As shown,
+CLK1 is input to flip-flop 2400 and CLK2 is input to flip-flop
+2401. Both CLK1 and CLK2 experience wire trace delays
+such that the edges of CLK1 and CLK2 will be delayed from
+the edge of the internal clock signal CLK. Furthermore,

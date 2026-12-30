@@ -1,0 +1,158 @@
+US 7,317,331 B2
+
+17
+
+receive the true configuration bits 2630c and 2630d from the
+third and fourth storage elements 2625c and 2625d, while
+the other two transistors 2665 and 2670 receive the comple-
+ment configuration bits 2635c and 2635d from the third and
+fourth storage elements. As further shown, transistors 2655
+and 2665 are driven by clock ST1, while transistors 2660
+and 2670 are driven by the complement STT of clock ST1.
+A similar implementation can be used for multiplexer 2640.
+However, the pass transistors 2655-2670 of the multiplexer
+2640 would be driven by the signal ST0 and its complement
+STO.
+
+FIG. 26 also illustrates one possible implementation of
+the two-to-one multiplexer 2615. This implementation is
+similar to the implementation 2650 of the multiplexer 2645.
+However, instead of the signal ST1, the pass transistors
+2655-2670 of the multiplexer 2615 are driven by the CLK
+and CLK signals. Also, these transistors receive a different
+set of input signals. Specifically, the transistors 2655 and
+2665 of the multiplexer 2615 receive the true and comple-
+ment outputs of the multiplexer 2640, while the transistors
+2660 and 2670 of the multiplexer 2615 receive the true and
+complement outputs of the multiplexer 2645.
+
+The transistors 2655 and 2665 of the multiplexer 2645 (1)
+output the true and complement configuration bits stored in
+the storage elements 2625c when the clock ST1 is high, and
+(2) output the true and complement configuration bits stored
+in the storage elements 2625d when the signal ST1 is low.
+Similarly, the transistors 2655 and 2665 of the multiplexer
+2640 (1) output the true and complement configuration bits
+stored in the storage elements 2625a when the clock STO is
+high, and (2) output the true and complement configuration
+bits stored in the storage elements 26255 when the signal
+STO is low. Finally, the transistors 2655 and 2665 of the
+multiplexer 2615 (1) output the true and complement output
+bits of the multiplexer 2640 when the clock CLK is high, and
+(2) output the true and complement output bits of the
+multiplexer 2645 when the clock signal CLK is low.
+
+Given the above-described operations of multiplexers
+2640, 2645, and 2615, and given the 90° offset between
+signals STO and STI and the faster frequency of the clock
+signal CLK, FIG. 27 illustrates the value of the select signal
+S1 and its complement that the circuit 2600 generates during
+each half-cycle of the clock signal CLK. This clocking
+scheme hides all the timing of the selection of the configu-
+ration bits from the storage elements 2625 behind the
+two-to-one multiplexer 2615. For instance, while the mul-
+tiplexer 2640 is switching between outputting the contigu-
+ration bits stored in cell 2625a and the bits stored in cell
+26256, the clocking scheme directs the multiplexer 2615 to
+output the configuration bits previously selected by the
+multiplexer 2645 (i.e., the configuration bits stored in cell
+2625c). Similarly, while the multiplexer 2645 is switching
+between outputting the configuration bits stored in cell
+2625c and the bits stored in cell 2625d, the clocking scheme
+directs the multiplexer 2615 to output the configuration bits
+previously selected by the multiplexer 2640 (i.e., the con-
+figuration bits stored in cell 26255).
+
+In some embodiments, the two signals STO and ST1
+operate at x MHZ, while the clock signal CLK would
+operate at 2x MHZ, as mentioned above. Hence, when
+implementing a design that has a primary clock rate of x
+MHZ through a four sub-cycle implementation that effec-
+tively operates at 4x MHZ, this clocking scheme allows the
+configuration bits to be read from the storage elements at an
+effective rate of 4x MHZ without the need for a 4x MHZ
+clock. Some embodiments globally distribute the differential
+pair of CLK and CLK signals, while locally generating the
+
+N
+on
+
+we
+oa
+
+18
+
+differential signals STO, STO, ST1, and STT. Examples of
+such distribution and generation are further described in
+Section IV.
+
+FIG. 28 illustrates a circuit 2800 that generates the
+ENABLE and ENABLE signals that are used to drive the
+cross-coupling transistors 2245 and 2250 of the multiplexer
+2200 of FIG. 22. The circuit 2800 is identical to the circuit
+2600 of FIG. 26, with the exception that the storage elements
+2625 in circuit 2800 do not store configuration bits for
+defining a select signal. Instead, these storage elements store
+configuration bits for defining the value of the ENABLE
+signal and its complement during different sub-cycles.
+
+FIG. 29 illustrates a CPL implementation of how some
+embodiments generate the signals that drive the third-set
+pass transistors 2220 in FIG. 22. As mentioned above, these
+signals are produced by “AND?” ing” the first select bit SO or
+its complement with the complement of the enable signal.
+The circuit 2900 illustrated in FIG. 29 can be divided into six
+sections, which are (1) storage element section 2905, (2) first
+two-to-one multiplexer stage 2910, (3) a first pull-up tran-
+sistor stage 2915, (4) a second two-to-one multiplexer stage
+2920, (5) a third two-to-one multiplexer section 2925, and
+(6) a second pull-up transistor stage 2930.
+
+The storage element section 2905 is identical to the
+storage element section 2605 of the circuit 2600 of FIG. 26,
+with the exception that the storage elements in FIG. 29 store
+configuration bits for the first select signal S0, instead of
+storing configuration bits for the second select signal S1. In
+other words, each storage element 2625 provides a configu-
+ration bit 2630 and the complement of this bit 2635, where
+each such pair of bits provides the select bit signal SO and
+its complement during a particular sub-cycle.
+
+The second section 2910 includes two multiplexers 2640
+and 2645 that are identical to the two multiplexers 2640 and
+2645 of the circuit 2600 of FIG. 26. As in circuit 2600, the
+multiplexers 2640 and 2645 are for outputting the configu-
+ration bits from cells 2625a, 26256, 2625c, and 2625d. The
+third section 2915 includes four pull-up PMOS transistors,
+which are used to quickly pull-up the outputs of the multi-
+plexers 2640 and 2645 that are high. Some embodiments
+might not include these pull-up PMOS transistors.
+
+The fourth section 2920 include two two-to-one multi-
+plexers 2940 and 2945 that “AND” the output of the
+multiplexers 2640 and 2645 with the enable-related signals
+ENO and EN1. The enable-related signals ENO and EN 1 are
+generated at the outputs of the multiplexers 2640 and 2645
+of the circuit 2800, as shown in FIG. 28.
+
+The fifth section 2925 is one two-to-one multiplexer 2615
+that is driven by a clock signal CLK, which operates at twice
+the frequency of the signals STO and ST1. The signals STO,
+ST1, and CLK are illustrated in FIG. 27, as described above.
+Also, as mentioned above, the use the two-to-one multi-
+plexer 2615 and the clocking signals CLK, STO, and ST1
+and their differential complements, hides all the timing of
+the selection of the configuration bits from the storage
+elements 2625 behind the two-to-one multiplexer 2615.
+
+The sixth section 2930 includes two pull-up transistors
+2955 and 2960 that are respectively connected in series with
+two other PMOS transistors 2965 and 2970, which are
+controlled by the ENABLE signal generated by the circuit
+2800 of FIG. 28. When the ENABLE signal is low, the
+cross-coupling transistors 2245 and 2250 of the circuit 2200
+are OFF, and hence the multiplexer/storage circuit 2200 is
+not latching its output but instead is providing the output of
+the multiplexer 2200. During this period, the low ENABLE
+signal turns on the pull-up transistors stacks formed by
+

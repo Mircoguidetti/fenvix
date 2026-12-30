@@ -1,0 +1,12 @@
+U.S. Patent Nov. 6, 2012 Sheet 22 of 22 US 8,305,110 B2
+
+. 1 cycle . 1 cycle .
+. period >< period <
+
+Sub-Cycle
+Signal
+generator
+
+3400
+
+Figure 34

@@ -1,0 +1,163 @@
+US 7,512,728 B2
+
+121
+
+3039 to select the data on line 3059 for output across the
+chip’s pinouts. Just as control 3071 is associated with packet
+data on line 3059, control 3072 is associated with packet data
+on line 3060 and control 3073 is associated with packet data
+on line 3061.
+
+The packet scheduler that has grabbed the token will make
+sure to keep its control output to the packet selector active
+until the entire every data group in the packet has been
+scanned out and transmitted across the chip’s pinouts. Using
+pinouts 3075, the packet scheduler outputs the packet, data
+group by data group. Here, the packet is represented by ref-
+erence number 3074, where a header and four data groups are
+shown. In this example, each data group is 2 bits since there
+are only 2 pinouts. The header is output first, followed by each
+of the 2-bit groups that has been scanned out by the Out Scan
+Pointer 3044.
+
+Transmission Timing
+
+In one embodiment of the present invention, the transmis-
+sion ofa selected N-bit signal group (through token passing)
+via the plurality of M-bit data groups occurs during one
+evaluation (i.e, EVAL period) cycle. The scan0 pointer for
+the header is enabled for one clock period. Then, the EVAL
+period begins where each successive M-bit data group is
+transmitted during each successive clock cycle. During this
+EVAL period, the Tkn value is calculated to determine the
+next token holder. At the conclusion of the scan-out of the last
+scanned M-bit data group (e.g., [8:9] in the example above),
+the EVAL period will terminate. At this point, the token
+values among the packet schedulers will be updated.
+
+Reception Logic—Overview
+
+The purpose of the reception logic is to receive the packets
+and distribute the packet data to their designated connections
+in the hardware model realized in this particular chip. Once
+the packet data reaches their destination, the data can be
+processed by the hardware model. The entire movement of
+data from one chip to another chip allows the hardware model
+to process the data as if no separation occurred due to the
+memory limitations of FPGA chips. While the transmission
+logic scans out the data 2 bits at a time from the first chip, the
+reception logic receives and scans in the data 2 bits at a time
+to the appropriate separated connections in the second chip.
+
+Referring now to FIG. 98B, the chip boundary is shown on
+the left side of the figure. Once again, using the same example
+as above, this chip has only 2 pinouts 3075 dedicated for
+inter-chip communication. Line 3075 branches into lines
+3076-3079. Line 3075 routes header data to a header decode
+unit 3040. Line 3077-3079 route data groups to packet scan-
+in units 3041-3043. Depending on which data group has been
+activated for scan-in, the data groups are scanned in one by
+one until the entire packet has been delivered.
+
+Reception Logic—Header Decode
+
+The header decode unit 3040 makes sure that the packets
+are delivered to the appropriate packet scan-in units. For
+example, packets from signal group SO on the transmission
+side should end up at signal group S0 on the reception side;
+that is, the signals from the separated connections on one chip
+should be delivered to the corresponding separated connec-
+tions on the other chip.
+
+The header decode unit 3040 receives header information
+via line 3076. Line 3076 branches off from line 3075 which
+contains all the data groups that have been received in the
+chip. The header decode unit also receives all the data groups
+but because the In Scan Pointer 3045 in the reception logic of
+this second chip is synchronized with the Out Scan Pointer
+3044 in the transmission logic of the first chip (see FIG. 98A),
+the header decode knows which data group is the header and
+
+BR
+on
+
+30
+
+50
+
+122
+
+which are payload data groups. Note that the header decode
+unit 3040 receives scan pointer information from the In Scan
+Pointer 3045 via line 3089.
+
+When the header decode unit 3040 captures the header for
+this received packet, it decodes the header information and
+now knows which signal group (e.g., S0, $1, S2) this packe
+belongs to. The header decode unit 3040 outputs contro
+signals to the packet scan-in units 3041-3043 via lines 3086-
+3088, respectively. If the packet belongs to signal group SO,
+the header decode unit 3040 will enable packet scan-in uni
+3041 via line 3086. If the packet belongs to signal group S1,
+the header decode unit 3040 will enable packet scan-in uni
+3042 via line 3087. If the packet belongs to signal group S2,
+the header decode unit 3040 will enable packet scan-in uni
+3043 via line 3088.
+
+Reception Logic—Packet Scan-In Unit
+
+The packet scan-in unit in the reception logic works analo-
+gously like the packet scan-out unit in the transmission logic.
+A packet scan-in unit is provided to scan in the appropriate
+number of data groups within a signal group. In this example,
+the number of pinouts is 2, so the 8-bit signal group (and the
+2-bit header) is divided up into 2-bit data groups since the
+reception logic is designed to receive 2 bits from the trans-
+mission logic in the other chip due to the 2 pinouts. Thus, 5
+scan-in cycles are needed to receive the entire 10-bit packet
+(signal group and header). First the header [0:1], then the next
+two bits [2:3], then the next two bits [4:5], then the next two
+bits [6:7], and finally the final two bits [8:9].
+
+A packet scan-in unit is provided for each of the signal
+groups. In this example, three packet scan-in units 3041-3043
+are provided to support the three signal groups 3083-3084.
+Each packet scan-in unit receives the header information, the
+data groups forming the packet from the transmission logic in
+the other chip, a control signal from the header decode unit
+3040, and a scan pointer. In this example, packet scan-in 3041
+receives data groups on line 3077, control signals from the
+header decode unit 3040 on line 3086, and scan pointer con-
+trol data 3080 from In Scan Pointer logic 3045. Packet scan-in
+3042 receives data groups on line 3078, control signals from
+the header decode unit 3040 on line 3087, and scan pointer
+control data 3081 from In Scan Pointer logic 3045.
+
+The In Scan Pointer 3045 is coupled to each of the packet
+scan-in units 3041-3043 via lines 3080-3082. An activation
+logic is provided in each of the packet scan-in unit and a
+periodic control logic is provided in the In Scan Pointer 3045
+for each of the 2-bit groups—[0:1], [2:3], [4:5], [6:7], and
+[8:9]. The periodic control logic is coupled to the activation
+logic in each of the packet scan-in unit to activate each of the
+2-bit groups in succession. First the [0:1], then the [2:3], then
+the [4:5], then the [6:7], then the [8:9], and finally returns back
+to [0:1] where the cycle repeats all over again. The same 2-bit
+group for all of the signal groups in all the packet scan-in units
+3041-3043 are activated together simultaneously. Thus, the
+[0:1] data group in all of the packet scan-in units 3041-3043
+is activated simultaneously while the other data groups are
+not activated. Next, the [2:3] data group in all of the packet
+scan-in units 3041-3043 is activated simultaneously while all
+other data groups are not activated, and so forth.
+
+In one embodiment, the scan-in unit is accomplished by
+flip-flops with enable pins controled by scan pointers. In the
+given example of 2 header bits and 8 data bits, the scan-in unit
+comprises 8 flip-flops. The 1st and 2nd flip-flops are enabled
+by scan pointer 1, which latches in bit [2:3]. The 3rd and 4th
+flip-flops are enabled by scan pointer 2, which latches in bit
+[4:5]. The 5th and 6th flip-flops are enabled by scan pointer 3,
+which latches in bit [6:7]. The 7th and 8th flip-flops are
+enabled by scan pointer 4, which latches in bit [8:9]. Also the
+

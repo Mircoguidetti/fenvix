@@ -1,0 +1,106 @@
+CTRL_FPGA_CLI [an Global clock to all blocks
+
+EVAL_REQ # 739
+
+LAST_SHIFTH i 2B XSFR_DONE
+
+LAST_SHIFTL
+
+LOGIC
+cal INTO}. 2088
+(DMA_DONE
+from DMA
+controller of 1019:
+PLX9080)
+
+000
+
+| 708b
+
+i EZ i ar DECODER 1005
+
+Local R/W
+70g control signals
+
+Local Addr bu:
+708
+
+Local INTV#
+
+Local Data bus’
+
+descriptor
+out
+
+XSFR_DONE
+
+DMA descriptor block
+
+out
+1046
+
+DMA
+descriptor
+
+013
+
+1003
+
+001
+
+WR_XSFR,
+RD_XSFR
+
+Set EVAL time
+
+Write ig — Star Wee Flag
+[7] SEQUENCER
+
+Start EVAL
+
+1014
+
+EVAL TIMER
+
+1004
+
+1017
+
+1016
+
+| 6
+DATA_XSFER
+
+137
+EVAL
+
+SEM_FPGA
+output enable
+SEM_FPGA
+SPACE addr
+738
+
+25
+SEM_FPGA low
+bank data bus
+
+126
+
+SEM_FPGA high
+bank data bus
+
+734
+F-WR
+
+ee
+35
+
+f-—701 and 707
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 23 of 102
+
+US 7,512,728 B2

@@ -1,0 +1,164 @@
+US 8,305,110 B2
+
+5
+appear as 00, 10, 11, 01, and in the next clock period the phase
+bits might appear as 11, 10, 01, 00. FIG. 34 shows another
+example of a sub-cycle signal generator 3400. In some
+embodiments, the sub-cycle signal generator can generate
+phase signals that have different ordering in different primary
+cycles by generating the phase bits based not only on the
+primary clock signal but also on programming signals 3405
+that it receives. Such programming signals programmably
+direct the sub-cycle signal generator to generate different
+phase signals at different times.
+
+Moreover, in some or all primary cycles, the sub-cycle
+signal generator can generate a phase signal that does not
+utilize all possible phase bit permutations or that utilizes one
+or more of the phase bit permutations more than once during
+a primary cycle. Furthermore, the sub-cycle signal generator
+might use different encoding schemes (e.g., a Gray code
+encoding scheme, a one-hot encoding scheme, etc.) to gen-
+erate its phase signals. Also, a primary cycle might be divided
+into more or fewer than four sub-cycles.
+
+Some embodiments of the invention are IC’s with sub-
+cycle configurable logic and interconnect circuits. As further
+described below, a configurable logic circuit is a circuit that
+can be configured to perform a set of functions on a set of
+input data that it receives. The logic circuit receives a set of
+configuration data that cause the logic circuit to perform a
+particular function within its set of functions on the input data
+set. The logic circuit then outputs the result of this function as
+a set of output data. A logic circuit is sub-cycle configurable
+if the logic circuit can be configured one or more times within
+one primary cycle to perform more than one function. In other
+words, such a logic circuit can be reconfigured one or more
+times in a primary cycle. In some of the embodiments
+described below, the sub-cycle configurable logic circuits can
+be reconfigured to perform a new function within each sub-
+cycle ofa primary cycle.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of manners. An interconnect circuit receives a configuration
+data set that causes the interconnect circuit to connect its input
+set to its output set in a particular manner. An interconnect
+circuit is sub-cycle configurable if it can be configured one or
+more times within one primary cycle to change the way it
+connects the input and output sets. In other words, a sub-cycle
+configurable interconnect circuit is a configurable intercon-
+nect circuit that can be reconfigured one or more times within
+a primary cycle. In some of the embodiments described
+below, a sub-cycle configurable interconnect circuit can be
+reconfigured within each sub-cycle of a primary cycle to
+change its connection scheme.
+
+Examples of sub-cycle configurable logic and interconnect
+circuits will be provided below in Sections III-VI below.
+However, before providing these examples, the benefit of
+sub-cycle reconfiguration will be first described in Section II.
+
+Il. Sub-Cycle Configuration
+
+Sub-cycle configurability has many advantages. One
+advantage is that it allows a larger, slower IC design to be
+implemented by a smaller, faster IC design. FIGS. 8-10
+present an example that illustrates this benefit. FIG. 8 illus-
+trates a set of Boolean gates that compute two functions G3
+and P3 based on a set of inputs AO, BO, Al, B1, A2, and B2.
+The set of Boolean gates has to compute these two functions
+based on the received input set in one design cycle. In this
+example, one design cycle lasts 10 ns, as the design clock’s
+frequency is 100 MHz. However, in this example, the tech-
+
+10
+
+20
+
+bh
+vn
+
+50
+
+35
+
+fon
+3
+
+a
+on
+
+6
+
+nology could easily operate at 400 MHz. Hence, each design
+cycle can be broken down into 4 sub-cycles of 2.5 ns duration.
+
+FIG. 9 illustrates the design 800 of FIG. 8 after its gates
+have been placed into four groups. These gates have been
+placed into four groups in order to break down the design 800
+into four separate groups of gates that can be configured and
+executed in four sub-cycles by a smaller group of gates. The
+groupings illustrated in FIG. 9 are designed to separate out the
+computation of different sets of gates while respecting the
+operational dependencies of other gates. For instance, gates
+805, 810, and 815 are defined as a separate group from gates
+820, 825, and 830, as these two sets of gates have no opera-
+tional dependencies (i.e., the output of the gates in one set is
+not dependent on the output of the gates in the other set). As
+these two sets of gates have no operational dependencies, one
+set is selected for computation during the first sub-cycle (i.e.,
+during phase 1), while the other set is selected for computa-
+tion during the second sub-cycle (i.e., during phase 2). On the
+other hand, gates 835, 840, and 845 are dependent on the
+outputs of the first two sets of gates. Hence, they are desig-
+nated for configuration and execution during the third sub-
+cycle (i.e., during phase 3). Finally, the gate 850 is dependent
+on the output of the first and third sets of gates, and thus it is
+designated for configuration and execution during the fourth
+sub-cycle (i.e., during phase 4).
+
+FIG. 10 illustrates another representation of the design 800
+of FIG. 8. Like FIG. 9, the schematic in FIG. 10 illustrates
+four phases of operation. However, now, each gate in the
+design 800 has been replaced by a sub-cycle configurable
+logic circuit 1005, 1010, or 1015. Also, only three logic
+circuits 1005, 1010, and 1015 are used in FIG. 10, as each of
+the gates in FIG. 8 can be implemented by one logic circuit,
+and the groupings illustratedin FIGS. 9 and 10 require at most
+3 gates to be executing during any given phase. (In FIG. 10,
+each logic circuit’s operation during a particular phase is
+identified by a superscript; so, for example, reference num-
+bers 1005', 1005°, and 1005°, respectively, identify the
+operation of the logic circuit 1005 during phases 1, 2, and 3.)
+
+As shown in FIG. 10, the outputs of certain logic circuits in
+earlier phases need to be supplied to logic circuit operations in
+the later phases. One of ordinary skill will realize that such
+earlier outputs can be preserved for later computations by
+using state elements (such as registers) that are operated at the
+sub-cycle frequency. Such state elements (not shown) can be
+standalone circuit elements or can part of one or more sub-
+cycle configurable interconnect circuits (not shown) that are
+configured to connect the logic circuits in the desired manner.
+
+Accordingly, FIGS. 8-10 illustrate that sub-cycle config-
+urability allows a ten-gate design that operates at 100 MHz to
+be implemented by three sub-cycle configurable logic circuits
+and associated configurable interconnect circuits and state
+elements that operate at 400 MHz. It should be noted that even
+fewer than three logic circuits might be necessary if one logic
+gate can perform the operation of two or more gates that are
+executing during each phase illustrated in FIG. 9.
+
+II. Sub-Cycle Configurable Logic Circuit
+
+FIG. 11 illustrates a sub-cycle configurable logic circuit
+1100 of some embodiments of the invention. This logic cir-
+cuit includes a core logic circuit 1105 that can perform a
+variety of functions on a set of input data 1110 that it receives.
+The core logic circuit 1105 also receives a set of four con-
+figuration data bits 1115 through a switching circuit 1120.
+The switching circuit receives a larger set of sixteen configu-
+ration data bits 1125 that, in some embodiments, are stored in
+aset of memory cells 1130 (e.g., SRAM cells). This switching

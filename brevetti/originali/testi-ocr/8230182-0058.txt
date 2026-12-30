@@ -1,0 +1,173 @@
+US 8,230,182 B2
+
+3
+
+Unless otherwise noted a “tile set” in this specification
+defines a group of tiles in the diagram, and is not itself an
+actual physical object. Circuit 505a connects to circuit 505d,
+and circuit 5054 connects to circuit 505e, but cach intercon-
+nect circuit can only be used once. Each interconnect circuit
+used in those two connections is unavailable for making a
+connection between circuit 505c¢ and circuit 505f Once the
+path between those circuits reaches dead end 530, it has no
+available interconnect circuit to go to. In some cases, long
+routes could connect circuits 505c and 505f rather than the
+path simply being blocked outright. The long route would use
+interconnect circuits that are outside the illustrated area (be-
+low those shown in FIG. 5). However, data following such a
+route would pass through a greater number of interconnect
+circuits than data following the routes shown in FIG. 5 and
+would thus take longer to reach the destination circuit than
+data following the illustrated routes. In addition to creating
+timing problems, such long routes also become more and
+more complicated the greater the number of tiles in the tile
+sets.
+
+Other configurable ICs of the prior art attempted to solve
+this problem by making direct connections between intercon-
+nect circuits in distant rows or columns. Here, a direct con-
+nection is one which does not pass through any routing cir-
+cuitry other than that associated with the individual logic
+circuits it connects. FIG. 6 shows available direct connections
+610 between a group of circuits 620a and several groups of
+circuits 6206-6202 below.
+
+Having distant interconnects in the same row or column is
+only a partial solution. Often a user may want a long sequence
+of operations performed on a multi-bit set, each operation
+taking one logic circuit per bit. Vertical and horizontal direct
+connections still confine wide data paths to stay within one set
+of columns or rows, andifa large number of operations needs
+to be performed, there may not be enough available space in
+aset of columns to allow for individual rows to be skipped by
+long direct connections.
+
+As FIG. 7 shows, because of the blocking effects of a row
+of occupied circuits, such a sequence of operations may result
+in a large section of the chip being occupied by a wall 730 of
+in-use circuits. With such a wall in place, circuit 705a has no
+path to reach circuit 705.
+
+Therefore, there is a need in the art for a configurable IC
+that has a wiring architecture that increases the interconnec-
+tivity between its configurable circuits.
+
+SUMMARY OF THE INVENTION
+
+Some embodiments provide for a method of mapping a
+user design to a configurable integrated circuit (IC). The
+method is for a configurable IC that implements a user design
+with an associated user design clock cycle. The IC operates on
+a sub-cycle clock that has multiple sub-cycle periods within a
+user period of the user design clock cycle. The method iden-
+tifies multiple port accesses to a first multi-port memory
+defined in the user design. The accesses are in a single user
+design clock cycle. The method maps the multiple port
+accesses to the first multi-port memory to multiple physical-
+port memory accesses to a second physical-port memory in
+the configurable IC during multiple sub-cycles associated
+with a single user design clock cycle.
+
+Some embodiments provide a reconfigurable IC that
+implements a user design that is specified based on a user
+design clock cycle. The reconfigurable IC has a memory with
+at least one port. The memory is accessible through the port(s)
+multiple times per user design clock cycle. The multiple times
+
+40
+
+4
+
+during the user design clock cycle correspond to multiple
+accesses to a multi-port access of amemory in the user design.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 illustrates an example of a prior art configurable
+logic circuit.
+
+FIG. 2 illustrates an example of a prior art configurable
+interconnect circuit.
+
+FIG. 3 illustrates a portion of a prior art configurable IC.
+FIG. 4 illustrates connections of a data path in a prior art
+configurable IC.
+
+FIG. 5 illustrates connections of another data path ina prior
+art configurable IC.
+
+FIG. 6 illustrates long connections within a column of tiles
+in a prior art configurable IC.
+
+FIG. 7 illustrates circuits blocked by an extended data path
+in a prior art configurable IC.
+
+FIG. 8 illustrates an example of a tile in a configurable IC.
+FIG. 9 illustrates an example of a non-neighboring offset
+connections.
+
+FIG. 10 illustrates an example of a set of parallel non-
+neighboring offset connections.
+
+FIG. 11 illustrates a close up of two tiles from the previous
+figure.
+G. 12 illustrates an example of data path shifting.
+
+G. 13 illustrates a more detailed example of data path
+shifting.
+
+FIG. 14 illustrates the results of the logical operations from
+the previous figures.
+
+FIG. 15 illustrates an example of actual wire paths for
+parallel non-neighboring offset connectors where each wire
+path is identical.
+
+FIG. 16 illustrates an example of actual wire paths for
+parallel non-neighboring offset connectors where some wire
+paths are not identical to the other wire paths.
+
+FIG. 17 illustrates a different topological layout of the set
+of tiles illustrated in FIG. 10.
+
+FIG. 18 illustrates a close up of four tiles from the previous
+figure.
+FIG. 19 illustrates an example of longer non-neighboring
+offset connections shifting a horizontal 8-bit data path by
+eight bits.
+
+FIG. 20 illustrates two sets of parallel NNOCs starting on
+different rows ending on the same row.
+
+FIG. 21 illustrates two sets of parallel NNOCs with each
+set ending on different a input locus of the same tile set.
+
+FIG. 22 illustrates two successive rows of tiles with a set of
+NNOCs connecting them to two other successive rows of
+tiles.
+
+ere?
+
+ial
+
+G. 23 illustrates two successive rows of tiles with two
+sets of NNOCs connecting them to another rows of tiles.
+FIG. 24 illustrates parallel NNOCs shifting a vertical data
+path.
+FIG. 25 illustrates non-parallel NNOCs re-orienting a data
+path from horizontal to vertical.
+
+FIG. 26 illustrates two sets of parallel NNOCs interlacing
+data from different sets of tiles.
+
+FIG. 27 illustrates direct connections, parallel offset con-
+nections and non-parallel NNOCs consolidating an 8-bit data
+path into a 4-bit data path.
+
+FIG. 28 illustrates a set of four tiles with two sets of
+NNOCs coming out of it and going to two other sets of four
+tiles.
+FIG. 29 illustrates multiple sets of NNOCs going from one
+output locus on a tile set to multiple input loci on another tile
+set.
+

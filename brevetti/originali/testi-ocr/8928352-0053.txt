@@ -1,0 +1,16 @@
+U.S. Patent Jan. 6, 2015 Sheet 50 of 52 US 8,928,352 B2
+
+I/O Circuitr
+
+Processor
+5015
+
+Memory
+502 VO Circuit
+
+5030
+
+Figure 50
+
+Memory
+5035

@@ -1,0 +1,25 @@
+U.S. Patent Dec. 3, 2013 Sheet 56 of 69 US 8,598,907 B2
+
+3400
+
+“
+
+Storage
+Element
+3410b
+
+RWW
+SC’RW WL }
+
+RWPRL_} on
+
+1* Stage
+3420b
+
+2 Stage
+3430b
+
+ROWCLK }
+
+Figure 34A ;
+i 3450

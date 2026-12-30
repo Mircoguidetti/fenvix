@@ -1,0 +1,140 @@
+US 8,456,190 B2
+
+63
+
+selects an input from the set of inputs based on at least one of
+a configuration data and a user design data supplied to the set
+of select lines.
+
+10. An integrated circuit (‘IC’) comprising:
+
+a)a plurality of configurable logic circuits for configurably
+
+performing logic operations;
+
+b) a plurality of configurable interconnect circuits for con-
+
+figurably passing signals to and from said logic circuits;
+
+c) a plurality of controllable storage circuits, each control-
+
+lable storage circuit comprising:
+
+i) a controllable interconnect circuit for controllably
+passing signals to and from circuits of the IC; and
+ii) a plurality of clocked delay elements connected seri-
+
+ally with an output of each but the last delay element
+
+connected to an input of a subsequent delay element
+
+in the plurality of clocked delay elements,
+
+wherein an output of each of at least two delay ele-
+ments further connects to each of at least two inputs
+of the controllable interconnect circuit.
+
+11. The IC of claim 10, wherein the controllable intercon-
+
+nect circuit comprises a set of inputs, a set of select lines, and
+at least one output, wherein the controllable interconnect
+circuit selects an input from the set of inputs based on data
+supplied to the set of select lines.
+12. The IC of claim 11, wherein the controllable intercon-
+nect circuit is a configurable interconnect circuit that selects
+an input from the set of inputs based on a configuration data
+supplied to the set of select lines.
+13. The IC of claim 11, wherein the controllable intercon-
+nect circuit selects an input from the set of inputs based on a
+user design data supplied to the set of select lines.
+14. The IC of claim 11, wherein the controllable intercon-
+nect circuit is a hybrid interconnect circuit that selects an
+input from the set of inputs based on at least one of a configu-
+ration data and a user design data supplied to the set of select
+lines.
+
+15. The IC of claim 10 further comprising a configurable
+routing fabric that is formed at least partially by a set of the
+plurality of configurable interconnect circuits and a set of the
+plurality of controllable storage circuits.
+
+16. The IC of claim 10, wherein an input of the controllable
+storage circuit is connected to an input of the first delay
+element in the plurality of clocked delay elements and an
+output of the controllable storage circuit is connected to an
+output of the controllable interconnect circuit.
+
+N
+
+5
+
+40
+
+64
+
+17. The IC of claim 10, wherein:
+
+the plurality of clocked delay elements comprises four
+
+clocked delay elements,
+
+an output of the second clocked delay element in the four
+
+clocked delay elements is connected to a first input of the
+controllable interconnect circuit, and
+
+an output of the fourth clocked delay element in the four
+
+clocked delay elements is connected to a second input o
+the controllable interconnect circuit.
+
+18. An integrated circuit (“IC”) comprising a plurality o
+configurable clocked storage elements, each configurable
+clocked storage element comprising a set of clocked delay
+elements connected sequentially, each clocked delay element’
+storing a signal and comprising at least one input and at leas
+One output,
+
+wherein, during each particular clock cycle, the config-
+
+urable clocked storage element receives a configuration
+data signal, wherein, when the configuration data signa
+has a first value during the particular clock cycle, each
+clocked delay element in the set of sequentially con-
+nected clocked delay elements keeps its stored signal,
+wherein, when the configuration data signal has a second
+value during the particular clock cycle, each clocked
+delay element in the set of sequentially connected
+clocked delay elements replaces its stored signal with
+another signal received at its input.
+
+19. The IC of claim 18 further comprising:
+
+a) aplurality of configurable logic circuits for configurably
+
+performing logic operations; and
+
+b) a plurality of configurable interconnect circuits for con-
+
+figurably passing signals to and from said configurable
+logic circuits, wherein a set of the plurality of config-
+urable interconnect circuits receive signals stored in the
+plurality of configurable clocked storage elements.
+
+20. The IC of claim 19, wherein:
+
+the configurable logic circuits are reconfigurable logic cir-
+
+cuits,
+
+the configurable interconnect circuits are reconfigurable
+
+interconnect circuits,
+
+the configurable clocked storage elements are reconfig-
+
+urable clocked storage elements, and
+
+each particular clock cycle is a reconfiguration cycle.
+
+* * * * %

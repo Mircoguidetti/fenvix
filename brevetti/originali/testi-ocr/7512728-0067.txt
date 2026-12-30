@@ -1,0 +1,62 @@
+SIMULATION DATA TRANSFER TIMING
+(WR_XSFR_EN=RD_XSFR_EN=1, WAIT_EVAL=1)
+
+WR_XSFR
+
+EVAL Set EVALTIME = 8+X
+
+EVAL_DONE 1411 1419|
+
+| i {
+
+| 1412} 1429 |), 186uK 1410 Je | el |
+
+MEM_EN
+
+LK per access |
+
+WPLX ADS_N
+
+|
+
+q
+
+i
+
+RD_XSFR PLX ovhd |
+t
+
+nate~
+
+H
+FD[63:0) _ r read SRAM data
+
+1429
+Register read/write data
+
+LD[31:0)
+
+EVAL_REQ_N
+from FPGAO-3
+
+| 3cLK Mex tima of EVAL_REQ_N for gated clk = 23 CLK.
+EVAL_REQ_N longer (han this period will be ignored.
+
+DONE [CONTENTION soe EVAL_REQ_N | DONE |
+|
+
+CPU does not access Simulation hardware.
+
+] CPU polls PLX !
+‘T G € 3 interrupt register
+e
+
+CONTENTION
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 66 of 102
+
+US 7,512,728 B2

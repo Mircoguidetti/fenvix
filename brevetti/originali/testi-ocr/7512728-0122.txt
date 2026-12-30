@@ -1,0 +1,155 @@
+US 7,512,728 B2
+
+37
+
+ware model holds substantially all the register components
+and the combinational components of the user’s circuit
+design. Furthermore, the software clock is modeled in soft-
+ware and provided in the CLK I/O address space to interface
+with the hardware model. The kernel advances simulation
+time, looks for active test-bench components, and evaluates
+clock components. When any clock edge is detected by the
+kernel, registers and memories are updated and values
+through combinational components are propagated. Thus,
+any changes in values in these spaces will trigger the hard-
+ware model to change logic states ifthe hardware acceleration
+mode is selected.
+
+For in-circuit emulation mode, emulation interface 382 is
+coupled to the PCI bus 328 so that it can communicate with
+the hardware model 325 and the software model 315. The
+kernel 316 controls not only the software model, but also the
+hardware model during the hardware accelerated simulation
+mode and the in-circuit emulation mode. The emulation inter-
+face 382 is also coupled to the target system 387 via cable
+390. The emulation interface 382 also includes the interface
+port 385, emulation I/O control 386, the target-to-hardware
+V/O buffer (T2H) 384, and the hardware-to-target I/O buffer
+(H2T) 383.
+
+The target system 387 includes a connector 389, a signal-
+in/signal-out interface socket 388, and other modules or chips
+that are part of the target system 387. For example, the target
+system 387 could be an EGA video controller, and the user’s
+circuit design may be one particular I/O controller circuit.
+The user’s circuit design of the I/O controller for the EGA
+video controller is completely modeled in software model
+315 and partially modeled in hardware model 325.
+
+The kernel 316 in the software model 315 also controls the
+in-circuit emulation mode. The control of the emulation clock
+is still in the software via the software clock, the gated clock
+logic, and the gated data logic so no set-up and hold-time
+problems will arise during in-circuit emulation mode. Thus,
+the user can start, stop, single-step, assert values, and inspect
+values at any time during the in-circuit emulation process.
+
+To make this work, all clock nodes between the target
+system and the hardware model are identified. Clock genera-
+tors in the target system are disabled, clock ports from the
+target system are disconnected, or clock signals from the
+target system are otherwise prevented from reaching the hard-
+ware model. Instead, the clock signal originates from a test-
+bench process or other form of software-generated clock so
+that the software kernel can detect active clock edges to
+trigger the data evaluation. Hence, in ICE mode, the SEmu-
+lation system uses the software clock to control the hardware
+model instead of the target system’s clock.
+
+To simulate the operation of the user’s circuit design within
+the target system’s environment, the primary input (signal-in)
+and output (signal-out) signals between the target system 40
+and the modeled circuit design are provided to the hardware
+model 325 for evaluation. This is accomplished through two
+buffers, the target-to-hardware buffer (T2H) 384 and the
+hardware-to-target buffer (H2T) 383. The target system 387
+uses the T2H buffer 384 to apply input signals to the hardware
+model 325. The hardware model 325 uses the H2T buffer 383
+to deliver output signals to the target system 387. In this
+in-circuit emulation mode, the hardware model send and
+receive I/O signals through the T2H and H2T buffers instead
+of the 82H and H2S buffers because the system is now using
+the target system 387, instead of test-bench processes in the
+software model 315 to evaluate the data. Because the target
+system runs at a speed substantially higher than the speed of
+the software simulation, the in-circuit emulation mode will
+
+BR
+on
+
+50
+
+38
+
+also run at a higher speed. The transmission of these input and
+output signals occurs on the PCI bus 328.
+
+Furthermore, a bus 61 is provided between the emulation
+interface 382 and the hardware model 325. This bus is analo-
+gous to the bus 61 in FIG. 1. This bus 61 allows the emulation
+interface 382 and the hardware model 325 to communicate
+via the T2H buffer 384 and the H2T buffer 383.
+
+Typically, the target system 387 is not coupled to the PCI
+bus. However, such a coupling may be feasible if the emula-
+tion interface 382 is incorporated in the design of the target
+system 387. In this set-up, the cable 390 will not be present.
+Signals between the target system 387 and the hardware
+model 325 will still pass through the emulation interface.
+
+V. Post-Simulation Analysis Mode
+
+The SEmulation system of the present invention can sup-
+port value change dump (VCD), a widely used simulator
+function for post-simulation analysis. Essentially, the VCD
+provides a historical record of all inputs and selected register
+outputs of the hardware model so that later, during post-
+simulation analysis, the user can review the various inputs
+and resulting outputs of the simulation process. To support
+VCD, the system logs all inputs to the hardware model. For
+outputs, the system logs all values of hardware register com-
+ponents at a user-defined logging frequency (e.g., 1/10,000
+record/cycle). The logging frequency determines how often
+the output values are recorded. For a logging frequency of
+1/10,000 record/cycle, output values are recorded once every
+10,000 cycles. The higher the logging frequency, the more
+information is recorded for later post-simulation analysis.
+The lower the logging frequency, the less information is
+stored for later post-simulation analysis. Because the selected
+logging frequency has a causal relationship to the SEmulation
+speed, the user should select the logging frequency with care.
+A higher logging frequency will decrease the SEmulation
+speed because the system must spend time and resources to
+record the output data by performing I/O operations to
+memory before further simulation can be performed.
+
+With respect to the post-simulation analysis, the user
+selects a particular point at which simulation is desired. Ifthe
+logging frequency is 1/500 records/cycle, register values are
+recorded for points 0, 500, 1000, 1500, and so on every 500
+cycles. If the user wants results at point 610, for example, the
+user selects point 500, which is recorded, and simulates for-
+ward in time until the simulation reaches point 610. During
+the analysis stage, the analysis speed is the same as the simu-
+lation speed because the user initially accesses data for point
+500 and then simulates forward to point 610. Note that at
+higher logging frequencies, more data is stored for post-
+simulation analysis. Thus, for a logging frequency of 1/300
+records/cycle, data is stored for points 0, 300, 600, 900, and so
+on every 300 cycles. To obtain results at point 610, the user
+initially selects point 600, which is recorded, and simulates
+forward to point 610. Notice that the system can reach the
+desired point 610 faster during post-simulation analysis when.
+the logging frequency is 1/300 than 1/500. However, this is
+not always the case. The particular analysis point in conjunc-
+tion with the logging frequency determines how fast the post-
+simulation analysis point is reached. For example, the system
+can reach point 523 faster if the VCD logging frequency was
+1/500 rather than 1/300.
+
+The user can then perform analysis after SEmulation by
+running the software simulation with input logs to the hard-
+ware model to compute the value change dump of all hard-
+ware components. The user can also select any register log
+point in time and start the value change dump from that log
+

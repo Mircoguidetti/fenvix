@@ -1,0 +1,63 @@
+US. Patent Apr. 19, 2011
+
+4605
+
+User design that performs
+a set of operations at
+
+X Mhz
+
+Sheet 44 of 56 US 7,930,666 B1
+
+4610 4615
+
+A second set of
+operations
+X Mhz
+
+A first set
+of operations
+X Mhz
+
+—)
+
+A fourth set of
+
+Partition into 4 A third set of
+different sets operations operations
+of operations X Mhz * Mhz
+4625 4620
+4630
+ia ia
+Reconfigurable Reconfigurable
+IC performing
+
+Reconfigurable
+IC performing
+
+the first set
+of operations
+
+4X Mhz
+
+1* sub-cycle
+
+Reconfigurable
+IC performing
+
+the fourth set of
+
+IC performing
+the third set of
+
+the second set of | *
+operations operations operations
+4X Mhz 4X Mhz 4X Mhz
+
+4" sub-cycle
+
+2 sub-cycle 3" sub-cycle
+
+User Cycle
+
+Fig. 46

@@ -1,0 +1,159 @@
+US 8,434,045 Bl
+
+31
+
+and using multiple user design memory ports to access that
+memory allows a configurable IC to accurately provide the
+same apparent environment that the user design describes,
+with no overlap in memory space or access times.
+
+FIG. 57 illustrates a flowchart of some embodiments of this
+method. At 5710, a user design is received. At 5720, multiple
+user design memories in the user design are mapped to
+memory locations (sets of memory addresses) within a physi-
+cal memory ofa configurable IC. At 5730, the memory access
+ports of the user design memory blocks are each mapped to a
+particular subcycle and memory port ofa physical memory on
+the configurable IC.
+
+Tn some embodiments, the user design is set up under the
+assumption that multiple events occur within one user cycle,
+as for example in an IC with asynchronous memory where,
+for example, data bits can be read from a memory, added to
+other data bits, and sent into a register within the same user
+cycle. In such embodiments, it may be necessary to determine
+how many subcycles are needed before or after a given block
+or user design memory is accessed in order to assign data
+access fora particular user design memory block to an appro-
+priate subcycle. Selecting an appropriate subcycle for actions
+that need to be performed after a memory access would mean
+setting the user design memory to use a subcycle early enough
+to do any needed operations in later subcycles within the same
+user cycle. Selecting an appropriate subcycle for actions that
+need to be performed before a memory access would mean
+setting the user design memory to use a subcycle late enough
+to do any needed operations in earlier subcycles within the
+same user cycle. The following description mentions embodi-
+ments that use a particular code language to describe the user
+design; however it will be clear to one of ordinary skill in the
+art that other embodiments could just as easily use some other
+encoding system while still allowing the analysis as
+described.
+
+In some embodiments, the user design is expressed in
+register transfer level code (RTL code). In such embodiments,
+the RTL code can be analyzed in relation to each user design
+memory block to determine the maximum number of possible
+operations that could potentially take place (within a user
+cycle) before a memory access of that user design memory
+block and the maximum number of operations that could
+possibly take place after a memory access of that user design
+memory block. Given a set of such numbers of operations, it
+would be possible to determine an assignment of subcycle
+number for accessing each memory block.
+
+FIG. 58 illustrates a flowchart of some embodiments for
+mapping user design memory ports to subcycles when there
+are possible operations during a given user design clock
+cycle, but before or after accessing user design memory
+blocks. At 5810, a user design memory block is selected. At
+5820 and 5830, the maximum possible number of operations
+before and after (respectively) a user design memory block
+access are determined from the user design. At 5840, if there
+are remaining user design memory blocks to be evaluated, the
+flowchart repeats from 5810. If there are no remaining user
+design memory blocks to be evaluated, then a set of subcycle
+assignments is made that accounts for the needs of each user
+design memory block.
+
+For example, in accessing four user design memory blocks,
+A-D, if memory block A could have as many as two opera-
+tions before it, then accesses to memory block A cannot be
+assigned to a subcycle earlier than the third subcycle of the
+user cycle. Assigning accesses of memory block A to the third
+subcycle would ensure two user cycles in which to perform
+the two operations before accessing memory block A. It
+should be noted that in actual operation, the combination of
+
+35
+
+32
+
+factors that would cause two operations to happen before an
+access of memory block A might never occur. The assignment
+of accesses of memory block A to the third subcycle must
+account for the worst case scenario, in this case, two possible
+preceding operations.
+
+Similar determinations can be made for operations before
+and after each of the other blocks. However, in some sce-
+narios, there may be no combination of assignments that will
+satisfy the worst case scenario for all memory blocks. For
+example, in an embodiment with eight subcycles per user
+cycle, if four separate user design memory blocks could each
+have five operations before a memory access in the same user
+cycle, then the earliest subcycle assigned for accessing a
+memory block would be the sixth subeycle. This would leave
+only three open subcycles (sixth, seventh and eighth) to
+accommodate four memory blocks. In such a scenario either
+the user design must be redesigned, or (for this example, and
+in some embodiments) the memory block least likely to have
+five operations occur before it is assigned to the fourth sub-
+cycle.
+
+In some embodiments, if it can be proven that two user
+design memory blocks are never accessed in the same user
+cycle for a particular user design, then accesses of those two
+blocks could safely be assigned to the same subcycle. For
+example two memory blocks could both use the fifth sub-
+cycle, so long as they would never have to use it in the same
+user cycle. In such a case, this would solve the conflict
+described above. In other embodiments, multiple physical
+ports would allow multiple accesses to the physical memory
+in each subcycle.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+
+What is claimed is:
+
+1. A non-transitory computer readable medium storing a
+computer program for assigning accesses of a first memory to
+accesses of a second memory, the first memory comprising
+first and second ports and a particular port hierarchy that
+specifies the first port as having a lower priority in the port
+hierarchy than the second port, said computer program for
+execution by a processor and comprising sets of instructions
+for:
+
+assigning a first memory access and a second memory
+
+access of a particular address in the first memory along
+the first port and the second port respectively during a
+particular clock cycle to accesses of the second memory,
+wherein said assigning comprises:
+
+assigning the first memory access of the particular address
+
+to a third memory access of a corresponding address of
+the second memory; and
+
+assigning the second memory access of the particular
+
+address to a fourth memory access of the corresponding
+address of the second memory to ensure that the third
+memory access associated with the first memory access
+along the lower priority first port occurs before the
+fourth memory access associated with the second
+memory access along the higher priority second port.
+
+2. The non-transitory computer readable medium of claim
+1, wherein said third memory access comprises reading a
+memory value from said corresponding address, the memory
+value being stored in a state element prior to the fourth
+memory access.

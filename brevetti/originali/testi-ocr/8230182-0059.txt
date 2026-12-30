@@ -1,0 +1,188 @@
+US 8,230,182 B2
+
+5
+
+FIG. 30 illustrates multiple sets of NNOCs going from
+multiple output loci on a tile set to multiple input loci on
+another tile set.
+
+FIG. 31 illustrates intra-tile connections.
+
+FIG. 32 illustrates an example of a logic circuit with three
+input multiplexers.
+
+FIG. 33 illustrates a user design implemented with the
+logic circuit and multiplexers of the previous figure.
+
+FIG. 34 illustrates a more detailed user design imple-
+mented with the logic circuit and multiplexers of the previous
+figure.
+
+FIG. 35 illustrates a 4-bit barrel shifter.
+
+FIG. 36 illustrates some of the connections used ina 16-bit
+barrel shifter.
+
+FIG. 37 illustrates a 16-to-1 multiplexer.
+
+FIG. 38 illustrates a 16 bit barrel shifter.
+
+FIG. 39 illustrates a 16-bit barrel set to shift a 16 bit word
+by one bit to the left.
+
+FIG. 40 illustrates a 16-bit barrel set to shift a 16 bit word
+by six bits to the left.
+
+FIG. 41 illustrates a 16-bit barrel set to shift a 16 bit word
+by eleven bits to the left.
+
+FIG. 42 illustrates a 16-bit barrel set to shift a 16 bit word
+by twelve bits to the left.
+
+FIG. 43 illustrates a topological wiring diagram to imple-
+ment a 16-bit barrel shifter for shifting to the left and a 16 bit
+barrel shifter for shifting to the right.
+
+FIG. 44 illustrates use of multiple sets of parallel NNOCs
+passing a signal through an interconnect circuit on a set of
+tiles.
+
+FIG. 45 illustrates use of a set of parallel NNOCs coupled
+with use of parallel intra-tile connections.
+
+FIG. 46 illustrates the use of sub-cycles in a reconfigurable
+integrated circuit.
+
+FIG. 47 illustrates memory and a memory port.
+
+FIG. 48 illustrates a memory with more logical ports than
+physical ports.
+
+FIG. 49 illustrates multiple accesses of a memory location
+during one user cycle.
+
+FIG. 50 illustrates a virtual memory presented as narrower
+and deeper than the physical memory.
+
+FIG. 51 illustrates a flowchart of an example of virtual
+memory presented as being narrower and deeper than the
+physical memory.
+
+FIG. 52 illustrates a barrel shifter and outputs presenting a
+narrowed memory.
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+In the following description, numerous details are set forth
+for the purpose of explanation. However, one of ordinary skill
+in the art will realize that the invention may be practiced
+without the use of these specific details. For instance, not all
+embodiments of the invention need to be practiced with the
+specific number of bits and/or specific devices (e.g. multi-
+plexers) referred to below. In other instances, well known
+structures and devices are shown in block diagram form in
+order to not obscure the description of the invention with
+unnecessary detail.
+
+I. Overview
+
+A. Brief Overview
+
+Some embodiments provide novel wiring architectures for
+configurable integrated circuits (ICs). In some embodiments,
+the configurable resources of the IC include configurable
+logic circuitry and configurable interconnect circuitry. In
+some embodiments such configurable circuitry can be con-
+ceptually grouped into tiles that are arranged in some arrange-
+
+=
+ca
+
+15
+
+20
+
+30
+
+35
+
+w
+2
+
+60
+
+6
+
+ment such as an array with a number of rows and columns of
+tiles. The configurable IC includes a first tile anda second tile
+that is offset from the first tile by at least one row and at least
+two columns or by at least one column and at least two rows.
+The configurable IC also includes a non-neighboring offset
+connection (NNOC) that directly connects an output of the
+first tile to an input of the second tile. Some embodiments use
+multiple parallel NNOCs to directly connect a first set of tiles
+to a second set of tiles that are offset from the first set of tiles
+in a similar manner to the one described above for individual
+tiles.
+
+Some embodiments use NNOCs to implement a variety of
+useful circuit designs. For example, NNOCs, along with other
+connections and circuits, can be used to implement barrel
+shifters which shift data words by specified numbers of bits.
+In some embodiments, barrel shifters that shift by increments
+of one bit (which allow precise shifts) are placed before or
+after barrel shifters that shift by increments of multiple bits
+(which allow long shifts). These embodiments allow shifts
+that are both long and precise, with the multi-bit increment
+shifters providing long shifts and the one-bit increment
+shifters providing precise shifts.
+
+In some embodiments, the logic circuitry of the config-
+urable ICs mentioned above may include look up tables
+(LUTs) and input-select multiplexers (IMUXs) that select the
+inputs of the LUTs. These LUTs can themselves be config-
+ured to act as multiplexers. Such LUTs can be used along with
+the IMUXs to implement multiplexers with larger numbers of
+inputs. For example, a 3-input LUT can be configured as a
+two-input multiplexer with the first two inputs of the LUT
+receiving data bits a third input of the LUT receiving the
+selection bit. The IMUXs connected to the first two inputs can
+be configured as two-input multiplexers. The combination of
+these elements would act as a 4x1 multiplexer. Such LUT and
+IMUX multiplexers can be used to implement barrel shifters
+like the ones mentioned above.
+
+Barrel shifters are used in some embodiments to present
+digital memories as being narrower and deeper than they are.
+Some embodiments provide novel techniques for accessing
+memory multiple times per user cycle. These embodiments
+may map virtual ports onto the multiple accesses. A more
+detailed overview of some features starts below.
+
+B. Detailed Overview.
+
+Some embodiments of the invention provide architectures
+for configurable IC’s that have configurable computational
+units (e.g., configurable logic circuits) and configurable rout-
+ing circuits for configurably routing signals between the con-
+figurable computational units. For instance, some embodi-
+ments provide a configurable IC that can be thought of as
+having numerous configurable computational tiles (e.g., hun-
+dreds, thousands, hundreds of thousands, etc. of tiles) that are
+laid out on the IC according to a particular arrangement.
+These tiles are an abstraction used to represent sections of the
+IC rather than any sort of physical object. In some embodi-
+ments, the configurable computational tiles include config-
+urable logic circuits and configurable interconnect circuits. In
+other embodiments, the only configurable circuits in the con-
+figurable computational tiles are configurable logic circuits or
+configurable interconnect circuits.
+
+The computational tiles in some embodiments are arranged
+in numerous rows and columns that form a tile array. Also, the
+tile arrangement in some embodiments results in one or more
+sets of the configurable circuits (e.g., the configurable logic
+circuits and/or configurable interconnect circuits) being
+arranged in an array with several aligned rows and columns.
+Alternatively, some embodiments might organize the config-
+urable circuits in an arrangement that is not an array.

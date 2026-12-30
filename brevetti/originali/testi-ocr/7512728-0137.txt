@@ -1,0 +1,170 @@
+US 7,512,728 B2
+
+67
+
+If expansion is desired, more FPGA chips may be installed
+on the low bank bus 718 and the high bank bus 719 in the
+direction to the right of FPGA chips F11 and F21. In one
+embodiment, expansion is done through piggyback boards
+resembling piggyback board 720. Thus, if these banks of
+FPGA chips initially had only eight FPGA chips F41-F44 and
+F31-F34, further expansion is possible by adding piggyback
+board 720, which contains FPGA chips F24-F21 in the low
+bank and chips F14-F11 in the high bank. The piggyback
+board 720 also includes the additional low and high bank bus,
+and the thick film chip resistors.
+
+The PCI controller 703 is the primary interface between the
+FPGA I/O controller 700 and the 32-bit PCI bus 709. If the
+PCI bus expands to 64 bits and/or 66 MHz, appropriate
+adjustments can be made in this system without departing
+from the spirit and scope of the present invention. These
+adjustments will be discussed below. One example of a PCI
+controller 703 that may be used in the system is PLX Tech-
+nology’s PCI9080 or 9060. The PCI 9080 has the appropriate
+local bus interface, control registers, FIFOs, and PCI interface
+to the PCI bus. The data book PLX Technology, PCI 9080
+Data Sheet (ver. 0.93, Feb. 28, 1997) is incorporated herein by
+reference.
+
+The PCI controller 703 passes data between the CTRL_
+FPGA unit 701 and the PCI bus 709 viaa LOCAL_BUS 708.
+LOCAL_BUS includes control bus portion, address bus por-
+tion, and data bus portion for control signals, address signals,
+and data signals, respectively. If the PCI bus expands to 64
+bits, the data bus portion of LOCAL_BUS 708 can also
+expand to 64 bits. The PCI controller 703 is coupled to
+EEPROM 704, which contains the configuration data for the
+PCI controller 703. An exemplary EEPROM 704 is National
+Semiconductor’s 93CS46.
+
+The PCI bus 709 supplies a clock signal at 33 MHz to the
+FPGA I/O controller 700. The clock signal is provided to
+clock buffer 702 via wire line 710 for synchronization pur-
+poses and for low timing skew. The output of this clock buffer
+702 is the global clock (GL_CLK) signal at 33 MHz supplied
+to all the FPGA chips via wire line 711 and to the CTRL_F-
+PGA unit 701 via wire line 721. If the PCI bus expands to 66
+MHz, the clock buffer will also supply 66 MHz to the system.
+
+FPGA serial configuration interface 705 provides configu-
+ration data to configure the FPGA chips F11-F14, F21-F24,
+F31-F34, and F41-F44. The Altera data book, Altera, 1996
+DATA BOOK (June 1996), provides detailed information on
+the configuration devices and processes. FPGA serial con-
+figuration interface 705 is also coupled to LOCAL_BUS 708
+and the parallel port 721. Furthermore, the FPGA serial con-
+figuration interface 705 is coupled to CTRL_FPGA unit 701
+and the FPGA chips F11-F14, F21-F24, F31-F34, and F41-
+F44 via CONF_INTF wire line 723.
+
+The boundary scan test interface 706 provides JTAG
+implementations of certain specified test command set to
+externally check a processor’s or system’s logic units and
+circuits by software. This interface 706 complies with the
+IEEE Std. 1149.1-1990 specification. Refer to the Altera data
+book, Altera, 1996 DATA BOOK (June 1996) and Applica-
+tion Note 39 (JTAG Boundary-Scan Testing in Altera
+Devices), both of which are incorporated herein by reference,
+for more information. Boundary scan test interface 706 is also
+coupled to LOCAL_BUS 708 and the parallel port 722. Fur-
+thermore, the boundary scan test interface 706 is coupled to
+CTRL_FPGA unit 701 and the FPGA chips F11-F14, F21-
+F24, F31-F34, and F41-F44 via BST_INTF wire line 724.
+
+CTRL_FPGA unit 701 passes data to/from the low (chips
+F41-F44 and F21-F24) and high (chips F31-F34 and F11-
+F14) banks of FPGA chips via low bank 32-bit bus 718 and
+
+BR
+on
+
+Ne
+
+0
+
+wa
+On
+
+fon
+3
+
+68
+high bank 32-bit bus 719, respectively, along with buffer 707,
+and F_BUS 725 for the low bank 32 bits FD[31:0] and F_BUS
+726 for the high bank 32 bits FD[63:32].
+
+One embodiment duplicates the throughput of the PCI bus
+709 in the low bank bus 718 and the high bank bus 719. The
+PCI bus 709 is 32 bits wide at 33 MHz. The throughput is thus
+132 MBés (=33 MHz*4 Bytes). The low bank bus 718 is 32
+bits at half the PCI bus frequency (33/2 MHz=16.5 MHz).
+The high bank bus 719 is also 32 bits at half the PCI bus
+frequency (33/2 MHz=16.5 MHz). The throughput of the
+64-bit low and high bank buses is also 132 MBés (=16.5
+MHz*8 Bytes). Thus, the performance of the low and high
+bank buses tracks the performance of the PCI bus. In other
+words, the performance limitations are in the PC] bus, not in
+the low and high bank buses.
+
+Address pointers, in accordance with one embodiment of
+the present invention, are also implemented in each FPGA
+chip for each software/hardware boundary address space.
+These address pointers are chained across several FPGA
+chips through the multiplexed cross chip address pointer
+chain. Please refer to the address pointer discussion above
+with respect to FIGS. 9, 11, 12, 14, and 15. To move the word
+selection signal across the chain of address pointers associ-
+ed with a given address space and across several chips,
+hain-out wire lines must be provided. These chain-out wire
+nes are shown as the arrows between the chips. One such
+hain-out wire line for the low bank is wire line 730 between
+hips F23 and F22. Another such chain-out wire line for the
+igh bank is wire line 731 between chips F31 and F32. The
+chain-out wire line 732 at the end of low bank chip F21 is
+coupled to the CTRL_FPGA unit 701 as LAST_SHIFT_L.
+The chain-out wire line 733 at the end of high bank chip F11
+is coupled to the CTRL_FPGA unit 701 as LAST_SHIFT_H.
+These signals LAST_SHIFT_L and LAST_SHIFT_H are the
+word selection signals for their respective banks as the word
+selection signals are propagated through the FPGA chips.
+When either of these signals LAST_SHIFT_L and LAST_
+SHIFT H presents a logic “1” to the CTRL_FPGA unit 701,
+this indicates that the word selection signal has made its way
+to the end ofits respective bank of chips.
+
+The CTRL_FPGA unit 701 provides a write signal
+(F_WR) on wire line 734, a read signal (F_RD) on wire line
+735, a DATA_XSFR signal on wire line 736, an ~EVAL
+signal on wire line 737, and a SPACE[2:0 ] signal on wire line
+738 to and from the FPGA chips. The CTRL_FPGA unit 701
+receives the EVAL_REQ# signal on wire line 739. The write
+signal (F_WR), read signals (F_RD), DATA_XSFR signal,
+and SPACE[2:0] signal work together for the address pointers
+in the FPGA chips. The write signal (F_WR), read signals
+(F_RD), and SPACE[2:0] signal are used to generate the
+MOVE signal for the address pointers associated with the
+selected address space as determined by the SPACE index
+(SPACE[2:0]). The DATA_XSFR signal is used to initialize
+the address pointers and begin the word-by-word data transfer
+process.
+
+The EVAL _REQ# signal is used to start the evaluation
+cycle all over again if any of the FPGA chips asserts this
+signal. For example, to evaluate data, data is transferred or
+written from main memory in the host processor’s computing
+station to the FPGAs via the PCI bus. At the end of the
+transfer, the evaluation cycle begins including address pointer
+initialization and the operation of the software clocks to
+facilitate the evaluation process. However, for a variety of
+reasons, a particular FPGA chip may need to evaluate the data
+all over again. This FPGA chip asserts the EVAL_REQ#
+signal and the CNTL_FPGA chip 701 starts the evaluation
+cycle all over again.
+
+is}
+
+ro
+
+rad
+

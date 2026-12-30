@@ -1,0 +1,169 @@
+US 8,305,110 B2
+
+1
+NON-SEQUENTIALLY CONFIGURABLE IC
+
+CLAIM OF BENEFIT TO PRIOR APPLICATIONS
+
+This application is a continuation application of U.S.
+patent application Ser. No. 12/685,673, filed Jan. 11, 2010,
+now issued as U.S. Pat. No. 7,948,266. U.S. patent applica-
+tion Ser. No. 12/685,673 is a continuation application of U.S.
+patent application Ser. No. 11/608,790, filed Dec. 8, 2006,
+now issued as U.S. Pat. No. 7,667,486. U.S. patent applica-
+tion Ser. No. 11/608,790 is a continuation application of U.S.
+patent application Ser. No. 10/883,051, filed Jun. 30, 2004,
+now issued as U.S. Pat. No. 7,167,025. U.S. patent applica-
+tion Ser. No. 10/883,051 claims benefit to U.S. Provisional
+Patent Application 60/560,747, filed Feb. 14, 2004. U.S. Pat.
+Nos. 7,667,486, 7,167,025, and 7,948,266, are incorporated
+herein by reference.
+
+FIELD OF THE INVENTION
+
+The present invention is directed towards non-sequentially
+configurable IC.
+
+BACKGROUND OF THE INVENTION
+
+The use of configurable integrated circuits (“IC’s”) has
+dramatically increased in recent years. One example of a
+configurable IC is a field programmable gate array (“FPGA”).
+An FPGA is a field programmable IC that has an internal
+array of logic circuits (also called logic blocks) that are con-
+nected together through numerous interconnect circuits (also
+called interconnects) and that are surrounded by input/output
+blocks. Like some other configurable IC’s, the logic circuits
+and interconnect circuits of an FPGA are configurable.
+
+FIG. 1 illustrates an example of a configurable logic circuit
+100. This logic circuit can be configured to perform a number
+of different functions. As shown in FIG. 1, the logic circuit
+100 receives a set of input data 105 and a set of configuration
+data 110. The configuration data set is stored in a set of SRAM
+cells 115. From the set of functions that the logic circuit 100
+can perform, the configuration data set specifies a particular
+function that this circuit has to perform on the input data set.
+Once the logic circuit performs its function on the input data
+set, it provides the output of this function on a set of output
+lines 120. The logic circuit 100 is said to be configurable, as
+the configuration data set “configures” the logic circuit to
+perform a particular function, and this configuration data set
+can be modified by writing new data in the SRAM cells.
+
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit 200. This interconnect circuit 200 connects a set of
+input data 205 to a set of output data 210. This circuit receives
+configuration data bits 215 that are stored in a set of SRAM
+cells 220. The configuration bits specify how the interconnect
+circuit should connect the input data set to the output data set.
+The interconnect circuit 200 is said to be configurable, as the
+configuration data set “configures” the interconnect circuit to
+use a particular connection scheme that connects the input
+data set to the output data set in a desired manner. Moreover,
+this configuration data set can be modified by writing new
+data in the SRAM cells.
+
+FIG. 3 illustrates one example of the interconnect circuit
+200. This example is a 4-to-1 multiplexer 300. Based on the
+configuration bits 215 that this multiplexer receives, the mul-
+tiplexer 300 passes one of its four inputs 205 to its output 305.
+FIG. 4 illustrates a decoder 400, which is another example of
+the interconnect circuit 200. Based on the configuration bits
+215 that this decoder receives, the decoder 400 passes its one
+
+5
+
+20
+
+25
+
+we
+oa
+
+60
+
+2
+
+input 405 to one or more of its outputs 210, while having the
+outputs that are not connected to the input at a constant value
+(e.g., ground or VDD) or at a high impedance state.
+
+FPGA’s have become popular as their configurable logic
+and interconnect circuits allow the FPGA’s to be adaptively
+configured by system manufacturers for their particular appli-
+cations. Also, in recent years, several configurable IC’s have
+been suggested that are capable of reconfiguration at runtime.
+However, there has not been much innovation regarding IC’s
+that can configure one or more times during one clock cycle.
+Consequently, most reconfigurable IC’s take several cycles
+(e.g., tens, hundreds, or thousands of cycles) to reconfigure.
+
+Recently, some have suggested a new type of configurable
+IC that is called a via programmable gate array (““WPGA”).
+USS. Pat. No. 6,633,182 (“the ?182 patent”) discloses such
+configurable circuits. This patent defines a VPGA as a con-
+figurable IC similar to an FPGA except that in a VPGA the
+programmability is provided by modifying the placement of
+vias rather than modifying data bits stored in a memory. As
+further stated in this patent, in the interconnect structure of a
+VPGA, the programmable interconnect point is a single via,
+which replaces several transistors in an FPGA.
+
+There is a need in the art for configurable IC’s that use
+novel VPGA structures. There is also a need in the art for
+configurable IC’s that can configure at least once during each
+clock cycle. Ideally, the configurable IC can configure mul-
+tiple times within one clock cycle. Such configurability
+would have many advantages, such as enabling an IC to
+perform numerous functions within any given clock cycle.
+
+SUMMARY OF THE INVENTION
+
+Some embodiments of the invention provide a configurable
+integrated circuit (IC). The IC includes at least fifty config-
+urable circuits arranged in an array having a plurality of rows
+and a plurality of columns. Each configurable circuit for
+configurably performing a set of operations. At least a first
+configurable circuit reconfigures at a first reconfiguration
+rate. The first configurable circuit performs a different opera-
+tion each time the first configurable circuit is reconfigured.
+The reconfiguration of the first configurable circuit does not
+follow any sequential progression through the set of opera-
+tions of the first configurable circuit.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for purpose of explanation, sev-
+eral embodiments of the invention are set forth in the follow-
+ing figures.
+
+G. 1 illustrates an example ofa configurable logic circuit.
+GS. 2-4 illustrate several example of configurable inter-
+connect circuits.
+
+G. 3 illustrates one example of the interconnect circuit.
+
+GS. 5 and 6 present two examples of interface circuits of
+
+77
+
+mm
+
+IC’s.
+FIG. 7 illustrates an example of a sub-cycle signal genera-
+tor.
+FIGS. 8-10 present an example that illustrates how a larger,
+slower IC design can be implemented by a smaller, faster IC
+design.
+
+FIG. 11 illustrates a sub-cycle configurable logic circuit of
+some embodiments of the invention.
+
+FIG. 12 illustrates a complex logic circuit that is formed by
+four LUT’s and an interconnect circuit.
+
+FIGS. 13-15 illustrate three logic circuits that are three
+examples of the logic circuit of FIG. 11.
+

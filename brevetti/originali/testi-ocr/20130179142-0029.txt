@@ -1,0 +1,37 @@
+Patent Application Publication Jul. 11, 2013 Sheet 28 of 37. US 2013/0179142 Al
+
+FIG. 25A
+
+1. Generate checkpoint if checkpoint should be generated at current
+simulation time and checkpoint has not been generated earlier, examine
+other local simulations on rollback possibility in only when checkpoint is
+
+generated at the current simulation time, and go to B when there is
+
+rollback possibility
+2. Go to R when current simulation time of local simulation is equal to
+actual forward time and go to E when the current simulation time is equal
+to or greater than simulation end time
+3. Perform simulation using expected input to obtain actual output and
+compare actual output with expected output
+
+$402
+$404 $406
+Set current Is match
+simulation time |_Yes between actual output
+to event time of and expected output
+actual output detected?
+No $408
+a
+
+Temporarily stop simulation and transmit information indicating there is
+rolloack possibility and current simulation time (i.¢., possible rolloack time)
+to other local simulations
+
+1. Obtain current simulation time (i.e., possible rollback time) of each of
+local simulations having rollback possibility
+
+2. Determine whether local simulation requires rollback/roll-forward and
+
+determine actual rolloack time/actual roll-forward time
+

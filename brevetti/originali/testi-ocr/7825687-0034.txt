@@ -1,0 +1,25 @@
+U.S. Patent Nov. 2, 2010 Sheet 28 of 35 US 7,825,687 B2
+
+4505 OST [0] a 4540
+
+XN
+4215 STOfl1]
+al
+STO[1]
+
+4220 STP
+
+4225 STO[2]
+N
+
+se 4230 ©= STO[2]
+
+STI[O]  4255°°-.. 4545
+| _ “OH
+
+4265
+NX
+
+STH!
+
+Figure 45

@@ -1,0 +1,17 @@
+U.S. Patent Jan. 8, 2008 Sheet 24 of 35 US 7,317,331 B2
+
+CLK:
+
+STO[A]
+
+STOLE]
+
+STO[Z]
+
+STO[3]
+
+sT1(2]
+
+STI[3]
+
+Figure 41

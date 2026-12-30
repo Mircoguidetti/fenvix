@@ -1,0 +1,30 @@
+SC Clock <>
+
+1995
+
+1930 Dene SO Gets
+
+som ‘4
+
+\ ST Counter
+
+1910
+
+SC Gate
+(8 static bits)
+
+Select Driver
+
+User SC Gate
+
+SC Clock
+
+Figure 19B
+
+U.S. Patent
+
+Aug. 12, 2014
+
+Sheet 18 of 32
+
+US 8,806,404 B2

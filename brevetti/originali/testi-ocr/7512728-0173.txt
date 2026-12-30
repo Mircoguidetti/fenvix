@@ -1,0 +1,152 @@
+US 7,512,728 B2
+
+139
+
+During the memory access period, the memory Simulation
+system waits for the high and low bank FPGA logic devices
+1201-1204 to put their respective address and control signals
+onto their respective FPGA data buses. These address and
+control signals are latched in by the CTRL_FPGA unit 1200.
+If the operation is a write, address, control, and data signals
+are transported from the FPGA logic devices 1201-1204 to
+their respective SRAM memory devices 1205 and 1206. If the
+operation is a read, address and control signals are transported
+from the FPGA logic devices 1201-1204 to their respective
+SRAM memory devices 1205 and 1206, and data signals are
+transported from the SRAM memory devices 1205, 1205 to
+their respective FPGA logic devices 1201-1204. At the FPGA
+logic device side, the FD bus driver places the address and
+control signals of a memory block onto the FPGA data bus
+(FD bus). If the operation is a write, the write data is placed on
+the FD bus for that memory block. If the operation is a read,
+the double buffer latches in the data for the memory block on
+the FD bus from the SRAM memory device. This operation
+continues for each memory block in each FPGA logic device
+in sequential order one memory block at a time. When all the
+desired memory blocks in an FPGA logic device has been
+accessed, the memory Simulation system proceeds to the next
+FPGA logic device in each bank and begins accessing the
+memory blocks in that FPGA logic device. After all desired
+memory blocks in all FPGA logic devices 1201-1204 have
+been accessed, the memory Simulation write/read cycle is
+complete and the memory Simulation system is idle until the
+onset of the next memory Simulation write/read cycle.
+
+FIG. 57 shows a more detailed block diagram of the
+memory Simulation aspect of the present invention, including
+amore detailed structural diagram of the CTRL_FPGA 1200
+and each logic device that are relevant to memory Simulation.
+FIG. 57 shows the CTRL_FPGA 1200 and a portion of the
+logic device 1203 (which is structurally similar to that of the
+other logic devices 1201, 1202, and 1204). The CTRL_FPGA
+1200 includes the memory finite state machine (MEMFSM)
+1240, AND gate 1241, evaluation (EVAL) counter 1242, a
+low bank memory address/control latch 1243, a low bank
+address/control multiplexer 1244, address counter 1245, a
+high bank memory address/control latch 1247, and a high
+bank address/control multiplexer 1246. Each logic device,
+such as logic device 1203 shown here in FIG. 57, includes an
+evaluation finite state machine (EVALFSMx) 1248, data bus
+multiplexer (FDO_MUXx for the FPGA0 logic device 1203)
+1249. The “x” designation appended to the end of EVALFSM
+identifies the particular logic device (FPGA0, FPGA,
+FPGA2, FPGA3) with which it is associated, where “x” is a
+number from 0 to 3 in this example. Thus, EVALFSM0 is
+associated with the FPGA0 logic device 1203. In general,
+each logic device is associated with some number x and as N
+logic devices are used, the “x” represents a number from 0 to
+N-1.
+
+In each logic device 1201-1204, numerous memory blocks
+are associated with the configured and mapped user design.
+Thus, memory block interface 1253 in the user’s logic pro-
+vides a means for the computing system to access the desired
+memory block in the array of FPGA logic devices. The
+memory block interface 1253 also provides memory write
+data on bus 1295 to the FPGA data bus multiplexer (FDO_
+MUXx) 1249 and receives memory read data on bus 1297
+from the memory read data double buffer 1251.
+
+A memory block data/logic interface 1298 is provided in
+each FPGA logic device. Each of these memory block data/
+logic interface 1298 is coupled to the FPGA data bus multi-
+plexer (FDO_MUXx) 1249, the evaluation finite state
+machine (EVALFSMx) 1248, and the FPGA bus FD[63:0].
+
+25
+
+30
+
+35
+
+140
+
+The memory block data/logic interface 1298 includes a
+memory read data double buffer 1251, the address offset unit
+1250, the memory model 1252, and the memory block inter-
+face for each memory block N (mem_block_N) 1253 which
+are all repeated in any given FPGA logic device 1201-1204
+for each memory block N. Thus, for five memory blocks, five
+sets of the memory block data/logic interface 1298 are pro-
+vided; that is, five sets of the memory read data double buffer
+1251, the address offset unit 1250, the memory model 1252,
+and the memory block interface for each memory block N
+(mem_block_N) 1253 are provided.
+
+Like EVALFSM«x, the “x” in FDO_MUX«x identifies the
+particular logic device (FPGA0, FPGA1, FPGA2, FPGA3)
+with which it is associated, where “x” is a number from 0 to
+3. The output of FDO_MUXx 1249 is provided on bus 1282
+which is coupled to the high bank bus FD[63:32] or the low
+bank bus FD[31:0] depending on which chip (FPGAO,
+FPGA1, FPGA2, FPGA3) is associated with the FDO_
+MUXx 1249. In FIG. 57, FDO_MUXx is FDO_MUX0,
+which is associated with low bank logic device FPGA0 1203.
+Hence, the output on bus 1282 is provided to low bank bus
+FD{[31:0]. Portions of the bus 1283 are used for transporting
+read data from the high bank FD[63:32] or low bank FD[31:0]
+bus to the read bus 1283 for input to the memory read data
+double buffer 1251. Hence, write data is transported out via
+FDO_MUX0 1249 from the memory block in each logic
+device 1201-1204 to the high bank FD[63:32] or low bank
+FD[31:0] bus, and read data is transported in to the memory
+read data double buffer 1251 from the high bank FD[63:32] or
+low bank FD[31:0] bus via read bus 1283. The memory read
+data double buffer provides a double buffered mechanism to
+latch data in the first buffer and then buffered again to get the
+latched data out at the same time to minimize skew. This
+memory read data double buffer 1251 will be discussed in
+more detail below.
+
+Returning to the memory model 1252, it converts the user’s
+memory type to the memory Simulation system’s SRAM
+type. Because the memory type in the user’s design can vary
+from one type to another, this memory block interface 1253
+can also be unique to the user’s design. For example, the
+user’s memory type may be DRAM, flash memory, or
+EEPROM. However, in all variations of the memory block
+interface 1253, memory addresses and control signals (e.g.,
+read, write, chip select, mem_clk) are provided. One embodi-
+ment of the memory Simulation aspect of the present inven-
+tion converts the user’s memory type to the SRAM type used
+in the memory Simulation system. If the user’s memory type
+is SRAM, the conversion to an SRAM type memory model is
+quite simple. Thus, memory addresses and control signals are
+provided on bus 1296 to the memory model 1252, which
+performs the conversion.
+
+The memory model 1252 provides memory block address
+information on bus 1293 and control information on bus
+1292. Address offset unit 1250 receives address information
+for the various memory blocks and provides a modified offset
+address on bus 1291 from the original address on bus 1293.
+The offset is necessary because certain memory blocks’
+addresses may overlap each other. For example, one memory
+block may use and reside in space 0-2K, whereas another
+memory block may use and reside in space 0-3K. Because
+both memory blocks overlap in space 0-2K, individual
+addressing may be difficult without some sort of address
+offsetting mechanism. Thus, the first memory block may use
+and reside in space 0-2K, while the second memory block
+may use and reside in the space above 2K and up to 5K. The
+offset addresses from address offset unit 1250 and the control

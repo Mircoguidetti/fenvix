@@ -1,0 +1,74 @@
+U.S. Patent Mar. 31, 2009 Sheet 28 of 102 US 7,512,728 B2
+
+module register (clock, reset, d, q);
+input clock, d, reset;
+
+output q;
+
+reg q;
+
+always@(postedge clock or negedge reset) Register Definition
+if(~reset)
+q=0 “— ooo
+else
+q=d;
+
+endmodule
+
+module example;
+wire d1, d2, d3; wire interconnection info
+
+ware q1, 42, q3; e907
+
+reg sigin, + Test-bench input — 908
+wire sigout, <—————— Test-bench output ~ 909
+reg clk, reset;
+
+$1 register reg 1 (clk, reset, d1, q1);
+$2 register reg 2 (clk, reset, d2, q2); Register component
+$3 register reg 3 (clk, reset, d3, q3); me 904
+
+S4 assign d1 = sigin * q3;
+
+$6 assign d2 = q1 “3; Combinational component
+S6 assign d3 = q2 * q3; me
+
+$7 assign signout = q3; 902
+
+/t a clock generator
+always
+begin
+clk = 0; Clock component
+#5; |
+clk = 1; 903
+#5;
+end
+
+$8 |
+Ha signal generator
+always
+be Test-bench component (Driver)
+sigin = $random; *~ 904
+
+— FIG, 28
+
+initial
+begin
+reset = bi Test-bench component (initialization)
+sigin = 0;
+#1: *— 905
+reset = 1;
+#5;
+
+$monitor($time, "%b, %b”, sigin, sigout); .
+#1000 Sfinish: Test-bench component (monitor)
+
+end a 908
+end module
+
+$9
+
+$10
+
+$11
+$12

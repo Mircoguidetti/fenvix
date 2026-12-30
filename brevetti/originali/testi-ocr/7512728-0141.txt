@@ -1,0 +1,156 @@
+US 7,512,728 B2
+
+75
+
+third board 1553 to the FPGA logic device 1577 in board
+1551. With respect to connectors 1589 and 1590, such an
+interconnect is not symmetrical. Similarly, interconnect 1600
+is not symmetrical with respect to connectors 1589 and 1590
+because it connects FPGA logic device 1577 to the termina-
+tion 1591, which connects to FPGA logic device 1577 via
+interconnect 1601. Other similar interconnects exist which
+further shows the non-symmetry.
+
+As a result of this non-symmetry, the interconnects are
+routed through the inter-board connectors in two different
+ways—one for symmetric interconnects like interconnect
+1515 and another for non-symmetric interconnects like inter-
+connects 1603 and 1600. The interconnection routing scheme
+is shown in FIGS. 40(A) and 40(B).
+
+In FIG, 39, an example of a direct-neighbor connection
+within a single board is interconnect 1543 which couples
+logic device 1570 to logic device 1571 along the east-west
+direction in board 1555. Another example of a direct-neigh-
+bor connection within a single board is interconnect 1607
+which couples logic device 1573 to logic device 1576 in board
+1554. An example of a direct-neighbor connection between
+two different boards is interconnect 1545 which couples logic
+device 1570 in board 1555 to logic device 1574 in board 1554
+via connectors 1583 and 1584 along the north-south direc-
+tion. Here, two inter-board connectors 1583 and 1584 are
+used to transport signals across.
+
+An example of a one-hop interconnect within a single
+board is interconnect 1544 which couples logic device 1570
+to logic device 1572 in board 1555 along the east-west direc-
+tion. An example of a one-hop interconnect between two
+different boards is interconnect 1599 which couples logic
+device 1565 in board 1556 to logic device 1573 in board 1554
+via connectors 1581 to 1584. Here, four inter-board connec-
+tors 1581 to 1584 are used to transport signals across.
+
+Some boards, especially those positioned at the north-
+south ends on the motherboard, also contain 10-ohm R-packs
+to terminate some connections. Thus, the sixth board 1556
+includes the 10-ohm R-pack connectors 1557 to 1560, and the
+first board 1551 includes the 10-ohm R-pack connectors 1591
+to 1594. The sixth board 1556 contains R-pack connector
+1557 for interconnects 1970 and 1971, R-pack connector
+1558 for interconnects 1972 and 1541, R-pack connector
+1559 for interconnects 1973 and 1974, and R-pack connector
+1560 for interconnects 1975 and 1976. Moreover, intercon-
+nects 1561 to 1564 are not connected to anything. These
+north-south interconnections, unlike the east-west torus-type
+interconnections, are arranged in mesh-type fashion.
+
+These mesh terminations increase the number of north-
+south direct interconnections, Otherwise, the interconnec-
+tions at north and south edges of the FPGA mesh will be all
+wasted. For example, FPGA logic devices 1511 and 1577
+already have one set of direct interconnection 1515. Addi-
+tional interconnections are also provided for these two FPGA
+logic devices via R-pack 1591 and interconnects 1600 and
+1601; that is, R-pack 1591 connects interconnects 1600 and
+1601 together. This increases the number of direct connec-
+tions between FPGA logic devices 1511 and 1577.
+
+Inter-board connections are also provided. Logic devices
+1577, 1578, 1579, and 1580 on board 1551 are coupled to
+logic devices 1511, 1512, 1513, and 1514 on board 1552 via
+interconnects 1515, 1516, 1517, and 1518 and inter-board
+connectors 1589 and 1590. Thus, interconnect 1515 couples
+the logic device 1511 on board 1552 to logic device 1577 on
+board 1551 via connectors 1589 and 1590; interconnect 1516
+couples the logic device 1512 on board 1552 to logic device
+1578 on board 1551 via connectors 1589 and 1590; intercon-
+nect 1517 couples the logic device 1513 on board 1552 to
+
+76
+
+logic device 1579 on board 1551 via connectors 1589 and
+1590; and interconnect 1518 couples the logic device 1514 on
+board 1552 to logic device 1580 on board 1551 via connectors
+1589 and 1590.
+
+Some interconnects such as interconnects 1595, 1596,
+1597, and 1598 are not coupled to anything because they are
+not used. However, as mentioned above with respect to logic
+devices 1511 and 1577, R-pack 1591 connects interconnects
+1600 and 1601 to increase the number of north-south inter-
+connects.
+
+A dual-board embodiment of the present invention is illus-
+trated in FIG. 44. In the dual-board embodiment of the presen
+invention, only two boards are necessary to model the user’s
+design in the Simulation system. Like the six-board configu-
+ration of FIG. 39, the dual-board configuration of FIG. 44
+uses the same two boards for “bookends”—board1 1551 and
+board6 1556, which are provided on a motherboard as part 0
+the reconfigurable hardware unit 20 in FIG. 1. In FIG. 44, one
+bookend board is board1 and the second bookend board is
+board6. Board6 is used in FIG. 44 to show its similarity to
+board6 in FIG. 39; that is, the bookend boards like board1 and
+board6 should have the requisite terminations for the north-
+south mesh connections.
+
+This dual-board configuration contains four FPGA logic
+devices 1577 (FPGAOD), 1578 (FPGA1), 1579 (FPGA2), and
+1580 (FPGA3) on board1 1551, and four FPGA logic devices
+1565 (FPGAO), 1566 (FPGA1), 1567 (FPGA2), and 1568
+(FPGA3) on board6 1556. These two boards are connected by
+inter-board connectors 1581 and 1590.
+
+These boards contain 10-ohm R-packs to terminate some
+connections. For the dual-board embodiment, both boards are
+the “bookend” boards. Board 1551 contains 10-ohm R-pack
+connectors 1591, 1592, 1593, and 1594 as resistive termina-
+tions. The second board 1556 also contains the 10-ohm
+R-pack connectors 1557 to 1560.
+
+Board 1551 has connector 1590 and board 1556 has con-
+nector 1581 for inter-board communication. The intercon-
+nects that cross from one board to another, such as intercon-
+nects 1600, 1971, 1977, 1541, and 1540, go through these
+connectors 1590 and 1581; in other words, the inter-board
+connectors 1590 and 1581 enable the interconnects 1600,
+1971, 1977, 1541, and 1540 to make the connection between.
+one component on one board and another component on
+another board. The inter-board connectors 1590 and 1581
+carry control data and control signals on the FPGA buses.
+
+For four-board configurations, board1 and board6 provide
+
+he bookend boards, while board2 1552 and board3 1553 (see
+FIG. 39) are the intermediate boards. When coupled to the
+motherboard in accordance with the present invention (to be
+discussed with respect to FIGS. 38(A) and 38(B)), board] and
+board2 are paired and board3 and board6 are paired.
+For six-board configurations, board1 and board6 provide
+the bookend boards as discussed above, while board2 1552,
+board3 1553, board4 1554, and board5 1555 (see FIG. 39) are
+the intermediate boards. When coupled to the motherboard in
+accordance with the present invention (to be discussed with
+respect to FIGS. 38(A) and 38(B)), board1 and board2 are
+paired, board3 and board4 are paired, and board5 and board6
+are paired.
+
+More boards can be provided as necessary. However,
+regardless of the number of boards that will be added to the
+system, the bookend boards (such board1 and board6 of FIG.
+39) should have the requisite terminations that complete the
+mesh array connections. In one embodiment, the minimum
+configuration is the dual-board configuration of FIG. 44.
+More boards can be added by two-board increments. If the
+initial configuration had board1 and board6, a future modifi-
+

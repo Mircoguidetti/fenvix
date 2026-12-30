@@ -1,0 +1,158 @@
+US 8,806,404 B2
+
+39
+
+and routing processes increased the cost for placing any con-
+figuration in a row that was otherwise “don’t care”. That
+description did not consider the specific configurations to be
+placed when increasing the cost of placing configurations, but
+instead increase or decrease the cost based on how full or
+“don’t care” the rows were.
+
+However, the placement and routing processes of some
+embodiments do not use “full” or “don’t care” as the only
+relevant conditions for determining the cost of placement. As
+previously described, in some embodiments, a select driver
+can be gated (skipping the reconfiguration) for a row in which
+the configuration does not change from one sub-cycle to the
+next. Also as previously noted, configurations can be
+unchanging either because they are “don’t care” configura-
+tions or because they are matching configurations. Therefore,
+the placement and routing processes of some embodiments
+increase the cost of placing non-matching configurations in a
+mostly “don’t care” row. However, the placement and routing
+processes of such embodiments do not increase the cost of
+placing a matching configuration in a mostly “don’t care”
+row. In fact, the placement and routing processes of some
+embodiments actually decrease the cost for placing matching
+configuration. That is, the placement and routing processes of
+such embodiments preferentially select “matching” configu-
+rations as much as or more than preferentially selecting
+“don’t care” configurations. Placement and routing processes
+of other embodiments increase the cost of placing matching
+configurations, but do not increase the cost for placing match-
+ing configurations as much as they increase the cost for plac-
+ing non-matching configurations.
+
+C. Post Placement and Routing Processing
+
+The placement and routing processes of some embodi-
+ments add additional operations after initial placement and
+routing that changes the initially determined layout to reduce
+the number of times that rows of circuits with common select
+drivers have to be reconfigured. FIG. 21 illustrates a process
+2100 of some embodiments that reduces the number of con-
+figuration changes in a placed row. Some operations of FIG.
+21 are illustrated with respect to FIGS. 22, 23, 24, and 25.
+
+The process 2100 includes an operation that swaps con-
+figurations of two reconfigurable circuits in the layout. FIGS.
+22 and 23 illustrate part of a layout of planned configurations
+before and after the planned configurations of LUTs in the
+layout are swapped. The planned configurations in these fig-
+ures show the starting and ending states of two rows of LUTs
+(e.g., representing two rows on the IC, each row with its own
+select driver) in a layout that has already been placed. FIGS.
+22 and 23 show how a post-placement process “empties” a
+sub-cycle of a LUT row. Specifically, the figures show how
+the process 2100 swaps an unmatching configuration for a
+matching configuration taken from another row. In some
+embodiments, a LUT configuration can be partly identical
+and partly “don’t care”. For example, ina given sub-cycle, the
+first four configuration bits ofa LUT with eight configuration
+bits could be “0101” while the last four configuration bits
+could all be “don’t care”. Such a configuration would match
+any LUT with the first four bits “0101” (e.g., configuration
+“O10luuuv” would match either “01011111” or
+“01011010°). However, as is the case in FIGS. 22 and 23, in
+some embodiments, each recontigurable circuit (e.g.,a LUT)
+either has all of its configuration bits defined or all of its
+configuration bits “don’t care” in any given sub-cycle. Such
+embodiments do not have reconfigurable circuits (e.g., LUTs)
+with some configuration bits defined and some configuration
+bits “don’t care”.
+
+FIG. 22 includes pre-swap LUT row 2210, pre-swap LUT
+row 2220, post-swap LUT row 2230, and post-swap LUT row
+
+30
+
+fon
+3
+
+65
+
+40
+
+2240. LUT rows 2210 and 2230 include LUTs 2212 and
+2214. LUT rows 2220 and 2240 include LUT 2222. The
+layout’s planned configuration bits for the LUTs, before and
+after the placement and routing process swaps them, are
+shown in two adjacent sub-cycles. FIG. 23 includes pre-swap
+LUT row 2310, pre-swap LUT row 2320, post-swap LUT row
+2330, and post-swap LUT row 2340. LUT rows 2310 and
+2330 include LUTs 2312 and 2314. LUT rows 2320 and 2340
+include LUT 2322. Configuration bits for the LUTs before
+and after the swaps are shown in two adjacent sub-cycles.
+Configurable circuits in the layout that are not used in one
+sub-cycle are defined in some embodiments to be the same
+configuration as an adjacent sub-cycle, but the placement and
+routing processes keep track of their “unused” status and
+update the configurations when they are moved. In FIG. 23,
+the unused status of LUT 2322 is indicated by the “u” over the
+configuration bits in pre-swap sub-cycle 1 for LUT 2322 and
+post-swap sub-cycle 1 for LUT 2312. FIGS. 22 and 23 show
+two rows, two configurable circuits per row and two sub-
+cycles. In the IC of some embodiments, larger numbers of
+rows, configurable circuits per row, or sub-cycles are used.
+The IC of some embodiments uses multiple circuit types in a
+given row of circuits with a common select driver. For
+example, the IC of some embodiments has a row that is driven
+by a common select driver in which the row contains both
+RMU<Xs and LUTs. Further descriptions of the elements of
+these figures will be provided in context of process 2100 of
+FIG. 21.
+
+The process 2100 identifies rows of circuits in the layout
+whose planned set of reconfigurations can be changed in
+order to increase the number of rows that can skip one or more
+reconfigurations. The process 2100 begins by identifying (at
+2110) a row with adjacent sub-cycles that have the most
+matching configurations. As mentioned above, configura-
+tions ofa circuit “match” from one sub-cycle to the next ifthe
+configuration is an identical configuration, or an unused con-
+figuration.
+
+In FIG. 22, pre-swap LUT row 2210 includes LUT 2214,
+which keeps the same configuration from sub-cycle 0 to sub-
+cycle 1. Pre-swap LUT row 2210 also has LUT 2212. Before
+the swap, the planned configuration of LUT 2212 in sub-cycle
+0 is different from the planned configuration of the same LUT
+2212 insub-cycle 1. Before the swap, LUT 2212 changes two
+of its bits from sub-cycle 0 to sub-cycle 1. Because LUT row
+2210 uses common select lines (not shown) for both LUTs
+2212 and 2214, the reconfiguration of LUT 2212 would
+necessitate changing the common select lines (in sub-cycle 1)
+of both LUTs 2212 and 2214. Similarly, in FIG. 23 pre-swap
+LUT row 2310 includes LUT 2314, which keeps the same
+configuration from sub-cycle 0 to sub-cycle 1. Pre-swap LUT
+row 2310 also has LUT 2312, which changes two configura-
+tion bits from sub-cycle 0 to sub-cycle 1. Because LUT row
+2310 uses common select lines (not shown) for both LUT
+2312 and LUT 2314, the reconfiguration of LUT 2312 would
+necessitate changing the common select lines (in sub-cycle 1)
+of both LUTs 2312 and 2314.
+
+Once a pair of sub-cycles fora row is identified with mostly
+matching configurations (in operation 2110), the process
+2100 identifies (at 2120) which configurable circuits in that
+row don’t match (i.e., are planned to reconfigure from one
+sub-cycle to the next). For example, in FIG. 22, the process
+would identify LUT 2212 as not matching because it recon-
+figures from sub-cycle 0 to sub-cycle 1. In FIG. 23, the pro-
+cess would identify LUT 2312 as not matching because it
+reconfigures from sub-cycle 0 to sub-cycle 1.
+
+Returning to FIG. 21, the process 2100 then swaps (at
+2130) one of the configurations of the reconfiguring recon-
+

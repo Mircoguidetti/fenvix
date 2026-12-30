@@ -1,0 +1,18 @@
+U.S. Patent Oct. 13, 1998 Sheet 19 of 46 5,822,564
+
+188
+
+SCANIN (SIN)
+
+180
+
+158
+
+160
+
+188
+
+160
+SCANOUT (SOUT)
+
+FIG, 23

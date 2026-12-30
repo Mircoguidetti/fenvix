@@ -1,0 +1,172 @@
+US 8,434,045 Bl
+
+21
+
+inputs. In FIG. 39 the leftmost input of each tile 20-35 is
+selected. The leftmost input of each destination tile 20-35 is
+connected to the output of a tile 40-55 four rows above and in
+the same column as the destination tile. Selecting the leftmost
+input of each tile 20-35 thus shifts the 16-bit word by zero
+bits, leaving the same 16-bit word on tiles 20-35 as were
+originally on tiles 40-55. Subsequently, the second input from
+the left is selected for tiles 0-15. The second input from the
+left of each destination tile 0-15 is connected to the output of
+a tile 20-35 three rows above and one column to the right of
+the destination tile. Selecting the second from the left input of
+each tile 0-15 thus shifts the 16-bit word by one bit to the left.
+Thus the net result of passing through the selected connectors
+is to shift the 16-bit word one bit to the left from where it had
+been on tiles 40-55. Representing each bit as a letter, with
+gaps for clarity, the results of the shifts would be:
+
+Tiles 40-55: ABCD EFGH IJIKL MNPQ
+
+Tiles 20-35: ABCD EFGH IJIKL MNPQ
+
+Tiles 0-15: BCDE FGHI JKLM NPQO
+
+The zero in the bit streams indicated above indicates a
+position that has no original bit to shift into it. The zeros in the
+bit streams indicated below are there for the same reason. As
+stated above, other fill in methods besides putting in zeros are
+also within the scope of the present invention.
+
+In FIG, 40 the second from the left input of each tile 20-35
+is selected. Selecting the second from the left input of each tile
+20-35 shifts the 16-bit word by four bits to the left. Subse-
+quently, the third input from the left is selected for tiles 0-15.
+Selecting the third from the left input of each tile 0-15 shifts
+the 16-bit word by two bits to the left. Thus the net result of
+passing through the selected connectors is to shift the 16-bit
+word six bits to the left from where it had been on tiles 40-55.
+Representing each bit as a letter, with gaps for clarity, the
+results of the shifts would be:
+
+Tiles 40-55: ABCD EFGH IJIKL MNPQ
+
+Tiles 20-35: EFGH IJKL MNPQ 0000
+
+Tiles 0-15: GHIJ KLMN PQO0 0000
+
+InFIG. 41 selecting the third from the left input of each tile
+20-35 shifts the 16-bit word by eight bits to the left. Selecting
+the rightmost input of each tile 0-15 shifts the 16-bit word by
+three bits to the left. Thus the net result of passing through the
+selected connectors is to shift the 16-bit word eleven bits to
+the left from where it had been on tiles 40-55. Representing
+each bit as a letter, with gaps for clarity, the results of the shifts
+would be:
+
+Tiles 40-55: ABCD EFGH IJKL MNPQ
+
+Tiles 20-35: IJKL MNPQ 0000 0000
+
+Tiles 0-15: LMNP Q000 0000 0000
+
+In FIG. 42 selecting the rightmost input of each tile 20-35
+shifts the 16-bit word by twelve bits to the left. Selecting the
+leftmost input of each tile 0-15 shifts the 16-bit word by zero
+bits to the left. Thus the net result of passing through the
+selected connectors is to shift the 16-bit word twelve bits to
+the left from where it had been on tiles 40-55. Representing
+each bit as a letter, with gaps for clarity, the results of the shifts
+would be:
+
+Tiles 40-55: ABCD EFGH ITKL MNPQ
+
+Tiles 20-35: MNPQ 0000 0000 0000
+
+Tiles 0-15: MNPQ 0000 0000 0000
+
+By combining appropriate selections of inputs in tiles
+20-35 and 0-15 the 16-bit word on tiles 40-55 can be shifted
+by any number of bits from zero to 16. It will be clear to those
+skilled in the art that by adding additional layers of multiplex-
+ers and parallel connections, that barrel shifting can be per-
+formed on still longer words. For example, a 64-bit wide
+barrel shifter can be implemented by taking four, side by side
+16 bit barrel shifters, and adding another layer with connec-
+
+35
+
+45
+
+w
+2
+
+22
+
+tions offset by zero, sixteen, thirty-two, and forty-eight col-
+umns. The added layer could be added above, below or
+between the already described layers of the 16-bit barrel
+shifter.
+
+The barrel shifter shown in the preceding figures is capable
+of providing shifts to the left (or a shift of zero), but it will be
+clear to those skilled in the art that similar barrel shifters can
+be created that provide shifts to the right, and barrel shifters
+that optionally provide shifts in either direction. One example
+of a barrel shifter that optionally provides shifts in either
+direction is illustrated in FIG. 43.
+
+4. Alternate Embodiments of Barrel Shifters
+
+The figures illustrating the previously described embodi-
+ments of barrel shifters showed the set of tiles containing the
+shifted word as being directly beneath the set of tiles contain-
+ing the original word. The tile corresponding to the most
+significant bit in the shifted word was directly below the tile
+corresponding to the most significant bit in the original word,
+and so on. However, in other embodiments the set of tiles
+containing the shifted word may itself be offset by one or
+more columns, such that the tile corresponding to the most
+significant bit ofthe shifted word is no longer directly beneath
+the tile corresponding to the most significant bit of the origi-
+nal word, and so on. Thus, in some embodiments, a shift ofa
+word within a data path may coincide with a shift of the data
+path itself.
+
+The figures indicated above also showed the larger shift
+first, followed by a smaller shift. It will be clear to one of
+ordinary skill in the art that other embodiments may have the
+smaller shift first followed by the larger shift.
+
+The figures illustrating the previously described embodi-
+ments also showed (among others) parallel NNOCs (12,4)
+that directly connected distant tiles. In some other embodi-
+ments, distant tiles may be connected by combinations of
+shorter sets of NNOCs, such as those shown in FIG. 44. This
+figure shows four parallel NNOCs (6,2) 4415, connecting tile
+set 4410 to tile set 4420, and four parallel NNOCs (6,3) 4425
+connecting tile set 4420 to tile set 4430. The figure shows
+exploded views of one tile in tile set 4410, one tile in tile set
+4420 and one tile in tile set 4430. The connection passes
+through an RMUX 4440 in the exploded tile 4420a. In some
+embodiments, where a barrel-shifter uses direct NNOCs for
+shorter connections and pairs of NNOCs (as shown in FIG.
+44) for longer connections, RMUXs and parallel intra-tile
+connections are used in the destination tiles of the shorter
+connections, such as those shown in FIG. 45. The use of such
+RMUxXs and intra-tile connections insures that the time it
+takes for data to get from one layer to another is close to the
+same.
+
+Most of the delay in passing a signal from one tile to
+another comes from the logic and routing circuits rather than
+the direct connections. Therefore adding an extra multiplexer
+to one data path (as shown in FIG. 44) but not to another data
+path may result in longer delays for one path than another. In
+some embodiments where such disparities are to be avoided,
+an extra multiplexer may be placed in a path that would
+otherwise not need one.
+
+FIG. 45 illustrates the addition of a multiplexer to a data
+path of some embodiments. The figure shows NNOCs (4,5)
+4515 connecting tile set 4510 to tile set 4530. The exploded
+view of tile 4530¢ shows that the NNOC (4,5) 4515 from tile
+set 4510 connects to RMUX 4540. The exploded view also
+shows that the outputs of RMUX 4540 connects to IMUX
+4550 through intra-tile connection 4545 (connection 4545 is
+repeated as a parallel intra-tile connection on each tile of tile
+set 4530, but not shown in the figure). The set of connections
+(NNOCs 4515 and intra tile connections 4545) ensures that

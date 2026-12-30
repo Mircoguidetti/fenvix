@@ -1,0 +1,20 @@
+U.S. Patent Jun. 4, 2013 Sheet 34 of 52 US 8,456,190 B2
+
+Clock Cycle 1_
+
+Libr iat PLT LL
+
+_ Clock Cycle 2
+
+sy
+
+Clock Cycle 3_
+I {
+
+q oa C
+| | I | \ | |
+-! Loe --! — -- --
+
+—
+
+Figure 34B

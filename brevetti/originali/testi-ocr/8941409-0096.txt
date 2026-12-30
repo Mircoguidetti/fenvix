@@ -1,0 +1,156 @@
+US 8,941,409 B2
+
+45
+
+data path following the output of the multiplexer 3910, a
+delay chain 3985 is inserted into the configuration retrieval
+circuitry of multiplexer 3910.
+
+t will be evident to one of ordinary skill in the art that the
+various components and functionality of FIG. 39 may be
+implemented differently without diverging from the essence
+of the invention. For example, other implementations of con-
+duit may replace the implementation of master-slave flip-flop
+in sections 3975 and 3980 with another type of flip-flop.
+
+n some embodiments, the clocked storage element in the
+KMUX is implemented by a pair of configurable master-slave
+latches. In some of these embodiments, the 2:1 output multi-
+plexer (such as 3820) as well as the direct connection (such as
+3860) connecting the source multiplexer with the output mul-
+tiplexer are not needed. FIG. 40 illustrates such an alternative
+embodiments of the KMUX.
+
+FIG. 40 illustrates a routing fabric section 4000 that
+includes a pair of configurable master-slave latches 4050 and
+4060 as its clocked storage. The routing fabric section 4000
+distributes an output signal of a source routing circuit 4010
+through a path 4005 to a destination circuit 4020. The source
+routing circuit 4010 can be an input-select circuit for a logic
+circuit, a routing multiplexer (RMUX), or some other type of
+circuit. The path 4005 includes the first (master) latch 4050
+and the second (slave) latch 4060. The operations of the
+latches 4050 and 4060 are controlled by a configuration sig-
+nal C from configuration data 4080. The source routing cir-
+cuit 4010 is controlled configuration signal from a configu-
+ration data 4085.
+
+The routing fabric section 4000 performs the same func-
+tionality as the routing fabric section 3800 described above by
+reference to FIG. 38. However, as illustrated in this figure, the
+configuration signal C has been moved to control the latches
+4050 and 4060. When the configuration signal C is set to one
+value, the latches 4050 and 4060 act as a master-slave flip-flop
+and are controlled by a clock signal. When the configuration
+signal C is switched to another value, the output signal of the
+routing circuit 4010 passes transparently through the latches
+4050 and 4060. As a result, there is no need to have a separate
+transparent or bypass wire for the routing fabric section 4000
+in order to provide a transparent path from the routing circuit
+4010 to the destination circuit 4020. In addition, the routing
+fabric section 4000 does not need a destination multiplexer to
+select between two output paths, thus removes the delay
+caused by the multiplexer. In some embodiments, the master-
+slave latches 4050 and 4060 are jointly referred to as KMUX.
+
+Tn some embodiments, the configuration data controlling
+the source routing circuit 4010 as well as the latches 4050 and
+4060 comes at least partly from a configuration data storage
+of the IC (such as the configuration data storage 4080 and
+4085). In some embodiments, the data in the configuration
+data storage comes from memory devices of an electronic
+device on which the IC is a component. In some embodiments
+(e.g., some embodiments that are not runtime reconfig-
+urable), the configuration data storages store one configura-
+tion data set (e.g., one bit or more than one bit) for all clock
+cycles. In other embodiments (e.g., embodiments that are
+runtime reconfigurable and have runtime reconfigurable cir-
+cuits), the configuration data storages store multiple configu-
+ration data sets, with each set defining the operations of the
+storage element and destination circuit during differing clock
+cycles. These differing clock cycles might be different user
+design clock cycles, or different sub-cycles of a user design
+clock cycle or some other clock cycle.
+
+For some embodiments, FIG. 41 illustrates an example
+implementation of the routing fabric section 4000 of FIG. 40.
+As shown in this figure, the circuit 4100 includes the source
+
+we
+oa
+
+46
+multiplexer 4010, a delay chain 4185, and the master latch
+4050 and the slave latch 4060. The master latch 4050 includes
+a tri-state inverter 4125, a first transmission gate 4130, a first
+pair of NAND gates 4135 and 4140. The slave latch 4060
+includes a tri-state inverter 4145, a second transmission gate
+4150, and a second pair of NAND gates 4155 and 4160.
+
+The source multiplexer 4110 is tightly coupled to the rest of
+the circuit 4100. In some embodiments, some other types of
+circuits, e.g., a LU'T, act as the source of data to the master
+latch 4050. If another type of circuit is used as the source of
+data, it is also tightly coupled to the rest of the circuit 4100.
+
+The latches 4050 and 4060 are two latches connected in
+series to form a master-slave flip flop that perform similar
+function as the conduit 3830 in FIG. 38. In master latch 4050,
+the tri-state inverter 4125 drives the output of multiplexer
+4110 to one of the inputs of NAND gate 4140, which in turn
+drives it to NAND gate 4135. The NAND gate 4140 has
+another input that is driven by an active low set signal, while
+the NAND gate 4135 has another input that is driven by an
+active low reset signal. The NAND gate 4135 in turn drives
+the transmission gate 4130. The output of transmission gate
+4130 shares the same wire as the output of tri-state inverter
+4125 to form an input of the NAND gate 4140.
+
+The transmission gate 4130 is enabled by the negative
+value of clk +C, where clk is the clock signal and C is a
+configuration signal. When both the clock signal and the
+configuration signal C are low, the transmission gate 4130
+conducts current. When the clock signal is high, the transmis-
+sion gate 4130 is in ahigh impedance state, effectively remov-
+ing the output from the transmission gate 4130. The positive
+value of clk +C controls tri-state inverter 4125. When the
+clock signal is high, the tri-state inverter 4125 is turned on.
+When both the clock signal and the configuration signal C are
+low, the tri-state inverter 4125 is turned off.
+
+Because the negative value of clk +C enables the transmis-
+sion gate 4130 and the positive value of clk +C enables
+tri-state inverter 4125, the transmission gate 4130 and the
+tri-state inverter 4125 will not conduct current at the same
+time. So there will not be any short circuit even though their
+outputs share the same wire.
+
+When the set and reset signals are both high (i.e., de-
+asserted, since set and reset are both active low signals in this
+example), whatever value comes in as input of NAND gate
+4140 will reach the input of transmission gate 4130. So forthe
+latch 4050 to function normally (i.e., storing or passing sig-
+nals from source to the output 4120 of the circuit 4100), the
+set and reset signals must remain high (i.e., inactive).
+
+In the slave latch 4060, the tri-state inverter 4145 drives the
+output of NAND gate 4140 to one of the inputs of NAND gate
+4160, which in turn drives it to NAND gate 4155. The NAND
+gate 4155 has another input that is driven by an active-low set
+signal, while the NAND gate 4160 has another input that is
+driven by an active-low reset signal. The NAND gate 4155 in
+turn drives the transmission gate 4150. The output of trans-
+mission gate 4150 shares the same wire as the output of
+tri-state inverter 4145 to form an input of the NAND gate
+4160.
+
+The transmission gate 4150 is enabled by the positive value
+ofclk@C. When the clock signal is high and the configuration
+signal C is low, the transmission gate 4150 conducts current.
+When the clock signal is low, the transmission gate 4150 is in
+high impedance state, effectively removing the output from
+the transmission gate 4150. The negative value of clk@®C
+controls tri-state inverter 4145. When the clock signal is low,
+the tri-state inverter 4145 is turned on (i.e., conducts current).
+When the clock signal is high and the configuration signal C
+is low, the tri-state inverter 4145 is turned off.

@@ -1,0 +1,165 @@
+US 7,512,728 B2
+
+125
+
+slice is also long enough such that sufficient operations are
+executed before the Simulation server’s scheduler interrupts
+one user or process to swap in and execute the new user’s job.
+In one embodiment, the default time slice is 5 seconds and is
+user settable. In one embodiment, the scheduler makes spe-
+cific calls to the operating system’s built-in scheduler.
+
+FIG. 45 shows a non-network environment with a multi-
+processor workstation in accordance with one embodiment of
+the present invention. FIG. 45 is a variation of FIG. 1, and
+accordingly, like reference numerals will be used for like
+components/units. Workstation 1100 includes local bus 1105,
+a host/PCI bridge 1106, memory bus 1107, and main memory
+1108. A cache memory subsystem (not shown) may also be
+provided. Other user interface units (e.g., monitor, keyboard)
+are also provided but not shown in FIG. 45. Workstation 1100
+also includes multiple microprocessors 1101, 1102, 1103,
+and 1104 coupled to the local bus 1105 via a scheduler 1117
+and connections/path 1118. As known to those skilled in the
+art, an operating system 1121 provides the user-hardware
+interface foundation for the entire computing environment for
+managing files and allocating resources for the various users,
+processes, and devices in the computing environment. For
+conceptual purposes the operating system 1121 along with a
+bus 1122 are shown. References to operating systems can be
+made in Abraham Silberschatz and James L. Peterson,
+OPERATING SYSTEM CONCEPTS (1988) and William
+Stallings, MODERN OPERATING SYSTEMS (1996),
+which are incorporated herein by reference.
+
+In one embodiment, the workstation 1100 is a Sun Micro-
+systems Enterprise 450 system which employs UltraSPARC
+II processors. Instead of the memory access via the local bus,
+the Sun 450 system allows the multiprocessors to access the
+memory via dedicated buses to the memory through a cross-
+bar switch. Thus, multiple processes can be running with
+multiple microprocessors executing their respective instruc-
+tions and accessing the memory without going through the
+local bus. The Sun 450 system along with the Sun UltraS-
+PARC multiprocessor specifications are incorporated herein
+by reference. The Sun Ultra 60 system is another example of
+a microprocessor system although it allows only two proces-
+sors.
+
+The scheduler 1117 provides the time-shared access to the
+reconfigurable hardware unit 20 via the device driver 1119
+and connections/path 1120. Scheduler 1117 is implemented
+mostly in software to interact with the operating system of the
+host computing system and partially in hardware to interact
+with the Simulation server by supporting the simulation job
+interruption and swapping in/out the simulation sessions. The
+scheduler 1117 and device driver 1119 will be discussed in
+more detail below.
+
+Each microprocessor 1101-1104 is capable of processing
+independently of the other microprocessors in the worksta-
+tion 1101. In one embodiment of the present invention, the
+workstation 1100 is operating under a UNIX-based operating
+system, although in other embodiments, the workstation 1100
+can operate under a Windows-based or Macintosh-based
+operating system. For UNIX-based systems, the user is
+equipped with X-Windows for the user interface to manage
+programs, tasks, and files as necessary. For details on the
+UNIX operating system, reference is made to Maurice J.
+Bach, THE DESIGN OF THE UNIX OPERATING SYS-
+TEM (1986).
+
+In FIG. 45, multiple users can access workstation 1100 via
+remote terminals. At times, each user may be using a particu-
+lar CPU to run its processes. At other times, each user uses
+different CPUs depending on the resource limitations. Usu-
+ally, the operating system 1121 determines such accesses and
+
+BR
+on
+
+N
+on
+
+w
+ca
+
+40
+
+50
+
+126
+
+indeed, the operating system itself may jump from one CPU
+to another to accomplish its tasks. To handle the time-sharing
+process, the scheduler listens for network requests through
+socket system calls makes system calls to the operating sys-
+tem 1121, which in turn handles preemption by initiating the
+generation of interrupt signals by the device driver 1119 to the
+reconfigurable hardware unit 20. Such interrupt signal gen-
+eration is one of many steps in the scheduling algorithm
+which includes stopping the current job, saving state infor-
+mation for the currently interrupted job, swapping jobs, and
+executing the new job. The server scheduling algorithm will
+be discussed below.
+
+Sockets and socket system calls will now be discussed
+briefly. The UNIX operating system, in one embodiment, can
+operate on a time-sharing mode. The UNIX kernel allocates
+the CPU to a process for a period of time (e.g., time slice) and
+at the end of the time slice, preempts the process and sched-
+ules another one for the next time slice. The preempted pro-
+cess from the previous time slice is rescheduled for execution
+at a later time slice.
+
+One scheme for enabling and facilitating interprocess com-
+munication and allowing use of sophisticated network proto-
+cols is sockets. The kernel has three layers that function in the
+context of a client-server model. These three layers include
+the socket layer, the protocol layer, and the device layer. The
+top layer, the socket layer, provides the interface between the
+system calls and the lower layers (protocol layer and device
+layer). Typically, the socket has end points that couple client
+processes with server processes. The socket end points can be
+on different machines. The middle layer, the protocol layer,
+provides the protocol modules for communication, such as
+TCP and IP. The bottom layer, the device layer, contains the
+device drivers that control the network devices. One example
+ofa device driver is an Ethernet driver over an Ethernet-based
+network.
+
+Processes communicate using the client-server model
+where the server process listens to a socket at one end point
+and a client process to the server process over another socket
+at the other end point of the two-way communication path.
+The kernel maintains internal connections among the three
+layers of each client and server and routes data from client to
+the server as needed.
+
+The socket contains several system calls including a socket
+system call which establishes the end points of a communi-
+cation path. Many processes use the socket descriptor sd in
+many system calls. The bind system call associates a name
+with a socket descriptor. Some other exemplary system calls
+include the connect system call requests that the kernel make
+a connection to a socket, the close system call closes sockets,
+the shutdown system call closes a socket connection, and the
+send and recv system calls transmit data over a connected
+socket.
+
+FIG. 46 shows another embodiment in accordance with the
+present invention in which multiple workstations share a
+single Simulation system on a time-shared basis across a
+network. The multiple workstations are coupled to the Simu-
+lation system via a scheduler 1117. Within the computing
+environment of the Simulation system, a single CPU 11 is
+coupled to the local bus 12 in station 1110. Multiple CPUs
+may also be provided in this system. As known to those
+skilled in the art, an operating system 1118 is also provided
+and nearly all processes and applications reside on top of the
+operating system. For conceptual purposes the operating sys-
+tem 1121 along with a bus 1122 are shown.
+
+In FIG. 46, workstation 1110 includes those components/
+units found in FIG. 1 along with scheduler 1117 and sched-
+uler bus 1118 coupled to the local bus 12 via the operating

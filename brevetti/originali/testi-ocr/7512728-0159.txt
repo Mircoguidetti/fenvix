@@ -1,0 +1,157 @@
+US 7,512,728 B2
+
+1
+
+the comparison, the clock generation logic selects the lowest
+time duration because this time duration represents the next
+closest toggle point. The clock associated with this lowest
+time duration toggles. In FIG. 93, this next toggle point is
+represented by CLK2, which toggles at time 2802. This clock
+slice represents the winning clock slice since it is associated
+with the next toggle point, or the lowest RO value among all
+the RO registers.
+
+The clock generation logic then subtracts this time duration
+(time 2802 to time 2802) from the other time durations in the
+RO registers of their respective clock slices. The emulation
+system (and the RCC system) now views time 2802 as the
+current time, even though this is the same current time as the
+last evaluation cycle. This is because two clocks toggled at
+this same time. After this subtraction, the clock generation
+logic is now ready to look for the next toggle point.
+
+Prior to looking for the next toggle point, the clock gen-
+eration logic rotates the value of the RO, R1, and R2 registers
+of the winning slice, in this case slice 2825. Register RO
+would now contain the time duration from the prior first
+toggle point to the second toggle point. Here, this is repre-
+sented by the time duration from time 2802 to time 2803.
+Register R1 would now contain the time duration from this
+second toggle point to the next first toggle point (time 2803 to
+time 2810), while register R2 would hold the time duration
+from the first toggle point to the second toggle point (time
+2810 to time 2805). Although the winning slice (slice 2825 in
+this example) would hold this new time duration in the RO
+register, all the other slices would retain their original time
+duration to their respective next toggle points with some
+adjustment for the new current time (now time 2802). After
+all, the valid comparisons should be the updated next toggle
+point of the winning slice and the next toggle point of all the
+losing slices.
+
+Current Time 2802 (Again)
+
+With the current time at time 2802 (based on the subtrac-
+tion), the clock generation logic then compares the time dura-
+tion to the next toggle point for each of the clocks. Once again,
+these time durations are held in the RO registers in the clock
+slices. For CLK1, this is the time duration from time 2802 to
+time 2805. For CLK2, its register RO holds the time duration
+from time 2802 to time 2803. For CLK3, its register RO holds
+the time duration from time 2802 to time 2804. For CLK1 and
+CLK3, the values are adjusted from the previous evaluation
+cycle based on the new current time (now time 2802).
+
+The clock generation logic compares all the time durations
+from the current time (now time 2802) to the next toggle point
+for all three clocks. These time duration values are held in the
+RO registers in the clock slices as described above. Based on
+the comparison, the clock generation logic selects the lowest
+time duration because this time duration represents the next
+closest toggle point. The clock associated with this lowest
+time duration toggles. In FIG. 93, this next toggle point is
+represented by CLK2 again, which toggles at time 2803. This
+clock slice represents the winning clock slice since it is asso-
+ciated with the next toggle point, or the lowest RO value
+among all the RO registers.
+
+The clock generation logic then subtracts this time duration
+(time 2802 to time 2803) from the other time durations in the
+RO registers of their respective clock slices. The emulation
+system (and the RCC system) now views time 2803 as the
+current time. After this subtraction, the clock generation logic
+is now ready to look for the next toggle point.
+
+Prior to looking for the next toggle point, the clock gen-
+eration logic rotates the value of the RO, R1, and R2 registers
+of the winning slice, in this case slice 2825. Register RO
+would now contain the time duration from the second toggle
+
+35
+
+112
+
+point to the next first toggle point. Here, this is represented by
+the time duration from time 2803 to time 2810. Register R1
+would now contain the time duration from the first toggle
+point to the second toggle point (time 2810 to time 2805),
+while register R2 would hold the time duration from the
+second toggle point to the next first toggle point (time 2805 to
+ime 2812). Although the winning slice (slice 2825 in this
+example) would hold this new time duration in the RO regis-
+er, all the other slices would retain their original time dura-
+tion to their respective next toggle points with some adjust-
+ment for the new current time (now time 2803). After all, the
+valid comparisons should be the updated next toggle point of
+he winning slice and the next toggle point of all the losing
+slices.
+
+Current Time 2803
+
+With the current time at time 2803 (based on the subtrac-
+tion), the clock generation logic then compares the time dura-
+tion to the next toggle point for each of the clocks. Once again,
+these time durations are held in the RO registers in the clock
+slices. For CLK1, this is the time duration from time 2803 to
+time 2805. For CLK2, its register RO holds the time duration
+from time 2803 to time 2810. For CLK3, its register RO holds
+the time duration from time 2803 to time 2804. For CLK1 and
+CLK3, the values are adjusted from the previous evaluation
+cycle based on the new current time (now time 2803).
+
+The clock generation logic compares all the time durations
+from the current time (now time 2803) to the next toggle poi
+for all three clocks. These time duration values are held in the
+RO registers in the clock slices as described above. Based on
+the comparison, the clock generation logic selects the lowes
+time duration because this time duration represents the nex
+closest toggle point. The clock associated with this lowes
+time duration toggles. In FIG. 93, this next toggle point is
+represented by CLK3, which toggles at time 2804. This clock
+slice 2826 represents the winning clock slice since it is asso-
+ciated with the next toggle point, or the lowest RO value
+among all the RO registers.
+
+The clock generation logic then subtracts this time duration
+(time 2803 to time 2804) from the other time durations in the
+RO registers of their respective clock slices. The emulation
+system (and the RCC system) now views time 2804 as the
+current time. After this subtraction, the clock generation logic
+is now ready to look for the next toggle point.
+
+Prior to looking for the next toggle point, the clock gen-
+eration logic rotates the value of the RO, R1, and R2 registers
+of the winning slice, in this case slice 2826, in the manner
+described above. Register RO would now contain the value
+from the R1 register, while register R1 and R2 swap values.
+Although the winning slice (slice 2826 in this example)
+would hold this new time duration in the RO register, all the
+other slices would retain their original time duration to their
+respective next toggle points with some adjustment for the
+new current time (now time 2804). After all, the valid com-
+parisons should be the updated next toggle point of the win-
+ning slice and the next toggle point of all the losing slices.
+
+In sum, the emulator generates multiple asynchronous
+clocks via a clock generation logic where each generated
+clock’s relative phase relationship with respect to all other
+generated clocks is strictly controlled to speed up the emula-
+tion logic evaluation. Unlike statically designed emulator
+systems known in the prior art, the speed of the logic evalu-
+ation in the emulator need not be slowed down to the worst
+possible evaluation time since the clocking is generated inter-
+nally in the emulator and carefully controlled. The emulation
+system does not concern itself with the absolute time duration
+of each clock, because only the phase relationship among the
+multiple asynchronous clocks is important. By retaining the
+

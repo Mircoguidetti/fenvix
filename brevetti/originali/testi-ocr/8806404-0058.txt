@@ -1,0 +1,152 @@
+US 8,806,404 B2
+
+43
+
+gram 2440, the select line for sub-cycle 1 is shown as active
+through sub-cycle 1 and sub-cycle 2. The select line for sub-
+cycle 2 is never activated.
+
+Because of the gating of the reconfiguration signal in sub-
+cycle 2, the set of configurations provided to the reconfig-
+urable LUTs in sub-cycle 2 is the same as the set of configu-
+rations provided to the reconfigurable LUTs in sub-cycle 1.
+The configuration common to both sub-cycle 1 and sub-cycle
+2 is conceptually represented in LUT configuration table
+2430 by the configuration sets for the two sub-cycles being
+shown in a bounding box and with no space between the
+sub-cycles. This close connection visually emphasizes that
+the sub-cycles share a common select line and are provided by
+a common set of configuration cells. The closeness of the
+identical sub-cycles in the LUT configuration table 2430 does
+not indicate any change in the timing or length of the sub-
+cycles.
+
+At the end of sub-cycle 2, the configurations of the LUTs,
+as shown in LUT configuration table 2430 are the configura-
+tions of sub-cycle 1, because the reconfiguration is gated in
+sub-cycle 2. Therefore, the determining factor in whether the
+reconfiguration signal can be gated in sub-cycle 3 is whether
+any configuration of a LUT in sub-cycle 3 conflicts with the
+configuration of the LUT in sub-cycle 1. Here, in the layout,
+the third LUT from the left has configuration F in sub-cycle 3
+and has configuration D in sub-cycle 1. Because the recon-
+figuration is gated in sub-cycle 2, the third LUT from the left
+still has configuration D in sub-cycle 2 (as shown in LUT
+configuration table 2430). Configuration D is not the same as
+configuration F. Accordingly, at least one LUT (i.e., the third
+LUT from the left) needs to be reconfigured from sub-cycle 2
+to sub-cycle 3, the transition from sub-cycle 2 to sub-cycle 3
+(which switches select lines from sub-cycle 1 to sub-cycle 3)
+can’t be skipped. Timing diagram 2440 shows that in sub-
+cycle 3, select line 3 1s active. Similarly, the configurations of
+some LUTs in sub-cycle 0 do not match with the contigura-
+tions of the LUTs in sub-cycle 3. Therefore, as the timing
+diagram 2440 shows, the active select line changes to select
+line 0 in sub-cycle 0. In FIG. 24 an empty sub-cycle for the
+row (sub-cycle 2) allows the reconfiguration to be gated in
+only one sub-cycle. However, the process 2100 of some
+embodiments increases the number of sub-cycles that can be
+gated by filling in the appropriate configurations.
+
+In FIG. 25, the user design to be implemented is the same,
+but by filling in the unused configurations, an extra sub-cycle
+becomes gateable. FIG. 25 includes LUT row layout 2510,
+configuration cell table 2520, LUT configuration table 2530,
+and select line value timing diagram 2540. In the LUT row
+layout 2510, the LUTs that are actually used in implementing
+the user design (in a given sub-cycle) are defined with the
+same configuration as shown in layout 2410 of FIG. 25.
+Accordingly, the user design is unchanged. However, the
+unused LUTs from layout 2410 have been configured in
+layout 2510 in a way that reduces the number of configuration
+changes from one sub-cycle to the next (as compared to the
+number of configuration changes illustrated in FIG. 24.
+
+As FIG. 25 shows, after filling in the blanks, every LUT in
+the layout 2510 has the same configuration in sub-cycle 0 and
+sub-cycle 1. In FIG. 24, the third LUT from the left needed to
+be reconfigured from default in sub-cycle 0 to configuration D
+in sub-cycle 1. Here, the placement process (or post place-
+ment process) recognizes that the third LUT from the left will
+need to have configuration D in sub-cycle 1 and is unused
+(configuration irrelevant) in sub-cycle 0. Because the third
+LUT from the left is unused in sub-cycle 0, the user design
+will not be affected if the LUT had configuration D in sub-
+cycle 0. The process therefore defines the LUT to have con-
+
+65
+
+44
+
+figuration D in sub-cycle 0 rather than wait until sub-cycle 1.
+Because no configuration for that row in the layout changes
+from sub-cycle 0 to sub-cycle 1, gating is possible from
+sub-cycle 0 to sub-cycle 1. Circumstances in which filling in
+from a particular sub-cycle will make a row match is a reason
+why (as mentioned with respect to FIG. 17) the placement and
+routing processes of some embodiments do not follow a
+simple rule like “fill in configurations from the preceding
+sub-cycle”.
+
+In the configuration cell table 2520, the configurations in
+sub-cycle 0) are the filled in configurations from the layout
+2510. As timing diagram 2540 shows, in sub-cycle 0, sub-
+cycle 1, and sub-cycle 2, select line 0 is active. As LUT
+configuration table 2530 shows, the configurations are the
+same in sub-cycle 0, sub-cycle 1, and sub-cycle 2. The con-
+figurations of sub-cycles 0-2 are grouped together to empha-
+sis they are identical, not to show a literal proximity. All
+configurations in LUT configuration table 2530 for LUTs that
+are used to implement the user design (i.e., all the LUTs that
+are not shown with a “u” in the layout 2510) are the same as
+the corresponding configurations designated in the layout
+2510 (and layout 2410) to implement the user design. Simi-
+larly, the LUTs used in LUT configuration table 2530 of FIG.
+25 to implement the user design have the same configurations
+as the corresponding LUTs in LUT configuration table 2430
+in FIG, 24. Either set of configurations (in configuration table
+2430 or configuration table 2530) would implement the same
+user design. Therefore filling in the unused configurations
+does not impair the ICs ability to perform the operations of the
+user design.
+
+In some embodiments, the configuration cells that will not
+be activated when implementing a given layout are left in
+their default state rather than having configuration data stored
+in them. Therefore, configuration cell table 2520 in sub-cycle
+1 shows that the configuration cells are unused. Because the
+configuration cells for sub-cycle 1 will not be connected to the
+reconfiguration circuit in any sub-cycle of the runtime of a
+gating IC with that layout, the configuration of those cells
+does not affect the user design. The placement and routing
+processes (or post processes) of some embodiments “knows”
+that the reconfiguration signal will be gated in sub-cycle 1 and
+therefore leaves the actual configuration cell values as their
+default values. In some other embodiments, the configuration
+cells do store configuration data even though they will not be
+activated.
+
+As in FIG. 24, gating is possible from sub-cycle 1 to sub-
+cycle 2 because the configuration of the unused row in sub-
+cycle 2 does not affect the user design. As the timing diagram
+2540 shows, the active select line changes from select line 0
+to select line 3 in sub-cycle 3 because the configurations of
+sub-cycle 3 does not match the (held over) configuration of
+sub-cycle 0.
+
+As described in section IV, the placement and routing pro-
+cesses of some embodiments fill in configurations that reduce
+configuration bit changes, even when doing so will not result
+in an opportunity to gate the reconfiguration signal. Accord-
+ingly, the process fills in the last two LUTs in the row as
+configuration F (as shown in layout 2510) because some
+energy is saved by not changing the configuration of a LUT,
+even if the select line changes. By setting the configuration of
+the last two LUTs to configuration F in sub-cycle 0, the last
+two LUTs have the same configurations for all four sub-
+cycles. Thus, the process eliminated the need for any change
+of the values of the configuration bits of those LUTs.
+
+As mentioned above, the configuration cells of some
+embodiments do not actually store any configuration bits in
+for the reconfigurable LUTs for sub-cycle 1 or sub-cycle 2 as

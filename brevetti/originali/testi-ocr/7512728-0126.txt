@@ -1,0 +1,160 @@
+US 7,512,728 B2
+
+45
+
+ferent simulation runs of the same design. A distinct record
+name is needed especially for off-line VCD on-demand
+debugging.
+
+The <disk space> argument is an optional parameter to
+specify the maximum disk space (in units of MB) allocated
+for the RCC System recording process. The default value is
+100 MB. The RCC System only records the latest part of the
+current simulation session range within the specified disk
+space. In other words, if the <disk space> value is specified as
+100 MB but the current simulation session range takes up 140
+MB, the RCC System records only the last 100 MB while
+discarding the first 40 MB of compressed primary inputs.
+This aspect of the invention provides one benefit for failure
+analysis. In one embodiment of the present invention, the test
+bench process has some self-testing functions to detect simu-
+lation failures and stop the simulation. The latest history of
+the RCC simulation can provide most of the information for
+such failure analysis.
+
+The <checkpoint control> argument is an optional param-
+eter that specifies the number of simulation time steps needed
+to perform a full-state checkpoint. The default is 1,000,000
+time steps. Like most conventional compression algorithm,
+the compressed primary inputs are also based on the state
+difference between successive simulation time steps. For long
+simulation runs, checkpoints for the full RCC states at a given
+low frequency can greatly facilitate simulation history extrac-
+tion. For a decompression rate of 20K to 200K simulation
+time steps per second in the RCC System and checkpoints
+located once every one million steps, the RCC System can
+extract (i.e., reproduction of the simulation from the primary
+inputs and selected VCD file generation) any simulation his-
+tory within 5 to 50 seconds.
+
+When this $rec(record) command is invoked, the RCC
+System will record the simulation history; that is, the primary
+inputs will be compressed and recorded in a file for storage in
+the system disk. The primary outputs from the RCC Hard-
+ware Accelerator are ignored since software logic regenera-
+tion is not needed at this time. The recording process can be
+terminated with either the commands $rce(stop) or $rec(off),
+at which point the RCC System switches control of the simu-
+lation back to the software model At this point, the primary
+outputs are processed for software logic regeneration.
+
+VCD Generation—Decompress and Dump
+
+As described above, the RCC System has saved the soft-
+ware model and hardware model at the beginning of the
+simulation session range at simulation time t0, recorded the
+compressed primary inputs for the entire simulation session
+range in the input history file, and saved the hardware model
+states for the design at the end of the simulation session range
+at simulation time t3 in the simulation history file. The user
+now has enough information to load the design at the start of
+the simulation session range from the design information
+from simulation time t0. With the compressed primary inputs,
+the user can software simulate any portion of his design.
+However, with the VCD on-demand feature, the user will
+probably not want to software simulate his design at this
+point. Rather, the user will want to generate a VCD file for the
+selected simulation target range for fine analysis to isolate and
+fix the bug. Indeed, with the recorded compressed primary
+inputs, the RCC System can reproduce any point within the
+simulation session range. Moreover, the RCC System can
+simulate beyond the current simulation session range if
+desired by loading the previously saved hardware state infor-
+mation from simulation time t3.
+
+After fast simulating the design, the user reviews the results
+to determine if a bug exists. If no bug is apparent to the user,
+
+=
+ca
+
+we
+oa
+
+bh
+vn
+
+46
+
+the design may be free of bugs for the current simulation
+session range. The user can then proceed to simulate beyond
+the current simulation session range to the next simulation
+session range, whatever selected range this may be. If, how-
+ever, the user has determined that the design has some sort of
+problem, he must analyze the simulation more carefully to
+isolate and fix the bug. Because the entire simulation session
+range is too large for careful and detailed analysis, the user
+must target a particular narrower range for further study.
+Based on the user’s familiarity of the design and perhaps past
+debugging efforts, the user makes a reasonable guess as to the
+location of the bug within the simulation session range. The
+user will focus on a selected simulation target range that
+should correspond with the user’s guess as to the location of
+the bug (or where the bug will manifest itself). The user
+determines that the simulation target range is between simu-
+lation time t1 and simulation time 12 as shown in FIG. 84.
+
+The RCC System loads the software model of the design in
+the RCC Computing System 2600 and the hardware model in
+the RCC Hardware Accelerator 2620 with the previously
+saved configuration information from simulation state t0. The
+RCC System then fast simulates from simulation time t0 to
+simulation time tl. During the fast simulation operation, the
+RCC Computing System loads the previously saved file con-
+taining the compressed primary inputs. The RCC Computing
+System decompresses the compressed primary inputs and
+delivers the decompressed primary inputs to the RCC Hard-
+ware Accelerator 2620 for evaluation. Like the initial fas
+simulation operation which compressed and saved the pri-
+mary inputs for the simulation session range, the primary
+outputs which are the evaluated results (e.g., hardware mode.
+node values and register states) are not saved during the fas
+simulation operation from simulation time t0 to simulation
+time tl.
+
+Once the fast simulation operation reaches the beginning 0
+the simulation target range, or simulation time t1, the RCC
+System then dumps the evaluated results (.e., primary out-
+puts O,) from the hardware model in the RCC Hardware
+Accelerator 2620 into a VCD file in the system disk. Unlike
+the initial fast simulation operation for the simulation session
+range, the RCC Computing System 2600 does not perform
+any compression. Again, the RCC Computing System 2600
+does not perform any regeneration operation for the software
+model since the user need not view the evaluation results at
+this time. By not performing any regeneration operation for
+the software model, the RCC System can quickly generate the
+VCD file.
+
+In other embodiments, however, the user may concurrently
+view the software model of his design for this simulation time
+period from t1 to t2 while saving the primary outputs. If so,
+the RCC Computing System 2600 performs the software
+model regeneration operation to allow the user to view any
+and all states from any aspect of his design.
+
+At simulation time t2, the RCC Computing System 2600
+ceases saving the evaluation outputs from the RCC Hardware
+Accelerator 2620 in the VCD file. At this point, the user can
+stop fast simulating. The RCC System now has the complete
+VCD file for the simulation target range and the user can
+proceed to analyze the VCD file in greater detail.
+
+When the user wants to analyze the VCD file, he need not
+rerun the simulation from the very beginning (e.g., simulation
+time t0). Instead, the user can command the RCC System to
+load the saved hardware state information from the beginning
+of the simulation target range and view the simulated results
+with the software model. This will be described in more detail
+below in the Simulation History Review section.
+

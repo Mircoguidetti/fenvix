@@ -1,0 +1,34 @@
+US 8,941,409 B2
+
+83
+
+22. The method of claim 18, wherein the first path routes a
+first output signal from the source circuit to the destination
+circuit while the second path stores a second output signal
+from the source circuit.
+
+23. The method of claim 22, wherein the first path stores
+the first output signal while the second path routes a third
+output signal from the source circuit to the destination circuit
+when the first configuration signal changes value.
+
+24. The method of claim 18, wherein the configurable
+routing circuit further comprises a third path that is parallel to
+the first and second paths, said third path connecting the
+output of the source circuit to a third input of the destination
+circuit without intervening storage elements.
+
+25. The method of claim 18, wherein the first configuration
+data configures the first path of the configurable routing cir-
+cuit as a transparent latch and the second path of the config-
+urable routing circuit as a storing latch.
+
+* % * * %
+
+5
+
+10
+
+15
+
+84

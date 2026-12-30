@@ -1,0 +1,180 @@
+US 7,480,610 B2
+
+17
+
+For nodes which lie ona loopback path, its adds the maximum
+veycle path length along the loopback path to the sum of
+veycle path lengths.
+
+With various examples of the invention, the algorithm for
+evaluating combinational loops will rely on the presumption
+that the loop must stabilize within the maximum veycle path
+length across the combinational loop region, taking into
+account loopback vcycle path lengths. The algorithm thus
+simulates each veycle through the loop, and adds 1 morecycle
+to detect oscillation if present. Inputs to the combinational
+loop region are staggered according to their own arrival times
+according to their own veycle path length, and the number of
+iterations of the algorithm is:
+
+cycles needed to capture all inputs+maximum veycle
+
+path length through the loop region+1(to detect
+oscillation)
+
+It should be noted that veycle path lengths of greater than 1
+on a net internal to the combinational loop region are imple-
+mented by modeling the path length as a delay buffer, such as
+by splitting the net into two components and moving the value
+from one part of the split to the next. With various examples
+of the invention, this process may be performed as follows:
+
+cycle_count = 0
+apply first input(s)
+while (cycle_count <max_cycles_to_stabilize + 1)
+if (cyele_count is appropriate)
+apply other input(s)
+evaluate combinational code evaluate
+delay buffer(s) save selected state
+cycle_count ++
+if (oscillation detected) exit with
+error
+
+The operation of this process will be apparent with refer-
+ence to the potentially oscillating feedback between the
+NAND and AND logical operators in the example circuit
+illustrated in FIG. 20. In this figure, the nets have been labeled
+A, B, C, D, and E. It should be noted that, in this example, the
+synthesis functionality of the emulation control system has
+inserted a loop-breaking flop between D and C. Net C then is
+anew net introduced to model the delay of the loop-breaking
+flop.
+
+Ifthe vcycle path length to A is 4, and the vcycle path length
+to Bis 8, then the algorithm needs to execute seven times. This
+is:
+
+8-441 //cycles to run to deliver all inputs+1//max path
+through the loop C-E-D+1//1 more cycle to
+detect oscillation
+
+This code will correctly evaluate the loop as follows:
+
+num_cycles_to_run = 7;
+delta_path_A_B =4;
+
+A= new_value_of_A;
+
+// B retains old value of B, for time being
+cycle_count = 0;
+
+while (cycle_count < num_cycles_to_run)
+
+if (cycle_count == delta_path_ A B)B=
+new__value_of_B;
+// combinational code:
+E= A&C);
+D=(E&B);
+// “state update” of “pipeline”:
+prev_C =C; // save previous value to detect oscillation C = D; //
+update delay buffer
+
+5
+
+15
+
+25
+
+30
+
+35
+
+50
+
+35
+
+60
+
+65
+
+18
+
+-continued
+
+}
+if (C != prev_C)
+return OSCILLATION
+
+The order of the combinational code is determined by
+postorder recursive descent code generation from the input 0
+the loop-breaking flop. It should be noted, however, that this
+example yields an oscillation if both A and B change to 1, bu
+it will also temporarily oscillate for 4 cycles if A moves from
+0 to 1 and B moves from 1 to 0, due to the race between A and
+B.
+
+The simulation algorithm described above simulates more
+veycles than may be strictly necessary, based on inpw
+changes or total number of different path lengths through the
+combinational loop region, but this may be useful in order to
+simulate oscillations which occur temporarily while inpu'
+races occur. Alternatively, the software state tool 301 could
+employ an algorithm that detects such oscillations instead o
+simulating them, on the presumption that all oscillations are
+bad, whether or not they occur temporarily during input races.
+With the circuit illustrated in FIG. 20, for example, this alter-
+native approach would save 1 cycle of simulation. For this
+example, the algorithm might operate as follows:
+
+a.-cycle 0: apply input A and simulate
+
+b.-cycle 1: simulate loop again to incorporate feedback
+
+c.-cycle 2: simulate again to potentially detect oscillation
+
+d. cycle 3: SKIP! . . . no need to simulate
+
+e. cycle 4: apply input B and simulate
+
+f. cycle 5: simulate loop again to incorporate feedback
+
+g.-cycle 6: simulate again to potentially detect oscillation
+
+It should be noted that oscillation detection may in general
+be subtler than this example suggests. If the loopback path
+lengthis 1 veycle, then oscillations will occur with alternating
+values each veycle: 0,1,0,1, etc. This is easily detected as state
+!=prev_state. If the loopback path length is greater than 1,
+oscillations could be of a pattern 0,0,1,1, and so forth. It also
+should be noted that, if the simulation is performed with
+32-bit-parallel data as described above, oscillations may
+occur in only a minority of bits.
+
+As will be appreciated from the foregoing discussion, vari-
+ous implementations of the software state replay tool 301
+should be able to accept variable path lengths within the
+combinational loop region based on data delivered for a
+FPGA by the place and route functionality of the emulator
+control system. Accordingly, these embodiments will model
+pipelines within the loop. Paths of length greater than 0 are
+modeled with “delay buffers” to produce the correct
+sequences of “events” within the loop.
+
+Different path lengths on inputs to the combinational loop
+region are easily handled by, for example, assigning values to
+the variables “num_cycles_to_run’” and “delta_path_A_B” in
+the simple example illustrated in FIG. 20. It should be appre-
+ciated, however, that different paths within the loop are not so
+easily handled. With various implementations of the inven-
+tion, the software state replay tool 301 will emit a netlis
+database from information provided by the synthesis func-
+tionality of the emulator control system, and traverse tha
+database after delays are known in order to create the mode.
+for the combinational loop.
+
+Various implementations of the software state replay too.
+301 may employ one or more additional optimizations. For
+example, some implementations may skip some cycles if i
+can be demonstrated that inputs have not changed (e.g., for
+the 32 bit processing described above, that the 32 paralle
+

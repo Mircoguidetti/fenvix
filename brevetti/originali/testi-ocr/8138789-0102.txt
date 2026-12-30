@@ -1,0 +1,148 @@
+US 8,138,789 B2
+
+53
+
+wherein the storage circuit cell further comprises override
+circuitry for temporarily overriding the cross coupled
+inverters to write data to the two complementary storage
+nodes,
+
+wherein the override circuitry is disabled after data is writ-
+
+ten to the complementary storage nodes and the two
+cross coupled inverters maintain the data on the two
+complementary storage nodes.
+
+8. The IC of claim 5, wherein the storage cell maintains the
+stored configuration data for a period of time even when an
+input to the clocked storage circuit changes.
+
+9. The IC of claim 5, wherein the clock signal enables at
+least one transistor that connects the storage cell to a power
+source.
+
+10. The IC of claim 9, wherein the power source is an
+electrical ground.
+
+11. The IC of claim 1, wherein the interconnect circuit
+comprises a first stage and a second stage for transferring the
+configuration data from the configuration storage circuits to
+the configurable circuit, wherein the first stage receives the
+configuration data from a set of configuration storage circuits
+and the second stage holds the received configuration data in
+order to propagate the received configuration data to the con-
+figurable circuits, wherein the set of clocked storage circuits
+is in the second stage of the interconnect circuit.
+
+12. The IC of claim 1, wherein the interconnect circuit
+comprises a first stage and a second stage for transferring the
+configuration data set from the configuration storage circuits
+to the configurable circuit, wherein the first stage receives the
+configuration data set from a set of configuration storage
+circuits and the second stage holds the received configuration
+data set in order to propagate the received configuration data
+set to the configurable circuits, wherein the set of clocked
+storage circuits is in the first stage of the interconnect circuit.
+
+13. The IC of claim 1, wherein each configuration data set
+includes only one logical bit.
+
+14. The IC of claim 13, wherein the interconnect circuit
+supplies each configuration data bit as a single physical bit to
+the configurable circuit.
+
+15. The IC of claim 13, wherein the interconnect circuit
+supplies each configuration data bit as two complementary
+physical bits to the configurable circuit.
+
+16. The IC of claim 1, wherein each configuration data set
+includes more than one logical bit.
+
+17. The IC of claim 1, wherein the interconnect circuit
+switchably connects the configurable circuit to different sets
+of configuration storage circuits to receive different configu-
+ration data sets in order to allow the configurable circuit to
+reconfigure while the IC is operating.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+54
+
+18. The IC of claim 1, wherein each set of configuration
+storage circuits includes only one configuration storage cir-
+cuit.
+
+19. The IC of claim 1, wherein each set of configuration
+storage circuits includes more than one configuration storage
+circuits.
+
+20. An integrated circuit (“IC”) comprising:
+
+a configurable circuit for configurably performing one ofa
+
+plurality of operations based on configuration data;
+
+a plurality of configuration storage circuits for storing a
+plurality of configuration data sets for the configurable
+circuit; and
+
+an interconnect circuit for switchably connecting the con-
+figurable circuit to different sets of the configuration
+storage circuits to receive different configuration data
+sets, said interconnect circuit comprising a set of pulsed
+storage circuits for temporarily storing the different con-
+figuration data sets, wherein the set of pulsed storage
+circuits stores the received configuration data set when
+receiving a clock pulse that has a duration of less than
+half of a clock cycle.
+
+21. The IC of claim 20, wherein the set of pulsed storage
+circuits is further for providing the received configuration
+data set to the configurable circuit after temporarily storing
+the configuration data set.
+
+22. The IC of claim 20, wherein the set of pulsed storage
+circuits is further (i) for receiving different configuration data
+sets from different sets of configuration storage circuits at
+different instances in time and (ii) for temporarily storing
+each received particular configuration data set before provid-
+ing the received particular configuration data set to the con-
+figurable circuit.
+
+23. An electronic device comprising:
+
+an integrated circuit (‘IC’) comprising:
+
+a configurable circuit for configurably performing one
+of a plurality of operations based on configuration
+data;
+
+a plurality of configuration storage circuits for storing a
+plurality of configuration data sets for the config-
+urable circuit; and
+
+an interconnect circuit for switchably connecting the
+configurable circuit to different sets of the configura-
+tion storage circuits to receive different configuration
+data sets, said interconnect circuit comprising (1) a set
+of clocked storage circuits and (11) a set of unclocked
+storage circuits for temporarily storing the different
+configuration data sets; and
+
+amemory device for providing the configuration data to the
+Ic.
+

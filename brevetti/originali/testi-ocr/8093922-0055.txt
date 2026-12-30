@@ -1,0 +1,195 @@
+US 8,093,922 B2
+
+37
+
+14. The method of claim 9, wherein said particular path
+comprises parallel paths directly connecting said first circuit
+to said second circuit, wherein said storage element is located
+along one of said parallel paths.
+
+15. The method of claim 9, wherein the first circuit is a
+logic circuit for producing a logic output and said first signal
+is a first output signal of the logic circuit and said second
+signal is a second output signal of the logic circuit.
+
+16. The method of claim 9, wherein the first circuit is an
+interconnect circuit for routing signals from at least two dif
+ferent circuits of the IC to said second circuit.
+
+17. An integrated circuit (“IC”) comprising:
+
+a) a source circuit comprising at least one output;
+
+b) a destination circuit comprising at least one input; and
+
+c)a routing fabric comprising a plurality of wiring paths for
+passing signals between circuits of the IC, said routing
+fabric comprising a particular wiring path connecting
+the output of the source circuit to the input of the desti-
+nation circuit,
+
+wherein the particular wiring path comprises a first path
+and a second path that is parallel to said first path, said
+first path for configurably storing a first output signal of
+the source circuit while said second path routes a second
+output signal of the source circuit to the destination
+circuit.
+
+18. The IC of claim 17, wherein said first path comprises a
+storage element for configurably storing said first output sig-
+nal.
+
+19. The IC of claim 18 further comprising a configuration
+data storage for storing configuration data that is supplied to
+the storage element to configure said storage element to store
+said first output signal.
+
+20. The IC of claim 18, wherein said first path directly
+connects said output of the source circuit to an input of the
+storage element and directly connects an output of said stor-
+age element to said input of the destination circuit.
+
+21. The IC of claim 20, wherein said second path directly
+connects said output of the source circuit to another input of
+the destination circuit.
+
+22. The IC of claim 17, wherein said source circuit is a
+configurable interconnect circuit for configurably routing sig-
+nals to said destination circuit based on configuration data
+received by said source circuit.
+
+23. An integrated circuit (“IC”) comprising:
+
+a) a destination circuit comprising at least one input;
+
+b) an interconnect circuit comprising a plurality of inputs
+and an output stage for routing a signal from a selected
+input of the interconnect circuit to the input of said
+destination circuit, said output stage comprising a first
+storage element for configurably storing said signal
+from said selected input before said signal is supplied to
+the input of the destination circuit; and
+
+c) a second storage element for receiving said signal from
+the first storage element and storing said signal before
+supplying said signal to one of the inputs of the inter-
+connect circuit.
+
+24. The IC of claim 23, wherein operations of the first
+storage element and the second storage element are based on
+a configuration data.
+
+25. The IC of claim 24, wherein the operation of the first
+storage element is determined by a first signal derived from
+the configuration data and the operation of the second storage
+element is determined by a second signal derived from the
+configuration data, wherein the second signal is at an opposite
+polarity as the first signal.
+
+26. The IC of claim 23, wherein the interconnect circuit
+further comprises a plurality of select lines for selecting an
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+38
+
+input from the plurality of inputs for said output stage to route
+to the input of the destination circuit.
+
+27. The IC of claim 23, wherein the interconnect circuit is
+a configurable interconnect circuit.
+
+28. The IC of claim 23, wherein the second storage element
+configurably stores said signal before supplying said signal to
+the input of the interconnect circuit.
+
+29. An integrated circuit (“IC”) comprising:
+a) a destination circuit comprising at least one input; and
+
+b) an interconnect circuit comprising a plurality of inputs
+and an output stage for routing a first signal from a
+selected input of the interconnect circuit to the input of
+said destination circuit, said output stage comprising a
+storage element for configurably storing said first signal
+from said selected input before supplying said first sig-
+nal to the input of the destination circuit, wherein said
+storage element stores the first signal while the output
+stage supplies a second signal to the input of the desti-
+nation circuit.
+
+30. An integrated circuit (“IC”) comprising:
+a) a destination circuit comprising at least one input; and
+
+b) an interconnect circuit comprising a plurality of inputs
+and an output stage for routing a signal from a selected
+input of the interconnect circuit to the input of said
+destination circuit, said output stage comprising a stor-
+age element for configurably storing said signal from
+said selected input before supplying said signal to the
+input of the destination circuit, wherein said storage
+element receives the signal from the selected input and
+passes the signal to a particular input of the plurality of
+inputs after storing the signal.
+
+31. An integrated circuit (“IC”) comprising:
+a) a destination circuit comprising at least one input; and
+
+b) an intercomnect circuit comprising a plurality of inputs
+and an output stage for routing a signal from a selected
+input of the interconnect circuit to the input of said
+destination circuit, said output stage comprising a stor-
+age element for configurably storing said signal from
+said selected input before supplying said signal to the
+input of the destination circuit, wherein the output stage
+further comprises a feedback loop to an input of the
+plurality of inputs, wherein said storage element is
+located within the feedback loop.
+
+32. The IC of claim 31, wherein the output stage further
+comprises an output that is directly connected to the input of
+the destination circuit.
+
+33. An electronic device comprising:
+
+a memory for storing configuration data; and
+
+an integrated circuit (“IC”), said IC comprising:
+
+a) a source circuit comprising at least one output;
+
+b) a destination circuit comprising at least one input; and
+
+c) arouting fabric comprising a plurality of wiring paths for
+passing signals between circuits of the IC, said routing
+fabric comprising a particular wiring path connecting
+the output of the source circuit to the input of the desti-
+nation circuit,
+
+wherein the particular wiring path comprises a first path
+and a second path that is parallel to said first path, said
+first path for configurably storing, based on a set of
+configuration data, a first output signal of the source
+circuit while said second path routes a second output
+signal of the source circuit to the destination circuit.

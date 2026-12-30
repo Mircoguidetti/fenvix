@@ -1,0 +1,180 @@
+US 8,650,514 B2
+
+3
+
+FIG. 1 illustrates a rescaling operation that transforms a
+subset of a netlist into a rescaled equivalent.
+
+FIGS. 2a-c illustrate a rescaling operation for a netlist that
+includes implicit 0° crossings.
+
+FIGS. 3a-é illustrate an example in which a subset of the
+netlist is rescaled by a factor of four (k=4) so the rescaled
+netlist can run at a quarter of the frequency.
+
+FIGS. 4-5 illustrate connecting a rescaled subset of a cir-
+cuit to an output interface node of a memory or I/O.
+
+FIGS. 6-7 illustrate connecting a rescaled subset of a cir-
+cuit to an input interface node of a memory or I/O.
+
+FIG. 8 conceptually illustrates a process for performing the
+rescaling operation.
+
+FIG. 9 illustrates a configurable circuit architecture that is
+formed by numerous configurable tiles that are arranged in an
+array with multiple rows and columns of some embodiments.
+
+FIG. 10 provides one possible physical architecture of the
+configurable IC illustrated in FIG. 9 of some embodiments.
+
+FIG. 11 illustrates a detailed tile arrangement of some
+embodiments.
+
+FIG. 12 illustrates an example of a sub-cycle reconfig-
+urable IC of some embodiments.
+
+FIG. 13 illustrates an example of a reconfigurable circuit
+that is used to implement a rescaled user design.
+
+FIGS. 14a-14d illustrate an example of the contents of the
+configuration data storage entries.
+
+FIGS. 15a-é illustrate a relationship between the through-
+put of a logic region and the frequency of the clock that is used
+to operate the logic region.
+
+FIG. 16 illustrates an example IC with a logic region that
+has been rescaled to result in increased throughput without
+increasing clock rate.
+
+FIG. 17 illustrates an example IC that uses rescaling to
+reduce clock frequency while maintaining throughput.
+
+FIG. 18 illustrates an example of using rescaling to imple-
+ment an 8-loopered, 400 MHz design by using a 1600 MHz
+sub-cycle clock.
+
+FIG. 19 illustrates an example configuration data set trans-
+formed by the rescaling operation of FIG. 18.
+
+FIG. 20 conceptually illustrates an example process that
+can be performed by a physical design tool to implement
+rescaling of a circuit in an IC such as an ASIC or a FPGA.
+
+FIG. 21 illustrates a portion of a configurable IC of some
+embodiments of the invention.
+
+FIG. 22 illustrates a more detailed example of a set of
+configuration data that configures nodes to perform particular
+operations.
+
+FIG. 23 illustrates a system on chip (“SoC”) implementa-
+tion of a configurable IC.
+
+FIG. 24 illustrates a system in package (“SiP”) implemen-
+tation of a configurable IC.
+
+FIG. 25 conceptually illustrates an example of a computing
+system.
+
+DETAILED DESCRIPTION
+
+In the following description, numerous details are set forth
+for the purpose of explanation. However, one of ordinary skill
+in the art will realize that the invention may be practiced
+without the use of these specific details. In other instances,
+well-known structures and devices are shown in block dia-
+gram form in order not to obscure the description of the
+invention with unnecessary detail.
+
+I. Rescaling
+
+For a design of an integrated circuit (IC) that includes an
+original set of circuits designed to operate at a frequency Fo,
+rescaling is an operation that transforms the original set of
+
+20
+
+35
+
+fon
+3
+
+4
+
+circuits into a rescaled set of circuits that can operate at a
+fractional frequency F,/k and still retain the functionality,
+latency, bandwidth and interface of the original set of circuits.
+
+Rescaling transforms the original set of circuits into the
+rescaled set of circuits by making multiple copies of the
+original set of circuits. A rescaling operation with a rescaling
+factor of k makes k replicas or copies of the original set of
+circuits. Each replica set of circuits (or replicas) includes
+counterpart components and connections that are identical to
+components and connections in the original set of circuits.
+Thus for an original set of circuits that includes sequential
+elements (e.g., flip-flops) and combinational elements (e.g.,
+logic gates and multiplexers), rescaling creates replicas that
+include counterpart sequential and combinational elements of
+the sequential and combinational elements of the original.
+
+In some embodiments, the rescaling operation also estab-
+lishes connections between the replica sets of circuits accord-
+ing to logical equivalency and phase relationships. For an
+original set of circuits that includes sequential elements oper-
+ating at certain clock phases, rescaling transforms those clock
+phases into fractional phases at the counterpart sequential
+elements in the replicas. The fractional phase ' at each
+sequential element in a replica is thus calculated according to
+the equation
+
+'=(4360%i)/k (1),
+
+where i is the index of a particular replica (the replicas are
+indexed as 0... k-1), and 9’ is the fractional phase for a
+counterpart sequential element in the particular replica set
+within the rescaled set of circuits.
+
+Based on the calculated fractional phase $', some embodi-
+ments rewire connections in the rescaled set of circuits such
+that each sequential element in each replica receives a func-
+tional equivalent input at a phase
+
+D inpeaP-APPinp uc @),
+
+where 9,218 the phase of the input to the sequential element
+before rescaling, and A(®, spice) is the phase difference
+between the sequential element and its input before rescaling.
+For a sequential element whose phase difference with its
+input in the original set of circuits is one entire cycle (i.e., A(@,
+Pinpur) 360°), equation (2) becomes
+
+ inpna(9+360°x i-L) Vk (3).
+Since a functional equivalent input at a phase that satisfies
+equation (3) is often found in another replica set of circuits in
+the rescaled set of circuits, some embodiments of the rescal-
+ing operation rewire some or all sequential elements in a
+replica to receive inputs from other replicas. Some embodi-
+ments also add additional sequential elements into the res-
+caled netlist in order to provide logically equivalent inputs to
+sequential elements at correct phase relationships.
+
+The rewiring of the k replicas results in a rescaled set of
+circuits that has k parallel paths that each has a latency of 1/k
+cycles of the original set of circuits. In some embodiments,
+each path runs at a fractional frequency of F,/k so the effec-
+tive latency of the k paths is equivalent to the original set.
+Since there are k parallel paths running at the fractional fre-
+quency of F,/k, the effective bandwidth is maintained.
+
+To complete rescaling, some embodiments replace the
+original set of circuits with the rescaled set of circuits.
+Replacing the original set with the rescaled set involves dis-
+connecting the original set from certain peripheral nodes and
+connecting those peripheral nodes to the rescaled set.
+
+The rescaling operation will now be further described by
+reference to examples illustrated below. In some of these
+examples, a design of an IC is referred to as a netlist. A netlist

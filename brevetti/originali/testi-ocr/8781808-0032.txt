@@ -1,0 +1,31 @@
+U.S. Patent Jul. 15, 2014 Sheet 30 of 55 US 8,781,808 B2
+
+Figure 25
+
+$200
+
+Import a model for distributed-processing-based paralel simulation
+
+$202
+
+1. Generate the design obiects for each of local simulations by
+
+9. Generate the instrumentation code for design object of each local
+
+Imoort the front-end simulation model for obtaining S-DCP
+
+Y
+
+Compile the simulation model for the front-end simulation
+
+Collect S-DCP while executing the front-end simulation
+
+Comolle each of design objects for each of focal simulations in the
+distrbuted-processing-based parallel simulation
+
+partitioning a model for distributed-processing-based paraliel simulation
+
+simulation or simulation environment in the distriouted paralle! simulation | $204
+
+Execute a cisiriouted-processing-based parallel simulation
+

@@ -1,0 +1,183 @@
+US 8,456,190 B2
+
+61
+
+memory 5220, a storage device 5225, input device(s) 5230,
+output device(s) 5235, and communication interface 5240.
+
+The bus 5210 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 5200. For instance, the bus
+5210 communicatively connects the IC 5210 with the read-
+only memory 5220, the system memory 5215, and the per-
+manent storage device 5225. The bus 5210 may be any of
+several types of bus structure including a memory bus or
+memory controller, a peripheral bus, anda local bus using any
+of a variety of conventional bus architectures. For instance,
+the bus 5210 architecture may include any of the following
+standard architectures: PCI, PCI-Express, VESA, AGP,
+Microchannel, ISA and EISA, to name a few.
+
+From these various memory units, the IC 5205 receives
+data for processing and configuration data for configuring the
+ICs configurable logic and/or interconnect circuits. When the
+IC 5205 has a processor, the IC also retrieves from the various
+memory units instructions to execute. The read-only-memory
+(ROM) 5220 stores static data and instructions that are
+needed by the IC 5205 and other modules of the system 5200.
+
+Some embodiments of the invention use a mass-storage
+device (such as a magnetic disk to read from or write to a
+removable disk or an optical disk for reading a CD-ROM disk
+or to read from or write to other optical media) as the perma-
+nent storage device 5225. Other embodiments use a remov-
+able storage device (such as a flash memory card or memory
+stick) as the permanent storage device. The drives and their
+associated computer-readable media provide non-volatile
+storage of data, data structures, computer-executable instruc-
+tions, etc. for the system 5200. Although the description of
+computer-readable media above refers to a hard disk, a
+removable magnetic disk, and a CD, it should be appreciated
+by those skilled in the art that other types of media which are
+readable by a computer, such as magnetic cassettes, digital
+video disks, and the like, may also be used in the exemplary
+operating environment.
+
+Like the storage device 5225, the system memory 5215 is
+a read-and-write memory device. However, unlike storage
+device 5225, the system memory is a volatile read-and-write
+memory, such as a random access memory. Typically, system
+memory 5215 may be found in the form of random access
+memory (RAM) modules such as SDRAM, DDR, RDRAM,
+and DDR-2. The system memory stores some of the set of
+instructions and data that the processor needs at runtime.
+
+The bus 5210 also connects to the input and output devices
+5230 and 5235. The input devices enable the user to enter
+information into the system 5200. The input devices 5230 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, touch screen, joystick, scanner, micro-
+phone, etc. The output devices 5235 display the output of the
+system 5200. The output devices include printers and display
+devices, such as cathode ray tubes (CRT), liquid crystal dis-
+plays (LCD), organic light emitting diodes (OLED), plasma,
+projection, etc.
+
+Finally, as shown in FIG. 52, bus 5210 also couples system
+5200 to other devices through a communication interface
+5240. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. Through the communication interface 5240, the sys-
+tem 5200 can be a part of a network of computers (such as a
+local area network (“LAN”), a wide area network (“WAN”),
+or an Intranet) or a network ofnetworks (such as the Internet).
+The communication interface 5240 may provide such con-
+nection using wireless techniques, including digital cellular
+
+15
+
+20
+
+25
+
+we
+
+5
+
+&
+
+0
+
+wa
+On
+
+a
+on
+
+62
+
+telephone connection, Cellular Digital Packet Data (CDPD)
+connection, digital satellite data connection or the like.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art wil
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. For
+example, many of the storage circuits can be used in ICs other
+than the ones described above, including ICs that do no
+include configurable circuits (e.g., pure ASICs, processors,
+etc.). Thus, one of ordinary skill in the art would understand
+that the invention is not to be limited by the foregoing illus-
+trative details, but rather is to be defined by the appended
+claims.
+
+What is claimed is:
+
+1. An electronic device comprising:
+
+a memory for storing sets of configuration data; and
+
+an integrated circuit (“IC”) comprising:
+
+a) a plurality of configurable logic circuits for config-
+urably performing logic operations;
+
+b) a plurality of configurable interconnect circuits for
+configurably passing signals to and from said logic
+circuits;
+
+c)a plurality of configurable storage circuits, each of the
+plurality of configurable storage circuits comprising:
+1) a configurable interconnect circuit for configurably
+
+passing signals to and from circuits of the IC; and
+ii) a plurality of clocked delay elements connected
+serially with an output of each delay element,
+except the last delay element, connected to an input
+of a subsequent delay element in the plurality of
+clocked delay elements,
+wherein the outputs of at least two delay elements
+further connect to at least two inputs of the con-
+figurable interconnect circuit.
+
+2. The electronic device of claim 1, wherein each of the
+plurality of configurable storage circuits comprises at least
+one input and at least one output.
+
+3. The electronic device of claim 2, wherein during each
+particular clock cycle, each configurable storage circuit (i)
+stores a first signal provided at said input of the configurable
+storage circuit and (ii) supplies, at said output of the config-
+urable storage circuit, a second signal stored during a previ-
+ous clock cycle that occurs a plurality of clock cycles prior to
+the particular clock cycle.
+
+4. The electronic device of claim 3, wherein the previous
+clock cycle occurs two clock cycles prior to the particular
+clock cycle.
+
+5. The electronic device of claim 3, wherein the previous
+clock cycle occurs four clock cycles prior to the particular
+clock cycle.
+
+6. The electronic device of claim 1, where the configurable
+interconnect circuit comprises a set of inputs, a set of select
+lines, and at least one output, wherein the configurable inter-
+connect circuit selects an input from the set of inputs based on
+data supplied to the set of select lines.
+
+7. The electronic device of claim 6, wherein the config-
+urable interconnect circuit selects an input from the set of
+inputs based on a configuration data supplied to the set of
+select lines.
+
+8. The electronic device of claim 6, wherein the config-
+urable interconnect circuit selects an input from the set of
+inputs based ona user design data supplied to the set of select
+lines.
+
+9. The electronic device of claim 6, wherein the config-
+urable interconnect circuit is a hybrid interconnect circuit that
+

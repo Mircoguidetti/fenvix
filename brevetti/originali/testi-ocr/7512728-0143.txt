@@ -1,0 +1,147 @@
+US 7,512,728 B2
+
+79
+
+connectors S1, S2, 83, C4, C5, and C6 are loaded. Some pin
+positions (e.g., 1 and 4) of both component-side and solder-
+side are connected to the same direct-connect signals (N, S).
+For example, C1 and S1 are connected to FPGA2 (N), while
+C4 and S4 are connected to FPGA0 (S). Other pins positions
+(e.g., 2, 3, 5, 6) of component-side and solder-side are con-
+nected to different one-hop I/O signals (SH, NH). For
+example, C2 connects to FPGA2 (NH) and S2 connects to
+FPGA1 (NH). In these cases, the inter-board connectors are
+surface-mount type instead of through-hole type.
+
+FIG. 42 shows a top view (component side) of the on-board
+components and connectors for a single board. In one
+embodiment of the present invention, only one board is nec-
+essary to model the user’s design in the Simulation system. In
+other embodiments, multiple boards (i.e., at least 2 boards)
+are necessary. Thus, for example, FIG. 39 shows six boards
+1551 to 1556 coupled together through various 600-pin con-
+nectors 1581 to 1590. At the top and bottom ends, board 1551
+is terminated by one set of 10-ohm R-packs and board 1556 is
+terminated by another set of 10-ohm R-packs.
+
+Returning to FIG. 42, board 1820 contains four FPGA
+logic devices 1822 (FPGA0), 1823 (FPGA1), 1824 (FPGA2),
+and 1825 (FPGA3). Two SRAM memory devices 1828 and
+1829 are also provided. These SRAM memory devices 1828
+and 1829 will be used to map the memory blocks from the
+logic devices on this board; in other words, the memory
+Simulation aspect of the present invention maps memory
+blocks from the logic devices on this board to the SRAM
+memory devices on this board. Other boards will contain
+other logic devices and memory devices to accomplish a
+similar mapping operation. In one embodiment, the memory
+mapping is dependent on the boards; that is, memory map-
+ping for board1 is limited to logic devices and memory
+devices on board 1 while disregarding other boards. In other
+embodiments, the memory mapping is independent of the
+boards. Thus, a few large memory devices will be used to map
+memory blocks from logic devices on one board to memory
+devices located on another board.
+
+Light-emitting diodes (LEDs) 1821 are also provided to
+visually indicate some select activities. 'The LED display is as
+follows in Table A in accordance with one embodiment of the
+present invention:
+
+TABLE A
+LED DISPLAY
+LED Color State Description
+LED1 Green On +5 V and +3.3 V are normal.
+Off +5 V or +3.3 V are abnormal.
+LED2 = Amber Off All on-board FPGA configuration is done.
+Blink On-board FPGAs are not
+configured or configuration failed
+On FPGA configuration is in process
+LED3 Red On Data transfer is in process.
+off No data transfer
+Blink — Diagnostic tests fail
+
+Various other control chips such as the PLX PC] controller
+1826 and CTRL_FPGA unit 1827 control inter-FPGA and
+PCI communications. One example of a PLX PCI controller
+1826 that may be used in the system is PLX Technology’s
+PCI9080 or 9060. The PCI 9080 has the appropriate local bus
+interface, control registers, FIFOs, and PCI interface to the
+PCI bus. The data book PLX Technology, PCI 9080 Data
+
+10
+
+30
+
+40
+
+45
+
+50
+
+35
+
+80
+Sheet (ver. 0.93, Feb. 28, 1997) is incorporated herein by
+reference. One example of the CTRL_FPGA unit 1827 is a
+programmable logic device (PLD) in the form of an FPGA
+chip, such as an Altera 10K50 chip. In multiple board con-
+figurations, only the first board coupled to the PCI bus con-
+tains the PCI controller.
+
+Connector 1830 connects the board 1820 to the mother-
+board (not shown), and hence, the PCI bus, power, and
+ground. For some boards, the connector 1830 is not used for
+direct connection to the motherboard. Thus, in a dual-board
+configuration, only the first board is directly coupled to the
+motherboard. In a six-board configuration, only boards 1, 3,
+and 5 are directly connected to the motherboard while the
+remaining boards 2, 4, and 6 rely on their neighbor boards for
+motherboard connectivity. Inter-board connectors J1 to J28
+are also provided. As the name implies, these connectors J1 to
+J28 allow connections across different boards.
+
+Connector J1 is for external power and ground connec-
+tions. The following Table B shows the pins and correspond-
+ing description for the external power connector J1 in accor-
+dance with one embodiment of the present invention:
+
+TABLE B
+
+EXTERNAL POWER - J1
+
+Pin number Description
+1 VCO5V
+2 GND
+3 GND
+4 VCC3V
+
+Connector J2 is for the parallel port connection. Connec-
+tors J1 and J2 are used for stand-alone single-board boundary
+scan test during production. The following Table C shows the
+pins and corresponding description for the parallel JTAG port
+connector J2 in accordance with one embodiment of the
+present invention:
+
+TABLE C
+
+PARALLEL JTAG PORT - J2
+
+J2 J2 VO from DB25 DB25
+Pin Number Signal Board Pin Number = Signal
+3 PARA_TCK I 2 DO
+5 PARA_TMS I 3 D1
+7 PARA_ TDI I 4 D2
+9 PARA_NR I 5 D3
+19 PARA_TDO 10) 10 NACK
+
+Connectors J3 and J4 are for the local bus connections
+across boards. Connectors J5 to J16 are one set of FPGA
+interconnect connections. Connectors J17 to J28 are a second
+set of FPGA interconnect connections. When placed compo-
+nent-side to solder-side, these connectors provide effective
+connections between one component in one board with
+another component in another board. The following Tables D
+and E provide a complete list and description of the connec-
+tors J1 to J28 in accordance with one embodiment of the
+present invention:

@@ -1,0 +1,157 @@
+US 7,512,728 B2
+
+31
+
+from each other, as described above with respect to selecting
+weighting constants C0, C1, and C2.
+
+Once the placement is complete, a routing task 355 among
+the chips is performed. If the number of routing wires to
+connect circuits located in different chips exceeds the avail-
+able pins in these FPGA chips allocated for the circuit-to-
+circuit routing, time division multiplex (TDM) circuits can be
+used. For example, ifeach FPGA chip allows only 44 pins for
+connecting circuits located in two different FPGA chips, and
+a particular model implementation requires 45 wires between
+chips, a special time division multiplex circuit will also be
+implemented in each chip. This special TDM circuit couples
+at least two of the wires together. One embodiment of the
+TDM circuit is shown in FIGS. 9(A), 9(B), and 9(C), which
+will be discussed later. Thus, the routing task can always be
+completed because the pins can be arranged into time division
+multiplex form among the chips.
+
+Once the placement and routing of each FPGA is deter-
+mined, each FPGA can be configured into optimized and
+working circuits and accordingly, the system generates a “bit-
+stream” configuration file 356. In Altera terminology, the
+system generates one or more Programmer Object Files
+(pof). Other generated files include SRAM Object Files
+(sof), JEDEC Files (.jed), Hexadecimal (Intel-format) Files
+(-hex), and Tabular Text Files (ttf). The Altera MAX+PLUS
+II Programmer uses POFs, SOFs, and JEDEC Files along
+with Altera hardware programmable devices to program the
+FPGA array. Alternatively, the system generates one or more
+raw binary files (.rbf). The CPU revises .rbf files and pro-
+grams the FPGA array through the PCI bus.
+
+At this point, the configured hardware is ready for hard-
+ware start-up 370. This completes the automatic construction
+of hardware models on the reconfigurable boards.
+
+Returning to the TDM circuit that allows groups of pin
+outputs to be time-multiplexed together so that only one pin
+output is actually used, the TDM circuit is essentially a mul-
+tiplexer with at least two inputs (for the two wires), one
+output, and a couple of registers configured in a loop as the
+selector signal. If the SEmulation system requires more wires
+to be grouped together, than more inputs and loop registers
+can be provided. As the selector signal to this TDM circuit,
+several registers configured in a loop provide the appropriate
+signals to the multiplexer so that at one time period, one of the
+inputs is selected as the output, and at another time period,
+another input is selected as the output. Thus, the TDM circuit
+manages to use only one output wire between chips so that,
+for this example, the hardware model of the circuit imple-
+mented in a particular chip can be accomplished using 44
+pins, instead of 45 pins. Thus, the routing task can always be
+completed because the pins can be arranged into time division
+multiplex form among the chips.
+
+FIG. 9(A) shows an overview of the pin-out problem. Since
+this requires the TDM circuit, FIG. 9(B) provides a TDM
+circuit for the transmission side, and FIG. 9(C) provides a
+TDM circuit for the receiver side. These figures show only
+one particular example in which the SEmulation system
+requires one wire instead of two wires between chips. Ifmore
+than two wires must be coupled together in atime multiplexed
+arrangement, one ordinarily skilled in the art can make the
+appropriate modifications in light of the teachings below.
+
+FIG. 9(A) shows one embodiment of the TDM circuit in
+which the SEmulation system couples two wires in a TDM
+configuration. Two chips, 990 and 991, are provided. A circuit
+960 which is portion of a complete user circuit design is
+modeled and placed in chip 991. A circuit 973 which is
+portion of a complete user circuit design is modeled and
+placed in chip 990. Several interconnections, including a
+
+30
+
+32
+
+group of interconnections 994, interconnection 992, and
+interconnection 993, are provided between circuit 960 and
+circuit 973. The number of interconnections, in this example,
+total 45. If, in one embodiment, each chip provides only 44
+pins at most for these interconnections, one embodiment 0
+the present invention provides for at least two of the intercon-
+nections to be time multiplexed to require only one intercon-
+nection between these chips 990 and 991.
+
+In this example, the group of interconnections 994 wil
+continue to use the 43 pins. For the 44” and last pin, a TDM
+circuit in accordance with one embodiment of the presen’
+invention can be used to couple interconnections 992 and 993
+together in time division multiplexed form.
+
+FIG. 9(B) shows one embodiment of the TDM circuit. A
+modeled circuit (or a portion thereof) 960 within a FPGA chip
+991 provides two signals on wires 966 and 967. To the circuit
+960, these wires 966 and 967 are outputs. These outputs
+would normally be coupled to modeled circuit 973 in chip 990
+(see FIGS. 9(A) and 9(C)). However, the availability of only
+one pin for these two output wires 966 and 967 precludes a
+direct pin-for-pin connection. Because the outputs 966 and
+967 are uni-directionally transmitted to the other chip, appro-
+priate transmission and receiver TDM circuits must be pro-
+vided to couple these lines together. One embodiment of the
+transmission side TDM circuit is shown in FIG. 9(B).
+
+The transmission side TDM circuit includes AND gates
+961 and 962, whose respective outputs 970 and 971 are
+coupled to the inputs of OR gate 963. The output 972 of OR
+gate 963 is the output of the chip assigned to a pin and
+connected to another chip 990. One set of inputs 966 and 967
+to AND gates 961 and 962, respectively, is provided by the
+circuit model 960. The other set of inputs 968 and 969 is
+provided by a looped register scheme which functions as the
+time division multiplexed selector signal.
+
+The looped register scheme includes registers 964 and 965.
+The output 995 of register 964 is provided to the input of
+register 965 and the input 968 of AND gate 961. The output
+996 of register 965 is coupled to the input of register 964 and
+the input 969 to AND gate 962. Each register 964 and 965 is
+controlled by a common clock source. At any given instant in
+time, only one of the outputs 995 or 996 provides a logic a“1”
+The other is at logic “0.” Thus, after each clock edge, the logic
+“1” shifts between output 995 and output 996. This in tum
+provides either a “1” to AND gate 961 or AND gate 962,
+“selecting” either the signal on wire 966 or wire 967. Thus,
+the data on wire 972 is from circuit 960 on either wire 966 or
+wire 967.
+
+One embodiment of the receiver side portion of the TDM
+circuit is shown in FIG. 9(C). The signals from circuit 960 on
+wires 966 and wire 967 in chip 991 (FIGS. 9(A) and 9(B))
+must be coupled to the appropriate wires 985 or 986 to the
+circuit 973 in FIG. 9(C). The time division multiplexed sig-
+nals from chip 991 enter from wire/pin 978. The receiver side
+TDM circuit can couple these signals on wire/pin 978 to the
+appropriate wires 985 and 986 to circuit 973.
+
+The TDM circuit includes input registers 974 and 975. The
+signals on wire/pin 978 are provided to these input registers
+974 and 975 via wires 979 and 980, respectively. The output
+985 of input register 974 is provided to the appropriate port in
+circuit 973. Similarly, the output 986 of input register 975 is
+provided to the appropriate port in circuit 973. These input
+registers 974 and 975 are controlled by looped registers 976
+and 977.
+
+The output 984 of register 976 is coupled to the input of
+register 977 and the clock input 981 of register 974. The
+output 983 of register 977 is coupled to the input of register
+976 and the clock input 982 of register 975. Each register 976
+

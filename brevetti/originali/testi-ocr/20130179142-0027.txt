@@ -1,0 +1,15 @@
+Patent Application Publication Jul. 11, 2013 Sheet 260f37 US 2013/0179142 Al
+
+FIG. 24A
+
+Read model for simulation $100
+
+Generate design object for each of local
+simulations by partitioning model
+
+Compile each local simulation }~-s104
+
+Execute distributed parallel simulation $106
+
+$102
+

@@ -1,0 +1,151 @@
+US 8,138,789 B2
+
+11
+
+interconnect and/or storage stages. In other embodiments, the
+storage cell data is not encoded such that no decoder needs to
+be used when reading the configuration data from the storage
+cell. A more detailed description of the various storage cells
+110 is provided with reference to FIGS. 6A-10B, below.
+
+As mentioned above, some embodiments of the context
+switcher operate with a single re-timing stage. Other embodi-
+ments use two re-timing stages to perform a fetch/pre-fetch
+operation. For instance, the two retiming stages of some
+embodiments includes a two-stage multiplexer structure,
+where the first stage captures the data from the storage ele-
+ment, and the second stage re-times and synchronizes the data
+before passing it to the configurable circuits. In some of these
+embodiments, the first tier of the multiplexer is placed within
+the storage element. These storage elements are described in
+US. patent application Ser. No. 11/082,203, now issued U.S.
+Pat. No. 7,330,050, entitled “Storage Elements for a Config-
+urable IC and Method and Apparatus for Accessing Data
+Stored in the Storage Elements,” filed on Mar. 15, 2005. U.S.
+patent application Ser. No. 11/082,203 is incorporated in the
+present application by reference. In other embodiments, the
+two tiers are implemented by using a master and slave storage
+element (e.g., latch) arrangement. In this arrangement, the
+master storage element (e.g., master latch or register) cap-
+tures the data and the slave storage element (e.g., slave latch
+or register) re-times and synchronizes the data.
+
+FIG. 3 illustrates several embodiments 120a-120i of the
+context switcher 120. The context switcher 120 includes
+components to capture the data from the configuration stor-
+age elements 110; and to synchronize and re-time the data
+before it is passed to the configurable circuits 130. Three
+components that exist in some embodiments of the context
+switcher that will be discussed below are a first stage, a
+second stage, and a decoder. Generally, the first stage is used
+to capture the data from the configuration data storage cells.
+In some embodiments, the data is encoded, and thus must be
+decoded by the decoder. In general, the second stage is used to
+re-time and synchronize the data before it is passed to the
+configuration circuits. Some embodiments of the context
+switcher 120 include all three components, while other
+embodiments include a subset of these three components,
+while other embodiments include these elements and other
+components.
+
+FIG. 3 further illustrates some specific embodiments of the
+context switcher 120. For instance, some embodiments such
+as 120a@ use the RAM cell 110 as the first stage, while the
+re-timing and synchronization is performed by a two-to-one
+multiplexer 310 before being passed to the decoder 320. In
+other embodiments such as 1206, the context switcher 120
+includes a first stage 330 that is separate from the configura-
+tion data storage elements. The context switcher 1205 routes
+the output of the first stage 330 to a decoder 320 anda second
+stage 340.
+
+FIG. 3 further illustrates other specific embodiments of the
+context switcher 120. In some embodiments such as 120c, the
+order of the second stage 340 and decoder 320 are reversed
+from that in the embodiment of 1206. Some of these embodi-
+ments reduce the number of second stages 340 necessary
+because for instance the decoder may generate 4 bits (instead
+of 2 bits) of data, and thus require two second stages 340 if the
+second stages follow the decoder 320 versus one second stage
+340 if the decoder follows the second stages 340, as in 120c.
+In other embodiments 120d, the decoder and second stage are
+combined into one element 350.
+
+In other embodiments 120¢ illustrated in FIG. 3, the
+decoder 320 takes its input directly from the storage element
+110 with no intervening first stage. The output of the decoder
+
+12
+
+220 is then passed to the second stage 340 for re-timing and
+synchronization. In other embodiments 120, the order of the
+second stage 240 and decoder 320 is reversed, with the second
+stage preceding the decoder. In this embodiment 120/, the
+second stage 340 takes its input directly from the storage
+element 110 with no intervening first stage. In other embodi-
+ments 120g, the second stage and decoder are combined into
+one element 350 which takes its input directly from the stor-
+age element 110 with no intervening first stage.
+
+Finally, as illustrated in FIG. 3, some embodiments 1204
+route the output of the storage element 110 to a single-stage
+multiplexer 360 and then to a decoder 320. In some of these
+embodiments, the single stage multiplexer takes its input
+directly from the Q node (i.c., internal storage node) of the
+storage cell 110, effectively creating an additional port. In
+other embodiments, the multiplexer may take complementary
+inputs from the Q node and its complementary node of the
+storage cell. In other embodiments 120i, the output of a dual
+port storage element 110 is fed directly into a two-stage
+multiplexer 370 where the first stage performs the data cap-
+ture function, and the second stage performs the retiming and
+synchronization functions. In some of these embodiments,
+the output of the two-stage multiplexer is passed to a decoder
+(e.g. when the configuration data has been previously
+encoded).
+
+To provide an example of the interplay of these various
+components described above, one example of a context
+switcher will now be explained by reference to FIG. 4. This
+figure illustrates the components of a context switcher 400 of
+some embodiments, as described above in reference to ele-
+ment 1206 of FIG. 3. The context switcher 400 includes two
+first stage storage elements 410, a configuration decoder 420,
+and four second stage storage elements 430. However, it
+should be apparent to one of ordinary skill in the art that the
+context switcher 400 of some embodiments may include
+more or fewer first 410 and second 430 stage elements and a
+decoder 420 with a sufficient number of inputs and outputs for
+the number of first and second stage elements 410 and 430.
+
+The storage elements of the first and second stages are
+latches in some embodiments. Each of the two first stage
+storage elements 410 is coupled to a single-ported storage
+element 405 (i.e., RAM) and receives a differential bit line
+(ie., the bit line, BL, and its complement) from the coupled
+storage element. In FIG. 4, the first stage storage elements
+410 each receive a single bit of an encoded two bit configu-
+ration data. The bit value is provided as the reset input of the
+first stage and the complement of the bit value is provided as
+the set input of the first stage.
+
+The outputs of the first stage storage elements 410 are
+provided to the configuration decoder 420. The configuration
+decoder 420 receives the two encoded bits of configuration
+data and the complements of the configuration data. The
+configuration decoder of some embodiments performs a
+decoding operation. In this example, this decoding operation
+is 2:4 (Le. two input bits are decoded into four output bits). In
+other embodiments, the decoding is 2:3 or 1:1. In other
+embodiments, the decoding may be done with some other
+ratio of input bits to output bits. In other embodiments, the
+decoding may be done with multiple decoding schemes (i.e.
+configuration data for certain types of configurable circuits
+may be decoded with one ratio, while configuration data for
+other types of configurable circuits may be decoded with
+another ratio). The decoding operations of the configuration
+decoder 420 are described in further detail with reference to
+FIGS. 25A-25C, below.
+
+Some embodiments of the context switcher 400 then pass
+the decoded output lines from the configuration decoder 420

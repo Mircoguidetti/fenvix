@@ -1,0 +1,13 @@
+U.S. Patent Mar. 31, 2009 Sheet 67 of 102 US 7,512,728 B2
+
+Typical User Design of PCI Add-on Cards
+
+Video signals from VCR,
+camera, TV Tuner
+
+Video, audio outputs Video,
+to monitor, speaker Multimedia
+Communication, disk Ethernet,
+drive interface SCSI cards
+
+FIG. 64

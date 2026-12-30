@@ -1,0 +1,23 @@
+US 7,257,802 B2
+
+19 20
+16. The method as claimed in claim 1, wherein the 20. The method as claimed in claim 1, wherein the
+simulation semantics are further associated with a hierar- simulation semantics are further associated with data-depen-
+chical write on a register. dent zero time loops.
+
+17. The method as claimed in claim 1, wherein the
+simulation semantics are further associated with a hierar- 5
+chical force/release on a register.
+
+21. The method as claimed in claim 1, wherein the
+simulation semantics are further associated with a fork-join
+
+7 : : : : statement.
+18. The method as claimed in claim 1, wherein the : : . .
+simulation semantics are further associated with use of 22. The method as claimed in claim 1, wherein the
+non-RTL tasks. simulation semantics are further associated with disabling a
+
+19. The method as claimed in claim 1, wherein the 10 Name block externally from another process.
+simulation semantics are further associated with non-RTL
+functions. a ee ee ee
+

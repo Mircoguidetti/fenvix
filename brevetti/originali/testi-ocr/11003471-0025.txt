@@ -1,0 +1,23 @@
+U.S. Patent May 11, 2021 Sheet 22 of 27 US 11,003,471 B2
+
+( Start ) a inlining
+1500 7 engine to in-line
+C ¥ oi
+Lo Tinta
+determine target engine bee
+154 set of engines to
+
+determine set of source engines — be in-lined inte
+target engine
+
+1500
+
+2
+
+7 for each source engine in set
+
+C content of source engines into content of
+target posing
+
+FIG. 15
+

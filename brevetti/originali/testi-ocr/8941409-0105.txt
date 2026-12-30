@@ -1,0 +1,152 @@
+US 8,941,409 B2
+
+63
+
+LUT; however, any reconfigurable circuit can receive con-
+figuration data from such a circuit arrangement or other cir-
+cuit arrangements.
+
+During the sub-cycle reconfiguration, the fewer configura-
+tion bits of a configurable circuit that are changed from one
+sub-cycle to the next, the less energy is used. In some embodi-
+ments, a configurable circuit that does not have any configu-
+ration bits changed in a given sub-cycle presents an opportu-
+nity for saving even more energy.
+
+Extra energy is required to change from one active select
+line to another, even ifthe end result is a configuration bit with
+the same value as in the previous cycle. In cases where a
+configuration bit is supposed to change values from one sub-
+cycle to the next, the next select line of the configuration
+selecting multiplexer (e.g., multiplexer 5635) is activated to
+produce that change. For example, if a configuration bit is
+supposed to be “0” in sub-cycle 1 and “1” in sub-cycle 2, then
+the select line connecting to the sub-cycle 1 configuration cell
+(that stores a “0”) is turned off and the select line connecting
+to the sub-cycle 2 configuration cell (that stores a “1”) is
+turned on. In that example, leaving the select line for sub-
+cycle 1 on instead of switching to the select line for sub-cycle
+2 would result in the configuration bit being incorrect in
+sub-cycle 2 (i.e., still “O” instead of changed to “17’).
+
+However, in configurations where a configuration bit is not
+supposed to change from one sub-cycle to the next, keeping
+the same select line active does not produce the wrong con-
+figuration bit in sub-cycle 2. For example, if a configuration
+bit is “1” in both sub-cycle 1 and sub-cycle 2, then the con-
+figurable circuit would receive the correct bit “1” in sub-cycle
+2, whether the multiplexer supplied a connection to the sub-
+cycle 1 configuration cell (that stores a “1”’) or a connection to
+the sub-cycle 2 configuration cell (that also stores a “1”).
+Therefore, switching the select line (or not switching the
+select line) from sub-cycle 1 to sub-cycle 2 would make no
+difference to the configuration of that particular bit of the
+configurable circuit. Accordingly, some embodiments pro-
+vide circuitry that maintains the same active select line as
+long as none of the configuration values driven by a particular
+select driver change from one sub-cycle to the next. Main-
+taining the same active select line through a sub-cycle (fora
+particular set of circuits) is sometimes referred to herein as
+“skipping the sub-cycle”. For example, if the select line for
+sub-cycle 0 is kept hot through sub-cycle 1, for brevity that
+may be described as “skipping SC1”.
+
+There are three circumstances in which none of the con-
+figuration values driven by a particular select driver change.
+The first circumstance is if each configurable circuit driven by
+that select driver uses the same configuration in both sub-
+cycles. In that case, the configuration doesn’t need to change
+when the sub-cycle changes because the configuration is
+already set to what it is supposed to be in the second sub-
+cycle. The second circumstance is if each configurable circuit
+driven by that select driver is unused ina particular sub-cycle.
+Ifa configurable circuit is unused in a sub-cycle, the config-
+urable circuit doesn’t have a configuration that it is supposed
+to be in that sub-cycle, so any configuration can be provided
+without affecting the user design. For an unused configurable
+circuit, the output of the configurable circuit is irrelevant.
+Accordingly, the configuration which affects that output is
+also irrelevant. The third circumstance is if all configurable
+circuits driven by a particular select driver either use the same
+configuration as in the previous sub-cycle or are unused. In
+such a case, some configurations don’t need to change
+because the circuits are unused, and some don’t need to
+change because the circuits are already configured correctly.
+
+5
+
+25
+
+64
+
+In some embodiments, when no circuits in a row are due to
+change configuration, the select driver for that row maintains
+the same select line as active. FIG. 57 illustrates a gating
+circuit that selectively maintains the select line of a previous
+sub-cycle. As shown in this figure, the circuitry 5700 includes
+a select driver 5710, input lines 5720 and 5722, a space-time
+(ST) counter 5730, a sub-cycle (SC) gate 5740, a NAND-gate
+5750, an OR-gate 5760 with inputs 5762 and 5764, an AND-
+gate 5770, and a logic table 5780.
+
+The select driver 5710 drives select lines for selecting
+among the pre-loaded configurations of its associated recon-
+figurable circuits (e.g., configurable LUTs, RMUXs, etc.)
+during specific sub-cycles. The input lines 5720 and 5722
+receive signals from a sub-cycle clock. The ST Counter 5730
+keeps track of which sub-cycle the IC is implementing. The
+SC gate 5740 is a multiplexer connected to data storage units
+that store data relating to the configuration in each sub-cycle.
+NAND-gate 5750 outputs a negative result when both of its
+inputs are positive and a positive result otherwise. OR-gate
+5760 outputs a positive result if either of its inputs is positive
+and a negative result if neither of its inputs is positive. Input
+5762 receives a signal from a user sub-cycle gate and input
+5764 receives a signal (e.g., a configuration bit value) from a
+static sub-cycle gate. AND-gate 5770 outputs a positive result
+if both its inputs are positive and a negative result otherwise.
+Logic table 5780 shows which sets of inputs from various
+sources will allow or block the sub-cycle clock signal on input
+line 5722.
+
+During sub-cycles in which no configuration of any con-
+figurable circuit driven by a particular select driver is
+changed, the illustrated circuitry saves power by not changing
+select lines during that sub-cycle. In some embodiments, a set
+of configurable circuits driven by a select driver is used in
+some instances of a sub-cycle, but not in other instances of
+that sub-cycle. For example, a set of circuits could be contig-
+ured in the layout as an adder in sub-cycle 3. During runtime
+of the IC, the adder may not be used in sub-cycle 3 of every
+user design clock cycle. A program running on the user design
+implemented by the IC may identify times when the adder is
+not used. The circuitry in this figure can receive a user signal
+that indicates that the select driver doesn’t need to change
+select lines for a particular instance of sub-cycle 3 (or any
+particular sub-cycle). The circuitry can also receive a signal
+from a static SC gate to tell the circuitry that the select driver
+doesn’t need to change select lines for any instance of sub-
+cycle 3.
+
+Like select driver 5630 in FIG. 56, the select driver 5710
+receives signals from an ST counter 5730 that identifies the
+current sub-cycle. The select driver 5710 drives select lines,
+each of which corresponds to a particular sub-cycle. For
+brevity, the select line that corresponds to sub-cycle 0 will be
+referred to as select line 0, and so forth. However, unlike the
+select driver 5630 in FIG. 56, the select driver 5710 is gated.
+That is, rather than always switching from driving the select
+line corresponding to the previous sub-cycle to the select line
+corresponding to the current sub-cycle, the select driver 5710
+changes the active select line only when it also receives a
+clock signal through AND-gate 5770.
+
+For example, if the ST counter 5730 sends a signal indi-
+cating that the current sub-cycle has changed from sub-cycle
+4 to sub-cycle 5 and the AND-gate 5770 passes a clock signal
+to select driver 5710 in that sub-cycle, then the select driver
+5710 will switch from driving select line 4 to driving select
+line 5. In contrast, if the ST counter 5730 indicates a change
+from sub-cycle 4 to sub-cycle 5, but AND-gate 5770 does not
+pass aclock signal in that sub-cycle, then the select driver will
+continue to drive the same select line (select line 4) as in the

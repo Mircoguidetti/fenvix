@@ -1,0 +1,28 @@
+U.S. Patent Jul. 15, 2014 Sheet 44 of 55 US 8,781,808 B2
+
+Figure 33
+
+S201
+
+Import a model for distributed-processing-based parallel simulation
+$203
+
+L.The design objects for each of local simulations are produced by
+partitioning a model for distributed-processing-based paral lel
+simulation.
+
+2 The instrumentation code for design object of each local simulation or
+simulation environment in the distributed parallel simulation is
+generated. The instrumentation code added includes a model of DWV and
+TB at higher level of abstraction than that of any of design objects
+
+for local simulation in s-DCP.
+
+S211
+
+Compile each of design objects for each of local simulations in the
+distributed-processing-based parallel stmulaiion
+
+$213
+
+Execute the distributed-processing-based paralle! simulation

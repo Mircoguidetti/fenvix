@@ -1,0 +1,29 @@
+U.S. Patent Jan. 27, 2015 Sheet 60 of 70 US 8,941,409 B2
+
+6070
+
+Configurable Circuit Row
+
+/
+
+GND 6030
+
+consort
+
+5965
+Consort
+
+Processor
+
+Select
+Driver
+
+5945
+
+Row Configuration
+Controller
+
+3250
+6000
+
+Figure 60

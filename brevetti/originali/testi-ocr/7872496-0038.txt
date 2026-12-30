@@ -1,0 +1,146 @@
+US 7,872,496 B2
+
+21
+
+c) assigning each user function performed during a particu-
+lar sub-cycle to a particular reconfigurable circuit of the
+second IC design,
+wherein each particular reconfigurable circuit may per-
+
+form a plurality of operations for a plurality of user
+functions of the first IC design in a plurality of differ-
+ent sub-cycles.
+
+2. The method of claim 1, wherein a plurality of reconfig-
+urable circuits are reconfigurable logic circuits.
+
+3. The method of claim 2, wherein each particular recon-
+figurable logic circuit is for receiving input data sets and
+configuration data sets and performing a particular set of
+functions on the input data sets, wherein each configuration
+data set specifies a particular function that the particular
+reconfigurable logic circuit has to perform on an input data
+set.
+
+4. The method of claim 2, wherein a plurality of reconfig-
+urable circuits are reconfigurable interconnect circuits,
+wherein each particular reconfigurable interconnect circuit
+comprises an input terminal set, an output terminal set, and a
+plurality of connection schemes for communicatively cou-
+pling the particular reconfigurable interconnect circuit’s
+input terminal and output terminal sets.
+
+5. The method of claim 4, wherein a plurality o:
+urable interconnect circuits are multiplexers.
+
+6. The method of claim 4, wherein a plurality o
+urable interconnect circuits are decoders.
+
+7. The method of claim 4, wherein each particular recon-
+figurable interconnect circuit is for receiving different con-
+figuration data sets and, based on the configuration data sets,
+selecting a connection scheme that connects the particular
+reconfigurable interconnect circuit’s input terminal and out-
+put terminal sets.
+
+8. The method of claim 7, wherein a plurality of reconfig-
+urable interconnect circuits are for configurably coupling the
+reconfigurable logic circuits.
+
+9. The method of claim 7, wherein a plurality of reconfig-
+urable interconnect circuits are for configurably coupling
+other interconnect circuits.
+
+10. The method of claim 1, wherein the first IC design does
+not comprise configurable circuits.
+
+11. The method of claim 1, wherein the first IC design
+comprises configurable circuits.
+
+12. A computer readable medium storing a computer pro-
+gram for implementing an integrated circuit (“IC”), the com-
+puter program executable by at least one processor of a com-
+puter, the computer program comprising:
+
+reconfig-
+
+recontig-
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+22
+
+a) a set of instructions for receiving a first IC design that
+performs a set of user functions during a particular user
+design cycle, wherein each user design cycle comprises
+a plurality of sub-cycles of a second IC design compris-
+ing a plurality of reconfigurable circuits;
+
+b) a set of instructions for assigning the user functions to a
+plurality of sub-cycles; and
+
+c) a set of instructions for assigning each user function
+performed during a particular sub-cycle to a particular
+reconfigurable circuit of the second IC design,
+wherein each particular reconfigurable circuit may per-
+
+form a plurality of operations for a plurality of user
+functions of the first IC design in a plurality of differ-
+ent sub-cycles.
+
+13. The computer readable medium of claim 12, wherein a
+plurality of reconfigurable circuits are reconfigurable logic
+circuits.
+
+14. The computer readable medium of claim 13, wherein
+each particular reconfigurable logic circuit is for receiving
+input data sets and configuration data sets and performing a
+particular set of functions on the input data sets, wherein each
+configuration data set specifies a particular function that the
+particular reconfigurable logic circuit has to perform on an
+input data set.
+
+15. The computer readable medium of claim 13, wherein a
+plurality of reconfigurable circuits are reconfigurable inter-
+connect circuits, wherein each particular reconfigurable
+interconnect circuit comprises an input terminal set, an output
+terminal set, and a plurality of connection schemes for com-
+municatively coupling the particular reconfigurable intercon-
+nect circuit’s input terminal and output terminal sets.
+
+16. The computer readable medium of claim 15, wherein
+each particular reconfigurable interconnect circuit is for
+receiving different configuration data sets and, based on the
+configuration data sets, selecting a connection scheme that
+connects the particular reconfigurable interconnect circuit’s
+input terminal and output terminal sets.
+
+17. The computer readable medium of claim 15, wherein a
+plurality of reconfigurable interconnect circuits are for con-
+figurably coupling the reconfigurable logic circuits.
+
+18. The computer readable medium of claim 17, wherein a
+plurality of reconfigurable interconnect circuits are for con-
+figurably coupling other interconnect circuits.
+
+19. The computer readable medium of claim 12, wherein
+the first IC design does not comprise configurable circuits.
+
+20. The computer readable medium of claim 12, wherein
+the first IC design comprises configurable circuits.
+
+* * * * %

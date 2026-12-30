@@ -1,0 +1,157 @@
+US 7,825,685 B2
+
+39
+
+The operation of the slave-decoder 2810 is illustrated by
+reference to the QO output of the slave-decoder. During a
+write operation to the slave-decoder 2810, ROWCLK is
+driven to logic high, enabling transistors n1 and n2. If either
+D1 or D2 is logic high, either n3 or n4 is turned on, and the Q
+node is pulled-down through n3 or n4 and nl. The Q’s
+complement node is then driven to logic high through the
+inverter 2840, while the QO output is inverted again through
+inverter 2850. If both D3 and D4 are logic high, the Q’s
+complement node is pulled-down through n5, n6 and n2. The
+Q node is then driven by the output of the inverter 2860, while
+the Q0 node is driven by the output of inverter 2850. For either
+state of QO, the value is latched when ROWCLK is brought to
+logic high, and the values at Q and Q’s complement reinforce
+each other’s current state through the inverters 2840 and
+2860. The other outputs of the slave-decoder 2810 are gener-
+ated in a similar manner, with the inputs connected in such a
+way as to produce the truth table 2560 discussed above in
+reference to FIG. 25A, 25B, or 25C.
+
+One of ordinary skill in the art will recognize that the
+slave-decoder combination may be implemented using ditf-
+ferent embodiments. For example, the slave-decoder 2810
+could be implemented using pmos transistors instead of nmos
+to control the output values.
+
+F. Exemplary Circuits
+
+A number of exemplary partial context switcher embodi-
+ments, including storage elements, first stages, second stages,
+and decoders is presented below. These embodiment illus-
+trate the complete signal path from the storage cells to the
+configurable circuits.
+
+1. Single Port Storage, Single-Ended Read with Bit Line
+Pre-Charge and Toggle Latch Driving Decoder
+
+FIG. 294A illustrates an exemplary embodiment of a partial
+context switcher using several of the circuit blocks described
+above. As shown, the partial context switcher 2900 includes
+columns of storage elements 2910a and 29106 as first stages,
+a weak keeper for each column 2920a and 29204, two toggle
+latches 2930@ and 29306 as second stages, a half-decoder
+2940, and a set of configurable circuits 2950.
+
+As shown in the figure, the context switcher 2900 captures
+data from the single-port pre-charge storage elements 2910a
+and 29106. The operation of the storage elements was
+described in detail above in reference to FIGS. 9A and 9B.
+The context switcher 2900 includes two weak keepers 2920a
+and 2920b that hold BL at a logic high level after a pre-charge
+operation. The operation of the weak keepers was described
+in detail above in reference to FIG. 12. In addition, the single-
+ended BL, outputs of the storage cells 2910a@ and 29108 drive
+the input of the toggle latches 2930¢ and 29306. The opera-
+tion of the toggle latches was described in detail above in
+reference to FIG. 20. The complementary outputs of the
+toggle latches are passed to the decoder 2940. For clarity, only
+one-half of a full decoder is shown. The operation of the
+decoder is described in detail above in reference to FIG. 25A,
+25B, or 25C. The outputs of the decoder drive the config-
+urable circuits of the IC 2950.
+
+The operation of the complete circuit is described by the
+partial timing diagram of FIG. 29B. Note that the timing
+diagram is for illustrative purposes and is not meant to accu-
+rately reflect setup time, slew rates, or sample-and-hold
+times, etc. As shown in the diagram, the single-ended first and
+second stage embodiment of 2900 does not use BL’s comple-
+ment, so that signal is at the pre-charge voltage during the
+operation of this circuit. As shown in the diagram, the PRE
+signal is used to pre-charge the bit lines of the storage ele-
+ments 2910a and 29105. The pre-charge operation is
+described in greater detail in reference to FIGS. 9A and 9B
+
+25
+
+30
+
+40
+
+above. Also, as shown in the diagram 2960, when WL1 is
+driven to logic high, the nmos pass transistor of the storage
+element is tumed on, and the bit line from storage element
+2910a may be evaluated (i.e. read) by the subsequent circuitry
+(in this example, WL1 is used for simplicity, whereas the
+actual signal is SC*RW WL). In the example shown, BL is
+high during the WL1 evaluation, so there is no change to the
+value held in the toggle latch 2930a. When WL2 is activated
+(reading the data held in storage element 29104), the BL
+signal goes to logic low in this example, and the toggle latch
+29304 changes its output in response to the change on BL,
+thus updating the data that is passed to the decoder 2940. The
+decoder in turn decodes the data placed at its inputs and
+provides its decoded outputs to the configurable circuits
+2950.
+
+One of ordinary skill in the art will recognize that the
+context switcher 2900 may be implemented using different
+embodiments. For example, the second stages 2930¢ and
+29308 could be placed after the decoder 2940.
+
+2. Single Port Storage, Differential Read with Bit Line
+Equalization, Half-Swing Clock Latch Driving Decoder
+
+FIG. 30A illustrates another exemplary embodiment of a
+partial context switcher using several of the circuit blocks
+described above. As shown, the partial context switcher 3000
+includes two columns of storage elements 3010a and 30104,
+two half-swing clock latches 3020a and 30208, a half decoder
+3030, and a set of configurable circuits 3040.
+
+As shown in the figure, the context switcher 3000 captures
+data from the single-port equalized columns of storage ele-
+ments 3010¢ and 30106 that also act as the first stage in some
+embodiments. The operation of the storage elements was
+described in detail above in reference to FIGS. 8A and 8B.
+The context switcher 3000 includes two half-swing clock
+second stages 3020¢ and 3020¢ that store the value of BL and
+its complement. The operation of the second stages was
+described in detail above in reference to FIGS. 21A and 21B.
+The complementary outputs of the toggle latches are passed
+to the decoder 3030. For clarity, only one-half of a full
+decoder is shown. The operation of the decoder is described in
+detail above in reference to FIG. 25A, 25B, or 25C. The
+outputs of the decoder drive the configurable circuits of the IC
+3040.
+
+The operation of the complete circuit is described by the
+partial timing diagram of FIG. 30B. Note that the timing
+diagram is for illustrative purposes and is not meant to accu-
+rately reflect setup time, slew rate, or sample-and-hold times,
+etc. As shown in the diagram, the EQ signal is used to pre-
+charge the bit lines of the storage elements 3010a and 30106
+to some mid-level voltage, Vz,.,. The equalization operation
+is described in greater detail in reference to FIGS. 8A and 8B
+above. Also, as shown in the diagram, when WL1 is driven to
+logic high, the nmos pass transistors of the storage element
+are turned on, and the complementary bit lines from storage
+element 3010a may be evaluated (i.e. read) by the second
+stage 3020a. In the example shown, BL is logic high during
+the WL1 evaluation, while its complement is logic low. When
+WL2 is activated (reading the data held in storage element
+30104), the BL signal again goes to logic high in this
+example, while its complement goes to logic low. As further
+shown in the diagram and figure, during the evaluation of the
+bit lines, the lo-mid and hi-mid clocks are brought to their
+mid-range value, thus turning on the transmission gates that
+couple the bit lines to the inputs of the second stages 3020a
+and 3020. The operation of the second stages during an
+evaluation cycle is described in detail above in reference to
+FIG. 21. Once the half-swing clocks return to their logic high
+and low states, the transmission gates are opened, and the

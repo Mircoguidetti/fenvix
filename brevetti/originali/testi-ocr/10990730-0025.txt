@@ -1,0 +1,165 @@
+US 10,990,730 B2
+
+7
+
+FPGAs from different vendors is possible. Third, the FPGAs
+available on one computer system can be different on
+another computer system to which the design is moved.
+Execution with Software and Hardware Engines
+
+A simple model for execution of a Verilog program
+requires that all changes to the stateful components in the
+module, such as registers, and all changes to the stateless
+components, such as logic gates and wires, be tracked.
+Changes to stateful components are referred to as update
+events and changes to stateless components are referred to as
+evaluation events.
+
+In one implementation of this execution model, if there
+are any currently active events, then the events are evalu-
+ated. Evaluating an event includes performing an update
+event if there are updates and putting any resulting evalu-
+ation events on a central queue and performing an evaluation
+event and placing any resulting update events on a central
+queue. This continues until there are no remaining currently
+active events on the central queue for the current time step,
+at which point the execution model handles any pending
+user interactions and then advances to the next time step.
+
+This simulation model has limited throughput and awk-
+ward communication between modules because of the cen-
+tral queue.
+
+FIG. 11 depicts details of a runtime 1102 for a runtime
+management of execution of software and hardware, accord-
+ing to an embodiment. Runtime 1102 highlights additional
+aspects of runtime 452 and includes an interrupt queue 1106,
+a data/control plane containing dispatcher 458, communi-
+cation memory 460 and engine monitors 462. Dispatcher
+458 contains a simulation queue 1104 which contains a
+separate queue 1105 for each module running in a software
+engine or hardware 1116, 118, 1120, 1122, 1124. Software
+engines are event-driven and have a performance approxi-
+mately equivalent to Icarus Verilog (Verilog). Hardware
+comprise hardware engines and FPGAs or re-programmable
+fabric. Interrupt queue 1106, connected between user termi-
+nal 416 and parser 454, aids in the interaction of the user
+with the runtime 1102 so that user input can affect the parser
+at precise times during execution of the modules. Separate
+queues 1105 for each module improve performance by
+allowing each module to be concurrently executed.
+
+Runtime architecture 1102 communicates with either soft-
+ware engines or hardware 1116, 1118, 1120, 1122, 1124,
+respectively for module a, module b, module c, module d
+and module e via the data/control plane 1108 with each
+module having a standardized Application Binary Interface
+(ABD, which in one embodiment includes the following
+functions.
+
+ABI function
+
+there_are_updates( ) as bool
+evaluate( )
+
+update( )
+
+read(e as Event)
+
+write(e as Event)
+
+io(e as Event)
+
+get_state( )
+
+set_state( )
+
+The function “there_are_updates( )” queries a module and
+returns a Boolean to indicate whether or not there are any
+updates. The function “evaluate( )” requests that the module
+empty its queue of evaluation events by processing such
+events. Processing such events involves reading and writing
+values to and from the data plane The function “update( )”
+
+25
+
+50
+
+35
+
+60
+
+8
+
+requests that the module empty its queue of update events by
+processing such events. The function “read(e)” requests that
+the module become informed of an event. The function
+“write(e)” requests that module output an event. The func-
+tion “io(e)” requests that the module perform an io operation
+event such as changing an I/O resource or illuminating an
+LED. The function get_state( ) is a message that runtime
+1102 sends to a software engine or hardware in the process
+of in-lining or fusing as further described in regard to FIGS.
+14 and 15. The message requests of the engine executing the
+module that all values of the internal state (i.e., the state of
+all of the stateful objects) be returned. The function set-
+_state( ) is a message that the runtime sends to the an engine
+which just had one more modules in-lined into it. The
+message requests that values of the internal state of the
+module be loaded.
+
+Runtime architecture 1102 is also coupled to an SoC
+device 1132 containing a reprogrammable fabric 1134. SoC
+device 1132, in one embodiment, is an Intel Cyclone VARM
+system with a reprogrammable fabric 1134 of 110K logic
+elements and a 50 MHz clock.
+
+FIG. 12 depicts a flow chart of the operation of the
+runtime in which each module has both an evaluation queue
+and an update queue. In procedure 1200, runtime 1102
+executes step 1202 to determine whether any module has
+any events in its evaluation queue or any events in its update
+queue. If any module has an event, then, in step 1205,
+runtime 1102 determines if the event is in the update queue.
+If so, then runtime 1102 calls a drain function Dram(m,
+update events) in step 1206, where the drain function
+performs an update for module m as detailed in regard to
+FIG. 13. If, as determined in step 1205, the event is not in
+the update queue, then the event is in the evaluation queue
+and runtime 1102 calls Dramn(m, evaluation events) in step
+1212 for module m as detailed in FIG. 13. If any module has
+any events still present in either its update or evaluate queue
+as determined in step 1202 then the runtime repeats the drain
+function until no module has any update or evaluation events
+remaining. When this condition occurs (i.e., no branch in
+step 1202), then runtime executes any pending user inter-
+actions in step 1214 and advances to the next time step in
+step 1216.
+
+FIG. 13 depicts a flow chart 1300 of the drain function
+Dran(m, events) used in FIG. 12. Runtime 1102 executes
+drain function to first determine according to step 1302
+whether any events are present in the update queue or the
+evaluation queue of the module. If so, and events are present
+in the update queue as determined in step 1304, then runtime
+1102 causes, via the ABI update function, an update of the
+affected object, such as a register or other stateful object, in
+step 1306 and in step 1308 adds any needed evaluation
+events and update events to the queues of any aflected
+modules, as an update in one module can require an update
+in other modules. If any events are present in the evaluate
+queue of the module as determined in step 1304, then
+runtime 1102 causes, via the evaluate ABI function, the
+evaluation of combinational logic, in step 1310 and in step
+1312 adds any resulting update events and evaluation events
+to the queues of any affected modules. The drain function
+returns when no event is present, as determined in step 1302.
+
+Executing with a queue for each module minimizes the
+amount of communication that occurs across the data/
+control plane and maximizes the amount of parallelism
+which is exposed between modules.
+
+FIG. 14 depicts a pipeline of runtime system 1102 in one
+embodiment. In the embodiment, there are five stages, i, ii,
+iii, iv and v, of processing, but more or fewer stages are

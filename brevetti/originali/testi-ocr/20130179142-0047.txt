@@ -1,0 +1,143 @@
+US 2013/0179142 Al
+
+MODEL_DUV(MIXED)_3=(B(1)_rtl, B(2)_rtl, B(3)_g],
+B(4)_rtl), MODEL_DUV(MIXED)_2=(B(1)_rtl, B(2)_g],
+B@)_rtl, B(4)_rtl), and MODEL _DUV(MIXED)_1=(B(1)_
+gl, B(2)_rtl, B(3)_rtl, B(4)_rtl) are constructed and it can be
+verified whether the design objects B(3)_gl, B(2)_gl, and
+B(1)_gl have been correctly refined.
+
+[0143] Since the abstraction level of an input/output port of
+arefined design object B(i)_refined is different from that ofan
+un-refined design objects B(k)_abst in a model MODEL_
+DUV(MIXED), an additional interface may be necessary for
+the connection between B(i)_refined and B(k)_abst. For
+instance, in refinement from ESL to RTL, transactors may be
+required because the port at the ESL is at a transaction-level
+and the port at the RTL is at a cycle level at a pin signal level.
+[0144] ‘The transactors may be different depending on the
+degree of abstraction of the transaction at the ESL. For
+instance, when a transaction at the ESL is cycle accurate, a
+very simple transactor may be used. When the transaction is a
+timed-transaction, a relatively complex transactor may be
+used. In a refinement process from RTL to GL, an extra
+interface is not necessary because the input/output port at the
+RTL and the input/output port at the GL are the same at a pin
+signal level.
+[0145] When the verification at the GL is to verify the
+timing, a timing adjustor may be needed to generate signals
+with correct timing at the port interface. Delay values used in
+the timing adjustor can be obtained by analyzing SDF or
+delay parameters in library cells, performing a very short GL
+timing simulation using SDF or a static timing analysis, or by
+using a combination thereof.
+
+[0146] As described above, a refinement step can be per-
+formed in which a model at a medium abstraction level,
+MODEL _DUV(MIXED) i, is constructed by replacing a
+design object B()_abst in a model at a high abstraction level,
+MODEL_DUV(HIGH), with a refined design object BG)_
+refined in a DUV ina progressive refinement process. This is
+referred to as a “partial refinement” step and such a process is
+referred to as a “partial refinement process”.
+
+[0147] After the partial refinement step, a refinement step,
+in which all design objects to be refined in the model at high
+abstraction level, MODEL_DUV(HIGH), are replaced with
+refined design objects to construct a model at a low abstrac-
+tion level, MODEL_DUV(LOW), is carried out. There may
+be a design object that is not to be refined or does not need to
+be refined and this design object is not refined. This refine-
+ment step is referred to as a complete refinement step and this
+refinement process is referred to as a “complete refinement
+process”.
+
+[0148] In other words, in a refinement from ESL to RTL, a
+model MODEL _DUV(RTL) is obtained through the com-
+plete refinement process. In a refinement from RTL to GL a
+model MODEL_DUV(GL) is obtained through the complete
+refinement process.
+[0149] For instance, all four design objects need to be
+refined in refinement from ESL to RTL. When a design object
+B(3)_rtl, for example, a memory module, does not need to be
+refined in a refinement from RTL to GL, at least one of a
+MODEL_DUV(RTL)=(B(1))_rtl, B(2)_rtl, B(3)_rtl, B)_
+rtl) and MODEL_DUV(GL)=(B(1)_g], B(@)_gl, B3)_g],
+B(4)_gl) are constructed through the complete refinement
+process.
+
+[0150] A result of simulating the model at low abstraction
+level, MODEL_DUV(LOW), finally obtained through the
+complete refinement process can be compared with a result of
+
+Jul. 11, 2013
+
+simulating the model at high abstraction level, MODEL_
+DUV(HIGH). In addition, the model can be at a medium
+abstraction level, MODEL_DUV(MIXED) i, so that the cor-
+rectness of design can be verified through the progressive
+refinement process.
+
+[0151] Inan embodiment, the verification process is spon-
+taneously carried out in design using the progressive refine-
+ment process. Here, verification speed for the model at
+medium abstraction level, MODEL_DUV(MIXED) i, is
+much lower than that for the model at high abstraction level,
+MODEL_DUV(HIGH), because most of design objects in
+MODEL_DUV(MIXED)_i are still at the high abstraction
+level in the partial refinement process and verification speed
+for the model at low abstraction level, MODEL_DUV
+LOW), is much lower than that for MODEL_DUV(HIGH)
+because all or most of design objects in MODEL _DUV
+(LOW) are at the abstract low level in the complete refinement
+process. These factors can significantly hamper an effective
+verification. For instance, verification of an RTL model
+refined from an ESL model is 10 to 10,000 times slower than
+verification of the ESL model. Also, verification of a GL
+model refined from the RTL model is 100 to 300 times slower
+than verification of the RTL model.
+
+[0152] An object of the inventive concept is to provide a
+method for solving a problem in which a simulation speed
+gradually or dramatically decreases as it moves to a low
+abstraction level in a progressive refinement process. Another
+object of the inventive concept is to provide a method for
+increasing the speed of a distributed parallel simulation by
+effectively reducing synchronization overhead.
+
+[0153] When a back-end simulation is carried out in dis-
+tributed parallel fashion using an expected input and an
+expected output obtained from a front-end simulation and at
+least one design object is locally changed due to debugging or
+specification change in the front-end and the back-end, the
+abstraction level of a design object simulated in the front-end
+simulation is different from that of a design object simulated
+in the back-end simulation. According to some embodiments
+of the inventive concept, verification S/W and a simulator
+may be installed in a design verification apparatus.
+
+[0154] FIG. 1 is a block diagram of a design verification
+apparatus 10A including S/W according to some embodi-
+ments of the inventive concept. Referring to FIG. 1, the design
+verification apparatus 10A may be acomputer, aCPU core, or
+a processor. The design verification apparatus 10A can
+include a simulator 20, verification S/W 30, and a DUV 40,
+some or all of which is stored at a memory device or the like,
+and executed by the computer, CPU, or processor of the
+verification apparatus 10A. The simulator 20, the verification
+S/W 30, and the DUV 40 may be stored in one memory device
+all together or in different memory devices separately. The
+simulator 20 may perform design verification on the DUV 40
+using the verification S/W 30.
+
+[0155] FIG. 2 is a block diagram of a design verification
+apparatus 10B including S/W according to other embodi-
+ments of the inventive concept. Referring to FIGS. 1 and 2,
+while the simulator 20 and the verification S/W 30 are sepa-
+rately implemented and run in the embodiments illustrated in
+FIG. 1, the verification S/W 30 can be embedded in a simu-
+lator 21. The design verification apparatus 10B may run the
+simulator 21, the verification S/W 30, and the DUV 40. The
+simulator 21 may perform design verification on the DUV 40
+using the verification S/W 30.
+

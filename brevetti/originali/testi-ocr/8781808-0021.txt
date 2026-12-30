@@ -1,0 +1,50 @@
+begin
+
+end
+
+Figure 17 (continued)
+
+memindex = 0:
+break_flag = 0:
+$readmemb("ct/nemo_into_subdut#tb.dut.i_count.dat”, memTable,0):
+while (break tag) begin
+imoReg = memTabie}memingex]:
+sType = tmpReg[2:0
+memindex = mermindex + 1:
+tmpReg = memTable[memlndex]:
+memindex = memindex + 1:
+case(sType)
+a'd2:clk = Imofeg|
+3'd3:rst = tmpReg [0];
+3'd4:uodown = tmpReg[0];
+3'd0:
+begin
+
+delay = impAeg[63:0];
+#(delay):
+
+end
+
+Sidi:
+
+begin
+break_flag = 1:
+
+end
+
+default:
+begin
+$display(*Invalid signal " $time.sType):
+$finish:
+end
+endcase
+
+endmodule
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 19 of 55
+
+US 8,781,808 B2

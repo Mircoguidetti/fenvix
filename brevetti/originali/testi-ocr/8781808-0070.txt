@@ -1,0 +1,174 @@
+US 8,781,808 B2
+
+25
+
+etc) in DUV, s-DCP could be the input/output information of
+said local design objects for said local simulations.
+
+One thing to consider said distributed parallel simulation
+with reduced communication and synchronization overhead
+is that said times of mismatch between expected output and
+actual output could be different in local simulations. In this
+case, all of local simulations must re-simulate in the run with
+actual-input/actual-output mode from the earliest time t_e
+among two or more expected-output/actual-output mismatch
+points in time. To do so, some of local simulations which
+already have proceeded over t_e must perform a roll-back to
+t_e before the re-simulation. To support roll-back, the simu-
+lation save & restart capability must be provided. There are
+two ways to do it. One is to save the simulation state at regular
+interval, or at one or more specific times during the simula-
+tion, and reload it later for restart. The other is to save the
+design state (the design state is the state information of cor-
+responding design objects) at regular interval, or at one or
+more specific times during the simulation, and reload it later
+for restart. More detail can be founded in Korean patent
+applications, 10-2005-116706. We will call this saving pro-
+cess of the simulation state or design state for restarting
+checkpointing. Those one or more simulation times or simu-
+lation periods, which the checkpointing are made, are called
+checkpoints. Therefore, the roll-back point in time for said
+roll-back is not the earliest mismatch point in time, t_est, but
+the checkpoint, which is closest but no later than t_est.
+
+The expected inputs/expected outputs used in the distrib-
+uted-processing-based parallel simulation of the present
+invention for minimizing communication overhead and syn-
+chronization overhead can be represented in signals with
+bit/bit-vector type, or transactions with abstracted data struc-
+ture (such as record type). In the case of transaction, it can be
+cycle-by-cycle transaction or cycle-count transaction. There-
+fore, such comparison between expected input and actual
+input, or expected output and actual output could be in cycle-
+by-cycle at signal, cycle-by-cycle at transaction, or cycles-
+by-cycles at transaction. Therefore, in the case of comparison
+between expected input and actual input, or expected output
+and actual output, it includes cycle-by-cycle comparison at
+signal, cycle-by-cycle comparison at transaction, or cycles-
+by-cycles comparison at transaction.
+
+The distributed parallel simulation method described
+above is called a distributed parallel simulation using s-DCP,
+distributed-processing-based parallel execution method, or
+distributed-processing-based parallel simulation (Distrib-
+uted-processing-based parallel execution method, or distrib-
+uted-processing-based parallel simulation only represents the
+distributed parallel simulation proposed in this present inven-
+tion for minimizing communication overhead and synchro-
+nization overhead of distributed parallel simulation with
+expected inputs and expected outputs obtained from s-DCP,
+and does not represent the conventional distributed parallel
+simulation). For maximizing the performance of distributed
+parallel simulation using s-DCP, it is very important to mini-
+mize the number of cancellations of run with actual input/
+output and the total simulation time for run with actual input/
+output. To do this, the accuracy of s-DCP used for obtaining
+expected inputs and expected outputs for local simulations is
+also very important. That is, more accurate s-DCP is, less the
+simulation periods by run with actual input/output are and
+more simulation periods by run with expected input/output
+are for eliminating communication overhead and synchroni-
+zation overhead among local simulations in a distributed par-
+allel simulation. However, not only the accuracy of s-DCP is
+important, but also the time to get s-DCP is important. This is
+because the highest accuracy of s-DCP for expected input,
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+26
+
+expected output, or expected input and expected output can be
+obtained from the simulation with a model at the same level of
+abstraction as that of the model for distributed parallel simu-
+lation, but this takes very long time so that it is not practical in
+most situations. However, such approach is pretty effective in
+the case of regression test, when the design is modified
+locally, or when s-DCP previously obtained is reused if the
+simulation with a same testbench should be repeated. In
+regression test, where the back-ward compatibility is exam-
+ined, most of tests are passed without detecting design errors.
+Therefore, the regression test can be performed with a high
+performance by a distributed-processing-based parallel simu-
+lation or a combination of distributed-processing-based par-
+allel execution/singular execution (explained later) using
+s-DCP obtained from the simulation prior to the regression
+test, because the accuracy of s-DCP is high so that the number
+of cancellations of run with actual input/output and the total
+simulation time for run with actual input/output is highly
+minimized. Also, in the case where the design is only locally
+modified due to debugging or specification change, the simu-
+lation can be executed with a high performance if a combi-
+nation of distributed-processing-based parallel execution/
+singular execution or distributed-processing-based parallel
+execution using incremental simulation (explained later) is
+used.
+
+When the distributed parallel simulation with actual input/
+
+output is not desirable from the simulation time t_lockstep(i)
+when the i-th of run with actual input/output of said distrib-
+uted-processing-based parallel simulation in the present
+invention needs to apply (for example, because no more simu-
+lation licenses left, the simulation performance for run with
+actual input/output is not satisfactory, etc), a single simula-
+tion can be executed from t_lockstep(i) for DUV and possibly
+TB (TB can be executed by other simulator if it should be run
+by a HVL simulator, for instance) instead of distributed par-
+allel simulation.
+In such execution, for a specific simulation period (for
+example, from simulation time 0 to the 1st time of mismatch
+between expected output and actual output), the distributed-
+processing-based parallel simulation is executed for mini-
+mizing synchronization overhead and communication over-
+head, and at the end of above distributed-processing-based
+parallel simulation t-DCP of DUV (it is the union of all
+-DCP’s of local design objects in local simulation) is pro-
+duced to start the simulation with a single simulator from that
+point. We will call this kind of simulation “a combination of
+distributed-processing-based parallel execution/singular
+execution”, which uses both s-DCP and t-DCP (This requires
+anew simulation compilation for singular execution).
+
+FIG. 8 is a schematic diagram of an example of the com-
+ponents consisting of a behavior of the instrumentation code
+added for a parallel-processing-based distributed simulation
+in this present invention.
+
+In FIG. 8, HDL simulator 34 includes reference numeral
+404 which is a part of a model for design verification executed
+in a local simulator.
+
+Also, in FIG. 8, s-DCP generation/save module 60 includes
+expected input 50, expected output 52.
+
+Reference numeral 54 denotes control module of run-with-
+expected-input&output/run-with-actual-input&output; — ref-
+erence numeral 56 denotes selection module of expected-
+input/actual-input; reference numeral 58 denotes compare
+module of expected-output/actual-output; and reference
+numeral 59 compare module of expected-input/actual-input.
+Reference numeral 64 denotes communication and synchro-
+nization module for distributed parallel simulation.
+

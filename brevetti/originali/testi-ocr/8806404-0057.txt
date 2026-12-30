@@ -1,0 +1,158 @@
+US 8,806,404 B2
+
+41
+
+figurable circuit (either in the earlier or later sub-cycle) with
+a matching configuration. That is, a configuration that
+matches the configuration of the reconfiguring reconfigurable
+circuit in the other sub-cycle. The matching configuration
+could be taken from another circuit in a different row (or the
+same row) and/or a different sub-cycle circuit. In some cases,
+there will be no available matching configurations to swap
+(e.g., no other such configurations were placed, any matching
+placed configurations cannot be moved for routing reasons or
+because moving them would break up an already matching
+pair of configurations, etc.). In such cases the process 2130
+breaks out of the loop and returns to 2110 to identify another
+row (the loop breaking is not shown to avoid obscuring the
+other parts of the process). The layouts of some embodiments
+include two types of matching configurations, either of which
+are suitable as the second circuit in such a swap: 1) a configu-
+ration identical to the configuration that the first circuit has in
+the adjacent sub-cycle, or 2) an unused configuration.
+Examples of each type of matching configuration are pro-
+vided in FIGS. 22 and 23, respectively.
+
+In FIG. 22, the pre-swap configuration of LUT 2222 in
+sub-cycle 1 is identical to the pre-swap configuration of LUT
+2212 in sub-cycle 0. Because it is the same configuration as
+the pre-swap LUT’s 2212 configuration in sub-cycle 0, it is a
+matching configuration for pre-swap LUT’s 2212 contigura-
+tion. Therefore, swapping brings in an identical configura-
+tion. This is illustrated by LUT 2212 in post-swap row of
+LUTs 2230, which has identical configurations in sub-cycle 0
+and sub-cycle 1. When the post-swap layout is implemented
+on a configurable IC, the configuration of LUT 2212 will not
+change from sub-cycle 0 to sub-cycle 1.
+
+In FIG. 23, the pre-swap configuration of LUT 2322 in
+sub-cycle 1 is unused, as indicated by the “u” in place of the
+configuration. Because it is unused it is a matching configu-
+ration for pre-swap LUT 2312. After the swap, LUT 2312 in
+post-swap row of LUTs 2330 is unused. Therefore, when
+implementing the post-swap layout, LUT 2312 does not need
+to be reconfigured from sub-cycle 0 to sub-cycle 1. The pro-
+cess 2100 of some embodiments reserves the unused configu-
+ration so that it can’t be swapped out by another row (which
+could ruin one match to make another). However, the process
+2100 of some embodiments can swap an unused circuit for a
+used configuration that also matches the adjacent sub-cycle.
+That is, the process 2100 of some embodiments frees up the
+“don’t care” configuration (e.g., to use it to make matches
+elsewhere) by replacing it with the actual configuration that it
+is standing in for. As part of the swap, the process 2100 of
+some embodiments defines the configuration of the uncon-
+figured circuit to match the configuration of the same circuit
+in the adjacent sub-cycle. The effects of such “filling in” of
+unused configurations are described in relation to FIGS. 24
+and 25.
+
+FIGS. 24 and 25 illustrate filling in unused configurations
+with the configurations from adjacent sub-cycles. These fig-
+ures show the effects of filling in at various stages of the
+process of implementing a user design. The figures show the
+configuration in the layout, the configuration values stored in
+the configuration cells during runtime, the configuration val-
+ues presented to the reconfigurable circuit during multiple
+sub-cycles, and a timing diagram that shows which select line
+is active in each sub-cycle. FIG. 24 illustrates a possible
+gating of a reconfiguration signal without filling in unused
+configurations. FIG. 25 illustrates a possible gating of a
+reconfiguration signal with filling in unused configurations.
+FIG. 24 includes LUT row layout 2410, configuration cell
+table 2420, LUT configuration table 2430, and select line
+value timing diagram 2440. LUT row layout 2410 shows the
+
+=
+ca
+
+20
+
+w
+ca
+
+50
+
+42
+
+configurations of a row of six LUTs in the layout in four
+sub-cycles in a four loopered system. Configuration cell table
+2420 shows the configuration data stored in the configuration
+cells for four sub-cycles of the six reconfigurable LUTs dur-
+ing runtime. LUT configuration table 2430 shows the con-
+figurations of the six LUTs in each sub-cycle during runtime.
+Select line value timing diagram 2440 shows the values of the
+select lines that connect the configuration cells to the config-
+urable circuit during runtime, where each select line corre-
+sponds to a particular sub-cycle. The sub-cycles are indicated
+here and in some other figures by the letters “SC” followed by
+a number identifying the particular sub-cycle (e.g., “SCO”
+represents sub-cycle 0).
+
+Layout 2410 represents planned configurations of a row of
+LUTs in the layout, not data stored in actual configuration
+cells, and not the actual configurations of the LUTs in runt-
+ime. In FIG. 24, the unused configurations have not been
+filled in. The unused configurations are represented by “u’”.
+Each letter in the configurations other than “u” (e.g., “A”,
+“B”, and “C”, etc.) represents a different configuration of a
+reconfigurable circuit (e.g., a LUT). The entire row of LUTs
+is unused during sub-cycle 2. Accordingly, when this layout is
+implemented, the row can be gated during sub-cycle 2.
+
+Configuration cell table 2420 represents the configurations
+stored in the configuration cells for the row on the physical IC.
+The values stored in the configuration cells of the LUTs with
+unused configurations will be whatever the default values the
+process 2100 for that embodiment dictates (e.g., all zeros).
+When the IC of embodiments with reconfiguration signal
+gating implements a design with gated circuits, the configu-
+rations stored in the configuration cells for a given sub-cycle
+are not necessarily the configurations that will reach the con-
+figurable circuits during that sub-cycle. In FIG. 24, because
+the entire row of LUTs is unused in sub-cycle 2, the row will
+be gated in sub-cycle 2. The select line values will therefore
+remain the same through sub-cycle 1 and sub-cycle 2. As
+shown in timing diagram 2440, the select line for sub-cycle 2
+SEL2) is off over the entire cycle. As also shown in timing
+diagram 2440, the select line for sub-cycle 1 (SEL1) is on for
+both sub-cycle 1 and sub-cycle 2. Therefore, during both
+sub-cycle 1 and sub-cycle 2, the LUTs will be connected to
+the configuration cells that store the configuration intended to
+be used in sub-cycle 1.
+
+The configurations that are actually applied to the config-
+urable circuits are shown in LUT configuration table 2430. As
+a result of the unchanging select line, the actual configura-
+tions of the LUTs during sub-cycle 2 are the configurations
+stored in the configuration cells for sub-cycle 1, not the con-
+figurations (i.e., default configurations for unused LUTs)
+stored in the configuration cells for sub-cycle 2.
+
+In FIG. 24, without filling in the unused configurations
+(shown as “u”), gating is not possible from sub-cycle 0 to
+sub-cycle 1, because in layout 2410, the third LUT in the row
+is planned to be in configuration D in sub-cycle 1 but unused
+in sub-cycle 0. Absent an operation to fill in the unused
+configurations, the configuration stored in the configuration
+cells for the third LUT for sub-cycle 0 will be the default
+unused configuration. Accordingly, the third LUT must be
+reconfigured from that default unused configuration in sub-
+cycle 0 to the configuration D in sub-cycle 1.
+
+Gating is possible from sub-cycle 1 to sub-cycle 2 because
+the user design is unaffected by the configuration of the row
+in sub-cycle 2. Therefore, the configuration of sub-cycle 1 can
+continue into sub-cycle 2 without affecting the user design.
+The gating is shown in timing diagram 2440. In timing dia-
+

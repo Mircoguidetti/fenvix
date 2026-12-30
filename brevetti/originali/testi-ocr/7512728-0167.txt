@@ -1,0 +1,162 @@
+US 7,512,728 B2
+
+127
+system 1121. Scheduler 1117 controls the time-shared access
+for the user stations 1111, 1112, and 1113 by making socket
+calls to the operating system 1121. Scheduler 1117 is imple-
+mented mostly in software and partially in hardware.
+
+In this figure, only three users are shown and capable of
+accessing the Simulation system across the network. Of
+course, other system configurations provide for more than
+three users or less than three users. Each user accesses the
+system via remote stations 1111, 1112, or 1113. Remote user
+stations 1111, 1112, and 1113 are coupled to the scheduler
+1117 via network connections 1114, 1115, and 1116, respec-
+tively.
+
+As known to those skilled in the art, device driver 1119 is
+coupled between the PCI bus 50 and the reconfigurable hard-
+ware unit 20. Connection or electrically conductive path 1120
+are provided between the device driver 1119 and the recon-
+figurable hardware unit 20. In this network multi-user
+embodiment of the present invention, the scheduler 1117
+interfaces with the device driver 1119 via the operating sys-
+tem 1121 to communicate and control the reconfigurable
+hardware unit 20 for hardware acceleration and simulation
+after hardware state restoration purposes.
+
+Again, in one embodiment, the Simulation workstation
+1100 is a Sun Microsystems Enterprise 450 system which
+employs UltraSPARC II multiprocessors. Instead of the
+memory access via the local bus, the Sun 450 system allows
+the multiprocessors to access the memory via dedicated buses
+to the memory through a crossbar switch instead of tying up
+the local bus.
+
+FIG. 47 shows a high level structure of the Simulation
+server in accordance with the network embodiment of the
+present invention. Here, the operating system is not explicitly
+shown but, as known to those skilled in the art, it is always
+present for file management and resource allocation purposes
+to serve the various users, processes, and devices in the Simu-
+lation computing environment. Simulation server 1130
+includes the scheduler 1137, one or more device drivers 1138,
+and the reconfigurable hardware unit 1139. Although not
+expressly shown as a single integral unit in FIGS. 45 and 46,
+the Simulation server comprises the scheduler 1117, device
+driver 1119, and the reconfigurable hardware unit 20. Return-
+ing to FIG. 47, the Simulation server 1130 is coupled to three
+workstations (or users) 1131, 1132, and 1133 via network
+connections/paths 1134, 1135, and 1136, respectively. As
+stated above, more than three or less than three workstations
+may be coupled to the Simulation server 1130.
+
+The scheduler in the Simulation server is based on a pre-
+emptive round robin algorithm. In essence, the round robin
+scheme allows several users or processes to execute sequen-
+tially to completion with a cyclic executive. Thus, each simu-
+lation job (which is associated with a workstation in a net-
+work environment or a user/process in a multiprocessing
+non-network environment) is assigned a priority level and a
+fixed time slice in which to execute.
+
+Generally, the higher priority jobs execute first to comple-
+tion. At one extreme, if different users each have different
+priorities, the user with the highest priority is served first until
+this user’ s job(s) is/are completed and the user with the lowest
+priority is served last. Here, no time slice is used because each
+user has a different priority and the scheduler merely serves
+users according to priority. This scenario is analogous to
+having only one user accessing the Simulation system until
+completion.
+
+At the other extreme, the different users have equal priority.
+Thus, the time slice concept with a first-in first-out (FIFO)
+queue are employed. Among equal priority jobs, each job
+executes until it completes or the fixed time slice expires,
+
+=
+ca
+
+Ne
+ca
+
+N
+on
+
+65
+
+128
+
+whichever comes first. If the job does not execute to comple-
+tion during its time slice, the simulation image associated
+with whatever tasks it has completed must be saved for later
+restoration and execution. This job is then placed at the end of
+the queue. The saved simulation image, ifany, for the nextjob
+is then restored and executed in the next time slice.
+
+A higher priority job can preempt a lower priority job. In
+other words, jobs of equal priority run in round robin fashion
+until they execute through the time slices to completion.
+Thereafter, jobs of lower priority run in round robin fashion.
+Ifa job of higher priority is inserted in the queue while a lower
+priority job is running, the higher priority job will preempt the
+lower priority job until the higher priority job executes to
+completion. Thus, jobs of higher priority run to completion
+before jobs of lower priority begin execution. If the lower
+priority job has already begun execution, the lower priority
+job will not be further executed to completion until the higher
+priority job executes to completion.
+
+In one embodiment, the UNIX operating system provides
+the basic and foundational preemptive round robin schedul-
+ing algorithm. The Simulation server’s scheduling algorithm
+in accordance with one embodiment of the present invention
+works in conjunction with the operating system’s scheduling
+algorithm. In UNIX-based systems, the preemptive nature of
+the scheduling algorithm provides the operating system to
+preempt user-defined schedules. To enable the time-sharing
+scheme, the Simulation scheduler uses a preemptive multiple
+priority round robin algorithm on top of the operating sys-
+tem’s own scheduling algorithm.
+
+The relationship between the multiple users and the Simu-
+lation server in accordance with one embodiment of the
+present invention follows a client-server model, where the
+multiple users are clients and the Simulation server is the
+server. Communication between the user clients and the
+server occurs via socket calls. Referring briefly to FIG. 55, the
+client includes client program 1109, a socket system call
+component 1123, UNIX kernel 1124, and a TCP/IP protocol
+component 1125. The server includes a TCP/IP protocol
+component 1126, a UNIX kernel 1127, socket system call
+component 1128, and the Simulation server 1129. Multiple
+clients may request simulation jobs to be simulated in the
+server through UNIX socket calls from the client application
+program.
+
+In one embodiment, a typical sequence of events includes
+multiple clients sending requests to the server via the UNIX
+socket protocol. For each request, the server acknowledges
+the requests as to whether the command was successfully
+executed. For the request of server queue status, however, the
+server replies with the current queue state so that it can be
+properly displayed to the user. Table F below lists the relevant
+socket commands from the client:
+
+TABLE F
+
+Client Socket Commands
+
+Commands Description
+(0) Start simulation <design>
+1 Pause simulation <design>
+2 Exit simulation <design>
+3 Re-assign priority to simulation session
+4 Save design simulation state
+5 Queue status
+
+For each socket call, each command encoded in integers
+may be followed with additional parameters such as <design>
+which represents the design name. Response from the Simu-

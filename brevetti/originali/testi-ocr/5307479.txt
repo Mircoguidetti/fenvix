@@ -1,0 +1,1160 @@
+US005307479A
+
+United States Patent [19]
+
+[11] Patent Number:
+[45] Date of Patent:
+
+Ulrich et al.
+
+[54]
+
+5,307,479
+Apr. 26, 1994
+
+METHOD FOR MULTI-DOMAIN AND
+OTHER PUBLICATIONS
+IEEE Transactions on Computer Aided Design of Inte
+
+MULTI-DIMENSIONAL CONCURRENT
+SIMULATION USING A DIGITAL
+COMPUTER
+
+grated Circuits and Systems, vol. 6, No. 6, Nov. 1987,
+
+[75] I Inventors: Ernst G. Ulrich, Bedford; Karen P.
+
+New York US pp. 1006-1012; Gai et al: ‘advances in
+concurrent multilevel simulation’.
+
+Lentz, Andover, both of Mass.
+
+IEEE Transactions on Computer Aided Design of Inte
+grated Circuits and Systems, vol. 7, No. 9, Sep. 1988,
+
+[73] Assignee: Digital Equipment Corporation,
+1 [211
+
+Maynard, Mass.
+Appl. No.: 24,878
+
+New York US pp. 1005-1016; Gai et al: ‘a current multi
+level simulator’.
+
+[22]
+
+Filed:
+
+International Test Conference Proceedings IEEE Sep.
+12-14, 1988 Washington DC. US pp. 574-581; Machlin
+
+Mar. 1, 1993
+
+et a1: ‘switch-level concurrent fault simulation based on
+
+Related US. Application Data
+
+[63]
+
+a general purpose list traversal mechanism’.
+
+Continuation of Ser. No. 649,402, Feb. 1, 1991, aban
+doned.
+
+Primary Examiner-David Y. Eng
+
+[5 ll
+[52]
+
+Int. Cl.5 ............................................ .. G06F 9/455
+
+[58]
+[56]
+
+Field of Search ....................................... .. 395/500
+
+Attorney, Agent, or Firm-Kenneth F. Kozik; A. Sidney
+Johnston; Albert P. Cefalo
+
+US. Cl. ............................... .. 395/500; 364/2212;
+
+364/9163
+
+[57]
+
+A simulation method allowing an experimenter to
+model a real-world situation in order to learn something
+about it. The method permits interaction of concurrent
+
+References Cited
+U.S. PATENT DOCUMENTS
+1g;
+
+experiments through interaction between different vari
+
+2mg“ """"""""""""""""" "
+
+ables during a single simulation run on a computer hav
+
+4’792’9l3 12/1988 Big“:
+
+“02
+
+4,901,260 2/ 1990 Lubachevsky
+
+ABSTRACT
+
+ing at least one central processing unit.
+
+364/578
+
+‘
+
+4,926,327 5/1990 Sidley ................................ .. 364/412
+
+4 Claims, 4 Drawing Sheets
+
+DOMAIN s
+
+A
+a0
+
+60
+
+a1
+
+R=aO-b0 a1-b0
+
+a2
+
+am
+
+a2-bo
+
+am-bo
+
+b1
+
+a0-b1
+
+-
+
+82-b1
+
+GUI-b1
+
+bn'
+
+aO-bn
+
+-
+
+a1-bn
+
+am-bn
+
+B
+
+US. Patent
+
+Apr. 26, 1994
+
+2A.l2/‘.
+
+Sheet 2 of 4
+
+3A0|4I2.V\?u‘IzVu
+.GEmm
+
+$A2IV. 8AI2V% 2‘-I2'.
+----c---.u—-—o->
+
+u
+
+9+
+»
+’
+
+an
+
+Pm
+cw.
+..Nw
+
+at
+.n——-u-> a
+
+5,307,479
+
+US. Patent
+
+Apr. 26, 1994
+
+Sheet 3 of 4
+
+‘Imdm
+
+cano - u t
+
+.c-an vm
+
+5,307,479
+
+US. Patent
+
+Apr. 26, 1994
+
+Sheet 4 of 4
+
+<
+
+90.F8N“E“
+B5.2|-1
+.5|I|
+
+33.I'3.":
+
+wZ_<EO
+
+m
+
+onP:asEu
+
+m<z_<sOo
+
+.5.:E59I76:“5:
+
+oc2n0é7n9uE2c: 55Z.6I82:a
+m
+
+.GE<w
+
+5,307,479
+
+5,307,479
+
+1
+
+2
+
+petitors. This constitutes a race methodology and a
+
+METHOD FOR MULTI-DOMAIN AND
+
+comparative style of simulation. This methodology and
+
+MULTI-DIMENSIONAL CONCURRENT
+
+the speed of CS permit the solution of problems more
+difficult and larger than with serial simulation. A simu
+lation strategy based on this methodology and compara
+tive style is to simulate and observe related experiments
+
+I SIMULATION USING A DIGITAL COMPUTER
+
+This application is a continuation of application Ser.
+No. 07/649,402, ?led Feb. 1, 1991 now abandoned.
+
+which are initially the same but later become different.
+
+Second, observation, which is awkward and costly
+for serial simulation, is handled easily and elegantly
+
+RELATED APPLICATIONS
+
+The present patent application is related to the fol‘ 10 with CS. The ‘experiments are observed comparatively,
+lowing application ?led at the same time as this applica
+and can be compared in exact detail as well statistically.
+Statistical “signatures” are maintained and periodically
+US. patent application Ser. No. 07/649,399, by Ernst
+analyzed for all experiments.
+Guenther Ulrich, Karen Panetta Lentz, and Michael M.
+Next, CS offers speed in various forms. Relative to
+Gustin, entitled METHOD FOR TESTING, DEBUG
+serial simulation, experiments are compressed into a
+GING, AND COMPARING COMPUTER PRO
+single run. Thejdle time between serial simulations is
+TGRAMS USING CONCURRENT SIMULATION
+avoided and a simulation project is strategically acceler
+OF PROGRAM PATHS.
+ated. Also, due to the number of concurrent experi
+ments, due to their similarity, and the similarity between
+FIELD OF THE INVENTION
+20 them and a reference experiment, the CPU time, as
+This present invention is related to simulating a vari
+mentioned previously, is typically 10 to 1,000 times less
+ety of experiments using a digital computer, and in
+than the equivalent serial simulations. Further, based on
+particular, to an improved method of running side-by
+the analysis of signatures, the initial reference experi
+tion:
+
+.
+
+.
+
+side simulation of related experiments within one run on
+ment may often be replaced with a more central one
+a digital computer.
+25 which reduces the average differences between refer
+ence and concurrent experiments and gains additional
+
+BACKGROUND OF THE INVENTION
+
+speed.
+
+A simulation method is one that attempts to model a
+Lastly, CS provides accuracy and generality. In ?elds
+real-world situation in order to learn something about it.
+such as biology and chemistry, for example, it is desir
+Each object and action in the real situation has its coun 30 able to perform related and similar physical experiments
+terpart in the computer method. If the simulation is
+in parallel, but it is normally too costly due to labor,
+accurate, that is, if the computer method successfully
+space, equipment, and the raw materials that are
+mirrors the real world, then the result of the computer
+needed. CS is a parallel (and precisely time-synchro
+method should mirror'the result of the actions being
+nous) form of experimentation, and is therefore an alter
+
+simulated. Thus it is possible to understand what occurs 35 native to parallel physical experimentation. It requires
+in the real-world situation without actually observing
+no resources except a conventional computer and
+its occurrence.
+
+modeling/simulation skills.
+
+Based on the power of the computer and on the abil
+
+SERIAL AND CONCURRENT SIMULATION
+ity to build adequate models of reality, the simulation of
+experiments has become an increasingly effective and 40 An analogy of Concurrent Simulation (CS) that is
+often a superior substitute for physical experimentation.
+helpful in revealing where CS gets its ef?ciency and
+
+For example, the building and testing of engineering
+
+understanding how it works is as follows. If we were to
+
+prototypes is an experimentation effort that is done
+
+go grocery shopping, and we had two shopping lists,
+more and more in terms of models and simulations
+one containing items to make chocolate chip cookies
+rather than by conventional means, i.e. the actual build 45 and anotherfor making bread, there are two ways
+ing on scaled-down models.
+which we could travel down the aisles searching for
+
+Concurrent Simulation (CS) is the simultaneous, side
+by-side simulation of related experiments using one
+
+food items on the lists. First, we could locate items on a
+
+single shopping list, while not even considering the
+
+. computer run. CS is a method that runs on conventional
+
+items on the other list. Once we found all the items and
+
+computers, performing concurrent experiments without
+
+simulation of single experiments, its speed is largely
+
+put them into the shopping basket, we could then take
+out the second shopping list and travel through the
+aisles of the store again, searching for the items on the
+second list. The first method is analogous to a serial
+simulation. It should be obvious that the shopper has
+wasted time by traveling through some of the same
+aisles of the store more than once. For instance, if both
+
+based on the number of and similarities between experi
+
+recipes require flour, then the shopper should had to
+
+concurrent hardware. That is to say, that CS uses a
+
+computer containing at least one central processing unit
+(CPU) rather than multiple CPU’s. It applies and is
+limited to systems simulated with discrete events. Typi
+cally 10 to 1,000 times faster than serial (one-at-a-time)
+ments. CS dates from about 1970 and was ?rst devel
+
+visit the ?our isle once, and picked up enough ?our for
+
+oped for fault simulation of gate-level digital networks.
+
+both recipes, at the same time.
+
+Over the years it has increased in generality and, more 60 If the shopper merged or recognized the similarities
+recently, evolved into a simulation methodology.
+in the shopping lists then time could have been-saved
+Whenever discrete event simulation is the method
+performing the same task, i.e. searching for the ?our.
+chosen to solve a particular problem, CS is usually
+The only time a separate visit to an aisle is necessary is
+better than serial simulation. CS has several advantages
+when the lists are different. For example, the chocolate
+over serial simulation.
+chip recipe requires chocolate chips and the bread rec
+
+First, all experiments advance synchronously
+through the dimension of time, and CS is therefore
+analogous to a race in which the experiments are com
+
+ipe does not. This means that a special search for choco
+late chips must be performed. This is what is meant by
+the “simulation of differences.” It is only necessary to
+
+5,307,479
+
+3
+
+simulate the “reference machine” and any differences
+from the reference machine. In terms of the grocery
+shopping example, if the bread list is considered the
+
+4
+
+experiment. The probabilities are high that most unreal
+istic experiments are “unreachable.”
+SUMMARY OF THE INVENTION
+It is the object of the present invention to provide an
+
+reference, then the shopper travels through the store
+using the bread list as the basis for his item searches,
+comparing all other shopping lists items to the bread
+list. If at any point, any of the other shopping lists do
+
+efficient methodology of simulating a large number of
+experiments with varying parameters in a single run on
+
+not contain an item on the bread list, i.e. a difference,
+' then an additional search must'be done to ?nd a differ
+
+a computer containing at least a single central process
+ing unit. An experiment is initiated by‘de?ning at least
+
+ent item. The shopper‘traversing aisles and locating
+
+two groups of input sets which then de?ned as domains
+
+items is analogous to‘a CPU processing a task. Thus,
+using CS, a CPU saves time by performing common
+tasks of different experiments once and processing any
+additional task that is different from the reference list of
+tasks. This is why CS is efficient compared to serial
+
+containing both similar and different variables. The ?rst
+value of each dimension of an input set or domain is
+then selected as a reference input set or domain and
+assigned an identi?cation number. The variables as
+
+simulation.
+
+signed to each of the input sets or domains populate a
+conceptual multi-dimensional matrix in the form of
+
+The following ?gure shows (a) serial simulation and
+(b) the equivalent Concurrent Simulation.
+
+composite identi?cation numbers that allow the corre- -
+
+so
+
+I
+
+s1
+
+-
+
+I
+
+s2
+
+‘
+
+Sn
+
+|
+
+:
+
+I
+
+2
+
+I
+
+3
+
+I——>d
+
+|
+I
+
+4
+s
+
+I
+c1 d
+I——>d d
+
+=
+
+|
+
+e
+
+I
+
+d
+
+a
+
+=
+
+|
+I
+
+7
+s
+
+|
+d
+I<—-d
+
+d
+d
+
+l
+
+9
+
+I<-———d
+
+=
+
+I
+
+10
+
+I
+
+d
+
+11
+
+l———>d
+
+=
+
+d
+I
+
+12
+13
+
+I<———d
+l
+
+I_/
+
+I
+
+14
+
+I
+
+I
+
+d
+
+|
+I
+
+l
+d
+
+d
+d
+
+=
+
+I
+
+d
+
+d
+
+I
+|
+
+d
+a
+
+d
+d
+
+I
+
+I
+
+d
+
+I
+
+|
+
+I
+
+I
+
+I
+
+I
+I
+
+I
+
+I
+l
+
+:
+
+=
+
+I_/
+
+co = R
+
+|
+
+I
+
+l_/
+
+TIME
+
+sponding values of each of the different input sets or
+
+(a) Serial Simulation
+
+c2
+
+Ch
+
+(b) Concurrent Simulation
+
+domains to interact with the reference input set or do
+
+Experiments C0 to Cn are equivalent to the serial
+
+simulations S0 to Sn. C0=R is ‘the fully simulated refer
+
+main.
+
+Other objects, features and advantages of the inven
+
+ence experiment, while C1 to Cn are small scale concur 45 tion will become apparent on a reading of the speci?ca
+
+rent C-experim'ents. For example, C2 diverges from R
+
+tion when taken in conjunction with the drawings in
+
+at time t3, exists as long as it differs from R, and con
+verges with R at time t9. Most of the simulation work is
+
+the several views. The objects and advantages of the
+
+which like reference numerals refer to like elements in
+
+done by the reference experiment (R-experiment). It
+invention may be realized and obtained by means of the
+handles, at no cost per concurrent experiment (C 50 instrumentalities and combinations particularly pointed
+experiment), all segments of C-experiments identical to
+out in the appended claims. The improvements of the
+their counterparts in R. The R-experiment carries infor~
+present invention over the prior art and the advantages
+mation, i.e., the identity numbers of C-experiments not
+resulting therefrom will become more apparent upon
+performing the R~experiment. The simulation cost per
+reading the following description of the preferred em
+C-experiment is proportional to its difference from R. If 55 bodiment taken in conjunction with the drawings in
+a C-experiment remains identical to R, then it is simu
+lated at no cost. If it is almost identical to R, then it is
+simulated at almost no cost. Many data distinct C
+experiments are handled at almost no cost by the R- _
+
+experiment or as rather inexpensive fraternal C-experi
+ments.
+
+.
+
+which like reference numerals refer to like elements in
+the several views.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+The advantages of the present invention over the
+prior art will become more apparent upon reading the
+
+The above ?gure also illustrates another strong point
+
+following description of the preferred embodiment
+
+of CS. For serial simulation it is unavoidable that many
+simulations are attempted, that CPU time is wasted, and
+that many confusing results are produced if a user speci
+
+which:
+FIGS. 10 and 1b are representations of a digital net
+
+?es unrealistic experiments by specifying unrealistic
+inputs. For CS this problem is minimized. Only one
+wrong start is possible because CS starts with one R
+
+work;
+
+-
+
+FIGS. 20 through 2c are comparisons between Serial
+Simulation, Concurrent Simulation, and Multi-Dimen
+sional Concurrent Simulation of a network;
+
+5
+
+5,307,479
+
+FIG. 3 is a representation of a typical circuit simula
+
+6
+
+tion;
+
+In FIG. 2b, for Concurrent Simulation one full-scale
+simulation and any number of small-scale “difference
+
+FIG. 4a is a representation of a global view of a typi
+cal circuit simulation and FIG. 4b is a representation of
+a local view of a typical circuit simulation using Multi S
+Dimensional Concurrent Simulation.
+
+simulations” are performed concurrently. The only
+vertical line designated R=C0 is the full-scale “refer
+ence” or R-experiment (also called the reference input
+values), with each of the horizontal lines intersecting
+one of the variables a, b, or c, indicating a “concurrent”
+
+DESCRIPTION OF THE PREFERRED
+
+or C-experiment, which takes into consideration the
+"difference” in the relevant variable for immediate con
+
+EMBODIMENTS
+Serial (non-concurrent) simulation and Concurrent
+Simulation (CS) constitute the background of the Multi
+
+sideration. The functional designations C1, C2 and Cu
+are the concurrent or C-experiments, which are equiva
+
+Domain Concurrent Simulation (MDCS) method to be
+described here. MDCS generalizes CS, making it a
+more powerful tool. Relative to single-domain CS,
+where concurrent experiments (C-experiments) do not
+
+with them, i.e., C0, C1, . . . ,Cn, which are referred as
+
+interact, MDCS permits interaction between different
+
+Identi?cation Numbers (IDs). When differences (da, db,
+
+lent in simulation resultto the serial simulations S1 to
+
+Sn, that is, the simulations beyond the ?rst simulation
+S0. All experiments and items have numbers associated
+
+variables.
+dc) arise, they are diverged as C-experiment items from
+Referring to the drawings, and more particularly to
+the R-experiment. If an item or variable changes and
+FIG. 1a, a digital network is illustrated as an example of
+again becomes identical to its counterpart in the R
+what the MDCS method simulates. FIG. 1a shows a 20 experiment (a, b, c, etc.), then itsexplicit existence and
+digital network which consists of elements connected
+simulation is ended. The R-experiment minimizes the
+by nets. More particularly, the ?gure illustrates a net
+C-experiment work. It simulates (at no cost per C
+work 10 containing elements 12, 14, and 16, which are
+experiment) the parts of all C-experiments which are
+designated “A”, “B”, and “C”, respectively, for en
+identical to their counterparts in the R-experiment. The
+abling description of functional relationships to be de 25 speed of CS is based on this “one-for-all” role played by
+scribed. The elements 12, 14 and 16 are either sub-net
+the R-experiment.
+'
+works or primitives; speci?cally element 12 is a sub-net
+As can been seen in FIG. 2c, MDCS improves normal
+work while elements 14 and 16 are primitives. Element
+CS, and allows different input sets or domains and C
+12 has a vector (multi-bit) and a scaler input. Certain
+experiments (or the interaction of unique differences
+elements within FIG. 1a are functionally inputs and
+between two dissimilar input sets) to interact. The “pa
+
+outputs, that is, elements bearing reference numerals 18,
+
+rental” C-experiments labeled C1 and C2 create the
+difference dx and the interaction experiment labeled
+
+20 and 22 are primary inputs, which, for functional
+reference are designated, respectively, “D”, “E” and
+“F”. Similarly element 24, designated “G”, is a primary
+
+output.
+
+C1-C2. Parental C-experiments do not interact at ran
+dom. Experiments due to a domain A will not interact
+35 with others in the same dimension but only with orthog
+
+A network description describes a network in terms
+
+of its elements An equivalent network description is
+depicted in FIG. 1b adjacent the schematic, that is A is
+a function of D and E [which is stated as A=f1(D,E)];
+B is a function of A and C [stated as B=f2(A,C)]; C is
+a function of E and F [stated as C=f3(E,F)]; and G is a
+
+function of B [stated as G=f4(B)].
+vIn order to contrast the different methods of simula
+
+onal domains. MDCS is economical because:
+1. Experiment interaction must happen at a certain time
+and place, and this place is known as an interaction
+point. Source points are the sources of differences
+between experiments. They often come from the
+
+experiment inputs (the input pattern that feeds a sys
+tem), but may be things like fault sources inside a
+system. Interaction experiments are created at inter
+
+tion, FIG. 2a, 2b and 2c diagrammatically depict alter
+
+action points rather than (much more costly) at their
+
+nate methods which may be employed for simulation, 45
+
+actual source points, such as “a” and “b" in FIG. 2a.
+
+these being serial simulation (FIG. 2a), Concurrent
+
+2. Very few parental C-experiments may create large
+number of potential interaction experiments.
+
+Simulation (FIG. 2b), andthe MDCS method accord- ing to the invention (FIG. 2c).
+.
+
+In FIG. 2a, with serial simulation, 11 network is simu
+lated repeatedly. The vertical lines represent a number 50
+
+3. Many potential interactions are unlikely to occur
+explicitly. They will remain identical to R=C0 in
+FIG. 2b or to their parental experiments. That is, they
+
+of simulations, each of which is serially performed inde
+pendently of the results of the others, each subsequent
+
+contained in parental experiments. A null experiment
+
+to the ?rst ‘having certain differences which must be
+
+is de?ned when two experiments could interact but
+
+taken into consideration during the subsequent experi
+ments or simulations. These vertical lines are designated 55
+
+So (initial simulation), S1 (next simulation with a differ
+ence), S2 and so on to Sn. The vertical lines are broken
+
+with intervening designations “a”, “b” and “c”, which
+respectively represent the variables under consideration
+during the simulation. Simulations S1 to Sn, that is,
+simulations subsequent to the ?rst simulation S0, con
+tain variable differences relative to simulation S0, these
+differences being designated by the letter “d” with a’
+suf?x designation, such as da, db and dc, but each simu
+
+are handled as cost-free “null-experiments” which are
+
+never do so.
+
+Ordinary CS has only one dimension. Therefore, we
+have only a single ?eld ID number, which is usually
+stored in a single computer word. For MDCS, we need
+a separate ID ?eld for every dimension, but this forms a
+
+composite ID. This is best explained by example. As
+sume we have four dimensions, and that they have 150,
+160, 170, and 180 values, respectively. This means we
+must have a composite ID that has four ?elds. We also
+need 8 bits per ?eld because each of the above IDs fits
+into 8 bits. We can label these four sub-ID fields A, B,
+
+lation subsequent to the ?rst has parameters which are 65 C, and D. One speci?c C-experiment caused by interac
+very similar or nearly identical to the original simula
+tions could be the experiment A17, B0, C0, D128. This
+tion S0. This serial simulation process is inef?cient, that
+would generate a composite ID that has the following
+is, each vertical line represents a computer run.
+contents:
+
+5,307,479
+
+8
+
+cation of domains with the expectation that the poten
+tial interaction experiments will not arise, that they will
+remain null-experiments. The simulation can verify this
+expectation, and any actual interactions are reported.
+Null-experiments are informative, proving the absence
+
+12
+
+of errors or the occurrence of unwanted, surprising
+
+This composite would_ look like: 00010001 00000000
+
+interactions.
+
+00000000 10000000 and would just ?t into a 32-bit word.
+There has been described a new and useful method
+Other simulations can involve composite IDs that ?t in
+for
+simulating a large number of experiments with vary
+any word (or number of words) size that is unique to the 10 ing parameters on a computer. Speci?cally, unique do
+computer that it is being executed on. The principle is
+mains are de?ned and different experimental values‘are
+based on the ability to put composite identi?cation num
+assigned to each domain. A single simulation is executed
+bers of different domains into adjacent ?elds of a com
+on a computer, dynamically creating a set of interaction
+puter word or number of words.
+experiments from matrix interactions among the differ
+A more detailed example of MDCS is its use for
+ent assigned values of each domain. Within a domain, a
+circuit simulation. For a circuit simulation it may be
+
+parental concurrent experiment is identi?ed, and al
+
+desirable to treat one resistor and one capacitor as two
+
+lowed to interact with experiments of other domains.
+Interaction experiments include the interaction of two
+
+groups of input. sets or domains, each assuming ten
+discrete values. This does not limit de?ning additional
+
+input sets or domains which can include a plurality of 20 or more concurrent experiments. It should be appreci
+ated that modi?cations and additions will be apparent to
+different circuit elements in addition to the resistor and
+
+those of ordinary skill in the art in applying the teach
+a capacitor used in this example. Without MDCS, this
+ings of the invention described herein to various appli
+would require the generation of one hundred versions
+of this circuit, and one hundred separate serial simula
+cations. Accordingly, the invention should not be lim
+tions. For MDCS, only one circuit version is required, 25 ited by the description herein of a preferred embodi
+the resistor and the capacitor are de?ned as two groups
+ment but, rather, the invention should be construed in
+of input sets or domains, and a single simulation involv-'
+accordance with the following claims.
+ing one hundred experiments is performed. One refer
+What is claimed is:
+ence or R-experiment and ninety-nine concurrent or
+1. A method for conducting a plurality of simulations
+30
+C-experiments.
+on a computer system comprises the steps of:
+FIG. 3 is just such an example. In FIG. 3, domains
+providing the plurality of simulations to execute in
+“A” and “B” generate experiments labeled a0, a1, a2 . .
+the computer system with each simulation includ
+. am and b0 ,b1 b2, . . . bn.
+ing
+a corresponding plurality of experiments exe
+The R-experiment is labeled a0-b0 and its identi?ca
+cuted
+in the computer system with each experi
+35
+tion number is 0-0. The de?ned experiments and their
+ment having associated therewith a plurality of
+identi?cation numbers are a0:0-0, a1:1-0, a2z2-0, etc.,
+values for each parameter of the corresponding
+and b0:0-0, blaO-l etc. Experiment a2-b_l is due to the
+experiment;
+interaction of experiments a2 and b1. Interaction identi
+selecting as a reference experiment a ?rst value for
+?cation numbers are formed by combining the identi?
+
+cation numbers of interacting experiments.
+FIG. 4a is conceptual, global view of MDCS. Experi
+
+40
+
+ments due to input set or domain A interact with those
+due to input set or domain B to create the potential
+
+interaction experiments labeled ax-by. Some interaction
+
+each parameter of a ?rst one of the plurality of
+experiments for each one of the plurality of simula
+tions in the computer system;
+determining a ?rst value difference between a ?rst
+
+reference experiment and a corresponding subse
+quent one of the plurality of experiments associated
+
+experiments, like al-bl in FIG. 40, may never become 45
+“explicit”. They remain identical to R=a0~b0 and are
+de?ned here as “null-experiments”. Any row or column
+
+with a ?rst one of the plurality of simulations in the
+computer system and a second value difference
+
+in one domain is ?xed, and that row or column corre
+
+between a second reference experiment and a cor
+
+sponds to a normal Concurrent Simulation. FIG. 4b is
+similar to FIG. 40, but views MDCS from the local 50
+
+prospective of the average network node. For large
+circuits the individual input sets or domains (experi
+
+ments) have only a small probability of reaching and
+in?uencing the average node, and few or no experi
+ments, besides the R-experiment, will exist at the aver
+age node. In FIG. 4b, as a node becomes ‘active, only
+the two locally present experiments are simulated. Ex
+
+cept for the explicit experiment a2-b1, the other experi~
+ments at node N are identical to and represented by the
+
+responding subsequent one of the plurality of ex
+periments associated with a second one of the plu
+rality of simulations in the computer system; and
+forming an interaction experiment to execute in the
+computer system if the ?rst value and the second
+value are different, the step of forming the interac
+
+tion step further comprising the steps of;
+providing a ?rst subsequent value difference between
+the ?rst reference experiment and a corresponding
+subsequent one of the plurality of experiments asso
+ciated with the ?rst one of the plurality of simula
+
+local R-experiment labeled R=a0—b0. It is often the
+only one present at many network nodes.
+With very few domains a large number of experi
+ments may be de?ned. As an example, using six domains
+
+providing a second subsequent value difference be
+
+with ten values per domain, a total of a million experi- I
+
+responding subsequent one of the plurality of ex
+periments associated with the second one of the
+
+ments can be de?ned. This is attractive for certain appli 65
+cations, especially if many interaction experiments are
+
+null-experiments which never become explicit. For
+example, a powerful application of MDCS is the speci?
+
+tions in the computer system;
+
+.
+
+tween the second reference experiment and a cor
+
+plurality of simulations in the computer system;
+comparing the ?rst subsequent value difference and
+the second subsequent value difference; and
+
+5,307,479
+
+9
+
+forming a subsequent interaction experiment if the
+?rst subsequent value and the second subsequent
+
+10
+
+wherein the interaction experiment is assigned a unique
+identi?cation number which represents the correspond
+ing experiment and the order in which the interaction
+
+value are different.
+
+2. The method for conducting a plurality of simula
+
+experiment is executed in the simulation in the com
+
+tions on a computer system according to claim 1
+
+puter system.
+
+wherein each of the plurality of experiments is assigned
+a corresponding unique identi?cation number which
+represents the corresponding experiment and the order
+
+tions on a computer system according to claim 1
+
+in which the experiment is executed in the simulation in
+the computer system.
+
+.
+
+_
+
+4. The method for conducting a plurality of simula~
+
+wherein the interaction experiment is executed in the
+computer system after each of the experiments in each
+10 of the simulations in the computer system have been
+
+3. The method for conducting a plurality of simula
+
+executed.
+
+‘tions on a computer system according to claim 1
+
+it
+
+15
+
+20
+
+25
+
+'30
+
+35
+
+45
+
+50
+
+55
+
+65
+
+t
+
+it
+
+i
+
+‘I
+
+

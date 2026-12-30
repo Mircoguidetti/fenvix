@@ -1,0 +1,206 @@
+6,031,987
+
+13
+
+(through a chain of messages) before the rollback announce-
+ment does. If P, has a dependency entry on the old incar-
+nation and should be identified as an orphan state when the
+token arrives, overwriting the old entry with the new entry
+via the lexicographical maximum operation results in unde-
+tected orphans and hence incorrect simulation. The solution
+is to force P; to block for the rollback announcement before
+acquiring any dependency on the new incarnation. This
+blocking is a great improvement over the original blocking
+if the number of LPs (and hence acknowledgments) is large
+but the message activity is not too high.
+
+Asecond alternative embodiment of the present invention
+addresses the other aspect of reducing the size of the
+simulation vectors (SVs). Global Virtual Time (GVT) is the
+virtual time at a given point in simulation such that no LP
+will ever roll back to a time earlier than GVT. It is the
+minimum of the virtual times of all LPs and all the messages
+in transit at the given instant. Algorithms to compute GVT
+are known in the art. To reduce the size of simulation
+vectors, any entry that has a timestamp less than the GVT
+can be set to NULL, and NULL entries need not be trans-
+mitted with the message. This does not affect the correctness
+of simulation because: (1) the virtual time of any message
+must be greater than or equal to the GVT, and so timestamps
+less than the GVT are never useful for detecting stragglers;
+and (2) the virtual time contained in any rollback announce-
+ment must be greater than or equal to the GVT, and so
+timestamps less than the GVT are never useful for detecting
+orphans. Since most of the SV entries are initialized to -1
+which must be less than GVT, this optimization allows a
+simulation to start with very small vectors, and is particu-
+larly effective if there is high locality in message activities.
+
+Another approach in this second embodiment of the
+present invention to reduce the size of the SV is to divide the
+LPs into clusters. A few of the possible designs are
+described. If the interaction inside a cluster is optimistic,
+while inter-cluster messages are sent conservatively, inde-
+pendent SV’s can be used inside each cluster, involving only
+the LPs in the cluster. If intra-cluster execution is sequential,
+while inter-cluster execution is optimistic, SV’s can be used
+for inter-cluster messages with one entry per cluster.
+Similarly, one can use a scheme where inter-cluster and
+intra-cluster executions are both optimistic but employ dif-
+ferent simulation vectors. This can be further generalized to
+a hierarchy of clusters and simulation vectors. In general,
+however, inter-cluster simulation vectors introduce false
+dependencies which may result in unnecessary roll backs. It
+is therefore a trade-off between the size of the simulation
+vectors and unnecessary roll backs.
+
+What is claimed is:
+
+1. A method for performing event driven simulation
+between logical processes by sending and receiving mes-
+sages between the logical processes to advance a simulation
+state of the logical processes based on the messages, the
+method comprising:
+
+maintaining a log at each said logical process, said log
+
+including past rollback information on each said logical
+process;
+
+appending rollback information from said log to each of
+
+said messages;
+
+broadcasting a rollback message from a receiving logical
+
+process; and
+
+correcting the state of at least one of said logical processes
+
+other than said receiving logical process based on said
+log and said rollback message.
+
+2. The method of claim 1, wherein the event driven
+simulation is an event driven distributed simulation.
+
+an
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+55
+
+60
+
+65
+
+14
+
+3. The method of claim 1, further comprising:
+
+identifying a straggler message.
+
+4. The method of claim 3, wherein identifying a straggler
+message further comprises:
+
+comparing a timestamp appended to an incoming message
+
+and a virtual time of a receiving logical process; and
+identifying said incoming message as a straggler message
+if said virtual time is greater than said timestamp.
+
+5. The method of claim 1, further comprising:
+
+correcting the state of said receiving logical process.
+
+6. The method of claim 5, wherein correcting the state of
+said receiving logical process further comprises:
+
+saving an incarnation end table;
+
+restoring said receiving logical process to a last valid
+
+state;
+
+discarding simulation states that are no longer relevant;
+
+restoring said saved incarnation end table; and
+
+processing said straggler message.
+
+7. The method of claim 1, further comprising:
+
+identifying a suspect message as an orphan message; and
+
+discarding said orphan message.
+8. The method of claim 1, further comprising:
+resuming the simulation.
+9. The method of claim 1, wherein said log further
+comprises:
+simulation state information on each said logical process.
+10. The method of claim 1, wherein said log further
+comprises a simulation vector, comprising a timestamp entry
+and an incarnation number entry for each said logical
+process, and an incarnation end table, with entries compris-
+ing an incarnation number and a timestamp entry of a
+straggler message that caused a rollback, and maintaining a
+log further comprises:
+maintaining simulation vector entries; and
+maintaining entries in said incarnation end table.
+11. The method of claim 10, further comprising:
+setting any timestamp entry to NULL if said timestamp
+would be less than a Global Virtual Time; and
+
+eliminating NULL entries from said messages, where said
+Global Virtual Time is a minimum virtual time of said
+logical processes and said messages in transit.
+
+12. The method of claim 1, wherein appending rollback
+information from said log further comprises:
+
+appending a simulation vector to each of said messages.
+
+13. The method of claim 1, wherein said rollback message
+further comprises a timestamp of a straggler message and an
+incarnation number from said receiving logical process and
+broadcasting a rollback message further comprises:
+
+blocking advancement of the simulation state of said
+
+receiving logical process until all other of said logical
+processes acknowledge receipt of said rollback mes-
+sage.
+
+14. The method of claim 1, wherein said rollback message
+further comprises a timestamp of a straggler message and an
+incarnation number from said receiving logical process, and
+broadcasting a rollback message further comprises:
+
+identifying another logical process of said logical pro-
+
+cesses as depending on a rolled back state;
+
+blocking advancement of said another logical process;
+
+saving an incarnation end table;
+
+restoring said another logical process to a last valid state;
+
+discarding simulation states that are no longer relevant;
+
+restoring said saved incarnation end table; and

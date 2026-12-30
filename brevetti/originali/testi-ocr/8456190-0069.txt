@@ -1,0 +1,151 @@
+US 8,456,190 B2
+
+27
+
+each buffer 1135 or 1140 is not cross-coupling with the input
+of the other buffer. Alternatively, when the enable signal is
+high, the cross-coupling transistors are ON, which cause
+them to cross-couple the output of each buffer 1135 or 1140
+to the input of the other buffer. This cross-coupling causes the
+output buffers 1135 and 1140 to hold the value at the output
+nodes 1180 and 1185 at their values right before the enable
+signal went active. Also, when the enable signal goes active,
+the signal that drives the third set 1120 of pass transistors (i.e.,
+the “AND’ing” of the complement of the enable signal and
+the first select bit SO) goes low, which, in turn, turns off the
+third pass-transistor set 1120 and thereby turns off the mul-
+tiplexing operation of the multiplexer/latch circuit 1100.
+
+In FIG. 11, the transistors 1145 and 1150 are cross-coupled
+at the output stage of the routing circuit. Alternatively, as
+illustrated in FIG. 12, some embodiments place the cross-
+coupled transistors 1145 and 1150 in the routing fabric to
+establish a configurable storage element within the routing
+fabric outside of the routing multiplexer (such as multiplexer
+1100). In FIG. 12, the routing multiplexer 1250 of some
+embodiments comprises sections 1105, 1110, 1115, and 1120
+of FIG. 11. In order to isolate the signal within the storage
+element 1210 of the routing fabric, some embodiments place
+isolation devices 1220 within or immediately before the stor-
+age element 1210. The isolation devices prevent the input
+signals to the storage element 1210 from converging with the
+signals passing through the cross-coupled transistors 1145
+and 1150 of the storage element 1210 when the enable signal
+is asserted. Therefore, when the enable signal is asserted, the
+isolation devices 1220 prevent further input signals from
+entering the storage element 1210. Moreover, the asserted
+enable signal causes the cross coupled transistors 1145 and
+1150 to store the signal currently passing through the storage
+element 1210. Furthermore, a pair of level restorers 1230 are
+used to quickly restore degraded high levels passing into the
+storage element 1210 and to prevent leakage in the inverters
+1240 that the level restorers are driving.
+
+In some embodiments (e.g., some embodiments that are
+not runtime reconfigurable), the latch enable signal of FIG.
+10, 11, or 12 (referred to as Latch Enable in FIG. 10 and
+ENABLE in FIGS. 11 and 12) is one configuration data bit for
+all clock cycles. In other embodiments (e.g., some embodi-
+ments that are runtime reconfigurable), this enable signal
+corresponds to multiple configuration data sets, with each set
+defining the operation of the storage elements 1005, 1190,
+and 1210 during differing clock cycles. These differing clock
+cycles might be different user design clock cycles, or different
+sub-cycles of a user design clock cycle or some other clock
+cycle.
+
+In FIGS. 10 and 11, the operations of the multiplexers 1010
+and 1105-1120 are controlled by configuration data retrieved
+from configuration data storage. In some embodiments (e.g.,
+some embodiments that are not runtime reconfigurable), the
+configuration data for each multiplexer is one configuration
+data set for all clock cycles. In other embodiments (e.g., some
+embodiments that are runtime reconfigurable), this configu-
+ration data corresponds to multiple configuration data sets,
+with each set defining the operation of the multiplexer during
+differing clock cycles, which might be different user design
+clock cycles, or different sub-cycles of a user design clock
+cycle or some other clock cycle. U.S. patent application Ser.
+No. 11/081,859 discloses circuitry for retrieving configura-
+tion data sets from configuration data storage in order to
+control the operation of interconnects and storage elements.
+
+Other embodiments might construct the storage element
+1210 differently (e.g., the storage element 1210 might notuse
+isolation devices 1220 and/or the level restorers 1230). Some
+
+28
+
+embodiments might also use an alternative circuit structure
+for defining storage elements outside of RMUXs in the rout-
+ing fabric.
+
+FIG. 13 illustrates a circuit representation of the storage
+element 970. In some embodiments, the storage element 970
+has multiple latches 1310 that are built in or placed at or near
+the output stage of a multiplexer 1320. The latches 1310 each
+receive a latch enable signal. When the latch enable signals
+are inactive, the circuit simply acts as a routing circuit, pass-
+ing the input signal through both latches. When one latch
+enable signal is inactive and one latch enable signal is active,
+the circuit acts as both a routing circuit and a latch that outputs
+the value that the circuit was previously outputting while
+serving as a routing circuit. When both latch enable signals
+are active, the circuit acts as a pair of latches where each
+outputs the value that the circuit was previously outputting
+while the latch was serving as a routing circuit. Since each
+latch enable signal may be activated independently and asyn-
+chronously, the storage element 970 may store a different
+value in each latch, or store the same value in each latch.
+
+Accordingly, when other circuits in later configuration
+cycles need to receive the value (or values) of circuit 1300 in
+an earlier configuration cycle (or cycles), the circuit 1300 can
+be used. Alternatively, if no other circuits need to receive the
+value (or values) of circuit 1300 in an earlier configuration
+cycle (orcycles), the circuit 1300 can be used to hold the value
+(or values) at its outputs to prevent bit flicker on the wires or
+circuits that are connected to the output of the circuit 1300,
+thus conserving power. The circuit 1300 may receive and
+latch multiple values in multiple cycles before the later con-
+figuration cycle and output multiple values to circuits in the
+later sub-cycles. One of ordinary skill will recognize that the
+storage element 970 is not limited to two latches on its output.
+In fact, any number of latches may be placed at the output
+depending on the needs and constraints of the configurable
+IC.
+
+FIG. 14 illustrates an implementation of the circuit 1300,
+where the latches are built into the output stage of the multi-
+plexer 1320 by using pairs of cross-coupling transistors. As
+shown in this figure, the circuit 1400 includes (1) one set of
+input buffers 1405, (2) three sets 1410, 1415, and 1420 of
+NMOS pass gate transistors, (3) four pull-up PMOS transis-
+tors 1425 and 1430, (4) four inverting output buffers 1435 and
+1440, and (5) four cross-coupling transistors 1445 and 1450.
+
+The circuit 1400 is an eight-to-one multiplexer that can
+also serve as multiple latches. The inclusions of the four
+transistors 1445 and 1450 that cross couple the four output
+buffers 1435 and 1440 and the inclusion of the enable signals
+witha signal that drives the last set 1420 of the pass transistors
+of the eight-to-one multiplexer allow the eight-to-one multi-
+plexer 1400 to act as multiple storage elements whenever the
+enable signals are active (which, in this case, means whenever
+the enable signals are high). The operation of the multiplexer
+and latches was described in relation to FIG. 11 above.
+
+In FIG. 14, the transistors 1445 and 1450 are cross-coupled
+at the output stage of the routing circuit. Alternatively, as
+illustrated in FIG. 12 and discussed above, some embodi-
+ments place the cross-coupled transistors 1445 and 1450 in
+the routing fabric to establish a configurable storage element
+within the routing fabric outside of the routing multiplexer
+(such as multiplexer 1100).
+
+In some embodiments (e.g., some embodiments that are
+not runtime reconfigurable), the latch enable signal of FIG. 13
+or 14 (referred to as Config Data in FIG. 13 and ENABLE in
+FIG. 14) is one configuration data bit for all clock cycles. In
+other embodiments (e.g., some embodiments that are runtime
+reconfigurable), this enable signal corresponds to multiple

@@ -1,0 +1,162 @@
+US 2013/0179142 Al
+
+result, entire design verification time is dramatically reduced
+and verification efficiency is greatly increased. Another fea-
+ture is that verification can be effectively carried through a
+progressive refinement process from a system level to a GL
+while design is being carried out through the progressive
+refinement process.
+
+[0367] Also, a problem is solved with respect to a verifica-
+tion speed decreasing as the progressive refinement process
+proceeds to a lower abstraction level. Also, an entire design
+and verification procedure using the progressive refinement
+process from a high abstraction level to a low abstraction level
+is systematically and automatically carried out.
+
+[0368] Furthermore, consistency among at least two mod-
+els at different abstraction levels is effectively maintained in
+a systematic verification method. Based on the model consis-
+tency being maintained systematically, a model at a high
+abstraction level is used as a reference model so that a model
+at a low abstraction level can be effectively verified through
+the progressive refinement process.
+
+[0369] In addition, synchronization overhead and commu-
+nication overhead in distributed parallel simulation is effec-
+tively reduced, thereby increasing the speed of the distributed
+parallel simulation. Also, debugging can be provided that
+removes errors from design using the progressive refinement
+process. Accordingly, design errors are corrected through fast
+debugging.
+
+[0370] Also, in distributed parallel simulation of a model at
+a specific abstraction level, an output generated in at least one
+local simulation at a simulation time “t1” in a partial simula-
+tion period of the entire distributed parallel simulation is
+saved as a previous output, a current output generated at a
+current simulation time “t2” following the simulation time
+“t1” during the distributed parallel simulation of the model is
+compared with the previous output. Instead of the entire cur-
+rent output, only values of the current output different from
+the previous output and position information of the different
+values are transmitted to other local simulations through com-
+munication.
+
+[0371] While the inventive concept has been particularly
+shown and described with reference to exemplary embodi-
+ments thereof, it will be understood by those of ordinary skill
+in the art that various changes in forms and details may be
+made therein without departing from the spirit and scope of
+the inventive concept as defined by the following claims.
+
+What is claimed is:
+
+1. A distributed parallel simulation method, comprising:
+
+executing a plurality of local simulations in parallel for a
+plurality of local design objects, respectively, wherein
+the local design objects are included in a model at a
+specific abstraction level and are spatially distributed;
+
+generating at least one actual output using at least one of
+the local design objects in a current local simulation of
+the plurality of local simulations during the distributed
+parallel simulation is executed;
+
+comparing at least one expected output with the at least one
+actual output in the current local simulation; and
+
+transmitting values of the at least one actual output and
+position information of the values from the current local
+simulation to at least one remaining local simulation of
+the plurality of local simulations in response to a deter-
+mination from the comparison that a difference exists
+between the at least one expected output and the at least
+one actual output.
+
+Jul. 11, 2013
+
+2. The method of claim 1, wherein the at least one expected
+output is obtained using a simulation ofa model at an abstrac-
+tion level higher than the specific abstraction level before the
+distributed parallel simulation of the model at the specific
+abstraction level.
+
+3. The method of claim 1, wherein the distributed parallel
+simulation of the model at the specific abstraction level is
+performed after change in design and the at least one expected
+output is obtained using a simulation performed before the
+change in design.
+
+4. The method of claim 1, further comprising performing
+the local simulations by a plurality of design verification
+apparatuses, respectively, connected to each other through a
+network.
+
+5. The method of claim 4, wherein at least one of the design
+verification apparatuses includes at least one of a computer,
+central processing unit core, hardware-based veritication
+platform, and a processor.
+
+6. The method of claim 1, further comprising:
+
+generating one or more inputs from the expected inputs, the
+
+values, and the position information of the values; and
+executing the at least one remaining local simulation using
+the one or more inputs.
+
+7. The method of claim 1, wherein generating the at least
+one actual output comprises generating the at least one actual
+output based on expected inputs used in a run-with-expected
+input/output mode or actual inputs used in a run-with-actual
+input/output mode.
+
+8. The method of claim 7, further comprising switching the
+current local simulation to the run-with-actual input/output
+mode using the actual inputs in response to the difference
+being determined while the current local simulation is
+executed in the run-with-expected input/output mode using
+the expected inputs.
+
+9. The method of claim 8, further comprising rolling back
+the current local simulation to a specific rollback time in
+response to the specitic rollback time for rollback being
+received.
+
+10. The method of claim 7, further comprising:
+
+detecting a number of matches between the expected
+
+inputs and the actual inputs while the current local simu-
+lation executes in the run-with-actual input/output mode
+using the actual inputs; and
+
+switching the current local simulation to the run-with-
+
+expected input/output mode using the expected inputs
+based on a result generated in response to detecting the
+number of matches.
+
+11. The method of claim 1, further comprising transmitting
+a current simulation time for rollback from the current local
+simulation to the at least one remaining local simulation
+among the plurality of local simulations in response to a
+mismatch between the expected outputs and the actual out-
+puts.
+
+12. A non-transitory computer readable recording medium
+for recording a computer program for executing the distrib-
+uted parallel simulation method of claim 1.
+
+13. A distributed parallel simulation method, comprising:
+
+executing a plurality of local simulations in parallel for a
+
+plurality of local design objects, respectively, wherein
+the local design objects are included in a model at a
+specific abstraction level and are spatially distributed;
+saving a first output generated at a first simulation time in
+a current local simulation of at least one of the local
+design objects among the plurality of local simulations;

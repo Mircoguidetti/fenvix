@@ -1,0 +1,39 @@
+U.S. Patent Jul. 15, 2014 Sheet 27 of 55 US 8,781,808 B2
+
+Figure 22
+
+54S Fada) |i aaa) SN 954
+‘Taag|) LO 13 |
+| 343 | yy B43 |
+354. {~- ae 7 ASS 354
+
+354, ae eae - al HOSs SS 364
+I
+
+ae a on) eter
+S491 1 \354
+
+| 343 | 353
+
+(a) Star connection topology in which the central computer does not perform a local
+simulation, but is responsible for the control and connection of local simulations that
+
+performed by peripheral computers
+
+354. SN eal Bas | ILS 354
+
+1343] ' Job yt Lgaa
+B54 N VA ea rT J*354
+
+ssa UBT ~ 481] - TST pose
+ee a [333 yo ed
+— saa] a - Ww oe c =
+_343 | 343 5),
+354. (N ~~ : 353 7 i 354
+
+(b) Star connection topology in which the central computer performs a local
+simulation, and is also responsible for the contro! and connection of local simulations
+
+that performed by peripheral computers
+
+(c) Bus connection topology

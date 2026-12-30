@@ -1,0 +1,163 @@
+US 7,984,400 B2
+
+17
+
+output of flip-flop 286 is also provided to XOR gate 288. The
+output of XOR 288 is provided to a FIFO for later analysis.
+The output of XOR gate is high when an active clock 2 edge
+occurs during a sampling cycle of clock 1. This produces
+results as shown in FIG. 15 which shows that every active
+edge of clock 2 maps to a positive level output clocked from
+the clock 1 domain. Accordingly, the circuitry of FIG. 14 is
+independent of the duty cycle of clock 2. There may be one or
+more additional clock signals that are also compared with the
+clock 1 (the highest frequency clock). The additional clock
+signal(s) may be out of phase and perhaps of a different
+frequency than the other clocks. FIG. 14 could be modified to
+include additional flip-flops so that the circuitry responds to
+both the rising and falling clock edges. Some chips could have
+multiple samplers, some like in FIG. 11 and some like in FIG.
+14. Other embodiments do not include the details of this
+section or include variations of them.
+
+FIGS. 16 and 17 show an alternative to FIGS. 14 and 15.
+Referring to FIGS. 16 and 17, double clock (Double Clik1) is
+a pulse on the rising and falling edges of clock 1 (clk1). FIG.
+16 is similar to FIG. 14 except that Double Clk1 is provided
+to the clock inputs of flip-flops 284 and 286. A resulting
+timing diagram is shown in FIG. 17 with a Clk2 positive edge
+detection using Double Clk1. Negative edge detection could
+also be used. In different embodiments of the circuits (such as
+those of FIGS. 11, 14, and 16 and other circuits shown in this
+disclosure), the circuits may be modified such that samples
+are made at rising transitions of a clock signal, at falling
+transitions of the clock signal, or at rising and falling transi-
+tions of the clock signal depending on the embodiment. That
+is, in some embodiments, the samples are made at rising
+transitions; in other embodiments, the samples are made at
+falling transitions, and in still other embodiments, the
+samples are made at rising and falling transitions.
+
+K. Replication in Separate FPGA or ASIC
+
+Some embodiments include a method (such as in FIG. 3) to
+implement the replicated portion of the logic in a separate
+FPGA or ASIC device. For example, in FIG. 6, replicated
+module 130 is in the same chip as design logic 110, whereas
+in FIG. 7, replicated module 130 is in a different chip than
+design module 110. The method does not apply merely to
+replicated from one chip to another chip, but may apply to
+replicated from multiple chips to multiple additional chips
+(for example, 2 chips to 4 chips, 3 chips to 6 chips, etc.). In
+other embodiments, the replicated portions of circuits from
+multiple chips could be placed ina single chip or in fewer than
+the number of original chips. For example, the replicated
+portions of circuits in 2 chips could be both placed in one
+additional chip, or the replicated portions of circuits in 4 chips
+could be placed in 1, 2, or 3 chips depending on the imple-
+mentation. Other embodiments do not include the details of
+this section or include variations of them.
+
+TV. Snapshot Solutions
+
+As mentioned above, various snapshot solution techniques
+can be used to obtain initial condition signals and input sig-
+nals for simulation. The snapshot solutions do not require a
+complete replication of the logic being debugged, and typi-
+cally involve storing a snapshot of selected design registers at
+regular intervals. One approach creates a series of debug
+storage registers (snapshot registers) with a predetermined
+depth for the storage element in the design module. Each
+storage element in the original design module is connected to
+a set of newly created storage elements. On a periodic basis,
+the values for the storage elements in the design module are
+strobed into the snapshot registers. The data in the snapshot
+registers contains the initial conditions for the registers in the
+design module under test at a determinable time before a
+
+=
+ca
+
+Ne
+ca
+
+35
+
+50
+
+18
+
+trigger condition occurs. This data is then gathered and pro-
+
+vided as input to a software simulation program for debug-
+
+ging. The following describes some implementations of the
+snapshot solutions.
+
+FIG. 21 illustrates a chip 414, which is an example of chip
+14 in FIG. 1 or chip 38 in FIG. 2. Referring to FIG. 21, chip
+414 includes design memories and replication memories 426,
+design registers and snapshot registers 428, and input FIFOs
+430 which in operation receive input signals from logic
+422-1... logic 422-N. The input signals may include various
+types of signals including data, address, control, and enable
+signals. Clock signals are included but shown in other draw-
+ings. In response to a trigger condition (or event), such as an
+error or other designated condition, triggering logic 418 pro-
+vides a trigger signal(s) that causes some or all units inmemo-
+ries 426, registers 428, and FIFOs 430 to freeze their opera-
+tion. As is explained in detail below, memories 426 and
+registers 428 provide initial conditions through signals
+TdoMs and TdoRs, and FIFOs 430 provide input signals in
+response to signals from JTAG control 420 through, for
+example, interface 16 to computer 20 (in FIG. 1) for use by the
+simulator. In one aspect, the replicated memory contains
+memory data delayed by a delay memory input FIFO, mean-
+ing the contents of the replicated memory is the contents of
+the design memory at a number of clock cycle earlier, which
+is the length of the memory input FIFO. In another aspect, the
+snapshot registers contain the snapshot data of the design
+registers at a regular interval, which is controlled by a snap-
+shot pulse.
+
+There are various ways to implement the trigger signal
+action. For example, the trigger signals may include multiple
+signals each of which freeze different components. An advan-
+tage of having multiple signals is that they may be asserted for
+different lengths of time.
+
+FIG. 22 illustrates design and replication memory units
+434-1... 434-N in design memories and replication memo-
+ries 426 that receive input signals 1... input signals N as wells
+as clock, trigger, and JTAG signals. The clock signals may be
+the same for each memory unit or different for some or all of
+the memory units. Likewise, the trigger and JTAG signals
+may be the same for each memory unit of different for some
+or all of the memory units. Memory units 434-1... 434-N
+provide output signals TdoM1 ... . TdoMN, some or all of
+which may be used to provide initial condition signals.
+
+FIG. 23 illustrates design and snapshot register units
+436-1... 436-N in design registers and snapshot registers 428
+that receive input signals 1... input signals N as well as clock,
+trigger, and JTAG signals. The clock signals may be the same
+for each register unit or different for some or all of the register
+units. Likewise, the trigger and JTAG signals may be the same
+for each register unit of different for some or all of the register
+units. Register units 436-1... 436-N provide output signals
+TdoR1 .... TdoRN, some or all of which may be used to
+provide initial condition signals. Note that the inputs into
+memory unit 434-1 do not necessarily match the inputs into
+register unit 436-1. Further, the value of the letter N in FIGS.
+21, 22, and 23 are not necessarily the same and in practice
+would typically be different. For example, N in FIG. 23 could
+be much larger than N in FIGS. 21 and 22. Initial condition
+signals may be provided from many registers in addition to
+those illustrated.
+
+FIGS. 21, 22, and 23 are schematic in nature to communi-
+cate some aspects of some embodiments, not to provide a
+complete circuit layout. There may be intermediate circuits
+between those components that are illustrated in FIGS. 21,
+22, and 23. For example, the same signals from logic 422-1
+

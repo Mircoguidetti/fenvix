@@ -1,0 +1,165 @@
+US 7,825,685 B2
+
+27
+
+embodiments, pulsed latches receive a clock input that is
+pulsed (i.e. the duration of the signal is less than one-half
+clock cycle), while in other embodiments, the pulse input may
+be a typical half-duty clock cycle.
+
+The pulsed latch shown in FIG. 17A presents a relatively
+small clock load, thus reducing power consumption. Com-
+bined with the first stage 1720 and decoder 1730, pulsed latch
+1710 shows one embodiment of the context switcher
+described above in reference to FIG. 3, element 1204, 120c,
+120e or 1207: As shown in FIG. 17A, the latch takes its inputs
+from the BL outputs ofa first stage 1720. The first stage could
+be any of the differential-read first stages described above in
+reference to FIGS. 11 and 13. In other embodiments, the first
+stage is one of the storage elements described above in refer-
+ence to FIGS. 6A-10B. The latch passes its outputs to either a
+decoder or the IC’s configurable circuits 1730. In some
+embodiments, the decoder 1730 is needed because the con-
+figuration data has been previously encoded. In some of these
+embodiments, the decoder may be placed before the pulsed
+latch 1710. Some embodiments of the decoder 1730 will be
+described below in reference to FIG. 25A, 25B, or 25C.
+
+As shown in FIG. 17A, the pulsed latch 1710 takes its
+inputs, D and its complement, from the first stage’s 1720
+complementary BL outputs. The inputs to the pulsed latch
+1710 are connected to the gates of transistors n3 and n4.
+During a write operation, ROWCLK is pulsed logic high,
+turning on transistors nl and n2. Since the outputs of the first
+stage 1720 are complementary, either D or its complement
+will be logic high. If for instance, D’s complement is logic
+high, n3 is turned on, and the Q output is driven to a logic low
+through nl and n3.
+
+During a storage or read operation, the ROWCLK pulse is
+released, bringing ROWCLK to a logic low. This turns off
+transistors n1 and n2, and leaves the sources of both n3 and n4
+floating, thus isolating Q and its complement from the inputs,
+and leaving the inverters 1740 and 1750 to drive the Q output
+and its complement, latching the written value through their
+reinforcing configuration.
+
+One of ordinary skill in the art will recognize that the
+pulsed latch 1710 may be implemented using different
+embodiments. For example, the pulsed latch 1710 could be
+implemented as a single-ended latch instead of a differential
+latch.
+
+FIG. 17B illustrates the timing diagram for the context
+switcher 1700 described in reference to FIG. 17A above. As
+shown, the timing diagram includes the signals CLK, ROW-
+CLK, BL, and Q. Inthe example shown in FIG. 17B, the value
+at the input (BL) of the latch 1710 is passed to its output (Q)
+when ROWCLEK is logic high. When ROWCLK switches to
+logic low, the previously stored value is presented at its out-
+put.
+
+3. Pulsed Latch without Fight
+
+FIG. 18A illustrates a pulsed latch without fight 1810 that
+implements the second stage of the context switcher 1800 of
+some embodiments. As shown, the pulsed latch without fight
+1810 includes a connection to the first stage 1820, a connec-
+tion to a decoder or configurable circuits 1830, a pair of
+cross-coupled inverters 1840 and 1850, where each inverter
+includes two pull-up transistors p5 and p6 and one pull-down
+transistor n5, two pull-down transistors nl and n2, two con-
+trollable pull-down transistors n3 and n4, two pull-up tran-
+sistors pl and p2, and twp controllable pull-up transistors p2
+and p4.
+
+The pulsed latch shown in FIG. 18A uses more power than
+the pulsed latch described in reference to FIGS. 17A and 17B,
+and provides increased reliability. Combined with the first
+stage 1820 and decoder 1830, the pulsed latch 1810 shows
+
+=
+ca
+
+&
+
+0
+
+bh
+
+5
+
+35
+
+28
+
+one embodiment of the context switcher described above in
+reference to FIG. 3, element 1206, 120c, 120e or 120f As
+shown in FIG. 18A, the latch takes its inputs from the BL
+outputs ofa first stage 1820. The first stage could be any of the
+differential-read first stages described above in reference to
+FIGS. 11 and 13. In other embodiments, the first stage is one
+of the storage elements described above in reference to FIGS.
+6A-10B. The latch passes its outputs to either a decoder or the
+IC’s configurable circuits 1830. In some embodiments, the
+decoder 1830 is needed because the configuration data has
+been previously encoded. In some of these embodiments, the
+decoder may be placed before the pulsed latch 1810. Some
+embodiments of the decoder 1830 will be described below in
+reference to FIG. 25A, 25B, or 25C.
+
+As shown in FIG. 18, the pulsed latch 1810 takes its inputs,
+D and its complement, from the first stage’s 1820 comple-
+mentary BL outputs. The inputs to the pulsed latch 1810 are
+connected to the gates of transistors p1, p2, n1 and n2. During
+a write operation, ROWCLK is pulsed logic high, turning on
+transistors n3 and n4. Since the outputs of the first stage 1820
+are complementary, either D or its complement will be logic
+high. If for instance, D’s complement is logic high, n1 is
+turned on, and the Q output is driven to a logic low through nl
+and n3. In addition, during a write operation, the pull-up path
+of inverters 1840 and 1850 are disabled, thus preventing the
+inverters from fighting the transistors n1 and n3 or n2 and n4
+when attempting to write a value. As shown in breakout
+section 1860, the inverters 1840 and 1850 have a second
+series pmos transistor, p5, which acts as a controllable enable.
+When ROWCLEK is logic high, the gate of p5 is also logic
+high, thus turning off transistor p5. When p5 is turned off, the
+inverter cannot drive a logic high value at its output, thus
+eliminating fighting between the inverters 1840 and 1850 and
+the nmos pull-down transistors nl and n3, and n2 and n4.
+Since the pull-up paths of the inverters are disabled, current is
+sourced through either the series combination p1 and p3 or the
+series combination p2 and p4. To continue the example above,
+if the D input to the second stage is logic low, p2 is turned on,
+and the Q’s complement node is driven to a logic high through
+p2 and p4, ensuring that there is no race condition when the
+inverters 1840 and 1850 are enabled. When ROWCLK is
+logic low, p5 is turned on, and the inverters operate like
+typical cmos inverters. Bringing ROWCLK to logic low also
+disables n3, n4, p3, and p4, thus leaving the second stage 1810
+o hold its value without interference from its complementary
+inputs (D and D’s complement).
+During a storage or read operation, the ROWCLK pulse is
+released, bringing ROWCLK to a logic low. This turns off
+transistors n3 and n4, and leaves the sources of both n1 and n2
+floating, thus isolating Q and its complement from the inputs,
+and leaving the inverters 1840 and 1850 to drive the Q outpu
+and its complement, latching the written value through their
+reinforcing configuration.
+
+One of ordinary skill in the art will recognize that the
+pulsed latch 1810 may be implemented using differen
+embodiments. For example, the pulsed latch 1810 could be
+implemented as a single-ended latch instead of a differentia.
+latch.
+
+FIG. 18B illustrates the timing diagram for the contex
+switcher 1800 described in reference to FIG. 18A above. As
+shown, the timing diagram includes the signals CLK, ROW-
+CLK, BL, and Q. In the example shown in FIG. 18B, the value
+at the input (BL) of the latch 1810 is passed to its output (Q)
+when ROWCLK is logic low. When ROWCLK switches to
+logic high, the previously stored value is presented at its
+output.
+

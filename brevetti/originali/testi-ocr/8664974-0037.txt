@@ -1,0 +1,175 @@
+US 8,664,974 B2
+
+13
+
+For each component, FIG. 21 illustrates (1) the maximum
+source/target distance between the particular component and
+a source/target of a path on which the component resides and
+(2) the normalized distance metric that is computed based on
+these maximum distance values. For example, the distance
+between the component 1654 and the target of path 1600 is
+five, while its distance to the target of path 1605 is two. The
+maximum distance between the component 1654 and the
+source point of path 1600 or 1605 is two. Hence, FIG. 21
+illustrates that the maximum distance between the component
+1654 and the targets of the paths on which the component
+1654 resides is five, and the maximum distance between this
+component and the sources of the paths on which it resides is
+two. Based on these two values, the normalized distance
+metric for the component 1654 is 7, as illustrated in FIG. 21.
+
+After computing the normalized distance metric for each
+circuit in the path, the optimizer sorts (at 2005) the circuits in
+the path according to an ascending order of normalized dis-
+tance metric values. The process then assigns (at 2005) cir-
+cuits to different sub-cycles based on this order. For instance,
+in some embodiments that employ a four sub-cycle reconfig-
+urable IC, the process might assign (1) the first quarter of the
+circuits with the lowest normalized distance metric values to
+the first sub-cycle, (2) the second quarter of the circuits with
+the next lowest normalized distance metric values to the sec-
+ond sub-cycle, (3) the third quarter of the circuits with the
+next lowest normalized distance metric values to the fourth
+sub-cycle, and (4) the last quarter of the circuits with the next
+lowest normalized distance metric values to the fourth sub-
+cycle.
+
+FIG. 22 illustrates two examples of assigning the circuits of
+two paths 2200 and 2220 to different sub-cycles according to
+the above-described approach. In these examples, the first
+quarter of the IC-design components have a normalized dis-
+tance metric that is not greater than 0.35, the second quarter of
+the IC-design components have a normalized distance metric
+that is not greater than 0.6, the third quarter of the IC-design
+components have a normalized distance metric that is not
+greater than 0.85, and the fourth quarter of the IC-design
+components have a normalized distance metric that is not less
+than 0.85.
+
+Near each sub-cycle transition between an earlier sub-
+cycle and a later sub-cycle, the process specifies (at 2005)
+state elements to maintain the path’s state at the end of the
+earlier sub-cycle for the first circuit in the later sub-cycle. As
+mentioned above, some embodiments use interconnect/stor-
+age circuits as such state elements. FIG. 23 illustrates several
+state elements 2305 that are defined at the sub-cycle bound-
+aries for the examples illustrated in FIG. 22. In some embodi-
+ments, a state element can also be defined behind one or more
+circuits that are closer to a sub-cycle boundary.
+
+Also, insome cases, the state elements specified at 2005 are
+state elements that are inserted after the identification (at
+2005) of the initial sub-cycle assignment. In other cases, these
+elements are circuit-path interconnects that operate as inter-
+connects in one sub-cycle, and operate as a storage element in
+the subsequent sub-cycle. Such could be the case, for
+instance, in the embodiments that use the process 2000 as part
+of a placer/router that specities the physical location and
+sub-cycle assignment of both logic and interconnect circuits.
+
+After identifying the initial sub-cycle assignment and
+specifying the state elements at the sub-cycle boundaries, the
+process 2000 defines (at 2005) an initial location for the
+circuits (including the state elements) in each path. The initial
+location for each circuit is a random location. The initial
+location for each circuit might result in several paths that
+exceed sub-cycle time allocations in one or more sub-cycles.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+14
+
+After specifying (at 2005) the initial placement, the process
+2000 selects (at 2010) a circuit (i-e., a design component or
+state element) that can be assigned a new physical location
+and/or a new sub-cycle. After selecting (at 2010) a circuit that
+can be reassigned in space or in time, the process identifies (at
+2015) a potential “move” for the selected circuit. In some
+embodiments, identifying a potential move entails identify-
+ing a new operational circuit site (i.e., a new physical location
+and/or a new sub-cycle) for the selected circuit. In some cases,
+the identified new operational circuit site might be associated
+with another circuit, when it is identified as a new potential
+circuit site for the selected circuit. Hence, in these cases, the
+move entails swapping the temporal and/or physical location
+of the selected circuit with the temporal and/or physical loca-
+tion of another circuit, which has to be a “moveable” circuit in
+the embodiments that have temporal restrictions on moving
+circuits.
+
+Insome embodiments, the process does not select (at 2015)
+a potential move that causes the violation of one or more
+particular timing rules. One example of such a timing rule is
+a prohibition of some embodiments against allowing a first
+circuit that is earlier than a second circuit in a path to be placed
+in a sub-cycle that is later than the currently assigned sub-
+cycle of the second circuit. Specifically, in some embodi-
+ments, the optimization process 2000 cannot always reassign
+aparticular circuit from a first operational circuit site in a first
+earlier sub-cycle to a second operational circuit site in a
+second later sub-cycle, when the particular circuit is part of a
+path that has another circuit that (1) is after the particular
+circuit in the path, but (2) is before the second sub-cycle.
+
+Instead of, or in conjunction with this timing rule, some
+embodiments consider at 2015 other timing rules. One
+example of such a timing rule is a prohibition against two
+circuits occupying the same operational circuit site. Another
+example of such a timing rule is a prohibition against exceed-
+ing sub-cycle timing constraints with respect to logical depth
+or delay. Section IV provides several examples of timing
+constraints relating to overall signal path delay and sub-cycle
+signal path delay.
+
+Other embodiments, however, do not place such restric-
+tions on reassigning circuits to different sub-cycles. For
+instance, some embodiments allow a first circuit in a path that
+is before a second circuit in the path to be placed in a sub-
+cycle that is after the second circuit’s sub-cycle, as these
+embodiments account for the toroidal nature of sub-cycle
+reconfiguration. These embodiments might allow a path’s
+earlier circuit to be placed in a second sub-cycle that is after a
+first sub-cycle that contains the path’s later circuit. These
+embodiments would allow such an assignment as the second
+sub-cycle in a first primary cycle would be before the first
+sub-cycle in a second primary cycle that is after the first
+primary cycle.
+
+However, in some of the embodiments, the optimization
+process 2000 can make moves that violate one or more timing
+tules, but penalizes such moves when costing them (at 2020).
+Penalizing moves are further described below. Some embodi-
+ments do not allow moves that violate certain timing rule or
+tules, while allowing but penalizing moves that violate other
+timing rule or rules.
+
+Once the process identifies a new physical and/or temporal
+location for the selected circuit, the process determines (at
+2020) whether to assign the newly identified operational cir-
+cuit site to the selected circuit. In some embodiments, this
+determination includes computing a cost for the potential new
+assignment (or assignments in case of a swap) and then mak-
+ing a determination based on this cost whether to accept the
+new assignment (or assignments).

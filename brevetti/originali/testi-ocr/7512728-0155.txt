@@ -1,0 +1,172 @@
+US 7,512,728 B2
+
+103
+
+These lines are merely representative. More or less lines may
+be used than are shown in the figure.
+
+As shown in FIG. 92, the emulator generates the clock
+signals with the clock generator 2871. These clocks are pro-
+vided to the test bench board 2872 via lines 2885 and 2886.
+Thus, the test bench board 2872 does not use its own gener-
+ated clock or a static external clock generator; rather, the test
+bench board uses the emulator’s clock. As described herein,
+the clock generation logic generates the multiple asynchro-
+nous clocks while strictly controlling their relative phase
+relationships. Accordingly, the logic evaluation in the emula-
+tor can increase in speed.
+
+The emulator 2870 generates multiple asynchronous
+clocks via clock generator 2871 where the each generated
+clock’s relative phase relationship with respect to all other
+generated clocks is strictly controlled to speed up the emula-
+tion logic evaluation. Unlike statically designed emulator
+systems known in the prior art, the speed of the logic evalu-
+ation in the emulator need not be slowed down to the worst
+possible evaluation time since the clocking is generated inter-
+nally in the emulator and carefully controlled. The emulation
+system does not concern itself with the absolute time duration
+of each clock, because only the phase relationship among the
+multiple asynchronous clocks is important. By retaining the
+phase relationship (and the initial values) among the multiple
+asynchronous clocks, the speed of the logic evaluation in the
+emulator can be increased.
+
+By coupling the selected emulator-generated clocks to the
+emulated design 2876, the logic evaluation is driven by these
+emulator-generated and controlled clocks. Similarly, by cou-
+pling selected emulator-generated clocks to the test bench
+board 2872, the evaluation of data in the test bench board
+components are also driven by these emulator-generated
+clocks.
+
+An RCC computer system which controls the emulation
+system, generates the software clock, provides software test
+bench data, and contains a software model of the user’s
+design can also be coupled to the emulation system. However,
+this RCC computer system is not shown in FIG. 92. Other
+sections and figures in this patent specification describe and
+illustrate the RCC computer system, the target system, and
+the hardware accelerator (emulator) in greater detail.
+
+Clock Specification
+
+For the single clock dynamic evaluation logic, refer to the
+previous section. Described therein is the emulation system’s
+ability to dynamically adjust its clocking based on the input
+stimulus. By doing so, the clock need not be statically slowed
+down to the worst possible evaluation time. Instead, the clock
+adjusts itself based on the nature of the input stimulus.
+
+In this section, the emulation system generates multiple
+asynchronous clocks whose phase relationship is strictly con-
+trolled to speed up the emulation logic evaluation. Once
+again, the speed of the logic evaluation in the emulator need
+not be slowed down to the worst possible evaluation time
+since the clocking is generated internally in the emulator and
+carefully controlled. The emulation system does not concern
+itself with the absolute time duration of each clock, because
+only the phase relationship among the multiple asynchronous
+clocks is important. By retaining the phase relationship (and
+the initial values) among the multiple asynchronous clocks,
+the speed of the logic evaluation in the emulator can be
+increased.
+
+One embodiment of the present invention is an emulation
+system that generates any predetermined or arbitrary number
+
+45
+
+65
+
+104
+
+of asynchronous clocks. Hach clock has the general wave-
+form specification as follows:
+Clkgen(clksig, vO, t1, 12, tc);
+
+where,
+
+“elksig” is the clock signal;
+
+“v0” is the forced current clock value (e.g., 1 or 0);
+
+“t1” represents the time duration from the current time to
+
+the first clksig toggle point;
+
+“2” represents the time duration from the current time to
+
+the second clksig toggle point;
+
+“te” represents the clock period.
+
+Referring now to FIG. 93, three asynchronous clocks are
+shown. These clocks are merely exemplary for the purposes
+of teaching the invention. More (or less) than three clocks
+may be used in an actual implementation and the clock wave-
+forms can be of any design. Conforming to the clkgen speci-
+fication convention above, the first two clocks in FIG. 93 are
+defined as follows:
+
+Clkgen(CLK1, 0, t1, t2; tc)
+
+Cikgen(CLK2, 1, (3, t4, td)
+
+For the purpose of this discussion, the third clock is
+ignored. All three clocks will be discussed together in the
+discussion below on the operation of the clock generation
+scheduler. However, in the actual emulation system in accor-
+dance with one embodiment of the present invention, all the
+asynchronous clocks are strictly controlled to behave in a
+certain way.
+
+Focusing on the first two clocks of FIG. 93, assume that the
+current time is time 2800. Per the clock definition, CLK1
+starts off at logic “0” at time 2800 and toggles to logic “1” at
+time 2801. The time duration from time 2800 (the current
+time) to time 2801 is tl. CLK1 then toggles to logic “O” at
+time 2802. The time duration from time 2800 to time 2802 is
+12. The period of this clock is tc, represented here as the time
+duration from time 2801 to time 2805 (or the time duration
+from time 2802 to time 2806).
+
+Similarly, per the clock definition, CLK2 starts off at logic
+“1” at time 2800 and toggles to logic “O” at time 2802. The
+time duration from time 2800 (the current time) to time 2802
+is t3. CLK2 then toggles to logic “1” at time 2803. The time
+duration from time 2800 to time 2803 is t4. The period of this
+clock is td, represented here as the time duration from time
+2803 to time 2805 (or the time duration from time 2805 to
+time 2808).
+
+The clock definition is a simulation domain concept. Real-
+ization of the clock definition in the emulator system itself is
+different from the specification.
+
+For these asynchronous clocks (and all other asynchronous
+clocks generated by the emulator system), the phase relation-
+ships between the clocks are important. The phase relation-
+ship within a single clock is not relevant. What this implies is
+that the absolute time durations of t1, t2, t3, t4, tc, and td are
+not important; what is important are the phase relationships
+between these two clocks.
+
+Two properties make the dynamic clock generation pos-
+sible: (1) starting values of the clocks; and (2) phase relation-
+ship between/among the clocks. So, forthe two clocks of FIG.
+93, CLK1 must start at logic “0” and CLK2 must start at logic
+“1” per the clock definition. Thereafter, the sequence of
+events is as follows:
+
+CLK1 toggles to logic “1”
+
+CLK1 toggles to logic “0”
+
+CLK2 toggles to logic “0”
+
+CLK2 toggles to logic “1”
+
+CLK2 toggles to logic “0”
+
+CLK1 toggles to logic “1”

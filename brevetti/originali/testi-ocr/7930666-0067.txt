@@ -1,0 +1,160 @@
+US 7,930,666 B1
+
+9
+
+Some embodiments use a configurable IC that operates on
+a subcycle time scale. The configurable IC of such embodi-
+ments implements a user design that is treated as being run on
+a user design clock cycle (sometimes called “user cycle’)
+time scale. Multiple subcycles occur for each user design
+clock cycle. In some embodiments, the configurable IC can be
+re-configured once per subcycle, thus more than once per user
+cycle. Some such embodiments use the ability to access
+memory multiple times per user cycle to present the memory
+to the user design as having more logical memory ports than
+there are physical memory ports.
+
+In some embodiments, a user is provided with a contig-
+urable IC and a set of behavioral descriptions about how to
+use multiple ports with different priority levels to write to the
+same memory address. More detailed descriptions of such
+embodiments can be found below.
+
+Il. Terms and Concepts
+
+Aconfigurable IC is an IC that has configurable circuits. In
+addition to configurable circuits, a configurable IC also typi-
+cally includes non-configurable circuits (e.g., non-config-
+urable logic circuits, interconnect circuits, memories, etc.).
+
+A configurable circuit is a circuit that can “configurably”
+perform a set of operations. Specifically, a configurable cir-
+cuit receives “configuration data” that selects an operation
+that the configurable circuit will perform out of a set of
+operations that it can perform.
+
+In some embodiments, configuration data is generated out-
+side of the configurable IC. In some embodiments, a set of
+software tools converts a high-level IC design (e.g., a circuit
+representation or a hardware description language design)
+into a set of configuration data that can configure the config-
+urable IC (or more accurately, the configurable ICs config-
+urable circuits) to implement the IC design.
+
+Configurable circuits may include logic circuits and inter-
+connect circuits. A logic circuit is a circuit that can perform a
+function (e.g. AND, OR, or XOR) ona set of input data that it
+receives. A configurable logic circuit is a logic circuit that can
+be configured to perform different functions on its input data
+set (see FIG. 1 above).
+
+One type of logic circuit is a look-up table (LUT) circuit. A
+LUT accepts a set of one or more input bits, and provides a set
+of one or more output bits. The output bits corresponding to a
+particular set of input bits are set before the input bits are
+received. A LUT performs the function its name indicates. It
+acts like a table with the input bits identifying the desired
+“row” in the table and the output bits being the entries in the
+output “column(s)” that intersect with the desired “row”. A
+configurable LUT allows the output “column(s)” to be set to
+whatever values are needed for the function the configurable
+IC is performing at the time. Unless otherwise specified, all
+LUTs in the embodiments described in this specification are
+configurable LUTs. However, other embodiments may use
+non-configurable LUTs.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of manners. One example of a configurable interconnect cir-
+cuit is described in relation to FIG. 2 above. Some intercon-
+nect circuits described in embodiments below are multiplex-
+ers.
+
+Amultiplexer (“MUX”) is a circuit that accepts a set of data
+inputs (sometimes called “data bits” or simply “inputs”) and
+a set of selection inputs (sometimes called “selection bits”).
+The multiplexer passes a subset of the data inputs to a set of
+data outputs. The particular subset that the multiplexer passes
+on is determined by the selection inputs. Different embodi-
+ments of multiplexers may implement this passing through of
+data in different ways. The passing through might be by
+
+&
+oS
+
+10
+
+establishing an electrical path between the selected input set
+and the output set of the multiplexer. The passing through
+could also be by indirectly passing the value of the data at the
+input set to the output set. Any means of providing the same
+values at the output set as at the selected input set would be
+within the definition of passing through used herein.
+
+An input-select multiplexer (MUX) is a multiplexer that
+supplies one input signal of the LUTs described in the
+embodiments below. In other words, an IMUX receives sev-
+eral input signals and passes one of these input signals to its
+LUT.
+
+A routing multiplexer (RMUX) is an interconnect circuit
+that can receive signals from and supply signals to intercon-
+nect and logic circuits in its own or other tiles in the arrange-
+ment. Unlike an IMUX that only provides its output to a
+single logic circuit (i.e., that only has a fan out of 1), a routing
+multiplexer in some embodiments, either provides its output
+to several logic and/or interconnect circuits (i.e., has a fan out
+greater than 1), or provides its output to one other intercon-
+nect or logic circuit.
+
+A user-design signal within a configurable IC is a signal
+that is generated by a circuit (e.g., logic circuit) of the con-
+figurable IC, or in some cases is received by a circuit in the
+configurable IC from input lines coming into the IC from
+outside. The word “user” in the term “user-design signal”
+connotes that the signal is a signal that the configurable IC
+generates (or receives from the outside) for a particular appli-
+cation that a particular user has configured the IC to perform.
+User-design signal is abbreviated to user signal in some of the
+discussion below.
+
+In some embodiments, a user signal is not a configuration
+or clock signal that is generated by or supplied to the config-
+urable IC. In some embodiments, a user signal is a signal that
+is a function of at least a portion of the configuration data
+received by the configurable IC and at least a portion of the
+inputs to the configurable IC. In these embodiments, the user
+signal can also be dependent on (i.e., can also bea function of)
+the state of the configurable IC. The initial state of a config-
+urable IC is a function of the configuration data received by
+the configurable IC and the inputs to the configurable IC.
+Subsequent states of the configurable IC are functions of the
+configuration data received by the configurable IC, the inputs
+to the configurable IC, and the prior states of the configurable
+Ic.
+
+Some embodiments have “UMUXs”. A UMUX is a mul-
+tiplexer that receives user-design signals for at least one of its
+data inputs and one of its selection inputs. A UMUX might
+receive a user-design signal directly from a contigurable logic
+circuit or indirectly through one or more intermediate config-
+urable interconnect circuits. Some UMUXs are “hybrid”
+UMUXs. A hybrid UMUX is one which can be set by the
+configuration data either to receive all its selection inputs
+from the configuration data or to receive one or more selec-
+tion bit from user signals and the rest (if any) from the con-
+figuration data.
+
+A direct connection is an electrical connection between
+two nodes that is achieved by (1) a set of wire segments that
+traverse through a set of the wiring layers of the IC, and (2) a
+set of vias when two or more wiring layers are involved.
+
+In some embodiments, a direct connection might also
+include a set of buffer circuits in some cases. In other words,
+two nodes are directly connected in some embodiments by a
+set of wire segments that possibly traverse through a set of
+buffer circuits and a set of vias. Buffer circuits are not logic or
+interconnect circuits. In some embodiments, buffer circuits
+are part of some or all direct connections. Buffer circuits
+might be used to achieve one or more objectives (e.g., main-

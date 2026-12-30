@@ -1,0 +1,155 @@
+US 7,984,400 B2
+
+19
+
+would not necessarily be applied directly to both memories
+426 and registers 428. Other embodiments include different
+details.
+
+The snapshot solution works with memories and registers
+that receive clocks signals with the same frequency or that
+receive clocks with different frequencies. The following are
+examples of chip 414 in FIG. 21 in the case in which some of
+memory units, register units, and FIFOs of memories 426,
+registers 428, and FIFOs 430 receive different clock signals
+than others of the memory units, register units, and FIFOs of
+memories 426, registers 428, and FIFOs 430. In the following
+examples, clock A has a higher frequency than clock B.
+
+FIG. 24 provides an example of design and replication
+memory units 446 and 448, which are examples of two of
+units 434-1... 434-N in FIG. 22. Memory unit 446 includes
+adesign memory Al, memory input FIFOs 450, recall control
+circuitry 454, replicated memory A1, and serial-out control
+circuit 456. Memory unit 448 includes a design memory B1,
+memory input FIFOs 460, recall control circuitry 464, repli-
+cated memory B1, and serial-out control circuit 466.
+
+Design memory A1 and FIFO 450 receive memory input
+signals from logic Al, which is one or more of logic
+422-1...422-N of FIG. 21. Design memory Al and FIFO 450
+are clocked by clock A. Before a trigger condition, replicated
+memory Al is also clocked by clock A. Recall control cir-
+cuitry 454 receives the signals from FIFO 450 and passes it to
+replicated memory Al. The depth of FIFO 450 can be the
+maximum recall look back length, which is the maximum
+number of cycles that can be looked back, although as
+explained below, the actual number of cycles that are looked
+back may be less than the maximum look back length. In an
+aspect, the maximum recall look back length is the interval of
+the snapshot pulse, representing the cycle of the snapshot
+register content. However, the trigger signal can happen at
+anytime between the two snapshot pulses, thus the number of
+clock cycles that can look back varies between 1 and the
+maximum recall look back length. To ensure of a minimum
+number of look back cycles, the snapshot registers are
+designed in two stages (see FIG. 25 and description below),
+and the depth of FIFO 450 is twice the maximum recall look
+back length. For example, for a snapshot pulse cycle of 1000
+cycles of clock A with a twice maximum recall look back
+length FIFO and two stage snapshot registers (stage 1 storing
+snapshot content of 1000 clock earlier, and stage 1 storing
+snapshot content of 2000 clock earlier), signals pass through
+FIFO 450 in 2000 cycles of clock A. With this design, stage 1
+snapshot content stores values of aclock cycle between 1 and
+1000 clock cycles before the trigger. Stage 2 snapshot content
+stores values of a clock cycle between 1000 and 2000 clock
+cycles before the trigger. Replicated memory content stores
+design memory content at 2000 clock cycles before the trig-
+ger.
+
+As used herein, a “clock cycle” does not necessarily equal
+the period of the clock cycle. For example, in a double data
+rate system, there may be two clock cycles per clock period
+and in a quad data rate system, there may be four clock cycles
+per clock period, depending on the implementation. How-
+ever, this is implementation specific. In some implementa-
+tions, even with a double data rate or quad data rate clock, the
+clock cycle could equal the period of the clock signal.
+
+Likewise, design memory B1 and FIFO 460 receive
+memory input signals from logic B1, which is one or more of
+logic 422-1 . . . 422-N of FIG. 21. Design memory B1 and
+FIFO 460 are clocked by clock B, which in this example has
+a lower frequency than clock A. Before a trigger condition,
+replicated memory B1 is also clocked by clock A. The depth
+of FIFO 460 is chosen to be proportional to the frequencies of
+
+w
+ca
+
+wa
+On
+
+20
+
+clock B and clock A so that signals pass through FIFO 460 in
+the same amount of time that signals pass through FIFO 450
+(although depending on the frequency and depth of FIFO 450,
+it may not be possible for them to pass through in exactly the
+same amount of time). Recall control circuitry 464 receives
+the signals from FIFO 460 and passes them to replicated
+memory B1. FIFOs 450 and 460 may have a width equal to
+the width of inputs Al and B1, respectively.
+
+Note that design memories Al and B1 and replication
+memories Al and B1 do not necessarily have signals written
+into them with every cycle of clocks A and B, but only for
+those cycles when other conditions are met, such as there
+being a command to write to the memories. The memories
+may have enable inputs (not shown). Accordingly, memory
+input signals Al and B2 do not necessarily have signals to be
+written into the memories with each clock cycle.
+
+When a trigger condition occurs, triggering logic 418 (in
+FIG. 21) provides a trigger signal that causes FIFOs 450 and
+460, recall control circuits 454 and 464, and replicated
+memory A1 and B1 to freeze (no longer respond to clocks). In
+the example, at the time the components are frozen, replicated
+memory Al is 2000 clocks behind design memory Al and
+replicated memory B1 is a number of clocks behind design
+memory B1 as discussed. As will be described below, the
+JTAG signals cause some or all of contents of replicated
+memories Al and B1 to be written through serial-out contro.
+circuits 456 and 466 as TdoMemA1 and TdoMemB1 signals
+which are examples of signals TdoM1 .... TdoMN signals in
+FIG. 22.
+
+FIG. 25 shows two exemplary design and snapshot register
+units, 476 and 478, which are examples of design and snap-
+shot register units 436-1... 436-N in FIG. 23. Register unt
+476 includes a design register A1, a stage 1 register 488, a
+stage 2 register 492, and serial out circuit 496. Register uni
+478 includes a design register B1, a stage 1 register 508, a
+stage 2 register 512, and serial out circuit 516. The counter
+482, zero detect circuit 484, and counter reader & serial ou
+circuit 490 service both register units 376 and 478. Note tha
+a single trigger signal works to freeze certain components o
+register units 476 and 488. In FIG. 23, there may be one
+trigger signal or more than one trigger signal. Stage 1 and
+stage 2 registers may be referred to as snapshot registers.
+Register unit 476 receives clock A and design register B1
+receives clock B, yet the initial condition outputs TdoRegA1
+and TdoRegB1 may be synchronized. Design registers Al
+and B1 provide their register values to logic, which may be
+the same as or different than other illustrated logic. In some
+embodiments, signals are written into design registers Al and
+B1 with each cycle of clocks A and B (although the same
+value may be repeated), and in other embodiments, signals
+are written into design registers Al and B1 only when condi-
+tions are met, such as an enable signal.
+
+In response to a clock cycle of clock A, design register A1
+latches a bit from signal Al which is provided by logic such
+as one of logic 422-1. . . 422-N in FIG. 21. In response to a
+clock cycle of clock B, design register B1 latches a bit from
+signal B1 which is provided by logic such as one of logic
+422-1... 422-N in FIG. 21. The bit of design register A1 is
+available to logic and to stage 1 register 488. The bit in stage
+1 register 488 is available to stage 2 register 492. The bit of
+stage 2 register 492 is available to serial out circuit 496 which
+operates in response to JTAG signals. The bit of design reg-
+ister B1 is available to logic (which may be different than the
+logic that receives the bit of design register A1) and to stage 1
+register 508. The bit of stage 1 register 508 is available to
+

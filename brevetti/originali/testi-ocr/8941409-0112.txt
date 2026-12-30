@@ -1,0 +1,159 @@
+US 8,941,409 B2
+
+77
+the YMUXs and KMUXs to hold values that need to be stored
+for one and at time two sub-cycles.
+
+In some embodiments, the configurable tile 6500 includes
+one low power conduit for each LUT in the tile. This allows
+the IC to store the output of each LUT in each sub-cycle ofa
+twelve loopered device in a twelve-register low power con-
+duit fora duration ofa user design cycle. Accordingly, the low
+power conduits provide the ability to look back into all the
+signals that are produces for the duration of one user cycle.
+
+The LCB blocks perform arithmetic operations. Each LCB
+of some embodiments performs 4-bit add operations. There-
+fore, each LCB has four sum outputs and one carry output.
+The carry output travels horizontally to feed the next LCB.
+The LCBs on the same row are chained up through the carry
+signal so that they can collaborate in performing arithmetic
+operations on 8-bit, 16-bit, or any larger value. The sum
+outputs of LCB travel vertically. The LCB of some embodi-
+ments also perform compare operations. The compare result
+is provided through the carry output of the LCB and travels
+horizontally.
+
+In some embodiments, each pair of horizontally aligned
+LCBs (e.g., 6530a-4 or 6530c-d) is directly connected (1.e.,
+are connected through direct connections that do not traverse
+RMUXs) in order to form a fast 8-bit LCB. There are no direct
+connection between the top and bottom LCBs (e.g., between
+6530¢@ and 6530c). Vertically aligned LCBs communicate
+with each other (e.g., the top LCB block 6530a communicates
+with the bottom LCB block 6530c) through RMUXs and
+KMU<Xs of the local area routing fabric. In addition, a first
+LCB in one tile can communicate vertically with a second
+LCB in another tile through the local area routing fabric.
+
+As mentioned above, the LCBs of some embodiments
+include bussed KMUXs in order to receive and output the
+sums of the LCB. Also, as mentioned above, the LCBs in
+some embodiments are part of the routing fabric. Accord-
+ingly, the input to the LCBs that is provided by the LUTs or
+other circuits are provided to the LCBs by the RMUXs, while
+the outputs of the LCBs are provided to the LUTs or other
+circuits that need such data through the RMUXs.
+
+The configurable tile 6500 also includes configuration net-
+work circuitry at the boundary of each 4-LUT tile and within
+the spine. Examples of such circuitry are described in U.S.
+Pat. Nos. 7,788,478 and 8,069,425. The spine also includes
+reconfiguration signal generation and clock signal generation
+circuitry.
+
+While the tile arrangement 6500 was described by refer-
+ence to numerous details, one of ordinary skill will realize
+that other embodiments might define this arrangement differ-
+ently. For instance, this arrangement uses YMUXs to facili-
+tate communication between configurable circuits. In some
+embodiments, MMUXs are used instead of YMUX, or
+MMUX are used with YMUX. The MMUX is described
+above by reference to FIGS. 24 and 25
+
+B. IC with Configurable Circuits
+
+FIG. 66 illustrates a portion of an IC 6600 of some embodi-
+ments of the invention. As shown in this figure, this IC has a
+configurable tile arrangement 6605 and I/O circuitry 6610.
+The configurable tile arrangement 6605 can include any of the
+above described circuits, storage elements, and routing fabric
+of some embodiments of the invention. The tiles in this
+arrangement are illustrated as nodes and are referred to as
+configurable nodes in some of the discussion below.
+
+The V/O circuitry 6610 is responsible for routing data
+between the configurable nodes 6615 of the configurable
+circuit arrangement 6605 and circuits outside of this arrange-
+ment (i.e., circuits outside of the IC, or within the IC but
+outside of the configurable circuit arrangement 6605). As
+
+20
+
+45
+
+78
+
+further described below, such data includes data that needs to
+be processed or passed along by the configurable nodes.
+
+The data also includes in some embodiments a set of con-
+figuration data that configures the nodes to perform particular
+operations. FIG. 67 illustrates a more detailed example of
+this. Specifically, this figure illustrates a configuration data
+pool 6705 for the configurable IC 6700. This pool includes N
+configuration data sets (“CDS”). As shown in FIG. 67, the
+input/output circuitry 6710 of the configurable IC 6700 routes
+different configuration data sets to different configurable
+nodes of the IC 6700. For instance, FIG. 67 illustrates con-
+figurable node 6745 receiving configuration data sets 1, 3, and
+J through the I/O circuitry, while configurable node 6750
+receives configuration data sets 3, K, and N-1 through the I/O
+circuitry. In some embodiments, the configuration data sets
+are stored within each configurable node. Also, in some
+embodiments, a configurable node can store multiple con-
+figuration data sets for a configurable circuit within it so that
+this circuit can reconfigure quickly by changing to another
+configuration data set for a configurable circuit. In some
+embodiments, some configurable nodes store only one con-
+figuration data set, while other configurable nodes store mul-
+tiple such data sets for a configurable circuit.
+
+Aconfigurable IC ofthe invention can also include circuits
+other than a configurable circuit arrangement and I/O cir-
+cuitry. For instance, FIG. 68 illustrates a system on chip
+(“SoC”) implementation of a configurable IC 6800. This IC
+has a configurable block 6850, which includes a configurable
+circuit arrangement 6805 and I/O circuitry 6810 for this
+arrangement. It also includes a processor 6815 outside of the
+configurable circuit arrangement, a memory 6820, and a bus
+6825, which conceptually represents all conductive paths
+between the processor 6815, memory 6820, and the contig-
+urable block 6850. As shown in FIG. 68, the IC 6800 couples
+to a bus 6830, which communicatively couples the IC to other
+circuits, such as an off-chip memory 6835. Bus 6830 concep-
+tually represents all conductive paths between the system
+components.
+
+This processor 6815 can read and write instructions and/or
+data from an on-chip memory 6820 or an off-chip memory
+6835. The processor 6815 can also communicate with the
+configurable block 6850 through memory 6820 and/or 6835
+through buses 6825 and/or 6830. Similarly, the configurable
+block can retrieve data from and supply data to memories
+6820 and 6835 through buses 6825 and 6830.
+
+Instead of, or in conjunction with, the system on chip
+(“SoC”) implementation for a configurable IC, some embodi-
+ments might employ a system in package (“SiP”) implemen-
+tation for a configurable IC. FIG. 69 illustrates one such SiP
+6900. As shown in this figure, SiP 6900 includes four ICs
+6920, 6925, 6930, and 6935 that are stacked on top of each
+other on a substrate 6905. At least one of these ICs is a
+configurable IC that includes a configurable block, such as the
+configurable block 6850 of FIG. 68. Other ICs might be other
+circuits, such as processors, memory, etc.
+
+As shown in FIG. 69, the IC communicatively connects to
+the substrate 6905 (e.g., through wire bondings 6960). These
+wire bondings allow the ICs 6920-6935 to communicate with
+each other without having to go outside of the SiP 6900. In
+some embodiments, the ICs 6920-6935 might be directly
+wire-bonded to each other in order to facilitate communica-
+tion between these ICs. Instead of, or in conjunction with the
+wire bondings, some embodiments might use other mecha-
+nisms to communicatively couple the ICs 6920-6935 to each
+other.
+
+As further shown in FIG. 69, the SiP includes a ball grid
+array (“BGA”) 6910 and a set of vias 6915. The BGA 6910 is

@@ -1,0 +1,159 @@
+US 8,806,404 B2
+
+29
+
+the unused sub-cycles. The recontigurations take place
+between sub-cycles 5 and 6 and between sub-cycles 6 and 7.
+The sub-cycles that are unused but configured as configura-
+tion “A” are labeled as “Au” to differentiate them from sub-
+cycles in which the configuration “A” is actually used. This is
+merely a conceptual aid for the figure and does not indicate
+that “A” and “Au” are necessarily different configurations in
+the layout. Set 1730 shows the results of operation 1550/1650
+in which the last used configuration determines the configu-
+ration in the unused sub-cycles. The reconfigurations take
+place between sub-cycles 2 and 3 and between sub-cycles 3
+and 4. The sub-cycles that are configured as configuration
+“B”, but unused, are labeled as “Bu’’. Set 1740 shows the
+results of operation 1550/1650 in which the unused configu-
+rations are set to the most recent used configurations. The
+recontigurations take place between sub-cycles 2 and 3 and
+between sub-cycles 5 and 6.
+
+In some embodiments, each of the configuration sets 1720-
+1740 represent the same total amount of energy consumption
+(assuming that configuration “A” consumes the same energy
+as configuration “B”), but that energy consumption is distrib-
+uted among different sub-cycles in each of the configuration
+sets 1720-1740 (e.g., energy consumption is highest in
+whichever sub-cycle the reconfigurable circuit 1750 recon-
+figures in). Extra energy is used to transition from one con-
+figuration to another. In some embodiments, the unused sub-
+cycles are configured with some bits from one configuration
+and some bits from another, which spreads the increased
+energy consumption over different sub-cycles. However,
+some embodiments favor leaving configurations unchanged
+in as many rows/sub-cycles as possible. Section VI demon-
+strates why the placement and routing processes of some
+embodiments choose when to transition from one configura-
+tion to the next rather than having a specific rule such as
+“transition just before the configuration is first needed”.
+
+D. Emptying Rows During Initial Placement and Routing
+
+As mentioned above, keeping the same select line “hot”
+over multiple sub-cycles conserves energy that would other-
+wise be lost to power the changing of the select lines. Accord-
+ingly, the placement and routing processes of some embodi-
+ments identify groups of circuits that are driven by a common
+select driver (sometimes called “rows”). The IC of such
+embodiments maintains the same select line of a particular
+select driver as “hot” during sub-cycles in which no circuit
+driven by that particular select driver needs to change. Cir-
+cuitry for keeping the same select line hot is described in
+section V, below. The placement and routing processes of
+some embodiments increase the number of such cases by
+avoiding placing configurations in rows (i.e., groups of recon-
+figurable circuits driven by a common select driver) that do
+not already need to be reconfigured in a given sub-cycle.
+
+FIG. 18A illustrates the placement of logic circuits from a
+user design as configurations of LUTs and the routing of
+connections between logic circuits in the user design as con-
+figurations of RMUXs. FIG. 18A is a simplified example
+provided to conceptually illustrate how costs of adding a
+configuration to a tile increases or decrease depending on how
+full or empty (i.e., how many or few reconfigurations are
+required from the previous sub-cycle to the current sub-cycle)
+a row is. The example includes multiple rows of a single tile
+to be configured and only one sub-cycle in which to place
+configurations. For the sake of simplicity, the “empty” cir-
+cuits in FIGS. 18A and 18B are all “don’t care” configura-
+tions rather than “matching” configurations (configurations
+that match previous or subsequent configurations of the same
+circuits).
+
+35
+
+fon
+
+0
+
+a
+on
+
+30
+
+FIG. 18A includes user design 1800 with logic circuits
+
+1805A-N, tile layout stages 1810, 1820, 1830, and 1840,
+IMUX-LUT rows 1811-1814, LUT 1815, RMUX rows 1841-
+1844, and RMUX 1845. User design 1800 conceptually illus-
+trates a set of circuits to be emulated by configurations of
+reconfigurable LUTs. Circuits 1805A-1805N conceptually
+illustrate fourteen particular circuits to be placed by a place-
+ment process. Tile layout stages 1810, 1820, 1830, and 1840
+represent the layout of a particular tile at different stages of
+the placement and routing processes. IMUX-LUT rows 1811-
+1814 illustrate rows of configurable logic circuits that the
+layout fills with configurations. In some embodiments, the
+configurable circuits are LUTs. In some embodiments, the
+configurable circuits are LUTs with IMUXs. LUT 1815 is the
+first LUT to be filled (i.e. to have its configuration set in the
+layout). RMUX 1845 is the first RMUX to be filled (i.e. to
+have its configuration set in the layout). As previously
+described, RMUXs configurably provide connections
+between the circuits of the configurable IC (e.g., LUTs,
+IMUXs, RMUX, conduits, etc.). For clarity, these connec-
+tions are not shown in this figure.
+During tile layout stage 1810, a configuration representing
+circuit 1805A has been placed for LUT 1815. As a result of
+his placement, IMUX-LUT row 1811 is fuller than any other
+row. In some embodiments, an almost empty row will be a
+less preferred location for placement than an almost full row,
+but at tile layout stage 1810, the choice is between an almost
+empty row 1811 and completely empty rows 1812-1814.
+Therefore, row 1811 is the preferred row for additional place-
+ments of circuits. This is conceptually illustrated by the plus
+symbols in the empty LUTs of row 1811 and the minus
+symbols in the empty LUTs of rows 1812-1814. As used in
+FIG. 18, a plus symbol represents a preferred location for
+placing a configuration and therefore a decreased cost, while
+a minus symbol represents a location that is not preferred for
+placing a configuration and therefore an increased cost.
+
+In tile layout stage 1820, circuits 1805B-1805F have been
+placed. Circuit 1805D has been placed in row 1813, which
+had been completely empty. The placement of a circuit in an
+empty row when a more full row is available shows that in
+some embodiments factors other than how full or empty a row
+is determine placement during a placement process. In tile
+stage 1820, row 1811 is almost full and is therefore the most
+preferred row for placement. This is indicated by the pair of
+plus symbols in each empty LUT. In tile stage 1820, row
+1813, with one full LUT is preferred over rows 1812 and 1814
+which are completely empty. Accordingly, the empty LUTs
+of row 1813 are each marked with a single plus symbol, while
+the empty LUTs of rows 1812 and 1814 are each marked with
+a minus symbol.
+
+In tile layout stage 1830, the placement process has just
+ended, and the routing process begins. The remaining circuits
+1805G-1805N have been placed. Row 1811 is full, row 1813
+is almost full and circuit 1805J has been placed in otherwise
+empty row 1814 for reasons other than the emptiness of the
+row. As all circuits are now placed, tile stage 1830 does not
+indicate preferred placement locations for LUTs.
+
+In tile layout stage 1830, the routing process begins with
+the determination of a configuration of RMUX 1845 in
+RMUX row 1842. Since RMUX row 1842 is the least empty
+row, it is the preferred row for further configurations of
+RMUXs. This is indicated by the plus symbols in the empty
+RMUXs of row 1842 and the minus symbols in the empty
+RMUXs of rows 1841, 1843, and 1844.
+
+Tile layout stage 1840 shows four levels of preferences for
+adding new configurations of RMUXs. Row 1842, with five
+RMUX configurations, is the most preferable, indicated by
+

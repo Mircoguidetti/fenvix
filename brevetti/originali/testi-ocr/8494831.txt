@@ -1,0 +1,1625 @@
+US008494831B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Chiou
+(54)
+
+METHOD TO SIMULATE A DIGITAL
+SYSTEM
+
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+*Jul. 23, 2013
+
+2003/0191615 A1
+2004/0111708 A1
+
+10/2003 Bailey et al.
+6/2004 Calder et al.
+
+2006/0031791 A1
+
+2/2006 Moona et al.
+
+(76) Inventor: Derek Chiou, RollingWood, TX (U S)
+(*)
+
+US 8,494,831 B2
+
+OTHER PUBLICATIONS
+Hong Wang et al. Inferno: A Functional Simulation Infrastructure for
+
+Modeling Microarchitechtural Data Speculations 0-7803 -7756-7/03,
+
+U.S.C. 154(b) by 0 days.
+
+IEEE 2003*
+
+This patent is subject to a terminal dis
+claimer.
+
+Memoization,” ASPLOS-VIII, pp. 1-12, (Oct. 1998).
+
+Schnarr, E., et al., “Fast Out-of-Order Processor Simulation Using
+
+Binkert, N.L., et al., “Network-Oriented Full-System Simulation
+
+Using MS,” CAECW, pp. 1-8, (Feb. 2003).
+Austin, T., et al., “SimpleScalar: An Infrastructure for Computer
+
+(21) Appl. No.: 12/950,471
+
+System Modeling,” IEEE, pp. 59-67, (Feb. 2002).
+Emer, J ., et al., “Asim: A Performance Model Framework,” IEEE, pp.
+
+(22)
+
+Filed:
+
+Nov. 19, 2010
+
+68-76, (2002).
+Moudgill, M., et al., “Environment for PoWerPC Microarchitecture
+
+(65)
+
+Prior Publication Data
+
+US 2011/0066419 A1
+
+Exploration,” IEEE, pp. 15-25, (May-Jun. 1999).
+Mauer, C.J., et al., “Full-System Timing-First Simulation,” ACM
+
+Mar. 17, 2011
+
+Sigrnetrics Conference on Measurement and Modeling of Computer
+
+Systems, pp. 1-9, (Jun. 2002).
+
+Related US. Application Data
+
+(63)
+(60)
+(51)
+
+Jefferson, et al., “Virtual Time,”ACM Transactions on Programming
+
+Language and Systems, vol. 7, No. 3, pp. 404-425 (Jul. 1985).
+Larsen, E., et al., “MASE: A Novel Infrastructure for Detailed
+
+2, 2005.
+
+Microarchitectural Modeling,” ISPASS, pp. 1-9 (Issued 2001; current
+
+version Aug. 7, 2002).
+
+Int. Cl.
+
+* cited by examiner
+
+(2006.01)
+
+US. Cl.
+
+Primary Examiner * SaifAlhija
+
+USPC ................. .. 703/21; 703/17; 703/14; 703/13;
+
+703/22; 714/33; 714/27; 714/32; 714/808;
+712/223
+
+(58)
+
+ing System,” Proceedings ofthe 11”‘, ACM, pp. 77-93 (1987).
+
+Provisional application No. 60/741,587, ?led on Dec.
+
+G06F 13/12
+
+(52)
+
+Jefferson, et al., “Distributed Simulation and the Time Warp Operat
+
+Continuation of application No. 11/633,657, ?led on
+Dec. 4, 2006, noW Pat. No. 7,840,397.
+
+Field of Classi?cation Search
+USPC .................. .. 716/103, 6, 4, 5; 703/17, 14, 13,
+703/22
+
+See application ?le for complete search history.
+
+(56)
+
+U.S. PATENT DOCUMENTS
+2002/0107678 A1
+2002/0138244 A1
+
+(74) Attorney, Agent, or Firm * Hamilton, Brook, Smith &
+
+Reynolds, PC.
+(57)
+
+ABSTRACT
+
+A simulator is partitioned into a functional component and a
+
+behavior prediction component and the components are
+executed in parallel. The execution path of the functional
+component is used to drive the behavior prediction compo
+nent and the behavior prediction component changes the
+execution path of the functional component.
+
+References Cited
+
+6,212,489 B1
+
+Assistant Examiner * Cuong Luu
+
+4/2001 Klein et a1.
+8/2002 Wu et al.
+
+21 Claims, 4 Drawing Sheets
+
+9/2002 Meyer
+
+20!)
+205
+
+Functional
+Model
+
+Memory
+Cu mroller
+
+US. Patent
+
+Jul. 23, 2013
+
+Sheet 1 of4
+
+US 8,494,831 B2
+
+110
+‘I00
+
+\
+
+120
+l t r
+—";;::r:?"->
+
+Functional) Model
+
+Timing Model
+<—feedback
+
+‘ 130
+
+FIG. 1
+
+US. Patent
+
+Jul. 23, 2013
+
+Sheet 2 of4
+
+US 8,494,831 B2
+
+200
+
+/ 205
+>
+
+Functional
+Model
+
+Fetch-
+
+-—-— 210
+
+Decode
+
+——— 215
+
+235
+
+[
+Execute
+
+225
+
+Memory
+
+|
+230
+
+Writeback
+
+DRAM
+— 22D
+
+‘
+
+Front side
+bus
+
+Memory
+Controller
+
+265
+
+245
+|
+
+___T____
+Peripheral bus
+
+@
+
+\ 250
+
+FIG. 2
+
+/ 240
+
+\ 255
+
+I
+
+\ 260
+
+US. Patent
+
+1
+
+[138C
+
+370
+
+360
+
+,
+
+Static Program
+
+Functional Path
+
+Target Path (5 stage)
+
+10:
+11:
+12:
+13:
+14?
+
+FA:
+FB:
+FC:
+FD:
+FE:
+
+TA:
+TB:
+TC:
+TD:
+TE:
+TF:
+T6:
+
+10:
+20:
+21:
+22:
+23:
+
+20:
+22:
+23:
+
+FIG. 3
+
+10:
+
+11:}
+12:
+20:
+21:
+22:
+23:
+
+US. Patent
+
+Jul. 23, 2013
+
+Fetch
+T = ‘I
+
+10: BRn 200
+
+Sheet 4 of4
+
+Decode
+
+Execute
+
+US 8,494,831 B2
+
+Memory
+
+t‘ 400
+
+[/4 410
+
+402
+
+/ 42o
+
+/ 412
+
+/ 404
+
+/ 430
+
+// 422
+
+/ 414
+
+FIG. 4
+
+/ 496
+
+Writeback
+
+US 8,494,831 B2
+1
+
+2
+
+METHOD TO SIMULATE A DIGITAL
+SYSTEM
+
+is consumed by the increased complexity of the target, result
+ing in computer simulation speeds remaining roughly con
+stant over time.
+
+RELATED APPLICATIONS
+
+This application is a continuation of US. application Ser.
+No. 11/633,657, ?led Dec. 4, 2006, now US. Pat. No. 7,840,
+397, Which claims the bene?t of US. Provisional Application
+No. 60/741,587, ?led on Dec. 2, 2005.
+The entire teachings of the above applications are incorpo
+
+rated herein by reference.
+BACKGROUND OF THE INVENTION
+
+Simulation is one method to predict the behavior of a target
+system (We use the term “target” to mean the system that is
+being simulated). A simulator mimics some or all of the
+behavior of the target. Simulation is often used When mea
+
+Computers are complex systems consisting of one or more
+
+components that run concurrently and interact With each
+other. These components include processors, memory, disk,
+video, netWork interfaces, and so on. Each component itself is
+a complex system, making it very di?icult to predict almost
+
+all aspects of their behavior including performance, poWer
+consumption and even functional correctness. Thus, in order
+to accurately simulate their behavior, We need to faithfully
+model the interactions betWeen each component and the com
+ponents it interacts With. On such component in a computer
+system is a processor Which are essentially special-purpose
+hardWare designed to execute programs expressed in a spe
+ci?c instruction set architecture (ISA). An ISA is a speci?ca
+tion that includes a set of instructions, such as ADD,
+BRANCH and LOAD/ STORE, as Well as some model of the
+storage of the processor such as a register speci?cation and a
+
+suring the target system itself is undesirable for a variety of 20 memory speci?cation. All processors implement some ISA
+reasons including target unavailability, target cost, or the
+alloWing programs that assume that ISA is to be executed by
+inability to appropriately measure the target.
+that processor.
+Simulators are used in almost all ?elds and are imple
+
+mented using a variety of technologies. TWo examples of
+
+Different processor families have different ISAs. For
+example, one of the most common ISAs is the Intel IA-32,
+
+other simulators include Wind tunnels used to measure the 25 Which is often called x86. Processors made by companies
+
+coe?icient of drag on miniature models of automobiles and
+War games using live participants to test the capabilities of
+soldiers, commanders and military machinery. There is even
+a class of simulator games such as Simcity that simulates the
+
+such as Intel, AMD, Centaur/VIA, and Transmeta implement
+the IA-32 instruction set. Different ISAs are not only possible
+
+but, at one time, they proliferated. The Sun Sparc ISA,
+Motorola/IBM PoWerPC ISA, the DEC/Compaq/HP Alpha
+
+groWth and health of a city under the guidance of a player Who 30 ISA, the IBM 360 ISA and the MIPS ISA are all ISAs that
+acts as the city planner.
+Were supported by real processors.
+ISAs tend to evolve over time. The original x86 instruction
+Though simulators can be implemented in a variety of
+Ways, many current simulator hosts are computers (We use the
+term “host” to mean the system that runs the simulator.) A
+
+set, for example, did not include ?oating point instructions.
+As the need for ?oating point became clear and reasonable to
+
+computer simulation is reproducible, duplicate-able so that 35 implement, hoWever, ?oating point instructions Were added.
+Many other instructions Were added to the x86 instruction set,
+many copies can be run, does not require physical objects and
+including MMX and SISD instructions.
+are generally easy to observe.
+In addition to commonly serving as simulation hosts, com
+Though all processors implement an ISA, different proces
+puters are also simulation targets. Computers have long been
+sors implementing the same ISA may have very different
+suf?ciently complex to require simulation to model behavior 40 organizations. The underlying organiZation of a processor is
+called that processor’s micro-architecture. The micro-archi
+With any precision. Predicting the behavior of a computer
+tecture consists of hardWare and potentially softWare compo
+system is useful for a variety of purposes including but not
+nents that implement the ISA including instructions and
+limited to (i) evaluating architectural alternatives, (ii) verify
+memory. The micro-architecture can be logically broken up
+ing a design, and (iii) development, debugging and tuning of
+compilers, operating systems and applications. A variety of 45 into components such as an instruction decode unit, registers,
+behaviors ranging from performance to poWer to reliability is
+execution units, caches, branch prediction units, reorder buff
+
+all useful to predict.
+ers, and so on. Some components, such as the instruction
+decode unit and registers, are essential to the correct opera
+Virtually all computer simulators (We use the term “com
+puter simulators” to mean “simulators of computer systems”)
+tion of the processor While other units, such as caches, While
+run on computer hosts. One signi?cant issue facing computer 50 not essential to correctness, are important to optimiZe some
+simulators is simulation speed, an important concern for all
+behavior such as performance. Each component can often be
+simulators. For example, a Weather simulator that runs sloWer
+implemented in many different Ways that result in different
+behavioral characteristics and resources.
+than real time has limited ef?cacy. One may argue, hoWever,
+To understand hoW a micro-architectural component can
+that as successive generations of computers get faster over
+time, the simulators that run on those computers Will also get 55 change the performance behavior of a processor, consider an
+instruction cache. A cache automatically stores data recently
+faster. In fact, simulators of the physical World do run faster as
+the host computer increases in speed because the physical
+accessed from memory and routinely services future requests
+World does not increase in complexity over time.
+for that data as long as it is in the cache. Accessing the cache
+is faster than accessing the memory. Since the cache is smaller
+Simulators of computers, hoWever, do not. The problem is
+rooted in the fact that the more complex the simulated target 60 than memory, it relies on a replacement policy that decides
+What instructions to keep in the cache and What instructions to
+becomes, the more activity it engages in per unit simulated
+replace With neWly accessed instructions. The ?rst time some
+time. This results in an increase in the computation per simu
+lated unit time that must be performed by the ho st. The greater
+code is executed, that code is not in the instruction cache and
+must be obtained from memory. The second time the code is
+the computation per simulated unit time, the sloWer the simu
+lator. Unlike the physical World, computer targets groW in 65 executed, there is a chance that it is in the cache in Which case
+complexity as fast as or faster than the computer hosts
+the access is faster. Since the cache is limited in siZe, it may be
+that the particular code in question may have been replaced
+improve in performance. Thus, the increased speed of the host
+
+US 8,494,831 B2
+3
+
+4
+
+before it is used again. Cache behavior is heavily dependent
+on the dynamic usage of that cache. Thus, Without running the
+program and somehow modeling the instruction cache, it is
+
+Would be far easier if accurate simulators Were fast enough to
+
+run full, unmodi?ed operating systems and applications.
+Thus, computer system simulation is a dif?cult problem
+
+very dif?cult to determine Whether or not the code is in the
+
+With no satisfactory full solutions.
+
+cache.
+SUMMARY OF THE INVENTION
+
+There are many more components and features Within a
+
+processor contributing to behavioral variance such as super
+
+scalar and out-of-order execution, branch prediction, parallel
+
+Simulation performance is improved using parallelism. A
+
+execution, and virtual memory. In addition to the processor,
+
+simulator is paralleliZed by partitioning it into a functional
+
+there are many more components Within a computer system
+
+component and a behavior prediction component such as a
+
+that also contribute to behavioral variance. Added together,
+
+timing component. The functional component simulates the
+simulated system at a functional level and passes execution
+
+there can be a signi?cant amount of behavioral variation that
+are dependent on a large number of variables including the
+
+path information to the behavior prediction component. The
+behavior prediction component can change the functional
+component executionpath as is necessary to accurately model
+the behavior. Changing the functional component execution
+path may require asking the functional component to do so.
+
+programs being currently run, the programs that ran in the
+past, and external events such as the arrival of a netWork
+
+packet or a keyboard stroke.
+The most accurate model of a computer is the computer
+Either component can be implemented in softWare or hard
+itself. It is often the case, hoWever, that it is impractical and/or
+impossible to use the computer itself to predict its oWn behav 20 Ware. The tWo components execute in parallel on some par
+allel platform that contains processors, hardWare or some
+ior. For example, the computer is not available to be measured
+combination of the tWo. The hardWare used could be one or
+before it is manufactured. Running applications on an exist
+
+ing system and using its behavior to directly predict the
+
+more FPGAs. This scheme can be used to simulate computer
+
+systems.
+
+behavior of a next generation system is generally inaccurate
+since the neW system Will be different than the old one.
+
+25
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+Due to the complexity of computer systems, their behavior
+is generally predicted using simulators. Most simulators are
+Written entirely in softWare and executed on regular comput
+
+The foregoing and other objects, features and advantages
+
+ers. Simulators can model computer system behavior at a
+
+of the invention Will be apparent from the folloWing more
+
+variety of levels. For example, some simulators only model 30 particular description of preferred embodiments of the inven
+the ISA and peripherals at a “functional” level, that is, at a
+tion, as illustrated in the accompanying draWings in Which
+detail level suf?cient to implement functionality but not to
+like reference characters refer to the same parts throughout
+predict timing. Such simulators are often able to boot oper
+the different vieWs. The draWings are not necessarily to scale,
+ating systems and run unmodi?ed applications and can be
+emphasis instead being placed upon illustrating the principles
+
+useful to provide visibility When debugging operating sys
+
+35
+
+of the invention.
+FIG. 1 shoWs a high level vieW of a partitioned simulator.
+FIG. 2 shoWs a more detailed vieW of the timing model
+suf?cient to accurately predict the behavior of the computer
+including a ?ve stage pipelined processor, a memory control
+system at a cycle-by-cycle level. Such simulators must accu
+rately model all components that could potentially affect 40 ler, DRAM and a peripheral bus to Which are attached a disk,
+a netWork interface, and a keyboard.
+timing. They are often Written by architects during the design
+FIG. 3 provides the code that Will be used in the examples
+of a computer system to help evaluate architectural mecha
+shoWn in FIG. 3 and FIG. 4. It illustrates hoW instructions
+nisms and determine their effect on overall performance.
+Would move through a standard ?ve stage pipeline in Which
+Most processors today are implemented in hardWare descrip
+tion languages (HDL) that enable the speci?cation of the 45 branches are resolved in the Execute stage.
+tems and softWare.
+Other simulators model computer systems at a detail level
+
+FIG. 4 illustrates hoW instructions Would move through a
+
+processor in Register Transfer Logic (RTL). Such speci?ca
+
+standard ?ve stage pipeline in Which branches are resolved in
+the Writeback stage.
+
+tions can also be simulated very accurately.
+
+There are, hoWever, issues With cycle-accurate simulators.
+For the most part, they are extremely sloW. Most truly cycle
+accurate simulators run at approximately 10K cycles per sec
+ond or sloWer. RTL cycle-accurate simulations run at a feW
+
+50
+
+DETAILED DESCRIPTION OF THE INVENTION
+
+A description of example embodiments of the invention
+cycles per second at best. Though computers have been get
+folloWs.
+ting faster, the complexity of the machines that they Were
+Simulation is a commonly used method to predict the
+simulating has also gone up, keeping simulation speed fairly
+constant over time. With the proliferation of chip multipro 55 behavior of a target system When measuring the target system
+itself is undesirable for a variety of reasons including target
+cessors (CMPs), hoWever, it is likely that simulation perfor
+mance Will drop rapidly unless simulators can be ef?ciently
+
+unavailability, target cost, or the inability to measure the
+
+paralleliZed. Simulating multiple processors obviously takes
+
+target appropriately. Simulation is used in virtually all engi
+neering and scienti?c ?elds and has enabled signi?cant
+
+longer than simulating a single processor on the same host
+hardWare resources.
+
+60
+
+Current simulator speeds are far too sloW to run full oper
+
+Simulation performance is very important. For many appli
+
+ating systems and applications. For example, a simulator
+running at 10K cycles per second takes 402 days to simulate
+
+cations, a minimum simulation performance is required to
+make the simulator useful. Faster simulation enables longer
+
+a tWo-minute OS boot. Such times are far too long, forcing
+users to extract kernels that are intended to accurately model
+
+longer runs. Such kernels, hoWever, are dif?cult to chose and
+often do not exercise all of the behavioral complexity. It
+
+advances in almost all of the ?elds that use it. Many simula
+tors are computer programs running on standard computers.
+
+65
+
+simulated times and more experiments to be run in the same
+amount of time and consequently, lends more con?dence to
+the simulation results.
+
+US 8,494,831 B2
+5
+
+6
+
+Disclosed is a method to signi?cantly improve simulation
+
+as FIFOs, CAMs, registers, memories and arbiters.Assuming
+data independent performance, no data computation is
+required, eliminating full ALUs and FPUs implementations
+
+performance by appropriately paralleliZing the simulator in a
+very scalable fashion, causing it to run quickly and ef?ciently
+on a parallel host.
+
+and enabling them to be modeled by delay elements such as
+
+One Way to implement a simulator is to partition it into tWo
+models: a functional model and a behavior prediction model.
+
+pipeline registers.
+Since the model components are often quite simple, mak
+ing changes is also often quite simple. It is often the case that
+changes in timing are introduced during implementation. For
+example, it may be discovered during implementation that an
+ALU takes four cycles instead of three cycles. Making such a
+
+The functional model implements the functionality of the
+target but does not predict behavior beyond the target’ s func
+tionality. The behavior prediction model predicts the target’ s
+behavior or behaviors of interest but does not implement any
+
+functionality.
+To illustrate hoW this partitioning Works, We describe a
+simulator partitioned in this fashion Where the target is a
+
+change Within a timing model is trivial; one simply adds a
+pipeline stage to the ALU. Functionality does not need to be
+repartitioned across four stages from three stages since the
+
+conventional sequential computer executing a standard
+
+functionality is implemented elseWhere.
+
+instruction set architecture that assumes that an instruction is
+
+completely executed before the next instruction starts execut
+
+LikeWise, the functional model can also be easily changed.
+Since the functional model is not concerned With modeling
+
+ing. The target’s computational performance is data indepen
+
+timing, adding a neW instruction or modifying an old instruc
+
+dent, meaning that the number of cycles through an ALU is
+
+tion is generally far simpler than if the model combined
+
+constant given a certain operation. Assume also that the
+functionality and timing.
+A functional model that runs at maximally high perfor
+desired behavior to predict is the target performance for a 20
+certain application. Because We are predicting performance,
+mance is an aggressive computer system itself, making its
+We use the term “timing model” in place of behavior predic
+implementation as dif?cult as any target. Thus, maximum
+tion model. We also assume a conventional in-order issue but
+
+either in-order or out-of-order execution mico-architecture,
+as the target processor’s micro-architecture.
+
+performance is often impractical. It is often the case, hoWever,
+that making reasonable compromises in performance can
+25 result in substantial implementation savings. For example, a
+
+Given these assumptions, the simulator is partitioned into a
+functional model that simulates the ISA of the processor and
+
+the functionality of the memory system and all of the periph
+erals of the target. It executes programs that Would execute on
+
+the target. A complete functional model executes unmodi?ed 30
+
+programs and unmodi?ed operating systems compiled for the
+target. It appears to be, in virtually all aspects other than
+
+performance, the target computer.
+
+functional model could be implemented as a softWare-based
+full-system functional simulator or a simple microcoded pro
+cessor. Selecting a pre-existing functional model can also
+
+dramatically reduce the overall implementation effort.
+SomehoW, the functional model and timing model must
+interact to simulate functionality and accurately predict tim
+ing. A baseline method is to have the functional model gen
+erate an instruction trace that is passed to the timing model
+that uses that instruction trace to predict performance. We call
+
+The timing model only models structures required to pre
+dict the performance of the target machine, such as delay 35 the path of instructions naturally produced by the functional
+model the “functional path” and the instruction fetch path of
+elements and arbiters. For example, the timing model the
+
+timing of the memory hierarchy including caches, memory
+
+the target processor the “target pat ”. For noW, We assume
+
+that the functional model generates an in-order instruction
+and disk, branch predictors, instruction schedulers and the
+trace Where every instruction is executed to completion
+number of ALUs in the Execute stage. It does not, hoWever,
+implement any of the functionality of the target machine. 40 before the next instruction starts executing and thus branches
+are perfectly resolved.
+Thus, it is incapable of executing the ADD ALU function in
+FIG. 1 is a high-level diagram of an embodiment of this
+the Execute stage.
+There are many advantages to such a partitioning. Because
+
+invention. The functional model 100 generates an instruction
+
+stream 120 that is sent to the timing model 110. The timing
+the timing model does not implement any functionality and
+the functional model does not implement any timing predic 45 model has a feedback path 130 back to the functional model
+tion, the combination Which creates the complete simulator is
+for a variety of purposes that Will be discussed later in the
+disclosure.
+far simpler than the real target. For example, for targets Whose
+FIG. 2 shoWs a more detailed timing model 205 of one
+performance is not data-dependent, the timing model does not
+embodiment of the invention. The functional model 200 of
+performance. In fact, data often does not need to pass through 50 this embodiment is shoWn for reference. This particular tim
+the timing model at all because the timing model does not
+ing model models a ?ve stage pipeline including Fetch 210,
+Decode 215, Execute 220, Memory 225 and Writeback 230
+need the data values to predict performance. Likewise, for a
+stages. A front side bus model 265 is connects the Memory
+target that presents a ?at memory model to softWare, the
+stage model and the Memory Controller 240 model. The
+functional model does not need any model of the cache. Thus,
+for such target systems the cache data is completely elimi 55 memory controller model 240 is attached to a DRAM model
+235 and a peripheral bus model 245. The peripheral bus
+nated from the simulator, saving simulation resources and
+need to store cache data since the data values do not affect
+
+reducing simulation implementation effort.
+Another advantage of such a partitioning is reusability of
+
+model is attached to a disk model 250, a netWork interface
+model 255 and a keyboard model 260. Note that there are
+
+the models. A functional model can be reused for any target
+more components modeled than just the processor itself to
+Whose functionality is the same as the functional model. For 60 accurately predict the performance of the entire computer
+example, an x86 functional model could be used to for virtu
+system, not just the processor. The functional model must also
+model the other components as Well.
+ally any computer that supports the same variation of the x86
+For a simple microcoded target processor that executes
+instruction set. LikeWise, a timing model can be reused for a
+target With the same micro-architecture.
+each instruction to completion before starting the next
+Yet another advantage of such a partitioning is the ease by 65 instruction, the functional path is equivalent to the target path.
+Which the models can be created and modi?ed. In this
+One possible implementation of the corresponding timing
+model reads each instruction from the functional model
+example, a timing model consists of simple components such
+
+US 8,494,831 B2
+7
+
+8
+
+instruction trace and computes hoW much time each instruc
+tion Would take. Thus, the timing model could be simply a
+lookup table that mapped each instruction to the number of
+cycles it takes to fully execute. If the target contains a single
+data cache, every memory operation Would check to see if it
+hit in the cache and use that information to determine the
+
+resolved, the timing model expected PC Will be forced to the
+value of the right path PC (Which is the same as the functional
+
+amount of time the memory access took. Of course, cache
+
+taken path that may cause different stalls due to the different
+
+replacement Would have to be accurately modeled to deter
+mine Whether an access hit or missed. The timing overhead to
+
+perform replacement Would also need to be modeled.
+For such a target, having the functional model pass an
+instruction trace to the timing model is suf?cient for the
+
+timing model to accurately model performance. The timing
+model may pass aggregate data back to the functional model
+indicating that instructions have been retired for resource
+management and back-pressure purposes to ensure that the
+functional model does not overrun buffers.
+
+A more aggressive target could complicate the interface
+betWeen the functional and the timing model. Consider the
+
+path PC) folloWing the branch.
+The functional model passes functional path instructions
+
+Which, given our assumptions, is the in-order non-speculative
+path. The target, hoWever, Would execute a predicted-not
+
+dependencies than the functional path.
+FIG. 3 illustrates hoW instructions Would be processed by a
+
+?ve stage pipeline With predicted-not-taken branch predic
+tion assuming that branches are resolved in the Execute stage.
+The static program 360 is given as a series of address/ instruc
+
+tion pairs. The functional path 370 is given. The target path is
+given both in 380 and in time steps 390. Each of the ?ve
+columns in 390 is one of the ?ve stages of the pipeline. Each
+successive roW represents a successive cycle. The branch-on
+
+negative (BRn) instruction starts in the Fetch stage 300 When
+TIl, moves to the Decode stage 302 When T:2, to the
+
+classic ?ve stage pipeline With Fetch, Decode, Execute, 20 Execute stage 304 When T:3, to the Memory stage 306 When
+Memory and Writeback stages With a single cycle memory
+
+T:4 and to the Writeback stage 308 When T:5. Instruction
+
+latency and no bypassing. For noW assume a program With no
+
+branches. One possible timing model implementation Would
+
+address 11 (310, 312, 314, 316, 318) and Instruction address
+12 (320, 322, 324, 328, 330) are speculatively fetched and
+
+take instructions from the instruction trace into the Fetch
+
+decoded using the predicted-not-taken prediction strategy.
+
+stage. On each successive simulated cycle, that instruction 25 When the branch reaches the Execute stage, it is resolved and
+determines that the tWo folloWing instructions are mispecu
+Would move through each of the stages if it Was not stalled.
+The timing model must model stalls Which, for this simple
+lated and cancels them (314, 316, 318, 322, 324, 328 and
+target, Will occur only if there is a dependency on data that has
+330). Instruction address 20 (332, 334, 336, 338), 21 (340,
+not yet been Written back to the register ?le.
+342, 344), 22 (346, 348) and 23 (350) are processed by the
+Adding a blocking instruction and data cache is also 30 pipeline. Thus, the target path is Instruction addresses 10, 11,
+straightforward. As each instruction passes through the Fetch
+12, 20, 21, 22, 23.
+stage and the Memory stage, a cache model is checked for a
+The functional path, however, is 10, 20, 21, 22, 23. It does
+not contain Instruction address 11 and 12 because the branch
+hit and either the instruction is stalled for the appropriate
+is resolved by the functional model before the next instruction
+amount of time for the data to be fetched from memory and
+the cache to be updated, or the instruction passes to the next 35 is generated. Thus, the functional path differs from the target
+
+stage and the replacement bits Within the cache model are
+
+updated. Non-blocking caches simply need to alloW instruc
+
+path. This difference could introduce inaccuracies if the func
+tional path is alWays used as is and cannot be modi?ed.
+
+tions that are not dependent on a pending miss to proceed. The
+
+In the ?ve stage pipeline case Where branches are resolved
+
+timing model simply needs to add support for the appropriate
+
+in the Execute stage, hoWever, differences in pipeline stalls
+
+cache models and permit those cache models to stall the 40 are impossible. The ?rst time a stall could occur is in the
+
+pipeline.
+
+instruction folloWing the branch Which is resolved by the
+Execute stage. Since misspeculation is detected in the
+Execute stage and the misspeculated instructions promptly
+pipeline full, branches must be predicted because the direc
+killed, no misspeculated instructions Will reach the Execute
+tion that the branch takes cannot be knoWn until the appro 45 stage and thus the stalling characteristics Will accurately
+priate condition code is generated Which could occur in the
+model the target. We are assuming that no state is being
+modi?ed in Decode and that Fetch only modi?es the instruc
+Execute or Memory stage (We assume that condition code
+tion cache to re?ect the next instruction fetch. The Fetch stage
+updates are aggressively bypassed) meaning that the branch
+has fetched from the expected PC and thus the modi?cations
+could be resolved in the Decode or Execute stages. Assume
+that branches are alWays resolved in the Execute stage. 50 it has generated by accessing the instruction cache are correct.
+Assume also that branches are alWays predicted not-taken. In
+If, hoWever, branches are resolved in the Writeback stage
+and there is no data bypassing, it is possible that the difference
+that case, the functional path could sometimes be different
+betWeen the functional path and the target path could create
+than the target path because the target path Would partially
+an inaccuracy in the simulation. FIG. 4 shoWs an example of
+process Wrong path instructions betWeen the branch being
+55 such a possibility. The code is the same as in FIG. 3. Because
+mis-predicted and the branch being resolved.
+branches are not resolved until the Writeback stage, Instruc
+It is important for the timing model to be able to determine
+If there are branches Within the instruction stream, hoW
+ever, a potential problem could occur. In order to keep the
+
+Whether or not the functional path is identical to the target
+
+tion addresses 11 (410, 412, 414, 416, 418) 12 (420, 422, 424,
+
+path. It can do that by modeling the program counter (PC) and
+426, 428) and 13 (430, 432, 434, 436) are fetched and pro
+comparing its expected PC With the instruction address
+cessed due to branch mis-prediction. In time T:4, a depen
+passed for each instruction in the instruction trace. If branch 60 dency is detected betWeen Instruction address 11 and 12.
+prediction is used, the expected PC is updated according to
+Thus, a bubble (424, 426, 428) is introduced into the pipeline.
+the branch prediction algorithm. Since the expected PC is the
+If the functional path instructions Were used, hoWever, that
+bubble Would have never been introduced because the func
+PC that Would be used by the target, the expected PC is used
+to address the instruction cache.
+tional path instructions do not have any data dependencies.
+A branch is determined to be mispredicted by comparing 65 Since, at this point, We only have in-order path instructions in
+the branch target address from the functional path instruction
+the functional path instruction stream, We cannot correctly
+stream to the expected PC. When the branch misprediction is
+determine Whether or not that stall should occur. Thus, We
+
+US 8,494,831 B2
+10
+Would need the target path instruction stream that Would
+
+example, assume an ISA that permits ?exibility in choosing
+
+include Wrong path instructions to accurately model perfor
+
+Which instruction out of a pool of instructions to execute next.
+
+mance.
+
+For example, imagine a Very-Long-Instruction-Word
+(VLIW) instruction set that speci?es three instructions per
+
+The functional path, hoWever, does not naturally contain
+the Wrong path instructions. Also, the timing model does not,
+in general, have the capability to generate the Wrong path
+
+that a correct execution order Would alloW those three instruc
+
+instructions on its oWn. Thus, the functional model must
+
+tions to be executed in any arbitrary order. One functional
+
+somehoW determine When to generate Wrong path instruc
+tions, generate those Wrong path instructions and return to the
+functional path once the timing model determines that the
+mis-speculated branch has been resolved.
+Because different micro-architectures Will misspeculate
+
+model may choose one order and another functional model
+may choose another. Even in such a case, such differences do
+not matter unless the functional correctness is broken or the
+
+long instruction. A reasonable ISA speci?cation may state
+
+timing model Would require the instructions in a different
+order. A timing model could be Written in such a Way to
+handle such out-of-orderness in the functional stream.
+
+differently and resolve misspeculations differently, the func
+
+A key insight is that branch prediction Works because most
+branches are predicted correctly. OtherWise, the overhead of
+recovering from a misspeculated branch (throWing aWay the
+effects of the Wrong path instructions and restarting from the
+misspeculated branch) could make branch prediction a per
+
+tional model must get misspeculation information from the
+timing model since the functional model knoWs nothing
+about the target micro-architecture. Thus, the timing model
+informs the functional model When a misspeculation occurs
+
+and What the misspeculated branch target address is. It also
+formance loss.
+informs the functional model When the misspeculated branch
+is resolved. The functional model must produce the correct 20
+To summariZe up to this point, the disclosed method
+Wrong path instructions When noti?ed of a misspeculation
+describes a simulator that generates a target path by starting
+and then sWitch back once it is noti?ed that the branch is
+With a functional path and then permitting the timing model to
+
+resolved. Of course, multiple misspeculated branches implies
+that sWitching back after resolving a misspeculation could
+continue Wrong path execution for an earlier branch.
+One Way for the functional model to generate Wrong path
+instructions is for it to support the ability to “rollback” to a
+
+inform the functional model of differences betWeen the tWo
+paths and hoW to make them consistent. Because the func
+25 tional path is often the same as the target path, hoWever, the
+
+timing model rarely changes the functional path.
+A key insight of the disclosed method is the observation
+that since round trip communication betWeen the functional
+model and timing model is minimized, such a functional/
+
+branch and then continue to the next instruction as instructed
+
+by the timing model. One implementation of such a rollback
+operation can be accessed using a set_pc command that takes 30 timing partitioned simulator is Well suited to be run on a
+tWo arguments, a dynamic instruction number and the
+parallel host, Where the functional model and the timing
+instruction address to force that dynamic instruction to. Given
+model run in parallel. The method takes advantage of the fact
+that the functional path is often identical to the target path.
+such an interface, the timing model calls the functional model
+When the functional path is identical to the target path, the
+When necessary to indicate a misspeculated branch as Well as
+the resolution of the branch.
+35 simulator is driven by the functional model With no feedback
+required from the timing model. Only When the functional
+To generaliZe, there is a potential issue if the instruction
+
+path naturally generated by the functional model (called the
+
+path and the target path diverge does the timing model need to
+
+functional path) is different than the instruction path that
+
+communicate With the functional model to steer the func
+
+Would have been generated by the target (called the target
+
+tional model doWn the target path and thus generate the cor
+
+path). As We saW in our ?ve stage in-order pipeline Where 40 rect instructions to accurately predict performance.
+
+A simple paralleliZed host using this method could run the
+
+branches are resolved in the Execute stage, there are cases
+When such a difference does not matter. The ?ve stage in
+order pipeline Where branches are resolved in the Writeback
+
+functional model in one processor and the timing model in
+
+another processor. For many targets and hosts, hoWever, such
+an implementation is unlikely to result in better performance.
+can matter. In general, modern branch-predicted, out-of-or 45 The reason is that for many micro-architectures, the timing
+model consumes far more time than the functional model and
+der microprocessor targets also have problems With func
+thus splitting the tWo models only removes the performance
+tional/target divergence. Though most standard branch-pre
+burden of the functional model from the processor running
+dicted microprocessors retire instructions in program order,
+the timing model While introducing communication costs.
+they generally implement branch prediction. Target path
+
+stage example, hoWever, demonstrated Why such divergences
+
+instructions are also needed in this case to predict perfor
+
+50
+
+The timing model itself could be paralleliZed and run on
+
+multiple host processors. Depending on the latency and band
+Width betWeen the host processors, this technique could sig
+
+mance.
+
+Given an in-order functional model modeling a standard
+out-of-order target, the functional model Will often not
+
+ni?cantly improve performance. Most timing models, hoW
+
+ever, Would require very frequent communication Which
+target processors, hoWever, issue instructions in order and 55 could overload most current processors. As multiple cores on
+only execute out of order. Thus, modulo branch misspecula
+a single processor die become more prevalent, hoWever, the
+execute instructions in the same order as the target. Most
+
+tion, an in-order path is the required target path. Forcing the
+
+communication may become tractable.
+
+The timing model often models massively parallel hard
+
+functional model to execute out-of-order is generally unnec
+
+Ware structures. High performance simulation of massively
+essary from a functional model correctness point of vieW (but
+Would still be functionally correct since all the dependencies 60 parallel structures almost demands a massively parallel host.
+A good massively parallel host is hardWare.
+Would be maintained) but Would generate an incorrect
+The preferred embodiment further paralleliZes the func
+instruction stream. In fact, Without the in-order instruction
+tional/timing partitioned simulator by implementing the tim
+stream, the timing model Would not be able to reorder those
+
+instructions correctly. We revisit instruction reordering When
+
+discussing parallel targets.
+If the ISAbeing modeled permits, it is possible for different
+functional models to generate different functional paths. For
+
+ing model in hardWare. Field programmable gate arrays (FP
+65
+
+GAs) are an excellent hardWare host since they are
+
+reprogrammable, fairly dense and fairly fast. Since many
+timing models do not need to model the data path, they
+
+US 8,494,831 B2
+11
+
+12
+
+generally consume very feW hardware resources and thus can
+often ?t into a single FPGA or a feW FPGAs.
+
+including by tWo host processors or by a single multi
+
+Hardware designed to implement a functional model is, by
+our de?nition, a computer system. The very best hardWare
+
+architectures for executing instructions quickly are proces
+sors. Thus, the functional model Will be hosted on one or more
+
+processors in a computer system. The host could either use a
+
+“hard” processor that is implemented directly in hardWare, a
+
+threaded host processor. In the former case, care must be
+
+taken to handle I/O operations to shared devices correctly
+Which can be done by ensuring that shared I/O devices can be
+rolled back by the timing model. We assume an in-order
+functional model. They Will each access a global shared
+memory Which We assume for noW is uncached by the host
+processor.
+
+“soft” processor that is implemented in an FPGA fabric or a
+
+The timing model back-pressures each processor’s func
+
+softWare functional model simulator. Regardless of the
+underlying hardWare, the functional model must be able to
+generate a trace for the timing model and must have support
+for the timing model to change the instruction execution path
+to generate the target path.
+
+tional model to ensure that it does not get too far ahead of the
+
+The preferred embodiment implements the functional
+
+same memory location close enough in simulated time to
+
+model as a softWare simulator running either on a hard pro
+cessor or a soft processor. Existing full system simulators that
+
+make precise ordering important, the tWo processors can
+
+already run unmodi?ed softWare and operating systems can
+be modi?ed to produce an instruction trace and provide the
+
+other processor. Thus, each functional model is executing
+instructions close in simulated time to When it Would be
+executing those instructions on a real target.
+
+Assuming that nothing in the system ever read/Write the
+execute as if they Were each a uniprocessor system. The only
+time there is a potential issue is if one device (a processor or
+another bus device) Writes a location that another device is
+
+timing model the ability to modify the instruction execution 20 reading at approximately the same time and the functional
+model chooses the incorrect ordering for the given target.
+path. Though such modi?cations are non-trivial, the fact that
+The timing model can detect that the functional model
+such an approach leverages existing simulators With full sys
+tem execution capabilities makes this approach very attrac
+incorrectly ordered memory operations using a variety of
+tive.
+methods. One simple method is to include the read/Written
+A soft processor that directly executes the desired target 25 data in the instruction trace and compare the read value With
+the value it should have read given that a Write to the same
+system and provides tracing and the ability to modify instruc
+tion execution is another possible functional model that Will
+address has not yet retired. One simple implementation of
+such a method uses an associative structure to track the read/
+likely run quickly and could be available in the near future.
+Write reorderings. In addition, if there is a read/Write mis
+Implementing such a soft processor, hoWever, can be quite
+dif?cult When modeling complex ISAs such as Intel’s x86 30 order, if the Write Wrote the same value that Was originally in
+
+and complex systems. Thus, though such a soft processor may
+eventually be a better solution, the potentially tremendous
+effort of implementing the soft processor Will likely delay the
+?rst implementations of such an approach.
+
+the read memory location, there is no error.
+
+If an incorrect ordering is detected, rollback can be used to
+correct the problem. Once a problem is detected, the timing
+model immediately freeZes since it is possible that the
+It is interesting to note that if the simulator runs quickly, the 35 instruction sequence it has been operating With is incorrect
+since the reordering might actually result in a different value
+functional path is frequently equivalent to the timing path. If
+returned in response to a read that could then result in a
+they are generally equivalent, the functional model rarely
+needs feedback from the timing model and thus rarely
+different instruction sequence. HoWever, since the target
+Would not have read that value until that instruction Was
+encounters the functional pathQmis-speculationQWrong
+
+path or Wrong-pathQresolutionQfunctional path loop that 40 executed and because until that value Was read We could not
+branch on the value and thus the branches depending on that
+has signi?cant impact on performance.
+A system partitioned in such a fashion is capable of running
+value must have either been predicted or stalled, the timing
+in excess of ten million instructions per second When the
+model is not corrupted. By then having the functional model
+functional model runs on a standard off-the-shelf micropro
+feed the corrected addresses to the timing model, the timing
+cessor and the timing model runs on an FPGA. Such a system 45 model can resume from Where it Was froZen.
+
+can run at these speeds simulating a complex ISA like the
+
+The described parallel target simulator can model a target
+
+Intel x86 ISA, boots unmodi?ed operating systems and runs
+unmodi?ed applications and can be fully cycle accurate.
+
+that implements sequential consistency. To model a target
+With certain Weaker models Would require the ability for the
+timing model to specify a non-program order of executing
+
+Truly cycle accurate pure-softWare simulators of similar
+
+complexity modeling the x86 ISA run about one thousand 50 some instructions. The timing model can very easily track
+When instructions are actually executed and pass that infor
+times sloWer or at about ten thousand cycles/instructions per
+mation to the functional model in the cases Where instructions
+second and do not generally boot operating systems.
+actually need to be executed in that order in order to achieve
+In addition, because the timing model runs on an FPGA,
+functional correctness.
+statistics gathering can be done Within the timing model using
+dedicated hardWare. Thus, even extensive statistics gathering 55
+A very Weak memory model, Where reads and Writes to the
+can be done With little to no impact to performance. Gathering
+same location can get out of order, may require modeling
+statistics on a softWare simulator consumes host processor
+
+caches that are not alWays coherent. There is no reason Why
+
+cycles and thus has a signi?cant impact on simulation perfor
+mance. The greater the number of statistics gathered, the
+
+cache data cannot be modeled in the timing model and thus
+such Weak memory models can be simulated. One strategy is
+60 to model the data in DRAM local to the functional model and
+
+sloWer the simulation.
+For simplicity the above description is focused on a stan
+
+dard sequential microprocessor-based system. This method is
+equally applicable to parallel targets that contain multiple
+
+have the timing model maintain the cache coherency.
+The described method does not address data speculation,
+Where data values are predicted and the program runs assum
+
+ing that data. Data speculation can also be handled by the
+processor shared memory target system. Each processor must 65 described method, but the data speculation mechanism needs
+be functionally modeled by the functional model. The func
+to be accurately modeled With data so that a mis-speculation
+can be detected and corrected using rollback.
+tional model could be implemented in a variety of Ways
+
+processors or processor cores. To illustrate, assume a tWo
+
+US 8,494,831 B2
+13
+
+14
+
+Note that the functional model providing the initial path
+and the timing model modifying that path is very general and
+can handle virtually any sort of target path. Thus, though We
+described branch prediction, parallel targets and data specu
+lation, the technique can be applied in many other areas.
+The initial description assumed a very strict separation of
+the functional model and timing model. It may be advanta
+geous to relax that separation. For example, implementing a
+branch predictor predictor in the functional model Would
+
+version of its information. Thus, the disclosed method can be
+used to simulate targets other than a computer system.
+
+alloW the functional model to predict a misspeculation and act
+
+comprising:
+
+While this invention has been particularly shoWn and
+described With references to example embodiments thereof, it
+Will be understood by those skilled in the art that various
+changes in form and details may be made therein Without
+departing from the scope of the invention encompassed by the
+
+appended claims.
+What is claimed is:
+1. A method of simulating performed on a host system
+
+on that prediction, sending Wrong path instructions before
+being asked for them. The functional model could also guess
+When the branch Would be resolved. Only if the functional
+model mispredicted Would a round-trip communication be in
+the critical path.
+Another place Where a relaxed separation could bene?t is
+using the timing model to store state for the functional model.
+
+executing a functional component and a behavior predic
+tion component in a simulator partitioned into the func
+tional component, Which models a target digital sys
+
+tem’s functionality, and the behavior prediction
+component, Which predicts behavior of the target digital
+
+system;
+
+For example, the timing model could store state to assist in
+rollback. The functional model could pass the old value of 20
+registers and memory as they are being Written. If the func
+tional model needed to rollback, it could get the old state,
+
+nicely formatted and redundancy eliminated, from the timing
+
+passing an output of the functional component to the
+behavior prediction component that uses that output to
+
+predict behavior;
+comparing information from the functional component
+
+output With behavior predicted by the behavior predic
+
+model.
+Though this disclosure has focused on performance as the 25
+desired behavior to predict, other behaviors such as dynamic
+poWer prediction can also be done using similar methodolo
+
+tion component; and
+When the output of the functional component is inconsis
+tent With the predicted behavior, providing information
+from the behavior prediction component to the func
+tional component to correct the functional component
+
+gies. Additional data might need to be passed through the
+behavior prediction model, but the same methodology of
+
+2. A method as claimed in claim 1, Wherein at least one
+
+output.
+
+using a functional model to generate a functional path Which 30 component is implemented in hardWare.
+3. A method as claimed in claim 2, Wherein the hardWare
+can then be modi?ed by the behavioral prediction model still
+
+applies.
+
+comprises a ?eld programmable gate array (FPGA).
+
+Though this disclosure has focused on computer targets,
+
+4. A method as claimed in claim 1, Wherein the functional
+almost any target that can be separated into a functional
+component model is implemented in softWare.
+model and a behavioral model could be simulated in this 35
+5. A method as claimed in claim 4, Wherein the behavior
+
+prediction component is implemented in hardWare.
+
+fashion. Thus, many silicon chips could be simulated in this
+fashion. With the appropriate hooks in place, previous gen
+erations of a chip could serve as a functional model for a next
+
+generation design.
+For example, let us examine an ingress tra?ic manager that 40
+
+is commonly found in netWorking gear. A tra?ic manager
+
+prediction component is a timing model that predicts perfor
+
+interfaces With a netWork processor that classi?es the packet
+and determines the destination or destinations of that packet
+and a sWitch fabric that moves that packet to the appropriate
+
+output port or ports. The tra?ic manager simply accepts pack
+
+6. A method as claimed in claim 5, Wherein the hardWare
+comprises an FPGA.
+7. A method as claimed in claim 6, Wherein the simulator
+simulates a computer system.
+8. A method as claimed in claim 1, Wherein the behavior
+mance.
+
+9. A method of performing, on a host system, a simulation
+45
+
+of a target digital system, using a simulator, the method com
+
+ets marked With their destinations and passes them through to
+prising:
+the fabric. If the fabric can alWays accept all of the packets the
+executing a functional component and a behavior predic
+tion component in a simulator partitioned into the func
+tra?ic manager passes, the traf?c manager is essentially a
+tional component, Which models the target digital sys
+Wire. If, hoWever, the fabric cannot, either temporarily or
+tem’s functionality, and the behavior prediction
+persistently, accept packets, the tra?ic manager must decide 50
+Which packets to submit to the fabric and Which ones to hold
+
+back and, if necessary, drop.
+Thus, an ingress traf?c manager might do the folloWing:
+receives packets, buffers them, determine Which packets to
+send and determine Which packets to drop. Functionally, the 55
+tra?ic manager could remain the same even though different
+
+implementations might have very different performance
+characteristics.
+It is possible to partition a tra?ic manager simulator into a
+functional model and a timing model, Where the functional 60
+model indicates What it does (corresponding to the instruction
+
+stream) to the timing model and the timing model predicting
+
+component, Which predicts behavior of the target digital
+system;
+passing an instruction trace of the functional component to
+the behavior prediction component that uses that
+
+instruction trace to predict behavior;
+comparing information from the functional component
+instruction trace With behavior predicted by the behavior
+
+prediction component; and
+When the instruction trace of the functional component is
+
+inconsistent With the predicted behavior, providing
+information from the behavior prediction component to
+the functional component to correct the functional com
+
+time. The timing model may notice that the functional model
+ponent instruction trace.
+10. A method as claimed in claim 9, Wherein at least one
+does not have a particular piece of information (such as the
+fact that a packet is fully queued Which may be a requirement 65 component is implemented in hardWare.
+
+before inserting that packet into the fabric) and thus force the
+functional model to rollback and re-execute With a corrected
+
+1 1 . A method as claimed in claim 1 0, Wherein the hardWare
+
+comprises a ?eld programmable gate array (FPGA).
+
+US 8,494,831 B2
+15
+12. A method as claimed in claim 9, wherein the functional
+
+component is implemented in softWare.
+13. A method as claimed in claim 12, Wherein the behavior
+
+prediction component is implemented in hardWare.
+14. A method as claimed in claim 13, Wherein the hardWare
+comprises an FPGA.
+15.A method as claimed in claim 14, Wherein the simulator
+simulates a computer system.
+16. A method as claimed in claim 1, Where the functional
+
+component and the behavior prediction component are
+
+executed in parallel.
+17. A method as claimed in claim 1, Where the behavior
+
+prediction component detects incorrect functional memory
+
+operation ordering by comparing values read by the func
+tional component With the target correct values that it should 15
+have read.
+18. A method as claimed in claim 17, Where an associative
+
+structure is used to track read/Write reorderings.
+19. A method as claimed in claim 1, Where rollback of the
+
+functional component is used in correcting the functional 20
+
+component output.
+20. A method as claimed in claim 1, Where an existing
+softWare simulator is modi?ed into a functional component.
+21. A method as claimed in claim 9, Where the functional
+
+component and the behavior prediction component are 25
+
+executed in parallel.
+
+16
+
+

@@ -1,0 +1,137 @@
+US 2008/0306721 Al
+
+But, during this 1°’ simulation run, the simulation states, or
+the design states of one or more design objects in DUV, which
+need the visibility, and if necessary the states of TB as well(if
+the design states of the design objects in DUV are saved but
+the TB states are not saved, then instead of saving TB states all
+inputs and all bi-directional input/outs in input mode are
+saved in every event, every cycle, or every transaction during
+the entire simulation period), S0, $1, ..., Sn, are saved at the
+regular interval (for example, every 100,000 nano-sec or
+every 50,000 simulation cycles after the simulation run starts)
+or some specific simulation times tO, tl, ..., tn so that any
+post-10 simulation run can begin not from the simulation time
+0 but from a simulation time which is very close from the
+simulation time which users have a concern to watch. The
+saving of design states of design objects or values on inputs/
+outputs/inouts can be done by executing some dump com-
+mands (for example, some PLI system tasks such as S$dump-
+vars, $dumports, etc). If the simulation states, or the design
+states of one or more design objects in DUV, which need the
+visibility, and if necessary the states of TB as well(if the
+design states of the design objects in DUV are saved but the
+TB states are not saved, then instead of saving TB states all
+inputs and all bi-directional input/outs in input mode are
+saved in every event, every cycle, or every transaction during
+the entire simulation period) are saved at one or more simu-
+lation times, any post-1* re-simulation run can begin not only
+from the simulation time 0 but also from any simulation time
+of t0, tl, ... tn. Therefore, the debugging for a design can be
+done quickly and it could be a very efficient verification
+method as it can reduce the verification time greatly com-
+pared to the conventional simulation-based verification meth-
+ods. We'll call this simulation method as Simulation-Method-
+A
+
+[0051] Another method is to use the divide & conquer
+approach which utilizes the hierarchical structure existed in
+DUV or TB in a design code. In this case, the verification
+software imports the design code and performs a partition on
+DUV and TB so that the design code is partitioned into more
+than one design blocks (let’s assume the design code is par-
+titioned into M design blocks), and selects all of inputs and
+inouts of each partitioned design block as the candidates for
+probe, and instruments the additional code or design which is
+responsible for the dumping the selected signals to be probed
+at the 1° simulation run, which is the front-stage simulation.
+Here, the design blocks include both DUV and TB also. Also,
+there are many sub-modules which are below DUV and TB in
+the hierarchy, and these sub-modules are also design blocks.
+We’ll call any design block, DUV, TB, or even the combina-
+tion of these as a design object. Therefore, DUT itself is a
+design object, so is each of sub-design blocks or even com-
+bined two or more sub-design blocks. After dumping the all of
+inputs and inouts of each design block during the 1° simula-
+tion run, which is the front-stage simulation, into a set of files,
+these dump data are converted into M TBs, and compiled with
+M design blocks to generate M simulation executable files by
+using the verification software in the present invention. We’ ll
+call this simulation method as Simulation-Method-B. In
+Simulation-Method-B, instead of producing VCD or FSDB,
+it is possible to produce one or more TB files directly using
+VPI/PLI/FLI during the 1°’ simulation run. In this case, the
+translation process from VCD/FSDB into TB could be elimi-
+nated.
+
+[0052] Compared to the traditional simulation techniques,
+above two techniques can not only provide the high visibility
+
+Dec. 11, 2008
+
+on the design objects without scarifying the simulation speed
+severely, but also even increase the simulation speed greatly
+without using any hardware-assisted verification platform
+(for example, hardware emulator, or FPGA prototyping plat-
+form, etc) if the front-stage simulation and the back-stage
+simulation are executed at different levels of abstraction (will
+be explained more later). It is also possible to combine both
+Simulation-Method-A and Simulation-Method-B. However,
+both Simulation-Method-A and Simulation-Method-B can
+have following problems. For Simulation-Method-A, if the
+simulation period at a post-1°’ simulation run, which is back-
+stage simulation, (ts, te) is quite long, the simulation time
+could be also long as the total number of n+1 sequential
+simulation runs are required at ti, ti-1, ti-2,. . . , tin times
+although it could be less than the time required with conven-
+tional simulation. For Simulation-Method-B, ifthe number of
+design blocks to be simulated at a post-1* simulation run,
+which is back-stage simulation, (ts, te) is quite many, the
+simulation time could be also long as many sequential simu-
+lation runs are required although it could be less than the time
+required with conventional simulation. However, if simula-
+tors are two or more and the multiple computers, on which the
+simulators are executed, are connected in a network (for
+example, the X numbers of simulators are installed on the X
+numbers of computers), the post-1* simulation runs, which is
+the back-stage simulation, can be done in parallel. As these
+parallel simulation runs are completely independent with
+each other, any post-1* simulation runs can be very fast. We’l1
+call the parallel execution in Simulation-Method-A as the
+temporally parallel execution as it parallelizes the multiple
+executions in time, and the parallel execution in Simulation-
+Method-B as the spatially parallel execution as it parallelizes
+the multiple executions in space.
+
+[0053] Comparing the objectives of 1° simulation which is
+the front-stage simulation and post-1” simulation which is the
+back-stage simulation, it is known the post-1°’ simulation
+takes more time as it provides the visibility to DUV and in
+some cases TB as well, and the methods proposed in the
+present invention can reduce this greatly by using said tem-
+poral parallelism and spatial parallelism. However, to
+improve the total simulation performance further, it is also
+important to run the 1° simulation run, which is the front-
+stage simulation, as fast as possible while gathering the simu-
+lation result that contains the necessary information for one or
+more post-1* simulation runs. There are many ways to
+achieve this. First method among them is to execute the 1°%
+simulation run, which is the front-stage simulation, in parallel
+also on two or more computers. In this case, as each simulator
+cannot be run independently with each other, but co-executed
+together it is very possible to have significant communication
+and synchronization overheads. Second method is to simulate
+with the new code which is translated for faster 1” simulation
+from the original code, and has same functionality as the
+original one but different syntax. The translation is basically
+to convert some syntax in the original code which takes long
+simulation time into a new functionally equivalent syntax
+which can be simulated faster. Eliminating some loop state-
+ments by un-rolling the loops, removing unnecessary lists in
+the sensitivity lists, eliminating the syntax related to delay
+constructs in some cases, having minimal procedural blocks
+by combining some of them in Verilog, having minimal pro-
+cesses by combining some of them in VHDL, changing some
+continuous assignments to procedural assignments and using
+different sensitivity list from the original for being evaluated
+

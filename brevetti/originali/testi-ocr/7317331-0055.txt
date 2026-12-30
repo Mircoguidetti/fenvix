@@ -1,0 +1,146 @@
+US 7,317,331 B2
+
+31
+
+clock to control the configuration data supplying cir-
+cuitry in the second section.
+
+5. The reconfigurable IC of claim 1, wherein the config-
+urable circuits include configurable logic circuits each for
+configurably performing a set of functions, wherein a con-
+figuration data set for a configurable logic circuit specifies a
+function for the configurable logic circuit to perform within
+the configurable logic circuit’s set of functions.
+
+6. The reconfigurable IC of claim 5, wherein the contig-
+urable circuits further include configurable interconnect
+circuits each for configurably performing a set of intercon-
+nect operations, wherein a configuration data set for a
+configurable interconnect circuit specifies an interconnect
+operation for the configurable interconnect circuit to per-
+form within the configurable interconnect circuit’s set of
+interconnect operations.
+
+7. The reconfigurable IC of claim 6, wherein the config-
+urable interconnect circuits include configurable routing
+circuits for configurably routing signals between the con-
+figurable logic circuits.
+
+8. The reconfigurable IC of claim 7, wherein the config-
+urable interconnect circuits include configurable input-select
+interconnect circuits for configurably selecting signals that
+are input signals to the configurable logic circuits.
+
+9. The reconfigurable IC of claim 1, wherein the config-
+urable circuits includes configurable interconnect circuits
+each for configurably performing a set of interconnect
+operations, wherein a configuration data set for a config-
+urable interconnect circuit specifies an interconnect opera-
+tion for the configurable interconnect circuit to perform
+within the configurable interconnect circuit’s set of inter-
+connect operations.
+
+10. An electronic device comprising:
+
+a reconfigurable integrated circuit (IC) comprising:
+
+a plurality of sections,
+
+each section including a plurality of configurable cir-
+cuits,
+
+each configurable circuit for configurably performing a
+set of operations;
+
+each section storing multiple configuration data sets for
+each configurable circuit, each configuration data set
+for a particular configurable circuit specifying the
+operation that the particular configurable circuit has
+to perform from the circuit’s set of operations;
+wherein the configurable circuits of the first and
+second sections change configuration data sets at two
+different reconfiguration rates;
+
+a first clock signal for setting a reconfiguration rate for
+configuration data sets in the first section; and
+
+a second clock signal for setting a reconfiguration rate
+for configuration data sets in the second section.
+
+10
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+32
+
+11. The electronic device of claim 10, wherein the first
+and second clocks are clocks globally distributed to the
+configurable circuits of the reconfigurable IC.
+
+12. The electronic device of claim 11, wherein the first
+and second clocks define first and second clock domains
+within the reconfigurable IC.
+
+13. The electronic device of claim 11, wherein the recon-
+figurable IC further comprises:
+
+a) for each particular configurable circuit, configuration
+data supplying circuitry for supplying configuration
+data sets to the particular configurable circuit;
+
+b) in the first section, at least a first local signal generator
+for generating signals based on the first clock to control
+the configuration data supplying circuitry in the first
+section; and
+
+c) in the second section, at least a second local signal
+generator for generating signals based on the second
+clock to control the configuration data supplying cir-
+cuitry in the second section.
+
+14. The electronic device of claim 10, wherein the con-
+figurable circuits include configurable logic circuits each for
+configurably performing a set of functions, wherein a con-
+figuration data set for a configurable logic circuit specifies a
+function for the configurable logic circuit to perform within
+the configurable logic circuit’s set of functions.
+
+15. The electronic device of claim 14, wherein the con-
+figurable circuits further include configurable interconnect
+circuits each for configurably performing a set of intercon-
+nect operations, wherein a configuration data set for a
+configurable interconnect circuit specifies an interconnect
+operation for the configurable interconnect circuit to per-
+form within the configurable interconnect circuit’s set of
+interconnect operations.
+
+16. The electronic device of claim 15, wherein the con-
+figurable interconnect circuits include configurable routing
+circuits for configurably routing signals between the con-
+figurable logic circuits.
+
+17. The electronic device of claim 16, wherein the con-
+figurable interconnect circuits includes configurable input-
+select interconnect circuits for configurably selecting signals
+that are input signals to the configurable logic circuits.
+
+18. The electronic device of claim 10, wherein the con-
+figurable circuits includes configurable interconnect circuits
+each for configurably performing a set of interconnect
+operations, wherein a configurable interconnect circuit
+specifies an interconnect operation for the configurable
+interconnect circuit to perform within the configurable inter-
+connect circuit’s set of interconnect operations.
+

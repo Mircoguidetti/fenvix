@@ -1,0 +1,46 @@
+Figure 28 Stari
+
+5498
+
+pz
+
+| Set the present simulation time to 0
+
+1.Generate the information of present simulation time
+
+2.Generate a checkpoint if a checkpoint should be generated at the present | $502
+simulation time and there is no checkpoint generated before. au
+
+3.1f the present simulation time of local simulation is equal to the actual roll-
+forward time, GOTO R, or it is greater than or equal to the simulation end
+time, GOTO E
+
+4 Run forward a local simulation with an expected input, obtain an actual output,
+and compare the actual output with an expected output :
+
+Set the present simulation
+time of the local
+@— simulation to the event
+time of actual output
+
+990
+fu
+
+Pause the simulation temporarily, send an occurrence of possible rollback and the
+present simulation time(possible rollback time) to SW server module
+
+$510
+y [U
+
+Actual roll-back/roll-forward is determined from SW server module.
+L From
+
+AFrom $521 ¥ 10 9512 3516
+
+U.S. Patent
+
+Jul. 15, 2014
+
+Sheet 35 of 55
+
+US 8,781,808 B2

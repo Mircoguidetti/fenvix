@@ -1,0 +1,1567 @@
+US008666721B2
+
+(12) United States Patent
+
+(10) Patent N0.2
+
+Durand et al.
+(54)
+
+(75)
+
+(45) Date of Patent:
+
+RESOURCE REMAPPING INAHARDWARE
+
+6,009,256 A
+
+12/1999 Tsengetal.
+
+6,173,434 B1
+6,230,119 B1
+
+1/2001 Wirthlin et al.
+5/2001 Mitchell
+
+6,266,721 B1
+
+7/2001
+
+6,473,726 B1
+
+10/2002 Reblewski
+
+,
+
+.
+
+.
+
+Inventors: Eric Durand, Lu V111e du Bo1s (FR);
+
+6,445,969 B1
+
+-
+
+Buchard, Les Ulis (FR)
+
+(Commued)
+
+(73) Assignee: Mentor Graphics Corporation,
+
+FOREIGN PATENT DOCUMENTS
+
+Wilsonville, OR (Us)
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+EP
+
+0651343
+
+5/1995
+
+EP
+
+0935195
+
+8/1995
+
+W0
+W0
+
+W0 9416210
+W0 0195238
+
+3/1994
+12/2001
+
+U-S-C- 154(b) by 0 days-
+
+OTHER PUBLICATIONS
+
+This patent is subject to a terminal dis
+claimer.
+21
+)
+
+Jun. 4, 2012
+_
+
+(65)
+
+Bosi et al., Recon?gurable Pipelined 2-D Convolvers for Fast Digital
+Signal Processing, IEEE Trasnactions on Very Large Scale Integra
+tion (VLSI) Systems, vol. 7, Issue 3, Sep. 1999, pp. 299-308.
+Burns et al, A Dynamic Recon?guration Run-Time System, 5th
+Annual IEEE Symposium on FPGAs for Custom Computering, Apr.
+16, 1997, pp. 266-275.
+
+A 1' N J 13/487 542
+pp
+0
+’
+
+(22) Filed:
+
+_
+
+_
+
+Ejnioui et al., Design Partitioning on Single-Chip Emu-lation Sys
+
+Pnor Pubhcatlon Data
+Us 2012/0284010 A1
+Nov. 8, 2012
+
+tems, 13th International Conference on VLSI Design, 2000, pp. 234
+239
+
+C t'
+d
+( on mue )
+
+Related U.S.Application Data
+(63)
+
+Continuation of application No. 12/038,770, ?led on
+Feb, 27, 2008, now Pat, No, 8,214,192,
+
+P1’imary Examiner * Thai Phan
+(74) Attorney, Agent, or Firm * Banner & Witcoff, Ltd.
+
+(51) Int. Cl.
+
+(52)
+
+(57)
+
+G06F 17/50
+G06F 9/445
+U-s- Cl-
+
+(200601)
+(200601)
+
+ABSTRACT
+
+A system and method is disclosed in an emulation environ
+ment that dynamically remaps user designs. In one embodi
+ment, a request is received to load an integrated circuit design
+
+USPC ................................ .. 703/13; 703/22; 703/28
+
+(58)
+
+Sheikh et al.
+
+9/2002 Kenney et a1‘
+
+Estelle Reymond, Orsay (FR); Laurent
+
+(
+
+*Mar. 4, 2014
+
+EMULATION ENVIRONMENT
+
+Gregoire Brlllwt, MOnIrOuge (FR);
+
+(*)
+
+US 8,666,721 B2
+
+to be emulated in a desired panitien Within the emulator_ The
+
+Field Of Classi?catiOIl Search
+
+emulator automatically determines the availability of the par
+
+.............................................. ..
+
+22,
+
+tition requested_
+
+the partition is not available, the design is
+
+See application ?le for Complete Search history
+
+dynamically remapped to a different partition that is avail
+
+References Cited
+
+grated circuit design are also dynamically remapped. In yet
+
+Us’ PATENT DOCUMENTS
+
+partitions (e.g., the number of printed circuit boards in a
+
+able. In another embodiment, clocks associated With the inte
+
+(56)
+
+another embodiment, the user can control the siZe of the
+
+5,838,949 A
+
+11/1998 Hassoun
+
+5,903,744 A
+
+5/1999 Tseng et al.
+
+5,963,735 A
+
+10/1999 Sample et a1.
+
+Partition)
+
+20 Claims, 10 Drawing Sheets
+14
+
+1o
+
+3)
+
+xv
+
+HARDWARE
+
+EMULATION
+WORKSTATION
+
+I12
+HARDWARE
+EMULATOR
+
+‘5
+MONITORING PORTION
+
+:25
+
+24
+11
+
+|
+l
+
+5
+
+n
+
+m
+
+‘a .
+
+a
+
+E
+
+es
+
+\l
+
+g
+
+m
+
+m
+
+Ea
+l
+Q6 1
+8
+
+|
+
+m
+
+E
+
+l
+|
+
+|
+
+' J’i
+'22
+
+MIDPLANE
+
+1 my
+
+EINTCRON
+
+|
+|
+|
+I
+|
+
+'|
+
+BCOLARDK
+
+ooo
+
+:
+
+EINTCRON BOARD EINTCRON BOARD
+
+|
+|
+
+I
+
+l
+|
+
+I
+|
+
+US 8,666,721 B2
+Page 2
+
+(56)
+6,539,535
+6,665,706
+6,721,922
+6,732,068
+6,839,013
+6,876,962
+7,072,824
+7,546,571
+7,567,894
+7,848,914
+8,214,192
+2001/0020251
+2002/0108094
+2002/0170030
+2003/0069724
+2003/0074177
+2003/0074178
+2005/0268195
+2009/0182544
+2009/0240457
+2009/0248390
+2009/0299723
+2011/0119045
+
+References Cited
+
+OTHER PUBLICATIONS
+
+U.S. PATENT DOCUMENTS
+
+Erhard et al., Final Steps Towards a Recon?gurable Asynchronous
+
+3/2003
+12/2003
+4/2004
+5/2004
+1/2005
+4/2005
+7/2006
+6/2009
+7/2009
+12/2010
+7/2012
+9/2001
+8/2002
+11/2002
+4/2003
+4/2003
+4/2003
+12/2005
+7/2009
+9/2009
+10/2009
+12/2009
+5/2011
+
+System, IEEE International Workshop on Rapid System Prototyping,
+Butts et al.
+Kenner et al.
+Walters et a1.
+
+1999, pp. 28-31.
+
+Sample et a1.
+Cummins et al.
+Reblewski
+Halcomb et a1.
+Mankin et al.
+Durand et al. ................ .. 703/28
+
+Durand et al. .
+
+703/28
+
+Durand et al. ................ .. 703/22
+
+Sheikh et al.
+
+Scurry
+Halcomb et a1.
+Schubert et al.
+Bowen
+
+Sample et a1.
+Lund et al.
+Durand et al.
+Durand et al.
+Durand et al.
+
+Jean et al, Dynamic Recon?guration to Support Concurrent
+Appolications, IEEE Transactions on Computers, Jun. 1999, IEEE,
+USA, vol. 48, No. 6, pp. 591-602.
+Jean et al., Dynamic Recon?guration to Support Concurrent Appli
+cations, IEEE Symposium on FPGAs for Custom Computing
+Machines, 1998, pp. 302-303.
+Kocan et al., Concurrent D-Algorithm on Recon?gurable Hardware,
+IEEE/ACM International Conference on Computer-Aided Design,
+1999, Digest of Technical Papers, pp. 152-155.
+Kumar, Prototyping the M68060 for Concurrent Veri?cation, IEEE
+Design and Test of Computers, Jan. 1997, pp. 34-41.
+Sun et al., Using MATLAB as a Semi-Automated Circuit Emulator
+
+with Symbolic Capabilities, IEEE 2000, pp. 253-258.
+Snider, Greg, The Teramac Complier, Nov. 29, 1993.
+
+Xilinx, “The Programmable Gate Array Design Handbook” (1986).
+International Search Report and Written Opinion for PCT/EP2006/
+060335, ?led Feb. 28, 2006.
+
+Durand et al. ................ .. 703/28
+Durand et al. ................ .. 703/28
+
+* cited by examiner
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 1 0f 10
+
+US 8,666,721 B2
+
+FIGURE 1
+14
+
+I
+
+1O
+HARDWARE
+
+EMULATION
+WORKSTATION
+
+f12
+
+MID-PLANE
+
+4/%f xQ0m<4O
+30-)
+
+3OJ
+
+soJ
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 2 0f 10
+
+US 8,666,721 B2
+
+FIGURE 2
+
+//
+l/O
+BOX
+
+PMB
+
+r/42
+l/O
+BOX
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 3 0f 10
+
+FIGURE 3
+
+US 8,666,721 B2
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 4 0f 10
+
+US 8,666,721 B2
+
+FIG U RE 4
+
+120
+24
+
+VIRTUAL
+MAINTENANCE
+PANEL
+
+SERVER
+
+102
+110
+
+18\
+
+110
+EMULATOR
+SERVER
+
+EMULATOR
+SERVER
+
+1
+
+0
+
+l
+H_/
+108
+
+\104
+106
+
+RESOURCE
+SERVER
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 5 0f 10
+
+US 8,666,721 B2
+
+FIGURE 5
+
+RECEEVE A REQUEST TO EMULATE AN iNTEGRATED CIRCUIT
+DESIGN W A FIRST PARTmoN OF THE EMULATOR
+
+\
+' 200
+
+CHECK AVAILABiLiTY OF THE FIRST PARTITION
+202
+
+REMAP THE INTEGRATED CERCUiT DESIGN INTO A SECOND
+PARTETION 1F THE FIRST PARTiTiON ES NOT AVAILABLE
+
+\
+294
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 6 6f 10
+
+US 8,666,721 B2
+
+FIGURE 6
+REQUEST RESOURCE SERVER FOR AVAILABILITY OF IDENTIFIED \
+RESOURCES
+
+NO
+
+IDENTIFIED
+
+220
+
+YES
+
+RESOURCES
+AVAILABLE?
+
+SEARCH ONE OR MORE OTHER
+PARTmONs BASED ON
+GRANULARITY TO DETERMINE
+IF THEY WOULD SATISFY THE
+
+RESPOND THAT
+REQUESTED RESOURCES
+ARE AVAILABLE
+
+REQUEST FOR RESOURCES \ 226
+
+224
+
+SUBSTITUTE
+
+RESPQND THAT REQUESTED
+RESOURCE$ ARE AVAILABLE
+INCLUDING IDENTIFICATION
+INFORMATION OF
+RESDURCES
+
+YES
+
+RESOURCES
+FOUND?
+
+228
+
+\
+230
+
+RESPOND THAT
+
+REQUESTED
+
+RESOURCES ARE NOT \
+AVAILABLE
+
+232
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 7 0f 10
+
+US 8,666,721 B2
+
+FIGURE 7
+RUN-TiME SERVER iDEN?F-‘EES PROPER EMULATOR SERVER 1
+AND SENDS REQUEST THERETQ
+
+EMULATOR SERVER CREATES A MESSAGE TO SEND THE
+
+252
+
+\
+
+DESIGN TO PRiNTED cmcurr BOARDS
+
+LOAD DESiGN §NTO THE PRiNTED ClRCUiT BOARDS
+IDENTIFIED BY THE RESOURCE SERVER
+
+254
+
+\
+256
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 8 0f 10
+
+US 8,666,721 B2
+
+FIGURE 8
+PARSE MESSAGE REQUEST
+
+\ 2T0
+
+MomFY EMULATOR BOARD iDENTlFlER TO THOSE IDENTiHED \
+BY RESOURCE SERVER
+
+MODIFY ROUTiNG OF ONE OR MGRE CLOCKS TO BE
+SUPPUED TO THE EMULATOR BOARDS
+
+272
+
+\
+2Y4
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 9 0f 10
+
+US 8,666,721 B2
+
+FIGURE 9
+PROWDE A FiRST USER WITH AN v0 BOX COUPLED TO THE
+
+X
+
+EMULATDR
+
+RECEIVE A REQUEST FROM A SECQND USER TO USE THE
+SAME 35C BOX
+
+REMAP THE SECOND USER TO A DIFFERENT [1O BOX
+
+290
+
+\
+292
+
+\ 294
+
+US. Patent
+
+Mar. 4, 2014
+
+Sheet 10 0f 10
+
+US 8,666,721 B2
+
+FIGURE 10
+USER DES¥GN COMHLED
+_
+
+304
+
+BOQUTOMATWALLY
+REDiRECTED TO
+QUAD 1 OR l/U BOX 1
+
+V
+I10 50x
+
+-
+
+0
+
+v0 BOX
+
+1
+
+W W
+
+‘m PARTiTiON o PARTETEON 1
+
+m gm}
+
+OCCUPIED
+
+AVAILABLE
+
+OCCUPIED
+
+\
+392
+
+AVAILABLE
+
+3G9
+
+K 308
+
+US 8,666,721 B2
+1
+
+2
+
+RESOURCE REMAPPING IN A HARDWARE
+EMULATION ENVIRONMENT
+
+chips with networked single bit processors (so-called proces
+sor based emulation) that processed in parallel and usually
+assumed a different logic function every cycle.
+
+FIELD
+
+Physically, a hardware emulator resembles a large server.
+
+Racks of large printed circuit boards are connected by back
+The present disclosure generally relates to hardware emu
+lators, and more particularly to remapping resources in a
+hardware emulator.
+
+planes in ways that most facilitate a particular network con
+?guration. Typically, a workstation connects to the hardware
+
+emulator for control, input, and output. Before the emulator
+can emulate a DUT, the DUT design must be compiled. That
+
+BACKGROUND
+
+is, the DUT’s logic must be converted (synthesized) into code
+that can program the hardware emulator’s logic elements
+
+Today’s sophisticated SoC (System on Chip) designs are
+rapidly evolving and nearly doubling in siZe with each gen
+eration. Indeed, complex designs have nearly exceeded 50
+
+(whether they be processors or FPGAs). Also, the DUT’s
+interconnections must be synthesized into a suitable network
+that can be programmed into the hardware emulator. The
+compilation is highly emulator speci?c and can be time con
+
+million gates. This complexity, combined with the use of
+devices in industrial and mission-critical products, has made
+complete design veri?cation an essential element in the semi
+
+suming.
+Compilation ine?iciencies are particularly problematic in
+
+conductor development cycle. Ultimately, this means that
+
+a multi-user emulation environment or where the emulator
+
+every chip designer, system integrator, and application soft
+
+has faulty resources. For example, two designs may be sepa
+
+20 rately compiled, both directed to using the same resources in
+ware developer must focus on design veri?cation.
+Hardware emulation provides an effective way to increase
+the emulator. In such a case, one of the designs will not
+veri?cation productivity, speed up time-to-market, and
+properly load in the emulator. That design must then be re
+
+deliver greater con?dence in the ?nal SoC product. Even
+though individual intellectual property blocks may be
+
+compiled, which is slow and inef?cient.
+Thus, it is desirable to provide an emulator environment
+exhaustively veri?ed, previously undetected problems can 25 with the ability to handle multi-user designs, and/or to handle
+appear when the blocks are integrated within the system.
+con?icts when the design cannot properly load into the emu
+Comprehensive system-level veri?cation, as provided by
+lator.
+hardware emulation, tests overall system functionality, IP
+
+subsystem integrity, speci?cation errors, block-to-block
+
+SUMMARY
+
+interfaces, boundary cases, and asynchronous clock domain 30
+crossings. Although design reuse, intellectual property, and
+
+The present disclosure provides a system and method in an
+
+high-performance tools all help by shortening SoC design
+
+emulation environment that remaps a user design from one
+
+time, they do not diminish the system veri?cation bottleneck,
+
+emulator resource to another.
+
+which can consume 60-70% of the design cycle. As a result,
+In one embodiment, a request can be received to load an
+designers can implement a number of system veri?cation 35 integrated circuit design to be emulated in a desired partition
+
+strategies in a complementary methodology including soft
+
+within the emulator. The emulator automatically determines
+
+ware simulation, simulation acceleration, hardware emula
+
+the availability of the partition requested. If the partition is not
+
+tion, and rapid prototyping. But, for system-level veri?cation,
+
+available, the design can be remapped to a different partition
+
+hardware emulation remains a favorable choice due to supe
+
+A short history of hardware emulation is useful for under
+
+that is available. A partition can be deemed or determined to
+be unavailable, for example, based on one or more criteria,
+such as on or more of the following: faults in the partition that
+
+standing the emulation environment. Initially, software pro
+
+prevent proper emulation, current use of the partition by
+
+grams would read a circuit design ?le and simulate the elec
+
+another design, or other reasons for unavailability are deter
+mined to have been met, such as based on rules of availability
+
+rior performance, visibility, ?exibility, and accuracy.
+
+40
+
+trical performance of the circuit very slowly. To speed up the
+
+process, special computers were designed to run simulators as 45 according to the emulator design.
+fast as possible. IBM’sYorktown “simulator” was the earliest
+Remapping can be accomplished dynamically. For
+
+(1982) successful example of thisiit used multiple proces
+sors running in parallel to run the simulation. Each processor
+was programmed to mimic a logical operation of the circuit
+
+example, during the emulation of one user design, another
+user design can be remapped in real-time without interrupting
+
+the already running emulation.
+
+for each cycle and may be reprogrammed in subsequent 50
+In another embodiment, clocks associated with the inte
+cycles to mimic a different logical operation. This hardware
+grated circuit design can be also remapped to the selected
+‘simulator’ was faster than the current software simulators,
+
+but far slower than the end-product ICs. When Field Pro gram
+mable Gate Arrays (FPGAs) became available in the mid
+
+80’s, circuit designers conceived of networking hundreds of 55
+
+partition.
+In yet another embodiment, the siZe of the partitions (e. g.,
+the number of printed circuit boards in a partition) can be
+controlled, such as by the user or in accordance with rules.
+
+FPGAs together in order to map their circuit design onto the
+
+The foregoing and other objects, features, and advantages
+
+FPGAs so that the entire FPGA network would mimic, or
+
+of the invention will become more apparent from the follow
+
+emulate, the entire circuit. In the early 90’s the term “emula
+ing detailed description, which proceeds with reference to the
+tion” was used to distinguish reprogrammable hardware that
+accompanying ?gures.
+took the form of the design under test (DUT) versus a general 60
+
+purpose computer (or work station) running a software simu
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+lation program.
+
+Soon, variations appeared. Custom FPGAs were designed
+for hardware emulation that included on-chip memory (for
+
+outputting internal signals, and for ef?cient networking
+
+FIG. 1 is a system diagram of an exemplary hardware
+emulator environment.
+FIG. 2 is a more detailed exemplary system diagram show
+ing a host computer coupled to the emulator through an inter
+
+between logic elements. Another variation used custom IC
+
+mediate platform maintenance board.
+
+DUT memory as well as for debugging), special routing for 65
+
+US 8,666,721 B2
+3
+
+4
+
+FIG. 3 is a three-dimensional physical view of an exem
+
+speci?c computer language, program, or computer. For
+instance, a wide variety of commercially available computer
+
+plary system in accordance with FIG. 1.
+
+languages, programs, and computers can be used.
+
+FIG. 4 is a high-level system diagram of an embodiment
+showing various servers connected through a messaging bus.
+
+FIG. 1 shows an embodiment of an emulator environment
+10 including a hardware emulator 12 coupled to one or more
+
+FIG. 5 is a ?owchart of an embodiment of a method for
+
+hardware emulator hosts 14. The emulator host 14 can be any
+
+remapping an integrated circuit design.
+
+desired type of computer hardware and generally can include
+
+FIG. 6 is a ?owchart of an embodiment showing further
+
+details of remapping an integrated circuit design.
+
+a user interface through which a user can load, compile and
+download a design to the emulator 12.
+The emulator 12 can include a monitoring portion 16 and
+an emulation portion 18. The emulation portion 18 can
+
+FIG. 7 is a ?owchart of an embodiment showing further
+
+details of remapping an integrated circuit design.
+FIG. 8 is a ?owchart of an embodiment showing details of
+an exemplary method performed by an emulator server in
+order to remap an integrated circuit design.
+
+include multiple printed circuit boards 20 coupled to a mid
+plane 22. The midplane 22 can allow physical connection of
+the printed circuit boards into the emulator 12 onboth sides of
+the midplane. A backplane can also be used in place of the
+
+FIG. 9 is a ?owchart of an embodiment for remapping an
+
+I/O box.
+FIG. 10 is an illustration of an embodiment showing
+
+midplane, the backplane allowing connection of printed cir
+
+remapping generally of a design to a different partition and/or
+
+cuit boards on one side of the backplane. Any desired type of
+printed circuit boards can be used. For example, program
+mable boards 24 generally can include an array of FPGAs,
+20 VLSIs or ICs, or other programmable circuitry, that can be
+programmed with the user’s design downloaded from the
+
+to an I/O box.
+
+DETAILED DESCRIPTION
+
+Disclosed below are representative embodiments of elec
+
+emulator host 14. One or more I/O board interfaces 26 can
+
+tronic circuit testing techniques and associated apparatus that
+
+allow communication between the emulator 12 and hardware
+
+external to the emulator. For example, the user can have a
+should not be construed as limiting in any way. Instead, the
+present disclosure is directed toward all novel and nonobvi 25 preexisting processor board that is used in conjunction with
+the emulator and such a processor board connects to the
+ous features and aspects of the various disclosed methods,
+emulator through I/O board interface 26. A clock board 28
+apparatus, and equivalents thereof, alone and in various com
+binations and subcombinations with one another. The dis
+can be used to generate any number of desired clock signals.
+The interconnect boards 30 can allow integrated circuits on
+closed technology is not limited to any speci?c aspect or
+feature, or combination thereof, nor do the disclosed methods 30 the programmable boards 24 to communicate together and
+with integrated circuits on the I/O board interface 26. Any
+and apparatus require that any one or more speci?c advan
+combination of the above-mentioned boards may be used and
+tages be present or problems be solved.
+any boards may be omitted. Additionally, it may be desirable
+As used in this application and in the claims, the singular
+forms “a,” “an” and “the” include the plural forms unless the
+in some applications to omit the midplane or backplane and
+context clearly dictates otherwise. Additionally, the term 35 use a different connection scheme.
+FIG. 2 shows a more detailed view of the system. The host
+“includes” means “comprises.” Moreover, unless the context
+computer 14 can be equipped with a high-speed-link PCI
+dictates otherwise, the term “coupled” means electrically or
+electromagnetically connected or linked and includes both
+board coupled to a platform maintenance board (PMB) 42,
+
+direct connections or direct links and indirect connections or
+which can act as the monitoring portion 16. The PMB 42 can
+40 monitor various physical parameters in the emulator portion
+indirect links through one or more intermediate elements.
+
+Although the operations of some of the disclosed methods
+and apparatus are described in a particular, sequential order
+for convenient presentation, it should be understood that this
+manner of description encompasses rearrangement, unless a
+
+18 and can create the interface between the emulator portion
+
+least in part) using software comprising computer-executable
+
+response to the detection. Thus, the PMB 42 can in one
+
+instructions stored on one or more computer-readable media.
+
+embodiment instantaneously (as opposed to periodically)
+
+18 and the one or more host computers 14. The PMB 42 can,
+
+for example, on a periodic basis (e.g., 10 seconds), transmit
+communication and monitoring reports to the host worksta
+particular ordering is required by speci?c language set forth 45 tion 14 for display in the GUI. Similarly, the PMB 42 can
+below. For example, operations described sequentially can in
+receive information regarding the physical parameters of the
+some cases be rearranged or performed concurrently. More
+emulator portion 18, such as periodically. For example, hard
+over, for the sake of simplicity, the attached ?gures do not
+ware (e.g., an FPGA) on each printed circuit board 20 can
+show the various ways in which the disclosed methods and
+have intelligence for monitoring physical parameters on its
+apparatus can be used in conjunction with other methods and 50 respective board and for sending this physical information to
+apparatus.
+the PMB (e.g., every 5 seconds). Other changes, such as a
+Any of the methods described herein can be performed (at
+detected error, can be transmitted immediately upon and in
+
+Furthermore, any intermediate or ?nal results of the disclosed 55 detect any changes in the emulation environment 10 and can
+methods can be stored on one or more computer-readable
+generate real-time state change messages to the host station
+media. For example, a software tool can be used to determine
+14. All of the physical parameters obtained through the PMB
+and store one or more control signals used to control any of
+can be obtained while the emulator portion 18 is performing
+the disclosed apparatus. Any such software can be executed
+emulation. Thus, several emulations can be separately run
+on a single computer or on a networked computer (for
+
+60
+
+example, via the Internet, a wide-area network, a local-area
+network, a client-server network, or other such network). For
+
+clarity, only certain selected aspects of the software-based
+implementations are described. Other details that are well
+known in the art are omitted. For the same reason, computer 65
+
+hardware is not described in further detail. It should be under
+stood that the disclosed technology is not limited to any
+
+ning and the physical parameters of the emulator can be
+separately viewed on the GUI of the host computers. How
+ever, there need not be a link between the number of simul
+taneous emulations and the number of workstations. For
+example, many emulations can be simultaneously run
+through one workstation. IO boxes 46 allow connection of
+other user boards to the system. The IO boxes 46 can also be
+
+coupled to the PMB 42 and monitored thereby.
+
+US 8,666,721 B2
+5
+
+6
+
+FIG. 3 shows an embodiment of a physical three-dimen
+
+112 can ?rst look for the smallest partition available that ?ts
+
+sional view of a single emulator chassis, which corresponds
+
+the user design. Thus, a priority is given for keeping the
+highest populated partitions available to the next users. In
+
+to the emulator portion 18, including the midplane 22 having
+horiZontal boards 82 coupled to one side of the midplane, and
+vertical boards 83 coupled to the opposite side of the mid
+plane. The physical integrated circuits are shown at 84. The
+IO boxes 46 can sit separately and are typically not generally
+considered part of the emulator.
+FIG. 4 shows a view of an embodiment of the emulator
+
+system including various servers 110 (collectively indicated
+by number 100) that, in this embodiment, can communicate
+with one another, such as through a messaging bus 102. The
+emulator of FIG. 4 can be a single chassis emulator, as shown
+at 104, but the emulator can include a plurality of chassis.
+Each chassis can include any number of printed circuit
+
+process block 204, one or more of the emulator servers 110,
+
+can dynamically remap the integrated circuit design into a
+different partition 108 than was originally requested and
+which is different from the partition designated at compila
+tion. The remapping can be accomplished dynamically, e. g.,
+“on the ?y” in real-time without interrupting an emulation
+that is in process. For example, dynamically remapping
+includes loading the design into a different location in the
+emulator than indicated in the request without interrupting
+any existing emulation that is in progress.
+FIG. 6 is a ?owchart of an embodiment showing further
+
+details ofprocess block 202 of FIG. 5. In process block 220,
+
+boards, shown generally at 106, but in the illustrated embodi
+ment there are sixteen printed circuit boards. The printed
+
+the run-time server 122 can request the resource server 112
+
+circuit boards can be divided into partitions, such as the
+partition 108. A partition can be a set of one or more printed
+
+In decision block 222, the resource server 112 can check the
+database 114 to determine whether the identi?ed resources
+
+for availability of the resources identi?ed in the user request.
+
+circuit boards, such as, for example, can be de?ned by the 20 are available for use and whether they contain any faulty
+user, but in this embodiment a partition includes four printed
+components that could prevent the emulation from properly
+circuit boards. By changing the siZe of the partitions, the user
+running. If the decision is answered in the a?irmative, then in
+can change the granularity of the system. Emulator servers
+process block 224, the resource server 112 can send a mes
+sage to the run-time server that resources are available. The
+110 can be in charge of managing a physical host connection
+to the emulator and can provide for the transfer of data 25 run-time server can then direct the appropriate emulator
+between the emulator messaging bus 102 and the emulation
+server to proceed. If the decision is answered in the negative,
+portion 18. Any number of emulator servers 110 can be
+then in process block 226, the resource server 112 can search
+added. In one speci?c example there is one emulator server
+the next partition 108 in sequence using the database 114. If
+for each design being run in the emulator. A resource server
+
+that next partition is not available, then the subsequent parti
+
+112 can be in charge of managing the different emulator 30 tion can be analyZed and so on. The siZe of the partitions can
+resources provided to the applications. The resource server
+112 can communicate with a resource database 114 that
+stores information about resources available for use. For
+example, the resource database 114 can store information
+about which printed circuit boards are in current use or allo 35
+
+be modi?ed by the user so as to affect the granularity of the
+
+cated to other designs being emulated. Such boards can be
+deemed not be available to other designs. The database can
+also store information about faults on any of the printed
+
+the database search to determine if substitute resources are
+available. If alternative resources are available, then in pro
+cess block 230, the resource server 112 can respond to the
+run-time server 122 that resources are available. Additionally,
+
+circuit boards 106. Information about faults and printed cir
+
+decision making process. For example, the partitions can
+include any number of one or more printed circuit boards. In
+
+the illustrated example, the partitions are four boards. In
+decision block 228, the resource server analyZes the results of
+
+cuit boards in use can be communicated to the resource server 40 an identi?cation of the partition into which the design can be
+
+112, such as through the monitoring portion 16 of FIG. 1. A
+virtual maintenance panel (VMP) 120, in this example, can be
+
+loaded can be provided to the run-time server 122. If there are
+no resources available, then in process block 232, the
+
+the main user interface through which the user can control the
+
+system, monitor and control the emulators 110. A run-time
+
+resource server 112 can return a message to the run-time
+server that there are no available resources to handle the
+
+server 122 can receive instructions through a GUI 124 and can 45
+
+request.
+
+interact with the emulator servers 64 to receive data from the
+emulator servers and provide control information to the emu
+
+details ofprocess block 204 of FIG. 5. In process block 252,
+
+lator servers.
+
+FIG. 5 is a ?owchart of an embodiment for remapping an
+
+FIG. 7 is a ?owchart of an embodiment showing further
+the run-time server 122 can use the response received from
+the resource server 112 to identify a proper emulator server
+
+integrated circuit design. In process block 200, a request can 50 110 associated with the partition where the design is to be
+loaded. The run-time server can then send the request to the
+be received (e.g., by the run-time server 122) for emulating an
+integrated circuit design. The integrated circuit design can be
+emulator server. In process block 254, the emulator server can
+compiled including a designation of one or more printed
+circuit boards or partitions. However, the run-time server
+
+create a message to send the design to the printed circuit
+
+boards 106 in the emulation portion 18. In process block 256,
+does not necessarily automatically attempt to download the 55 the design can be loaded into the printed circuit boards iden
+ti?ed by the resource server.
+design to the emulation portion 18. Instead, the run-time
+server 122 can check the availability of resources in the emu
+
+FIG. 8 is a ?owchart of an embodiment showing further
+
+lator needed to emulate the design (process block 202). For
+
+details ofprocess block 254 of FIG. 7. In process block 270,
+
+example, the run-time server can send a request to the
+the emulator server 110 can parse the message request to
+resource server 112 to determine whether the emulation por 60 separate an identi?er (e.g., address) of printed circuit boards
+
+tion 18 has the availability of resources. The availability can
+depend on whether one or more criteria or reasons for unavail
+
+ability are met, such as whether the resources are already
+
+from data associated with the request. In process block 272,
+the emulator server can modify the identi?er of the printed
+circuit boards to those boards indicated to be available by the
+
+resource server. In process block 274, the emulator server can
+being used, by the inadequacy of resources due to faults, or
+other reasons dictated by rules set up by the emulator. An 65 also re-route clocks to be supplied to the emulator boards.
+
+example of a basic remapping rule is that when a user goes
+through the resource reservation process, the resource server
+
+Such re-routing effectively changes the clock speed to the
+emulatorboards. The re-routing can be accomplished by redi
+
+US 8,666,721 B2
+7
+
+8
+
+recting or reprogramming the clocks on clock board 28 to
+
+determining availability of the one or more printed circuit
+
+pass to the desired printed circuit boards into Which the design
+is loaded. Returning to FIG. 1, the reprogramming can occur
+by re-routing the clocks from clock board 28 through inter
+connect boards 30 to the desired programmable boards 24.
+FIG. 9 is a ?owchart of an embodiment shoWing remapping
+of an I/O box 46 (see FIG. 3) associated With the emulation.
+In process block 290, a ?rst user can be provided an I/O box
+
+coupled to the emulator. Consequently, the ?rst user can load
+their design into the I/O box. In process block 292, a request
+
+boards in the ?rst partition; and
+if the determination is that the one or more printed circuit
+
+boards in the ?rst partition are not available, remapping
+the integrated circuit design into a second partition of
+one or more printed circuit boards that are available.
+
+2. The method of claim 1, Wherein the determining of the
+availability comprises checking for one or more of the fol
+loWing: (a) if the ?rst partition of one or more printed circuit
+boards are in use; (b) if the ?rst partition contains a fault that
+
+can be received from a second user to use the same I/O box. As
+
+affects emulation of the integrated circuit design; and (c) if
+
+before, the resource server 112 can identify that there is an
+
+the ?rst partition complies With at least one rule in a set of
+
+overlap in resources betWeen the ?rst user and the request. As
+a result, in process block 294, the request can be remapped
+into a second I/O box. Such remapping occurs dynamically
+
+rules for determining availability.
+
+While the emulator is emulating the ?rst user’s design. Addi
+
+available partition is found.
+
+tionally, the second user preferably does not need to re-com
+
+4. The method of claim 1, Wherein the request includes an
+identi?cation of a partition to be used, and Wherein the remap
+
+pile the design and the remapping occurs automatically With
+
+3. The method of claim 2, Wherein the remapping includes
+checking each partition in the emulator in sequence until an
+
+ping includes using a partition that is different from the iden
+FIG. 10 is an illustration depicting an example of dynamic 20 ti?ed partition Without recompiling the integrated circuit
+design.
+remapping. As indicated at 300, partition 0 can be occupied
+and/or I/O box 0 can be occupied as shoWn at 302. A user
+5. The method of claim 1, Wherein the remapping includes
+sWitching one or more clocks associated With the integrated
+design can be compiled for partition 0 and/or I/O box 0 as
+out user intervention.
+
+shoWn at 304. ArroW 306 shoWs that the design can be auto
+
+matically remapped to partition 1, shoWn at 308 and/or I/O 25
+
+circuit design to the second partition.
+6. The method of claim 5, Wherein the sWitching of the one
+
+box 1, shoWn at 310. It should be recogniZed that the remap
+ping occurs Without affecting a design being emulated in
+partition 0 or I/O box 0.
+
+or more clocks includes programming the one or more clocks
+
+ments can be modi?ed in arrangement and detail Without
+
+the remapping.
+
+to a speed needed by the integrated circuit design.
+7. The method of claim 1, Wherein the remapping includes
+Having described and illustrated the principles of illus
+parsing the request into a partition address portion and a data
+trated embodiments, it Will be recogniZed that the embodi 30 portion and changing the partition address portion based on
+
+departing from such principles.
+
+8. The method of claim 1, Wherein a ?rst user design is
+being emulated in the ?rst partition at a time of receiving the
+For example, as a consequence of remapping, the intercon
+nect boards can be dynamically reprogrammed When more
+request, and the remapping occurs Without affecting the ?rst
+than one programmable board is needed for supporting a user 35 user design.
+
+design. Such reprogramming alloWs for programmable board
+interconnection that is transparently programmed prior to
+doWnloading the design to the emulator, keeping equivalent
+
+9. The method of claim 1, Wherein a user can de?ne a
+
+partition siZe so as to affect a granularity of the remapping.
+10. The method of claim 1, Wherein the remapping occurs
+While a user design is being emulated in the ?rst partition
+
+resources interconnected even though other boards than the
+40 Without disrupting that emulation.
+default boards are being used.
+
+An example of the ?exibility provided by certain embodi
+ments is that for customers that have multiple emulators of the
+same type, the remapping feature provides a Way for users to
+compile a design once in a generic mode for being able to
+doWnload the design on any of those emulators Whenever one 45
+is available, optimiZing the use time of the hardWare
+
+resources by queuing the runtime application.
+Another example of the ?exibility in certain embodiments
+is that a customer that installs identical targets on different I/O
+
+boxes can compile the design only once and still have the 50
+
+ability to keep using a particular target even though the logic
+
+11. A hardWare emulator, comprising:
+?rst and second partitions each having one or more printed
+
+circuit boards;
+one or more computers; and
+
+one or more computer readable media storing computer
+
+executable instructions, that When executed by the one
+or more computers, cause the hardWare emulator to:
+
+receive a request to load an integrated circuit design to be
+emulated in the ?rst partition of one or more printed
+
+circuit boards;
+determine availability of the one or more printed circuit
+
+boards in the ?rst partition; and
+if the determination is that the one or more printed circuit
+a particular target Whenever the logic boards are remapped.
+In vieW of the many possible embodiments to Which the
+boards in the ?rst partition are not available, remap the
+integrated circuit design into the second partition of one
+principles of the disclosed invention may be applied, it should 55
+or more printed circuit boards that are available.
+be recogniZed that the illustrated embodiments are only
+examples of the invention and should not be taken as limiting
+12. The emulator of claim 11, Wherein to determine the
+availability of the one or more printed circuit boards in the
+the scope of the invention. Rather, the scope of the invention
+?rst partition, the instructions When executed by the one or
+is de?ned by the folloWing claims. We therefore claim as our
+invention all that comes Within the scope and spirit of these 60 more computers cause the hardWare emulator to: check for
+claims.
+one or more of the folloWing: (a) if the ?rst partition of one or
+more printed circuit boards is in use; (b) if the ?rst partition
+We claim:
+contains a fault that affects emulation of the integrated circuit
+design; and (c) if the ?rst partition complies With at least one
+1. A method, comprising:
+receiving a request to load an integrated circuit design to be 65 rule in a set of rules for determining availability.
+emulated in a ?rst partition of one or more printed circuit
+13. The emulator of claim 12, Wherein to remap the inte
+boards are being remapped. The customer can request to use
+
+boards in a hardWare emulator;
+
+grated circuit design into the second partition, the instructions
+
+US 8,666,721 B2
+9
+
+10
+
+When executed by the one or more computers cause the hard
+
+17. The emulator of claim 11, Wherein to remap the inte
+
+Ware emulator to: check each partition in the emulator in
+sequence until an available partition is found.
+
+14. The emulator of claim 11, Wherein the request includes
+an identi?cation of a partition to be used, and Wherein to
+
+remap the integrated circuit design into the second partition,
+the instructions When executed by the one or more computers
+cause the hardWare emulator to: use a partition that is differ
+
+ent from the identi?ed partition Without recompiling the inte
+
+grated circuit design.
+15. The emulator of claim 11, Wherein to remap the inte
+
+grated circuit design into the second partition, the instructions
+When executed by the one or more computers cause the hard
+Ware emulator to: sWitch one or more clocks associated With
+
+the integrated circuit design to the second partition.
+16. The emulator of claim 15, Wherein to sWitch the one or
+more clocks, the instructions When executed by the one or
+more computers cause the hardWare emulator to: program the
+one or more clocks to a speed needed by the integrated circuit
+
+design.
+
+grated circuit design into the second partition, the instructions
+When executed by the one or more computers cause the hard
+Ware emulator to: parse the request into a partition address
+
+portion and a data portion and change the partition address
+portion based on the remapping.
+18. The emulator of claim 11, Wherein a ?rst user design is
+
+being emulated in the ?rst partition at a time of receiving the
+request, and Wherein the instructions When executed by the
+one or more computers cause the hardWare emulator to remap
+
+the integrated circuit design into the second partition Without
+affecting the ?rst user design.
+19. The emulator of claim 11, Wherein a user can de?ne a
+
+partition siZe so as to affect a granularity of the remapping.
+20. The emulator of claim 11, Wherein the instructions
+When executed by the one or more computers cause the hard
+
+Ware emulator to remap the integrated circuit design into the
+second partition While a user design is being emulated in the
+
+?rst partition Without disrupting that emulation.
+*
+
+*
+
+*
+
+*
+
+*
+
+

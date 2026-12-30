@@ -1,0 +1,182 @@
+US 8,456,190 B2
+
+9
+
+ticular reconfiguration cycle. For that particular recontigura-
+tion cycle, some embodiments define a configuration for a
+particular reconfigurable storage element associated with the
+identified reconfigurable circuit that directs the particular
+reconfigurable storage element to hold a value that it was
+outputting in a prior reconfiguration cycle, in order to prevent
+unnecessary transitions at the output of the particular recon-
+figurable storage element.
+
+In some embodiments, several of the reconfigurable cir-
+cuits are reconfigurable interconnect circuits. In some
+embodiments, each reconfigurable interconnect circuit has a
+set of inputs, a set of select lines, and at least one output. The
+reconfigurable interconnect circuit of some embodiments
+selects an input from the set of inputs based on data supplied
+to the set of select lines. In some embodiments, the reconfig-
+urable interconnect circuit is controlled by configuration data
+supplied to its select lines.
+
+In some embodiments, reconfigurable interconnect cir-
+cuits, each associated with a reconfigurable storage element,
+are identified as having an input and an output that are not
+examined during a particular reconfiguration cycle. In some
+embodiments, a configuration is defined for each reconfig-
+urable storage element associated with each identified recon-
+figurable interconnect circuit that directs the reconfigurable
+storage element to hold a value it was outputting in a recon-
+figuration cycle prior to the particular reconfiguration cycle.
+In addition, a configuration is defined for each identified
+reconfigurable interconnect circuit directing it to select an
+input that is directly connected to the particular reconfig-
+urable storage element associated with the identified recon-
+figurable interconnect circuit in order to prevent unnecessary
+transitions at the output of the identified reconfigurable inter-
+connect circuit.
+
+Although the processes above were discussed with refer-
+ence to reconfiguration cycles and circuits, some embodi-
+ments may use configurable circuits and cycles to implement
+these processes. In addition, while the processes were
+described with reference to particular circuits and specific
+combinations or arrangements of these circuits, some
+embodiments may be implemented with different combina-
+tions or arrangements of the circuit elements.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for the purpose of explanation,
+several embodiments of the invention are set forth in the
+following figures.
+
+FIG. 1 illustrates an example ofa configurable logic circuit.
+
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 3A illustrates a portion of a prior art configurable IC.
+
+FIG. 3B illustrates an alternative way of constructing half
+a slice in a logic circuit of FIG. 3A.
+
+FIG. 4 illustrates a configurable circuit architecture that is
+formed by numerous configurable tiles that are arranged in an
+array with multiple rows and columns of some embodiments.
+
+FIG. 5 provides one possible physical architecture of the
+configurable IC illustrated in FIG. 4 of some embodiments.
+
+FIG. 6 illustrates the detailed tile arrangement of some
+embodiments of some embodiments.
+
+FIG. 7 illustrates an example of a sub-cycle reconfigurable
+IC of some embodiments.
+
+FIG. 8 provides an illustrative embodiment of the function-
+ality provided by placing storage elements within the routing
+fabric of a configurable IC of some embodiments.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+10
+
+FIG. 9 illustrates placement of a storage element within the
+routing fabric of a configurable IC of some embodiments.
+FIG. 10 illustrates a circuit representation of a storage
+circuit of some embodiments.
+FIG. 11 illustrates another alternative implementation of a
+storage circuit of some embodiments.
+FIG. 12 illustrates an implementation of a storage circuit
+within the routing fabric of some embodiments.
+FIG. 13 illustrates a storage circuit with multiple latches at
+its output for providing simultaneous routing and storage
+capability at the interconnect, or for storing multiple values of
+some embodiments.
+FIG. 14 illustrates an alternative representation of the stor-
+age circuit of FIG. 13 of some embodiments.
+FIG. 15 illustrates a circuit representation of a storage
+circuit of some embodiments.
+FIG. 16 illustrates an alternative representation of the stor-
+age circuit of FIG. 15 of some embodiments.
+FIG. 17A illustrates a storage circuit with a parallel dis-
+tributed output path for providing simultaneous routing and
+storage capability at the interconnect of some embodiments.
+FIG. 17B illustrates a storage circuit with a parallel distrib-
+uted in which the parallel path is distributed to multiple des-
+tinations of some embodiments.
+FIG. 18 illustrates a circuit for generating a parallel dis-
+tributed output path of some embodiments.
+FIG. 19 illustrates a cross-coupling transistor storage ele-
+ment of some embodiments.
+FIG. 20A illustrates a circuit representation for a first tri-
+state inverter of FIG. 19 of some embodiments.
+FIG. 20B illustrates a circuit representation for a second
+tri-state inverter of FIG. 19 of some embodiments.
+FIG. 21 illustrates a storage element within the routing
+fabric with a feedback path connected in series to the output
+of a routing circuit of some embodiments.
+
+FIG. 22 illustrates an embodiment for the circuit of FIG. 21
+of some embodiments.
+FIG. 23 presents an alternative placement for the storage
+element of the storage circuit of FIG. 22 of some embodi-
+ments.
+FIG. 24 illustrates a storage element within the routing
+fabric with a feedback path connected in parallel to the output
+of a routing circuit of some embodiments.
+
+FIG. 25 illustrates an embodiment for the circuit of FIG. 24
+of some embodiments.
+FIG. 26 present a circuit representation for a multiplexer
+including a parallel set of complementary outputs of some
+embodiments.
+FIG. 27 presents an alternative placement for the storage
+element of the storage circuit of FIG. 25 of some embodi-
+ments.
+FIG. 28A illustrates a storage element within the routing
+fabric with a feedback path connected in series to the output
+of a routing circuit of some embodiments.
+FIG. 28B illustrates a storage element within the row
+fabric with a feedback path connected in parallel to the ow
+of a routing circuit of some embodiments.
+FIG. 29 illustrates a pair of storage elements connected to
+the output stage of a routing circuit of some embodiments.
+FIG. 30 illustrates a pair of storage elements along a par-
+allel distributed output path of some embodiments.
+FIG. 31 illustrates using multiple storage elements within
+the routing fabric for providing long term storage of some
+embodiments.
+FIG. 32 provides an illustrative embodiment of the func-
+tionality provided by placing storage elements within the
+routing fabric of some embodiments.
+
+‘ing
+put
+

@@ -1,0 +1,149 @@
+n: 8392859
+pub: US8392859B2
+title: US8392859B2 - Method and system for debugging using replicated logic and trigger logic
+status: Expired - Lifetime
+exp: 2023-08-16
+prio: 2002-08-09
+filed: 2010-01-14
+assg: ['Synopsys Inc']
+pdf: https://patentimages.storage.googleapis.com/db/d6/82/077732892c611f/US8392859.pdf
+cw: 990
+dw: 2727
+nc: 23
+ncf: 23
+
+=== ABSTRACT
+Abstract
+A method and system for debugging using replicated logic and trigger logic is described. A representation of a circuit is compiled. One or more signals are selected for triggering and trigger logic is inserted into the circuit. A portion of the circuit is selected for replication. The selected portion of the circuit is replicated and delay logic is inserted to delay the inputs into the replicated portion of the circuit. The representation of the circuit is recompiled and programmed into a hardware device. A debugger may then be invoked. One or more of the triggering signals are selected. For each selected triggering signal, one or more states are selected to setup a trigger condition. The hardware device may then be run. The replicated portion of the circuit will be paused when the trigger condition occurs. The states of registers in the replicated portion of the circuit and the sequence of steps that led to the trigger condition may then be recorded.
+
+=== CLAIMS
+Claims (23)
+#CLAIM 1 
+1. A method comprising:
+selecting at least a portion of a representation of a circuit for replication;
+replicating the selected portion of the circuit;
+inserting trigger logic into the circuit;
+inserting delay logic to delay inputs to the replicated portion of the circuit;
+compiling the representation of the circuit in a processor;
+selecting one or more triggering signals;
+setting one or more states for each selected triggering signal to setup a trigger condition; and
+converting states of one or more registers in the replicated portion of the circuit and a sequence of steps that led to the trigger condition into a format compatible with a software simulator, wherein the states and the sequence of steps are recorded when the trigger condition occurs.
+@DEP 
+#CLAIM 2 
+2. The method of claim 1, wherein the representation of the circuit is written in a hardware description language (HDL).
+@DEP 
+#CLAIM 3 
+3. The method of claim 1, wherein replicating the selected portion of the circuit comprises connecting each register in the replicated portion of the circuit into a scan chain.
+@DEP 
+#CLAIM 4 
+4. The method of claim 1, wherein compiling the representation of the circuit comprises compiling the representation of the circuit to generate a register transfer level netlist.
+@DEP 
+#CLAIM 5 
+5. The method of claim 4, further comprising mapping the register transfer level netlist to a selected technology architecture.
+@DEP 
+#CLAIM 6 
+6. The method of claim 5, further comprising performing a place and route operation to implement the circuit in the selected technology architecture.
+@DEP 
+#CLAIM 7 
+7. The method of claim 6, further comprising programming the register transfer level netlist into a programmable hardware device.
+@DEP 
+#CLAIM 8 
+8. The method of claim 7, further comprising running the circuit on the programmable hardware device and pausing the replicated portion of the circuit when the trigger condition occurs.
+@DEP 
+#CLAIM 9 
+9. The method of claim 1, wherein the representation of the circuit is an RTL netlist.
+@DEP 
+#CLAIM 10 
+10. The method of claim 1, further comprising inserting clock control logic to control a clock signal to the replicated portion of the circuit to enable the execution of the replicated portion of the circuit to be paused.
+@DEP 
+#CLAIM 11 
+11. The method of claim 10, wherein the clock control logic includes a breakpoint to pause the clock signal to the replicated portion of the circuit.
+#CLAIM 12 
+12. At least one integrated circuit comprising:
+a plurality of logic elements;
+a replication of one or more of the logic elements to produce a replicated portion of the circuit;
+delay logic coupled to the replicated portion of the circuit to delay inputs into the replicated portion of the circuit;
+trigger logic coupled to the replicated portion of the circuit to enable use of a trigger condition based on one or more selected triggering signals; and
+one or more registers connected into a scan chain coupled to the replicated portion of the circuit, wherein each register has one or more states for each of the one or more selected triggering signals;
+clock control logic coupled to the replicated portion of the circuit to enable the execution of the replicated portion of the circuit to be paused when the trigger condition occurs.
+@DEP 
+#CLAIM 13 
+13. The integrated circuit of claim 12, wherein the clock control logic includes a breakpoint to pause the replicated portion of the circuit.
+@DEP 
+#CLAIM 14 
+14. The integrated circuit of claim 13, wherein the clock control logic further includes logic to enable the replicated portion of the circuit to be executed on a clock by clock basis.
+#CLAIM 15 
+15. An article of manufacture comprising:
+a non-transitory machine accessible medium including content that when accessed by a machine causes the machine to perform operations including:
+selecting at least a portion of a representation of a circuit for replication;
+replicating the selected portion of the circuit;
+inserting trigger logic into the circuit;
+inserting delay logic to delay inputs to the replicated portion of the circuit;
+selecting one or more triggering signals;
+setting one or more states for each selected triggering signal to setup a trigger condition; and
+converting states of one or more registers in the replicated portion of the circuit and a sequence of steps that led to the trigger condition into a format compatible with a software simulator, wherein the states and the sequence of steps are recorded when the trigger condition occurs in a compiled representation of the circuit.
+@DEP 
+#CLAIM 16 
+16. The article of manufacture of claim 15, wherein replicating the selected portion of the circuit comprises connecting one or more registers in the replicated portion of the circuit into a scan chain.
+@DEP 
+#CLAIM 17 
+17. The article of manufacture of claim 15, wherein the method further comprises programming the compiled representation of the circuit into a programmable hardware device.
+@DEP 
+#CLAIM 18 
+18. The article of manufacture of claim 17, wherein the method further comprises causing the circuit to run on the programmable hardware device.
+@DEP 
+#CLAIM 19 
+19. The article of manufacture of claim 15, wherein the method further comprises causing the replicated portion of the circuit to be paused when the trigger condition occurs.
+@DEP 
+#CLAIM 20 
+20. The method of claim 15, wherein the representation of the circuit is written in a hardware description language (HDL).
+@DEP 
+#CLAIM 21 
+21. The method of claim 15, wherein the representation of the circuit is an RTL netlist.
+@DEP 
+#CLAIM 22 
+22. The article of manufacture of claim 15, wherein the method further comprises inserting clock control logic to control a clock signal to the replicated portion of the circuit to enable the execution of the replicated portion of the circuit to be paused.
+@DEP 
+#CLAIM 23 
+23. The article of manufacture of claim 22, wherein the clock control logic includes a breakpoint to pause the clock signal to the replicated portion of the circuit.
+
+=== DESCRIPTION
+Description
+PRIORITY INFORMATION
+This application is a continuation of U.S. patent application Ser. No. 11/732,784, filed on Apr. 3, 2007 now U.S. Pat. No. 7,665,046, which is a divisional of U.S. patent application Ser. No. 11/112,092, filed on Apr. 22, 2005 and issued as U.S. Pat. No. 7,213,216, which is a continuation-in-part (CIP) of U.S. patent application Ser. No. 10/215,869, filed on Aug. 9, 2002 and issued as U.S. Pat. No. 6,904,576.
+TECHNICAL FIELD
+Embodiments of the invention relate to the field of debugging integrated circuits, and more specifically to debugging integrated circuits using replicated logic and trigger logic.
+BACKGROUND
+For the design of digital circuits, designers often employ computer aided techniques. Standard languages, such as Hardware Description Languages (HDLs), have been developed to describe digital circuits to aid in the design and simulation of complex digital circuits. As device technology continues to advance, various product design tools have been developed to adapt HDLs for use with newer devices and design styles.
+After the HDL code is written and compiled, the design of an integrated circuit (IC) or a system which includes multiple ICs must be verified to be correct. Continually advancing processing technology and the corresponding explosion in design size and complexity have led to verification problems for complex circuit designs, such as Application Specific Integrated Circuits (ASICs) that are difficult to solve using traditional simulation tools and techniques.
+As a result, some designers build prototype boards using multiple ICs such as field programmable gate arrays (FPGAs) to verify their ASIC designs. However, there are still problems with debugging the hardware design. When an error is detected during debug, designers may attempt to tap signals of interest from the circuit and use a logic analyzer to determine the cause of the error. However, this is a difficult process and is often not effective, especially in the case of intermittent errors. Errors that have already occurred are often difficult to repeat and reconstruct.
+BRIEF DESCRIPTION OF THE DRAWINGS
+The invention is illustrated by way of example, and not by way of limitation, in the figures of the accompanying drawings in which like reference numerals refer to similar elements.
+ FIG. 1 illustrates a block diagram of a computer system that may be used to implement embodiments of the invention.
+ FIG. 2 is a flow chart illustrating an embodiment of a method of the invention.
+ FIG. 3 illustrates an example of a circuit section implementing an embodiment of the invention.
+ FIG. 4 illustrates an example of clock control logic according to an embodiment of the invention.
+DETAILED DESCRIPTION
+Embodiments of a system and method for debugging using replicated logic and trigger logic are described. In the following description, numerous specific details are set forth. However, it is understood that embodiments of the invention may be practiced without these specific details. In other instances, well-known circuits, structures and techniques have not been shown in detail in order not to obscure the understanding of this description.
+Reference throughout this specification to “one embodiment” or “an embodiment” means that a particular feature, structure, or characteristic described in connection with the embodiment is included in at least one embodiment of the invention. Thus, the appearances of the phrases “in one embodiment” or “in an embodiment” in various places throughout this specification are not necessarily all referring to the same embodiment. Furthermore, the particular features, structures, or characteristics may be combined in any suitable manner in one or more embodiments.
+ FIG. 1 illustrates a block diagram of a computer system 100 that may be used to implement an embodiment of the invention. The computer system 100 includes a processor 102 coupled through a bus 110 to a random access memory (RAM) 104, a read-only memory (ROM) 106, and a mass storage device 108. Mass storage device 108 represents a persistent data storage device, such a floppy disk drive, fixed disk drive (e.g. magnetic, optical, magneto-optical, or the like), or streaming tape drive. Processor 102 may be embodied in a general purpose processor, a special purpose processor, or a specifically programmed logic device.
+ Display device 112 is coupled to processor 102 through bus 110 and provides graphical output for computer system 100. Keyboard 114 and cursor control unit 116 are coupled to bus 110 for communicating information and command selections to processor 102. Also coupled to processor 102 through bus 110 is an input/output (I/O) interface 118, which can be used to control and transfer data to electronic devices (printers, other computers, etc.) connected to computer system 100.
+It should be noted that the architecture of FIG. 1 is provided only for purposes of illustration, and that a computer used in conjunction with embodiments of the invention is not limited to this specific architecture.
+As will be appreciated by those skilled in the art, the content for implementing an embodiment of a method of the invention, for example, computer program instructions, may be provided by any machine-readable media which can store data that is accessible by system 100, as part of or in addition to memory, including but not limited to cartridges, magnetic cassettes, flash memory cards, digital video disks, random access memories (RAMs), read-only memories (ROMs), and the like. In this regard, the system 100 is equipped to communicate with such machine-readable media in a manner well-known in the art.
+It will be further appreciated by those skilled in the art that the content for implementing an embodiment of the method of the invention may be provided to the system 100 from any external device capable of storing the content and communicating the content to the system 100. For example, in one embodiment, the system 100 may be connected to a network, and the content may be stored on any device in the network.
+ FIG. 2 is a flow chart illustrating an embodiment of a method of the invention. At 200, a representation of a circuit is compiled. In one embodiment, the compilation generates a first register transfer (RTL) netlist. In one embodiment, the circuit is described by a text representation by writing Hardware Description Language (HDL) source code descriptions of the elements of the circuit. In one embodiment, the circuit is described by a netlist representation.
+The representation of the circuit is then input into a compiler. One example of a compiler is a logic synthesis compiler, which is typically a computer program that operates on a general purpose computer system, although in some embodiments, the computer system may be a dedicated, special purpose computer system. After compilation, a RTL netlist may be generated. The RTL netlist usually shows registers and other logic interconnected to show the flow of data through the circuit.
+In one embodiment of the invention, the RTL netlist is mapped to a target architecture. The target architecture is typically determined by a supplier of the integrated circuit (IC). Examples of target architectures include field programmable gate arrays (FPGAs) and complex programmable logic devices from vendors such as Altera, Lucent Technologies, Advanced Micro Devices (AMD), and Lattice Semiconductor. The mapping operation converts the RTL level description of the desired circuit into the equivalent circuit implemented using building blocks of the target architecture. A technology specific netlist is generated. Conventional place and route software tools may then be used to create a design of circuitry in the target architecture.
+For debugging purposes, IC designers may build prototype boards using multiple ICs such as FPGAs to verify their designs. For example, after the compilation, mapping, and place and route operations, the circuit may be programmed into FPGAs to create a prototype of the design. The FPGAs can then be tested to determine any problem areas in the design.
+When a problem area is found in the design, the designer may further analyze the problem by selecting that portion of the circuit to replicate and by inserting trigger logic. At 201, one or more signals are selected for triggering. These selected signals may be used later as trigger signals to enable a trigger condition. Triggering logic is then inserted into the circuit. One or more controllers for the triggering logic may also be inserted into the circuit. At 202, a portion of the circuit is selected for replication. At 204, the selected portion of the circuit is replicated. This replication may include a replication of the logic elements, the input signals, and the output signals of the selected portion of the circuit. In one embodiment, each register in the replicated portion of the circuit is connected together in a scan chain, such as a JTAG chain. This scan chain allows information from the registers, such as their states, to be scanned out during debug.
+In one embodiment of the invention, clock signals are also replicated. Clock control logic is inserted to control the clock signals. The clock control logic allows the clock to the replicated logic block to be paused to stop the replicated logic from executing when certain conditions are present and to allow for single-stepping through the replicated logic to analyze an error. The designer may select a breakpoint to pause the clock to the replicated portion of the circuit when certain conditions are present. For example, the designer may choose values for the outputs or inputs that will pause the clock. This allows the designer to analyze the selected logic more carefully when certain problem conditions are present.
+At 206, delay logic is inserted to delay inputs into the replicated portion of the circuit. The length of the delay may be selected by the circuit designer. The delay logic allows an error observed in the selected portion of the circuit to be analyzed after the error is seen to occur since the error will reappear in the replicated portion of the circuit at a later time.
+At 208, the representation of the circuit is recompiled. In one embodiment, the compilation generates a second RTL netlist. Then, the mapping and place and route operations may be performed using the second RTL netlist to implement the circuit in a target architecture, such as a FPGA. In one embodiment of the invention, a synthesis operation is performed to generate an application specific integrated circuit (ASIC) from the second RTL netlist. A circuit with replicated logic is produced that allows a circuit designer to analyze a problem area in the design. The designer may invoke a debugger to assist in the debugging of the circuit.
+At 210, one or more of the triggering signals are selected. These signals are selected from the set of signals chosen at 201. At 212, one or more states of each selected triggering signal are set to setup a triggering condition. At 214, when the trigger condition occurs, one or more states of one or more registers and the sequence of steps that led to the trigger condition are recorded. The replicated logic may be stepped clock by clock with the value of the inputs recorded at every clock. This input stream represents the sequence of steps leading to the trigger condition that is being analyzed. The states of the registers in the replicated logic may also be recorded by using the scan chain implemented at 204. In one embodiment, this recorded information may be converted into a format that is compatible with a software simulator. For instance, if the software simulator is a VHDL or a Verilog simulator, then the recorded information may be converted to VHDL or Verilog, respectively. The recorded information may then be input into the software simulator for further analysis of the circuit.
+The following example is described for illustrative purposes. Suppose that at 201, signals a, b, and d are selected as signals that may be used for triggering. The representation of the circuit has been compiled and programmed into a hardware device. A debugger is then invoked. At 210, the triggering signals are selected from the set of signals chosen at 201. The signals available for selection are signals a, b, and d. Suppose the user chooses signals a and d as triggering signals. At 212, the states of signals a and d are set to setup the trigger condition. For instance, the user may select the trigger condition to be when signal a is 1 and when signal d goes from 0 to 1. The circuit may then be run on the hardware device. The replicated portion of the circuit will pause when the trigger condition occurs, which in this case would occur when signal a is 1 and signal d goes from 0 to 1. The sequence of steps that led to the triggering condition would then be recorded. The states of registers in the replicated portion of the circuit would also be recorded. This information may then be formatted and input into a software simulator for further analysis.
+ FIG. 3 illustrates an example of a section of a circuit 300 implementing an embodiment of the invention. Logic block 302 is a portion of the circuit in the original IC design. Debug of the original IC design revealed a problem with logic block 302. Therefore, original logic block 302 was selected and replicated to enable further analysis of the problem. The original logic block 302 is replicated to produce a replicated logic block 304. Outputs 308 from the original logic block 302 are replicated to produce replicated outputs 310. Inputs 306 may also be replicated.
+ Delay logic 312 is inserted to delay inputs 306 into replicated logic block 304. The delay logic includes typical circuit logic and elements, such as inverters, that cause the inputs 306 to arrive at the replicated logic block 304 later in time than the inputs 306 will arrive at the original logic block 302. In this way, an error can be analyzed after the error is seen to occur in the original logic block, since the error will appear in the replicated logic block at a later time.
+ Trigger logic 330 is inserted into the circuit to enable the setup of a trigger condition that pauses the replicated portion of the circuit. One or more controllers may also be inserted to control the trigger logic. The trigger logic 330 has two outputs: breakpoint 318 and delay pause 328. Breakpoint 318 enables the clock control logic 314 to stop advancing. Delay pause 328 enables the delay logic 312 to stop advancing.
+ Clock control logic 314 is inserted to control the clock signals 322 to the replicated logic block 304. The clock control logic 314 contains typical logic and circuit elements that allow the clock 322 to the replicated logic block 304 to be paused to stop the replicated logic from executing when certain conditions are present. The clock control logic 314 may also allow for single stepping through the replicated logic on a clock by clock basis to analyze an error. The breakpoint 318 may be set to pause the clock when certain conditions are present, such as when the trigger condition occurs.
+ FIG. 4 illustrates an example of the clock control logic 314 according to an embodiment of the invention. During normal operation, the system clock 316 that clocks the circuit flows through the latch 400 and acts as the clock 322 to the replicated logic block 304. The breakpoint 318 switches the clock 322 to a latched version of the system clock 316, which can be controlled by clock control signals 320 in order to allow the clock 322 to be paused and single-stepped on a cycle by cycle basis.
+Thus, embodiments of a method and apparatus for debugging using replicated logic and trigger logic have been described. The above description of illustrated embodiments of the invention, including what is described in the abstract, is not intended to be exhaustive or to limit the invention to the precise forms disclosed. While specific embodiments of, and examples for, the invention are described herein for illustrative purposes, various equivalent modifications are possible within the scope of the invention, as those skilled in the relevant art will recognize. These modifications can be made to the invention in light of the above detailed description. The terms used in the following claims should not be construed to limit the invention to the specific embodiments disclosed in the specification and the claims. Rather, the scope of the invention is to be determined entirely by the following claims, which are to be construed in accordance with established doctrines of claim interpretation.

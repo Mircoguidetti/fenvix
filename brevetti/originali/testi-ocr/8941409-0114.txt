@@ -1,0 +1,182 @@
+US 8,941,409 B2
+
+$1
+
+by a first configuration data and the destination circuit
+controlled by a second configuration data,
+
+wherein the particular wiring path comprises first and sec-
+
+ond parallel paths respectively connected to the first and
+second inputs of the destination circuit and comprising
+respectively first and second latches, wherein the first
+latch is controlled by a first configuration data and the
+second latch is controlled by an inverted value of the first
+configuration data, wherein the particular wiring paths
+acts (i) as a transparent signal path when the second
+configuration data controls the destination circuit to
+select a path that comprises an open latch and (ii) as a
+storage element when the second configuration data
+controls the destination circuit to select a path that com-
+prises a closed latch.
+
+2. The IC of claim 1, wherein the first path is for config-
+urably storing a first output signal of the source circuit and the
+second path is for configurably storing a second output signal
+of the source circuit.
+
+3. The IC of claim 2, wherein the first path directly con-
+nects the output of the source circuit to an input of the first
+latch and directly connects an output of the first latch to the
+first input of the destination circuit.
+
+4. The IC of claim 3, wherein the second path directly
+connects the output of the source circuit to an input of the
+second latch and directly connects an output of the second
+latch to the second input of the destination circuit.
+
+5. The IC of claim 2, wherein the first latch closes to store
+the first output signal while the second latch opens to route the
+second output signal from the source circuit to the destination
+circuit when the configuration signal is at a first value.
+
+6. The IC of claim 5, wherein the first latch opens to route
+a third output signal from the source circuit to the destination
+circuit while the second latch closes to store the second output
+signal when the configuration signal changes to a second
+value.
+
+7. The IC of claim 2, wherein the destination circuit com-
+prises a configurable interconnect circuit for configurably
+selecting one of the first and second inputs of the destination
+circuit based on the second configuration data.
+
+8. The IC of claim 7, wherein the particular wiring path acts
+as a double edge triggered flip-flop when the second configu-
+ration data controls the destination circuit to select from a
+closed storage element while the first and second configura-
+tion data change simultaneously.
+
+9. The IC of claim 2, wherein the particular wiring path
+further comprises a third path that is parallel to the first and
+second paths, said third path connecting the output of the
+source circuit to a third input of the destination circuit without
+intervening storage elements.
+
+10. The IC of claim 9, wherein, when the first configuration
+data is at a first value, the first latch closes to store the first
+output signal of the source circuit while (i) the second latch
+opens to route the second output signal from the source circuit
+to the destination circuit and (ii) the third path routes the
+second output signal from the source circuit directly to the
+destination circuit.
+
+11. The IC of claim 10, wherein, when the first configura-
+tion data is at a second value, the first latch opens to route a
+third output signal from the source circuit to the destination
+circuit while (i) the second latch closes to store the second
+output signal and (ii) the third path routes the third output
+signal from the source circuit directly to the destination cir-
+cuit.
+
+12. The IC of claim 10, wherein the destination circuit
+comprises a configurable interconnect circuit for config-
+urably selecting one of the first, second, and third inputs of the
+
+15
+
+N
+
+5
+
+40
+
+45
+
+50
+
+fon
+3
+
+82
+
+destination circuit based on the first configuration data and
+the second configuration data.
+
+13. The IC of claim 12, wherein the third input from the
+third path is selected when the first configuration data and the
+second configuration data are at opposite polarities.
+
+14. The IC of claim 13, wherein the particular wiring path
+acts as a transparent signal path when the third input from the
+third path is selected.
+
+15. The IC of claim 12, wherein an input from a closed
+storage element is selected when the first configuration data
+and the second configuration data are at a same polarity.
+
+16. The IC of claim 15, wherein the particular wiring path
+acts as a double edge triggered flip-flop when the first and
+second configuration signals change simultaneously.
+
+17. A method of operating a configurable routing fabric o
+an integrated circuit (IC), the method comprising:
+
+defining a first configuration data for a configurable routing
+
+circuit in the configurable routing fabric, the config-
+urable routing circuit comprising a plurality of paralle:
+paths that each comprises a latch for storing signals form
+an output of a source circuit to inputs of a destination
+circuit, wherein a first path comprises a first latch that is
+controlled by the first configuration data and a second
+path comprises a second latch that is controlled by an
+inverted value of the first configuration data; and
+defining a second configuration data for the destination
+circuit to select between a signal from the first path and
+a signal from the second path as an output of the config-
+urable routing circuit, wherein the configurable routing
+circuit acts as a double edge triggered flip-flop when the
+first and second configuration data change simulta-
+neously while the second configuration data controls the
+destination circuit to select a path that comprises a
+closed latch.
+18. A method of operating a configurable routing fabric o
+an integrated circuit (IC), the method comprising:
+defining a first configuration data for a configurable routing
+circuit in the configurable routing fabric, the config-
+urable routing circuit comprising a plurality of paralle:
+paths that each comprises a latch for storing signals from
+an output of a source circuit to inputs of a destination
+circuit, wherein a first path comprises a first latch that is
+controlled by the first configuration data and a second
+path comprises a second latch that is controlled by an
+inverted value of the first configuration data; and
+
+defining a second configuration data for the destination
+circuit to select between a signal form the first path and
+a signal form the second path as an output of the config-
+urable routing circuit, wherein the configurable routing
+circuit acts (i) as a transparent signal path when the
+second configuration data controls the destination cir-
+cuit to select a path that comprises an open latch and (ii)
+as a storage element when the second configuration data
+controls the destination circuit to select a path that com-
+prises a closed latch.
+
+19. The method of claim 18, wherein
+routing circuit acts a transparent routing circuit when the
+second configuration data controls the destination circuit to
+select the first path.
+
+20. The method of claim 18, wherein the configurable
+routing circuit acts as a storing latch when the second con-
+figuration data controls the destination circuit to select the
+second path.
+
+21. The method of claim 18, wherein the first path becomes
+astoring latch and the second path becomes a transparent path
+when the first configuration data changes value.
+
+the configurable
+

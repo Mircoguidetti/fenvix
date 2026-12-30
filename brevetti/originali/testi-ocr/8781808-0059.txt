@@ -1,0 +1,155 @@
+US 8,781,808 B2
+
+3
+
+VP, such as MaxSim from ARM, ConvergenSC from CoW-
+are, Incisive from Cadence, VisualElite from Summit Design,
+VSP from Vast Systems Technology, SystemStudio from
+Synopsys, Platform Express from Mentor Graphics, VTOC
+from TenisonEDA, VSP from Carbon Design Systems, Vir-
+tualPlatform from Virutech, etc. Therefore, VP can provide
+many benefits in SOC designs. In SOC designs, as the most
+important factor of VP is its fast execution speed suitable to
+develop some softwares, it is modeled not at RTL using
+Verilog or VHDL, but at higher abstraction level such as
+transaction-level or algorithmic-level using SystemC or
+C/C++. The abstraction level, which is the most important
+concept in system-level designs, is the level of the represen-
+tation detail of corresponding design object (explained in
+detail later). Digital systems can be classified into layout-
+level, transistor-level, gate-level, RTL, transaction-level,
+algorithmic-level, etc from the low level of abstraction to the
+high level of abstraction. That is, gate-level is a lower abstrac-
+tion than RTL, RTL is a lower abstraction than transaction-
+level, and transaction-level is a lower abstraction than algo-
+rithmic-level. Therefore, if the abstraction level of a specific
+design object A is transaction-level and its abstraction level of
+a design object B refined from A is RTL, then it is defined
+design object A is at higher level of abstraction than design
+object B. Also, if a design object X has design objects A and
+C, and a design object Y has design objects B, which is a
+refined design object from A, and C, itis defined design object
+X is at higher level of abstraction than design object Y. More-
+over, the accuracy of delay model determines the level of
+abstraction at same gate level or same RTL. That is, even
+though there are at same gate-level, the net-list with zero-
+delay model is at higher abstraction than the net-list with
+unit-delay model, and the net-list with unit-delay model is at
+higher abstraction than the net-list with full timing model
+using SDF (Standard Delay Format). Recent SOC designs
+can be thought as a progressive refinement process of an
+initial design object, which must be implemented as a chip
+eventually, from the initial abstraction level, e.g. transaction-
+level, to the final abstraction level, e.g. gate-level (refer FIG.
+14). The core of design methodology using progressive
+refinement process is to refine the design blocks progressively
+existed inside a design object MODEL_DUV(HIGH) mod-
+eled at high level of abstraction so that a refined design object
+MODEL_DUV(LOW) modeled at low level of abstraction is
+obtained automatically (for example, through logic synthesis
+or high-level synthesis), manually, or by both. As a detailed
+example, in the refinement process of ESL to RTL, whichis to
+get an implementable RTL model from an ESL model (this
+process is currently carried out by human, high-level synthe-
+sis, or both), the ESL model is MODEL_DUV(HIGH) and
+the implementable RTL model is MODEL_DUV(LOW), and
+in the refinement process of RTL to GL (Gate Level), which
+is to get a GL model, ie. gate-level netlist, from an imple-
+mentable RTL model (this process is currently carried out by
+logic synthesis), the RTL model is MODEL_DUV(HIGH)
+and the GL model is MODEL_DUV(LOW). The GL model
+can become a timing accurate GL model if the delay infor-
+mation in SDF (Standard Delay Format), which is extracted
+from the placement and routing, is back-annotated.
+
+There is one thing to mention. It is not absolutely necessary
+for an ESL model that all design objects in the model are at
+system level. This is also true for a RTL model. In an ESL
+model, it is possible that a few design objects are at RTL and
+they are surrounded by the abstraction wrappers which make
+the abstraction of the RTL objects same as the other ESL
+objects. Also, inan RTL model, it is possible that a few design
+objects are at GL and they are surrounded by the abstraction
+
+=
+ca
+
+Ne
+ca
+
+w
+2
+
+4
+
+wrappers which make the abstraction of the GL objects same
+as the other RTL objects. At the same reason, in a GL mode.
+a few design objects, e.g. memory block which is not pro-
+duced a net-list at gate-level by logic synthesis, can be at RTL.
+Therefore, in this present invention “a model at the specific
+level of abstraction” is a model at any level of abstraction (no
+only ESL, RTL, and GL, but also any mixed levels of abstrac-
+tion such as a mixed level of ESL/RTL, a mixed level o
+RTL/GL, a mixed level of ESL/RTL/GL, etc) that can be
+existed in a refinement process from ESL to GL. Also, the
+“abstraction level” includes not only ESL, RTL, and GL, bu
+also any mixed levels of abstraction such as a mixed level o
+ESL/RTL, a mixed level of RTL/GL, a mixed level of ESL/
+RIL/GL, ete. For example, if a DUV consists of four design
+objects, A, B, C, and D, A and B are at ESL, C is at RTL, and
+D is at GL, the DUV is a mixed ESL/RTL/GL model 0
+abstraction and can be called a model at the specific level o
+abstraction (Also, it is possible to be called a model at mixed
+ESL/RTL/GL of abstraction). From now on, we will call a
+model at mixed levels of abstraction if we must clearly men-
+tion that the model is represented at the mixed levels of
+abstraction (Arbitrary design object, such as DUV or TB, can
+be called a model, but if there is no specific mention, a mode
+is defined as a design object including DUV (Design Under
+Verification) and TB (Testbench)).
+
+Transaction, which is the most important concept at ESL,
+represents an information that is defined over logically related
+multiple signals or pins as a single unit, and uses function
+calls to communicate among design objects. By contrast, the
+information on the signals or pins at RTL is represented by bi
+or bit vector only. Transaction can be defined cycle by cycle
+(we'll call this type of transaction cycle-accurate transaction,
+and ca-transaction in short), over multiple cycles (we'll cal
+this type of transaction timed transaction, cycle-count trans-
+action, or PV-T transaction and timed-transaction in short), or
+without the concept of cycles (we'll call this type of transac-
+tion untimed-transaction in short). The timed-transaction is
+represented by Transaction_name (start_time, end_time, oth-
+er_attributes. In fact, there is no standard definition about
+transaction, but itis mostly general to define and classify into
+untimed-transaction, timed-transaction, and ca-transaction
+explained above. Within the transaction, untimed-transaction
+is at the highest level of abstraction, but the least accurate in
+timing, and ca-transaction is at the lowest level of abstraction,
+but the most accurate in timing. Timed-transaction is at
+between.
+
+The refinement process is incremental so that the design
+objects at TL (Transaction-level) in VP are progressively
+refined into the design objects at RTL which have at least
+signal-level cycle accuracy. At the end of the transformation,
+design objects at TL are translated into design objects ar RTL,
+therefore the transaction-level VP is refined into the imple-
+mentable RTL model. Also, the design objects at RTL (Trans-
+action-level) in the RTL model are progressively refined into
+the design objects at GL which have at least signal-level
+timing accuracy. At the end of the transformation, design
+objects at RTL are translated into design objects ar GL, there-
+fore the RTL model is refined into an GL model. FIG. 14
+shows the example of the refinement process explained
+above.
+
+There are two objects to be designed in SOC designs, the
+firstis DUV (Design Under Verification) and the second is TB
+(Testbench). DUV is the design entity that should be manu-
+factured as chip, and TB is a SW model which represents an
+environment in which the chip is mounted and operated. TB is
+for simulating DUV. During the simulation, it is general TB
+provides stimuli to DUV, and processes the output from DUV.
+

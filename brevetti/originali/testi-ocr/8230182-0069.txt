@@ -1,0 +1,173 @@
+US 8,230,182 B2
+
+25
+
+The barrel shifter takes as its input the word selected by the
+first five bits of the 8-bit memory address. In this example, the
+8-bit address was “00000100” (as indicated in FIG. 51), The
+first five bits are “Q0000”, which is an address in the physical
+memory that holds the word
+“ArsArgArsA12Ai Ai pAgAgAzAgAsAgA3Az A) Ao”.
+
+The barrel shifter 5210 shifts the word by the required
+number of bits. The size of the required shift depends on the
+width of the narrowed memory and the number indicated by
+the last part of the address. The number of bits in the last part
+of the address is dependent on the ratio of the width of the
+words in the physical memory to the width of the words in the
+narrowed memory. In this example, the width of the physical
+memory is sixteen bits and the width of the narrowed memory
+is two bits, so the ratio is eight-to-one. Each 16-bit word in the
+physical memory contains eight 2-bit words. Therefore to
+specify any particular 2 bit word within a particular 16-bit
+word requires a number between zero and seven. When shift-
+ing to get to the specified 2-bit word, the shifts must be in
+multiples of two. A shift of zero provides the first narrow
+word, a shift of two (2=2*1) provides the second narrow
+word, a shift of four (4=2*2) provides the third narrow word,
+and so on.
+
+Expressing numbers from zero to seven in binary requires
+three bits. In this example, the 3-bit binary number is “100”.
+In binary, “100” means four. Thus the shift here must be eight
+(8=2*4). In this illustration, the shift is eight bits to the right.
+The barrel shifter then passes the two least significant bits out
+of outputs 5220 to another set of tiles 5230. The amount of the
+shift, here, by 8 bits determines what bits show up at the set of
+tiles 5230.
+
+In some embodiments, as mentioned previously the top
+tiles shown in the barrel shifter may be replaced with the
+physical memory itself, with the outputs of the memory tak-
+ing the place of the outputs of the tiles. This would reduce the
+number of connections necessary to perform such memory
+shifts. In some embodiments (with or without such reduced
+connection sets) memory narrowing may be performed in a
+single user cycle.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+
+What is claimed is:
+
+1. A method of mapping a user design with a user design
+clock cycle to an integrated circuit (IC) for implementing user
+designs, the method comprising:
+
+receiving a definition of the user design;
+
+identifying a plurality of accesses in a single user design
+
+clock cycle period to a plurality of memory ports of a
+multi-port memory defined in the user design, said
+single user design clock cycle period specifying a small-
+est periodic interval that is used in the definition of the
+user design; and
+
+mapping the plurality of identified accesses to said multi-
+
+port memory to a plurality of sequential accesses of a
+physical port of a physical memory in the IC during
+multiple periods within said single user design clock
+cycle period.
+
+2. The method of claim 1, wherein the physical port of said
+physical memory in the IC is for accessing the physical
+memory in the IC at least once per period within said single
+user design clock cycle period.
+
+35
+
+60
+
+26
+
+3. The method of claim 1, wherein a memory port of the
+plurality of memory ports of the multi-port memory corre-
+sponds to both said physical port and a particular period
+within said single user design clock cycle period.
+
+4. The method of claim 3, wherein the memory port is a first
+memory port and the particular period is a first particular
+period, wherein the multi-port memory comprises a second
+memory port corresponding to both said physical port and a
+second particular period within said single user design clock
+cycle period.
+
+5. The method of claim 4, wherein the first memory port is
+identified by a first logical port number and the second
+memory port is identified by a second logical port number,
+wherein a port with a higher logical port number corresponds
+to a later period within said single user design clock cycle
+period than a port with a lower port number.
+
+6. The method of claim 4, wherein the first memory port is
+identified by a first logical port number and the second
+memory port is identified by a second logical port number,
+wherein a port with a higher logical port number corresponds
+to an earlier period within said single user design clock cycle
+period than a port with a lower port number.
+
+7. The method of claim 1, wherein said plurality of identi-
+fied accesses is a first plurality of identified accesses, wherein
+said physical memory comprises at least two physical ports
+and said physical port is a first physical port of said physical
+memory, said method further comprising:
+
+identifying a second plurality of accesses in the single user
+
+design clock cycle period to the plurality of memory
+ports of the multi-port memory defined in the user
+design; and
+
+mapping the second plurality of identified accesses to said
+
+multi-port memory to a plurality of sequential accesses
+of a second physical port of the physical memory in the
+IC during multiple periods within the single user design
+clock cycle period.
+
+8. The method of claim 7, wherein the user design com-
+prises (i) a first logical port corresponding to both said first
+physical port and a first period within said single user design
+clock cycle period and (ii) a second logical port correspond-
+ing to both said second physical port and said first period
+within said single user design clock cycle period.
+
+9. The method of claim 7, wherein the plurality of memory
+ports is a first plurality of memory ports, wherein the user
+design comprises a second plurality of memory ports of said
+multi-port memory corresponding to the second physical port
+and said multiple periods within said single user design clock
+cycle period.
+
+10. A non-transitory computer readable medium storing a
+computer program for mapping a user design having an asso-
+ciated user design clock cycle to an integrated circuit (IC) that
+comprises reconfigurable circuits for reconfiguring a plural-
+ity of times during each user design clock cycle, said com-
+puter program comprising sets of instructions for:
+
+receiving a definition of the user design;
+
+identifying multiple accesses in a single user design clock
+
+cycle to a particular number of ports of a multi-port first
+memory of the user design, said user design clock cycle
+specifying a smallest periodic interval that is used in the
+definition of the user design; and
+
+mapping said multiple accesses to said multi-port first
+
+memory to a plurality of sequential accesses of a second
+memory in the IC through a smaller number of ports of
+the second memory of the IC than the particular number
+of ports of the multi-port first memory of the user design,
+each of said plurality of sequential accesses starting
+before an end of the single user design clock cycle.
+

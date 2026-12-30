@@ -1,0 +1,19 @@
+Patent Application Publication Jul. 11,2013 Sheet 37 0f37 US 2013/0179142 Al
+
+FIG. 30
+
+Read model for distributed-processing-based parallel
+simulation
+
+Generate design object for each of local simulations
+by partitioning model and generate extra code for
+design object for each local simulation or simulation
+environment so that extra code includes DUV and TB
+at higher abstraction level than the design object for
+the local simulation in s-DCP
+
+Compile design object for each local simulation
+
+Execute distrinuted-processing—based parallel
+simulation
+

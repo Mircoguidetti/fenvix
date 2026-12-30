@@ -1,0 +1,172 @@
+US 8,781,808 B2
+
+29
+
+as already explained, it is possible that the instrumentation
+code (62) can be written partially in HDL, and the rest of it in
+C/C++ or SystemC.
+
+For local simulations of distributed-processing-based par-
+allel simulation depicted in FIG. 8 or FIG. 32, their running
+mode can be globally synchronized such that all of local
+simulations should be either the run with expected input and
+expected output mode or the run with actual input and actual
+output mode, or their rmning mode can be individually con-
+trolled. For later case, even though the communication over-
+head and synchronization overhead may not be completely
+eliminated even in the run with expected input and expected
+output mode, itis still beneficial to reduce the communication
+overhead and synchronization overhead.
+
+FIG. 9 is a schematic diagram of an example of a cycle-
+accurate bus operation in the unit of signal at RTL and its
+corresponding cycle-accurate bus operation in the unit of
+transaction at TL.
+
+Especially, FIG. 9(c) shows timed-transaction data; FIG.
+9(b) shows ca-transaction data; and FIG. 9(a) shows signal-
+level cycle-accurate data.
+
+FIG. 10 is a schematic diagram of an example showing
+design objects in the ESL model and its corresponding design
+objects in the RTL model depicted in FIG. 3.
+
+As stated, FIG. 10 corresponds to a more specific version of
+FIG. 3. In FIG. 10, Design Object in ESL model is shown as
+DOx_es! (x is one of number 1~6) and Design Object in RTL
+model is shown as DOx_rtl (x is one of number 1~6). For iii)
+DO_t_mixed(1) in FIG. 10, it will be explained in detail with
+regard to FIG. 11.
+
+FIG. 11 is a schematic diagram of an example of a genera-
+tion of design objects DO_t_mixed(i) at mixed level of
+abstraction such that each of design objects in the ESL model
+depicted in FIG. 10 is replaced a corresponding design object
+in the RTL model.
+
+FIG. 12 is a schematic diagram of an example of an execu-
+tion of a distributed-processing-based parallel simulation
+with a RTL model as back-end simulation by using the design
+state information collected at one or more simulation times
+and periods when six independent parallel front-end simula-
+tions with six mixed design objects DO_t_mixed(1), DO_t_
+mixed(2), ..., DO_t_mixed(6) depicted in FIG. 11 are being
+executed.
+
+In FIG. 12, i) denotes front-end simulation and ii) denotes
+back-end simulation. Ina preferable embodiment, abstraction
+level of the front-end simulation (the first model) is higher
+than that of the back-end simulation (the predetermined
+model)
+
+X marks in FIG. 12 denotes that the time points are checked
+as checkpoints.
+
+Obtaining the expected inputs and the expected outputs for
+the at least one local simulation is achieved by: while execut-
+ing the distributed parallel simulation for the predetermined
+model which has the specific abstraction level, in the at least
+one local simulation, simultaneously simulating a first model
+and a local design object corresponding to the local simula-
+tion, wherein the first model is same to the predetermined
+model except that an abstraction level of the first model is
+higher than an abstraction level of the predetermined model.
+
+An example of abstraction levels are shown in FIG. 13
+which will be described later.
+
+Alternatively, obtaining the expected inputs and the
+expected outputs for the at least one local simulation com-
+prises: prior to execution of the distributed parallel simulation
+for the predetermined model which has the specific abstrac-
+tion level, while performing a simulation with a first model
+which is same to the predetermined model except that an
+
+Ne
+ca
+
+30
+
+35
+
+50
+
+30
+
+abstraction level of the first model is higher than an abstrac-
+tion level of the predetermined model, storing input informa-
+tion and output information for at least one design object
+which exist in the first model.
+
+FIG. 13 is a schematic diagram of an example of the design
+and verification process using progressive refinement from
+the initial level of abstraction to the final level of abstraction.
+
+In FIG. 13, ESL (Electronic System Level) design/verifi-
+cation, RTL (Register Transfer Level) design/verification,
+and GL (Gate Level) design/timing verification are shown in
+order.
+
+For example, the abstraction level of the first model is RTL
+(Register Transfer Level) or mixed level of RTL and GL (Gate
+level) if the abstraction level of the predetermined model is
+GL (Gate Level), or the abstraction level of the first level is
+ESL (Electronic System Level) or mixed level of ESL and
+RTL if the abstraction level of the predetermined model is
+RTL.
+
+FIG. 14 is a schematic diagram of an example ofa progres-
+sive refinement process from a RTL model to a GL model.
+
+As progress, the process goes on from ESL through mixed
+ESL/RTL, RTL, and mixed RTL/GL to GL (Gate Level).
+
+FIG. 15 is a schematic diagram of an example of a distrib-
+uted-processing-based parallel stimulation or time-sliced par-
+allel simulation with a model at lower level of abstraction
+using s-DCP or t-DCP when the verification progresses from
+the verification with a TL model to the verification with a GL
+model through the verification with a RTL model by progres-
+sive refinement. In the figure, DCP is either s-DCP or t-DCP.
+
+With regard to FIG. 10~FIG. 15, moreover, as another
+derivative, at any of times for run with actual input/output a
+different configuration for distributed-processing-based par-
+allel simulation can be made. For example, there are four
+design objects BO, B1, B2, and B3 in DUV, each of them is
+assigned to each of four simulators in four computers for
+initial distributed-processing-based parallel execution, and
+the simulation is performed up to any of times for run with
+actual input/output. From this time, only two simulators are
+available so that BO (for example, B0 is TB) is assigned to the
+first simulator, and B1, B2, and B3 are assigned to the second
+simulator (In this case, new simulation compilation may be
+necessary in some local simulations. For the example above,
+the 2nd simulator needs a new compilation for B1, B2, and
+B3). We will include this derivative in our distributed-pro-
+cessing-based parallel simulation, too.
+
+Except those cases, however, it is problematic to obtain
+s-DCP by simulating at the same level of abstraction as that o
+a model for distributed parallel simulation. In such cases, it is
+highly desirable for s-DCP to use a model at higher level o
+abstraction existed in the progressive refinement process, to
+use an optimized DUV and TB model for faster simulation, or
+to use the dynamic information collected from the simulation
+with a model at the higher level of abstraction (This is usage-
+method 3, and usage-method 4 mentioned earlier).
+
+In the case of GL timing simulation, as an example, s-DCP
+for each of local simulation could be a RTL model or a
+RTL/GL mixed model, an optimized GL model for faster
+simulation, the dynamic information collected ina RTL simu-
+lation, or the dynamic information collected in a RTL/GL
+mixed simulation (For example, the input/output information
+of all gate-level design objects gathered from each of one or
+more RTL/GL mixed models. More specifically with the
+example of previous GL model, when a GL model is DUV
+(GL)-(B(1)_gl, B(2)_g1, B(3)_gl, B(4)_gl) and a RTL model
+is DUV(RTL)=(B(1)_rtl, B(2)_rtl, B(3)_rtl, B(4)_rtl), there
+are four RTL/GL mixed models, DUV(MIXED)_4=(B(1)_
+rtl, B(2)_rtl, B@)_rtl, B¢4)_gl), DUV(MIXED)_3=(B()_
+

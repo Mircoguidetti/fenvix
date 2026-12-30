@@ -1,0 +1,19 @@
+U.S. Patent Mar. 31, 2009 Sheet 68 of 102 US 7,512,728 B2
+
+Typical Hardware/Software Co-Verification
+
+TARGET SYSTEM
+
+motherboard and peripherals
+2021
+
+Applications
+
+Solaris or NT
+PCI BUS ethernet PCI
+
+add-on card
+
+DUT (Device Under Test)
+
+FIG. 65

@@ -1,0 +1,139 @@
+US 2013/0179142 Al
+
+B(3)_esl, B(4)_esl), four mixed ESL/RTL models are con-
+structed as DUV(MIXED)_4=(B(1)_esl, B(2)_esl, B(3)_esl,
+B(4)_rtl), DUV(MIXED) 3=(B(1)_esl, B(2)_esl, B(3)_rtl,
+B(4)_esl), DUV(MIXED)_2=(B(1)_esl, B(2)_rtl, B(3)_esl,
+B(4)_esl), and DUV(MIXED)_1=(B(1)_rtl, B(2)_esl, B(3)_
+esl, B(4)_esl). The input/output information of B(1)_reliant
+be obtained in a simulation using the model DUV(MIXED)_
+1. The input/output information of B(2) reliant be obtained in
+a simulation using the model DUV(MIXED)_2. The input/
+output information of B(3)_reliant be obtained in a simula-
+tion using the model DUV(MIXED)_3. The input/output
+information of B(4)_reliant be obtained in a simulation using
+the model DUV(MIXED)_4. A combination of these four
+items of the input/output information can be used as the
+s-DCP.
+
+[0226] For an ESL simulation, any or all of a transaction
+model at a higher level than an ESL model, an ESL transac-
+tion model optimized for fast simulation, dynamic informa-
+tion obtained during an ESL simulation of a transaction
+model at a level higher than the ESL, or dynamic information
+obtained during a mixed simulation ofa TLM at a level higher
+than the ESL and a TLM at the same level as the ESL, may be
+used as an s-DCP. For instance, the dynamic information
+obtained during the mixed simulation may be the combined
+output information of all design objects at a ca-transaction
+level in respective models at a mixed level of timed-transac-
+tion/ca-transaction. When a ca-tlm is constructed as an ESL
+model DUV(ca-tlm)=(B(L)_ca-tlm, B(2)_ca-tlm, B(3)_ca-
+tlm, B(4)_ca-tlm), and a timed-tlm is constructed as ESL
+model DUV(timed-tlm)=(B(1)_timed-tlm, B(2)_timed-tlm,
+B(3)_timed-tlm, B(4) timed-tlm), four mixed timed-tlm/ca-
+tlm models can be constructed as DUV(MIXED)_4=(B(1)_
+timed-tlm, B(2)_timed-tlm, B(3)_timed-tlm, B(4)_ca-tlm),
+DUV(MIXED)_3=(B(1)_timed-tlm, B(2)_timed-tlm, B(3)_
+ca-tlm, B(4)_timed-tlm), DUV(MIXED)_2=(B(1)_timed-
+tlm, B(2)_ca-tlm, B(3)_timed-tlm, B(4)_timed-tlm), and
+DUV(MIXED)_1=(B(1)_ca-tlm, B(2)_timed-tlm, B(3)_
+timed-tlm, B(4)_timed-tlm). The output information of B)_
+ca-tlm can be obtained in the simulation using the model
+DUV(MIXED)_1 among those four mixed timed-thm/ca-tln
+models. The output information of B(2)_ca-tln can be
+obtained in a simulation using the model DUV(MIXED) 2.
+The output information of B(3)_ca-tlm can be obtained in a
+simulation using the model DUV(MIXED)_3. The output
+information of B(4)_ca-tlm can be obtained in a simulation
+using the model DUV(MIXED)_4. A combination of these
+four items of the output information can be used as the s-DCP.
+
+[0227] In another instance, the dynamic information
+obtained during the mixed simulation may be the combined
+output information of all design objects at an RTL level in
+respective mixed ca-transaction/RTL models. When a ca-tlm
+is constructed as an ESL model DUV(ca-tlm)=(B(L)_ca-tlm,
+B(2)_ca-tlm, B(3)_ca-tlm, B(4)_ca-tlm) and an RTL model is
+constructed as DUV(RTL)=(B(1)_rtl, B(2)_rtl, B@3)_rtl,
+B(4) ttl), four mixed ca-thn/RTL models can be constructed
+as DUV(MIXED)_4=(B(1)_ca-tlm, B(2)_ca-tlm, B(3)_ca-
+tlm, B(4)_rth, DUVIMIXED)_3=(B(1)_ca-tlm, B(2)_ca-
+tlm, B(3)_rtl, B(4)_ca-tlm), DUV(MIXED)_2=(B(1)_ca-
+tm, B(2)_rtl, B(3)_ca-tlm, B(4)_ca-tlm), and DUV
+(MIXED)_1=(B(L)_rtl, B(2)_ca-tlm, B(3)_ca-tlm, B(4)_ca-
+tlm). The output information of B(1)_reliant be obtained in a
+simulation using the model DUV(MIXED)_1 among those
+four mixed ca-tlm/RTL models; the output information of
+B(2)_rtl is obtained in a simulation using the model DUV
+
+Jul. 11, 2013
+
+(MIXED)_2; the output information of B(3)_rtl is obtained in
+a simulation using the model DUV(MIXED)_3; and the out-
+put information of B(4)_rtl is obtained in a simulation using
+the model DUV(MIXED)_ 4. A combination of these four
+items of the output information can be used as the s-DCP.
+[0228] In another instance, the dynamic information
+obtained during the mixed simulation may be the combined
+output information of all design objects at a GL in respective
+mixed RTL/GL models. When a GL model is constructed as
+DUV(RTL)=(B(1)_rtl, B(2)_rtl, B(3)_stl, B(4)_rtl) and DUV
+(GL)=(B(1)_gl. B(2)_gl, B(3)_g], B(4)_g)), four mixed RTL/
+GL models can be constructed as DUV(MIXED)_4=(B(1)_
+rtl, B(2)_rtl, B(3)_rtl, B(4)_gl), DUV(MIXED) 3=(B(1)_rtl,
+B(2)_rtl, B3)_gl, B(4)_rtl), DUV(MIXED)_2=(B(1)_rtl,
+B(2)_gl, B(3)_rtl, B(4)_rtl), and DUV(MIXED)_1=(B(1)_
+gl, B(2)_rtl, BG)_rtl, B(4)_rtl). The output information of
+B(1)_gl can be obtained in a simulation using the model
+DUV(MIXED)_1 among the four mixed RTL/GL models.
+The output information of B(2)_g] can be obtained in a simu-
+lation using the model DUV(MIXED)_2. The output infor-
+mation of B(3)_gl can be obtained in a simulation using the
+model DUV(MIXED)_3. The output information of B(4)_g1
+can be obtained in a simulation using the model DUV
+(MIXED) 4. A combination of these four items of the output
+information can be used as the s-DCP.
+
+[0229] As described above, when a model at a high abstrac-
+tion level, a model at one abstraction model optimized for fast
+simulation, dynamic information obtained from a simulation
+of the model at the high abstraction level, or dynamic infor-
+mation obtained from a simulation of the model at one
+abstraction level optimized for fast simulation is used as an
+s-DCP, a simulation speed is very high so that expected inputs
+and expected outputs can be obtained very quickly. At this
+time, it is an issue whether the accuracy of the s-DCP is
+satisfactory. Since there is a consistency between a high
+abstraction level model and a low abstraction level model
+under a progressive refinement process, the accuracy of an
+s-DCP obtained by executing the high abstraction level model
+can be reasonably high.
+
+[0230] If the consistency among models is perfect in the
+progressive refinement process, the entire simulation can be
+executed without using the run-with-actual input/output
+mode at all. The higher the consistency among the models, the
+more reduced the total number of cancellations of the run-
+with-actual input/output mode and the total simulation time
+for the run-with-actual input/output mode. Therefore, it is
+important to increase the consistency among the models.
+[0231] A high consistency can be maintained between
+models at adjacent abstraction levels, e.g., an RTL model and
+a ca-transaction model or an RTL model and a GL model,
+among various abstraction levels in the progressive refine-
+ment process. When the accuracy of an s-DCP obtained from
+the simulation of a model of a high abstraction level is not
+satisfactory, for example, in case of an incorrect model at the
+high abstraction level or in case of the low model or dynamic
+information accuracy in a simulation at the high abstraction
+level, a process is required for enhancing the accuracy of the
+s-DCP.
+
+[0232] The accuracy of the s-DCP may be enhanced by
+using a model with high accuracy at the high abstraction level
+from the beginning of a process. When a model at the high
+abstraction level is incorrect, the accuracy of the s-DCP can
+be enhanced by obtain a correct model through modification
+of the model and obtaining dynamic information with high
+

@@ -1,0 +1,188 @@
+US 8,941,409 B2
+
+5
+
+FIG. 38 illustrates a routing fabric section that performs
+routing and storage operations by parallel paths that includes
+a clocked storage element.
+
+FIG. 39 illustrates an example implementation for the cir-
+cuit of FIG. 38.
+
+FIG. 40 illustrates a routing fabric section that includes a
+pair of configurable master-slave latches as its clocked stor-
+age.
+
+FIG. 41 illustrates an example implementation of the cir-
+cuit of FIG. 40.
+
+FIG. 42 conceptually illustrates the operations of the cir-
+cuit of FIG. 41 based on the value of configuration signal.
+
+FIG. 43 illustrates an example of using KMUX to imple-
+ment time borrowing.
+
+FIG. 44 illustrates an example of a low power sub-cycle
+reconfigurable conduit.
+
+FIG. 45 illustrates an alternative low power sub-cycle
+reconfigurable conduit for some embodiments.
+
+FIG. 46 illustrates an arithmetic element that uses LUTs in
+the arithmetic operations.
+
+FIG. 47 illustrates an example of a routing fabric that
+includes logic carry block (LCB).
+
+FIG. 48 illustrates a LCB that does not use LUTs in its
+arithmetic operations.
+
+FIG. 49 illustrates a LCB that does not include carry look-
+ahead logic.
+
+FIG. 50 illustrates an 8-bit LCB.
+
+FIG. 51 illustrates an alternative 8-bit LCB.
+
+FIG. 52 illustrates a LCB circuit that provides a wide XOR
+output by using a dedicated XOR gate.
+
+FIG. 53 illustrates a LCB circuit that provides a wide XOR
+output by reusing XOR gates that are also used for performing
+the arithmetic operations.
+
+FIG. 54 illustrates placements of storage elements and
+arithmetic elements within the routing fabric or within the
+reconfigurable tile structure of some embodiments.
+
+FIG. 55 illustrates a process for using the storage element
+in the routing fabric to prevent bit flicker.
+
+FIG. 56 conceptually illustrates a sub-cycle reconfigurable
+circuit that is controlled by a set of select lines.
+
+FIG. 57 illustrates a gating circuit that selectively main-
+tains the select line of a previous sub-cycle.
+
+FIG. 58 illustrates an example runtime flicker prevention
+circuit that forces an RMUX/YMUX pair to select a quiet
+path.
+
+FIG. 59 illustrates another example runtime flicker preven-
+tion circuit that forces a RMUX/KMUX pair to select a quiet
+path.
+
+FIG. 60 conceptually illustrates forcing a configuration
+retrieval circuit to output zero for a configurable circuit row.
+
+FIG. 61 illustrates identifying and routing a user signal for
+forcing configuration retrieval circuits to output zero fora row
+of configurable circuits.
+
+FIG. 62 illustrates a configurable IC in which different
+rows of configurable circuits are controlled by different con-
+sort signals.
+
+FIG. 63 illustrates a process for identifying and routing a
+user signal as a “consort” signal.
+
+FIG. 64 illustrates assigning subsets of a user design to
+different rows of configurable circuits according to assign-
+ment of “consort” signals.
+
+FIG. 65 illustrates a configurable tile that is used by the
+integrated circuit of some embodiments.
+
+FIG. 66 illustrates a portion of a configurable IC of some
+embodiments.
+
+FIG. 67 illustrates a more detailed example of data between
+a configurable node and a configurable circuit arrangement
+
+10
+
+20
+
+30
+
+40
+
+45
+
+65
+
+6
+
+that includes configuration data that configures the nodes to
+perform particular operations of some embodiments.
+
+FIG. 68 illustrates a system on chip (“SoC”) implementa-
+tion of a configurable IC of some embodiments.
+
+FIG. 69 illustrates an embodiment that employs a system in
+package (“SiP’”) implementation for a configurable IC of
+some embodiments.
+
+FIG. 70 conceptually illustrates a more detailed example of
+a computing system that has an IC, which includes one of the
+invention’s configurable circuit arrangements of some
+embodiments.
+
+DETAILED DESCRIPTION
+
+In the following description, numerous details are set forth
+for purpose of explanation. However, one of ordinary skill in
+the art will realize that the invention may be practiced without
+the use of these specific details. For instance, not all embodi-
+ments of the invention need to be practiced with the specific
+number of bits and/or specific devices (e.g., multiplexers)
+referred to below. In other instances, well-known structures
+and devices are shown in block diagram form in order not to
+obscure the description of the invention with unnecessary
+detail.
+
+Some embodiments provide a configurable integrated cir-
+cuit CIC”) that includes a configurable routing fabric with
+storage elements. Examples of such storage elements include
+transparent storage elements (e.g., latches) and non-transpar-
+ent storage elements (e.g., registers). A latch is a storage
+element that can operate transparently, not needing, for
+example, a clock signal. Specifically, based on an enable
+signal, a latch either holds its output constant (i.e., is closed)
+or passes its input to its output (i.e., is open). For instance, a
+latch (1) might pass a signal on its input terminal to its output
+terminal when the enable signal is not active (e.g., when the
+signal on the enable terminal is logic low) and (2) might store
+a value and hold its output constant at this value when the
+enable signal is active (e.g., when the signal is logic high).
+Such a latch typically stores the value that it was receiving
+when the enable signal transitions from its inactive state (e.g.,
+low) to its active state (e.g., high). Some latches do not
+include a separate enable signal, instead the input signal (or
+combination of input signals) to the latch acts as an enable
+signal.
+
+A register is a storage element that cannot operate trans-
+parently. For instance, some registers operate based on a
+control signal (e.g., a periodic clock signal) received on the
+control terminal. Based on this signal, the register either holds
+its output constant or passes its input to its output. For
+instance, when the control signal makes a transition (e.g.,
+goes from logic low to logic high), the register samples its
+input. Next, when the control signal is constant or makes the
+other transition, the register provides at its output the value
+that it most recently sampled at its input. In a register, the
+input data typically must be present a particular time interval
+before and after the active clock transition. A register is often
+operated by a clock signal that causes the register to pass a
+value every clock cycle, while a latch is often controlled by a
+control signal, but this is not always have to be the case.
+
+The IC of some embodiments also includes other config-
+urable circuits for configurably performing operations (e.g.,
+logic operations). In some of these embodiments, the config-
+urable circuits of the IC are arranged in a particular manner,
+e.g., in groups of the circuits (or “tiles”) that include multiple
+inputs and outputs. In some embodiments, the configurable
+circuits and/or storage elements are sub-cycle reconfigurable
+circuits and/or storage elements that may receive different

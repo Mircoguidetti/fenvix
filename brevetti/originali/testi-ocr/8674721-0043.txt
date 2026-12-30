@@ -1,0 +1,30 @@
+U.S. Patent Mar. 18, 2014 Sheet 40 of 52 US 8,674,721 B2
+
+4100
+4110 cay
+
+OPx IPy
+Clock
+
+Figure 41A
+
+Sub-cycle 4 OPx,—> }
+
+Sub-cycle 3
+
+Sanne?
+
+Able to store new -
+data every subcycle Data available to
+aes, next input every
+
+Sub-cycle 2 : | subcycle (after
+“soneet” intial delay)
+
+Sub-cycle 1
+
+Time
+
+Space
+
+Figure 41B

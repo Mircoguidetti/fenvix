@@ -1,0 +1,64 @@
+U.S. Patent Mar. 31, 2009 Sheet 26 of 102 US 7,512,728 B2
+
+module register (clock, reset, d, q);
+input clock, d, reset;
+
+output q;°
+
+reg qs
+
+always@(posedge clock or negedge reset)
+if(@&eset)
+a= 05"
+else
+q=4
+
+endmodule
+
+module example;
+wire dl, d2, d3;
+wire ql, q2, q3;
+
+reg sigin;
+wire sigout;
+reg clk, reset;
+
+register regl (clk, reset, d1, ql);
+register reg2 (clk, reset, d2, q2);
+register reg3 (clk, reset, d3, q3);
+
+assign di = sigin ~ q3;
+assign d2 = qi ~ q3;
+assign d3 = q2 ~ q3;
+assign sigout = q3;
+
+// a clock generator
+always
+begin
+clk = 0;
+#5;
+clk = 1;
+#5;
+end
+
+//a Signal generator
+always
+begin
+
+#10;
+
+sigin = $random;
+end
+
+// initialization
+begin
+teset = 0;
+sigin = 0;
+#l;
+reset =1;
+#5;
+$monitor($time, " %b, %b", sigin, sigout);
+#1000 $finish;
+end
+end module
+FIG. 26

@@ -1,0 +1,22 @@
+U.S. Patent Mar. 20, 2012 Sheet 69 of 69 US 8,138,789 B2
+
+i=]
+19
+y
+
+64 bits
+
+encoded
+
+8 Configuration Cycles x 4 bits
+
+4505
+
+4510
+
+Figure 45
+
+non-encoded
+
+8 Configuration Cycles x 8 bits
+

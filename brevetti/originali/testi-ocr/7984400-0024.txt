@@ -1,0 +1,49 @@
+110%
+L
+
+a“
+
+“Read-Only
+Memory |
+
+_Processor(s) |Memory(RAM) = (ROM) _—
+1903, | 1108107
+Tt ba 2 L a i meee EP |
+
+“ Bus \
+
+~ 1102 ?
+So mo oot i oe met
+
+Ny | : :
+vO
+
+i |
+
+| Controller _ | Display = Storage
+i
+L
+
+=,
+
+Display & | _ Non-Volatile
+1109 Controller = = 4406
+
+ye meen et j 4 08
+
+_ UO Device(s) |
+
+1110 |
+
+i i
+Leen !
+
+FIG. 34
+
+U.S. Patent
+
+Jul. 19, 2011
+
+Sheet 22 of 22
+
+US 7,984,400 B2

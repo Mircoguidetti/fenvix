@@ -1,0 +1,184 @@
+US 8,183,882 B2
+
+29
+
+various memory units instructions to execute. The read-only-
+memory (ROM) 5420 stores static data and instructions that
+are needed by the IC 5410 and other modules of the system
+5400. The storage device 5425, on the other hand, is read-
+and-write memory device. This device is a non-volatile
+memory unit that stores instruction and/or data even when the
+system 5400 is off. Like the storage device 5425, the system
+memory 5415 is a read-and-write memory device. However,
+unlike storage device 5425, the system memory is a volatile
+read-and-write memory, such as a random access memory.
+The system memory stores some of the instructions and/or
+data that the IC needs at runtime.
+
+The bus 5410 also connects to the input and output devices
+5430 and 5435. The input devices enable the user to enter
+information into the system 5400. The input devices 5430 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, microphone, etc. The output devices 5435
+display the output of the system 5400.
+
+Finally, as shown in FIG. 54, bus 5410 also couples system
+5400 to other devices through a communication interface
+5440. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. One of ordinary skill in the art would appreciate that
+any other system configuration may also be used in conjunc-
+tion with the invention, and these system configurations
+might have fewer or additional components.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+
+We claim:
+
+1. An integrated circuit (IC) comprising:
+
+first and second groups of reconfigurable circuits,each
+
+reconfigurable circuit of the first group for performing a
+plurality of operations at a first reconfiguration rate,
+each reconfigurable circuit of the second group for per-
+
+forming a plurality of operations at a second reconfigu-
+ration, wherein the first reconfiguration rate is different
+than the second reconfiguration rate, wherein each
+reconfigurable circuit has a plurality of sets of storage
+elements that store a plurality of configuration data sets;
+and
+
+for each reconfigurable circuit, a set of configuration
+
+retrieval circuits for iteratively reading, in a looping
+manner, different sets of storage elements of the recon-
+figurable circuit in order to retrieve configuration data
+sets for reconfiguring the reconfigurable circuit.
+
+2. The IC of claim 1 wherein a particular configuration
+retrieval circuit couples its input to different sets of storage
+elements storing a plurality of configuration data sets in order
+to iteratively select a configuration data set in each of a
+plurality of periods to supply to the reconfigurable circuit.
+
+3. The IC of claim 1, wherein the first group of reconfig-
+urable circuits implements an input and output interface of the
+Ic.
+
+4. The IC of claim 3, wherein the second group of recon-
+figurable circuits implements a user design.
+
+5. The IC of claim 1 further comprising a third group of
+reconfigurable circuits for performing a set of operations at a
+third reconfiguration rate, wherein the third reconfiguration
+rate is different than the first and second reconfiguration rates.
+
+25
+
+a
+on
+
+30
+
+6. An integrated circuit (IC) comprising:
+
+a plurality of sections;
+
+each section including a plurality of reconfigurable logic
+
+circuits and a plurality of reconfigurable logic circuits
+and a plurality of reconfigurable routing circuits;
+
+each reconfigurable logic circuit for recontigurably per-
+
+forming a set of operations;
+
+each reconfigurable routing circuit for reconfigurably pro-
+
+viding different connection schemes, said recontig-
+urable routing circuits for reconfigurably connecting the
+reconfigurable logic circuits;
+
+each section storing a plurality of configuration data sets
+
+for each reconfigurable circuit;
+
+each configuration data set for a particular reconfigurable
+
+logic circuit specifying an operation that the particular
+reconfigurable logic circuit has to perform from the cir-
+cuit’s set of operations;
+each configuration data set for a particular reconfiguration
+routing circuit specifying a connection scheme for the
+particular reconfigurable routing circuit to provide;
+
+wherein the reconfigurable circuits of at least two different
+sections change configuration data sets at two different
+reconfiguration rates.
+
+7. The IC of claim 6, wherein the two different sections are
+first and second sections, wherein the two different reconfigu-
+ration rates are defined by first and second clocks, wherein the
+first clock defines the reconfiguration rate in the first section
+while the second clock defines the reconfiguration rate in the
+second section, wherein the first and second clocks are clocks
+globally distributed to the reconfigurable circuits of the
+reconfigurable IC.
+
+8. The IC of claim 7, wherein the first and second clocks
+define first and second clock domains within the IC.
+
+9. The IC of claim 7 further comprising:
+
+for each particular reconfigurable circuit, configuration
+
+data supplying circuitry for supplying configuration
+data sets to the particular reconfigurable circuit;
+
+in the first section, at least a first local signal generator for
+
+generating signals based on the first clock to control the
+configuration data supplying circuitry in the first sec-
+tion; and
+
+in the second section, at least a second local signal genera-
+
+tor for generating signals based on the second clock to
+control the configuration data supplying circuitry in the
+second section.
+
+10. The IC of claim 6, wherein specifying the connection
+scheme comprises specifying an interconnect operation for
+the particular reconfigurable routing circuit to perform within
+the reconfigurable routing circuit’s set of interconnect opera-
+tions.
+
+11. The IC ofclaim 6, wherein the reconfigurably connect-
+ing the plurality of reconfigurable logic circuits comprises
+configurably routing signals between the plurality of recon-
+figurable logic circuits.
+
+12. The IC of claim 6, wherein the plurality of reconfig-
+urable routing circuits include reconfigurable input-select
+interconnect circuits for reconfigurably selecting signals that
+are input signals to the reconfigurable logic circuits. each
+reconfigurable routing circuit for reconfigurably providing
+different connection schemes, said reconfigurable routing cir-
+cuits for reconfigurably connecting the reconfigurable logic
+circuits.
+
+13. A method for operating an integrated circuit (IC) with
+aplurality of reconfigurable circuits, the method comprising:
+
+in different sections of the IC, reconfiguring the reconfig-
+
+urable circuits at different reconfiguration rates;

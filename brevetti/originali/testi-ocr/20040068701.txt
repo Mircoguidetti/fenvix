@@ -1,0 +1,1381 @@
+US 20040068701A1
+
+(19) United States
+(12) Patent Application Publication (10) Pub. No.: US 2004/0068701 A1
+(43) Pub. Date:
+
+Chang et al.
+(54) BOOSTING SIMULATION PERFORMANCE
+BY DYNAMICALLY CUSTOMIZING
+SEGMENTED OBJECT CODES BASED ON
+STIMULUS COVERAGE
+
+(76) Inventors: Victor A. Chang, Mountain View, CA
+(US); William K. Lam, Newark, CA
+
+Apr. 8, 2004
+
+Publication Classi?cation
+(51)
+
+Int. Cl? ................................................... .. G06F 17/50
+
+(52)
+
+Us. 01. ................................................................ .. 716/4
+
+(57)
+
+ABSTRACT
+
+(US); Deepankar Bairagi, Davis, CA
+(US); Mohamed Sou?, Santa Clara, CA
+
+(Us)
+
+A method for dynamically customizing object code for
+simulation includes obtaining a statically generated object
+
+Correspondence Address:
+
+(SGO) and a ?rst test vector, segmenting the SGO With a
+marker node to generate a segmented SGO comprising a
+
+ROSENTHAL & OSHA L.L.P. / SUN
+1221 MCKINNEY, SUITE 2800
+
+plurality of SGO segments, generating a ?rst simulation
+pro?le using the segmented SGO and the ?rst test vector,
+locating a ?rst uneXercised segment of the plurality of SGO
+segments using the ?rst simulation pro?le, and generating a
+?rst reduced SGO by removing the ?rst uneXercised seg
+
+HOUSTON, TX 77010 (US)
+
+(21) Appl. No.:
+
+10/266,429
+
+(22) Filed:
+
+Oct. 8, 2002
+
+ment from the segmented SGO.
+
+ST 108
+
+START
+IDENTIFY UNEXERCISED
+SEGMENTED SGO
+SEGMENTS USING THE
+SIMULATION PROFILE
+
+ST 100
+
+II
+OBTAIN SGO
+
+ST110
+MORE TEST
+VECTORS?
+ST 102
+
+II
+SEGMENT SGO
+NO
+
+I
+ST 104
+
+II
+OBTAIN TEST VECTOR
+
+ST 106
+
+I
+
+/
+
+OBTAIN SIMULATION
+PROFILE FOR THE
+SEGMENTED SGO USING
+THE TEST VECTOR
+
+ST112
+
+GENERATE REDUCED SGO
+BY REMOVING
+UNEXERCISED SEGMENTED
+SGO SEGMENTS
+
+II
+PERFORM SIMULATION
+FOR THE REDUCED SGO
+USING THE TEST VECTOR
+
+END
+
+ST114
+
+Patent Application Publication
+
+Apr. 8,2004 Sheet 1 0f 6
+
+US 2004/0068701 A1
+
+SIMULATION DESIGN SOURCE CODE
+
+TEST VECTOR SOURCE CODE
+
+g;
+
+(E.G., VERILOG FILES, CLOCK FILES)
+
+STIMULUS COMPILER
+
+SIMULATION DESIGN COMPILER
+
+Q
+
+2
+
+TEST VECTOR OBJECT CODE
+
+SIMULATION DESIGN OBJECT CODE
+
+@
+
+H
+
+E
+
+LINKER/LOADER
+
+SIMULATOR
+
+E
+
+(PRIOR ART)
+FIGURE 1
+
+Patent Application Publication
+
+Apr. 8, 2004 Sheet 2 0f 6
+
+US 2004/0068701 A1
+
+A
+NETWORK/
+INTERNET
+
+\'—“‘____1
+
+64
+
+V
+
+E
+
+Q
+
+/ 50
+E
+
+\
+
+M
+
+V
+
+D 'wgmm
+
+@
+
+Q
+n (“w
+
+(PRIOR ART)
+FIGURE 2
+
+Patent Application Publication
+
+Apr. 8, 2004 Sheet 3 0f 6
+
+US 2004/0068701 A1
+
+SIMULATION DESIGN
+SOURCE CODE
+
+TEST VE%TO%R_SOURCE
+
+(E.G., VERILOG FILES.
+
+84 '‘
+
+CLOCK FILES)
+
+_‘
+
+MARKER NODES
+
+Q
+
+13
+\
+
+V
+
+,
+STIMULUS COMPILER
+\
+
+SIMULATION DESIGN
+
+>
+
+Q
+
+COMP'LER
+12
+'““
+
+v
+
+‘7
+
+TEST VECTOR
+
+SEGMENTED 860
+
+Q
+
+m
+V
+
+V
+
+SET OF DIRECTIVES
+
+E
+LINKER/LOADER
+
+@
+
+REDUCED SGO
+
+‘
+
+SIMULATOR
+
+Q
+
+'
+
+@
+
+FIGURE 3
+
+Patent Application Publication
+
+Apr. 8, 2004 Sheet 4 0f 6
+
+US 2004/0068701 A1
+
+II
+ST 108
+
+IDENTIFY UNEXERCISED
+SEGMENTED SGO
+SEGMENTS USING THE
+SIMULATION PROFILE
+
+ST 100
+
+OBTAIN SGO
+
+ST 110
+
+MORE TEST
+VECTORS?
+ST 102
+
+V
+SEGMENT SGO
+NO
+
+l
+ST 104
+
+>
+
+v
+
+GENERATE REDUCED SGO
+BY REMOVING
+UNEXERCISED SEGMENTED
+
+OBTAIN TEST VECTOR
+
+SGO SEGMENTS
+
+ST 106
+
+ST 112
+
+1
+ST 114
+
+PERFORM SIMULATION
+FOR THE REDUCED SGO
+USING THE TEST VECTOR
+
+OBTAIN SIMULATION
+PROFILE FOR THE
+SEGMENTED SGO USING
+THE TEST VECTOR
+
+FIGURE 4
+
+END
+
+Patent Application Publication
+
+Apr. 8, 2004 Sheet 5 0f 6
+
+US 2004/0068701 A1
+
+SEGMENTED SGO SEGMENT 1
+
+SEGMENTED SGO SEGMENT 2
+
+SEGMENTED SGO SEGMENT 3
+
+1.2.0
+
+&
+
+E
+
+MARKER NODE 1
+
+MARKER NODE 2
+
+MARKER NODE 3
+
+Q
+
+E
+
+121)
+
+SEGMENTED SGO SEGMENT 4
+
+SEGMENTED SGO SEGMENT 5
+
+SEGMENTED SGO SEGMENT 6
+
+m.
+
+@
+
+B2
+
+MARKER NODE 4
+
+MARKER NODE 5
+
+MARKER NODE 6
+
+m
+
+L38
+
+E
+
+SEGMENTED SGO SEGMENT 7
+
+SEGMENTED SGO SEGMENT 8
+
+SEGMENTED SGO SEGMENT 9
+
+m
+
+v14§
+
+152
+
+MARKER NODE 7
+
+MARKER NODE 8
+
+MARKER NODE 9
+
+1%
+
+m
+
+E
+
+SEGMENTED S60
+1 19
+
+FIGURE 5
+
+Patent Application Publication
+
+Apr. 8, 2004 Sheet 6 0f 6
+
+US 2004/0068701 A1
+
+SEGMENTED SGO SEGMENT 1
+
+SEGMENTED SGO SEGMENT 2
+
+SEGMENTED SGO SEGMENT 3
+
+w
+
+w
+
+@
+
+MARKER NODE 1
+
+MARKER NODE 2
+
+MARKER NODE 3
+
+Q
+
+E
+
+E9
+
+SEGMENTED SGO SEGMENT 5
+
+SEGMENTED SGO SEGMENT 6
+
+E5
+
+m2
+
+MARKER NODE 5
+
+MARKER NODE 6
+
+m
+
+@
+
+SEGMENTED SGO SEGMENT 7
+
+SEGMENTED SGO SEGMENT 8
+
+m
+
+@
+
+MARKER NODE 7
+
+MARKER NODE 8
+
+E
+
+@
+
+REDUCED 860
+160
+
+FIGURE 6
+
+Apr. 8, 2004
+
+US 2004/0068701 A1
+
+BOOSTING SIMULATION PERFORMANCE BY
+DYNAMICALLY CUSTOMIZING SEGMENTED
+OBJECT CODES BASED ON STIMULUS
+COVERAGE
+BACKGROUND OF INVENTION
+
+[0001] Modern high performance microprocessors have
+
+include, for example, truth tables, Boolean gates, logic
+equation, pass transistors (sWitches), etc.
+
+[0006] HDL simulations, Written using HDL languages,
+may be event-driven or cycle-based. Event-driven simula
+tors are designed to eliminate unnecessary gate simulations
+Without introducing an unacceptable amount of additional
+testing. Event-driven simulators propagate a change in state
+
+an ever-increasing number of circuit elements and an ever
+
+from one set of circuit elements to another. Event-driven
+
+rising clock frequency. Also, as the number of circuits that
+can be used in a CPU has increased, the number of parallel
+
+simulators may record relative timing information of the
+change in state so that timing and functional correctness may
+
+operations performed by the circuits has risen. Examples of
+
+be veri?ed. Event-driven simulators use event queues to
+
+efforts to create more parallel operations include increased
+pipeline depth and an increase in the number of functional
+
+order and schedule the events. Event-driven simulators
+process and settle all the active events in a time step before
+
+units in super-scalar and very-long-instruction-Word archi
+
+the simulator can move to the next time step.
+
+tectures. As CPU performance continues to increase, the
+result has been a larger number of circuits sWitching at faster
+
+rates. Thus, from a circuit design perspective, important
+considerations such as the time needed to complete a circuit
+simulation and the time needed to debug the CPU are taken
+into account.
+
+[0007]
+
+Cycle-based simulators also simulate a change in
+
+state from one set of circuit elements to another; hoWever,
+the state of an entire system is evaluated once each clock
+
+cycle. Cycle-based simulators are applicable to synchronous
+digital systems and may be used to verify the functional
+correctness of a digital design. Cycle-based simulators
+
+As each neW CPU design uses more circuits and
+
+abstract aWay the timing details for all transactions that do
+
+circuit elements, each often operating at increased frequen
+cies, the time required to simulate the circuit design
+
+not occur on a cycle boundary. Cycle-based simulators use
+
+[0002]
+
+increases. Due to the increased time for simulation, the
+number of tests, and consequently the test coverage, may
+decrease. In general, the result has been a dramatic increase
+in the logic errors that escape detection before the CPU is
+manufactured.
+[00033]
+
+Circuit simulation may occur at a “sWitch-level.”
+
+SWitch-level simulations typically include active circuit
+
+elements (e.g., transistors) and passive circuit elements (e.g.,
+resistors, capacitors, and inductors). Circuit simulation also
+may occur at a “behavioral level.” Behavioral level simu
+
+lations typically use a hardWare description language (HDL)
+that determines the functionality of a single circuit element
+or group of circuit elements.
+
+[0004] A typical behavioral level simulation language is
+“Verilog,” Which is an Institute of Electrical and Electronics
+Engineers standard. Verilog HDL uses a high-level program
+
+ming language to describe the relationship betWeen the input
+and output of one or more circuit elements. Verilog HDL
+describes on What conditions the outputs should be modi?ed
+
+and What affect the inputs have. Verilog HDL programs may
+also be used for logic simulation at the “register transfer
+level” (RTL). RTL is a programming language used to
+describe a circuit design. The RTL programs Written in
+
+Verilog go through a veri?cation process. During this pro
+cess, the Verilog design is parsed and checked for RTL style
+conformance by a style checker.
+
+[0005] Using the Verilog HDL, for example, digital sys
+tems are described as a set of modules. Each module has a
+
+port interface, Which de?nes the inputs and outputs for the
+module. The interface describes hoW the given module
+connects to other modules. Modules can represent elements
+
+of hardWare ranging from simple gates to complete systems.
+
+algorithms that eliminate unnecessary calculations to
+
+achieve improved performance in verifying system func
+tionality. Discrete component evaluations and re-evaluations
+are typically unnecessary upon the occurrence of every
+event.
+
+[0008] Cycle-based simulators typically have enhanced
+performance. Depending on the particular options used,
+cycle-based simulators can offer ?ve to ten times improve
+ment in speed and one-?fth to one-third the memory utili
+Zation over conventional, event-driven simulators. Some
+
+cycle-based simulators also offer very fast compile times.
+For very large designs, the reduced memory requirements of
+cycle-based simulators alloW a design team to simulate a
+design on almost every Workstation on their netWork.
+
+[0009] A typical simulation system (e.g., cycle-based
+simulator) is shoWn in FIG. 1. A simulation design source
+
+code (10), Which includes, for example, Verilog ?les, clock
+?les, etc., is an input into a simulation design compiler (12).
+
+The simulation design compiler (12) statically generates
+simulation design object code (14). A linker/loader (16)
+takes as input the simulation design object code (14) and a
+test vector object code (18), Which is output from a stimulus
+compiler (20). Test vector source code (22) is input into the
+
+stimulus compiler (20).
+[0010] The test vector object code (18) provides stimulus
+in the form of input signal values for the simulation Which
+is run on the simulator (24). For example, if a particular
+
+module included in the simulation design object code (14)
+includes an AND gate, the test vector object code (18) may
+provide stimulus in the form of a signal value equal to “1”
+to be sent to a pin of the AND gate at a particular time. The
+
+test vector object code (18) may also include expected
+outputs for signal values stimuli.
+[0011]
+
+The test vector object code (18) may include mul
+
+Each module can be described as an interconnection of
+sub-modules, as a list of terminal elements, or a mixture of
+both. Terminal elements Within a module can be described
+
+include a ?rst test vector to test a ?rst group of modules of
+
+behaviorally, using traditional procedural programming lan
+
+the simulation design object code (14), and a second test
+
+guage constructs such as “if” statements and assignments,
+
+vector to test a second group of modules of the simulation
+
+and/or structurally as Verilog primitives. Verilog primitives
+
+design object code (14).
+
+tiple test vectors. For example, a collective test vector may
+
+Apr. 8, 2004
+
+US 2004/0068701 A1
+
+[0012] Using the test vector (18) and the simulation design
+object code (14), the linker/loader (16) generates and loads
+an executable code (i.e., an executable program) into the
+memory of simulator (24), Where the simulation is per
+formed. Depending on implementation, the simulator may
+use typical, “standard” computer architectures, such as may
+be found in a Workstation, or may use other, “non-standard”
+
+computer architectures, such as computer architectures
+developed speci?cally for simulation or speci?cally for
+veri?cation of circuit design.
+
+?rst test vector and the segmented SGO, a ?rst reduced SGO
+
+generated by removing a ?rst unexercised segment of the
+segmented SGO using the ?rst set of directives, and a
+linker/loader con?gured to use the ?rst set of directives to
+remove the ?rst unexercised segment.
+
+[0019]
+
+In general, in one aspect, the invention relates to a
+
+computer system for dynamically customiZing object code
+for simulation. The computer system comprises a processor,
+a memory, and softWare instructions stored in the memory
+
+for enabling the computer system under control of the
+
+[0013] HoWever, regardless of Whether simulator archi
+
+processor, to perform obtaining a statically generated object
+
+tecture is standard or non-standard, certain common issues
+are typically of concern to circuit testers and/or simulation
+
+(SGO) and a test vector, segmenting the SGO With a marker
+node to generate a segmented SGO comprising a plurality of
+
+designers. One issue is the siZe of the executable code in
+connection With cache performance.
+
+segmented SGO and the test vector, locating an unexercised
+
+[0014] Typically, a CPU is able to process information
+(e.g., executable code) faster than the information can be
+accessed and transferred from the main memory to the CPU.
+To reduce the amount of time the CPU remains idle, a fast
+but typically expensive type of memory is used as a cache.
+Access times for the cache are typically substantially faster
+
+SGO segments, generating a simulation pro?le using the
+
+segment of the plurality of SGO segments using the simu
+lation pro?le, and generating a reduced SGO by removing
+the unexercised segment from the segmented SGO.
+[0020]
+
+In general, in one aspect, the invention relates to an
+
+apparatus for dynamically customiZing object code for simu
+
+than access times for the main memory.
+
+lation. The apparatus comprises means for obtaining a
+statically generated object (SGO) and a test vector, means
+
+[0015] When information requested is not found in the
+
+segmented SGO comprising a plurality of SGO segments,
+
+cache, a “cache miss” occurs. Conversely, if the information
+is found, there is a “cache hit.” When a simulation is running
+on the simulator, as cache misses increase, simulation per
+formance may be affected. As siZe of the executable code
+
+increases, often, simulation performance concerns may
+
+for segmenting the SGO With a marker node to generate a
+
+means for generating a simulation pro?le using the seg
+mented SGO and the test vector, means for locating an
+
+unexercised segment of the plurality of SGO segments using
+the simulation pro?le and means for generating a reduced
+
+SGO by removing the unexercised segment from the seg
+
+arise. For example, as less of the executable code can be
+stored and accessed from the faster cache, more of the code
+is stored and accessed in the sloWer main memory. Further
+more, longer completion times may be a concern With larger
+executable ?les.
+
+[0021] Other aspects and advantages of the invention Will
+be apparent from the folloWing description and the appended
+
+SUMMARY OF INVENTION
+
+BRIEF DESCRIPTION OF DRAWINGS
+
+[0016]
+
+In general, in one aspect, the invention relates to a
+
+method for dynamically customiZing object code for simu
+lation. The method comprises obtaining a statically gener
+ated object (SGO) and a ?rst test vector, segmenting the
+SGO With a marker node to generate a segmented SGO
+
+comprising a plurality of SGO segments, generating a ?rst
+simulation pro?le using the segmented SGO and the ?rst test
+vector, locating a ?rst unexercised segment of the plurality
+of SGO segments using the ?rst simulation pro?le, and
+generating a ?rst reduced SGO by removing the ?rst unex
+ercised segment from the segmented SGO.
+[0017]
+
+In general, in one aspect, the invention relates to a
+
+mented SGO.
+
+claims.
+
+[0022] FIG. 1 illustrates a How diagram of a typical
+simulation system.
+
+[0023]
+
+FIG. 2 illustrates a typical netWorked computer
+
+system.
+[0024]
+
+FIG. 3 illustrates a How diagram shoWing entities
+
+used in a simulation system, in accordance With one or more
+
+embodiments of the invention.
+
+[0025]
+
+FIG. 4 illustrates a sequence of operations to
+
+reduce a siZe of an executable code loaded onto a simulator,
+in accordance With one or more embodiments of the inven
+
+tion.
+
+system for dynamically customiZing a statically generated
+
+[0026]
+
+object (SGO) for a simulation. The system comprises a ?rst
+test vector for stimulating the SGO, a marker node segment
+
+Object (SGO), in accordance With one or more embodiments
+of the invention.
+
+ing the SGO to generate a segmented SGO, a ?rst set of
+
+directives generated from a ?rst simulation pro?le using the
+?rst test vector and the segmented SGO, and a ?rst reduced
+
+SGO generated by removing a ?rst unexercised segment of
+the segmented SGO using the ?rst set of directives.
+[0018]
+
+In general, in one aspect, the invention relates to a
+
+system for dynamically customiZing a statically generated
+object (SGO) for a simulation. The system comprises a ?rst
+test vector for stimulating the SGO, a marker node segment
+ing the SGO to generate a segmented SGO, a ?rst set of
+
+directives generated from a ?rst simulation pro?le using the
+
+[0027]
+
+FIG. 5 illustrates a segmented Statically Generated
+
+FIG. 6 illustrates a reduced segmented SGO, in
+
+accordance With one or more embodiments of the invention.
+
+DETAILED DESCRIPTION
+
+[0028] Speci?c embodiments of the invention Will noW be
+described in detail With reference to the accompanying
+?gures. Like elements in the various ?gures are denoted by
+like reference numerals for consistency.
+
+[0029] In the folloWing detailed description of the inven
+tion, numerous speci?c details are set forth in order to
+
+Apr. 8, 2004
+
+US 2004/0068701 A1
+
+provide a more thorough understanding of the invention.
+However, it Will be apparent to one of ordinary skill in the
+art that the invention may be practiced Without these speci?c
+details. In other instances, Well-knoWn features have not
+been described in detail to avoid obscuring the invention.
+
+obtained, the SGO is segmented (Step 102). The SGO may
+be segmented by, for example, labeling components of the
+
+[0030] The invention may be implemented on virtually
+any type computer regardless of the platform being used. For
+example, as shoWn in FIG. 2, a typical computer (50)
+
+contiguous segment that represents the component.
+
+includes a processor (52), memory (54), a storage device
+(56), and numerous other elements and functionalities typi
+
+cal of today’s computers (not shoWn). The computer (50)
+may also include input means, such as a keyboard (58) and
+a mouse (60), and an output device, such as a monitor (62).
+
+Those skilled in the art Will appreciate that these input and
+output means may take other forms in an accessible envi
+ronment. The computer (50) may be connected via a net
+Work connection (64) to a Wide Area NetWork
+(66),
+
+SGO using marker nodes. For example, a component may
+represent a Verilog module, and a marker node may be used
+to label a boundary of a particular contiguous segment of
+SGO object code With a given name, thus identifying a
+[0034]
+
+FIG. 5 shoWs a segmented SGO (119) in accor
+
+dance With one embodiment of the invention. The seg
+
+mented SGO (119) includes segmented SGO segment 1
+(120), and marker node 1 (122), Where marker node 1 (122)
+marks a boundary betWeen segmented SGO segment 1 (120)
+and segmented SGO segment 2 (124). LikeWise, marker
+node 2 (126) marks a boundary betWeen segmented SGO
+segment 2 (124) and segmented SGO segment 3 (128).
+
+such as the Internet.
+
+Segmented SGO segment 4 (132) through segmented SGO
+segment 9 (152) and marker node 3 (130) through marker
+node 9 (154) function similarly.
+
+[0031]
+
+In order to address performance issues associated
+
+[0035] Segments of the segmented SGO generated may
+
+With the siZe of executable code loaded onto a simulation
+system, entities used in a simulation system as shoWn in
+FIG. 3 may be used to reduce the siZe of the executable code
+
+have differing granularities. For example, for one embodi
+
+by dynamically customiZing a segmented Statically Gener
+ated Object (SGO). Asimulation design compiler (12) takes
+input from simulation design source code (10), Where the
+simulation design source code (10) may include items such
+
+as HDL ?les (e.g., Verilog ?les, clock ?les, etc.). The
+simulation design compiler (12) also takes input from a set
+of marker nodes (74) used to label components of the
+simulation design source code (10). The components of the
+simulation design source code (10), in accordance With one
+or more embodiments of the invention, are modules, groups
+
+of modules, or circuit elements (e.g., AND gates, OR gates,
+
+etc.). The output of the simulation design compiler (12) is a
+segmented SGO (76), Which may include one or more
+
+segments of object code, delineated and labeled by marker
+nodes inserted into the segmented SGO (76) in accordance
+With one embodiment of the invention. Each segment of
+
+object code of the segmented SGO (76) is a contiguous
+block of object code representing a component. OptimiZa
+tion manipulations of object code and/or instructions by a
+compiler (e.g., instruction scheduling) are Well knoWn to
+
+ment of the invention, a segment of the segmented SGO may
+represent a circuit element, such as an AND gate. HoWever,
+for another embodiment of the invention, a segment of the
+segmented SGO may represent one or more modules, e.g.,
+
+Verilog modules.
+[0036] Referring back to FIG. 4, in order to provide
+stimulus for the simulation, a test vector is obtained (Step
+
+104). For example, the test vector may be obtained by
+Writing test vector source code and compiling the test vector
+source code using the stimulus compiler. In accordance With
+one embodiment of the invention, a collective test vector
+
+that includes multiple test vectors may be used for the
+simulation. Aparticular test vector may be designed so as to
+
+stimulate a particular portion of the segmented SGO. For
+example, a ?rst vector may be designed to send a ?rst signal
+pulse to a particular AND gate at a ?rst time period (e.g., a
+?rst clock cycle). A second test vector may be designed to
+send a second signal pulse to a particular OR gate at a second
+
+time period (e.g., a second clock cycle).
+
+[0037] A simulation pro?le for the segmented SGO using
+the test vector is obtained (Step 106). Apro?ling tool, such
+
+those skilled in the art. In accordance With one embodiment
+
+as one of the many pro?ling tools knoWn to those skilled in
+
+of the invention, no optimiZation manipulations are per
+formed across different blocks of object code, and no
+instruction scheduling is performed Within or betWeen con
+
+the art, provides a display of expected runtime activity for
+
+tiguous blocks of object code.
+[0032] A set of directives (78) is applied to the segmented
+SGO (76) during the linking/loading phase of the simulation
+compilation. A set of directives (78) has as an input a test
+
+vector (80), Which is object code output from a stimulus
+
+computer softWare, in general, or for a simulation program,
+
+such as the segmented SGO, in particular. Typically, such
+pro?ling tools are able to provide information regarding
+Which portions of the simulation program are exercised
+
+during simulation, and the duration each portion requires for
+execution, etc.
+
+compiler (82), Which has as an input a test vector source
+
+[0038] For example, the simulation pro?le may reveal that
+object code corresponding to a NOR gate is idle (unexer
+
+code (84). The set of directives (78) used by the linker/loader
+(86) produces as output a reduced SGO (88), Which is loaded
+
+of the segmented SGO are identi?ed using the simulation
+
+as executable code onto a simulator (90).
+
+pro?le (Step 108). Because segments of the segmented SGO
+
+[0033] A sequence of operations for reducing the siZe of
+
+are labeled (using the marker nodes), a particular unexer
+cised segment may be identi?ed.
+
+the executable code loaded onto the simulator is shoWn in
+
+FIG. 4. First, the SGO is obtained (Step 100). The SGO may
+
+be obtained by, for example, creating simulation design
+source code ?les (Written in Verilog, for example, With
+
+appropriate clock ?les, etc., included), and compiling the
+simulation design source code ?les. Once the SGO is
+
+cised) during a particular time period. Unexercised segments
+
+[0039] Those skilled in the art Will appreciate that the test
+vector, in accordance With one embodiment of the present
+invention, may be included as part of a collective test vector
+that includes one or more test vectors. Therefore, a deter
+mination is made as to Whether other test vectors are
+
+Apr. 8, 2004
+
+US 2004/0068701 A1
+
+available for pro?ling the simulation (Step 110). If another
+
+[0045]
+
+test vector, e.g., the second test vector, is available for
+
+invention may include one or more of the folloWing. In one
+
+pro?ling the simulation, the next test vector is obtained (Step
+104). OtherWise, any unexercised segments of the seg
+mented SGO, and any associated marker nodes, are removed
+in order to generate the reduced SGO (Step 112). In accor
+dance With one embodiment of the invention, the linker/
+
+or more embodiments, the invention provides for reduction
+
+loader uses a set of directives to remove the unexercised
+
+improved by improving cache hit-miss ratio because remov
+ing unexercised segments of the segmented SGO leaves
+
+segments. For example, the set of directives may include a
+command to remove each unexercised segment. The set of
+
+directives is generated from the simulation pro?le.
+[0040] Because each segment is identi?ed by a node
+marker, and the pro?le simulation identi?es Which segments
+of the segmented SGO are unexercised, the set of directives
+may then identify to the linker/loader Which segments of the
+segmented SGO to remove for any particular test vector. For
+
+example, for the previous example Where the AND gate and
+the OR gate Were exercised by the ?rst test vector and the
+second test vector, the segmented SGO may also include
+other circuit elements, such as a NOR gate, Which is not
+exercised by either the ?rst test vector or the second test
+vector. Like the OR gate and the AND gate, the NOR gate
+
+Advantages of one or more embodiments of the
+
+of the siZe of the executable code (the reduced SGO) loaded
+onto a simulator, While maintaining accuracy because seg
+ments removed from the segmented SGO are unexercised
+for a particular test vector. Thus, simulation performance is
+
+more room in the cache for exercised segments. Further
+
+more, because of the reduced SGO siZe, completion time for
+the simulation is reduced. Because the segmented SGO is
+
+dynamically customiZed (by removing unexercised compo
+nents) for a particular test vector stimulus, the simulation
+design source code may therefore be compiled once, and
+afterWards for subsequent test vectors, the simulation design
+source code need not be recompiled. Thus, time-consuming
+
+recompilations of large simulation designs are avoided.
+Instead, the segmented SGO may be customiZed dynami
+
+cally, i.e., “on the ?y.”
+[0046]
+
+While the invention has been described With
+
+respect to a limited number of embodiments, those skilled in
+
+is represented by a particular segment of the segmented
+
+the art, having bene?t of this disclosure, Will appreciate that
+
+SGO, With boundaries marked by a marker node. Thus, the
+segment representing the NOR gate is not included in the
+reduced SGO because the NOR gate Was unexercised by the
+
+other embodiments can be devised Which do not depart from
+the scope of the invention as disclosed herein. Accordingly,
+
+pro?le simulation.
+[0041]
+
+Those skilled in the art Will appreciate that because
+
+granularity of segmentation is adjustable, in accordance With
+one embodiment of the invention, instead of representing
+circuit elements (such as the NOR gate), segments of
+segmented SGO and the reduced SGO may represent mod
+ules, groups of modules, or other components of the SGO.
+[0042] Removal of unexercised segments may involve
+
+reWriting of assembly level instructions and reassignment of
+resources at boundaries of components represented by unex
+
+ercised segments. For example, a portion of the segmented
+SGO may represent a register. The register is included as
+part of a ?rst segment of the segmented SGO, and the
+register performs a particular function, e.g., adds tWo num
+
+bers. HoWever, the register may also perform functions for
+other segments of the segmented SGO. For example, the
+register may also perform addition for a second segment of
+the segmented SGO. Thus, a dependency is created because
+the second segment of the segmented SGO depends upon the
+register, Which is included as part of the ?rst segment of the
+segmented SGO. In accordance With one or more embodi
+
+ments of the invention, such dependencies may require
+reassignment of resources. For example, if the ?rst segment
+of the segmented SGO is removed because the ?rst segment
+of the segmented SGO is unexercised, the register is relo
+cated to the second segment of the segmented SGO.
+[0043] FIG. 6 shoWs a reduced SGO generated from the
+segmented SGO shoWn in FIG. 5 in accordance With one
+embodiment of the invention. Note that segmented SGO
+
+segment 4 (132 in FIG. 5) and segmented SGO segment 9
+(152 in FIG. 5) have been removed from FIG. 6 as
+
+compared to FIG. 5. Both segments, being unexercised,
+Were removed during generation of the reduced SGO (160).
+[0044] Returning again to FIG. 4, once the reduced SGO
+is generated, the simulation may be performed on the
+simulator using the reduced SGO and the test vector (Step
+
+114).
+
+the scope of the invention should be limited only by the
+attached claims.
+What is claimed is:
+
+1. A method for dynamically customiZing object code for
+
+simulation, comprising:
+obtaining a statically generated object (SGO) and a ?rst
+test vector;
+segmenting the SGO With a marker node to generate a
+
+segmented SGO comprising a plurality of SGO seg
+ments;
+generating a ?rst simulation pro?le using the segmented
+SGO and the ?rst test vector;
+
+locating a ?rst unexercised segment of the plurality of
+SGO segments using the ?rst simulation pro?le; and
+
+generating a ?rst reduced SGO by removing the ?rst
+unexercised segment from the segmented SGO.
+2. The method of claim 1, further comprising:
+performing a ?rst simulation using the ?rst test vector and
+the ?rst reduced SGO.
+
+3. The method of claim 1, further comprising:
+obtaining a second test vector;
+
+generating a second simulation pro?le using the seg
+mented SGO and the second test vector;
+
+locating a second unexercised segment of the plurality of
+SGO segments using the second simulation pro?le; and
+generating a second reduced SGO by removing the sec
+ond unexercised segment from the segmented SGO.
+4. The method of claim 3, further comprising:
+performing a second simulation using the second test
+vector and the second reduced SGO.
+5. The method of claim 1, Wherein obtaining the ?rst test
+
+vector comprises:
+
+Apr. 8, 2004
+
+US 2004/0068701 A1
+
+generating a test vector executable code; and
+
+a ?rst test vector for stimulating the SGO;
+
+compiling the test vector executable code to generate the
+
+a marker node segmenting the SGO to generate a seg
+
+?rst test vector.
+
+6. The method of claim 1 Wherein removing the ?rst
+
+uneXercised segment comprises:
+generating a set of directives using the ?rst simulation
+pro?le, Wherein the set of directives comprises a com
+mand to remove the ?rst uneXercised segment; and
+
+Writing an assembly-level instruction of the segmented
+SGO using the set of directives.
+7. The method of claim 1, Wherein generating the ?rst
+reduced SGO further comprises reassigning a resource at a
+
+boundary of the ?rst uneXercised segment.
+8. The method of claim 1, Wherein segmenting the SGO
+
+comprises:
+decomposing the SGO into a plurality of components,
+Wherein each component of the plurality of components
+comprises a contiguous sequence of object code; and
+
+delineating each component of the plurality of compo
+nents using the marker node.
+9. The method of claim 8, Wherein the marker node
+comprises a label.
+10. The method of claim 8, Wherein the component
+represents a module.
+
+11. The method of claim 1, Wherein segmenting the SGO
+
+is performed using an adjustable granularity.
+12. A system for dynamically customiZing a statically
+
+generated object (SGO) for a simulation, comprising:
+a ?rst test vector for stimulating the SGO;
+a marker node segmenting the SGO to generate a seg
+
+mented SGO;
+a ?rst set of directives generated from a ?rst simulation
+
+pro?le using the ?rst test vector and the segmented
+SGO; and
+a ?rst reduced SGO generated by removing a ?rst uneX
+
+ercised segment of the segmented SGO using the ?rst
+set of directives.
+
+13. The system of claim 12, further comprising:
+a linker/loader con?gured to use the ?rst set of directives
+to remove the ?rst uneXercised segment.
+
+14. The system of claim 12, Wherein the ?rst uneXercised
+segment comprises a contiguous block of object code rep
+resenting a component.
+15. The system of claim 14, Wherein the component
+comprises a variable granularity.
+16. The system of claim 12, further comprising:
+
+mented SGO;
+a ?rst set of directives generated from a ?rst simulation
+
+pro?le using the ?rst test vector and the segmented
+
+SGO;
+a ?rst reduced SGO generated by removing a ?rst uneX
+
+ercised segment of the segmented SGO using the ?rst
+set of directives; and
+a linker/loader con?gured to use the ?rst set of directives
+to remove the ?rst uneXercised segment.
+
+19. A computer system for dynamically customiZing
+object code for simulation, comprising:
+a processor;
+
+a memory; and
+
+softWare instructions stored in the memory for enabling
+the computer system under control of the processor, to
+
+perform:
+obtaining a statically generated object (SGO) and a test
+vector;
+segmenting the SGO With a marker node to generate a
+
+segmented SGO comprising a plurality of SGO
+
+segments;
+generating a simulation pro?le using the segmented
+SGO and the test vector;
+
+locating an uneXercised segment of the plurality of
+SGO segments using the simulation pro?le; and
+generating a reduced SGO by removing the uneXer
+cised segment from the segmented SGO.
+
+20. The computer system of claim 19, further comprising
+softWare instructions to perform:
+performing a simulation using the test vector and the
+reduced SGO.
+
+21. An apparatus for dynamically customiZing object code
+for simulation, comprising
+means for obtaining a statically generated object (SGO)
+and a test vector;
+
+means for segmenting the SGO With a marker node to
+
+generate a segmented SGO comprising a plurality of
+SGO segments;
+means for generating a simulation pro?le using the seg
+mented SGO and the test vector;
+means for locating an uneXercised segment of the plural
+
+a second test vector, Wherein the second test vector and a
+
+second simulation pro?le are used to generate a second
+set of directives.
+
+17. The system of claim 16, further comprising:
+a second reduced SGO, Wherein the second reduced SGO
+
+is generated by removing a second uneXercised seg
+ment using the second set of directives.
+
+18. A system for dynamically customiZing a statically
+
+generated object (SGO) for a simulation, comprising:
+
+ity of SGO segments using the simulation pro?le; and
+means for generating a reduced SGO by removing the
+uneXercised segment from the segmented SGO.
+
+22. The apparatus of claim 21, further comprising:
+means for performing a simulation using the test vector
+and the reduced SGO.
+
+

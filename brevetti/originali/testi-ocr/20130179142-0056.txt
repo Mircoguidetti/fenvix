@@ -1,0 +1,139 @@
+US 2013/0179142 Al
+
+accuracy by simulating the correct model at the high abstrac-
+tion level. Alternatively, the s-DCP with high accuracy can be
+obtained by modifying dynamic information obtained from
+simulation of the incorrect model at the high abstraction level.
+Also, an s-DCP with high accuracy can be obtained by stati-
+cally or dynamically modifying dynamic information
+obtained from simulation of a less accurate model at the high
+abstraction level.
+
+[0233] In an example of easily building a model with high
+accuracy at the high abstraction level, a block in a model is
+decomposed into a communication module interfacing with
+other blocks in the model and an internal computation mod-
+ule. This method can be widely applied to a transaction-level
+model (TLM). Here, when the computation module is sup-
+plied with desired-level timing annotation with the computa-
+tion module, for example, written at an untimed-transaction
+level, untouched, as well as high simulation speed timing
+accuracy, e.g., cycle-by-cycle accuracy or cycle-count accu-
+racy necessary to a current module level can be accomplished
+in light of the input and output of the model. As-DCP with
+high accuracy can be obtained from such a model. Also, when
+a transactor is added to the communication module at a spe-
+cific transaction level in the model, the abstraction level of the
+module can be changed into a different abstraction level in
+light of the input and output of the model. When a high-level
+synthesis tool is used such as the Cynthesizer TLM synthesis
+tool from Forte Design, a TLM communication module can
+be synthesized to have signal-level accuracy in hardware. An
+s-DCP with high accuracy can also be obtained.
+
+[0234] Ina specific example for obtaining an s-DCP with
+high accuracy by modifying the s-DCP, a transaction in a
+model at a ca-transaction level or a timed-transaction level
+needs to meet an on-chip bus protocol, e.g., an AMBA bus
+protocol, and therefore, the accuracy of the s-DCP can be
+enhanced by modifying the s-DCP violating the bus protocol
+to comply with the bus protocol.
+
+[0235] In another specific example for obtaining an s-DCP
+with high accuracy by modifying the s-DCP, in order to
+enhance the accuracy of the s-DCP obtained from an RTL
+simulation or a mixed RTL/GL simulation for distributed-
+processing-based parallel simulation ofa GL model, accurate
+delay information may be obtained with respect to only spe-
+cific signal lines, for example, clock signal lines and/or flip-
+flop output signal lines for input information for respective
+local simulations, in a design object by analyzing an SDF,
+analyzing delay parameters of library cells, performing a GL
+timing simulation using the SDF for only a short period of
+simulation time, performing static timing analysis, or doing
+any combination of these; and the accurate delay information
+may be reflected to the s-DCP. Here, distributed parallel simu-
+lation can be performed using DPE according to some
+embodiments of the inventive concept, so that “simulation
+using DPE”, “distributed-processing-based parallel simula-
+tion”, and “distributed parallel simulation using DPE,” each
+referring to a new distributed parallel simulation proposed by
+the inventive concept. Here, examples of accurate delay infor-
+mation can include clock skew delay in a flip-flop clock input,
+clock-to-Q delays clock-to-Q(high_to_low) and clock-to-Q
+(low_to_high) for which an output of a positive-edge sensi-
+tive flip-flop changes since a rising edge of a clock input,
+clock-to-Q delays clock-to-Q(high_to_low) and clock-to-Q
+(low_to_high) for which an output of a negative-edge sensi-
+tive flip-flop changes, since a falling edge of a clock input,
+set_to_Q delay from an asynchronous set enable edge in a
+
+Jul. 11, 2013
+
+flip-flop to a time at which a flip-flop output changes, and
+reset_to_Q delay from an asynchronous reset enable edge in
+a flip-flop to a time at which a flip-flop output changes. In
+other words, a model is partitioned such that every output of
+a local design object of each local simulator can be the output
+of a flip-flop for local simulations in a GL timing simulation
+executed in distributed parallel simulation.
+
+[0236] In another specific example for obtaining an s-DCP
+with high accuracy by modifying the s-DCP, to enhance the
+accuracy of the s-DCP obtained from an ESL simulation ora
+mixed ESL/RTL simulation for distributed-processing-based
+parallel simulation ofan RTL model, accurate delay informa-
+tion, e.g., time during which an output of a flip-flop changes
+since the rising of a clock, phase difference among asynchro-
+nous clocks, etc., that does not exist in an ESL model may be
+obtained and reflected to the s-DCP.
+
+[0237] The modification of the s-DCP may be statically
+performed before the distributed parallel stimulation or, when
+necessary, dynamically performed during the distributed par-
+allel simulation, which means that the s-DCP is modified
+while the distributed parallel simulation is being executed. In
+a specific example of dynamically modifying an s-DCP when
+the s-DCP is dynamic information during distributed parallel
+simulation and using the s-DCP as an expected input or out-
+put, when an expected input and an expected output collected
+from a front-end simulation performed at a ca-transaction
+level are used in a back-end simulation performed at an RTL
+in event-driven distributed-processing-based parallel simula-
+tion, the distributed-processing-based parallel simulation is
+executed at the RTL using an expected input and an expected.
+output from an s-DCP obtained from low-accurate dynamic
+information collected from the simulation executed at the
+ca-transaction level and a result of the distributed-processing-
+based parallel simulation is dynamically reflected to enhance
+the accuracy of the s-DCP in an initial stage. For instance,
+when an RTL model is described to change a user clock, for
+example, which is a timing parameter that does not exist at the
+ca-transaction level, rising in the model 1 nanosecond (i.e., #1
+in Verilog) after a clock rising in an output of a flip-flop in the
+model, such a clock-to-Q delay event, is dynamically
+detected from the RTL simulation result in the initial stage
+and is reflected to the s-DCP collected from the ca-transaction
+level simulation, that is, a clock-to-Q delay of 1 nanosecond
+corresponding to the timing information not existing in the
+s-DCP collected from the ca-transaction simulation is
+reflected to the s-DCP, thereby enhancing the accuracy of the
+s-DCP. When an expected input and an expected output
+obtained from the s-DCP with the enhanced accuracy are used
+after the initial stage of the simulation, effective distributed-
+processing-based parallel simulation using the s-DCP with
+the enhanced accuracy becomes possible thereafter. In accor-
+dance with the method, while the simulation is executed in the
+run-with-actual input/output mode since the accuracy of the
+s-DCP is low in the initial stage, the accuracy of the s-DCP
+can be enhanced using dynamic information collected on the
+fly in the run-with-actual input/output mode, which, for
+example, may be considered as dynamic learning. Thereafter,
+the simulation is executed in the run-with-expected input/
+output mode using the s-DCP with the accuracy enhanced. As
+aresult, the use of the run-with-expected input/output mode is
+maximized in the simulation after the initial stage. Such
+scheme can be applied to distributed-processing-based paral-
+lel simulation considering the timing at the GL as well. In
+detail, during the distributed-processing-based parallel simu-
+

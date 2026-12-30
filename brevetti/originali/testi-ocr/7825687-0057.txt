@@ -1,0 +1,40 @@
+US 7,825,687 B2
+
+31
+
+b) a second interconnect circuit coupled to the first inter-
+connect circuit for retrieving configuration data sets
+from a first set of storage elements; and
+
+c) a third interconnect circuit coupled to the first intercon-
+nect circuit for retrieving configuration data sets from a
+second set of storage elements.
+
+16. The IC of claim 15, wherein the first interconnect
+circuit supplies the configuration data from the configuration
+data retrieval circuit to the particular reconfigurable circuit at
+a first rate that is faster than a second rate used by the second
+and third interconnect circuits for said retrieving the configu-
+ration data sets.
+
+10
+
+32
+
+17. The IC of claim 14, wherein the configuration data
+retrieval circuit supplies the current configuration data set
+during each reconfiguration cycle of a user-specified clock
+cycle.
+
+18. The IC of claim 17, wherein said each reconfiguration
+cycle comprises a sub-cycle of the user-specified clock cycle.
+
+19. The IC of claim 14, wherein the current configuration
+data set is different than a next configuration data set.
+
+20. The IC of claim 14, wherein the configuration data
+retrieval circuit supplies the current configuration data set at a
+faster rate than the configuration data retrieval circuit
+retrieves a next configuration data set.
+
+* * * * %

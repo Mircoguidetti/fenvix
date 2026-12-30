@@ -1,0 +1,175 @@
+US 8,781,808 B2
+
+11
+
+Still, another advantageous effect of present invention is to
+provide a systematic and consistent fast debugging method
+for correcting design errors in the entire verification phase
+from simulation-based verification to physical prototype-
+based verification.
+
+Still, another advantageous effect of present invention is to
+provide a high visibility and controllability throughout virtual
+prototypes or simulators for debugging the incorrect behavior
+of physical prototype in which DUV is operated in the in-
+circuit or in-system environment where DUV has one or more
+user clocks.
+
+As the present invention may be embodied in several forms
+without departing from the spirit or essential characteristics
+thereof, it should also be understood that the above-described
+embodiments are not limited by any of the details of the
+foregoing description, unless otherwise specified, but rather
+should be construed broadly within its spirit and scope as
+defined in the appended claims.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 is a schematic diagram of an example of the design
+verification apparatus in this present invention.
+
+FIG. 2 is another schematic diagram of an example of the
+design verification apparatus in this present invention.
+
+FIG. 3 is a schematic diagram of an example of the hierar-
+chy of an ESL model and its corresponding hierarchy of a
+RTL model.
+
+FIG. 4 is a schematic diagram of an example of the hierar-
+chy ofa RTL model and its corresponding hierarchy of a GL
+model.
+
+FIG. 5 is a schematic diagram of an example of the execu-
+tion of a distributed parallel simulation whose environment is
+consisted of two or more computers connected a computer
+network.
+
+FIG. 6 is a schematic diagram of an example of the execu-
+tion of a time-sliced parallel simulation, where t-DCP is
+obtained at the front-end simulation with a model of higher
+level of abstraction, and back-end simulation is executed in
+temporally parallel.
+
+FIG. 7 is a schematic diagram of an example of the execu-
+tion of a distributed-processing-based parallel simulation,
+where s-DCP is obtained at the front-end simulation with a
+model of higher level of abstraction, and back-end simulation
+is executed in spatially parallel.
+
+FIG. 8 is a schematic diagram of an example of the com-
+ponents consisting of the instrumentation code added for a
+parallel-processing-based distributed simulation in this
+present invention.
+
+FIG. 9 is a schematic diagram of an example of a cycle-
+accurate bus operation in the unit of signal at RTL and its
+corresponding cycle-accurate bus operation in the unit of
+transaction at TL.
+
+FIG. 10 is a schematic diagram of an example showing
+design objects in the ESL model and its corresponding design
+objects in the RTL model depicted in FIG. 3.
+
+FIG. 11 is a schematic diagram of an example of a genera-
+tion of design objects DO_t_mixed(i) at mixed level of
+abstraction such that each of design objects in the ESL model
+depicted in FIG. 10 is replaced a corresponding design object
+in the RTL model.
+
+FIG. 12 is a schematic diagram of an example of an execu-
+tion of a distributed-processing-based parallel simulation
+witha RTL model as back-end simulation by using the design
+state information collected at one or more simulation times
+and periods when six independent parallel front-end simula-
+
+20
+
+50
+
+12
+tions with six mixed design objects DO_t_mixed(1), DO_t_
+mixed(2), ..., DO_t_mixed(6) depicted in FIG. 11 are being
+executed.
+
+FIG. 13 is a schematic diagram of an example of the design
+and verification process using progressive refinement from
+the initial level of abstraction to the final level of abstraction.
+
+FIG. 14 is a schematic diagram of an example ofa progres-
+sive refinement process from a RTL model to a GL model.
+
+FIG. 15 is a schematic diagram of an example of a distrib-
+uted-processing-based parallel simulation or time-sliced par-
+allel simulation with a model at lower level of abstraction
+using s-DCP or t-DCP when the verification progresses from
+the verification with a TL model to the verification with a GL
+model through the verification with a RTL model by progres-
+sive refinement.
+
+FIG. 16 is a schematic diagram of an example of a part of
+a model for the simulation method in this present invention.
+
+FIG. 17 is a schematic diagram of an example of a part of
+the instrumentation code added to the model partially
+depicted in FIG. 16 for a distributed-processing-based paral-
+lel simulation by the verification software in this present
+invention.
+
+FIG. 18 is a schematic diagram of an example of another
+part of the instrumentation code added to the model partially
+depicted in FIG. 16 for a distributed-processing-based paral-
+lel simulation by the verification software in this present
+invention.
+
+FIG. 19 is a schematic diagram of an example of another
+part of the instrumentation code added to the model partially
+depicted in FIG. 16 for a distributed-processing-based paral-
+lel simulation by the verification software in this present
+invention.
+
+FIG. 20 is a schematic diagram of an example of a com-
+bined method of distributed-processing-based parallel execu-
+tion/singular execution.
+
+FIG. 21 is a schematic diagram of an example of the situ-
+ation in which the synchronization overhead and communi-
+cation overhead between a simulator and a hardware-based
+verification platform of simulation acceleration is reduced by
+distributed-processing-based parallel execution in this
+present invention.
+
+FIG. 22 is a schematic diagram of an example of logical
+connection topology among two or more local simulators
+installed in two or more computers for a distributed-process-
+ing-based parallel simulation in this present invention.
+
+FIG. 23 is a schematic diagram of an example of a distrib-
+uted parallel stmulation environment which is consisted of
+two or more computers and two or more simulators.
+
+FIG. 24 is an example of the overall flow diagram of the
+conventional distributed parallel simulation.
+
+FIG. 25 is an example of the overall flow diagram of the
+distributed-processing-based parallel simulation in this
+present invention.
+
+FIG. 26 is an example of the overall flow diagram for the
+execution of the local simulation for the execution of distrib-
+uted-processing-based parallel simulation in this present
+invention.
+
+FIG. 27 is another example of the overall flow diagram for
+the execution of the local simulation for the execution of
+distributed-processing-based parallel simulation in this
+present invention.
+
+FIG. 28 is an example of the overall flow diagram for the
+execution of a local simulation by a local simulator in the star
+connection topology.
+
+FIG. 29 is an example of the overall flow diagram of the
+SW sever module in a central computer in the star connection
+
+topology.
+

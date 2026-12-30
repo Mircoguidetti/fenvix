@@ -1,0 +1,154 @@
+US 7,825,687 B2
+
+25
+
+signal generators in each tile, each tile can be configured to
+operate in either a six loopered mode or an eight loopered
+mode.
+
+As mentioned above by reference to FIG. 39, each local
+sub-cycle signal generator can base its operation on a differ-
+ent global clock signal. Accordingly, each tile can be config-
+ured to operate in different modes and different clock rates.
+For instance, FIG. 48 illustrates that (1) the tiles in section
+4805 operate in an eight loopered mode that operates at a
+2*CLK1 rate; (2) the tiles in section 4810 operate in a six
+loopered mode that operates at a 2*CLK1 rate; (3) the tiles in
+section 4815 operate in an eight loopered mode that operates
+at a 2*CLK2 rate, and (4) the tiles in section 4810 operate in
+a six loopered mode that operates at a 2*CLK2 rate. In this
+example, CLK1 has a frequency that is twice CLK2.
+
+It is highly advantageous to have different sections of a
+reconfigurable IC operate at different reconfiguration rates
+through and/or through different reconfiguration sets. For
+instance, this ability allows the resources of the reconfig-
+urable IC that implement a core user design to operate at a first
+rate and/or a first looperness mode, while the resources of the
+reconfigurable IC that implement the input/output interface
+of the design to operate at a second rate and/or a second
+looperness mode.
+
+Tn some embodiments, the configurable IC that can operate
+in different loopered modes, has different number of storage
+elements for configurable circuits that are to operate in dif-
+ferent loopered modes. For instance, when the configurable
+IC in these embodiments can operate in six and eight loopered
+modes, the configurable IC will have (1) a first set of tiles that
+have six storage elements for storing the configuration values
+for each configuration bit of the configurable circuits in the
+first set of tiles, and (2) a second set of tiles that have eight
+storage elements for storing the configuration values for each
+configuration bit of the configurable circuits in the second set
+of tiles.
+
+VI. Alternative Two Tiered Structure for Retrieving Data
+
+Several circuits described above utilize a two-tiered struc-
+ture for retrieving data (e.g., configuration data, enable data,
+etc.) on a sub-cycle basis. Examples of such circuits are the
+circuits illustrated in FIGS. 26, 28, 29, 42, and 45. These
+circuits employ multiple storage elements 2625 that store
+multiple sets of data for multiple sub-cycles. They also
+include two tiers of multiplexers, where two two-to-one mul-
+tiplexers (e.g., 2640 and 2645) form the first tier and one
+two-to-one multiplexer (e.g., 2615) forms the second tier. In
+different circuits, the two tiers of multiplexers might have
+intervening circuits between them, such as pull-up transis-
+tors, AND’ ing transistors or gates, or even buffer circuits. The
+second-tier multiplexer runs at the clock rate CLK, while the
+first-tier multiplexers runs at half that rate. From the storage
+elements, these multiplexers together output data at a sub-
+cycle rate that is twice the clock rate CLK.
+
+Some embodiments that use this two-tiered structure, build
+the first tier of multiplexers into the sensing circuitry of the
+storage elements 2625. FIG. 49 illustrates an example of such
+an approach. Specifically, this figure illustrates four storage
+elements 2625a-2625d that are arranged in two columns 4950
+and 4955. Each storage element stores one logical bit of data
+in acomplementary format. This data might be configuration
+data, enable data, or any other data that needs to be provided
+to the reconfigurable IC on a sub-cycle basis.
+
+Each of the two complementary outputs of each storage
+element 2625 connects to a pair of stacked NMOS transistors
+4920 and 4925. One transistor 4925 in each stacked pair of
+NMOS transistors is part of a first tier multiplexer structure.
+
+26
+
+Specifically, in the two-tiered circuit structure 4900 illus-
+trated in FIG. 49, the first tier multiplexer structure is formed
+by the eight transistors 4925, which receive the sub-cycle
+signals STO, ST1, or the complements of these signals.
+
+Through the sub-cycle signals STO, ST1, STO, and STT, the
+multiplexer transistors 4925 selectively connect the NMOS
+transistors 4920 to the cross-coupled PMOS transistors 4905
+and 4910. One pair of PMOS transistors 4905 and 4910 exists
+in each column and form part of the sensing amplifier for the
+storage elements in that column.
+
+Specifically, when the NMOS transistors 4920 associated
+with one storage element 2625 connect to the PMOS transis-
+tors 4905 and 4910, they form a level-converting sense ampli-
+fier. This amplifier then translates the signals stored in the
+storage element to the bit lines 4935 or 4940. The circuit 4900
+provides the content of the storage elements through level-
+converting sense amplifiers, because, in some embodiments,
+the storage elements are storage cells that use a reduced
+voltage to store their data in order to conserve power. One
+such example of a reduced storage cell is provided in U.S.
+application Ser. No. 11/081,874 entitled “Method and Appa-
+ratus for Reduced Power Cell,” filed concurrently with the
+present application, now issued as US. Pat. No. 7,272,031.
+
+The bit lines 4935 and 4940 connect to the two-to-one
+multiplexer 2615. As described above, this multiplexer is
+controlled through the clock signal CLK and its complement.
+Accordingly, when the clock signals CLK and CLK, and the
+sub-cycle signals STO, ST1, STO, and STI, have the timing
+relationship illustrated in FIG. 27, the first tier multiplexer
+(formed by the transistors 4925) and the second tier multi-
+plexer 2615 operate to output data from the storage elements
+2625 at a rate that is twice the rate of the clock signal CLK.
+This outputting is analogous to how the circuit 2600 outputs
+the S1 select signal on the sub-cycle basis that is illustrated in
+FIG. 27.
+
+As mentioned above, the circuit 4900 of FIG. 49 can be
+used to provide any data on a sub-cycle basis, or any other
+reconfiguration cycle basis. By building the first multiplexer
+stage into the sense amplifier section of the storage elements,
+this circuit reduces signal path delay from the storage ele-
+ments. Also, it operates with storage elements that have less
+power consumption. Furthermore, it reduces power con-
+sumption by using NMOS transistors 4920 that are not driven
+by full voltage levels, and sharing the PMOS transistors 4905
+and 4910 that are necessary for level conversion between two
+storage elements.
+
+The two-tiered structure of the circuit 4900 of FIG. 49 can
+be easily extended to six and eight loopered structures. For a
+six loopered structure, all that needs to be done is to stack
+another pair of storage elements above elements 2625c and
+2625d, and to drive the transistors 4925 with the two sets of
+three one-hot signals illustrated in FIG. 44. Similarly, for an
+eight loopered structure, all that needs to be done is to stack
+two pairs of storage elements on top of elements 2625c and
+2625d, and to drive the transistors 4925 with the two sets of
+four one-hot signals illustrated in FIG. 41.
+
+One of ordinary skill will realize that other embodiments
+might implement the two tiered circuit 4900 differently. For
+instance, some embodiments might have one or more circuits
+between the multiplexer 2615 and the storage element section
+(.e., the section with the storage elements 2625 and their
+sense amplifiers).
+
+VII. Configurable IC and System
+
+Some embodiments described above are implemented in
+configurable IC’s that can compute configurable combina-
+tional digital logic functions on signals that are presented on

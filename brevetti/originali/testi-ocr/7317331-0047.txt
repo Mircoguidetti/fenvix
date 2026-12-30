@@ -1,0 +1,158 @@
+US 7,317,331 B2
+
+15
+
+transistors are slower than PMOS transistors in pulling a
+node to a high voltage. Thus, for instance, when the 6” input
+signal is high, the enable signal is low, and the select bits are
+O11, the pass transistors 2265-2275 start to pull node 2255
+high and to push node 2260 low. The low voltage on node
+2260, in turn, turns on the pull-up transistor 2225, which, in
+turn, accelerates the pull-up of node 2255.
+
+The output buffer inverters 2235 and 2240 are used to
+isolate the circuit 2200 from its load. These buffers are
+formed by more than one inverters in some embodiments,
+but the feedback is taken from an inverting node. The
+outputs of these buffers are the final output 2280 and 2285
+of the multiplexer/latch circuit 2200. It should be noted that,
+in some embodiments, the output buffers 2235 and 2240 are
+followed by multiple inverters.
+
+The output of each buffer 2235 or 2240 is cross-coupled
+to the input of the other buffer through a cross-coupling
+NMOS transistor 2245 or 2250. These NMOS transistors are
+driven by the enable signal. Whenever the enable signal is
+low, the cross-coupling transistors are off, and hence the
+output of each buffer 2235 or 2240 is not cross-coupled with
+the input of the other buffer. Alternatively, when the enable
+signal is high, the cross-coupling transistors are ON, which
+cause them to cross-couple the output of each buffer 2235 or
+2240 to the input of the other buffer. This cross-coupling
+causes the output buffers 2235 and 2240 to hold the value at
+the output nodes 2280 and 2285 at their values right before
+the enable signal went active. Also, when the enable signal
+goes active, the signal that drives the third set 2220 of pass
+transistors (i.e., the “AND’ing” of the complement of the
+enable signal and the first select bit S0) goes low, which, in
+turn, turns off the third pass-transistor set 2220 and thereby
+turns off the multiplexing operation of the multiplexer/latch
+circuit 2200.
+
+Some embodiments do not use the cross-coupling tran-
+sistors 2245 and 2250 at the output stage of the multiplexer/
+latch 2200. For instance, FIG. 24 illustrates an alternative
+implementation of this output stage. In this implementation,
+the transistors 2245 and 2250 have been replaced by direct
+connections between intermediate output node 2255 and
+final output node 2285 and the intermediate output node
+2260 and the final output node 2280. In this implementation,
+the output inverters 2235 and 2240 need to be weaker
+inverters so that they can be overdriven by the pass transis-
+tors 2210, 2215, and 2220 and/or the pull-up PMOS tran-
+sistors 2225 and 2230. These output buffers, however, are
+followed by other output buffering inverters in some
+embodiments.
+
+FIG. 25 illustrates yet another implementation of the
+output stage of the multiplexer/latch 2200. The cross-cou-
+pling transistors 2245 and 2250 have been eliminated in this
+implementation. In this implementation, the two output
+buffer inverters between the intermediate output nodes
+(2255 and 2260) and the final output nodes (2280 and 2285)
+are traditional CMOS inverters that are stacked on top of an
+NMOS transistor being driven by an enable signal.
+
+Specifically, the output inverter 2535 is formed by PMOS
+transistor 2505 and NMOS transistor 2510 that have their
+outputs and inputs tied (in the traditional manner for forming
+a CMOS inverter), and by an NMOS transistor 2515 that is
+being driven by the enable signal. The output inverter 2540
+is formed by PMOS transistor 2520 and NMOS transistor
+2525 that have their outputs and inputs tied, and by an
+NMOS transistor 2530 that is being driven by the enable
+signal.
+
+In addition, the input of each output inverter is tied to the
+output of the other inverter (i.e., the gates of transistors 2505
+
+15
+
+65
+
+16
+
+and 2510 are tied to the connected drains of PMOS transistor
+2520 and NMOS transistor 2525, while the gates of tran-
+sistors 2520 and 2525 are tied to the connected drains of
+PMOS transistor 2505 and NMOS transistor 2510). When
+enabled, this cross coupling establishes the latch. Specifi-
+cally, when the enable signal is not active (i.e., is low in this
+case), the output inverters 2535 and 2540 are not opera-
+tional. Alternatively, when the enable signal is high, the
+output inverters 2535 and 2540 operate to form a pair of
+cross-coupled inverters that hold and output the potential at
+nodes 2255 and 2260.
+
+In some embodiments, these output inverters 2535 and
+2540 are followed by other buffer inverters 2555 and 2560.
+Some embodiments that use the output buffers 2535 and
+2540 eliminate the pull-up PMOS transistors 2225 and 2230
+that are connected to nodes 2255 and 2260. Alternatively,
+some embodiments might add the stacked NMOS transistors
+2510 and 2515 and NMOS transistors 2525 and 2530 to the
+pull-up PMOS transistors 2225 and 2230, instead of adding
+the transistors 2515 and 2530 to inverters 2235 and 2240.
+
+The multiplexer/storage circuit 2200 of FIG. 22 needs to
+receive several select and enable signals in order to operate.
+FIGS. 26-28 illustrate how some embodiments generate
+such signals. For instance, FIG. 26 illustrates a CPL imple-
+mentation of a two tier multiplexer structure that generates
+the second signal S1 and its complement. The $1 select
+signal and its complement drive the pass transistor set 2215
+in FIG. 22. An identical circuit can be used to generate the
+third select signal $2 and the complement of this signal.
+
+As illustrated in FIG. 26, the select signal generation
+circuit 2600 can be divided into four sections, which are (1)
+storage element section 2605, (2) a first two-to-one multi-
+plexer section 2610, (3) second two-to-one multiplexer
+section 2615, and (4) pull-up PMOS transistor sections
+2620. The storage element section 2605 includes four stor-
+age elements 2625a—2625d (e.g., four SRAM cells) tha
+store four configuration bits for four sub-cycles. In other
+words, each storage element provides a configuration bi
+2630 and the complement of this bit 2635, where each such
+pair of bits provides the select bit signal S1 and its comple-
+ment during a particular sub-cycle.
+
+The second section includes two multiplexers 2640 and
+2645 that are driven by two sub-cycle signals STO and ST1
+that are offset by 90°, and the differential complement STO
+and STT of these signals. The third section is one two-to-one
+multiplexer 2615 that is driven by a clock signal CLK and
+its differential complement CLK, which operates at twice the
+frequency of the signals STO, STO, ST1, and STT. FIG. 27
+illustrates an example of the signals CLK, STO, and ST1.
+Some embodiments use the multiplexer/storage circuit 2200
+and the select-signal generator 2600 in a configurable IC that
+implements a design that has a primary clock rate of x MHZ
+(e.g., 200 MHZ) through a four sub-cycle implementation
+that effectively operates at 4x MHZ. In some of these
+embodiments, the two sub-cycle signals STO and ST1 would
+operate at x MHZ, while the clock signal CLK would
+operate at 2x MHZ.
+
+The fourth section 2620 includes two pull-up PMOS
+transistors 2685 and 2690, which are used to quickly pull-up
+the output of the multiplexer 2615 that is high. The two
+complementary outputs of the multiplexer 2615 provide the
+select signal $1 and its complement.
+
+FIG. 26 illustrates one possible implementation 2650 of
+the multiplexer 2645 and the connections of this multiplexer
+2645 and the storage elements 2625c and 2625d. As shown
+in this figure, the multiplexer 2645 can be implemented by
+four pass transistors, where two transistors 2655 and 2660
+

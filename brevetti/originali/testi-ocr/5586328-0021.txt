@@ -1,0 +1,158 @@
+5,586,328
+
+13 :
+
+(FIG. 7), the compiler can proceed with the module’s
+compilation to the runable state 104. To make the transition
+to the runable state 104, references in the ex-code of a
+module to data and procedure members imported from other
+provider modules are completed by obtaining and recording
+the addresses of such imported members. To obtain the
+address of an imported member, its provider module must
+first be compiled to the addressable state 102. Accordingly,
+the compiler determines at step 126 whether any provider
+module members are imported by the module. In the pre-
+ferred embodiment of the invention, the compiler generates
+an import address table (not shown) while compiling the
+module to the compiled state in which the compiler records
+a handle (data identifying the member and its provider
+module) for each such imported member. The compiler can
+then determine that the module imports members of other
+provider modules by traversing this table. Alternatively, the
+compiler can locate references to imported members in the
+op-cade by traversing the op-code table. At step 128, the
+compiler compiles the imported member’ s provider modules
+to the addressable state 102. Finally, at step 130, the com-
+piler completes the references to imported members, such by
+recording their addresses in the import address table. The
+module is then compiled to the runable state 104. (As shown
+at steps 116-177 of FIG. 5, before executing any procedures
+of the module, the provider modules must also be compiled
+to the runable state 104.
+
+Referring to FIGS. 3 and 4, the import table 82 (FIG. 3)
+is used according to the invention to minimize the time
+required to recompile the program after an edit. In the
+preferred embodiment of the invention, the user can further
+modify a program’s source code (e.g., the source code 50 of
+FIG. 2) after compilation using the text editor of the inte-
+grated development environment.
+
+According to the invention, only edited modules and
+modules dependent on the edited module may need to be
+recompiled. In the preferred embodiment, a separate decom-
+pilation process is automatically initiated by an edit. Mod-
+ules which have been decompiled may thereafter be recom-
+piled when the compilation process (method 110 of FIG. 5)
+is again performed, In the decompilation process, any edited
+modules are decompiled to one of the compilation states 92,
+94, 96, 98 (FIG. 4) according to the respective edit per-
+formed. Modules which are dependent on the edited module
+are decompiled to one of the intermediate compilation states
+92, 96, 98 according to the type of dependency affected by
+the edit. When later compiling any decompiled module, the
+compiler recompiles such module from the intermediate
+state to which it was decompiled.
+
+More particularly, in the case of a dependent module
+having layout dependency affected by editing (or an edited
+module whose layout is affected by an edit), such module is
+decompiled to the undeclared compilation state 92 (FIG. 4).
+Decompiling to the undeclared state is effected by deleting
+the excode table 86 and symbol table 80 for the module. In
+any later compiling involving the module, the module is
+compiled from the undeclared state as described above. This
+determines the layout of the module anew. For example, the
+module m1 52 (FIG. 2) has a layout dependency 74 on the
+OrderPair type member 64 of the module 54. After an edit
+which modifies the OrderPair type member 64, the module
+MI 54 is decompiled to the undeclared state 92 because its
+layout is affected by the edit. Because the edit affects the
+layout dependency 74 of the module 52, the module M1 52
+also is decompiled to its undeclared state 92. The modules
+M1 52, M2 54 are then recompiled from that state in a
+subsequent compilation involving these modules.
+
+5
+
+35
+
+45
+
+50
+
+14
+
+In the case of a dependent module having at most a frame
+dependency affected by editing (or an edited module whose
+procedure frames are affected by an edit) such dependent
+module is decompiled to the declared compilation state 96
+(FIG. 4). Because the layout of these modules is not affected
+by the edit, not as much of the compiling process need to be
+repeated. To decompile a module to the declared state, the
+compiler deletes its excode table 46. The symbol table 80
+(which records data relating to the module’s layout), how-
+ever, is retained. For example, the module M1 52 (FIG. 2)
+has a frame dependency 76 on the “Box” type member 66 of
+the module M3 56. After an edit which modifies the Box
+type member 66 (and doesn’t affect any layout dependency
+of the module 52), the module M1 52 is decompiled to its
+
+declared state 96, and may later be recompiled from that
+
+state.
+
+In the case of a dependent module having at most a code
+dependency affected by an edit, the dependent module is
+decompiled to the regenerate compilation state 98 (FIG. 4).
+In decompiling to the regenerate state, the compiler retains
+data in a module’s excode table relating to the local variables
+(and the local variables’ types) of the module’s procedure
+members (which determines he frames for the procedure
+members). When subsequently recompiling from the regen-
+erate state 98, the compiler again generates the ex-code for
+each of the module’s procedure members form their op-
+codes, but does not again generate data relating to the
+procedure members’ local variables. Since the local variable
+data for the module’s procedure members is not again
+generated, less compiling is required to bring a module to
+the compiled state 100 from the regenerate state 98, than
+from the declared state 96. For example, the module M1 52
+(FIG. 2) has a code dependency 78 on the “ReadPel( )”
+procedure member 68 of the module M4 58. Accordingly,
+after an edit of the module M4 58 which modifies the
+“ReadPel( )” procedure member 68, the compiler decom-
+piles the module M1 52 to the regenerate state 98, and may
+later recompile the module from that state.
+
+Referring to FIG. 11, the compiler in the preferred
+embodiment of the invention utilizes a method 200 to
+decompile a program after an edit. The method 200 mini-
+mizes recompilation of a program after an edit by decom-
+piling dependent modules to one of the undeclared, declared
+or regenerate compilation states 92, 96, or 98 (FIG. 4)
+according to the type of the module’s dependency which is
+affected by the edit. The method 200 also provides for
+continuing execution of a currently executing program, if
+possible, after an edit (such as where a new procedure can
+be added without interfering with the currently executing
+program). The method 200 therefore blocks edits which
+interfere with continuation of the current execution state of
+a program.
+
+As indicated at a step 202 of the method 200 (FIG. 11),
+decompilation is initiated by the user performing an edit to
+a program. Edits are preferably performed utilizing various
+text editing functions (e.g. conventional text editing func-
+tions such as cut, copy, paste, etc..) provided by the inte-
+grated development environment of the preferred embodi-
+ment for editing of the program’s source code. The method
+200 is preferably triggered for cach atomic edit action (i.e.
+a separate editing action, such as a cut operation or a paste
+operation of one or more words or statements of source code
+in the program). The atomic edit action changes the source
+code text of a module (the “edited module”) at the user
+interface level.
+
+The compiler next determines whether the edit would
+actually prevent continuation. To make this determination,

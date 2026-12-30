@@ -1,0 +1,162 @@
+US 8,941,409 B2
+
+47
+
+Because the positive value of clk@C enables the transmis-
+sion gate 4150 while the negative value of clk@C enables
+tri-state inverter 4145, the transmission gate 4150 and the
+tri-state inverter 4145 will not conduct current at the same
+time. So there will not be any short circuit even though their
+outputs share the same wire.
+
+When the set and reset signals are both high, whatever
+value comes in as input of NAND gate 4160 will reach the
+input of transmission gate 4150. So for the latch 4060 to
+function normally, the set and reset signals must remain high.
+
+When the configuration signal C is low and the clock signal
+is changed to high, the tri-state inverter 4125 is enabled while
+the transmission gate 4130 is disabled. At the same time, the
+tri-state inverter 4145 is disabled while the transmission gate
+4150 is enabled. As a result, the current output of multiplexer
+4110 passes transparently through the circuit section 4050 but
+stops at the tri-state inverter 4145.
+
+When the configuration signal C is low and the clock signal
+is changed from high to low, the tri-state inverter 4125 is
+disabled while the transmission gate 4130 is enabled. At the
+same time, the tri-state inverter 4145 is enabled while the
+transmission gate 4150 is disabled. As a result, the first latch
+4050 stores the output value of multiplexer 4110 when the
+clock signal transitions from high to low, while the second
+latch 4060 passes the value stored by the first latch transpar-
+ently to output 4120 of the circuit 4100.
+
+When the configuration signal C is low and the clock signal
+returns to high, the tri-state inverter 4125 is enabled while the
+transmission gate 4130 is disabled. At the same time, the
+tri-state inverter 4145 is disabled while the transmission gate
+4150 is enabled. As a result, the current output of multiplexer
+4110 passes transparently through the circuit section 4050
+and stops at the tri-state inverter 4145. The value previously
+stored in the first latch 4050 is now stored in the second latch
+4060 and provided as the output 4120 of the circuit 4100.
+
+When the configuration signal C is high, the transmission
+gates 4130 and 4150 are disabled and the tri-state inverters
+4125 and 4145 are turned on. As a result, the current output of
+multiplexer 4110 passes transparently through the circuit sec-
+tions 4050 and 4060 to reach the output 4120 of the circuit
+4100. The configuration signal C controls the behavior of the
+circuit 4100. The output 4120 of the circuit 4100 is either the
+current output of source multiplexer 4110 passed transpar-
+ently through the circuit sections 4050 and 4060 when the
+configuration signal C is high, or the output of source multi-
+plexer 4110 at the previous clock cycle stored in the master-
+slave flip flop described in sections 4050 and 4060 when the
+configuration signal C is low.
+
+In some ICs, the rising edge of the clock signal is slower
+than its falling edge. For those ICs, closing the latch 4050 or
+4060 on the rising edge of clock signal will cause a hold time
+violation because the output of the multiplexer 4110 would
+have already changed before the rising edge of clock signal.
+Unfortunately, at any given time, one of the latches in sections
+4050 and 4060 will close on the rising edge of clock signal. In
+order to mitigate the potential hold time violation, a delay
+chain (e.g., one that includes one or more inverters) is inserted
+in some embodiments into the data path between the output of
+multiplexer 4110 and the input to tri-state inverter 4125. In
+some embodiments, instead of inserting a delay chain into the
+data path following the output of the multiplexer 4110, a
+delay chain 4185 is inserted into the configuration retrieval
+circuitry of multiplexer 4110.
+
+FIG. 42 conceptually illustrates the operations of the cir-
+cuit 4100 based on the value of the configuration signal C.
+Specifically, this figure illustrates in two operational stages
+4205 and 4210 how different values of configuration signal C
+
+BR
+on
+
+w
+2
+
+48
+
+affect the behavior of the circuit 4100. In this example, the
+circuit 4100 is the same one described above by reference to
+FIG, 41. As shown in this figure, the circuit 4100 includes a
+source multiplexer 4210 and two latches 4050 and 4060.
+
+In the first stage 4205, the configuration signal C is high. As
+a result, the latches 4050 and 4060 pass the output of the
+source multiplexer 4110 transparently to the output 4120 of
+the circuit 4100. In the second stage 4210, the configuration
+signal C is low. Consequently, the latches 4050 and 4060 act
+as a master-slave flip flop 4080 (i.e., a conduit). Thus the
+output of source multiplexer 4110 received at the previous
+clock cycle is stored in the mater-slave flip flop 4080 and is
+provided as the output 4120 of the circuit 4100.
+
+The configuration signal C can be used to change the
+behavior of the circuit 4100 based on design needs. If a
+transparent connection is desirable, the configuration signal
+C will be set to high. This enables time borrowing by allowing
+signals to travel longer distance at slower clock rates. If a
+conduit is desirable, the configuration signal C will be set to
+low to turn the routing circuit 4100 into a master-slave flip
+flop. The routing circuit 4100 performs essentially the same
+functionality as the routing circuit 3900 described above by
+reference to FIG. 39. However, the routing circuit 4100 does
+not include a destination multiplexer, thus removing delay
+caused by the destination multiplexer at the output of the
+routing circuit 4100.
+
+D. Time Borrowing
+
+The technique of completing an operation of a longer com-
+putational path by borrowing time from an adjacent or neigh-
+boring shorter computational path is called time-borrowing.
+The longer computational path can complete its operation by
+a particular clock cycle as if it is able to start its computation
+at an earlier clock cycle. One way this can be done is if the
+longer computational path is able to receive its required inpu
+from the adjacent or neighboring shorter computational path
+before the start of the current clock cycle. This cannot be done
+if the storage element storing and supplying the required
+input from the adjacent shorter computational path is a con-
+ventional clocked storage element. Such a conventiona
+clocked storage element is incapable of making the required
+input available to the longer computational path ahead o
+time.
+
+Unlike a conventional clocked storage element, a config-
+urable clocked storage element, ie., KMUX as described
+above by reference to FIGS. 38-42 can support time borrow-
+ing. This is so because a KMUX can be configured in each
+clock cycle to either serve as a conduit or a transparent data
+passage, thereby allowing the longer computational path to
+receive its required input from the adjacent shorter computa-
+tional path before the start of the current clock cycle.
+
+FIG. 43 illustrates an example of using KMUX to imple-
+ment time borrowing in three operational stages 4301-4303.
+The three operational stages correspond to three consecutive
+sub-cycles from sub-cycle 0 to sub-cycle 2. The figure illus-
+trates a data path 4300 between a source circuit 4320 anda
+destination circuit 4325. The data path includes eight com-
+putational or logic elements 4311-4318 and three storage
+elements 4330, 4335, and 4340. The three storage elements
+4330, 4335, and 4340 are KMUXs that can be configured in
+each sub-cycle to either serve as a conduit or a transparent
+data passage.
+
+The three KMUXs 4330, 4335, and 4340 divides the data
+path 4300 into four computational paths 4361-4364. The first
+computational path 4361 starts at the source circuit 4320 and
+ends at the KMUX 4330 while including the logic elements
+4311 and 4312. The second computational path 4362 starts at
+the KMUX 4330 and ends at the KMUX 4335 while includ-
+

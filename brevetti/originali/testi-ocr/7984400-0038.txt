@@ -1,0 +1,157 @@
+US 7,984,400 B2
+
+27
+
+The programs described herein (such as in FIG. 3 and those
+used in connection with FIGS. 4 and 5) for designing, con-
+figuring, fabricating, operating, debugging, gathering initial
+condition signals and input signals for simulating may be
+provided over the Internet (such as through downloaded sig-
+nals) or through a storage medium such as a CD ROM, DVD,
+flash memory, or other memory. Once received, the programs
+can be stored in computer memory or other memory. In some
+embodiments, instructions to perform the functions in the
+chips are hardwired into the circuits. In other embodiments, at
+least some of the functions may be initiated through firmware
+and/software. Such firmware or software can be provided
+over the Internet or through a storage medium such as a CD
+ROM, DVD, flash memory, or other memory. In some cases,
+logic includes only circuitry and in other cases, logic includes
+circuitry that operates in response to software or firmware.
+
+The figures are schematic in nature and not intended to
+necessarily represent actual circuit layouts. Further, in actual
+implementations, there will be various additional circuitries
+in the chips and there may be circuitry between circuitry
+illustrated in the figures. The illustrated components may
+have various additional inputs and outputs. Various embodi-
+ments of the inventions may include details different than
+those illustrated and described herein.
+
+Although registers are a type of memory, they hold one bit
+at a time and the memories referred to in this disclosure hold
+more than one bit at a time. In some figures, a single register
+(or flip-flop) is illustrated as receiving an input signal. How-
+ever, these registers could represent multiple parallel registers
+receiving parallel data bits. For example, in FIG. 25, design
+register Al, stage 1 register 488, and stage 2 register 492 can
+each represent multiple parallel registers that receive parallel
+signals.
+
+In some embodiments, the bit in a register could be a
+multi-level bit that holds more than one bit worth of informa-
+tion. That is, in some cases, signals have merely a high or a
+low voltage, and in other cases, signals have multiple levels to
+represent more than two values per bit. The above described
+solutions can be modified to incorporate multi-level signal-
+ing.
+
+In some implementations, the FIFOs have a fixed depth and
+in others the FIFOs have a depth than can change after the
+fabrication or configuration. Counters may count down to
+zero or another value, or they may count up from zero or
+another value. Many of the methods of the present inventions
+may be performed with a digital processing system, such as a
+conventional, general purpose computer system. Special pur-
+pose computers which are designed or programmed to per-
+form only limited functions may also be used.
+
+If the specification states a component, feature, structure,
+or characteristic “may”, “might”, or “could” be included, that
+particular component, feature, structure, or characteristic is
+not required to be included. Ifthe specification or claim refers
+to “a” structure, that does not mean there is only one of the
+structure.
+
+One embodiment of the present invention may be a circuit
+design and synthesis computer aided design software that is
+implemented as a computer program which is stored in a
+machine readable media, such as a CD ROM or a magnetic
+hard disk or an optical disk or various other alternative storage
+devices. Further, many of the methods of the present inven-
+tion may be performed with a digital processing system, such
+as a conventional, general purpose computer system. Special
+purpose computers which are designed or programmed to
+perform only one function may also be used.
+
+FIG. 34 shows one example of a typical computer system
+which may be used with the present invention. The computer
+
+40
+
+35
+
+65
+
+28
+
+system can be used to perform logic synthesis of a design that
+is described in an HDL code. Note that while FIG. 34 illus-
+trates various components of a computer system, it is not
+intended to represent any particular architecture or manner of
+interconnecting the components as such details are not ger-
+mane to the present invention. It should be noted that the
+architecture of FIG. 34 is provided for purposes of illustration
+only and that a computer system or other digital processing
+system used in conjunction with the present invention is not
+limited to this specific architecture. It will also be appreciated
+that network computers and other data processing systems
+which have fewer components or perhaps more components
+may also be used with the present invention. The computer
+system of FIG. 34 may, for example, be an IBM or an Apple
+Macintosh computer.
+
+As shown in FIG. 34, the computer system 101, which is a
+form ofa data processing system, includes a bus 1102 which
+is coupled to a microprocessor 1103 and a ROM 1107 and
+volatile RAM 1105 and a non-volatile memory 1106. The
+microprocessor 1103, which may be a microprocessor from
+Intel or Motorola, Inc. or IBM, is coupled to cache memory
+1104. The bus 1102 interconnects these various components
+together and also interconnects these components 1103,
+1107, 1105, and 1106 to a display controller and display
+device 1108 and to peripheral devices such as input/output
+(I/O) devices which may be mice, keyboards, modems, net-
+work interfaces, printers, scanners, video cameras and other
+devices which are well known in the art. Typically, the input/
+output devices 1110 are coupled to the system through input/
+output controllers 1109. The volatile RAM 1105 is typically
+implemented as dynamic RAM (DRAM) which requires
+power continually in order to refresh or maintain the data in
+the memory. The non-volatile memory 1106 is typically a
+magnetic hard drive or a magnetic optical drive or an optical
+drive ora DVD RAM or other type of memory systems which
+maintain data even after power is removed from the system.
+Typically, the non-volatile memory will also be a random
+access memory although this is not required. While FIG. 34
+shows that the non-volatile memory is a local device coupled
+directly to the rest of the components in the data processing
+system, it will be appreciated that the present invention may
+utilize a non-volatile memory which is remote from the sys-
+tem, such as a network storage device which is coupled to the
+data processing system through a network interface such as a
+modem or Ethernet interface. The bus 1102 may include one
+or more buses connected to each other through various
+bridges, controllers and/or adapters as is well known in the
+art. In one embodiment the I/O controller 1109 includes a
+USB (Universal Serial Bus) adapter for controlling USB
+peripherals, and/or an IEEE-1394 bus adapter for controlling
+JEEE-1394 peripherals.
+
+It will be apparent from this description that aspects of the
+present invention may be embodied, at least in part, in soft-
+ware. That is, the techniques may be carried out ina computer
+system or other data processing system in response to its
+processor, such as a microprocessor, executing sequences of
+instructions contained in a memory, such as ROM 1107,
+volatile RAM 1105, non-volatile memory 1106, cache 1104
+or a remote storage device. In various embodiments, hard-
+wired circuitry may be used in combination with software
+instructions to implement the present invention. Thus, the
+techniques are not limited to any specific combination of
+hardware circuitry and software, nor to any particular source
+for the instructions executed by the data processing system. In
+addition, throughout this description, various functions and
+operations are described as being performed by or caused by
+software code to simplify description. However, those skilled
+

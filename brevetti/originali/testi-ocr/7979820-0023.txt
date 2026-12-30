@@ -1,0 +1,109 @@
+US 7,979,820 B1
+
+19
+
+method comprising simulating a circuit description to pro-
+duce a result representing the behavior of the circuit described
+in the circuit description, the simulating comprising:
+retaining at least a portion of simulation results corre-
+sponding to a first simulateable partition from a previous
+simulation time; and
+
+using the simulation results for a second simulateable par-
+
+tition at a current simulation time, wherein the second
+simulateable partition is equivalent to the first simulate-
+able partition and one or more input stimuli to the second
+simulateable partition at the current simulation time are
+approximately the same as the input stimuli to the first
+simulateable partition at the previous simulation time.
+
+10. The computer accessible medium as recited in claim 9
+wherein the second simulateable partition being equivalent to
+the first simulateable partition comprises electrical and func-
+tional equivalence.
+
+11. The computer accessible medium as recited in claim 9
+wherein simulating the circuit description further comprises
+using the simulation results from the previous simulation
+time for the first simulateable partition at the current simula-
+tion time if one or more input stimuli to the first simulateable
+partition at the current simulation time are approximately the
+same as the input stimuli to the first simulateable partition at
+the previous simulation time.
+
+12. The computer accessible medium as recited in claim 9
+wherein the simulation results are represented as one or more
+transient groups associated with the first simulateable parti-
+tion and the second simulateable partition.
+
+13. The computer accessible medium as recited in claim 12
+wherein a data structure is associated with each transient
+group, wherein the data structure comprises an internal state
+shared by the first simulateable partition and the second simu-
+lateable partition when both partitions are included in the
+same transient group.
+
+14. The computer accessible medium as recited in claim 13
+wherein the data structure further comprises one or more
+links to other transient groups, the links describing input
+stimuli to the simulateable partitions in the transient group
+that cause a transition to the other transient groups.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+20
+
+15. The computer accessible medium as recited in claim 12
+wherein the retaining comprises retaining a subset of the
+transient groups that excludes at least one of the transient
+groups.
+16. The computer accessible medium as recited in claim 15
+wherein simulating the circuit description further comprises
+maintaining one or more retention metrics, wherein the
+excluding is responsive to the retention metrics.
+17. A method comprising:
+retaining, by a computing device, at least a portion of
+simulation results corresponding to a first simulateable
+partition from a previous simulation time; and
+
+using the simulation results from the previous simulation
+time for the first stmulateable partition at the current
+simulation time, wherein one or more input stimuli to the
+first simulateable partition at the current simulation time
+are approximately the same as the input stimuli to the
+first simulateable partition at the previous simulation
+time.
+
+18. A computer accessible medium storing a plurality of
+instructions which, when executed, implement a method
+comprising simulating a circuit description to produce a
+result representing the behavior of the circuit described in the
+circuit description, the simulating comprising the method as
+recited in claim 17.
+
+19. The method as recited in claim 17 wherein the simula-
+tion results are represented as one or more transient groups
+associated with the first simulateable partition.
+
+20. The method as recited in claim 19 wherein a data
+structure is associated with each transient group, wherein the
+data structure comprises an internal state corresponding to the
+first simulateable partition.
+
+21. The method as recited in claim 20 wherein the data
+structure further comprises one or more links to other tran-
+sient groups, the links describing input stimuli to the first
+simulateable partition that cause a transition to the other
+transient groups.
+

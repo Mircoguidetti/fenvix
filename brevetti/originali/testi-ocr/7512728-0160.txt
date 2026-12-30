@@ -1,0 +1,162 @@
+US 7,512,728 B2
+
+113
+
+phase relationship (and the initial values) among the multiple
+asynchronous clocks, the speed of the logic evaluation in the
+emulator can be increased. This is accomplished with a clock
+generation logic that comprises a clock generation scheduler
+and a set of clock generation slices, where each clock gen-
+eration slice generates a clock. The clock generation sched-
+uler compares each clock’s next toggle point from the current
+time, toggles the clock associated with the winning next
+toggle point, determines the new current time, updates the
+next toggle point information for all of the clock generation
+slices, and performs the comparison again in the next evalu-
+ation cycle. In the update phase, the winning slice updates its
+register with a new next toggle point, while the losing slices
+merely updates their respective registers by adjusting for the
+new current time.
+
+I. Inter-Chip Communication
+
+Brief Background
+
+As explained in the background section above, FPGA
+chips are used in some prior art verification systems. How-
+ever, FPGA chips are limited in the number of pins. Ifa single
+chip is used, this is not a major problem. But, when multiple
+chips are used to model the any portion of the user design for
+emulation purposes, some scheme must be used to allow for
+these multiple chips to communicate with each other. For the
+most part, prior verification systems utilize dedicated hard-
+ware schemes (e.g., direct connection’s cross-bar) or TDM
+schemes (e.g., virtual wires technology). These prior art sys-
+tems suffer from high cost of providing dedicated hardware
+resources (cross-bar) and low performance due to necessary
+extra cycles (virtual wires). A more detailed explanation was
+provided in the Background of the Invention section of this
+patent application above.
+
+General Overview
+
+In accordance with one embodiment of the present inven-
+tion, an inter-chip communication system is provided which
+saves hardware costs while approaching the performance
+gains of the dedicated direct connection scheme. In this
+scheme, only those data that changed in value are transferred,
+thus saving cycles. Unlike TDM schemes, no cycles are
+wasted to transfer data that did not change value.
+
+To fully describe the inter-chip communication system in
+accordance with one embodiment of the present invention,
+imagine two FPGA chips such as chips 1565 and 1566 in FIG.
+39. These chips correspond to chips FPGA0 and FPGA2 in
+board6 at the top of the figure. Note that these chips are
+provided in the RCC hardware accelerator portion of the
+verification system for the modeling of the user design in
+hardware. Although these particular chips 1565 and 1566 are
+co-located on the same board, the inter-chip communication
+system is also applicable to chips located on different boards.
+
+The portion of the user design that is modeled in each chip
+is coupled to an inter-chip communication logic, which
+includes both a transmission logic and a reception logic. The
+portion of the user design that is coupled to the inter-chip
+communication logic includes separated connections for the
+delivery of data. Typically, these separated connections rep-
+resent the boundaries of the user design that have been sepa-
+rated due to the memory constraints of the FPGA chips. For
+example, assume that a user design is so large and compli-
+cated that a single FPGA chip is not large enough to model
+this user design-in hardware. In fact, assume that two chips
+are necessary to adequately model this user design. So, this
+user design must be divided into two portions—one portion in
+one chip and the other portion in the other second chip. The
+part where these two portions are separated represent the
+boundary. Separated connections are provided at these two
+portions at the boundaries where data needs to be communi-
+
+15
+
+40
+
+45
+
+114
+
+cated between these two portions. The inter-chip communi-
+cation logic is coupled to these various separated connections
+for the delivery and reception of data to and from other chips.
+
+The logic circuitry on these two exemplary chips are shown
+in FIGS. 98A and 98B. FIG. 98A shows the transmission side
+in one chip while FIG. 98B shows the reception side in
+another chip. Of course, the transmission circuit of FIG. 98A
+is also found in the chip associated with FIG. 98B when the
+chip of FIG. 98B needs to transfer data to the chip associated
+with FIG. 98B. In this case, the chip associated with FIG. 98A
+also includes reception circuitry, one embodiment of which is
+found in FIG. 98B.
+
+When any data that reaches the inter-chip communication
+system changes in value, the inter-chip communication logic
+detects this event change and proceeds to schedule a time
+when this changed data can be transmitted to the designated
+chip. Two key components of this logic circuitry are the event
+detector and the packet scheduler. An exemplary event detec-
+tor is item 3030 and an exemplary packet scheduler is item
+3036 in FIG. 98A. With these and other logic components,
+one chip is able to deliver data to another chip whenever any
+change in data values is detected.
+
+As mentioned above, the separated connections are
+coupled to the inter-chip communication logic. When any
+change in value in the data at these separated connections is
+detected by the event detector, the inter-chip communication
+logic proceeds to schedule the delivery of these changed data
+to the other chip.
+
+The delivery of the data from one chip to another is aecom-
+plished through packets. A packet includes a header and one
+or more payload data (or signal values representing the data
+that changed). More will be discussed below on the use of the
+header and payload information in the packets.
+
+Once the event detector detects an “event” (change in val-
+ues), the packet scheduler gets involved. In one embodiment,
+the packet scheduler uses one form of a token ring method to
+deliver the data across the chip boundaries. When the packet
+scheduler receives a token and detects an event, the packet
+scheduler “grabs” the token and schedules the transmission of
+this packet in the next packet cycle. If, however, the packet
+scheduler receives the token but does not detect an event, it
+will pass the token to the next packet scheduler. At the end of
+each packet cycle, the packet scheduler that grabbed the token
+will pass the token to the next logic associated with another
+packet.
+
+With this implementation, the packet scheduler skips idle
+packets (i.e., those signal groups which did not change in
+value) and prevents them from being delivered to another
+chip. Also, this scheme guarantees that all event packets have
+a fair chance to be delivered to the other designated chip.
+
+Chip Boundaries and Limitations
+
+Returning to FIGS. 98A and 98B and the illustrative
+example of the two chips used to model the user design, the
+right side of FIG. 98A shows the chip boundary for the first
+chip which includes the transmission logic shown therein,
+while the left side of FIG. 98B shows the chip boundary for
+the second chip which includes the reception logic shown
+therein. This is the separation that was made by the RCC
+system during the automatic component type and hardware/
+software modeling steps early on, which was described in
+another section of this patent application. The separated con-
+nections associated with both the left and right side of this
+boundary can number in the hundreds. After all, an otherwise
+single user design was split up into two portions just because
+the FPGA chip is not large enough in capacity to hold the
+hardware model of that user design. Depending on where the
+split was made, possibly hundreds to thousands of connec-

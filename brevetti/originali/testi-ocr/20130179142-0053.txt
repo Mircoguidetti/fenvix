@@ -1,0 +1,139 @@
+US 2013/0179142 Al
+
+expected input/output mode and/or the run-with-actual input/
+output mode, the performance of the simulation can be
+greatly increased.
+
+[0209] Some specific examples of an s-DCP include input/
+output information corresponding to at least one design
+object in a DUV and TB, a simulation model which includes
+DUV and TB and is described at a higher abstraction level
+than the DUV and TB, and a whole model for DUV and TB
+which is optimized for fast simulation. When the boundaries
+of portions of design such as local design objects run by local
+simulators, which are defined for local simulations in a dis-
+tributed parallel simulation, do not coincide with the bound-
+aries of design objects, e.g., modules in Verilog design, enti-
+ties in VHDL design, and sc_modules in SystemC design, in
+a DUV, an s-DCP includes the input/output information cor-
+responding to the local design objects for the local simula-
+tions.
+
+[0210] Indistributed parallel simulation using the s-DCP to
+minimize communication overhead and synchronization
+overhead, a point of mismatch between expected output and
+actual output may be different among local design objects
+executed by respective local simulators. In this case, all of the
+local simulators need to operate in the run-with-actual input/
+output mode requiring communication and synchronization,
+starting from an earliest point t_e among two or more points
+of mismatch between expected output and actual output.
+Accordingly, local simulations that have advanced further
+than the earliest mismatch point t_e are required to be rolled
+back. For instance, in response to first through fourth design
+objects being executed in a simulation without communica-
+tion and synchronization up to simulation times of 1,000,000
+nanoseconds (ns), 1,000,010 ns, 1,000,020 ns, and 1,000,030
+ns, respectively, and the earliest mismatch point t_e is 1,000,
+000th ns, local simulations for the respective second through
+fourth design objects can be rolled back to the point of 1,000,
+000th ns and all local simulations for the respective design
+objects can be executed in the run-with-actual input/output
+mode from the point of 1,000,000th ns to a subsequent can-
+cellation point of a run-with-actual input/output mode from
+which communication and/or synchronization are not
+required. The rollback may be carried out using simulation
+save/restart feature. There are two simulation save/restart
+methods. The first method includes saving a simulation state
+periodically or at one or more specific time points and reload-
+ing and re-executing it during simulation. The second method
+includes saving a design state, i.e., state information of a
+design object, periodically or at one or more specific time
+points or periods and reloading and re-executing it.
+
+[0211] As described above, to make the simulation save/
+restart feature possible, a process of saving a simulation state
+or a design state periodically or at one or more specific time
+points or periods is needed. This process is referred to as a
+checkpoint process or “checkpointing.” Here, a checkpoint is
+generated through the process. Checkpoints can include one
+or more specific time points or periods at which a simulation
+state or a design state is saved and at which re-simulation is
+started. In response to the rollback being performed, a roll-
+back point to which simulation is rolled back is not an earliest
+point t_est among points of mismatch between expected out-
+put and actual output but instead includes a checkpoint which
+is the same as the earliest mismatch point t_est or closest to
+the earliest mismatch point t_est in a direction toward the
+past.
+
+Jul. 11, 2013
+
+[0212] Anexpected input/output used to minimize commu-
+nication overhead and synchronization overhead in distrib-
+uted-processing-based parallel simulation may be repre-
+sented in a signal of a bit/bit-vector type or a transaction of a
+high-abstraction data structure type, such as a record type.
+[0213] A transaction may include a cycle-by-cycle transac-
+tion or a cycle-count transaction. Therefore, a comparison
+between an expected input and an actual input or between an
+expected output and an actual output may be performed at a
+different abstraction level, such as at a signal level, at a cycle-
+by-cycle transaction level, or at a cycle-count transaction
+level, depending on the abstraction level of a model. There-
+fore, a comparison between an expected input and an actual
+input, or between an expected output and an actual output, can
+cover the comparison performed at the signal level, the com-
+parison performed at the cycle-by-cycle transaction level, the
+comparison performed at the cycle-count transaction level,
+and/or the comparison performed at an untimed transaction
+level.
+
+[0214] A distributed parallel simulation method according
+to some embodiments of the inventive concept is referred to
+as a distributed parallel execution method using an s-DCP, a
+DPE method, or a distributed-processing-based parallel
+simulation method. In other words, a DPE method or a dis-
+tributed-processing-based parallel simulation method is not a
+conventional distributed parallel simulation method but is
+instead a distributed parallel simulation method that is pro-
+posed by the inventive concept to minimize communication
+overhead and synchronization overhead in a distributed simu-
+lation by using an expected input and an expected output
+obtained using an s-DCP.
+
+[0215] ‘To maximize the performance of a distributed par-
+allel execution method using an s-DCP, a relevant feature is to
+minimize the number of times of cancellation of the run-with-
+actual input/output mode and the sum of periods of time from
+an application of the run-with-actual input/output mode to a
+cancellation thereof, i.e., an entire time during which a simu-
+lation is executed in the run-with-actual input/output mode.
+When minimizing in this manner, the accuracy of the s-DCP
+used to obtain the expected input and output is critical. When
+the accuracy of the s-DCP increases, a running time of the
+run-with-actual input/output mode in an entire simulation
+time decreases while a running time of the run-with-expected
+input/output mode increases, so that communication over-
+head and synchronization overhead, which is a crucial factor
+limiting the performance of a distributed parallel simulation,
+can be dramatically reduced. As a result, the performance of
+the distributed parallel simulation is greatly increased.
+[0216] As well as the accuracy of the s-DCP, a period of
+time taken to acquire the s-DCP, i.e., s- DCP the acquisition
+time is also important. ‘The accuracy of the s-DCP is highest
+when expected inputs and/or expected outputs for local
+design objects are obtained from the simulation of a model at
+one abstraction level, but the s-DCP acquisition time is long,
+which could be problematic in the majority of cases.
+
+[0217] However, such approach of acquiring an s-DCP
+from the simulation of'a model at one abstraction level is very
+efficient in case of regression test with respect to the exami-
+nation of backward compatibility, when design is changed
+very locally, or when a previously acquired s-DCP is reused in
+a repetitive simulation using a TB.
+
+[0218] In most case, a regression test is passed with no
+design errors detected. Therefore, when a distributed parallel
+simulation or a combination of distributed parallel simulation

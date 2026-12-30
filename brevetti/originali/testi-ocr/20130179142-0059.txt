@@ -1,0 +1,143 @@
+US 2013/0179142 Al
+
+simulation time of 1,000,002 ns with the second and third
+local simulations respectively having design objects Y and Z
+as local design objects, instead of transmitting data of 256 bits
+made of the decimal number 1 of A[127:0] of 128 bits and the
+decimal number 256 of B[127:0] of 128 bits, the first local
+simulation compares the decimal number 1 of A[127:0] of
+128 bits and the decimal number 256 of B[127:0] of 128 bits
+with the decimal number 0 of A[127:0] of 128 bits and the
+decimal number 0 of B[127:0] of 128 bits, which are used at
+the previous simulation time of 1,000,000 ns. Only two types
+of information are transmitted: information about a different
+logic value and position information thereof, i.e, 1 corre-
+sponding to a value of the zero-th bit A[O] and 0 correspond-
+ing to the position of the zero-th bit, and 1 corresponding to a
+value of the eighth bit B[0] and 8 corresponding to the posi-
+tion of the eighth bit. This is an effective method of signifi-
+cantly reducing communication overhead without using
+expected inputs and expected outputs.
+
+[0258] FIG.5 is aconceptual diagram of the hierarchy ofan
+ESL model 37 and its corresponding hierarchy of an RTL
+model 40. The ESL model 37 may be used as a high abstrac-
+tion level model MODEL_DUV(HIGH). It includes an on-
+chip bus 42 and a plurality of design objects 38 intercon-
+nected to each other via the on-chip bus 42. The design
+objects 38 represent design blocks.
+
+[0259] The RTL model 40 may be used as a low abstraction
+level model MODEL _DUV(LOW). The RTL model 40
+includes an on-chip bus design object 420 including a bus
+arbiter and an address decoder and a plurality of design
+objects 380 through 385. The design objects 380 through 385
+each includes at least one design module 39. The design
+objects 38 representing a design block may correspond to the
+design objects 380 through 385 representing a design module.
+[0260] FIG. 6is aconceptual diagram ofthe hierarchy of an
+RTL model 37 and its corresponding hierarchy of a GL model
+370. The RTL model 37 may be used as the high abstraction
+level model MODEL_DUV(HIGH). It includes an on-chip
+bus 42 anda plurality of design objects 38. The design objects
+38 represent design blocks.
+
+[0261] The GL model 370 includes a design object 387
+representing an additional hierarchical structure including a
+boundary scan cell. The design object 387 represents a design
+module that does not exist in the RTL model 37 but exists in
+the GL model 370. The design object 387 may include an
+on-chip bus 42 and a plurality of design objects 38 represent-
+ing a design block.
+
+[0262] FIG. 7 is a conceptual diagram of a computer net-
+work including a plurality of computers 100-1 through 100-1
+that can execute a distributed parallel simulation according to
+some embodiments of the inventive concept. The computers
+100-1 through 100-I are connected by a network for the
+execution of distributed parallel simulation. The computers
+100-1 through 100-I include a simulator 343 that can perform
+a local simulation in a distributed parallel simulation envi-
+ronment. Reference numerals 380-1 through 380-I denote
+local design objects, respectively.
+
+[0263] Verification S/W 30 may be installed in all of the
+computers 100-1 through 100-1 or only in the computer 100-
+1. Each of the computers 100-1 through 100-I is an example
+of a design verification apparatus.
+
+[0264] FIGS. 8A and 8B are conceptual diagrams of an
+example in which a t-DCP is obtained in a front-end simula-
+tion using a model at a high abstraction level and a rear-end
+simulation using a model at a low abstraction level is carried
+
+Jul. 11, 2013
+
+out by TPE. FIG. 8A shows a state (information) saving point
+s(tn) in each simulation time “tn” in the front-end simulation
+of the model high abstraction level. FIG. 8B shows a time-
+sliced parallel simulation period.
+
+[0265] FIGS. 9A and 9B are conceptual diagrams of an
+example in which an s-DCP is obtained in a front-end simu-
+lation using a model at a high abstraction level and a rear-end
+simulation using a model at a low abstraction level carried out
+by DPE. FIG. 9A shows simulation time in a process of
+obtaining the s-DCP in the front-end simulation of a high
+abstraction level model. FIG. 9B shows simulation time in the
+DPE of the front-end simulation of the high abstraction level
+model.
+
+[0266] FIG. 10 is a conceptual diagram of components
+included in a set of extra code added for a distributed-pro-
+cessing-based parallel simulation according to some embodi-
+ments of the inventive concept. FIG. 10 schematically shows
+an example of the components constituting a behavior of an
+extra code 62 added to a part 404 of a model for verification,
+for example, parts of the model for verification may be com-
+bined together into the complete model, executed in each
+local simulator or local hardware-based verification platform
+in the distributed parallel simulation environment. Examples
+can include but not limited to a hardware emulator, a simula-
+tion accelerator, or an FPGA board, such as Palladium/Ex-
+treme series from Cadence Design Systems, Vstation series
+from Mentor Graphics Corp., Hammer series from Tharas
+Systems, Inc., Gemini series from Fortelink, Inc. SystemEx-
+plorer series from Aptix, Inc. ZeBu series from EVE, Inc.,
+HES series from Aldec Corp., CHIPit series from ProDesign,
+Inc. HAPS series from Hardi Electronics AB, or IP porter
+series from S2C, Inc.
+
+[0267] ‘The extra code 62 is added as verification software
+to a design code subjected to verification. The extra code 62 is
+added to the model 404 to perform the function of the com-
+ponents including a run-with-expected input/output & run-
+with-actual input/output control module 54, an expected
+input/actual input select module 56, an expected output/ac-
+tual output comparison module 58, an expected input/actual
+input comparison module 59, and an s-DCP generation/sav-
+ing module 60. The behavior of each of the modules 54, 56,
+58, 59. and 60 is described below.
+
+[0268] The run-with-expected input/output & run-with-ac-
+tual input/output control module 54 receives inputs from the
+expected output/actual output comparison module 58, the
+expected input/actual input comparison module 59, and a
+communication/synchronization module 64 for distributed
+parallel simulation. The run-with-expected input/output
+&run-with-actual input/output control module 54 provides an
+output for the expected input/actual input select module 56
+based on values of the inputs and a current state indicating
+whether a current local simulation is run in the run-with-
+expected input/output mode or the run-with-actual input/out-
+put mode. In this manner, the expected input/actual input
+select module 56 selects an expected input or an actual input
+or controls rollback when rollback is necessary before select-
+ing the actual input. The run-with-expected input/output &
+run-with-actual input/output control module 54 has state vari-
+ables based on which whether the local simulation is run in
+the run-with-expected input/output mode or the run-with-
+actual input/output mode.
+
+[0269] In FIG. 10, AI denotes an actual input, RBT a roll-
+back time, PRED a possibility of run-with-expected data,

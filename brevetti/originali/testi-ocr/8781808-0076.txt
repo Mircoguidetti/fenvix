@@ -1,0 +1,157 @@
+US 8,781,808 B2
+
+37
+
+is not mandatory because s-DCP fora distributed-processing-
+based parallel simulation could be a model at higher level of
+abstraction, or an optimized model for faster simulation).
+
+For executing a simulation, i.e. front-end simulation,
+executed in advance fast, it is possible to run a distributed-
+processing-based parallel simulation using s-DCP obtained
+from even earlier simulation, or a conventional distributed
+parallel simulation.
+
+Moreover, if distributed-processing-based parallel simula-
+tion proposed in this present invention and incremental simu-
+lation, in which the result of earlier simulation is reused for
+faster simulation after one or more design objects are modi-
+fied, proposed in Korean patent application 10-2004-93310
+are used together, another efficient simulation with a deriva-
+tive of distributed-processing-based parallel simulation
+method is possible. When a distributed-processing-based par-
+allel simulation is performed by using the dynamic informa-
+tion (state information, input information, output informa-
+tion, etc) collected during the earlier simulation after one or
+more design objects are modified due to debugging or speci-
+fication change, the active local simulations (this could be
+even a single simulation S_s) in a distributed-processing-
+based parallel simulation could be only for those local design
+objects modified (and possibly some local design object such
+as TB design object) from the beginning of simulation, i.e.
+simulation time 0, to the simulation time ts, and then all local
+simulations (including local simulation S_l@) changed from
+S_s without simulation compilation) become active for all
+local design objects only after ts. Before becoming active at
+ts, each of inactive local simulations should restore the state
+information of corresponding local design objects saved in
+the previous simulation performed before the design modifi-
+cation (It is very important to decide the right time for ts,
+which should be located far from the simulation time 0 as
+much as it can, and up to which the simulation result of
+unmodified local design objects should be same as one per-
+formed before the design modification. For more detail, refer
+to Korean patent application 10-2004-93310). In this present
+invention, we will call this kind of simulation method using
+both distributed-processing-based parallel simulation and
+incremental simulation “distributed-processing-based paral-
+lel simulation using incremental simulation” or “distributed-
+processing-based parallel simulation method using incre-
+mental simulation”. The detail of incremental simulation can
+be found in Korean patent application 10-2004-93310.
+
+FIG. 16 is a schematic diagram of an example of a part of
+a model for the simulation method in this present invention.
+
+FIG. 17, FIG. 18 and FIG. 19 are schematic diagrams of an
+example of parts of the instrumentation code added to the
+model partially depicted in FIG. 16 for a distributed-process-
+ing-based parallel simulation by the verification software in
+this present invention.
+
+FIG. 20 is a schematic diagram of an example of a com-
+bined method of distributed-processing-based parallel execu-
+tion/singular execution.
+
+FIG. 21 is a schematic diagram of an example of the situ-
+ation in which the synchronization overhead and communi-
+cation overhead between a simulator and a hardware-based
+verification platform of simulation acceleration is reduced by
+distributed-processing-based parallel execution in this
+present invention.
+
+In FIG. 21, computer 35 includes HDL simulator 34. HDL
+simulator may include 54 (Control module of run-with-ex-
+pected-input&output/run-with-actual-input&output), 56
+(Selection module of expected-input/actual-input), 58 (Com-
+pare module of expected-output/actual-output), 59 (Compare
+module of expected-input/actual-input), and 60 (s-DCP gen-
+
+35
+
+38
+
+eration/save module). Reference numeral 670 denotes VPI/
+PLI/FLI and reference numeral 650 denotes simulation accel-
+eration run-time module.
+
+Also, hardware-based verification platform 648 is shown.
+Internal structure of hardware-based verification platform
+648 is similar to the one shown in FIG. 8. Reference numeral
+646 denotes communication and synchronization module for
+simulation acceleration; reference numeral 62 denotes instru-
+mentation code added to a design under verification by the
+verification software.
+
+This hardware-based verification platform 648 may be
+connected to computer 35 by PCI cable.
+
+The conventional simulation acceleration can be thought as
+a distributed parallel simulation which has two local simula-
+tions. One of these two local simulation is the local simulation
+acceleration using a local hardware-based verification plat-
+form, in which a synthesizable design object in a model
+DUYV, in general) is implemented on one or more FPGA or
+Boolean processors, the other is the local simulation using a
+local simulator, in which a non-synthesizable design object in
+a model (TB, in general) is executed. The local hardware-
+based verification platform and the local simulator are con-
+nected physically (for example, with PCI) so that they are
+co-simulated. Therefore, the distributed-processing-based
+parallel simulation proposed in this present invention can be
+applied to the conventional simulation acceleration for reduc-
+ing the communication overhead and synchronization over-
+head between a hardware-based verification platform and a
+simulator without any modification.
+
+For roll-back of design objects executed in a hardware-
+based verification platform, the roll-back feature of commer-
+cial hardware-based verification platforms (for example, Pal-
+ladium series/Extreme series from Cadnece, Vstation series
+from Mentor, ZeBu series from EVE, Gemini series from
+Fortelink, Hammer series from Tharas, etc) can be used, the
+output-probing input-probing method in U.S. Pat. No. 6,701,
+491 can be used, or the shadow register for flipflops and
+latches in said design objects can be used for saving and
+restarting the corresponding design state information.
+
+Each of local simulations in the distributed parallel simu-
+lation presented in this present invention could be executed by
+a simulator, or a hardware-based verification platform (simu-
+lation accelerator, hardware emulator, or prototyping board)
+ifthe model for verification is entirely or partially synthesiz-
+able. If the simulator is used for the local simulation, the
+simulator could be an event-driven Verilog simulator, Sys-
+temVerilog simulator, VADL simulator or SystemC simula-
+tor, a cycle-based SystemC simulator, VHDL simulator, Ver-
+ilog simulator or SystemVerilog simulator, an instruction-
+level simulator, a Vera simulator, an e simulator, or any
+arbitrary simulator for IC.
+
+Therefore, one or more local simulations in a distributed
+parallel simulation could be event-driven simulation, and
+other local simulation could be cycle-based simulation (For
+example, the on-chip bus design object (420) in FIG. 5 is
+executed by a cycle-based simulation, other design objects
+(380, 381, 382, 383, 384, 385) are executed by event-driven
+simulations. Or, some design object, say 381, can be imple-
+mented in FPGA and executed in simulation acceleration
+mode, and other design objects are executed by event-driven
+simulations). Of course, all local simulations can be executed.
+by event-driven simulation (such event-driven distributed
+parallel simulation is called PDES (Parallel Distributed
+Event-driven Simulation)), or all local simulations can be
+executed by cycle-based simulation, etc. in summary, the
+distributed parallel simulation environment in this present
+invention could be configured in various forms.
+

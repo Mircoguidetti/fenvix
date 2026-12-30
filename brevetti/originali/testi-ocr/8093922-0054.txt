@@ -1,0 +1,171 @@
+US 8,093,922 B2
+
+35
+
+FIG. 34 conceptually illustrates a more detailed example of
+acomputing system 3400 that has an IC 3405, which includes
+aconfigurable circuit arrangement with configurable circuits,
+storage elements, and routing fabric of some embodiments of
+the invention that were described above. The system 3400 can
+be a stand-alone computing or communication device, or it
+can be part of another electronic device. As shown in FIG. 34,
+the system 3400 not only includes the IC 3405, but also
+includes a bus 3410, a system memory 3415, a read-only
+memory 3420, a storage device 3425, input devices 3430,
+output devices 3435, and communication interface 3440.
+
+The bus 3410 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 3400. For instance, the bus
+3410 communicatively connects the IC 3410 with the read-
+only memory 3420, the system memory 3415, and the per-
+manent storage device 3425. The bus 3410 may be any of
+several types of bus structure including a memory bus or
+memory controller, a peripheral bus, and a local bus using any
+of a variety of conventional bus architectures. For instance,
+the bus 3410 architecture may include any of the following
+standard architectures: PCI, PCI-Express, VESA, AGP,
+Microchannel, ISA and EISA, to name a few.
+
+From these various memory units, the IC 3405 receives
+data for processing and configuration data for configuring the
+ICs configurable logic and/or interconnect circuits. When the
+IC 3405 has a processor, the IC also retrieves from the various
+memory units instructions to execute. The read-only-memory
+(ROM) 3420 stores static data and instructions that are
+needed by the IC 3405 and other modules of the system 3400.
+
+Some embodiments of the invention use a mass-storage
+device (such as a magnetic disk to read from or write to a
+removable disk or an optical disk for reading a CD-ROM disk
+or to read from or write to other optical media) as the perma-
+nent storage device 3425. Other embodiments use a remov-
+able storage device (such as a flash memory card or memory
+stick) as the permanent storage device. The drives and their
+associated computer-readable media provide non-volatile
+storage of data, data structures, computer-executable instruc-
+tions, etc. for the system 3400. Although the description of
+computer-readable media above refers to a hard disk, a
+removable magnetic disk, and a CD, it should be appreciated
+by those skilled in the art that other types of media which are
+readable by a computer, such as magnetic cassettes, digital
+video disks, and the like, may also be used in the exemplary
+operating environment.
+
+Like the storage device 3425, the system memory 3415 is
+a read-and-write memory device. However, unlike storage
+device 3425, the system memory is a volatile read-and-write
+memory, such as a random access memory. Typically, system
+memory 3415 may be found in the form of random access
+memory (RAM) modules such as SDRAM, DDR, RDRAM,
+and DDR-2. The system memory stores some of the set of
+instructions and data that the processor needs at runtime.
+
+The bus 3410 also connects to the input and output devices
+3430 and 3435. The input devices enable the user to enter
+information into the system 3400. The input devices 3430 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, touch screen, joystick, scanner, micro-
+phone, etc. The output devices 3435 display the output of the
+system 3400. The output devices include printers and display
+devices, such as cathode ray tubes (CRT), liquid crystal dis-
+plays (LCD), organic light emitting diodes (OLED), plasma,
+projection, etc.
+
+Finally, as shown in FIG. 34, bus 3410 also couples system
+3400 to other devices through a communication interface
+
+5
+
+40
+
+35
+
+65
+
+36
+
+3440. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. Through the communication interface 3440, the sys-
+tem 3400 can be a part of a network of computers (such as a
+local area network (“LAN”), a wide area network (“WAN”),
+or an Intranet) ora network of networks (such as the Internet).
+The communication interface 3440 may provide such con-
+nection using wireless techniques, including digital cellular
+telephone connection, Cellular Digital Packet Data (CDPD)
+connection, digital satellite data connection or the like.
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+What is claimed is:
+1. A method comprising:
+storing a first signal along a particular path of a routing
+fabric that directly connects a first circuit of an inte-
+grated circuit (“IC”) to a second circuit of the IC; and
+
+while storing said first signal along the particular path,
+passing a second signal from the first circuit to the sec-
+ond circuit along the particular path.
+
+2. The method of claim 1 further comprising passing the
+first signal to the second circuit at a clock cycle subsequent to
+the passing of the second signal.
+
+3. The method of claim 2, wherein said clock cycle is a
+sub-cycle clock of a user defined clock.
+
+4. The method of claim 1 further comprising receiving the
+first signal at an input of the first circuit from a feedback loop
+established with the particular path, wherein said receiving
+occurs while the second signal is passed to the second circuit.
+
+5. The method of claim 4 further comprising, after passing
+the second signal, passing the first signal from the first circuit
+to the second circuit along the particular path.
+
+6. The method of claim 5, wherein said passing of the first
+signal occurs one clock cycle after passing the second signal.
+
+7. The method of claim 5, wherein said passing of the first
+signal occurs at least two clock cycles after passing said
+second signal to the second circuit.
+
+8. The method of claim 1, wherein said particular path
+comprises parallel paths directly connecting said first circuit
+to said second circuit, wherein a storage element for storing
+said first signal is located along one of said parallel paths.
+
+9. A method comprising:
+
+receiving a first signal at a storage element located along a
+
+particular path within a routing fabric of an integrated
+circuit CIC”), said particular path for directly connect-
+ing a first circuit of the IC to a second circuit of the IC;
+storing said first signal at the storage element; and
+transparently routing a second signal from the first circuit
+to the second circuit through the particular path while
+said storage element stores said first signal.
+
+10. The method of claim 9 further comprising transparently
+routing the first signal from the storage element circuit to a
+third circuit.
+
+11. The method of claim 9 further comprising routing the
+first signal from the storage element to the second circuit.
+
+12. The method of claim 11 further comprising receiving
+the first signal at the storage element for routing to a third
+circuit.
+
+13. The method of claim 9, wherein storing the first signal
+comprises configurably storing the first signal based on con-
+figuration data received at the storage element.
+

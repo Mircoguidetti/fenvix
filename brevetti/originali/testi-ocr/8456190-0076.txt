@@ -1,0 +1,153 @@
+US 8,456,190 B2
+
+41
+
+at a second clock cycle. At a third clock cycle, the storage
+element 2830 can alternatively store a value for destination
+2865 which receives the stored value at the fourth clock cycle.
+
+In some embodiments, the connections in FIG. 28B
+between the storage element 2805 and the destination 2860,
+between the routing circuit 2840 and the storage element
+2830, and between the storage element 2830 and the destina-
+tion 2865 are direct connections. However, it should be appar-
+ent to one of ordinary skill in the art that in some embodi-
+ments, some of the connections are configurable connections.
+For example, the connections between the storage element
+2805 and the destination 2860, between the storage element
+2830 and the destination 2865, or both are configurable con-
+nections.
+
+In FIG. 28B, the storage element 2830 was illustrated
+within the feedback path 2870. Alternatively, as illustrated in
+FIG. 29, some embodiments locate the storage element 2930
+at the output stage of the routing circuit 2940, similar to the
+first storage element 2905. In some embodiments of FIG. 29,
+the connection between the storage element 2905 and the
+destination circuit 2960 and the connection between the stor-
+age element 2930 and the routing circuits 2940 and 2965 are
+direct connections. However, in some embodiments, some of
+these connections are configurable connections. For instance,
+the connection between the storage element 2905 and the
+destination circuit 2960 the connection between the storage
+element 2930 and the destination circuit 2965, or both are
+configurable.
+
+In some embodiments, the storage elements 2805 and 2830
+of FIGS. 28A and 28B and the storage elements 2905 and
+2930 of FIG. 29 share the same set of configuration data,
+while in some other embodiments the storage elements are
+controlled by different sets of configuration data. In some
+embodiments, the configuration data sets that control the
+storage elements of FIGS. 28A, 28B, and 29 come at least
+partly from configuration data storage of the IC. In some
+embodiments (e.g., some embodiments that are not runtime
+reconfigurable), the configuration data storage stores one
+configuration data set (e.g., one bit or more than one bit) for
+all clock cycles. In other embodiments (e.g., embodiments
+that are runtime reconfigurable and have runtime reconfig-
+urable circuits), the configuration data storage stores multiple
+configuration data sets, with each set defining the operation of
+the storage elements during different clock cycles. The dif-
+ferent clock cycles might be different user design clock
+cycles, or different sub-cycles of a user design clock cycle or
+some other clock cycle,
+
+As shown in FIGS. 28A, 28B, and 29, the routing opera-
+tions of the routing circuits are controlled by configuration
+data. In some embodiments (e.g., some embodiments that are
+not runtime reconfigurable), this configuration data is one
+configuration data set for all clock cycles. However, in other
+embodiments (e.g., some embodiments that are runtime
+reconfigurable circuits), the configuration data includes mul-
+tiple configuration data sets, each set for defining the opera-
+tion of the routing circuits of FIGS. 28A, 28B, and 29 during
+different clock cycles. The different clock cycles might be
+different user design clock cycles, or different sub-cycles ofa
+user design clock cycle or some other clock cycle. U.S. patent
+application Ser. No. 11/081,859 discloses circuitry for
+retrieving configuration data sets from configuration data
+storage in order to control the operation of interconnects and
+storage elements.
+
+In some embodiments, the storage elements 2905 and 2930
+are either both located within the routing circuit 2940 or
+alternatively one storage element is located at the output stage
+of the routing circuit 2940 while the other storage element is
+
+BR
+on
+
+42
+
+an internal component of the circuit 2940. It should be appar-
+ent to one of ordinary skill in the art that in some embodi-
+ments the feedback paths of FIGS. 28A, 28B, and 29 need not
+route to both the multiplexer (2840 or 2940) and a second
+destination (2865 or 2965). In some such embodiments, the
+output of storage elements 2830 or 2930 are routed only to the
+respective destination 2865 or 2965 and not back into the
+multiplexer 2840 or 2940.
+
+FIG. 30 presents yet another embodiment of some inven-
+tion. In FIG. 30, the feedback path 2970 and the parallel set of
+outputs from the routing circuit 2940 of FIG. 29 are removed.
+Instead, a single output from the multiplexer 3040 is distrib-
+uted in two parallel paths. Each path includes a storage ele-
+ment 3005 and 3030. However, neither path is a primary
+signal path. The output from the first storage element 3005 is
+directly connected 3010 to a first destination circuit 3060 and
+the output from the second storage element 3030 is directly
+connected 3070 to a second destination circuit 3065. How-
+ever, one of ordinary skill in the art will recognize that in some
+cases the two parallel paths might not end at the two destina-
+tions 3060 and 3065, but instead at a single destination circuit.
+In this manner, the circuit resembles the circuits of FIGS. 17A
+and 17B, though the inclusion of the second storage element
+ameliorates timing issues related to having a first path with a
+storage element and a second path without a storage element.
+
+As mentioned above, the direct connections of FIG. 28-30
+may be established through a combination of one or more
+wire segments and/or one or more vias. In some of these
+embodiments, a direct connection might include intervening
+non-configurable circuits, such as (1) intervening buffer, non-
+configurable circuits in some embodiments, (2) intervening
+non-buffer circuits in other embodiments, or (3) a combina-
+tion of such buffer and non-buffer circuits in yet other
+embodiments. In some embodiments, one or more of the
+connections between circuits 3040, 3005, 3030, 3060, and
+3065 are configurable connections. For instance the connec-
+tion between storage element 3005 and the destination 3060,
+storage element 3030 and the destination 3065, or both can be
+configurable.
+
+In FIG. 30, the same set of configuration data 3050 is used
+to control both storage elements 3005 and 3030. In some
+embodiments, the storage element 3005 latches when the set
+of configuration data 3050 is high and the storage element
+3030 latches when the set of configuration data 3050 is low. In
+this manner, one path of the parallel distributed path performs
+storage operations and the other path routes signals to and
+from the source circuit 3040 to a destination 3060 or 3065.
+Therefore, the circuit of FIG. 30 transparently provides rout-
+ing and storage operations within the routing fabric. How-
+ever, it should be apparent to one or ordinary skill in the art
+that some embodiments do not use the same set of configu-
+ration data 3050 to control each storage element 3005 and
+3030.
+
+In some embodiments, the configuration data sets that con-
+trol the storage elements of FIG. 30 come at least partly from
+configuration data storage of the IC. In some embodiments
+(e.g., some embodiments that are not runtime reconfig-
+urable), the configuration data storage stores one configura-
+tion data set (e.g., one bit or more than one bit) for all clock
+cycles. In other embodiments (e.g., some embodiments that
+are runtime reconfigurable and have runtime reconfigurable
+circuits), the configuration data storage stores multiple con-
+figuration data sets, with each set defining the operation of the
+storage elements during differing clock cycles. These differ-
+ing clock cycles might be different user design clock cycles,
+or different sub-cycles of a user design clock cycle or some
+other clock cycle.

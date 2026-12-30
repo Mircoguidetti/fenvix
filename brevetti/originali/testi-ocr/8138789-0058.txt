@@ -1,0 +1,14 @@
+U.S. Patent Mar. 20, 2012 Sheet 52 of 69 US 8,138,789 B2
+
+inlo Storage
+muxSo Element
+
+scl30—_ 3210b
+sclodd.
+
+2-Stage
+Multiplexer
+
+3220b
+
+Figure 32A

@@ -1,0 +1,32 @@
+U.S. Patent May 4, 2021 Sheet 24 of 27 US 10,997,338 B2
+
+VOB Qn Ta
+“ Received(‘compiled hardware component’ |
+
+from runtime
+
+Received(open_loop(n) from runtime |
+
+i
+
+1656
+Ne Steps n not —
+
+a a greater a
+SS. than 9?
+oN a
+i te
+| 1658 Yes
+i
+i
+
+execute component |
+
+No
+
+ee LC —
+
+Received(‘end —Siep() from runtime)
+
+FIG. 16B
+

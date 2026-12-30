@@ -1,0 +1,11 @@
+U.S. Patent Mar. 31, 2009 Sheet 100 of 102 US 7,512,728 B2
+
+Event Detector
+
+Pkt Scheduler
+
+R=ScanStart&Tk
+Tkn=Tki&Ev+Tk&Tki
+Tko=Tk+Tki&!Ev
+
+FIG. 97

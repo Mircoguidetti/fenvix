@@ -1,0 +1,199 @@
+US 8,516,454 B2
+
+37
+
+37. The method according to any of claims 1-7, wherein
+arranging the PEs in the invocation data structure comprises
+placing the PEs in the execution sequences in accordance
+with at least one factor selected from a group of factors
+consisting of:
+
+lengths of respective longest chains of the execution
+
+dependencies that begin at the PEs;
+
+respective occupancy levels of the execution sequences;
+
+and
+
+synchronization elements that are incurred by placement of
+
+the PEs.
+
+38. A computing method, comprising:
+
+accepting a definition of a computing task, which com-
+
+prises multiple atomic Processing Elements (PEs) hav-
+ing execution dependencies, each execution dependency
+specifying that a respective first PE is to be executed
+before a respective second PE;
+
+compiling the computing task for concurrent execution on
+
+a multiprocessor device, which comprises multiple pro-
+cessors operating in parallel and schedules the PEs for
+execution by the processors according to a built-in
+scheduling policy of the microprocessor device, by
+arranging the PEs, without violating the execution
+dependencies, in an invocation data structure compris-
+ing multiple execution sequences; and
+
+invoking the multiprocessor device to run software code
+
+that executes the execution sequences in parallel respon-
+sively to the invocation data structure and irrespective of
+the scheduling policy of the multiprocessor device, so as
+to produce a result of the computing task.
+
+39. A computing apparatus, comprising:
+
+an interface, which is coupled to accept a definition of a
+
+computing task, which comprises multiple atomic Pro-
+cessing Elements (PEs) having execution dependencies,
+each execution dependency specifying that a respective
+first PE is to be executed before a respective second PE;
+and
+
+a Central Processing Unit (CPU), which is arranged to
+
+compile the computing task for concurrent execution on
+a multiprocessor device, which includes multiple pro-
+cessors that are capable of executing a first number of the
+PEs simultaneously, by arranging the PEs, without vio-
+lating the execution dependencies, in an invocation data
+structure comprising a second number of execution
+sequences that is greater than one but does not exceed
+the first number, and to invoke the multiprocessor device
+to run software code that executes the execution
+sequences in parallel responsively to the invocation data
+structure so as to produce a result of the computing task.
+
+40. The apparatus according to claim 39, wherein the com-
+puting task comprises a verification task of a design.
+
+41. The apparatus according to claim 39, wherein the com-
+puting task comprises one of a signal processing task, an
+image processing task, a packet processing task and an Error
+Correction Coding (ECC) task.
+
+42. The apparatus according to claim 39, wherein the mul-
+tiprocessor device comprises a Graphics Processing Unit
+(GPU).
+
+43. The apparatus according to claim 39, wherein the mul-
+tiprocessor device comprises at least one device type selected
+from a group of types consisting of a Digital Signal Processor
+and a multi-core Central Processing Unit (CPU).
+
+44. The apparatus according to claim 39, wherein the CPU
+is arranged to group the PEs in each of the execution
+sequences into PE Groups (PEGs).
+
+45. The apparatus according to claim 39, wherein the mul-
+tiprocessor device schedules the PEs for execution by the
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+38
+
+processors according to a built-in scheduling policy, and
+wherein the CPU is arranged to cause the multiprocessor
+device to execute the second number of the execution
+sequences in parallel, as arranged in the execution data struc-
+ture, irrespective of the built-in scheduling policy.
+
+46. The apparatus according to any of claims 39-45,
+wherein the multiple processors are arranged in groups, each
+of the groups assigned to execute one or more blocks of
+threads provided to the multiprocessor device, and wherein
+the CPU is arranged to provide each execution sequence to the
+multiprocessor device as a respective block of threads that is
+to be executed by the processors within one of the groups.
+
+47. The apparatus according to claim 46, wherein the pro-
+cessors within each of the groups access a respective shared
+memory, and wherein the CPU is arranged to cause the PEs in
+a given execution sequence to exchange data via a shared
+memory of a group of the processors that is assigned to
+execute the given execution sequence.
+
+48. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to minimize a length ofa longest
+execution sequence in the invocation data structure, while not
+exceeding the first number and without violating the execu-
+tion dependencies.
+
+49. The apparatus according to any of claims 39-45,
+wherein a given execution dependency specifies that a driving
+PE is to be executed before a driven PE, and wherein the CPU
+is arranged to place the driven PE subsequent to the driving
+PE in a given execution sequence.
+
+50. The apparatus according to any of claims 39-45,
+wherein a given execution dependency specifies that a driving
+PE is to be executed before a driven PE, and wherein the CPU
+is arranged to place the driving PE in a first execution
+sequence, to place the driven PE in a second execution
+sequence, different from the first execution sequence, and to
+insert into the second execution sequence a synchronization
+element that halts execution of the second execution sequence
+until the given driving PE is fully executed.
+
+51. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to extract from the computing
+task multiple a-cyclic sub-graphs, and to compile the multiple
+sub-graphs to produce respective multiple invocation data
+structures.
+
+52. The apparatus according to any of claims 39-45,
+wherein the CPU is arranged to define an order in which the
+PEs are to be selected for placement in the execution
+sequences, and to populate the execution sequences with the
+PEs in accordance with the order.
+
+53. The apparatus according to claim 52, wherein the CPU
+is arranged, for each PE, to determine a first length of a
+longest chain of the execution dependencies that leads to the
+PE, to determine a second length of a longest chain of the
+execution dependencies that begins at the given PE, to deter-
+mine, based on the first and second lengths, an allocation
+interval comprising possible positions of the PE along the
+execution sequences, and to order the PEs in ascending order
+of respective lengths of the allocation intervals.
+
+54. The apparatus according to claim 53, wherein the CPU
+is arranged to populate the execution sequences by placing
+each PE within the respective allocation interval in one of the
+execution sequences.
+
+55. The apparatus according to claim 52, wherein the CPU
+is arranged to identify output groups, each output group com-
+prising two or more PEs that drive a respective driven PE, to
+identify input groups, each input group comprising at leas
+two PEs that are driven by a respective driving PE, to assign
+each PE a respective group score based on a number of outpw
+

@@ -1,0 +1,166 @@
+US 8,230,182 B2
+
+11
+
+output of that multiplexer. The selected input can be called the
+“active input’. The IMUXs select among their various inputs
+and pass the selected input on to the look-up table. A particu-
+lar input line on a particular multiplexer can be called an
+“input locus”. Thus there are sixty-four input loci of the eight
+RMUXs 810 and twenty-four input loci of the three IMUXs
+820 of the tile in FIG. 8.
+
+In some embodiments, multiple tiles may each have cir-
+cuits identical to each other. ‘Two input loci, one on each tile
+that occupy the same position relative to their tiles can be
+referred to as “corresponding inputs”. For example, the left-
+most input of the middle IMUX on one tile is the correspond-
+ing input to the leftmost input of the middle IMUX on another
+tile. Selecting an input locus for a set of tiles means that the
+input at that locus on each tile in the set becomes an active
+input.
+
+In some embodiments, each RMUX, IMUX, and LUT has
+a single output. However, for RMUXs and LUTs, this output
+may fan out to directly connect to several other inputs. That is,
+one output value can be sent to many input loci. A direct
+connection is not itself configurable, but if the input is one of
+the inputs of a multiplexer, then the multiplexer can be used to
+select which of several direct connections to receive data from
+and which ones to ignore. This type of selection is accom-
+plished by making the appropriate input active.
+
+The outputs (not shown) of the RMUXs 810 may connect
+to inputs on IMUXs 820 or other RMUXs 810 on the same
+tile, or to IMUXs or other RMUXs on other tiles (not shown).
+The output of the look-up table 805 may connect to inputs on
+IMUXs 820 or RMUXs 810 on the same tile, or to IMUXs or
+RMUXs on other tiles (not shown). In several of the figures,
+some of these features may be omitted for clarity, but those
+skilled in the art will realize that they may be present in some
+embodiments. In particular, several figures have some or all
+of the RMUXs not shown in order to reduce confusion.
+
+B. Connections Between Tiles
+
+Connections between tiles in a configurable IC affect the
+function of the configurable IC. These connections will be
+illustrated in some of the following figures using an array of
+squares, such as that shown in FIG. 9. Each small square
+represents a tile. Tiles drawn with thick lines (such as tiles
+905a and 9055) are used to illustrate concepts of the inven-
+tion. Tiles drawn with thin lines are used to illustrate the point
+that there are more tiles in a configurable IC than the few that
+are specifically identified in the descriptions of the figures. A
+line from one thick tile to another thick tile, such as line 910,
+represents a direct connection. The connection connects an
+output of the tile at the arrow’s tail to an input of the tile with
+the arrow head. Unless otherwise indicated, connection lines
+are topological only, and not necessarily the physical paths
+that the wires take. It will be clear to one of ordinary skill in
+the art that any of the connection types described below can be
+present in the same embodiment as other types of the connec-
+tions, including the types described below and any connec-
+tion type found in the prior art.
+
+C. Non-Neighboring Offset Connections
+
+Some embodiments include direct connections between
+tiles not in the same row or column and not neighboring each
+other. These connections can be called non-neighboring off-
+set connections (“NNOC”). NNOCs can be further charac-
+terized by providing two integers indicating the amount of
+offset along each direction, in the format NNOC (m,n). One
+example is that an NNOC (1,2) is a direct connection between
+an output of a first tile and an input ofa second tile one column
+to the left and two rows down from the first. For NNOCs
+connecting from an output of a first tile to an input of a tile
+above or to the right of the first circuit, negative numbers are
+
+25
+
+40
+
+w
+2
+
+35
+
+60
+
+12
+
+used. One example is NNOC (-3,-1) is a direct connection
+between an output of a first tile and the input of a second tile
+three columns to the right of it and one row above it. The use
+of these two integers is a shorthand for this specification and
+leaves out information about which output locus, in the first
+tile, and which input locus, in the second tile, the NNOC
+connects. It will be clear to those skilled in the art that this
+means of characterizing the connections is a way of explain-
+ing some embodiments and other embodiments also lie
+within the scope of the invention.
+
+An illustration of an NNOC is found in FIG. 9. In this figure
+an output of tile 9054 is connected to an input of tile 9055. The
+tile 9051s one column to the left and two rows down from tile
+905a, so the NNOC 910 that connects them can be described
+as an NNOC (1,2). This is the shortest possible NNOC. Any
+tiles closer to tile 905a are either neighbors or in the same row,
+or in the same column as tile 905a.
+
+D. Parallel Non-Neighboring Offset Connections
+
+Some embodiments include multiple parallel NNOCs.
+These are NNOCs that connect outputs of a set of successive
+tiles to inputs of another set of successive tiles. Parallel
+NNOCs are illustrated in FIG. 10. FIG. 10 shows tiles 1000-
+1031. The figure also shows that NNOCs 1045a-1045d con-
+nect the outputs of the look up tables of tiles 1027-1030, in tile
+set 1040, to inputs of tiles 1004-1007, in tile set 1050.
+
+As described above, a tile of a configurable IC often has
+multiple inputs. In some embodiments, each tile in the con-
+figurable IC has inputs that are identical to the inputs of other
+tiles. In a set of parallel NNOCs, each NNOC connects to an
+input on its destination tile that corresponds to inputs on the
+destination tiles of the other NNOCs in that set of parallel
+NNOCs. FIG. 11 illustrates this by showing a close up of tiles
+1006 and 1007. NNOC 1045c connects to input locus 1106c
+on tile 1006 and NNOC 1045d connects to input locus 1107¢
+on tile 1007. Though not shown, NNOC 1045a and 10456
+also connect to the corresponding input loci on their respec-
+tive destination tiles (not shown).
+
+It will be clear to those skilled in the art that in some
+embodiments, the correspondence is topological rather than
+physical. Thus, in some embodiments, the corresponding
+input may be on a different part of the tile. In such embodi-
+ments, correspondence means that the input the NNOC con-
+nects to serves an identical function to the inputs other paral-
+lel NNOCs connect to, including its logical relationships to
+the other inputs. The corresponding input is not necessarily
+physically in the same place on the IC.
+
+E. Data Paths and Data Words
+
+Some embodiments allow for chains of logical operations,
+one after another. Some such embodiments allow for multiple
+bit “words” to be used, in which all bits in the word are subject
+to similar or identical operations. In some embodiments, a tile
+can only perform logical operations on one bit of that word at
+a time. So in order to perform an operation on a multi-bit
+word, multiple tiles must be used. When several operations
+need to be performed ona multi-bit word, this occupies whole
+sets of tiles, generally with a width equal to the number of bits
+in the word, and length equal to the number of operations to be
+performed (not counting skipped rows or columns in the
+length or width). Such sets of used tiles can be called a “data
+path”. In some embodiments, data paths can be oriented hori-
+zontally or vertically. A horizontal data path is one in which
+the multi-bit words are oriented horizontally, such that an
+operation on the word takes place in one row of tiles. A
+vertically oriented data path is one in which the multi-bit
+word is oriented vertically, such that an operation on the word
+takes place in one column of tiles.
+

@@ -1,0 +1,158 @@
+US 8,683,410 B2
+
+1
+OPERATIONAL CYCLE ASSIGNMENT IN A
+CONFIGURABLE IC
+
+CLAIM OF BENEFIT TO PRIOR APPLICATIONS
+
+This application is a continuation application of U.S.
+patent application Ser. No. 12/193,712, filed Aug. 18, 2008,
+now published as U.S. Publication 2008/0307378. U.S.
+patent application Ser. No. 12/193,712 is a divisional appli-
+cation of U.S. patent application Ser. No. 11/081,854, filed
+Mar. 15, 2005, now issued as U.S. Pat. No. 7,428,721, which
+claims benefit to U.S. Provisional Patent Application 60/632,
+277, filed on Dec. 1, 2004. U.S. Publication 2008/0307378,
+USS. Pat. No. 7,428,721, and U.S. Provisional Application
+60/632,277 are incorporated herein by reference.
+
+FIELD OF THE INVENTION
+
+The present invention is directed towards operational cycle
+assignment in a configurable IC.
+
+BACKGROUND OF THE INVENTION
+
+The use of configurable integrated circuits (“IC’s”) has
+dramatically increased in recent years. One example of a
+configurable IC is a field programmable gate array (“FPGA”).
+An FPGA is a field programmable IC that often has logic
+circuits, interconnect circuits, and input/output (I/O) circuits.
+The logic circuits (also called logic blocks) are typically
+arranged as an internal array of circuits. These logic circuits
+are connected together through numerous interconnect cir-
+cuits (also called interconnects). The logic and interconnect
+circuits are often surrounded by the I/O circuits.
+
+FIG. 1 illustrates an example of a configurable logic circuit
+100. This logic circuit can be configured to perform a number
+of different functions. As shown in FIG. 1, the logic circuit
+100 receives a set of input data 105 anda set of configuration
+data 110. The configuration data set is stored in a set of SRAM
+cells 115. From the set of functions that the logic circuit 100
+can perform, the configuration data set specifies a particular
+function that this circuit has to perform on the input data set.
+Once the logic circuit performs its function on the input data
+set, it provides the output of this function on a set of output
+lines 120. The logic circuit 100 is said to be configurable, as
+the configuration data set “configures” the logic circuit to
+perform a particular function, and this configuration data set
+can be modified by writing new data in the SRAM cells.
+Multiplexers and look-up tables are two examples of config-
+urable logic circuits.
+
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit 200. This interconnect circuit 200 connects a set of
+input data 205 to a set of output data 210. This circuit receives
+configuration data bits 215 that are stored in a set of SRAM
+cells 220. The configuration bits specify how the interconnect
+circuit should connect the input data set to the output data set.
+The interconnect circuit 200 is said to be configurable, as the
+configuration data set “configures” the interconnect circuit to
+use a particular connection scheme that connects the input
+data set to the output data set in a desired manner. Moreover,
+this configuration data set can be modified by writing new
+data in the SRAM cells. Multiplexers are one example of
+interconnect circuits.
+
+FIG. 3 illustrates a portion of a prior art configurable IC
+300. As shown in this figure, the IC 300 includes an array of
+configurable logic circuits 305 and configurable interconnect
+circuits 310. The IC 300 has two types of interconnect circuits
+310a and 3105. Interconnect circuits 310a connect intercon-
+
+=
+ca
+
+15
+
+20
+
+2
+
+nect circuits 3106 and logic circuits 305, while interconnect
+circuits 3104 connect interconnect circuits 310a to other
+interconnect circuits 310a. Insome cases, the IC 300 includes
+hundreds or thousands of logic circuits 305 and interconnect
+circuits 310.
+
+Some have recently suggested configurable IC’s that are
+reconfigurable at runtime. The development of reconfig-
+urable IC technology is relatively in its early stages. One area
+of this technology that has not yet been fully developed is how
+to assign different operations that the reconfigurable IC per-
+forms to different configuration periods during runtime.
+Accordingly, there is a need for a method of designing recon-
+figurable IC’s that uses novel techniques to assign different
+operations performed by the reconfigurable IC to different
+configuration periods during runtime.
+
+SUMMARY OF THE INVENTION
+
+Some embodiments provide a method of designing a con-
+figurable integrated circuit (‘IC’) with several configurable
+circuits. The method receives a design having several sets of
+operations for the configurable circuits to perform in different
+operational cycles. For at least a first set of operations that has
+a start operation and an end operation, the method assigns a
+particular operation in the first set to a first operational cycle
+based at least partially on the position of the particular opera-
+tion with respect to the start and end operations.
+
+In some embodiments, the assignment is based on the
+distance between the particular operation and the start and
+end operations. In some embodiments, the distance is
+expressed in terms of the duration of the operations. In some
+embodiments, the distance is a normalized temporal distance
+between the particular operation and the start and end opera-
+tions. The normalized temporal distance is derived from the
+duration of the operations from the start operation to the
+particular operation and the duration of the operations from
+the end operation to the particular operation. In some embodi-
+ments, the configurable IC is a sub-cycle reconfigurable IC
+and the operational cycles are sub-cycles related to a clock
+cycles. The clock cycle is a clock cycle related to the design.
+
+In some embodiments, for each several sets of operations
+that each have a start operation and an end operation, the
+method further assigns a particular operation, in the set to
+different operational cycles based at least partially on the
+position of the particular operation with respect to the start
+and end operations in the set of operations.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for purpose of explanation, sev-
+eral embodiments of the invention are set forth in the follow-
+ing figures.
+
+FIG. 1 illustrates an example ofa configurable logic circuit.
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 3 illustrates a portion of a prior art configurable IC.
+FIG. 4 illustrates an example of a configurable logic circuit
+that can perform a set of functions.
+
+FIG. 5 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 6 illustrates an example of a configurable node array
+that includes configurable nodes that are arranged in rows and
+columns.
+
+FIG. 7 illustrates an example of a reconfigurable logic
+circuit.
+

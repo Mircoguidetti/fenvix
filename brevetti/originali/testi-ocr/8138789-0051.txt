@@ -1,0 +1,19 @@
+U.S. Patent Mar. 20, 2012 Sheet 45 of 69 US 8,138,789 B2
+
+2800
+
+Storage Element / 1“ Stage Storage Element / 1“ Stage
+g g 2 Fe
+
+2820 BL 2820
+
+: ROWCLK
+
+Combined Second
+; Stage & Decoder 2810
+
+Q0 Ql Q2 Q3
+Configurable Circuits
+2830
+
+Figure 28

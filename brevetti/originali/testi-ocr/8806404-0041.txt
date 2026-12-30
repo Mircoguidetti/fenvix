@@ -1,0 +1,175 @@
+US 8,806,404 B2
+
+9
+
+circuits of some embodiments block reconfigurations
+(changes of the select lines of a particular select driver) only
+in sub-cycles in which no circuit driven by that select driver
+requires reconfiguration. Rows that have sub-cycles in which
+no circuit in that row needs to be reconfigured are sometimes
+called “empty rows”.
+
+Rows can be “empty” under various different conditions,
+as described below. One way for a row to be empty is ifall the
+reconfigurable circuits in the row are unused in a particular
+sub-cycle. As mentioned above, the placement and routing
+processes “place” configurations that are used to implement
+the user design. The configurations are “placed” on the recon-
+figurable circuits in available sub-cycles. The placement and
+routing processes define the configuration for the reconfig-
+urable circuit in that sub-cycle. When a reconfigurable circuit
+has not had a configuration defined for it in a given sub-cycle,
+the “configuration” of the reconfigurable circuit in that sub-
+cycle is not used to implement the user design and is some-
+times called a “don’t care” or “logical don’t care” configura-
+tion. The configurations are called “don’t care” because the
+operations of the user design don’t “care” about the configu-
+ration of that circuit in that sub-cycle (i.e., the results of the
+overall user design are not affected by the output of that
+circuit in that sub-cycle). A row is considered empty when all
+reconfigurable circuits in the row have “don’t care” contigu-
+rations.
+
+Rows of some embodiments are also considered “empty
+
+rows” (ina particular reconfiguration cycle) when some or all
+of the configurable circuits in that row are “matching” con-
+figurations (in consecutive reconfiguration cycles). In some
+embodiments, when two configurations are “matching” con-
+figurations, the reconfigurable circuits of the row have the
+same configuration values in the same relative positions in
+two or more consecutive reconfiguration cycles. That is, in
+order to implement the user design, the reconfigurable cir-
+cuits of a row use the same (matching) configurations from
+one reconfiguration cycle to the next.
+In addition to “empty rows’ that are all “don’t care” con-
+figurations or all matching configurations, rows in some
+embodiments are considered “empty rows” (in a later recon-
+figurable cycle of two or more consecutive reconfiguration
+cycles) when some of the configurations for the row are
+matching and the rest of the configurations are “don’t care” in
+one or the other (or both) of two consecutive reconfiguration
+cycles. In some embodiments described herein, a row of some
+embodiments is described as an “empty row” if it is “empty”
+in at least one sub-cycle, although a particular “empty” row
+might or might not be empty in all sub-cycles.
+
+Some embodiments provide placement and routing pro-
+cesses that identify empty rows (e.g., rows with all “don’t
+care” configurations or a mixture of “don’t care” and match-
+ing configurations) and defines (in the layout) configuration
+values that cause the gating circuits to gate the select driver of
+those rows (i.e., prevent reconfiguration of the rows in the
+sub-cycles in which the rows are empty). The ICs of such
+embodiments implement the configurations in the layout and
+gate the reconfiguration signals of the designated select driv-
+ers in the designated sub-cycles. The reconfigurable circuits
+during a sub-cycle that correspond to an empty row can sim-
+ply maintain the previous configuration (without affecting the
+user design), because the user design “doesn’t care” about the
+configuration of any of the reconfigurable circuits in the row.
+Alternately, the reconfigurable circuits during a sub-cycle
+that correspond to an empty row can simply maintain the
+previous configuration (without affecting the user design),
+because the configurations of the reconfigurable circuits in
+the row are supposed to be the same in both sub-cycles.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+10
+
+Similarly, the reconfigurable circuits during a sub-cycle that
+correspond to an empty row can simply maintain the previous
+configuration (without affecting the user design), because
+some configurations are “don’t care” and some are matching
+configurations.
+
+In addition to identifying empty rows, the placement and
+routing processes of some embodiments are designed to
+increase the number of rows that are empty in various sub-
+cycles. That is, the placement and routing processes arrange
+(or rearrange) the configurations in the layout to increase the
+number of empty rows. In addition to or instead of a place-
+ment and routing process that increases the number of empty
+rows, some embodiments provide a post-placement and rout-
+ing process that (further) changes the layout to increase the
+number of empty TOWS.
+
+For the unused (don’t care) sub-cycles of rows of recon-
+figurable circuits of some embodiments, the placement and
+routing processes define configurations in the layout for at
+least some reconfigurable circuits in order to make the con-
+figurations of the reconfigurable circuits in that sub-cycle
+match the configurations of the same reconfigurable circuits
+in a previous or later sub-cycle. These configurations of the
+reconfigurable circuits are not used to implement the user
+design in the particular sub-cycles in which the user design
+“doesn’t care” about the output of the reconfigurable circuits.
+Instead, these configurations are provided to allow gating of
+the reconfigurations in order to conserve power. Power is
+conserved because the IC that implements the layout con-
+sumes less energy when configuration values for a reconfig-
+urable circuit match from one sub-cycle to the next. That is,
+when the IC is running, the select driver could activate the
+next set of configuration cells, but because the configurations
+have been made identical in both sub-cycles, the recontigu-
+ration is unnecessary and can be gated.
+
+The description herein often refers to sub-cycles, however
+one of ordinary skill in the art will understand that the inven-
+tions described with respect to sub-cycles can be used with
+other reconfiguration cycles that are not sub-cycles. The val-
+ues stored in the configuration cells may be referred to as
+“configuration bits” or “configuration data”. The configura-
+tion data intended to be used in a particular sub-cycle may be
+referred to as the configuration data “for” that sub-cycle or the
+configuration data “of” that sub-cycle. Similarly, the configu-
+ration cells that are intended to be active during a given
+sub-cycle are sometimes referred to as the configuration cells
+“for” or “of” that sub-cycle. However, in some embodiments,
+each set of configuration cells stores its respective configura-
+tion data during all sub-cycles, not just in the sub-cycles in
+which the configuration data stored in those configuration
+cells are used.
+
+As mentioned above, some embodiments provide a place-
+ment and routing computer program that generates a layou
+for configuring and reconfiguring the integrated circuit. Such
+a layout contains a set of configuration bit values for the
+reconfigurable circuits of the integrated circuit. The layouts
+of some particular embodiments potentially include differen
+sets of configuration bits for each sub-cycle for a given recon-
+figurable circuit. However, one of ordinary skill in the art wil
+understand that in such embodiments, the layout does no
+necessarily have to define configurations for every recontig-
+urable circuit in every sub-cycle.
+
+The following sections further describe the above con-
+cepts. Section II provides descriptions of some examples o
+the architectures of such ICs. Section II describes some
+examples of reconfigurable IC architecture. Section IV
+describes reduction of energy based on reducing the amoun'
+of toggling. Section V describes reconfiguration signal gat-
+

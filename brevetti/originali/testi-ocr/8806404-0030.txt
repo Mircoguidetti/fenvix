@@ -1,0 +1,29 @@
+U.S. Patent Aug. 12, 2014 Sheet 26 of 32 US 8,806,404 B2
+
+LAYOUT BEFORE
+oN EMPTYING ROWS va
+LUT ROW LUT ROW
+sco A sco
+scl sci |B C|G
+sc2 D sc2
+sc3 / sc3
+sc4 E F sc4
+SCs SC5
+SC6 H SC6
+SC7 K se7 [Lb J
+2710
+
+LAYOUT AFTER
+2722 EMPTYING ROWS 2724
+_ LUT ROW LUT ROW a
+SCO sco a
+SCl b c SCl
+sc2 sc2
+8C3 8C3 k
+sc4 sc4 elf
+Secs 8c5 g
+SC6 SC6 |. h j
+SC7 8C7
+2720
+
+Figure 27

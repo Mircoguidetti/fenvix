@@ -1,0 +1,26 @@
+Patent Application Publication Jul. 11, 2013 Sheet 35 0f37 US 2013/0179142 Al
+
+FIG. 28B
+
+Does at least one
+local simulation satisfy conditions
+for conversion from run-with-actual input/output
+mode to run—-with-expected
+input/output mode?
+
+Eonvert mode of each local simulation that can be converted to
+run-with-expected input/output mode
+
+Examine current simulation times of respective local simulations while
+controlling local simulations that can be run in run-with-expected input/
+output made to be run in the run-with-expected input/output mode and the
+remaining local simulations to be run in run—with-actual input/output mode
+
+Is there rollback possibility
+in at least one local simulation run in run-with-expected
+input/output mode?
+
+$618
+
+Go to W when current simulation times of respective local simulations are
+the same as simulation end time

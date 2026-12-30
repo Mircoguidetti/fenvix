@@ -1,0 +1,1931 @@
+US006061511A
+
+United States Patent [19]
+
+[11]
+
+Patent Number:
+
+6,061,511
+
+Marantz et al.
+
+[45]
+
+Date of Patent:
+
+May 9, 2000
+
+[54]
+
+RECONSTRUCTION ENGINE FOR A
+
+Quickturn Design Systems, Colbalt Data Sheet, http://WW
+
+HARDWARE CIRCUIT EMULATOR
+
+W.quickturn.com/products/cobalt.htm, 1999, 8 pages.
+Quickturn System RealiZer Data Sheet, http://WWW.quick—
+turn.com/products/systmrealiZer.htm, 1999, 6 pages.
+
+[75] Inventors: Joshua D. Marantz, Cambridge;
+
+Charley Selvidge, Wellesley; Ken
+Crouch, Cambridge; Mark E. Seneski,
+Roslindale; Muralidhar R. Kudlugi,
+Framingham; William K. Stewart,
+Lexington, all of Mass.
+
+[73] Assignee: Ikos Systems, Inc., Cupertino, Calif.
+
+[21] Appl. No.: 09/097,138
+[22] Filed:
+
+Jun. 12, 1998
+
+Int. Cl.7 .................................................... .. G06F 9/455
+
+[52]
+
+US. Cl. .............................. .. 395/500.49; 395/500.44;
+
+[58]
+
+Field of Search ............................. .. 395/500, 500.45,
+
+714/47
+
+395/50046, 500.47, 500.48, 500.49; 714/47
+References Cited
+
+MarantZ, “Enhanced Visibility and Performance in Func
+tional Veri?cation by Reconstruction”, 1998 IEEE Proceed
+
+ings of the Design Automation Conference, pp. 164—169,
+Jun. 1998.
+
+Quickturn Design Systems, Inc., “System RealiZer”, http://
+WWW.quickturn.com/products/systemrealiZer.htm, 1998.
+
+“Quickturn Enhances Software”, Computer Design, http://
+
+WWW.computer—design.com/Editorial/l996/06/Briefs/
+
+U.S. PATENT DOCUMENTS
+5,680,583
+
+Speedsim Inc., Cycle Simulation Technology, http://WW
+W.speedsim.com/technology/cbs.htm, 1999, 5 pages.
+Summit Design Inc., Virsim Data Sheet, http://WWW.sd.com/
+products/veri?cation/virsim.html, 1998, 7 pages.
+Veritools, UndertoW Data Sheet, http://WWW.veritools—We
+b.com/toWv.htm, 5 pages.
+XILINX, Inc., “The XC4000 Data Book”, Aug. 1992, pp.
+2—16.
+
+[51]
+
+[56]
+
+A.L. Sangiovanni—Vincentelli et al., “Veri?cation of Elec
+tronic Systems”, 33rd DAC, pp. 106—111, 1996.
+
+quickturn.html., 1996.
+
+10/1997 Kuijsten ........................... .. 395/500.44
+
+5,754,827
+
+5/1998 Barbier et al.
+
+.. 395/50035
+
+Primary Examiner—Kevin J. Teska
+
+5,790,832
+
+8/1998 Barbier et al.
+
+..... .. 395/500
+
+Assistant Examiner—Samuel Broda
+
+5,854,752
+
+12/1998
+
+Agarwal ...... ..
+
+.. 395/50008
+
+5,884,066
+
+3/1999 Kuijsten .........................
+
+395/500.49
+
+Attorney, Agent, or Firm—Skjerven, Morrill, MacPherson,
+
+OTHER PUBLICATIONS
+
+Franklin & Friel LLP; EdWard C. KWok
+
+[57]
+
+ABSTRACT
+
+M.A. d’Abreu, “Gate Level Simulation”, IEEE Design and
+Test, pp. 63—71, Dec. 1985, pp. 63—71.
+
+A system and a method provide full visibility to each net of
+
+Cadence Design Systems Inc.. Verilog—XL Reference
+Manual, Version 2.3, “Value Change Dump File”, Dec.
+1995, pp. 20—1 through 20—24.
+
+a design under modeling by saving states of the design
+during modeling and reconstructing Waveforms at each net
+by logic evaluation using the saved states. In one
+
+Design Acceleration Inc., Signalscan Database, http://WW
+W.designacc.com/Products/sst2db/ss2db.html, 1998, 5
+
+embodiment, primary data input signals and memory output
+signals (“sample signals”) are saved by a logic analyzer, and
+
+pages.
+
+used in an emulator to generate state vectors from a state
+
+Ikos Systems Inc., VirtualLogic Data Sheet, http://www.i
+kos.com/products/vsli/index.html, May, 1997, 4 pages.
+Ikos Systems Inc., VirtualLogic SLI ASIC Emulation prod
+uct speci?cation, 1998, 2 pages.
+D. Kirovski, M. Potkonjak, “A Quantitiative Approach to
+Functional Debugging”, ICCAD 1997, pp. 170—173.
+P.C. McGeer, et al., “Fast Discrete Function Evaluation
+Using Decision Diagrams”, ICCAD 1995, pp. 402—407.
+
+snapshot previously recorded. Data compression techniques
+can be applied to minimize storage requirements, and par
+allel evaluation of segments of Waveforms can be achieved,
+since saved states for the entire period of interest are
+available for Waveform reconstruction at the time of the
+
+logic evaluation.
+41 Claims, 11 Drawing Sheets
+
+403
+Red Time:
+
+Analyzer
+
+405
+
+Pnmory \npuls & Mem Ouipulsg®
+
+Real Time: I/10k Stole
+
+WWW
+
+1/101 SiGiE, We a Mem
+Reconslrucl'mn. All Sluts
+
+401
+
+k’
+
+400
+
+U.S. Patent
+
+May 9, 2000
+
+Sheet 2 0f 11
+
+6,061,511
+
+E JUO
+EmazE229m
+
+62
+m
+
+Q3
+
+Q6
+2%
+
+.QE
+w
+
+En
+
+6S.52 9;
+
+95:55 8D:22m
+
+SmN8
+
+\
+
+@$5.985:
+gm
+
+Sm
+
+mow
+
+l||l26!?
+
+26
+Y=Q>~
+
+U.S. Patent
+
+May 9, 2000
+
+Sheet 3 0f 11
+
+Gm821
+Ev
+
+6,061,511
+
+83;
+
+6E
+w
+
+5055E22Q2352:35 A
+
+22mEu:a2:9;
+V3
+HE;:212% v65
+
+Bumas:
+
+52 5
+
+U.S. Patent
+
+May 9, 2000
+
+Sheet 4 0f 11
+
+6,061,511
+
+com
+
+_F
+Agolzgw Em
+
+gmmom
+
+\
+\
+
+5%
+AlA
+6m
+
+éaI
+2;<58wm;I
+Q
+i
+a
+<
+
+sIézmdwioj 315.2: EImnZQX
+A2 5m MB
+
+_salEzém
+
+\
+
+\
+
+m5
+
+U.S. Patent
+
+May 9, 2000
+
+Sheet 5 0f 11
+
+6,061,511
+
+—@
+SCAN_ENA
+
+/3
+‘
+
+‘
+DESIGNJNJ
+
+\
+
+Z
+
+701
+
+7 To Logic Analyzer
+
+O
+
+D
+
+1
+
+ENA
+>
+
+.
+
+To Des|gn
+705
+
+~709
+
+‘
+
+i To Logic Analyzer
+
+[ DES|GN_IN_2
+2
+
+702
+
+O
+
+D
+ENA
+>
+
+1
+
+.
+
+7
+
+To Deslgn
+06
+
+~710
+
+-— To Logic Anolyzer
+
+L MEM_OUT_1
+2
+
+703
+
+O
+
+D
+ENA
+>
+
+1
+
+.
+
+707
+
+To Des|gn
+
+~711
+
+= To Logic Analyzer
+
+LMEM_OUT_2
+K
+.
+
+704
+
+O
+D
+
+1
+
+T D '
+708
+
+0
+
+05190
+
+ENA
+_ SCAN_OUT
+
+>
+
+U.S. Patent
+
+May 9, 2000
+
+6,061,511
+
+Sheet 7 0f 11
+
+900
+
+Emulation Starts
+
+N901
+
+/
+
+t
+LA Triggers
+
+N 902
+
+Upload lnput/MEM
+
+N 903
+
+t
+Find Oldest Snap
+
+N 904
+
+Save Snapshot
+
+N 905
+
+Download Snapshot
+
+N 906
+
+t
+
+Download tnputs/MEM
+
+N 907
+
+1
+
+Run for CLK_DELTA
+
+N 908
+
+t!
+Scan State VEC.
+
+N 909
+
+t
+
+Record Input/State
+
+N 910
+
+V
+
+t
+
+Done
+
+)
+
+FIG. 9
+
+U.S. Patent
+
+$2
+
+May 9, 2000
+
+Sheet 8 0f 11
+
+6,061,511
+
+52 5
+
+82
+
+S2
+
+mam: Em a
+
+62
+
+U.S. Patent
+
+$2
+
+no?
+
+May 9, 2000
+
+Sheet 9 0f 11
+
+6,061,511
+
+6 .5
+
+8:2 5 ES
+
+2$5835
+
+5 8 2%:$8
+
+62
+
+6Eo2
+
+U.S. Patent
+
+May 9, 2000
+
+Sheet 10 0f 11
+
+6,061,511
+
+Simulator
+State outputs at time T
+
+L2 A|| Logic
+
+Primary inputs at time?‘ w State
+
+___ 211%???”
+
+>
+
+FIG. 11a
+Reconstruction Engine
+Primary inputs at time T
+
+All Logic outputs
+
+State outputs at time T
+
+at time T
+
+Primary inputs at time T+1
+State outputs at time T+7
+
+All Logic outputs
+
+Primary inputs at time T+2
+
+Ail Logic outputs
+
+State outputs at time T+2
+
+at time T+2
+
+Primary inputs at time T+3
+
+Aii Logic outputs
+
+State outputs at time T+3
+
+at time T+3
+
+Primary inputs at time T+4
+
+All Logic outputs
+
+State outputs at time T+4
+
+at time TM
+
+Primary inputs at time T+31
+
+All Logic outputs
+
+State outputs at time T+31
+
+at time T+31
+
+at time T+1
+
+FIG. 11b
+
+6,061,511
+1
+
+2
+
+RECONSTRUCTION ENGINE FOR A
+HARDWARE CIRCUIT EMULATOR
+
+in a large design, the designer must speci?cally select, prior
+to the emulation, Which of the nets are to be examined by
+logic analyZer 105. Any net not selected cannot be reexam
+ined Without resynthesiZing the emulator model of the
+
+BACKGROUND OF THE INVENTION
+1. Field of the Invention
+The present invention relates to hardware circuit emula
+
+design. The typical process How is illustrated by How
+diagram 200 of FIG. 2. As shoWn in FIG. 2, a design netlist
+(indicated by reference numeral 202) is doWnloaded into a
+modeling engine 205. (A modeling engine can be an emu
+
+tion. In particular, the present invention relates to providing
+a logic signal transition trace (“Waveform”) for any internal
+net in a device under emulation.
+
+lator or a simulator). At the same time, the user (indicated by
+
+2. Discussion of the Related Art
+
+10
+
+In hardWare emulation, a logic design is compiled for
+implementation in a “bread board” of ?eld programmable
+logic elements (e.g., ?eld programmable gate arrays or
+FPGAs). FIG. 1 is a simpli?ed block diagram illustrating a
+
+reference numeral 201) speci?es a list of desired signals to
+
+be examined by modeling engine 205 (e.g., input signals,
+state variables in the design netlist, and selected internal
+
+signals) before modeling can begin in modeling engine 205.
+
+As the modeling process progresses, a logic trace (indicated
+hardWare circuit emulator 100. As shoWn in FIG. 1, circuit 15 by reference numeral 203) is provided for each signal in the
+emulator 100, Which is typically under control of a host
+list of desired signals. A conventional Waveform tool 204
+
+computer or “Workstation” 101 (not shoWn), includes (a) a
+can then access the saved logic trace to retrieve the Wave
+user logic design portion 102 for implementing the device
+form of the desired signals. Under this approach, to retrieve
+under emulation, and (b) a probe portion 103 for receiving
+the Waveform of any signal not included in the initial list of
+and routing selected internal signals of user logic design 20 desired signals, process 200 must be re-run. Further, While
+portion 101 to a logic analyZer interface 104. Typically, user
+re-running process 200 is cumbersome and time-consuming
+logic design portion 102 and probe portion 103 are imple
+in a simulation environment, re-running process 200 in an
+mented by con?guring the bread board of FPGAs, With each
+emulator may be impossible since some “real-World” input
+FPGA in user logic design portion 102 providing a small
+stimuli may not be readily reproducible.
+number of signals (e.g., tWo signals per FPGA) over a 25
+“probe bus” 106 to a probe FPGA in probe portion 103. The
+SUMMARY OF THE INVENTION
+primary input and output signals of user design portion 102
+The present invention provides visibility into every net of
+and the probe output signals of probe portion 103 are
+a design under a modeling process (e.g., emulation or logic
+provided to logic analyZer interface 104 for access by a logic
+
+analyZer 105.
+
+30
+
+For a large design (e.g., a million gates), the number of
+
+simulation). According to one method of the present
+invention, total visibility can be achieved by:
+
+number of signals that can be routed betWeen user design
+
+First, (a) running an emulation for the design and, during
+the modeling process, (b) providing at predetermined inter
+vals from the emulation snapshots of the emulation, and (c)
+
+amount of memory in logic analyZer 105. The number of
+signals that can be routed betWeen user design portion 102
+
+of output signals of state elements of the design and sample
+
+internal nodes or nets that can be monitored during emula
+
+tion through the mechanism of FIG. 1 is limited by
+
+the
+
+portion 102 to probe portion 103, (ii) the available number 35 providing a set of sample signals at each clock signal
+transition in the design. (Each design can have multiple
+of signals in logic analyZer interface 104, and (iii) the
+clock domains. In this instance, a snapshot includes values
+
+and probe portion 103, and in logic analyZer interface 104
+
+signals include primary input signals of the design, output
+
+and assigned to IKOS Systems, Cupertino, Calif., Which is
+also the Assignee of the present application. The disclosure
+
+each clock signal transition subsequent to the snapshot, (a)
+applying the sample signals at each clock signal transition of
+
+of 08/588,649 Application is hereby incorporated by refer
+
+the design, and (b) providing as output a state vector
+
+can be increased using the “virtual Wire” technique. An 40 signals of memory circuits in the design, and at least one
+signal from each combinational feedback cycle).
+example of the virtual Wire technique is disclosed in a
+Then, at a subsequent time, When Waveforms of a speci?c
+copending patent application, entitled “Circuit Partitioning
+time
+period are requested, the emulation is rerun for that
+Technique for use With Multiplexed Interconnection” by
+time period by loading into the state elements a snapshot of
+Anant AgarWal et al., Ser. No. 08/588,649, ?led Jan. 19,
+1996 now US. Pat. No. 5,854,752 issued on Dec. 29, 1998 45 the state elements of the design for that time period and, at
+
+ence in its entirety. HoWever, to increase the amount of
+
+memory in a logic analyZer is costly, since very fast memory
+components are used in a logic analyZer.
+Under the virtual Wire technique, time in emulator 100 is
+discretiZed to a “virtual clock” (vclk) signal, Which is
+typically many times the frequency of the clock signals of
+
+resulting from that clock signal transition. (In this instance,
+a state vector includes values of the state elements at the
+
+clock signal transition).
+
+Finally, the state vectors and the sample signals are used
+to evaluate the Waveforms of any net, using a Waveform tool.
+The Waveform tool couples to a reconstruction engine,
+the design under emulation. The vclk signal alloWs multiple 55 Which evaluates the logic value at the designated nets of the
+design. The Waveform tool takes the state vectors and the
+signals routed betWeen FPGAs to time-share an input/output
+
+sample signals as input stimuli.
+In one embodiment, the snapshots are taken at predeter
+additional logic circuits in each FPGA. Using this technique,
+mined intervals computed from the number of clock signal
+for example, if 10 signals share each single input/output pin,
+and if logic analyZer interface 104 includes 192 Wires, then 60 transitions in the multiple clock domains of a design, and the
+sample signals include output signals of state elements. The
+over 1900 signals from user design portion 102 can be
+
+pin. Multiplexing of signals is accomplished by synthesiZing
+
+snapshots can be saved in ?rst-in-?rst-out (FIFO) memories
+routed through probe portion 103 to logic analyZer 105.
+con?gured With the state elements. The sample signals can
+HoWever, for a large design, the number of signals that can
+be recorded by a logic analyZer receiving these signals over
+be routed to logic analyZer 105 represents a very small
+percentage of the total number of nets.
+65 a probe interface from the emulator.
+The emulation can be run under a virtual clock signal
+Since the number of nets that can be examined by logic
+environment. In that case, the number of virtual clock cycles
+analyZer 105 represents a very small percentage of all nets
+
+6,061,511
+3
+
+4
+
+between successive sets of the sample signals is recorded.
+
+?rst emulation of the compiled logic circuits, (b) snapshots
+
+During the re-running step, the sample signals are applied to
+
+of the selected state elements to be saved into the memory
+
+the design in such a manner as to preserve the number of
+
+circuit (e.g., a FIFO memory) at predetermined intervals,
+
+elapsed virtual clock cycles betWeen application of succes
+sive sample signals as in the ?rst emulation. Using this
+approach, many “asynchronous” events, including race con
+ditions can be faithfully reproduced, and hence visible
+through the Waveforms generated from the resulting state
+
+and (c) at a later time, a second emulation of the compiled
+
+logic circuits, starting from one of said snapshots of the
+selected state elements, and providing as output state vectors
+at selected times as the second emulation progresses.
+Further, the interface to the Waveform tool provides as a
+circuit model a representation of the design and the state
+
+vectors.
+
+In another embodiment, the state vectors are stored using
+
+10
+
+a data compression technique, such as run-length encoding.
+In one embodiment, the emulator replaces each latch in
+the design by a ?ip-?op. This technique alloWs emulation
+
+vectors for use in a reconstruction engine. Such a recon
+
+struction engine provides the Waveforms of the selected nets
+on demand.
+
+According to another aspect of the present invention, the
+
+system can further include a logic analyZer coupled to the
+time to be optimiZed in some instances by skipping over
+intermediate signal transitions that are invisible to circuits 15 emulator. The model compiler can provide a probe circuit in
+
+doWnstream to the replaced latches. (e.g., if an output signal
+of the latch is not sampled until after a predetermined clock
+
+the compiled logic circuits to alloW routing of primary input
+signals to the logic analyZer. In addition, the probe circuit
+can also provide the logic analyZer output signals of memory
+
+signal transition, intermediate transitions of the output signal
+before the sampling clock signal transition can be ignored.)
+In that embodiment, to restore timing of the intermediate
+
+elements, and one signal from each combinational cycle in
+
+transitions to appear in the simulated Waveform, a method of
+
+the present invention undoes the optimiZation When the state
+
+memory output signals and the signals from combinational
+cycles, generally referred collectively as the “sample
+
+vectors are retrieved from the second emulation. In this
+manner, all transitions in the Waveforms to be vieWed can be
+
+vectors.
+
+faithfully reconstructed by the logic simulator, and made 25
+visible in a Waveform tool.
+
+Because the state vectors and sample signals are provided
+
+the compiled logic circuits. The primary input signals, the
+signals,” are used in the second emulation to create the state
+
+In a precompiled model, the reconstruction engine is
+provided an executable model of the design, together With
+utility routines for data management and for application of
+
+throughout the time period of interest, multiple segments of
+
+the state vectors to the executable model. To facilitate
+
+Waveforms can be evaluated by the reconstruction engine in
+
+creation of the executable model, a second model compiler
+
+parallel. The temporal dependencies usually associated With
+functional modeling are thereby eliminated.
+
+(Which can be implemented integrally With the ?rst model
+compiler) generates the reconstruction model using a partial
+
+In one embodiment, the design under emulation is com
+piled With a scan chain to doWnload sample signals from the
+
+circuit elaborator. By elaborating only the portion of the
+circuit including the nets of interest, high reconstruction
+
+during the re-run. Further, during the re-run, the state vectors
+can be scanned out of the design under emulation using the
+
+necessary to provide the Waveforms of the nets of interest.
+The state vectors can be retrieved from the design under
+emulation using a scan chain that can be con?gured With the
+
+controlling host Workstation into the design under emulation 35 ef?ciency is obtained by avoiding evaluation of nets not
+same scan chain.
+
+According to another aspect of the present invention, the
+
+compiled logic circuit. Similarly, sample signals can be
+
+reconstruction engine uses a circuit model generated from
+
+applied to the design under emulation using the same scan
+chain.
+In accordance With another aspect of the present
+
+the user design. The circuit model can be a source model
+
+compilable into executable object code. In one
+invention, a method is provided to reconstruct a Waveforms
+implementation, the circuit model is generated on demand
+of an internal terminal of a circuit over given time period.
+(“on-demand model”), i.e., after the user selected the Wave
+forms he/she Wishes to vieW. The on-demand model alloWs 45 The method includes the steps of: (a) receiving logic values
+of state elements of the circuit at successive clock transitions
+the model compiler to only elaborate the portion of the
+of the clock domains over the time period; (b) receiving
+design hierarchy encompassing the nets of interest. In an
+input values to the circuit at the successive clock transitions
+on-demand model, only the necessary nets are evaluated,
+of the clock domains; and (c) evaluating the Waveform using
+thus achieving efficiency in the Waveform evaluation pro
+a model of the circuit, the logic values of the state elements,
+cess. Alternatively, according to one implementation, the
+and the sample signals. The method can evaluate selected
+circuit model (“precompiled model”) includes both a netlist
+time points of the Waveform in parallel.
+of the design and a kernel of utility routines. Aprecompiled
+model form a module callable from the reconstruction
+The present invention is better understood upon consid
+engine to perform the evaluation step.
+eration of the detailed description beloW and the accompa
+According to the present invention, a system for recon 55 nying draWings.
+structing Waveforms of nets of a design under emulation
+BRIEF DESCRIPTION OF THE DRAWINGS
+includes (a) a model compiler for compiling a design into a
+logic circuit con?gurable in an emulator; (b) an emulation
+FIG. 1 is a simpli?ed block diagram of an emulator 100
+
+controller receiving from the model compiler the compiled
+logic circuits, and con?guring the compiled logic circuits in
+
+coupled to a logic analyZer 105 over logic analyZer bus 104.
+
+FIG. 2 illustrates a conventional process How 200 for
+an emulation, (c) a reconstruction engine interface for access
+retrieving logic traces of designated nets.
+to a logic evaluation tool, and (d) a Waveform tool for
+FIG. 3 illustrates a process How 300 under the present
+accessing results from the logic evaluation tool. In one
+invention for retrieving a Waveform for any signal in a
+embodiment of such a system, the model compiler provides
+a memory circuit for saving values of selected state elements 65 design.
+and a loading circuit for loading values into the state
+FIG. 4 is a block diagram shoWing emulation system 400,
+Which is one embodiment of the present invention.
+elements. In addition, the emulation controller causes (a) a
+
+6,061,511
+5
+
+6
+
+FIG. 5 is a schematic diagram 500 of a ?ip-?op used in
+the present invention to implement a ?ip-?op of a state
+element.
+FIG. 6 shoWs a clock edge detector circuit 600, Which
+
+on design netlist 301 and the state and input logic traces 303
+
+provided by modeling engine 302, reconstruction engine
+302 creates the desired Waveforms and provide them to the
+user over user interface 306.
+
+FIG. 4 is a block diagram of an emulation system 400,
+Which is one embodiment of the present invention. In system
+400, an emulator 401 reports periodically (e.g., once every
+10,000 clock periods) a snapshot of state elements of a
+FIG. 7 illustrates an interface betWeen emulator 401 and
+design under emulation to a control program (“vrun”) 402.
+logic analyZer 403, shoWing routing of input signals 701 and
+The reported snapshots are stored in a storage device indi
+702, and memory output signals 703 and 704 to logic 10 cated by reference numeral 404 for retrieval in a subsequent
+analyZer 403, and a scan chain for applying these signals to
+reconstruction step. Control program 402, typically running
+
+receives a ?rst clock signal “uuiclkl” and provides a pulse
+synchronized to a second clock signal “vclk”, Whenever
+uuiclkl transitions.
+
+the design externally.
+
+on an engineering Workstation interfaced to emulator 401,
+
+FIG. 8a is a timing diagram illustrating the taking of a
+
+snapshot during emulation.
+FIG. 8b is a timing diagram illustrating replaying from a
+snapshot to obtain a state vector during reconstruction.
+
+15
+
+controls the emulation in emulator 401. Alogic analyZer 403
+monitors selected signals in the design under emulation
+using the mechanism described above With respect to FIG.
+1. In addition, logic analyZer saves the values of the primary
+input signals, memory output signals, and one signal from
+
+FIG. 9 is a How diagram summariZing reconstruction
+each combinational cycle (“sample signals”), under control
+operations performed in an emulator, in one embodiment of
+20 of a control program “vprobe” 405, into a storage device
+the present invention.
+indicated by reference numeral 406. For a large design,
+FIG. 10a is a schematic block diagram shoWing a recon
+
+struction subsystem 1000 tightly coupled to a logic
+simulator, in accordance With one embodiment of the
+
+present invention.
+FIG. 10b is a schematic block diagram shoWing a recon
+
+struction subsystem 1050 tightly coupled to a logic
+simulator, in accordance With a second embodiment of the
+
+present invention.
+
+treating a large read/Write memory as a collection of state
+
+elements is both unnecessary and impractical. Thus, the
+present invention treats the output signals of a read/Write
+25 memory the same Way as it treats primary input signals to
+
+the design under emulation. Thus, memory output signals
+are probed to logic analyZer 403 at every clock period. The
+output signals of a read-only memory are also sampled,
+although such output signals can sometimes be treated as
+
+FIG. 11 contrasts sequential eXecution of a logic simulator 30 combinational logic.
+During reconstruction, a user requests the Waveforms of
+(11b).
+selected internal signals of the design. In response, recon
+FIG. 12 illustrates the treatment of combinational cycle in
+struction subsystem 408, described in further detail beloW,
+one embodiment of the present invention.
+requests control program 402 to search for the earliest
+35 snapshot stored. Control program 402 retrieves the selected
+DETAILED DESCRIPTION OF THE
+snapshot from storage 404. Then, the selected snapshot is
+PREFERRED EMBODIMENTS
+doWnloaded into emulator 401, and the emulation is re-run
+
+(11a) With parallel eXecution in a reconstruction engine
+
+or replayed from the snapshot. During this replay, the
+emulation is advanced clock period by clock period, under
+emulation or logic simulation), by taking snapshots of state 40 control of control program 402, using the input signals and
+elements in the design, and capturing input stimuli to the
+memory output signals stored in storage device 406. The
+design during the modeling process. The snapshots and the
+values of the state elements (a “state vector”) at every clock
+signal transition in the design under emulation are provided
+input stimuli are used to reconstruct, on demand, a logic
+to control program 402. The state vectors are then stored in
+trace for any signal in the design. The state elements, though
+numerous, typically represents only less than 10 percent of 45 a storage device 407, to be accessed by reconstruction
+The present invention provides the user visibility into
+every signal of a design under a modeling process (e.g.,
+
+all nets in a design. Thus, by the reconstruction process of
+the present invention, 100% visibility into all nets can be
+
+subsystem 408 at a later time. In this embodiment, recon
+
+accomplished storing only less than 10 percent of all signal
+transitions. In the folloWing description, although the
+
+409 and a Waveform display tool 410, Which interactions are
+described in further detail beloW. Based on this complete
+
+struction subsystem 408 includes a reconstruction engine
+
+present invention is illustrated using, as example, an 50 state information, reconstruction engine 409 and Waveform
+display tool 410 can provide the user any logic Waveform of
+emulator, the present invention is applicable to all modeling
+any net in the design under emulation.
+processes, such as emulation and logic simulation.
+FIG. 3 illustrates a process How 300 under the present
+In one implementation of emulation system 400, the
+invention for retrieving a Waveform for any signal in a
+primary input signals, the memory output signals, and the
+design. As shoWn in FIG. 3, design netlist 301 is doWn 55 signals from combinational cycles are stored in the memory
+of logic analyZer 403. In that implementation, a user sets a
+loaded into a modeling engine 302 for modeling (e.g.,
+
+simulation or emulation). Modeling engine 302 provides to
+
+trigger condition in logic analyZer 403. Upon the trigger
+
+a “reconstruction engine” 304 (a) a logic trace for each of the
+
+condition, the user requests a Waveform of any internal
+
+signal covering a predetermined time period relative to the
+of each of the state values of the state elements in the design. 60 trigger condition. Depending on the triggering mode, the
+The logic traces are represented by reference numerals 303.
+trigger can occur at the beginning (“begin” trigger mode), at
+Associated With reconstruction engine 304 is a Waveform
+the end (“end” trigger mode), or in the middle (“middle”
+
+input stimuli at design’s input terminals, and (b) a logic trace
+
+tool 305 and a user interface 306. Waveform tool 305 can be
+
+trigger mode) of the predetermined time period. In this
+
+implemented by a conventional Waveform tool, such as
+implementation, since the amount of memory in logic ana
+Waveform tool 204 of FIG. 2. Under the present invention, 65 lyZer 403 limits the number of sets of “past” sample signals
+the user can request, through user interface 306, reconstruc
+
+tion of a logic Waveform of any signal in the design. Based
+
+(i.e., the sample signals present at clock transitions occur
+ring prior to the trigger condition) that can be stored, the
+
+6,061,511
+7
+
+8
+
+frequency in Which snapshots of state elements in the design
+
+reconstruction, the reconstruction engine is guided by the
+
+are reported to control program 402 is determined by both
+the siZe of logic analyZer 403’s memory and the total
+number of past sample signals. In one implementation, With
+a 1 M bytes of logic analyZer memory, snapshots are
+provided every 6250, 3125 and 300 clock transitions for the
+
+?le to restore the timing characteristics of the original
+latches.
+
+“end”, “middle” and “begin” trigger modes, respectively.
+
+To alloW replay of logic values in a combinational cycle
+(i.e., a combinational circuit With feedback), emulation
+system 400 breaks the cycle and probes the logic value as a
+sample value Where the cycle is broken. FIG. 12 illustrates
+
+the treatment of combinational cycle in one embodiment of
+the present invention. As shoWn in FIG. 12, in place of a
+primary input signals to the design under emulation. The 10 combinational circuit 1201 in the user design, emulation
+
+As mentioned above, to avoid saving all memory
+
+elements, values retrieved from memory are treated as
+
+interface betWeen logic analyZer 403 and emulator 401 is
+illustrated by circuit 700 shoWn in FIG. 7. As shoWn in FIG.
+
+7, during emulation, primary input signals (e.g., input sig
+
+system 400 provides circuit 1200, Which includes combina
+tional circuit 1201, modi?ed by breaking the combinational
+cycle inside circuit 1201, and multiplexer 1202.
+(Combinational circuit 1201, although shoWn in FIG. 12 as
+
+nals 701 and 702), memory output signals (e.g., memory
+output signals 703 and 704), and signals from combinational 15 a cross-coupled NAND gate for illustrative purpose, can be
+any combinational circuit With one or more cycles). During
+cycles (e.g., the signal at terminal 1204) are tapped to logic
+emulation, multiplexer 1202 receives the logic value at the
+analyZer 403 and applied to the design under emulation
+point Where the cycle is broken, provides the probed value
+through multiplexers 705—708 and 1202. HoWever, during
+to the logic analyZer for recording as a sample value and, at
+replay multiplexers 705—708 and 1202 select as input signals
+the same time feeds the probed value back to the combina
+to the design under emulation the output signals of ?ip-?ops
+709—712 and 1203. Flip-?ops 709—712 and 1203 are clocked
+by test clock “tclk” and form part of a scan chain Which
+
+tional circuit to complete the broken combinational cycle.
+
+During reconstruction, multiplexer 1202 feeds the output
+
+value of ?ip-?op 1203 back to the broken combinational
+routes external sample signals, during replay, to be applied
+cycle. Flip-?op 1203 is in the scan chain discussed above,
+to the design under test.
+In addition, the scan chain also alloWs snapshots of the 25 and received the sample value probed during emulation. By
+feeding the sample value back into the broken combinational
+state elements to be scanned out of the design under emu
+cycle, the dif?culty in properly initialiZing a combinational
+lation and a stored snapshot to be loaded into the state
+elements. This scan chain can serve the dual purposes of
+
+cycle during reconstruction is avoided.
+
+functional testing and signal reconstruction. To serve this
+dual purpose, in this implementation, a ?ip-?op in the scan
+chain is implemented by ?ip-?op 504 of FIG. 5. As shoWn
+in FIG. 5, since time in emulation system 400 is discretiZed
+
+A counter is provided Which counts the number of clock
+transitions or edges in all clock domains. Whenever the
+counter reaches a speci?ed value, a snapshot is taken. The
+counter is reset after the speci?ed value is reached. When a
+
+snapshot is taken, some logic signals in some clock domains
+by the virtual clock, user ?ip-?op 505 is clocked by virtual
+may not yet have stabiliZed. A faithful reconstruction must
+clock (vclk) signal at terminal 517. During functional
+operations, When the enable signal at terminal 509 is 35 take into account such effects. Thus, to alloW accurate
+reconstruction using the sample signals, the number of
+inactive, the value in user ?ip-?op 505 is recirculated from
+virtual clock cycles (“clockidelta”) Which elapse betWeen
+output terminal 506 of user ?ip-?op 505 through multiplex
+tWo successive sets of sample signals is recorded. During
+ers 501 and 502. When the enable signal 509, Which is
+typically a clock signal of a clock domain in the design
+
+reconstruction, emulator 401 is alloWed to run for the exact
+
+under emulation, the signal at input terminal 510 is captured
+in user ?ip-?op 505. During reconstruction, hoWever, user
+?ip-?op 505 loads from scan ?ip-?op 504, Which is clocked
+by a test clock signal (Tclk). The input signal of scan
+?ip-?op 504 is selected by multiplexer 503, Which selects
+
+number of virtual clock cycles betWeen applying these sets
+of sample signals. Emulator 401 is then froZen While the
+resulting state vector is scanned out and a neW set of sample
+signals are scanned in.
+
+The timing diagrams of FIGS. 8a and 8b illustrate taking
+
+according to the control signal at terminal 511 either a 45 a snapshot during emulation and replaying to obtain a state
+vector during reconstruction. FIG. 8a illustrates a design
+snapshot bit stored in ?rst-in-?rst-out (FIFO) memory 516,
+output value of scan ?ip-?op 504 can be scanned out via
+
+under emulation having clock domains “uuiclkl”, “uui
+clk2”, and “uuiclk ”. The clock transitions of clock
+
+output terminal 507. In this implementation, eight snapshots
+
+domains domains “uuiclkl”, “uuiclk2”, and “uuiclk ”
+
+or a bit scanned in at terminal 513 of the scan chain. The
+
+are preserved in FIFO memory 516. Snapshots are taken
+under control of the control signal at terminal 515.
+Emulation system 400 converts each latch of the user
+design into one of a number of functionally equivalent
+alternative structures, according to the context in Which the
+
+are detected and synchroniZed to the virtual clock (vclk) by
+
+detector circuits, Which provide output signals “cliedge”,
+“c2iedge” and “c3iedge”, respectively. An example of a
+detector circuit suitable for this purpose is detector circuit
+600 shoWn in FIG. 6. As shoWn in FIG. 6, detector circuit
+
+latch is used. Each of these functionally equivalent alterna 55 600 includes serially connected ?ip-?ops 601—603, Which
+are each clocked by the vclk signal at terminal 605. The
+tive structure includes a D-type ?ip-?op. In that conversion,
+input clock signal is provided at the data input terminal 606
+When the external behavior of the emulated design is
+of ?ip-?op 601. The output signal at terminal 607 is the
+unaffected, a delay relative to the original latch may be
+exclusive-OR of the output signals of ?ip-?op 603 in the tWo
+introduced in the output data of the equivalent structure
+most-recent vclk cycles.
+(e.g., delaying an output signal transition from a rising clock
+The 10-bit value “clockidelta” counts the number of vclk
+edge to a falling clock edge). To support reconstruction, the
+
+D-type ?ip-?ops in these functionally equivalent alternative
+structures are replaced, just as other D-type ?ip-?ops in the
+design, by ?ip-?op 500 of FIG. 5. To ensure correct recon
+
+periods betWeen successive falling edges of clock signals
+“uuiclkl”, “uuiclk2”, and “uuiclk3”. An integer “lai
+index” indexes each clockidelta value. (For example,
+
+struction of the original latch behavior, the timing charac 65 clockidelta is 10—0 to 9—during the time period indexed
+teristics of the output signal of each converted latch is
+by laiindex 123; notice the delay, for example, betWeen the
+recorded by the emulator compiler in a ?le. During
+falling clock edge of clock signal “uuiclk2” and its corre
+
+6,061,511
+9
+
+10
+
+sponding pulse in signal “c2iedge”). A 16-bit value “test”
+
+TMSiRECONiFCLR: clears the address register of the
+
+counts the number of clock transitions since the last snap
+shot. A 16-bit value “period” indicates the number of clock
+
+FIFO memory.
+
+TMSiRECONiFINC: increments the address register of
+the FIFO memory by 1.
+
+transitions betWeen taking snapshots (hence the snapshot
+frequency). Thus, as shoWn in FIG. 8a, When the value test
+reaches the value “period” (in this case, the value 20 is
+reached at the end of time period 122), signal RCTL is
+activated to take a snapshot. Signal RCTL is routed to every
+
+TMSiRECONiSHIFT: sets the address multiplexers to
+select the state scan chain (i.e., scans out state element
+
+values); otherWise, the scan chain scans in sample
+
+signals.
+
+state element to cause a snapshot to be taken and stored in
+
+a FIFO memory (e.g., FIFO memory 516 of FIG. 5) at the
+address indicated by the 3-bit value ?foiaddr. After the
+
+10
+
+snapshot is taken, ?foiaddr is incremented. Further, as
+shoWn in FIG. 8a, immediately after the snapshot is taken,
+
+sample signals (i.e., the time period corresponding to
+During replay, as illustrated in FIG. 8b, the snapshot at the
+end of the time period indexed by laiindex 122 is scanned
+into the state elements. The clockidelta value of 10 (for the
+clockidelta value for laiindeX 123) is scanned into emu
+lator 401 as the neXt length of the neXt count cycle for
+
+counter “replayidelta.” When replay begins, signal
+“syncedago” becomes active, the signal RCTL becomes
+
+(e.g., ?ip-?op 504 of FIG. 5) from FIFO memories
+(e.g., FIFO memory 516 of FIG. 5).
+TMSiRECONiULDON: sets a mode in Which all user
+
+a clockidelta value of 10 is recorded for the time period
+betWeen the snapshot and the arrival of the neXt set of
+
+laiindeX 123).
+
+TMSiRECONiSCANLD: loads state scan ?ip-?ops
+
+?ip-?ops (e.g., user ?ip-?op 505 of FIG. 5) load from
+15
+
+state scan ?ip-?ops.
+TMSiRECONiULOFF: sets a mode in Which all users
+
+?ip-?ops load from data input terminals (e.g., data
+
+input terminals 510).
+The reconstruction operations of emulator 401 are sum
+
+mariZed by flow diagram 900 of FIG. 9. As shoWn in FIG.
+9, at step 901, an emulation of the design begins With
+snapshots of the state elements taken at a predetermined
+
+frequency. The primary input signals, the memory output
+
+signals, and the signals from combinational cycles are
+delta”. In this implementation, during replay, an active 25 captured by a logic analyZer in its memory. At step 902, a
+trigger event occurs in the logic analyZer. The emulator is
+RCTL signal freeZes the values of the state elements of
+alerted to the trigger event, Whereupon no further snapshots
+emulator 401. Thus, an inactive RCTL alloWs the emulation
+of state elements are taken. At step 903, the primary input
+in emulator 401 to advance by 10 vclk periods. When
+signals and the memory output signals saved in the logic
+counter replayidelta reaches Zero, signal RCTL becomes
+analyZer are uploaded into the host Workstation. At step 904,
+active, a state vector is scanned out of emulator 401 and a
+the oldest set of sample signals for Which a snapshot eXists
+neXt set of sample signals are scanned into the design under
+is identi?ed. During this time, the design under emulation
+emulation. Because clockidelta values are preserved
+can remain “in-circuit”. If, instead of the present emulator,
+between emulation and replay, accurate circuit behavior are
+a different emulator (perhaps an out-of-circuit emulator) is
+reproduced, including any race conditions arising out of
+35 used for reconstruction, the desired snapshot stored in the
+signal transitions of asynchronous clock domains.
+FIFO memories of state elements is scanned out to the host
+In the implementation of FIG. 4, the control logic for the
+inactive, and a count of 10 is loaded into counter “replayi
+
+scan chain and the necessary interfaces to logic analyZer 403
+
+Workstation and stored (step 905). At step 906, the snapshot
+
+and the host Workstation are implemented in a dedicated
+FPGA. The scan chain is controlled by a state machine
+
+generated the snapshot is used in reconstruction, the snap
+
+Which accepts the folloWing commands:
+
+TMSiSAMPLEiSHIFT: samples all design input sig
+
+is loaded into the state elements. If the emulator Which
+
+shot is loaded from the FIFO memories. OtherWise, the
+snapshot is scanned by the host Workstation into the state
+elements through the scan chain.
+Prior to replaying the emulation from the snapshot, sev
+
+nals and memory output signals to tclk-based ?ip-?ops
+(e.g., ?ip-?ops 708—712 of FIG. 7, ?ip-?op 504 of FIG.
+eral sets of sample signals occurring immediately prior to
+5, and ?ip-?op 1203 of FIG. 12).
+45 the snapshot are applied to the design under emulation While
+TMSiEMBED: enables the primary input and output
+holding the design state elements to the snapshot values, to
+terminals of the design under emulation.
+
+TMSiREDIRECT: disables the primary input and output
+terminals of the design under emulation; under this
+
+mode, the design under emulation receives primary
+input and memory output values from tclk-based ?ip
+
+?ops.
+TMSiMEMiWRITE: enters a number of states in Which
+emulator 401’s static random access memories
+
+ensure that ?ip-?ops in multicycle paths are initialiZed to
+proper values.
+
+Steps 907—910 are repeated until all sets of sample signals
+are applied to the design under emulation. At step 907, the
+sample signals are scanned into the design under emulation
+through the scan chain and applied. At step 908, using the
+sample signals, emulation is alloWed to proceed for the
+
+appropriate clockidelta virtual clock periods associated
+
+(SRAMs) are Written using address and data scanned 55 With the sample signals. At step 909, a state vector is
+in.
+scanned out of the design under emulation. Adjustments to
+TMSiRECONiRESET: resets the snapshot-taking
+each signal’s timing, required because of the latch conver
+hardWare in emulator 401 and the trigger condition
+sions in the emulator, are applied as the state vector is
+register of logic analyZer 403, and enters a mode in
+scanned out of the design under emulation. The scanned
+Which an active RCTL signal causes a snapshot to be
+
+taken.
+TMSiRECONiREPLAY: enters a state in Which signal
+
+RCTL is a global clock disable signal (i.e., emulation
+
+vectors are then stored for later access by a reconstruction
+
+engine.
+In the present embodiment, to efficiently store the state
+vectors, each signal in a state vector are stored in a run
+
+proceeds only When RCTL is brought loW).
+length encoded format. In the run-length encoded format,
+TMSiRECONiGO: brings signal RCTL loW (thus 65 each signal is represented by a sequence of (32-bit pattern,
+alloWing emulation to proceed) for a predetermined
+
+32-bit run-length)-tuples, in Which the 32-bit pattern repre
+
+number (i.e., clockidelta) cycles of the virtual clock.
+
+sents the logic values of the signal over 32 successive clock
+
+6,061,511
+11
+
+12
+
+edges, and the 32-bit run-length is the number of times the
+32-bit pattern is repeated before the pattern is broken.
+
+archy that is necessary to evaluate the requested nets. One
+
+technique for selecting the portion of the design hierarchy to
+
+Substantial storage space can be saved under this represen
+
+partially elaborate uses a depth-?rst search of the fan-in of
+
+tation for periodic signals such as clock signals and signals
+
+each net until a state element or a primary input terminal is
+
+Which are held at one value for long periods of time.
+A reconstruction subsystem, such as reconstruction sub
+
+reached. The partial elaboration of the design hierarchy
+includes all nets visited during the depth-?rst search. Recon
+struction model 1051 thus compiled can then be compiled
+into object code and linked in the manner discussed above,
+or distilled into “p-code” for an interpreter. Integration
+package 1053 then transfers control to the linked object code
+for evaluation of the nets. The results of the simulation is
+then returned to the Waveform tool associated With logic
+
+system 408 of FIG. 4, can be tightly coupled to an existing
+Waveform tool, such as Virsim, available from Summit
+
+Design Systems. One implementation of reconstruction sub
+system 408 is shoWn schematically as reconstruction sub
+system 1000 in FIG. 10a. In FIG. 10a, the user design 1001
+
+is compiled by a model compiler (“vsyn”) 1002 to provide
+a reconstruction model 1005 and an emulator model 1003,
+
+respectively, for reconstruction subsystem 1000 and emula
+tor 1004. Model compiler 1002 identi?es the signals that are
+required to be part of the state vector to alloW reconstruction.
+Emulator model 1003 is a conventional emulation model
+
+together With the modi?cations (e.g., such as the latch
+conversion and the reconstruction control FPGA described
+above), suitable for use in the operations summariZed above
+in conjunction With FIG. 9.
+Reconstruction model 1005 includes (a) a logic simulator
+model of the user design, provided in a source language that
+can be compiled into executable code (e.g., C or assembly
+
+simulator 1008, as discussed above.
+In the embodiments discussed above, since the state
+vectors and the sample signals are provided at the time of
+15 reconstruction over the entire time period of interest, mul
+tiple segments of a Waveform of any given net can be
+evaluated in parallel. In some implementations, up to 32
+segments of a Waveform can be evaluated in parallel, thus
+
+providing tremendous ef?ciency. Parallel execution in a
+
+reconstruction engine is possible because, unlike a logic
+simulator, Which computes state values and output values of
+a design at a given time period from input values of the time
+period and state values of the previous time period, a
+reconstruction engine receives as input, at the outset, the
+
+language) and organiZed in clusters of individually callable 25 state values and the input values of a design over all relevant
+time periods. Consequently, the evaluation of output values
+logic evaluation blocks, (b) a mapping of signal names in the
+
+for any given time period can be carried out independently
+of any other time period. FIG. 11 contrasts sequential
+mapping of the state vector to primary input signals, output
+execution of a logic simulator (11a) With parallel execution
+signals of state elements, output signals of ?ip-?ops receiv
+in a reconstruction engine (11b).
+ing input signals from combinational cycles, and output
+The above detailed description is provided to illustrate
+signals memories (i.e., all sample signals).
+speci?c
+embodiments of the present invention and is not
+Reconstruction model 1005 is then compiled in linker
+intended to be limiting. Numerous variations and modi?ca
+1006 into object code and merged With the object codes of
+tions Within the scope of the present invention are possible.
+additional utility routines (the “kernel”) to provide a pack
+age (i.e., reconstruction engine 1007) that can be called to 35 The present invention is set forth in the folloWing claims.
+We claim:
+perform the reconstruction. Utility routines that are typically
+1. A method for providing visibility into state nets of a
+included in the kernel include (a) routines for initialiZing
+
+user design to the callable logic evaluation blocks, and (c) a
+
+design under emulation, comprising:
+
+ROMs, and evaluating them as combinational logic, (b)
+routine for reading in state vectors and sample signals, (c)
+
+running said emulation for said design in an emulator and,
+
+during emulation, (a) providing at predetermined inter
+
+routines for selecting logic blocks to evaluate, based on the
+signals Whose Waveforms are requested, and (d) routines for
+
+vals snapshots of said emulation, each snapshot includ
+ing output values of state elements of said design; and
+
+data formatting, for formatting input signals into the logic
+simulator and output signals to the Waveform tool.
+Reconstruction engine 1007 can then be called from
+Waveform tool 1008 for evaluation of any internal signal. 45
+Typically, logic simulator 1008 is associated With a Wave
+
+(b) providing at each transition of a clock signal Within
+said design, a set of sample signals, each set of sample
+
+signals including primary input signals of said design
+
+form tool that has a user interface through Which a user can
+
+and output values of memory circuits of said design;
+at a subsequent time, re-running said emulation by load
+
+request display of a Waveform for any net of user design
+1001.
+
+ing into an emulator the values of said state elements
+using a selected one of said snapshots and, at each
+
+Alternatively, a reconstruction subsystem such as recon
+
+clock transition subsequent to said snapshot, (a) apply
+ing said sample signals corresponding to said clock
+
+struction subsystem 1050 of FIG. 10b can be provided. In
+
+FIG. 10b, emulation model 1003 is provided by model
+compiler 1002 and emulated in emulator 1004 in the same
+manner as discussed above in conjunction With FIG. 10a,
+
+thereby providing the state vectors and the sample signals as 55
+discussed.
+
+transition to said design, and (b) providing as output a
+state vector corresponding to said clock signal
+transition, said state vector including values of said
+state elements at said clock signal transition; and
+receiving said state vectors and said sample signals into a
+
+In reconstruction subsystem 1050, reconstruction model
+
+reconstruction engine, and evaluating Waveforms of
+
+1051 is not provided at the time model compiler 1002
+compiles emulation model 1003. Instead, When the user
+requests Waveforms of speci?c nets, Waveform tool 1008
+
+said nets of said design using said state vectors and said
+
+sample signals.
+
+calls back the utility routines in integration package 1053,
+
+2. A method as in claim 1, Wherein said predetermined
+intervals are computed from the number of transitions in
+
+Which includes an interface to model compiler 1002.
+
+multiple clock domains.
+
+Through this interface to model compiler 1002, integration
+package 1053 passes a list of nets to model compiler, Which
+then compiles a reconstruction model 1051 based on this list
+of nets. Unlike reconstruction model 1005, reconstruction
+
+model 1051 elaborates only the portion of the design hier
+
+3. Amethod as in claim 1, Wherein said sample signals are
+
+recorded by a logic analyZer.
+65
+
+4. A method as in claim 1, Wherein said sample signals
+
+further comprises logic signals from combinational circuits
+that include cycles.
+
+6,061,511
+13
+
+14
+
+5. Amethod as in claim 4, wherein said logic signals are
+
+an interface to a reconstruction engine, said interface
+
+provided as sample signals back into said combinational
+circuits during said re-running of said emulation.
+
+providing to said reconstruction engine a representation
+of said design and said state vectors for use in an
+evaluation of said logic circuit to obtain said Wave
+forms.
+20. Asystem as in claim 19, Wherein said memory circuit
+
+6. A method as in claim 1, Wherein said emulation is run
+
+using a virtual clock signal, Wherein the number of cycles of
+said virtual clock signal betWeen successive sets of said
+sample signals are recorded, and Wherein When said
+
+comprises a ?rst-in-?rst-out (FIFO) memory.
+21. A system as in claim 19, further comprising a logic
+
+re-running step applies to said design said sets of sample
+signals, said re-running step maintains said number of cycles
+
+analyZer coupled to said emulator, said model compiler
+of said virtual clock betWeen application.
+10
+further providing a probe circuit in said logic circuit for
+7. Amethod as in claim 1, further comprising storing said
+snapshots in ?rst-in-?rst-out (FIFO) memories associated
+
+routing primary input signals to said logic analyZer.
+
+With said state elements.
+8. A method as in claim 1, Wherein said state vectors are
+
+further provides said logic analyZer output signals of
+
+22. A system as in claim 21 Wherein said probe circuit
+
+stored using a data compression technique.
+9. Amethod as in claim 8, Wherein said data compression 15
+
+technique comprises run-length encoding.
+
+memory elements in said logic circuit.
+23. Asystem as in claim 22, Wherein said interface to said
+
+reconstruction engine provides said sample signals to said
+
+10. A method as in claim 1, Wherein said emulation
+
+logic evaluation, said sample signals including said output
+
+replaces latches in said design by ?ip-?ops having timing
+
+signals of said memory elements and said primary input
+
+characteristic different from timing characteristics of said
+latches, Wherein said evaluation step restores to said design
+said timing characteristics of said latches.
+11. A method as in claim 1, further comprising vieWing
+
+signals.
+24. A system as in claim 23, Wherein said sample signals
+further comprising signals from a combinational logic cir
+cuit that includes a cycle.
+25. A system as in claim 19, Wherein said representation
+of said design includes an executable model of said design
+
+said Waveforms With a Waveform tool.
+
+12. A method as in claim 1, Wherein said step of evalu
+
+ating Waveforms of said nets performs evaluation of mul 25
+and utility routines for data management and for application
+tiple segments of a Waveform in parallel.
+of
+said state vectors to said executable model.
+13. A method as in claim 1, said sample signals are
+
+26. A system as in claim 25, further comprising a second
+
+applied to said design under said modeling process through
+
+model compiler for generating said executable model, said
+second model compiler comprising a partial circuit elabo
+
+a scan chain circuit generated for said design.
+14. A method as in claim 1, said state vector is provided
+from said design under said emulation through a scan chain
+
+rater for providing a partially elaborated executable model
+
+of said design.
+
+circuit generated for said design.
+
+27. A system as in claim 25, Wherein said reconstruction
+
+15. A method as in claim 1, Wherein said evaluation step
+
+model includes utility routines for performing reconstruc
+
+being performed using a reconstruction model generated
+
+tion of multiple portions of one of said Waveforms in
+from said design under emulation.
+35
+parallel.
+16. A method as in claim 15, further comprising gener
+28. Asystem as in claim 19, Wherein said model compiler
+ating said reconstruction model from said design, said
+further provides in said logic circuit a scan chain for
+
+reconstruction model comprising source models Which can
+
+providing said values into said loading circuit and for
+
+be compiled into executable object code.
+
+retrieving said state vectors from said selected state ele
+
+17. Amethod as in claim 16, further comprising a partially
+
+elaborating of a hierarchy of said design prior to generating
+
+ments.
+
+said reconstruction model.
+18. A method as in claim 15, Wherein said reconstruction
+model includes both a net list of design and utility routines
+
+replaces latches in said design by ?ip-?ops, said ?ip-?ops
+having timing characteristics different from the timing char
+
+29. Asystem as in claim 19, Wherein said model compiler
+
+callable from said reconstruction engine to perform said 45 acteristics of said latches, Wherein said logic evaluation
+restores to said design the timing characteristics of said
+evaluation step.
+latches.
+19. Asystem for reconstructing Waveforms of state nets of
+30. A system as in claim 19, further comprising a storage
+a design under emulation in an emulator, comprising:
+element receiving for storage said state vectors, said storage
+a model compiler compiling said design into a logic
+element storing said state vectors using a data compression
+circuit con?gurable in said emulator, said model com
+technique.
+piler providing, for selected state elements, a memory
+31. A system as in claim 30, Wherein said data compres
+
+circuit for saving a value of each of said state elements,
+and a loading circuit for loading a value into each of
+said state elements;
+an emulation controller receiving from said model com
+
+sion technique comprises run-length encoding of a repeti
+tious pattern.
+55
+
+piler said logic circuit, said emulation controller caus
+
+ing (a) a ?rst emulation of said logic circuit, (b)
+snapshots of said selected state elements in said logic
+circuit to be saved into said memory circuit at prede
+
+termined intervals, each snapshot including values of
+state elements in said logic circuit, and (c) at a later
+time, a second emulation of said logic circuit starting
+from one of said snapshots of said selected state
+elements and providing from said second emulation
+state vectors at selected times, each said state vectors 65
+
+including values of said selected state elements at the
+corresponding one of said selected times; and
+
+32. Amethod for reconstructing a Waveform of an internal
+terminal of a circuit over a given time period, said circuit
+having one or more clock domains, said method comprising:
+synchroniZing each of said clock domains to a virtual
+
+clock domain of higher frequency than the frequency of
+each of said clock domains;
+using a counter, maintaining an index of the clock periods
+of said virtual clock domain;
+receiving logic values of state elements of said circuit at
+successive clock transitions of said clock domains over
+
+said time period, and keeping track of successive clock
+transitions by storing the values of said index When said
+successive clock transitions occur;
+
+6,061,511
+15
+
+16
+
+receiving input values to said circuit at said successive
+clock transitions of said clock domains; and
+evaluating said Waveforrn using a model of said circuit,
+and applying said logic values of said state elements,
+and said input values to said circuit, using said stored
+values of said indeX to maintain relative times of
+
+37. A method as in claim 32, further comprising the step
+of receiving a logic value from each cornbinational cycle of
+said circuit at successive clock transitions of said clock
+dornains over said time period.
+38. A method as in claim 32, further comprising the step
+of vieWing said waveform in a waveform vieWer.
+39. A method as in claim 38, Wherein said waveform is
+selected through a user interface, and said evaluation step
+being carried out upon selection of said Waveforrn.
+40. Arnethod as in claim 32, Wherein said logic values and
+said input values are stored using data compression tech
+
+occurrence of said successive clock transitions.
+
+33. A method as in claim 32, Wherein said evaluating step
+evaluates selected time points on said waveform in parallel.
+34. A method as in claim 32, Wherein said logic values of
+state elements being received from a modeling process.
+35. A method as in claim 34, Wherein said modeling
+process comprises an ernulation in an emulator.
+
+36. A method as in claim 34, Wherein said modeling
+process comprises a simulation in a logic sirnulator.
+
+niques.
+41. A method as in claim 32, Wherein said model of said
+circuit is provided as executable code.
+*
+
+*
+
+*
+
+*
+
+*
+
+

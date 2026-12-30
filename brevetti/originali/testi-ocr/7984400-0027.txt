@@ -1,0 +1,154 @@
+US 7,984,400 B2
+
+5
+
+ferent references to “some embodiments” are not necessarily
+referring to the same embodiments. Some methods, appara-
+tus, systems, and chips may include more than one embodi-
+ment.
+
+I. Systems Overview
+
+Testing logic designs is an important step where the failure
+is analyzed by running simulation. A set of initial conditions
+and inputs that leads to the actual error can be used in a
+simulation to recreate the problem to enable the designer to
+eventually find a solution to eliminate it. In an exemplary
+configuration, a chip is tested until a failure occurs. ‘The chip
+is also connected by an interface to allow recording the inputs
+and conditions leading to the failure. The information is then
+fed to a simulation program to analyze the cause of the prob-
+lem.
+
+Referring to FIG. 1, a chip (or a module) 14 interfaces with
+acomputer 20 through an interface 16 (which may be a JTAG
+interface). In some embodiments, chip 14 includes gate
+arrays that are configured by a program in computer 20
+through a JTAG interface 16. The configuration allows vis-
+ibility to various signals of the chip through the JTAG inter-
+face. As is described in detail herein, after chip 14 is config-
+ured, it is operated to gather initial condition signals (“initial
+conditions”) and input signals with a circuit in which an error
+or another event of interest occurs. Some embodiments of the
+inventions involve delaying input signals until a trigger con-
+dition (e.g., error condition) occurs and then freezing the
+delayed input signals. The contents of certain replicated or
+added registers (and in some implementations, other
+memory) hold the initial conditions, which are the contents of
+those registers (and other memory) at or near the beginning of
+the group of frozen delayed input signals. The delayed input
+signals are then the input signals that led up to the trigger
+condition. The initial condition and input signals can be pro-
+vided to a simulator to simulate (among other things) the
+operation of a circuit of interest leading up to the trigger
+condition.
+
+The initial conditions and input signals are provided
+through JTAG interface 16 to a simulator in computer 20.
+Generally, the data are not provided directly from the inter-
+face to the simulator, but through another software program.
+The simulator includes a software program stored in memory
+24 that runs in a processor 22. With the benefit of the initial
+conditions and input signals, the simulator can simulate the
+chip in detail and attempt to discover the nature of errors or
+other events of interest. Accordingly, the simulator can be
+used for debugging and for other purposes. The computer that
+does the programming and configuration is not necessarily
+the computer that does the simulation. Other embodiments do
+not involve gate arrays and use interfaces other than JTAG.
+
+To analyze a failure, early data propagation is often needed,
+since once a failure occurs, the data has changed significantly
+to mask the cause of the failure. Further, data processing is
+difficult to run backward, thus data backtracking cannot be
+performed to retrieve the earlier data. In an exemplary con-
+figuration, a new chip module is fabricated having delay
+inputs, and thus providing the early symptoms of errors to
+allow the simulation to step through.
+
+FIG. 2 illustrates a system in which a computer 30 includes
+a program or programs to provide a chip fabrication file or
+files to fabrication equipment 40 to fabricate a chip (or mod-
+ule) 38. The components of FIG. 1 could include more than
+one computer and various pieces of fabrication equipment in
+different locations and operated at different times. After chip
+38 is fabricated, it is operated to gather initial conditions and
+input signals that are associated with a circuit in which an
+error or another event of interest occurs. The initial conditions
+
+15
+
+6
+
+and input signals are provided through an interface 42 to a
+simulator in computer 30. The simulator includes a software
+program stored in memory 34 that runs in a processor 32.
+With the benefit of the initial conditions and input signals, the
+simulator can simulate the chip in detail and attempt to dis-
+cover the nature of errors or other events of interest. The
+computer(s) that provides the fabrication file(s) is not neces-
+sarily the computer that does the simulation.
+
+The following is an overview of the process that is associ-
+ated with some embodiments. However, in other embodi-
+ments, the details may be different than are listed. A designer
+can select one or more modules in the source code to analyze.
+Certain signals can be selected for use as a trigger for debug
+hardware. The states of these signals can be specified by the
+designer to define the exact conditions for triggering the
+debug hardware. The debug hardware is synthesized, netlists
+are generated, and the final design goes through place and
+route. Various software tools may be used for these processes.
+For example, synthesis tools may be used for hardware syn-
+thesis. The designs are then placed into hardware devices
+suchas FPGAs or ASICs. The hardware is run. Once a trigger
+condition has been detected, all debug hardware along with
+first-in first-out circuits (FIFOs) used for delays in the debug
+hardware are frozen. The states of FIFOs and debug hardware
+are acquired by the controlling computer. This information is
+transformed into a form that can be used by software simu-
+lators. The design is imported into the simulator, and the
+initial condition signals and input signals are applied. The
+designer or another person(s) can use the simulator to debug
+the hardware module. In different implementations, there are
+different levels of involvement of people versus automation
+by the programs.
+
+The circuits discussed herein may be used in a variety of
+types of chips including microprocessors, embedded control-
+lers, chipsets, cell phone chips to name only a few.
+
+FIG. 3 is a flow diagram for generating a file(s) to configure
+or fabricate a chip. A program(s) in computer 20 or 30 gen-
+erates a file(s) of circuitry functionality and layout or other
+descriptions of the circuitry (block 50). In some cases, the
+descriptions may include less than a complete description of
+functionality and layout of the circuit. The file(s) is revised or
+a new file(s) is generated to include circuitry accordingly to
+one or more of the solutions described in sections I.-VI. of this
+disclosure (block 52). For example, a program(s) analyzes
+descriptions of the circuitry (called design circuitry or origi-
+nal circuitry) and uses at least some information obtained in
+the analysis to generate additional descriptions for the revised
+or new files of the circuitry. Also, various other information,
+in addition to the descriptions of the design circuitry, can be
+used to generate the new circuitry. The amount of analysis of
+the descriptions depends on various factors including how
+much information is separately provided to the analyzing
+program(s) and how much information the program(s) must
+gather for itself. The amount of analysis may also vary
+depending on a particular command given to the program.
+Some commands involve more analysis than others. The
+range of analysis may vary from extensive to relatively little
+depending on the implementation and other circumstances.
+
+The revised file(s) may be made by the same program(s) as
+in block 50 or by a different program(s). For example, revised
+files may specify replicated circuit components. Chip con-
+figuration or fabrication files are generated based on the
+revised files (block 54). The chip is then configured or fabri-
+cated in response to the configuration or fabrication files
+(block 56).
+
+There are various techniques for representing the circuits
+described herein. The following is a simplified overview. For

@@ -1,0 +1,163 @@
+US 8,650,514 B2
+
+1
+RESCALING
+
+CLAIM OF BENEFIT TO PRIOR APPLICATIONS
+
+This application is a continuation application of PCT
+Application PCT/US2011/031482, entitled “Rescaling,”
+filed on Apr. 6, 2011, now published as WO 2011/162858.
+PCT Application PCT/US2011/031482 claims the benefit of
+US. Provisional Patent Application 61/357,983, entitled
+“Rescaling,” filed Jun. 23, 2010 and U.S. Provisional Patent
+Application 61/415,341, entitled “Rescaling,” filed Nov. 18,
+2010. This application claims the benefit of U.S. Provisional
+Patent Application 61/454,967, entitled “Rescaling,” filed
+Mar. 21, 2011. U.S. Provisional Patent Applications 61/357,
+983, 61/415,341, 61/454,967 and PCT Application PCT/
+US2011/031482, published as WO 2011/162858, are incor-
+porated herein by reference.
+
+BACKGROUND
+
+As a computing device, an integrated circuit (IC) is often
+evaluated by how fast it can process data. The more data an IC
+is able to process in a given amount of time, the better per-
+forming the IC is generally considered to be. There are several
+techniques a designer of an IC can employ to increase the
+performance of an IC from an original design. One of these
+techniques is to increase the frequency of the clock driving
+the IC or a particular logic block in the IC. Increased clock
+speed enables additional data to be processed by having addi-
+tional clock transitions during the same interval of time.
+
+However, increasing the frequency of the clock has many
+disadvantages. A higher frequency clock necessarily leads to
+more signal switching, which leads to higher power con-
+sumption and more noise. Even if higher power consumption
+is acceptable or if a faster performing semiconductor tech-
+nology is available, the maximum frequency ofa clock in the
+IC is still constrained by the physical limitations of the IC
+(e.g., propagation delays and parasitic elements). In other
+words, it is often impossible to achieve a desired performance
+gain by increasing clock frequency alone.
+
+In order to achieve the desired performance gain without
+increasing clock speed, an IC designer can use additional
+areas of the chip to modify a logic block or a subset of the
+circuits in the IC for parallel processing. For logic blocks with
+structures that are highly regular (e.g., adders and multipli-
+ers), this is a straightforward task of devising repetitive, par-
+allel data paths. For logic blocks with structures that are
+irregular (e.g., control logic), designing additional circuitry
+for achieving performance gain (or conversely for reducing
+clock speed) usually requires a great deal of engineering
+effort to devise specialized schemes such as breaking logic
+into pipeline stages. Such methods are usually ad hoc and
+cannot always retain the functionality and the latency of the
+original design. Some such methods may also require alter-
+ation of the interface between the logic block and the rest of
+the circuit, adding further complexity to the IC design pro-
+cess.
+
+There is therefore a need for a method that improves the
+performance ofan original design ofan IC by using additional
+circuitry, a method that predictably produces a new design of
+the IC that retains the functionality, latency, bandwidth and
+interface of the original design.
+
+SUMMARY
+
+Some embodiments of the invention provide a method for
+designing an integrated circuit (“IC”) by rescaling an original
+
+=
+ca
+
+20
+
+40
+
+bh
+vn
+
+wa
+On
+
+65
+
+2
+
+set of circuits in a design of the IC. The original set of circuits
+to be rescaled includes sequential nodes, combinational
+nodes, and interconnects. Each sequential node is associated
+with a phase of a clock. The method generates a rescaled set
+of circuits that includes multiple replica sets of the circuits.
+Each replica set of circuits includes sequential nodes, com-
+binational nodes, and interconnects that are identical to nodes
+and interconnects in the original set of circuits. Each sequen-
+tial node is associated with a phase of a clock that is at a
+fraction of the phase of its corresponding sequential element
+in the original set. The method connects nodes in each replica
+set of circuits to a logically equivalent node in another replica
+set. The method replaces the original set of circuits with the
+rescaled set of circuits.
+
+In some embodiments, the IC for which rescaling is per-
+formed is one that includes configurable circuits. The config-
+urable circuits can be configured to perform different func-
+tions according to different sets of configuration data. The
+configurable circuits in some embodiments include config-
+urable logic circuits and configurable interconnect circuits. In
+some embodiments, some or all of these configurable circuits
+are run-time reconfigurable circuits. Examples of ICs that
+include run-time reconfigurable logic circuits and run-time
+reconfigurable interconnect circuits can be found in U.S. Pat.
+No. 7,295,037. In some embodiments, the IC implements a
+user design by running the reconfigurable circuits at a higher
+clock rate where one user design cycle includes multiple
+sub-cycles of operations. For some embodiments of the IC
+that include reconfigurable circuits with sub-cycle opera-
+tions, a rescaled set of circuits is implemented using a set of
+reconfigurable circuits in the IC by mapping each fractional
+phase with a sub-cycle operation of the reconfigurable cir-
+cuits.
+
+For an original circuit that operates at a first frequency and.
+produces data at a first data rate, a corresponding rescaled
+circuit in some embodiments operates at a second frequency
+that is a fraction of the first frequency and produces data at a
+second data rate that is the same as the first data rate. In some
+embodiments, the rescaled set of circuits operates at a second
+frequency that is the same as the first frequency and produces
+data at a second data rate that is a multiple of the first data rate.
+
+Rescaling in some embodiments is an operation that is
+undertaken during the design ofan IC, in which an original set
+of circuits in the design is rescaled into a rescaled set of
+circuits by an IC design tool. In some embodiments, the IC
+design tool processes parameters of the rescaling operation
+and performs the rescaling operation according to the rescal-
+ing parameters. The rescaling parameters in some embodi-
+ments include a rescaling factor, an identification of the set of
+circuits to be rescaled, and a frequency of the clock driving
+the rescaled set of circuits.
+
+The preceding Summary is intended to serve as a brief
+introduction to some embodiments of the invention. It is not
+meant to be an introduction or overview of all inventive
+subject matter disclosed in this document. The Detailed
+Description that follows and the Drawings that are referred to
+in the Detailed Description will further describe the embodi-
+ments described in the Summary as well as other embodi-
+ments. Accordingly, to understand all the embodiments
+described by this document, a full review of the Summary,
+Detailed Description and the Drawings is needed.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for purpose of explanation, sev-
+eral embodiments of the invention are set forth in the follow-
+ing figures.

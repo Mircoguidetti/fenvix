@@ -1,0 +1,154 @@
+US 7,512,728 B2
+
+101
+
+Amore detailed view of the propagation detector will now
+be provided. The propagation detector generally receives sig-
+nals that need inter-chip transport to generate a propagation
+detect (PD) signal. The signals that need to be transported to
+neighboring or otherwise connected chips, are divided into
+groups of fixed-size signals. With respect to a particular chip,
+these signals are considered to be essentially output signals
+since these signals are being output from that chip to another
+chip. FIG. 91 shows an exemplary implementation of a par-
+ticular propagation detector in a chip. In FIG. 91, the output
+signals in this chip are divided into three groups, where each
+group includes a group propagation detecting (GPD) logic
+that receives eight (8) signals. One GPD logic includes KOR
+2720, XOR 2726, and D register 2723. This GPD logic
+receives eight signals at XOR 2720; another group receives
+eight signals at XOR 2721, and a third group receives eight
+signals at XOR 2722.
+
+Each GPD logic provides a signal at its respective outputs,
+called the “GPD signal,” in response the inputs to the GPD
+logic. The output of each GPD logic will become logic “0”
+immediately after the master clock. Within a clock cycle,
+however, the GPD signal will remain logic “0” if no input
+signal to the GPD logic changes value. The GPD signal will
+become logic “1” if one of the inputs to the GPD logic
+changes value. The GPD signal will toggle between logic “1”
+and logic “0” if more than one of the inputs to the GPD logic
+change values.
+
+When the inputs to the XOR gate 2720, for example, do not
+change, the GPD signal is at logic “0” since the two inputs to
+the XOR gate 2726 are logic “0.” When one of the inputs to
+the XOR gate 2720 changes, the XOR gate 2726 generates a
+logic “1” (since one of the inputs to the XOR gate 2726 is
+logic “1” and the other input is logic “0”’). At the leading edge
+of the master clock, however, the D register 2723 provides
+logic a “1” to one of the inputs to XOR gate 2726 so that the
+output of XOR gate 2726 is logic “0.” Thus, a GPD signal at
+logic a““1” indicates that an input signal to XOR gate 2720 has
+changed.
+
+The GPD signals from the GPD logic are provided to OR
+gate 2729. The OR gate generates a combined propagation
+detection signal, called the “CPD signal”? When any of the
+GPD signals is a logic “1” which indicates a changing signal
+at the inputs to this propagation detector, the output of OR
+gate 2729 is a logic “1.” Thus, a CPD signal of logic “1”
+indicates a changing signal at the input to the propagation
+detector.
+
+The final stage includes a CPD edge detection logic and a
+CPD level detection logic. The CPD signal from the OR gate
+2729 is provided to both the CPD edge detection logic and the
+CPD level detection logic. The CPD edge detection logic
+includes two D registers 2730 and 2731 in a feedback con-
+figuration. The CPD level detection logic includes a D regis-
+ter 2732.
+
+The CPD edge detection logic detects changes in the edge
+of the CPD signal. Normally, the output of this CPD edge
+detection logic is a logic “0.” The first D register 2730
+receives as its input a logic “1” (via—Vcc). If a logic “1” is
+generated at the output of OR gate 2729 (CPD signal), this
+logic “1” is used as the clock signal to D register 2730. This
+causes the logic “1” to be provided to D register 2731 at a
+master clock cycle. At this master clock, the D register 2731
+outputs a logic “1” which is provided to OR gate 2733 as well
+as to the reset input of D register 2730 in a feedback configu-
+ration. At the next master clock, D register 2730 is reset and
+the output of D register 2731 eventually returns to logic “0.”
+
+The CPD level detection logic includes a single D register
+2732 to detect the change in the level of the CPD signal. So
+
+102
+
+long as the input to the D register 2732 is at logic “1” at the
+insertion of the master clock, the output ofthe D register 2732
+is at logic “1.” This output is provided to OR gate 2733.
+
+The outputs from the CPD edge detection logic and the
+CPD level detection logic are provided to OR gate 2733 to
+generate the propagation detect (PD) signal. When any of the
+inputs to the OR gate 2733 is logic “1,” the PD signal will be
+logic “1” This PD signal is, of course, provided to the wired-
+OR line 2714 as the global propagation signal in FIG. 90.
+Thus, whenever the PD signal is logic “1,” the dynamic evalu-
+ation logic system will prevent the next input in the FPGA
+chip (e.g., next test bench input) from being processed. When.
+no signal at the input to the propagation detection logic
+changes, the PD signal will be logic “0.”
+
+In sum, the dynamic evaluation logic includes a global
+control unit and a plurality of propagation detectors in the
+FPGA chips. One propagation detector is provided in each
+FPGA chip to detect signals that want to propagate from one
+chip to another. If these propagating signals are detected, the
+applicable propagation detector alerts the global control unit
+by sending a propagation detect (PD) or global propagation
+signal. The global control unit loads a delay value from a
+propagation delay register (PDR) into a propagation delay
+counter (PDC). At each master clock, the PDC counts down.
+When the PDC finally counts down to 0, the dynamic evalu-
+ation logic sends a Next Input signal so that the next set of
+inputs can be processed. However, until the Next Input signal
+is asserted, the dynamic evaluation logic continues to evalu-
+ate the current set of inputs until the outputs have stabilized.
+
+H. Emulation System with Multiple Asynchronous Clocks
+
+Current logic emulators use external clock sources to drive
+logic emulators. One drawback with the use of such external
+clock sources is that an external clock source has no know]-
+edge of the emulator and cannot adapt itself based on the
+internal state of the logic emulator. As a result, both the logic
+emulator system and the external hardware test bench have to
+run the clock at the speed of the worst possible evaluation
+time of the logic emulator. This is known as the “slow down”
+process in logic emulation. This problem was discussed
+above with respect to the dynamic evaluation logic system.
+
+In accordance with one embodiment of the present inven-
+tion, the logic emulation system which uses the dynamic
+evaluation technology described herein adjusts itself to the
+shortest evaluation time based on the input stimulus. This
+emulation system does not use an external clock source as its
+input clock because the external clock source cannot adjust
+itself based on the emulation state (i.e., input stimulus).
+Instead, this emulation system generates clocks in the logic
+emulator to control both the logic emulator execution and the
+extemal test bench.
+
+Referring to FIG. 92, the emulation system includes the
+emulator 2870, the clock generator clkgen 2871, and the
+hardware model of user’s circuit design configured in the
+reconfigurable logic elements (shown here collectively as
+2876). The emulator is discussed in greater detail elsewhere
+in this patent specification. The clock generator 2871 gener-
+ates clock signals in hardware and provides them to various
+points in the emulated model via lines 2873-2875. This clock
+generator 2871 will be discussed further below.
+
+The emulation system may also include a test bench board
+2872 which generates test bench data in hardware. Typically
+this test bench board would be a target system (e.g., user’s
+microprocessor design within the motherboard target sys-
+tem). The test bench board 2872 provides its output on rep-
+resentative lines 2881 and 2882, receives its input from the
+emulator on representative lines 2883 and 2884, and receives
+its clock from representative clock lines 2885 and 2886.

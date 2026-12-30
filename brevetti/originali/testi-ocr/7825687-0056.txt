@@ -1,0 +1,195 @@
+US 7,825,687 B2
+
+29
+
+The system memory stores some of the instructions and/or
+data that the IC needs at runtime.
+
+The bus 5410 also connects to the input and output devices
+5430 and 5435. The input devices enable the user to enter
+information into the system 5400. The input devices 5430 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, microphone, etc. The output devices 5435
+display the output of the system 5400.
+
+Finally, as shown in FIG. 54, bus 5410 also couples system
+5400 to other devices through a communication interface
+5440. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. One of ordinary skill in the art would appreciate that
+any other system configuration may also be used in conjunc-
+tion with the invention, and these system configurations
+might have fewer or additional components.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific
+forms without departing from the spirit of the invention. Thus,
+one of ordinary skill in the art would understand that the
+invention is not to be limited by the foregoing illustrative
+details, but rather is to be defined by the appended claims.
+
+I claim:
+
+1. An integrated circuit (“IC”) comprising:
+
+a) a particular reconfigurable circuit for reconfiguring
+
+more than once during operation of the IC; and
+
+b) a plurality of storage elements for storing a plurality of
+
+configuration data sets for the particular reconfigurable
+circuit,
+
+wherein the particular reconfigurable circuit performs a set
+
+of operations based on a configuration data set supplied
+by a set of storage elements,
+
+wherein (i) while the particular reconfigurable circuit per-
+
+forms a first set of operations based on a first configura-
+tion data set froma first set of storage elements, a second
+configuration data set is retrieved from a second set of
+storage elements and (i1) while the particular reconfig-
+urable circuit performs a second set of operations based
+on the second configuration data set, a third configura-
+tion data set is retrieved from a third set of storage
+elements.
+
+2. The IC of claim 1 further comprising a first interconnect
+circuit for retrieving the second configuration data set from
+the second set of storage elements while the particular recon-
+figurable circuit performs the first set of operations based on
+the first configuration data set.
+
+3. The IC of claim 2 further comprising a second intercon-
+nect circuit that supplies the retrieved second configuration
+data set to the particular reconfigurable circuit while the third
+configuration data set is retrieved for the particular reconfig-
+urable circuit.
+
+4. The IC of claim 2 further comprising a second intercon-
+nect circuit for retrieving the third configuration data set from
+the third set of storage elements.
+
+5. The IC of claim 4, wherein one of the first and second
+interconnect circuits does not retrieve a configuration data set
+while the other one of the first and second interconnect cir-
+cuits retrieves a configuration data set.
+
+6. The IC of claim 1 further comprising at least one circuit
+intervening between the set of storage elements and the par-
+ticular reconfigurable circuit, wherein retrieving a configura-
+tion data set comprises passing the configuration data set
+from a set of storage elements through the intervening circuit.
+
+7. The IC of claim 1, wherein the particular reconfigurable
+circuit performs operations based on the configuration data
+
+5
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+30
+sets at a first rate and the configuration data sets are retrieved
+from the sets of storage elements at a second rate.
+8. The IC of claim 7, wherein the first rate is faster than the
+second rate.
+9. An electronic device comprising:
+an integrated circuit (IC) comprising:
+a) a particular reconfigurable circuit for reconfiguring
+more than once during operation of the IC; and
+b) a plurality of storage elements for storing a plurality o
+configuration data sets for the particular reconfigurable
+circuit,
+wherein the particular reconfigurable circuit performs a se
+of operations based on a configuration data set supplied
+by a set of storage elements,
+wherein (i) while the particular reconfigurable circuit per-
+forms a first set of operations based on a first configura-
+tion data set from a first set of storage elements, a second
+configuration data set is retrieved from a second set of
+storage elements and (ii) while the particular reconfig-
+urable circuit performs a second set of operations based
+on the second configuration data set, a third configura-
+tion data set is retrieved from a third set of storage
+elements.
+
+10. The electronic device of claim 9 further comprising a
+first interconnect circuit for retrieving the second configura-
+tion data set from the second set of storage elements while the
+particular reconfigurable circuit performs the first set of
+operations based on the first configuration data set.
+
+11. The electronic device of claim 10 further comprising a
+second interconnect circuit that supplies the retrieved second
+configuration data set to the particular recontigurable circuit
+while the third configuration data set is retrieved for the
+particular reconfigurable circuit.
+
+12. The electronic device of claim 10 further comprising a
+second interconnect circuit for retrieving the third contigura-
+tion data set from the third set of storage elements.
+
+13. The electronic device of claim 12, wherein one of the
+first and second interconnect circuits does not retrieve a con-
+figuration data set while the other one of the first and second
+interconnect circuits retrieves a configuration data set.
+
+14. An integrated circuit (“IC”) comprising:
+
+a) a particular reconfigurable circuit for reconfiguring
+
+more than once during operation of the IC; and
+
+b) a configuration data retrieval circuit comprising a plu-
+
+rality of inputs, the configuration data retrieval circuit
+for receiving a plurality of configuration data sets at the
+plurality of inputs and supplying a configuration data set
+to the particular reconfigurable circuit,
+
+wherein the particular reconfigurable circuit performs a set
+of operations based on the configuration data set sup-
+plied by the configuration data retrieval circuit,
+
+wherein the configuration data retrieval circuit iteratively
+supplies a current configuration data set received at a
+first input of the configuration data retrieval circuit to the
+particular reconfigurable circuit while retrieving a next
+configuration data set at a second input of the configu-
+ration data retrieval circuit to supply to the particular
+reconfigurable circuit in a subsequent cycle.
+
+15. The IC of claim 14, wherein the configuration data
+
+retrieval circuit comprises:
+
+a) a first interconnect circuit for supplying the current
+configuration data set to the particular reconfigurable
+circuit;

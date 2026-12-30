@@ -1,0 +1,21 @@
+U.S. Patent Oct. 13, 1998 Sheet 41 of 46 5,822,564
+
+502 ~_ $ADDRESSFMT [H| 0 |B]
+S$DATAFMT [H| 0 |B]
+start_adar[ : end_aadr| / value |; value]*
+start_adar| : end_adar] / value [ ; valuel*
+
+FIG. 52
+
+$ADDRESSFMT H
+SDATAFMT H
+
+4: 7/0
+
+0: 3/a
+
+8/4
+
+9 : {/8: 7; 6; 5; 0; a; 7
+
+FIG. 53

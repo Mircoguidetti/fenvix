@@ -1,0 +1,171 @@
+US 8,806,404 B2
+
+3
+
+for a given reconfigurable circuit in adjacent reconfiguration
+cycles. Therefore, the layout determines how many times
+each configuration value will toggle during the implementa-
+tion of the user design on the IC. Placement and routing
+processes (performed by programs) generate layouts in some
+embodiments. Accordingly, to reduce energy consumption
+during operation of the IC, some embodiments provide place-
+ment and routing programs that design layouts that reduce the
+amount of toggling performed during operation of the IC.
+
+The reconfigurable circuits of some embodiments are
+grouped into sets of reconfigurable circuits called “rows”.
+The rows of some embodiments each contain multiple recon-
+figurable circuits (although the reconfigurable circuits in the
+rows of some embodiments may not be physically aligned
+with each other). Each of the reconfigurable circuits in a row
+is selectably connected to multiple sets of configuration cells.
+
+“Select drivers” of the ICs of some embodiments deter-
+mine which of the multiple sets of configuration cells will
+provide configuration values to each reconfigurable circuit in
+arow. Each select driver is associated with a particular row of
+reconfigurable circuits in some embodiments. A particular
+select driver includes select lines for sending configuration
+signals to all the reconfigurable circuits in its associated row
+at the same time. In a given reconfiguration cycle, each of the
+select drivers of some such embodiments provide a configu-
+ration signal that causes one of the multiple different sets of
+configuration cells of each reconfigurable circuit to commu-
+nicatively connect to the reconfigurable circuit. In some
+embodiments, each select driver changes the active select line
+in each reconfiguration cycle (e.g., each sub-cycle of a user
+design clock cycle).
+
+As previously mentioned, switching from one set of con-
+figuration cells to another set of configuration cells consumes
+energy. For example, in embodiments that provide ICs with
+select drivers, changing the active select line from one set of
+configuration cells to another consumes energy. In fact, such
+achange of active select lines consumes energy even when all
+the configuration cells in the first set of configuration cells
+store the same configuration values as the corresponding
+configuration cells in the second set of configuration cells
+(i.e., when no configuration values toggle). Therefore, energy
+can be saved by not changing the active select line. Accord-
+ingly, the ICs of some embodiments contain gating circuits
+that selectively prevent select drivers from changing the
+active select line in some reconfiguration cycles. Selectively
+preventing a select driver from changing the active select line
+is sometimes referred to as “gating the select driver”, “gating
+a reconfiguration signal”, or “clock gating”.
+
+When a gating circuit permits a select driver to change the
+active select line from one reconfiguration cycle to the next
+reconfiguration cycle, the reconfigurable circuits in the row
+associated with that select driver are communicatively con-
+nected to a different set of configuration cells in each recon-
+figuration cycle. However, when a gating circuit prevents a
+select driver from changing the active select line from one
+reconfiguration cycle to the next reconfiguration cycle, the
+reconfigurable circuits in the row associated with that select
+driver are communicatively connected to the same set of
+configuration cells in both reconfiguration cycles. Therefore,
+gating the select driver of a row causes all of the reconfig-
+urable circuits in that row to have the same configuration in
+both of the reconfiguration cycles. The gating circuits of some
+embodiments can gate a select driver in multiple sequential
+reconfiguration cycles. In such embodiments, gating the
+select driver of a row for multiple reconfiguration cycles
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50 are
+
+35
+
+60
+
+65
+
+4
+
+causes all of the reconfigurable circuits in that row to have the
+same configuration in all of those multiple sequential recon-
+figuration cycles.
+
+As previously mentioned, the ICs of some embodiments
+are used to implement user designs. The user designs are
+implemented by setting particular configuration values for
+various reconfigurable circuits of the IC in particular recon-
+figuration cycles. If implementing the user design requires a
+change in the configuration of at least one reconfigurable
+circuit in a row during a given reconfiguration cycle, then
+gating the select driver during that reconfiguration cycle
+would prevent the implementation of the user design. There-
+fore, the methods of some embodiments gate the select driver
+of a row if the user design can be implemented without
+changing the configuration of that row during that reconfigu-
+rationcycle but do not gate the select driver in reconfiguration
+cycles in which any circuit driven by that select driver
+requires reconfiguration.
+
+In some embodiments, there are at least three conditions in
+which the user design can be implemented without changing
+the configuration of any reconfigurable circuit in a particular
+set of sequential reconfiguration cycles. The first condition is
+when the output values of all the configurable circuits in that
+row are irrelevant (e.g., the configuration is a “don’t care”
+configuration) to the operation of the user design during that
+reconfiguration cycle. The second condition is when the same
+set of configurations is required for all reconfigurable circuits
+in a row in sequential reconfiguration cycles. The third con-
+dition is when all the configurations of the reconfigurable
+circuits in the row are either don’t care or required to be the
+same in sequential reconfiguration cycles. When any of these
+three conditions are met, the row is “empty” for that recon-
+figuration cycle anda select driver for the “empty” row can be
+gated without disrupting the implementation of the user
+design. The term “empty row’’, as used herein, sometimes
+refers to a row for which no reconfiguration is necessary (ina
+particular reconfiguration cycle) in order for the IC to imple-
+ment the user design. For brevity, the term “empty row” is
+used when referring to the row and the particular reconfigu-
+ration cycle in which the row does not need to be reconfig-
+ured. However, one of ordinary skill in the art will understand
+that the reconfigurable circuits that make up an “empty row”
+(in a particular reconfiguration cycle) may be reconfigured
+(ie., the same reconfigurable circuits provide non-empty
+rows) in other reconfiguration cycles.
+
+It is possible for the placement and routing processes of the
+computer programs of some embodiments to incidentally
+generate empty rows in the course of generating a layout of
+some embodiments. In some embodiments, such processes
+“aware” of (1.e., contain data identifying) which reconfig-
+urable circuits are in which rows of the IC. Therefore, the
+placement and routing process of such embodiments can
+identify the empty rows. Such a placement and routing pro-
+cess configures the gating circuits of such embodiments to
+block the reconfiguration signal in the reconfiguration cycles
+in which the rows are empty.
+
+In addition to the incidental occurrence of empty rows,
+empty rows can also be deliberately produced by placement
+and routing processes of some embodiments. That is, some
+embodiments provide placement and routing processes that
+are designed to increase the number of empty rows when
+generating a layout to implement a user design on an IC. The
+placement and routing processes of some embodiments place
+configuration values for the configurable circuits in a layout
+based ona cost system that takes various factors into account.
+The placement and routing processes of some embodiments
+increase the cost of placing a configuration that will result in

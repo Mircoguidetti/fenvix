@@ -1,0 +1,183 @@
+US 7,512,728 B2
+
+7
+
+FIG. 84 shows several simulation time periods to illustrate
+the VCD on-demand operation in accordance with one
+embodiment of the present invention.
+
+FIG. 85 shows a single row interconnect layout in accor-
+dance with one embodiment of the present invention.
+
+FIG. 86 shows a two-row interconnect layout in accor-
+dance with another embodiment of the present invention.
+FIG. 87 shows a three-row interconnect layout in accor-
+dance with another embodiment of the present invention.
+FIG. 88 shows a four-row interconnect layout in accor-
+dance with another embodiment of the present invention.
+
+FIG. 89 shows a table that summarizes the interconnect
+layout scheme for a three-row board in accordance with one
+embodiment of the present invention.
+
+FIG. 90 shows a system diagram of the dynamic logic
+evaluation system and method in accordance with one
+embodiment of the present invention.
+
+FIG. 91 shows a detailed circuit diagram of the propagation
+detector in accordance with one embodiment of the present
+invention.
+
+FIG. 92 shows the emulation system with the clock gen-
+erator and the hardware test bench board in accordance with
+one embodiment of the present invention.
+
+FIG. 93 shows three exemplary asynchronous clocks to
+illustrate the emulation system in accordance with one
+embodiment of the present invention.
+
+FIG. 94 shows the clock generation scheduler for the emu-
+lation system in accordance with one embodiment of the
+present invention.
+
+FIG. 95 shows the clock generation slice unit for the emu-
+lation system in accordance with one embodiment of the
+present invention.
+
+FIG. 96 shows the details ofthe clock generation slice units
+in the clock generation scheduler for the emulation system in
+accordance with one embodiment of the present invention.
+
+FIG. 97 shows the event detector and packet scheduler in
+accordance with one embodiment of the present invention for
+inter-chip communication.
+
+FIGS. 98A and 98B show the circuit incorporating the
+event detector and the packet scheduler at the chip boundaries
+in accordance with one embodiment of the present invention.
+
+DETAILED DESCRIPTION OF PREFERRED
+EMBODIMENTS
+
+This specification will describe the various embodiments
+of the present invention through and within the context of a
+system called “SEmulator” or “SEmulation” system.
+Throughout the specification, the terms “SEmulation sys-
+tem,” “SEmulator system,’ “SEmulator,” or simply “system”
+may be used. These terms refer to various apparatus and
+method embodiments in accordance with the present inven-
+tion for any combination of four operating modes: (1) soft-
+ware simulation, (2) simulation through hardware accelera-
+tion, (3) in-circuit emulation (ICE), and (4) post-simulation
+analysis, including their respective set-up or pre-processing
+stages. At other times, the term “SEmulation” may be used.
+This term refers to the novel processes described herein.
+
+Similarly, terms such as “Reconfigurable Computing
+(RCC) Array System” or “RCC computing system” refers to
+that portion of the simulation/coverification system that con-
+tains the main processor, software kernel and the software
+model of the user design. Terms such as “Reconfigurable
+hardware array” or “RCC hardware array” refers to that por-
+tion of the simulation/coverification system that contains the
+hardware model of the user design and which contains the
+array of reconfigurable logic elements, in one embodiment.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+8
+
+The specification also makes references to a “user” and a
+user’s “circuit design” or “electronic design.” The “user” is a
+person who uses the SEmulation system through its interfaces
+and may be the designer of a circuit or a test/debugger who
+played little or no part in the design process. The “circuit
+design” or “electronic design” is a custom designed system or
+component, whether software or hardware, which can be
+modeled by the SEmulation system for test/debug purposes.
+In many cases, the “user” also designed the “circuit design” or
+“electronic design.”
+
+The specification also uses the terms “wire,” “wire line,”
+“wire/bus line,” and “bus.” These terms refer to various elec-
+trically conducting lines. Each line may be a single wire
+between two points or several wires between points. These
+terms are interchangeable in that a “wire” may comprise one
+or more conducting lines and a “bus” may also comprise one
+or more conducting lines.
+
+This specification is presented in outline form. First, the
+specification presents a general overview of the SEmulator
+system, including an overview of the four operating modes
+and the hardware implementation schemes. Second, the
+specification provides a detailed discussion of the SEmulator
+system. In some cases, one figure may provide a variation of
+an embodiment shown in a previous figure. In these cases, like
+reference numerals will be used for like components/units/
+processes. The outline of the specification is as follows:
+
+I. Overview
+A. Simulation/Hardware Acceleration Modes
+B. Emulation with Target System Mode
+C. Post-Simulation Analysis Mode
+D. Hardware Implementation Schemes
+E. Simulation Server
+F. Memory Simulation
+G. Coverification System
+
+II. System Description
+
+III. Simulation/Hardware Acceleration Modes
+TV. Emulation with Target System Mode
+
+V. Post-Simulation Analysis Mode
+
+VI. Hardware Implementation Schemes
+A. Overview
+B. Address Pointer
+C. Gated Data/Clock Network Analysis
+D. FPGA Array and Control
+E. Alternate Embodiment Using Denser FPGA Chips
+F. TIGF Logic Devices
+G. Dynamic Logic Evaluation
+H. Emulation System with Multiple Asynchronous Clocks
+1. Inter-Chip Communication
+
+VII. Simulation Server
+VII. Memory Simulation
+IX. Coverification System
+X. Examples
+
+I. Overview
+
+The various embodiments of the present invention have
+four general modes of operation: (1) software simulation, (2)
+simulation through hardware acceleration, (3) in-circuit emu-
+lation, and (4) post-simulation analysis. The various embodi-
+ments include the system and method of these modes with at
+least some of the following features:
+
+(1) a software and hardware model having a single tightly
+coupled simulation engine, a software kernel, which controls

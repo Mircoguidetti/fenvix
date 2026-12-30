@@ -1,0 +1,155 @@
+US 8,781,808 B2
+
+45
+
+proceed to the termination. Otherwise, the flow proceeds to
+step $602. At step S608, the actual roll-back/roll-forward
+time is determined from possible roll-back times from local
+simulations, in which possible roll-backs are occurred. Next,
+for each of local simulations, the run mode between the
+expected-input/expected-output run mode and the actual-in-
+put/actual-output run mode is determined. Next, for each of
+local simulations whose run mode will be the actual-input/
+actual-output run mode, roll-back or roll-forward is selected.
+Next, a control is given to each of local simulations, whose
+run mode will be the actual-input/actual-output run mode, so
+that corresponding roll-back or roll forward is exercised
+before the corresponding local simulation runs in actual-
+input/actual-output run mode. Then, the flow proceeds to step
+$610. At step S610, ifthere are one or more local simulations,
+which satisfy the switching condition of actual-input/actual-
+output run to expected-input/expected-output run, the flow
+proceeds to step S612. Otherwise, the flow proceeds to step
+8614. At step S612, the switch of actual-input/actual-output
+run to expected-input/expected-output run in the local simu-
+lations capable of switching, is occurred. The flow proceeds
+to step S614. At step S614, a control is given to run forward
+for qualified local simulations in expected-input/expected-
+output run mode, and for other local simulations in actual-
+input/actual-output run mode. Also, the control is also given
+to obtain present simulation time of each of local simulations.
+Then, the flow proceeds to step $616. At step S616, if any
+possible roll-back occurs in any of local simulations in
+expected-input/expected-output run mode, the flow proceeds
+to step S608. Otherwise, the flow proceeds to step S618. At
+step S618, if the present simulation time of every local simu-
+lation reaches to the simulation end time, proceed to the
+termination. Otherwise, the flow proceeds to step S610.
+
+In FIG. 29, the SW server module controls individually the
+execution of local simulation with actual-input/actual-output
+or expected-input/expected-output in a distributed-process-
+ing-based parallel simulation. However, as already explained,
+in other configuration, it is also possible that the execution of
+local simulation with expected-input/expected-output in a
+distributed-processing-based parallel simulation is per-
+formed only when all of local simulations can be executed
+with expected-inputs and expected-outputs, which may pro-
+vide a limited performance improvement, but with simpler
+control.
+
+FIG. 30 and FIG. 31 are schematic diagrams of an example
+of pseudo code for the behavior of some components in FIG.
+8.
+
+If such code is added in synthesizable, it can be imple-
+mented in a hardware-based verification platform.
+
+The emphasis should be put on the definition of simulation
+in this present invention. The simulation in this present inven-
+tion includes not only the simulation execution using one or
+more simulators, but also the execution of one or more simu-
+lation acceleration execution using one or more hardware-
+based verification platforms. Therefore, a local simulation in
+a distributed-processing-based parallel simulation can be
+executed by a local simulator, a local hardware-based verifi-
+cation platform, or a combination of a local simulator and a
+local hardware-based verification platform.
+
+Also, the distributed-processing-based parallel simulation
+can be applied not only the in a refinement process from IL to
+GL, but also in a refinement process from other level of
+abstraction.
+
+FIG. 32 is a schematic diagram of another example of
+components for the behavior of the instrumentation code of
+the distributed-processing-based parallel simulation in this
+present invention. FIG. 32 is similar to FIG. 8, but the differ-
+
+fon
+3
+
+46
+
+ence is the s-DCP generation/save module (60), which has a
+design object containing DUV and TB at higher level of
+abstraction (53) than that of the local design object, execute it
+together with the local design object to generate expected
+inputs and expected outputs dynamically, and use them. The
+difference of methods between FIG. 32 and FIG. 8 is similar
+‘o two automatic simulation result comparison methods in
+conventional simulation, which are the method using a golden
+model and the method using a golden vector. For expected
+inputs and expected outputs used in a distributed-processing-
+based parallel simulation in this present invention for reduc-
+ing the communication overhead and synchronization over-
+head of local simulations, they can be obtained from the
+dynamic information of previous simulation, or dynamically
+generated from a model at higher level of abstraction. More-
+over, instead of a design object containing TB and DUV at
+higher level of abstraction (53), an optimized design object
+containing TB and DUV for faster simulation can be used to
+dynamically generate expected inputs and expected outputs.
+Also, if a model at the specific level of abstraction (for
+example, a RTL model, a RTL/GL mixed model, a TLM/RTL
+mixed model, a TLM/RTL/GL mixed model, etc) need to be
+simulated by a distributed-processing-based parallel simula-
+tion, the level of abstraction of the model, or one or more
+design objects in the model can be raised automatically, the
+model, or one or more design objects in the model can be
+optimized for faster simulation, or the combination of two
+methods can be used for obtaining s-DCP (for example, using
+VSP from Carbon Design Systems, or VTOC from Ten-
+isonEDA, or using methods proposed in Korean patent appli-
+cation 10-2005-116706, or code optimization methods in
+HDL simulators, etc).
+
+FIG. 33 is another example of the overall flow diagram of
+the distributed-processing-based parallel simulation. There-
+fore, it is possible to exist other flow diagrams for the execu-
+tion of distributed-processing-based parallel simulation.
+Also, the execution order of the sub-blocks can be changed if
+it is not disturb the correct execution of the entire processes,
+or more than one sub-block (for example, $201, S203, $211,
+or $213 in FIG. 33) can be executed at the same time if it is
+also not disturb the correct execution of the entire processes.
+
+The flow diagram of FIG. 33 is consisted of four sub-blocks
+excluding the start and end. At step S201, a model for the
+distributed-processing-based parallel simulation is imported.
+The flow proceeds to step S203. At step S203, the design
+objects for each of local simulations are produced by parti-
+tioning a model for distributed-processing-based parallel
+simulation. The instrumentation code for design object of
+each local simulation or simulation environment (for
+example, SW server module that exists in the central com-
+puter in the logical connecting structure of star topology) in
+the distributed parallel simulation is generated. The flow pro-
+ceeds to the step $211. The instrumentation code added at
+step 203 includes DUV and TB at higher level of abstraction
+than that of any of design objects for local simulation in
+s-DCP. At step $211, each of design objects for each of local
+simulations in the distributed-processing-based parallel
+simulation are compiled. The flow proceeds to step S213.
+During these compilations, the instrumentation codes added
+at step S203 are also compiled together. At step S213, the
+distributed-processing-based parallel simulation is executed,
+and the whole processes are terminated.
+
+FIG. 34 is a schematic diagram of an example of the design
+verification apparatus in this present invention.
+
+A computer (835) has in-circuit/in-system debugging soft-
+ware (832) and HDL simulator (834), and is connected to an
+arbitrary target board (827) through a debugging interface
+

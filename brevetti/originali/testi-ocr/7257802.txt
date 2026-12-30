@@ -1,0 +1,1192 @@
+US007257802B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+US 7,257,802 B2
+(45) Date of Patent:
+Aug. 14, 2007
+
+DaW et al.
+(54)
+
+METHOD AND SYSTEM FOR HARDWARE
+
+2004/0111252 A1
+2005/0198606 A1*
+
+ACCELERATED VERIFICATION OF
+DIGITAL CIRCUIT DESIGN AND ITS
+TESTBENCH
+
+6/2004 Burgun et al.
+9/2005
+
+Gupta et al. ................ .. 716/18
+
+OTHER PUBLICATIONS
+Mike Santarini of EE Times entitled Testbench Integrated on
+
+(75) Inventors: Jyotirmoy DaW, Noida (IN); Sanjay
+Gupta, Noida (IN); Suresh
+Krishnamurthy, Noida (IN)
+
+wwweedesign.com/neWs/shoWArticlejhtml?articleld:20900488
+
+(73) Assignee: Mentor Graphics Corporation,
+
+to Emulation/Acceleration (Aug. 19, 2002), printed Jul. 27, 2004, 4
+pages,
+http://WWW.eedesign.corn/neWs/shoWArticle.
+
+Emulator (May 24, 2004), printed Jul. 27, 2004, 3 pages, http://
+&kc:4217, San Jose, California.
+Mike Santarini of EE Times entitles Axis Adds Assertion Checking
+
+Wilsonville, OR (US)
+(*)
+
+Notice:
+
+jhtml?articleId:17407909&kc:4217.
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+U.S.C. 154(0) by 52 days.
+
+Mike Santarini of EE Times entitled Axis’ Xtreme Gets Behavioral
+
+Boost (Oct. 18, 2001), printed Jul. 27, 2004, 2 pages, http://WWW.
+
+us.design-reuse.corn/news/news332.html.
+
+(Continued)
+(21) Appl. N0.: 10/972,361
+(22)
+
+Filed:
+
+Oct. 26, 2004
+
+(65)
+
+Jun. 30, 2005
+
+Foreign Application Priority Data
+
+(30)
+
+Dec. 29, 2003
+
+(IN)
+
+........................ ..
+
+1632/Del/2003
+
+Int. Cl.
+
+G06F 17/50
+
+(52)
+(58)
+
+(57)
+
+Prior Publication Data
+Us 2005/0144585 A1
+
+(51)
+
+Primary ExamineriThuan Do
+(74) Attorney, Agent, or FirmiBanner & Witcoif, Ltd.
+
+716/18; 716/2; 716/4; 703/14
+
+Field of Classi?cation Search .................. ..
+
+716/ 1,
+
+716/2,4,7, 18; 703/14
+See application ?le for complete search history.
+(56)
+
+A system and method is presented for synthesizing both a
+design under test (DUT) and its test environment (i.e., the
+testbench for the DUT), into an equivalent structural model
+suitable for execution on a recon?gurable hardware plat
+form. This may be achieved Without any change in the
+existing veri?cation methodology. Behavioral HDL may be
+translated into a form that can be executed on a recon?g
+
+(2006.01)
+
+US. Cl. .................. ..
+
+ABSTRACT
+
+urable hardware platform. A set of compilation transforms
+are provided that convert behavioral constructs into RTL
+constructs that can be directly mapped onto an emulator.
+
+Such transforms are provided by introducing the concepts of
+a behavioral clock and a time advance ?nite state machine
+
+(FSM) that determines simulation time and sequences con
+current computing blocks in the DUT and the testbench.
+
+References Cited
+U.S. PATENT DOCUMENTS
+5,555,201 A *
+
+9/1996 Dangelo et al. ............. .. 716/1
+
+22 Claims, 16 Drawing Sheets
+
+DUT+ TB
+
+HW/SW
+
+partitioning
+HW pans
+
+RTL/BHV
+
+partitioning
+
+SW pans
+
+lnteriace
+
+synthesis
+
+Behavioral CDFG
+
+T... ‘
+
+s
+
+>
+
+com
+
+|
+RTL
+
+synthesis
+EMULATOR
+
+WORKSTATION
+
+US 7,257,802 B2
+Page 2
+OTHER PUBLICATIONS
+
+Accelerated Veri?cation Process Automation, printed on Jul. 27,
+
+2004,
+
+6 pages, http://WWW.verisity.com/resources/Whitepaper/
+
+Xtreme-II: The First Veri?cation Environment for Platform Veri?
+
+spextremehtml.
+
+cation, printed Jul. 27, 2004, 3 pages, http://WWW.verisity.com/
+product s/Xtremeii .htrnl.
+Testbench Acceleration: SynthesiZing e Testbenches Using Versity’s
+eCelerator, printed on Jul. 27, 2004, 6 pages, http://WWW.verisity.
+
+Level Veri?cation, printed on Jul. 27, 2004, 2 pages, http://WWW.
+veri sity.com/pro ducts/ speXtreme .htrnl.
+
+com/resources/Whitepaper/accelration.html.
+
+* cited by examiner
+
+SpeXtreme: VPA System for High Performance Chip- and System
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 2 0f 16
+
+HTL Model
+
+CDFG Model
+
+303
+
+Net List
+
+304
+
+FIG. 3
+
+US 7,257,802 B2
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 3 0f 16
+
+US 7,257,802 B2
+
+ii
+
+:
+
+I
+
+l
+
+_l
+
+ii
+Simulation time
+
+li2
+
+27
+
+6I .
+I
+
+I
+
+_i_,
+Behavior Clock
+Simulation time
+
+0
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 4 0f 16
+
+US 7,257,802 B2
+
+Min oontrib (1 ..3)
+i
+
+i__‘
+
+E
+SIM_T\ME
+
+I
+
+-—
+
+TIME ADVANCE
+ALGORITHM
+
+506
+_—|
+
+Global Minimum Delay
+Block 1
+
+E
+
+always
+begin
+I'-
+
+#l 0ut=0;
+
+—‘
+
+@(in1)oul=l ;
+#10 out] =2;
+
+500
+
+end
+
+//
+Block 2
+
+E
+always
+#5 clk=-clk;
+
+Block 3
+
+505
+
+alwflys
+bcgm
+
+Behavioral
+
+Clock
+
+E
+
+r
+
+'1( 0)
+W °“
+
+end
+
+W's-m8’
+
+FIG. 5
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 6 0f 16
+
+US 7,257,802 B2
+
+Q13
+GTAN ‘
+m
+hold-time_adv w
+
+sl
+
+GTAN
+
+done_e:-D
+
+" 500
+
+ho|d-time_adv —
+
+a
+
+Edge
+
+in
+
+Detector
+
+-
+
+70_4
+
+FIG. 7C
+
+U.S. Patent
+
+Aug. 14, 2007
+
+always‘
+
+Sheet 7 0f 16
+
+US 7,257,802 B2
+
+cIock1
+XOR
+FF
+
+c\o<:k1
+
+XOR
+FF
+XOR
+
+always 2
+
+cbck 2
+
+clook2
+
+FIG. 8A
+
+HESOLVE
+VALUE
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 8 0f 16
+
+US 7,257,802 B2
+
+always1
+
+Il k
+
+1
+
+c 00
+
+mm‘
+
+0
+
+d?
+
+>
+
+W
+
+Resolved
+Value
+
+always2
+clock
+
+FIG. 8B
+
+U.S. Patent
+
+Aug. 14, 2007
+
+US 7,257,802 B2
+
+Sheet 9 0f 16
+
+send
+
+4:
+
+!return
+
+One-way task
+
+Two-way task
+
+($displ?y)
+
+($mndom)
+
+FIG. 9
+
+FIG. 10
+
+Workstation
+
+Emulator
+Translator
+
+dispatchO
+l
+
+| priority
+
+case(task)
+
+mum-
+
+disp: display(data);
+md: random(sccd);
+
+{
+
+SCE-Ml
+
+display(data)
+
+{ num = gen(seed);
+
+send(num);
+
+204 j
+
+\fi
+plexel’
+
+A
+
+1:
+
+if;
+
+I ll l l l ll
+
+l
+
+f damn“? ::::
+
+({ prmtf(
+' n n ,data),_
+
+random(secd)
+
+-—
+b'“ "
+
+4
+
+. ‘
+
+Ei
+
+E:
+
+H
+I
+
+Lani-‘1%
+I
+
+' Q I
+i i
+
+i
+
+l.
+
+I
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 10 0f 16
+
+FIG. 12
+
+US 7,257,802 B2
+
+U.S. Patent
+
+Aug. 14, 2007
+
+US 7,257,802 B2
+
+Sheet 11 0f 16
+
+I
+
+I
+
+i
+
+.
+
+sw|tch1
+
+i
+
+1
+
+1
+
+l
+
+um
+
+:
+
+switch2 —1:——’ ‘—O
+
+i
+
+g
+
+I
+
+i
+
+>—.—: BULB_ON
+
+l
+l
+
+I
+l
+
+iI
+
+___O
+
+i'
+
+1302
+
+I
+
+l
+
+g
+
+I
+
+L ____ -
+
+1400
+
+K
+
+STIMULUS GENERATOR
+
+<VER|LOG CODE>
+
+____________
+
+Stimulus
+
+1401
+Check
+
+Stimulus
+
+CHECKER
+<VER|LOG 0005
+
+DESIGN
+UNDER
+TEST
+
+1&
+“W9
+
+1402
+
+FIG. 14
+
+U.S. Patent
+
+“m6
+C0 ta
+
+Aug. 14, 2007
+
+Sheet 12 0f 16
+
+#1 START
+
+lSW1=0. SW2=0l
+
+US 7,257,802 B2
+
+IDONE
+
+Design
+
+“" '
+
+STIMULUS
+
+Controller #1 DONE
+
+Under
+
+(SW1 =0, SW2“)
+
+‘T23;
+
+lD NE
+
+Time Advance logic
+
+—
+
+0
+
+Si I
+
+‘501
+
+mu us
+
+—
+
+"0
+
+CHECK
+
+I401
+
+STIMULUS
+
+RESPONSE
+
+lCHECK
+
+Evem Detector
+
+INCORRECT
+
+1 502
+Checker
+
+‘L01
+
+3
+BEHAVIORAL
+
+1400
+
+CLOCK
+
+ERRoR
+if (ERROR)
+
+print("Failed...“):
+
+FIG. 15
+
+workstation
+
+m);
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 13 0f 16
+
+US 7,257,802 B2
+
+=638I
+
+?FQISnC"Q E
+
+xozlcnueamE
+
+$|6a\95wO8e12A|
+
+53 .? 0H.65
+"E
+U80
+
+NE3:0NV
+
+@3523: no: $26 M93 520
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 15 0f 16
+
+US 7,257,802 B2
+
+always
+
+?nk
+#5 a = b;
+#7 a = b;
+
+join
+
+(d 141)
+! (d1&d2)
+
+st (d2=1)
+#5
+
+st
+#7
+
+d1&d2
+
+\~ (d1=0)
+(d2=0)
+($i=°)
+
+always
+
+task taskl
+#5 out = in;
+
+taskl ;
+
+cndtask
+
+(st=1 )
+
+(dnfi)
+dn
+
+st
+#5
+
+(dn-O)
+(st-0)
+
+FIG. 19
+
+U.S. Patent
+
+Aug. 14, 2007
+
+Sheet 16 0f 16
+
+always
+begimblkl
+
+end
+
+US 7,257,802 B2
+
+always @ (posedgc clk)
+
+#5 out = inl;
+
+(bik1=0)
+
+.
+
+J'L
+
+dlsablc bikl;
+
+V Transformation
+always @ (posedge elk)
+
+blk1
+
+i?ing)
+blkl =1;
+
+FIG. 20
+
+US 7,257,802 B2
+1
+
+2
+
+METHOD AND SYSTEM FOR HARDWARE
+ACCELERATED VERIFICATION OF
+DIGITAL CIRCUIT DESIGN AND ITS
+TESTBENCH
+
+relationship between signals within the design as well as
+inputs to and outputs from the design. When creating a
+behavioral model of a design, one describes the operation of
+the design over time. The usage of time is a critical distinc
+
+tion between behavioral descriptions of circuits and lower
+FIELD OF THE INVENTION
+
+level descriptions such as a data?ow level of abstraction.
+
+The present invention relates to the ?eld of veri?cation
+
+tools for hardware circuit design. More speci?cally, the
+
+In a behavioral description, time may be expressed pre
+cisely as absolute delays between related events (such as the
+propagation delays within gates and on wires), or time may
+
+invention relates to the ?eld of synthesis for hardware
+assisted veri?cation.
+
+be a factor by de?ning the sequential ordering of events.
+Synthesis tools currently attempt to transform behavioral
+
+BACKGROUND OF THE INVENTION
+
+Hardware Description Languages (HDLs) are predomi
+nantly used to describe integrated circuit designs. Various
+HDLs exist in the market today such as Very High Speed
+Integrated Circuit HDL (VHDL), Verilog, and System Ver
+
+HDL models into lower-level HDL models. However, syn
+thesis tools presently do not attempt to maintain the identical
+behavior in actual circuitry as de?ned in the behavioral
+model. In other words, exact time sequencing of the design
+elements are not preserved in synthesis. Therefore, such
+synthesis tools can not be used for synthesiZing behavioral
+testbenches.
+
+ilog. HDL may be used to describe a design at various levels
+Design veri?cation may be performed using a variety of
+of abstraction. For instance, VHDL supports many possible 20 methods. For example, software based simulators are the
+levels/styles of design description. These styles differ pri
+most commonly used veri?cation tools. Software simulators
+marily in how closely they relate to the underlying hardware.
+have an advantage in that they can accept HDL at any level
+Some levels focus more on the behavior and data?ow of a
+
+design, while other levels focus more on the structural and
+
+of abstraction, such as a behavioral level of abstraction, thus
+providing a way to simulate both a DUT (in RTL) and its
+
+timing aspects of the design.
+25 testbench (in behavioral description). However, simulators
+For example, integrated circuit designs may be described
+have a disadvantage in that, for large designs, simulators
+at the data?ow level of abstraction, often called the register
+transfer level (RTL). In this intermediate level of abstrac
+
+typically can achieve a speed of not more than a few tens to
+
+today are registers, and an RTL model describes how infor
+
+bench runs on a software simulator and the RTL DUT is
+
+mation is passed between registers in the design. This
+
+executed onto a recon?gurable hardware platform. The
+recon?gurable hardware platform may be implemented as,
+
+hundreds of clock cycles per second (cps).
+tion, a design is described in terms of how data moves
+To increase the overall simulation speed, co-simulation
+through the design. At the heart of most digital systems 30 approaches have been used, in which the behavioral test
+movement is synchronized at speci?c points of time which
+are indicated by the changes of values of a special design
+
+e.g., a plurality of recon?gurable hardware elements, such as
+signal commonly known as a clock. Typically, while an RTL 35 a set of general-purpose processors and/or Field Program
+
+model of the combinational logic portions of the design is
+described at a relatively high level, the timing and operation
+
+mable Gate Arrays (FPGAs).
+
+To execute the DUT on the recon?gurable hardware
+platform (referred to as an emulator), the RTL model of the
+RTL is therefore an intermediate level that allows the
+DUT is ?rst translated into a structural model using an RTL
+drudgery of combinational logic to be simpli?ed (and auto 40 synthesis tool. This structural model, known as a netlist,
+matically generated by logic synthesis tools) while the more
+describes a circuit in terms of interconnection of gate level
+important parts of the circuit, the registers, are more com
+components.
+
+of registers in the design are described more speci?cally.
+
+pletely speci?ed. Once the design is speci?ed in an RTL
+model, RTL synthesis tools translate, or synthesiZe, this
+
+The structural level, as mentioned, describes a system as
+a collection of logic gates and their interconnection to
+perform a desired function. It is a representation that is
+closer to the physical realiZation of a system. Thereafter, the
+emulator runs the structural level description of the DUT at
+
+model into a still lower level model of abstraction, i.e., into 45
+a gate-level structural model. Synthesis refers to the process
+of transformation of a design model from a higher level of
+abstraction to a lower level. These transformations typically
+the actual binary gate levels and is therefore, considerably
+try to improve upon a set of objective metrics (e.g., area,
+faster than a simulator being used for the same purpose.
+speed, power dissipation) of a design.
+50 However, the testbenches in a co-simulation approach are
+
+Once a design has been described, the design is typically
+veri?ed for proper functionality prior to physical fabrication
+
+still written in a behavioral HDL and are run on a software
+
+platform/ simulator. The emulator and the simulator have to
+communicate with each other in order to maintain synchro
+as an integrated circuit chip. While being tested, an HDL
+niZation with each other. Such frequent communication
+model of a design is called a Design Under Test (DUT). This
+DUT (which is an RTL design model) is simulated using a 55 taxes the resources of the emulator and simulator, thus
+reducing the potential speed at which the system may
+testbench. The testbench generates a set of input test vectors,
+or stimuli, and applies the stimuli to the DUT. The testbench
+operate. Because of this limitation, co-simulation speed is
+also reads a set of output test vectors from the DUT in
+typically only 3 to 10 times of the software simulation speed.
+Co-simulation has another disadvantage that they require
+response to the stimuli. The testbench collects the responses
+made by the DUT against a speci?cation of correct results. 60 memories that have to be re-modeled in terms of the
+A testbench in its traditional form is described at a behav
+memories available in the emulator.
+ioral level and de?nes the environment for the DUT in its
+SUMMARY OF THE INVENTION
+target system. Behavioral HDL, which is the currently
+highest level of abstraction supported in HDL, describes a
+Aspects of the present invention may overcome one or
+design in terms of what it does (or how it behaves) rather 65
+more of the drawbacks of the prior art by synthesizing the
+than in terms of its structural components and interconnec
+tion between them. To do so, a behavioral model speci?es a
+DUT itself and the test environment (i.e., the testbench for
+
+US 7,257,802 B2
+3
+
+4
+
+the DUT), into an equivalent structural model suitable for
+execution on a recon?gurable hardware platform, thereby
+
+FIG. 2 is a functional block diagram of an illustrative
+veri?cation system in accordance with at least one aspect of
+
+attaining faster veri?cation of the design.
+Aspects of the present invention further achieve the
+
+the present invention.
+FIG. 3 is a ?owchart depicting illustrative steps of RTL
+
+correct and optimal veri?cation of the chip on a recon?g
+urable hardware platform where the Testbench is also
+
+present invention.
+
+executed on the recon?gurable computing platform.
+
+FIG. 4 is an illustrative waveform diagram showing how
+asynchronous events may be made synchronous with respect
+
+synthesis in accordance with at least one aspect of the
+
+Still further aspects of the present invention are directed
+
+to a fast running clock, in accordance with at least one aspect
+
+to achieving one or more of the aforementioned without any
+
+of the present invention.
+
+change in the existing veri?cation methodology.
+
+FIG. 5 is an illustrative functional block diagram of a
+Global Time Advance Network in accordance with at least
+one aspect of the present invention.
+FIG. 6 is an illustrative timing diagram for a simulation
+that can be executed on a recon?gurable hardware platform.
+cycle in accordance with at least one aspect of the present
+A set of compilation transforms are provided that convert
+invention.
+behavioral constructs into RTL constructs that can be
+FIGS. 7A, 7B and 7C show illustrative ?nite state
+directly mapped onto an emulator. Such transforms are
+machine states for various timing control statements in
+provided by introducing the concepts of a behavioral clock
+and a time advance ?nite state machine (FSM) that deter 20 accordance with at least one aspect of the present invention.
+FIG. 8A is a schematic of a multiple driver resolution
+mines simulation time and sequences concurrent computing
+
+To achieve the aforementioned, aspects of the present
+invention provide for translating behavioral HDL into a form
+
+blocks in the DUT and the testbench. For example, behav
+
+circuit using ?ip ?ops and XOR gates.
+
+ioral timing constructs may translate directly into one or
+more small FSMs that are clocked by the behavioral block,
+
+FIG. 8B is a schematic of an illustrative multiple driver
+resolution circuit in accordance with at least one aspect of
+
+with inputs and/or outputs to the time-advance FSM. Behav
+ioral looping constructs, which may be unbounded in space
+and/ or depth, may be converted into RTL, which is bounded.
+
+25
+
+the present invention.
+FIGS. 9 and 10 show one-way and two-way system tasks
+
+in accordance with at least one aspect of the present inven
+tion.
+FIG. 11 shows the system task infrastructure in accor
+behavioral block registers to break loop iterations, and the 30
+dance with at least one aspect of the present invention.
+provision for a Zero time-advance mechanism within the
+FIG. 12 is an illustrative functional block diagram show
+time advance FSM. Behavioral system tasks may be con
+Such a conversion may occur through the introduction of
+
+verted into communication infrastructures along with mes
+sage transport to/from a host, similarly using a Zero time
+advance mechanism while awaiting a return message. Thus,
+
+ing a transformation of a force-release construct in accor
+35
+
+a source behavioral HDL model may be synthesiZed into a
+
+dance with at least one aspect of the present invention.
+FIG. 13 is an illustrative schematic diagram of a logic
+
+design used to exemplify aspects of the present invention.
+FIG. 14 is an illustrative functional block diagram of a
+
+generic structural representation for parallel hardware
+
+recon?gurable hardware platform con?gured in accordance
+
+execution of concurrent blocks and a global scheduler
+
+with at least one aspect of the present invention.
+speci?c to the design to control synchronization between the
+FIG. 15 is an illustrative functional block diagram of an
+concurrent blocks. The design may further be partitioned 40
+
+emulation system in accordance with at least one aspect of
+
+into multiple portions, where some portions are executed on
+a software platform. Also, an interface may be provided
+between the recon?gurable hardware platform and the com
+
+puting platform.
+Thus, aspects of the present invention allow the simula
+tion performance barrier to be broken by eliminating or
+
+the present invention.
+FIG. 16 is an illustrative representation of a ?nite state
+
+machine for managing non-blocking assignment, in accor
+45
+
+reducing the need to run behavioral testbenches on a soft
+ware simulator. The entire design and testbench can now run
+
+dance with at least one aspect of the present invention.
+FIG. 17 is an illustrative functional block diagram of a
+system in accordance with at least one aspect of the present
+invention.
+FIG. 18 is an illustrative ?nite state machine resulting
+
+on a hardware platform, achieving much better simulation 50
+from a transformation of a fork-join statement, in accor
+performance. For instance, veri?cation may now be run at
+dance with at least one aspect of the present invention.
+speeds up to several hundred thousand cps. The larger the
+FIG. 19 is an illustrative ?nite state machine resulting
+design siZe, the better the performance gain, since the speed
+from a transformation of a behavioral task/function, in
+of execution on the hardware platform may be independent
+accordance with at least one aspect of the present invention.
+of design siZe. A bene?t of this is that designers and 55
+FIG. 20 is an illustrative ?nite state machine resulting
+veri?cation engineers may achieve such a gain without any
+from a transformation of an inter-block disable, in accor
+changes to their current veri?cation methodology.
+dance with at least one aspect of the present invention.
+
+Further objects, features and other aspects of this inven
+tion will be understood from the following detailed descrip
+
+tion of illustrative embodiments with reference to the
+
+60
+
+DETAILED DESCRIPTION OF ILLUSTRATIVE
+EMBODIMENTS
+
+attached ?gures.
+BRIEF DESCRIPTION OF THE DRAWINGS
+65
+
+FIG. 1 is a functional block diagram of a conventional
+
+co-simulation con?guration.
+
+Modern veri?cation often uses a co-simulation approach.
+In a co-simulation approach, as shown in FIG. 1, a testbench
+104 (which is coded in a behavioral level of abstraction) runs
+
+on a software platform 103, and a DUT 102 (coded in RTL)
+is mapped to a recon?gurable hardware platform 101.
+
+

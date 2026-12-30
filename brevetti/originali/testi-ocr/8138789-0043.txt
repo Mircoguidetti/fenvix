@@ -1,0 +1,49 @@
+U.S. Patent Mar. 20, 2012 Sheet 37 of 69 US 8,138,789 B2
+
+Storage Element /
+
+i 2300
+H First Stage
+
+f
+
+qt
+
+nol
+
+Storage Element /
+1" Stage Q
+
+2320 ns psa O
+in3
+
+n3
+
+out
+
+Storage Element /
+IS Stage QH sel4
+2320
+
+TINO INO INI INI
+Decoder / Configurable
+
+n5 : Circuits
+
+sel6 : 2330
+e +
+@ in6 } H
+® 1 n6 i
+sel7_ } H
+es ee i
+in7 $ :
++ n7 ;
+sel8 } i
+ing H
+; n& :
+sel9 i
+Storage Element/ |. i :
+I" Stage Q in? 9 i
+
+2320 caceeeaeseeeneaseseaeeseeaaaaceaaaaaaaaaaa Figure 23A
+

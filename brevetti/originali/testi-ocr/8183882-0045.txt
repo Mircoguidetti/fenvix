@@ -1,0 +1,151 @@
+US 8,183,882 B2
+
+7
+
+result of this function as a set of output data on its output
+terminal set 710. The logic circuit 700 is said to be config-
+urable as the configuration data set “configures” the logic
+circuit to perform a particular function.
+
+A configurable interconnect circuit is a circuit that can
+configurably connect an input set to an output set in a variety
+of manners. FIG. 8 illustrates an example of a configurable
+interconnect circuit 800. This interconnect circuit 800 con-
+nects a set of input terminals 805 to a set of output terminals
+810, based on a set of configuration data 815 that the inter-
+connect circuit receives. In other words, the configuration
+data specify how the interconnect circuit should connect the
+input terminal set 805 to the output terminal set 810. The
+interconnect circuit 800 is said to be configurable as the
+configuration data set “configures” the interconnect circuit to
+use a particular connection scheme that connects the input
+terminal set to the output terminal set in a desired manner.
+
+An interconnect circuit can connect two terminals or pass a
+signal from one terminal to another by establishing an elec-
+trical path between the terminals. Alternatively, an intercon-
+nect circuit can establish a connection or pass a signal
+between two terminals by having the value of a signal that
+appears at one terminal appear at the other terminal. In con-
+necting two terminals or passing a signal between two termi-
+nals, an interconnect circuit in some embodiments might
+invert the signal (i.e., might have the signal appearing at one
+terminal inverted by the time it appears at the other terminal).
+In other words, the interconnect circuit of some embodiments
+implements a logic inversion operation in conjunction to its
+connection operation. Other embodiments, however, do not
+build such an inversion operation in some or all of their
+interconnect circuits.
+
+Reconfigurable IC’s are one type of configurable IC’s. A
+reconfigurable IC is a configurable IC that can reconfigure
+during runtime. A reconfigurable IC typically includes recon-
+figurable logic circuits and/or reconfigurable interconnect
+circuits. A reconfigurable logic or interconnect circuit is a
+configurable logic or interconnect circuit that can reconfigure
+more than once at runtime. A configurable logic or intercon-
+nect circuit is said to reconfigure when it receives a different
+set of configuration data.
+
+FIG. 9 illustrates an example of a reconfigurable logic
+circuit 900. This logic circuit includes a core logic circuit 905
+that can perform a variety of functions on a set of input data
+910 that it receives. The core logic circuit 905 also receives a
+set of four configuration data bits 915 through a switching
+circuit 920. The switching circuit receives a larger set of
+sixteen configuration data bits 925 that are stored in a set of
+storage elements 930 (e.g., a set of memory cells, such as
+SRAM cells). This switching circuit is controlled by a two-bit
+reconfiguration signal @ through two select lines 940. When-
+ever the reconfiguration signal changes, the switching circuit
+supplies a different set of configuration data bits to the core
+logic circuit 905. The configuration data bits then determine
+the function that the logic circuit 905 performs on its input
+data. The core logic circuit 905 then outputs the result of this
+function on the output terminal set 945.
+
+Any number of known logic circuits (also called logic
+blocks) can be used in conjunction with the invention.
+Examples of such known logic circuits include look-up tables
+(LUT’s), universal logic modules (ULM’s), sub-ULM’s,
+multiplexers, and PAL’s/PLA’s. In addition, logic circuits
+can be complex logic circuits formed by multiple logic and
+interconnect circuits. Examples of simple and complex logic
+circuits can be found in Architecture and CAD for Deep-
+Submicron FPGAs, Betz, et al., ISBN 0792384601, 1999,
+and Design of Interconnection Networks for Programmable
+
+8
+
+Logic, Lemieux, et al., ISBN 1-4020-7700-9, 2003. Other
+examples of reconfigurable logic circuits are provided in U.S.
+patent application Ser. No. 10/882,583, entitled “Config-
+urable Circuits, IC’s, and Systems,” filed on Jun. 30, 2004 ,
+now issued as U.S. Pat. No. 7,157,933. U.S. patent applica-
+tion No. 10/882,583 and U.S. Pat. No. 7,157,933 are incor-
+porated in the present application by reference.
+
+FIG. 10 illustrates an example ofa reconfigurable intercon-
+nect circuit 1000. This interconnect circuit includes a core
+interconnect circuit 1005 that connects an input data termi-
+nals 1010 to an output data terminal set 1015 based on a
+configuration data set 1020 that it receives from a switching
+circuit 1025. The switching circuit 1025 receives a larger set
+of configuration data bits 1030 that are stored in a set of
+storage elements 1035 (e.g., a set of memory cells, such as
+SRAM cells). This switching circuit is controlled by a two-bit
+reconfiguration signal q) through two select lines 1040.
+Whenever the reconfiguration signal changes, the switching
+circuit supplies a different set of configuration data bits to the
+core interconnect circuit 1005. The configuration data bits
+then determine the connection scheme that the interconnect
+circuit 1005 uses to connect the input and output terminals
+1010 and 1015.
+
+Any number of known interconnect circuits (also called
+interconnects or programmable interconnects) can be used in
+conjunction with the invention. Examples of such intercon-
+nect circuits include switch boxes, connection boxes, switch-
+ing or routing matrices, full- or partial-cross bars, etc. Such
+interconnects can be implemented using a variety of known
+techniques and structures. Examples of interconnect circuits
+can be found Architecture and CAD for Deep-Submicron
+FPGAs, Betz, et al., ISBN 0792384601, 1999, and Design of
+Interconnection Networks for Programmable Logic,
+Lemieux, et al., ISBN 1-4020-7700-9, 2003. Other examples
+of reconfigurable interconnect circuits are provided in the
+USS. application Ser. No. 10/882,583.
+
+As mentioned above, the logic and interconnect circuits
+900 and 1000 each receive a reconfiguration signal ». In some
+embodiments, this signal is a sub-cycle signal that allows the
+circuits 900 and 1000 to reconfigure ona sub-cycle basis, ie.,
+to reconfigure one or more times within a cycle of a primary
+clock. The primary clock might be a design clock for which
+the user specifies a design. For instance, when the design is a
+Register Transfer Level (RTL) design, the design clock rate
+can be the clock rate for which the user specifies his or her
+design in a hardware definition language (HDL), such as
+VHDL or Verilog. Alternatively, the primary clock might be
+an interface clock that defines the rate of input to and/or
+output from the IC (e.g., the rate that the fastest interface
+circuit of the IC passes signals to and/or receives signals from
+circuits outside of the IC).
+
+In some embodiments, a primary clock’s cycle is broken
+into several sub-cycles. FIG. 11 illustrates an example of a
+primary clock signal 1105 and a sub-cycle clock signal 1110.
+As shown in this figure, the primary clock’s cycle can be
+broken into four sub-cycles, which in this case have an equal
+duration. In some of these embodiments, each sub-cycle that
+falls within a particular cycle of the primary clock is referred
+to as a “phase.” In FIG. 11, the four phases are referred to as
+(0, 71, 2, $3, and these four phases can be presented by two
+bits (i.e., the phases can be represented as 00, 01, 10, and 11).
+
+Even though FIG. 11 shows the phases as changing sequen-
+tially, these phases change in a non-sequential manner in
+some embodiments. Also, in some embodiments, the order of
+the phases in each period of the received clock can differ, e.g.,
+in one clock period the phase bits might appear as 00, 10, 11,
+01, and in the next clock period the phase bits might appear as

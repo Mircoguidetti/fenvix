@@ -1,0 +1,171 @@
+US 7,512,728 B2
+
+61
+
+buffer 517 also has an enable input on wire line 528 for the
+CLK-EN signal and a RESET input on wire line 527. The Q
+output of the second buffer 517 on wire line 532 is provided
+to the enable input of the register 518 in the user’s custom-
+designed circuit model. Buffers 511, 512, and 517 along with
+register 518 are clocked by the system clock. Only buffer 516
+in the clock edge register 515 is clocked by a gated clock from
+a gated clock logic 514.
+
+Register 518 is a typical D-type register model that is
+modeled in hardware and is part of the user’s custom circuit
+design. Its evaluation is strictly controlled by this embodi-
+ment of the clock implementation scheme of the present
+invention. The ultimate goal of this clock set-up is to ensure
+that the clock enable signal at wire line 532 arrives at the
+register 518 before the data signal at wire line 530 so that the
+evaluation of the data signal by this register will be synchro-
+nized with the system clock and without race conditions.
+
+To reiterate, the modeled primary clock register 510 is
+modeled in software but its double buffer implementation is
+modeled in both software and hardware. The clock edge
+register 515 is implemented in hardware. The gated data logic
+513 and gated clock logic 514, from the fan-in and fan-out
+analysis, have also been separated for modeling purposes, and
+can be modeled in software (if the number of gated data and
+gated clocks is small) or hardware (ifthe number of gated data
+and gated clocks is large). The gated clock network and the
+gated data network determinations are critical to the success-
+ful implementation of the software clock and the logic evalu-
+ation in the hardware model during hardware acceleration
+mode.
+
+The software clock implementation relies primarily on the
+clock set-up shown on FIG. 19 along with the timing of the
+assertions of signals ~EVAL, INPU'T-EN, CLK-EN, and
+RESET. The primary clock register 510 detects clock edges to
+trigger the software clock generation for the hardware model.
+This clock edge detection event triggers the “activation” of
+the clock edge register 515 via the clock input on wire line
+525, gated clock logic 514, and wire line 522 so that the clock
+edge register 515 also detects the same clock edge. In this
+way, clock detection occurring in software (via the inputs 519
+and 520 to the primary clock register 510) can be translated to
+clock edge detection in hardware (via the input 525 in clock
+edge register 515). At this point, the INPUT-EN wire line 533
+to second buffer 512 in the primary clock register 510 and the
+CLK-EN wire line 528 to second buffer 517 in the clock edge
+register 515 have not been asserted and thus, no data evalua-
+tion will take place. Thus, the clock edges will be detected
+before the data are evaluated in the hardware register model.
+Note that at this stage, the data from the data bus on wire line
+519 has not even propagated out to the gated data logic 513
+and into the hardware-modeled user register 518. Indeed, the
+data have not even reached the second buffer 512 in the
+primary clock register 510 because the INPUT-EN signal on
+wire line 533 has not been asserted yet.
+
+During the I/O stage, the ~EVAL signal on wire line 526 is
+asserted to enable the first buffer 516 in the clock edge register
+515. The ~EVAL signal also goes through the gated clock
+logic 514 to monitor the gated clock signal as it makes its way
+through the gated clock logic to the clock input on wire line
+525 of first buffer 516. Thus, as will be explained later with
+respect to the 4-state evaluation state machine, the ~EVAL
+signal can be maintained as long as necessary to stabilize the
+data and the clock signals through that portion of the system
+illustrated in FIG. 19.
+
+When the signal has stabilized, I/O has concluded, or the
+system is otherwise ready to evaluate the data, the ~EVAL is
+deasserted to disable the first buffer 516. The CLK-EN signal
+
+N
+on
+
+30
+
+35
+
+&
+oS
+
+w
+
+0
+
+fon
+3
+
+a
+on
+
+62
+
+is asserted and applied to second buffer 517 via wire line 528
+to enable the second buffer 517 and send the logic “1” value
+on wire line 529 to the Q output on wire line 532 to the enable
+input for register 518. Register 518 is now enabled and any
+data present on wire line 530 will be synchronously clocked
+into the register 518 by the system clock. As the reader can
+observe, the enable signal to the register 518 runs faster than
+the evaluation of the data signal to this register 518.
+
+The INPUT-EN signal on wire line 533 is not asserted to
+the second buffer 512. Also, the RESET edge register signal
+on wire line 527 is asserted to buffers 516 and 517 in the clock
+edge register 515 to reset these buffers and ensuring that their
+outputs are logic “0.” Now that the INPUT-EN signal has been.
+asserted for buffer 512, the data on wire line 521 now propa-
+gates to the gated data logic 513 to the user’s circuit register
+518 on wire line 530. Because the enable input to this register
+518 is now logic “0,” the data on wire line 530 is cannot be
+clocked into the register 518. The previous data, however, has
+already been clocked in by the previously asserted enable
+signal on wire line 532 before the RESET signal was asserted
+to disable register 518. Thus the input data to register 518, as
+well as the inputs to other registers that are part of the user’s
+hardware-modeled circuit design stabilize to their respective
+register input ports. When a clock edge is subsequently
+detected in software, the primary clock register 510 and the
+clock edge register 515 in hardware activate the enable input
+to the register 518 so that the data waiting at the input of
+register 518 and other data waiting at the inputs to their
+respective registers are clocked in together and synchro-
+nously by the system clock.
+
+As discussed earlier, the software clock implementation
+relies primarily on the clock set-up shown on FIG. 19 along
+with the timing of the assertions of the ~EVAL, INPUT-EN,
+CLK-EN, and RESET signals. FIG. 20 shows a four state
+finite state machine to control the software clock logic of FIG.
+19 in accordance with one embodiment of the present inven-
+tion.
+
+At state 540, the system is idle or some I/O operation is
+under way. The ~EVAL signal is logic “0.” The ~EVAL signal
+determines the evaluation cycle, is generated by the system
+controller, and lasts as many clock cycles as needed to stabi-
+lize the logic in the system. Usually, the duration of
+the ~EVAL signal is determined by the placement scheme
+during compilation and is based on the length of the longest
+direct wire and the length of the longest segmented multi-
+plexed wires (i.e., TDM circuits). During evaluation, ~EVAL
+signal is at logic “1.”
+
+At state 541, the clock is enabled. The CLK-EN signal is
+asserted at logic “1” and thus, the enable signal to the hard-
+ware register model is asserted. Here, previously gated data at
+the hardware register model is evaluated synchronously with-
+out risk of hold-time violation.
+
+At state 542, the new data is enabled when INPU'T-EN
+signal is asserted at logic “1.” The RESET signal is also
+asserted to remove the enable signal from the hardware reg-
+ister model. However, the new data that had been enabled into
+the hardware register model through the gated data logic
+network continues to propagate to its intended hardware reg-
+ister model destination or has reached its destination and is
+waiting to be clocked into the hardware register model if and
+when the enable signal is asserted again.
+
+At state 543, the propagating new data is stabilizing in the
+logic while the ~EVAL signal remain at logic “1” The
+muxed-wire, as discussed above for the time division multi-
+plexed (TDM) circuit in association with FIGS. 9(A), 9(B),
+and 9(C), is also at logic “12” When the ~EVAL signal is

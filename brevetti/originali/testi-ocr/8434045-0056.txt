@@ -1,0 +1,12 @@
+U.S. Patent Apr. 30, 2013 Sheet 51 of 56 US 8,434,045 B1
+
+Data in for port A: 5310 5311 }«—Data in for port B——
+—Memory Address - port A 5320 5321}«Memory Address - port B—
+Read on port A: 3330 5331|}¢——Read on port B
+Memory
+Write on port A 5340 5300 §341}¢«——Write on port B
++— Data out for port A: 5350 5351 Data out for port B—»
+
+Clock at X MHz 5360
+
+Fig. 53

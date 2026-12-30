@@ -1,0 +1,158 @@
+US 8,650,514 B2
+
+21
+
+(or rescaled) subset of the netlist on aclock with the fractional
+frequency, some embodiments continue to operate the res-
+caled circuit on the original frequency. Operating the rescaled
+circuit on the original clock effectively multiplies the
+throughput of the rescaled circuit by the rescaling factor and
+decreases the latency by the rescaling factor.
+
+FIGS. 15a-6 illustrate the relationship between the
+throughput (or data rate) of a logic region and the frequency
+of the clock that is used to operate the logic region. As illus-
+trated, an IC 1500 includes a logic region 1510 that receives
+data from a data source 1520. The logic region 1510 can be an
+arithmetic processing unit, a control unit, or any other type of
+data processing module. The data source 1520 can be an
+interface module for an external data source, a CPU, an ALU,
+another data processing module, or any other type of circuit
+that produces data to be processed by logic region 1510.
+
+As illustrated in FIG. 15a, the logic region 1510 of the IC
+1500 is operating on clock with frequency F, which allows the
+logic region 1510 to process data at input data rate R, and
+produce processed data at output data rate R,. By increasing
+the frequency of the clock driving the logic region 1510 N
+times to N*F as illustrated in FIG. 156, the input data rate can
+be increased to N*R, and the output data rate can be increased
+to N*R,.
+
+Rescaling allows increased throughput without increasing
+clock rate. FIG. 16 illustrates an example IC 1600 witha logic
+region that has been rescaled for increasing throughput with-
+out increasing clock rate. The rescaled logic region 1610 is a
+version of the logic region 1510 resealed by a factor of N. The
+rescaled logic region 1610 operates on the same clock fre-
+quency F as the logic region 1510 in FIGS. 15a-b. With the
+logic region rescaled by a factor of N operating on clock
+frequency F, the IC 1600 can support an input data rate of
+N*R, and an output data rate N*R,.
+
+Instead of using rescaling to increase throughput in an IC,
+some embodiments maintain the same throughput, but per-
+form rescaling to lower the required clock frequency. FIG. 17
+illustrates the example IC 1600 that uses rescaling to reduce
+clock frequency while maintaining throughput. As illustrated,
+the rescaled logic region 1610 receives a clock at a fractional
+frequency F/M. However, with the rescaled logic region hav-
+ing a rescaling ratio N, the input data rate is still at N/M*R,
+while the output data rate is still at N/M*R,. One of ordinary
+skill would recognize that M can be any integer such that
+when MEN, the IC 1600 would have the same throughput as
+the IC 1500 in FIG. 15a, even though the rescaled logic region
+is operating at only a fraction of the frequency.
+
+In some embodiments, rescaling transforms an original set
+of circuits that operate at one frequency to a rescaled set of
+circuits that operate at another frequency. By applying res-
+caling factors appropriately, the number of clock domains
+required to implement an IC design can be minimized. This is
+beneficial in some embodiments for the realization of circuits
+in the IC.
+
+B. Maintaining High Logic Density
+
+For some embodiments that include reconfigurable cir-
+cuits, a higher order loopered scheme is sometimes said to
+result in a higher logic density than a lower order loopered
+scheme. For example, a reconfigurable circuit under an 8-loo-
+pered scheme is reconfigured to cyclically perform 8 different
+functionalities in 8 different clock cycles according to 8 dif-
+ferent configurations, while the same reconfigurable circuit
+under a 4-loopered scheme is reconfigured to cyclically per-
+form only 4 different functionalities. The 8-loopered scheme
+thus achieves higher logic density than the 4-loopered scheme
+
+25
+
+a
+on
+
+22
+
+because a same set of configurable circuits performs more
+functions under the 8-loopered scheme than the 4-loopered
+scheme,
+
+For some embodiments, higher order loopered schemes
+(i.e., higher logic density) are often desirable because they
+allow more placement and routing freedom. The orders of
+loopered schemes are, however, limited by the maximum
+frequency of the sub-cycle clock. For example, an IC that
+supports a maximum clock frequency of 1600 MHz cannot
+implement a loopered scheme that requires a sub-cycle clock
+frequency of 3200 MHz. Accordingly, an 8-loopered, 400
+MHz data rate design cannot be implemented by simply run-
+ning the reconfigurable circuit at 8 times the user clock rate
+(8x400 MHz=3200 MHz). Instead, a 4-loopered, 400 MHz
+data rate design (4x400 MHz=1600 MHz) can be imple-
+mented in such an IC; however, such an IC would have lower
+logic density than an IC that implements an 8-loopered, 400
+MHz data rate design.
+
+By replicating an original set of circuits into replica sets of
+circuits, rescaling creates a rescaled set of circuits that can
+operate in fractional frequencies while maintaining logic den-
+sity (i.e., the order of looperness). For example, the 8-loo-
+pered, 400 MHy, data rate design discussed above can be
+implemented using only a 1600 MHz sub-cycle clock rate by
+rescaling by a factor of 2. FIG. 18 illustrates an example of
+using rescaling to implement an 8-loopered, 400 MHz design
+by using a 1600 MHz sub-cycle clock for some embodiments.
+
+The rescaling operation in FIG. 18 is illustrated in two
+stages 1801 and 1802. Stage 1801 illustrates a user-specified
+design 1800 and stage 1802 illustrates a rescaled design 1850
+that is the result of rescaling the user-specified design 1800.
+
+At stage 1801, the user has specified an implementation of
+a logic region 1810 that has a user data rate of 400 MHz by
+using an 8-loopered scheme. Without rescaling, the design
+requires a 400 MHzx8=3200 MHz sub-cycle clock to operate
+the logic region 1810.
+
+At stage 1802, the specitied design has been transformed
+(rescaled) into the rescaled design 1850 by a rescaling factor
+of 2. The logic region 1810 of the original set of circuits has
+been rescaled into a rescaled set of circuits 1860 that includes
+replica circuits 1870 and 1880, where each of the replica
+circuits operates an 8-loopered scheme and supports a data
+rate of 200 MHz by using a 1600 MHz sub-cycle clock
+(8x200 MHz=1600 MHz). The rescaled set of circuits 1860 is
+able to support an overall data rate of 400 MHz (200 MHz+
+200 MHz) while maintaining logic density afforded by the
+8-loopered scheme.
+
+One of ordinary skill would recognize that many other
+techniques commonly known in the art could be used to
+constitute a data stream at a 400 MHz data rate out of the two
+200 MHz outputs from the two replica circuits 1870 and
+1880. For example, some embodiments produce one 400
+MHz data stream by time-multiplexing the two 200 MHz
+outputs of the two replica circuits 1870 and 1880. As another
+example, some embodiments present the two 200 MHz out-
+puts of the two replica circuits 1870 and 1880 together in a
+parallel fashion as a wider data word.
+
+FIG. 19 illustrates example configuration data sets for the
+user specified design 1800 and the rescaled design 1850 of
+FIG. 18 for some embodiments. As illustrated, an original
+configuration data set 1910 is for cyclically reconfiguring the
+logic region 1810 into performing certain operations at the
+user specified data rate of 400 MHz. As discussed above by
+reference to FIGS. 13-14, some embodiments map the con-
+figuration data at each sub-cycle of reconfiguration to a frac-
+tional phase. In this 8-loopered scheme, configuration data
+1911-1918 maps into eight fractional phases that are 4 of

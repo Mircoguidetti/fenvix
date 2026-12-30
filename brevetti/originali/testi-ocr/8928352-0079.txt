@@ -1,0 +1,159 @@
+US 8,928,352 B2
+
+47
+
+One of ordinary skill will realize that these elements are
+different in different embodiments. For example, routing cir-
+cuits and multiplexers have been described with n logical
+inputs and only one logical output, where n is greater than
+one. However, it should be apparent to one of ordinary skill in
+the art that the routing circuits, multiplexers, IMUXs, and
+other such circuits may include n logical inputs and m logical
+outputs where m is greater than one.
+
+Moreover, though storage elements have been described
+with reference to routing circuits (RMUXs), it will be appar-
+ent to one of ordinary skill in the art that the storage elements
+might equally have been described with reference to input-
+select multiplexers such as the interconnect circuits IMUXs)
+described above. Similarly, the routing circuits illustrated in
+the figures, such as the 8-to-1 multiplexer of FIG. 11, may
+alternatively be described with reference to IMUXs.
+
+The storage elements of some embodiments are state ele-
+ments that can maintain a state for one or more clock cycles
+(user-design clock cycles or sub-cycles). Therefore, when
+storing a value, the storage elements of some embodiments
+output the stored value irrespective of the value at its input.
+Moreover, some embodiments have referred to the storage
+elements as “short term” or “long term” storage elements
+(e.g., the storage elements 2110 and 2120 of FIG. 21), how-
+ever, it should be apparent to one of ordinary skill in the art
+that such terminology describes one type of use for the stor-
+age elements. For instance, the storage element 2110 need not
+store for only one clock cycle (e.g., user-design clock or
+sub-cycle clock) or store for a short term. Similarly, the stor-
+age element 2120 need not be used only for long term storage.
+
+Moreover, even though some embodiments described
+above showed storage functionality at the output stage of the
+RMUXs, one of ordinary skill in the art will recognize that
+such functionality can be placed within or at the input stage of
+the RMUXs or within or at the input stage of IMUXs. Simi-
+larly, the source and destination circuits described with ref-
+erence to the various figures can be implemented using
+IMUXs. Thus, one of ordinary skill in the art would under-
+stand that the invention is not to be limited by the foregoing
+illustrative details.
+
+V. Clocked Storage Elements within the Routing Fabric
+
+As mentioned above, the configurable routing fabric of
+some embodiments is formed by configurable RMUXs along
+with the wire-segments that connect to the RMUXs, vias that
+connect to these wire segments and/or to the RMUXs, and
+buffers that buffer the signals passing along one or more of the
+wire segments. In addition to these components, the routing
+fabric of some embodiments further includes non-transparent
+(i.e. clocked) storage elements, also referred to as “conduits.”
+Although the examples shown below are all driven by clock
+signals, one of ordinary skill in the art will also recognize that
+the clocked storage elements can also be driven otherwise
+(e.g. by configuration data, user data, etc.).
+
+Having clocked storage elements is highly advantageous.
+For instance, such storage elements allow data to be stored
+every clock cycle (or sub-cycle, configuration cycle, recon-
+figuration cycle, etc.). In addition, new data may be stored at
+the input during the same clock cycle that stored data is
+presented at the output of the storage element. These clocked
+storage elements may be placed within the routing fabric or
+elsewhere on the IC.
+
+In much of the discussion above, configurable storage ele-
+ments were introduced and described. In this section, we
+introduce and describe clocked storage elements. A clocked
+storage element is one where a clock signal directly drives the
+storage operation, whereas a configurable storage element is
+one where the configuration signal directly drives the storage
+
+40
+
+w
+2
+
+48
+
+operation. In some cases a configurable storage element is
+synchronous with the clock because the configuration data is
+received synchronously with the clock. However, a clocked
+storage circuit necessarily changes at transitions in the clock,
+whereas, with a configurable storage circuit, the transitions
+are driven by the state of supplied configuration data. Thus, in
+many cases a configurable storage circuit can change its out-
+put when its configuration data is held constant (i.e., when a
+latch is configured to operate in pass-through mode and its
+input is changing). Configuration data may be maintained
+differently for different sequences of configuration cycles.
+Thus the configurable storage circuit can behave in a more
+arbitrary manner that a clocked storage circuit.
+
+In addition, some embodiments discussed below use a
+hybrid of clock and configuration signals. These are called
+either a “hybrid conduit” or a “programmable conduit”,
+because their storage operations are directly driven both by a
+clock signal and configuration signal.
+
+FIG. 344A illustrates different examples of clock and con-
+figuration data signals 3400 that may be used to drive circuits
+described herein. As shown, a typical clock signal 3405 is
+periodic. Thus, the clock signal continuously repeats the pat-
+tern of one period 3410, which, typically, has one rising edge
+3415 and one falling edge 3420 of the clock signal. In addi-
+tion, a clock signal typically has a duty cycle of 50% (i.e., the
+clock is at logic high for 50% of its period and logic low for
+50% of the period). In contrast, the example configuration
+data signals 3425-3433 may or may not be periodic, may have
+multiple rising and falling edges during any identified period
+or cycle, and do not typically have any particular duty cycle.
+
+For instance, the configuration signal 3425 is an example
+of a four-loopered configuration, inasmuch as the signal
+repeats every four clock cycles (i.e., the configuration signal
+3425 is periodic, with a period of four clock cycles 3426).
+However, as shown, the signal has multiple rising 3415 and
+falling 3420 edges in one cycle (two of each in this example),
+and its duty cycle is not 50% in this example. The example
+configuration signal 3427 is simply at a logic high level for the
+entire period of operation illustrated by FIG. 34A. Thus, the
+configuration signal 3427 is not periodic, and does not tran-
+sition from either high to low or low to high in this example.
+Likewise, the configuration signal 3429 is not periodic, and
+also does not transition during the period of operation shown
+in the example of FIG. 34A, however this signal is at a logic
+low instead of a logic high
+
+In other cases, configuration data may not be periodic (i.e.
+repeating) at all. For example, the signal 3431 does not repeat
+during the period of operation illustrated in FIG. 34A. In
+some instances the configuration data may repeat, as in the
+four-loopered example 3425 described above. However, in
+other cases, the configuration data provided to the storage
+element (or other circuit) may be based on computations, user
+data, or other factors, that cause the configuration data to be
+non-repeating. Finally, as illustrated by the signal 3433, con-
+figuration data does not necessarily have to correspond to
+changes in the clock signal. Although in many cases configu-
+ration data will be provided in relation to a clock signal, the
+configuration data is not required to be synchronous with the
+clock in order to operate the configurable circuits described
+herein.
+
+One of ordinary skill in the art will recognize that FIG. 344
+is provided for descriptive purposes only, and does not depict
+any particular clock or configuration signals. Nor does FIG.
+34A show accurate setup and hold times, rise and fall time
+requirements, etc.
+
+FIG. 34B provides an illustrative example of the function-
+ality provided by placing clocked storage elements within the

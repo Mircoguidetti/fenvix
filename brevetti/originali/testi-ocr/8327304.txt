@@ -1,0 +1,1916 @@
+US008327304B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Mof?tt et al.
+(54)
+
+PARTITIONING FOR
+HARDWARE-ACCELERATED FUNCTIONAL
+VERIFICATION
+
+(75) Inventors: Michael D. Mof?tt, Austin, TX (US);
+
+Matyas A. Sustik, Austin, TX (U S);
+Paul G. Villarrubia, Austin, TX (U S)
+
+(73) Assignee: International Business Machines
+Corporation, Armonk, NY (US)
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+U.S.C. 154(b) by 42 days.
+
+Filed:
+
+Karypis, G. et al, “Multilevel Hypergraph Partitioning: Applications
+in VLSI Domain,” Proceedings of the 34th Design Automation Con
+ference, pp. 526-529 (1997).
+
+(Continued)
+
+Nov. 18, 2010
+
+(65)
+
+Primary Examiner * Stacy Whitmore
+
+Musgrove
+
+May 24,2012
+
+Int. Cl.
+
+G06F 17/50
+
+(52)
+(58)
+
+(74) Attorney, Agent, or Firm * Matthew W. Baca; Jack V.
+
+Prior Publication Data
+
+US 2012/0131530 A1
+
+(51)
+
+(57)
+
+(2006.01)
+
+US. Cl. ...................................... .. 716/108; 716/106
+
+Field of Classi?cation Search ........ .. 716/100-101,
+
+716/ 106, 108
+
+See application ?le for complete search history.
+(56)
+
+Dec. 4, 2012
+
+Alpert, C. J. et al., “Multilevel Circuit Partitioning,” Proceedings of
+the 34th Design Automation Conference, pp. 530-533 (1997).
+Chamberlain, R. D., “Parallel Logic Simulation of VLSI Systems,”
+Proceedings of the 32nd Design Automation Conference, pp. 139
+143 (1995).
+Hering, K. et a1, “Parameterized Partition Valuation for Parallel Logic
+Simulation,” Proceedings of the Parallel and Distributed Computing
+and Networks, pp. 144-150 (1997).
+Hering, K. et al., “Cone Clustering Principles for Parallel Logic
+Simulation,” Proceedings of the 10th International Symposium on
+MASCOTS, pp. 93-100 (2002).
+
+(21) App1.No.: 12/949,32s
+(22)
+
+US 8,327,304 B2
+
+References Cited
+U.S. PATENT DOCUMENTS
+7/1998 Kung et al.
+
+A circuit design is partitioned for hardware-accelerated func
+tional veri?cation using a directed hypergraph with edge
+weights that are a function of slack. Slack may be computed
+as the difference between the early and late ranks for the
+source of an edge. The weight may further be computed as the
+difference between the edge’s slack and a maximum slack
+value. In a preferred implementation each vertex also has
+
+multiple Weights associated with resource requirements of
+different node types, and the partitioning is constrained to
+
+5,784,290 A
+
+6,615,211 B2 *
+
+9/2003
+
+Beygelzimer et al. .............. .. 1/1
+
+6,836,753 B1 *
+
+12/2004
+
+Silve ........................... .. 703/2
+
+7,010,763 B2 *
+
+3/ 2006 Hathaway et al.
+
+7,219,048 B1*
+
+5/2007
+
+Xu
+
+ABSTRACT
+
+prevent vertex movement that would result in vertex weights
+
+for a given partition exceeding a partition resource capacity
+based on the accelerator architecture. Edge and vertex
+
+................. ..
+
+1/2011
+3/2004 Aji et al.
+10/2007 Riepe et al.
+
+weights can be recomputed for the next level of partitioning.
+The partitioning process can be repeatedly iteratively until a
+termination criterion is met, the termination criterion being
+
+OTHER PUBLICATIONS
+
+based in part on the number of directed cuts in each of the
+
+Somasundaram, K., “Multi-Level Sequential Circuit Partitioning for
+Delay Minimization ofVLSI Circuits”, 2007, Journal of Information
+and Computing Science, vol. 2, No. 1, pp. 66-70.*
+
+20 Claims, 4 Drawing Sheets
+
+7,873,926 B2 *
+
+2004/0044979 A1
+2007/0245281 A1
+
+partitions.
+
+max_s!ack
+w
+
+-=
+
+2
+
+$1
+
+'0
+
+G,
+
+min_weight
+
+(0, 0)
+
+slack
+threshold
+
+max_slacl?
+
+US 8,327,304 B2
+Page 2
+OTHER PUBLICATIONS
+Kim, Y.-I et al, “TPaItition: Testbench Partitioning for Hardware
+Accelerated Functional Veri?cation,” IEEE Design & Test of Com
+puters, vol. 21, No. 6, pp. 484-493 (2004).
+
+Papa, D. A. et al., “Hypergraph Partitioning and Clustering,”
+Approximation Algorithms and Metaheuristics (2007).
+Patil, S. et al, “Ef?cient Circuit Partitioning Algorithms for Parallel
+Logic Simulation,” Proceedings of the 1989 Conference on
+
+Supercomputing, pp. 361-370 (1989).
+Smith, R. J. 11., “Fundamentals of Parallel Logic Simulation,” Pro
+ceedings of the 23rd Design Automation Conference, pp. 2-12
+
+(1986).
+
+Soulé, L. et al, “Parallel Logic Simulation on General Purpose
+
+Machines,” Proceedings of the 25th Design Automation Conference,
+pp. 166-171 (1988).
+Sporrer, C. et al, “Corolla Partitioning for Distributed Logic Simu
+lation of VLSI-Circuits,” Proceedings of the 7th Workshop on Paral
+lel and Distributed Simulation, pp. 85-92 (1993).
+Zhu, L. et al., “Parallel Logic Simulation of Million-Gate VLSI
+Circuits,” Proceedings of the 13th International Symposium on
+MASCOTS, pp. 521-524 (2005).
+
+* cited by examiner
+
+US. Patent
+
+Dec. 4, 2012
+
+2\
+M
+
+4
+
+540
+
+US 8,327,304 B2
+
+‘Q.’
+'00’
+
+4b
+
+"'U
+
+~9/
+C
+
+4a
+
+Sheet 1 of4
+
+Q’
+
+Q‘("
+
+000'
+‘DD’
+
+8
+
+?g]
+
+US. Patent
+
+Dec. 4, 2012
+
+\ +
+
+Sheet 2 of4
+
++
+
+PROCESSING
+UNIT
+
+(
+
+(
+
+PROCESSING
+UNIT
+
+l
+
+<
+
+SERVICE
+PROCESSOR
+
+l
+
+I
+
+US 8,327,304 B2
+
+K>
+1 4
+
+LOCAL
+MEMORY
+
+l
+\3 6
+
+OP
+
+PANEL
+
+I
+MEMORY CONTROLLER
+AND HOST BRIDGE
+
+(
+
+SERVICE
+PROCESSOR
+INTERFACE
+
+ROM R4 0
+
+42
+
+/2 2 a
+
+20C
+
+\3 0
+
+f
+
+16
+
+ADAPTOR
+
+24a
+
+DEvICE
+
+20a
+
+MEMORY
+
+24b
+
+20b
+
+22b
+
+(
+
+\
+
+r
+
+PCle V0
+
+V0
+
+ADAPTOR
+
+DEWCE
+
+/
+PCIe I/O
+ADAPTOR
+
+24C
+
+I/O
+DEVICE
+
+1 8/
+24d
+
+I/O
+FABR|C
+
+/
+10
+
+/
+
+PCIe HO
+
+HO
+
+ADAPTOR
+
+DEvICE
+24e
+
+.
+
+/
+
+T15 - 2
+28
+
+PCIe M0
+
+M0
+
+ADAPTOR
+
+DEvICE
+
+US. Patent
+
+Dec. 4, 2012
+
+Sheet 3 0f 4
+
+US 8,327,304 B2
+
+max_slack
+
+T1g.4
+
+wedighet
+min_weight
+
+————— ——
+
+(0, 0)
+
+I
+:
+
+5 la 6k
+
+>
+max_slack
+
+threshold
+
+wgt[0]
+wgt[l]
+wgt[2]
+wgt[3]
+
+=
+=
+=
+=
+
+stages
+tlatch stages
+latch stages
+internal SRAM cycles
+
+wgt[4]
+
+= internal SRAM bits
+
+wgt[5] = external SRAM cycles
+wgt[6]
+
+= external SRAM bits
+
+wgt[7] = external DRAM cycles
+wgt[8]
+
+= external DRAM bits
+
+US. Patent
+
+Dec. 4, 2012
+
+US 8,327,304 B2
+
+Sheet 4 0f 4
+
+RECEIVE CIRCUIT DESCRIPTION WITH
+
+NODES (GATES OR ARRAYS) AND NETS
+
+I
+62@ CONSTRUCT DIRECTED HYPERGRAPH
+
+(VERTICES=NODES, EDGES=NETS)
+
+I
+COMPUTE SLACK FOR EACH EDGE AS DIFFERENCE
+OF EARLY AND LATE RANKS OF SOURCE
+
+I
+66w
+
+DETERMINE MAXIMUM SLACK,
+COMPUTE WEIGHT FOR EACH EDGE
+
+COARSEN HYPERGRAPH
+WITH MULTIDIMENSIONALITY
+
+68
+
+“70
+
+I
+
+VERTEX WEIGHTS,
+
+GRAPH COARSE ENOUGH
+
+BALANCE FUNCTION
+
+GAIN-BASED BIPARTITIONING
+USING TOTAL WEIGHTED CUT
+
+K78
+REFINEMENT POSSIBLE
+
+REFINE
+
+76
+
+K82
+80
+
+TERMINATION CRITERIA
+MET?
+
+REFRESH EDGE
+AND VERTEX WEIGHTS
+
+8 4 w MAP VERTEX PARTITIONMENT
+
+TO NODE PARTITIONMENT
+
+I
+
+@D
+
+Hg. 6
+
+US 8,327,304 B2
+1
+
+2
+
+PARTITIONING FOR
+HARDWARE-ACCELERATED FUNCTIONAL
+VERIFICATION
+
+descriptions of an IC device, and translates this high level
+
+BACKGROUND OF THE INVENTION
+
+1. Field of the Invention
+The present invention generally relates to allocation of
+computational resources, and more particularly to a method
+
+of partitioning an integrated circuit design to enable and
+
+optimize parallel simulation of the design.
+2. Description of the Related Art
+Integrated circuits are used for a Wide variety of electronic
+applications, from simple devices such as Wristwatches, to the
+most complex computer systems. A microelectronic inte
+grated circuit (IC) chip can generally be thought of as a
+collection of logic cells With electrical interconnections
+
+design language description into netlists of various levels of
+abstraction.
+It is important to ensure that an integrated circuit design is
+
+going to Work properly before proceeding With fabrication
+preparation. A variety of tests can be performed to evaluate
+the design, but simulation remains the dominant strategy for
+
+functionally verifying high-end microprocessors. A design
+under-test is driven by vectors of inputs, and states encoun
+tered While Walking through the sequence are checked for
+properties of correctness. This process can be (and often is)
+
+performed by softWare simulation tools; hoWever, such pro
+grams cannot compete With the cycle times offered by hard
+Ware accelerated simulation. HardWare accelerators are cus
+
+tom-built machines that can increase simulation performance
+
+by several orders of magnitude, reducing otherWise month
+long softWare simulations to days or even hours. This
+
+improvement is due inpart to specialiZed logic processors and
+
+betWeen the cells, formed on a semiconductor substrate (e.g.,
+instruction memories, but also due to the parallelism inherent
+silicon). An IC may include a very large number of cells and 20 in the hardWare realiZation of logic designs. The cost of
+require complicated connections betWeen the cells. A cell is a
+building and maintaining a ?eet of hardWare accelerators is
+typically on the order of millions of dollars, and thus re?ects
+group of one or more circuit elements such as transistors,
+
+capacitors, resistors, inductors, and other basic circuit ele
+ments combined to perform a logic function. Cell types
+
+a signi?cant portion of the veri?cation budget.
+As models approach the billion-transistor mark, the ability
+
+include, for example, core cells, scan cells, input/output (I/O) 25 of accelerator capacity to scale With design siZe is critical to
+cells, and memory (storage) cells. Each of the cells of an IC
+
+the success of microprocessor veri?cation. To exploit local
+
+may have one or more pins, each of Which in turn may be
+connected to one or more other pins of the IC by Wires. The
+
+ity, large netlists must be decomposed into smaller groups
+that span several chips, boards, or systems. LikeWise, the
+
+evaluation of each gate must be routed to its doWnstream
+Wires connecting the pins of the IC are also formed on the
+surface of the chip. For more complex designs, there are 30 successors Without incurring excessive delay along any one
+
+typically at least four distinct layers of conducting media
+available for routing, such as a polysilicon layer and three
+
+path. These compilation concerns echo many of the problems
+faced by physical synthesis, a broad subject that concerns the
+
+metal layers (metal-l, metal-2, and metal-3).
+
+placement and routing of standard cells and macros on silicon
+
+An IC chip is created by ?rst conceiving the logical circuit
+to concurrently optimiZe timing, poWer, area, etc. For
+description, and then converting that logical description into 35 instance, the allocation of gate primitives to discrete
+resources of the layoutia process knoWn as partitioningi
+a physical description, or geometric layout. This process is
+usually carried out using a netlist, Which is a record of all of
+
+has a rich history in the context of cell placement. The area of
+
+the nets, or interconnections, betWeen the cell pins, including
+
+a physical chip design is recursively divided into many sub
+
+regions, and gates are grouped and split among these regions
+information about the various components such as transistors,
+resistors and capacitors. A layout typically consists of a set of 40 to optimiZe an objective function such as half-perimeter Wire
+length. The most popular algorithms in the literature are vari
+planar geometric shapes in several layers. The layout is then
+checked to ensure that it meets all of the design requirements,
+ants of the Fiduccia-Mattheyses technique, Which uses hyper
+particularly timing requirements. The result is a set of design
+
+graphs. A hypergraph is a generaliZation of a graph, having
+
+?les knoWn as an intermediate form that describes the layout.
+vertices Which can represent gates or cells, and having hyper
+The design ?les are then run through a dataprep process that 45 edges representing interconnections betWeen the vertices.
+
+is used to produce patterns called masks by an optical or
+
+Hypergraph partitioners used in cell placement typically
+
+electron beam pattern generator. During fabrication, these
+
+attempt to minimiZe the number (or Weighted number) of
+hyperedges cut by the partitionment. A prevalent extension of
+this algorithm is the Multi-Level Fiduccia-Mattheyses
+
+masks are used to etch or deposit features in a silicon Wafer in
+
+a sequence of photolithographic steps using a complex lens
+system that shrinks the mask image. The process of convert 50 (MLFM) algorithm, Which improves both solution quality
+ing the speci?cations of an electrical circuit into such a layout
+and runtime of partitioning large hypergraphs by clustering
+
+tightly connected components and partitioning the resulting
+smaller hypergraph using gain-based cell movement and
+repeated bisection.
+optimally) be located on a surface of an integrated circuit 55
+The approach taken by prior art placement partitioners
+device. Due to the large number of components and the details
+does not, hoWever, address the speci?c needs of partitioning
+is called the physical design.
+
+Cell placement in integrated circuit design involves a deter
+mination of Where particular cells should optimally (or near
+
+required by the fabrication process for very large scale inte
+
+for hardWare-accelerated functional veri?cation. A key dis
+tinction in the realm of simulation is that the partitioned logic
+out the aid of computers. As a result, most phases of physical
+must ultimately be scheduled; hence, the objective of a veri
+design extensively use computer-aided design (CAD) tools, 60 ?cation partitioner is not necessarily to reduce cut, but rather
+to minimiZe ?nal simulation depth. The output of each gate
+and many phases have already been partially or fully auto
+depends on the result of its inputs, and hence its evaluation
+mated. Automation of the physical design process has
+must be deferred until after the evaluation of its sources.
+increased the level of integration, reduced turn-around time
+Classical partitioning ignores such temporal dependencies,
+and enhanced chip performance. Several different program
+ming languages have been created for electronic design auto 65 and may divide the netlist into a completely unparalleliZable
+quotient. FIG. 1 illustrates an example of hoW the solution
+mation (EDA), including Verilog, VHDL and TDML. A typi
+
+grated (VLSI) devices, physical design is not practical With
+
+cal EDA system receives one or more high level behavioral
+
+With the best cut for placement can be the Worst cut for
+
+US 8,327,304 B2
+3
+
+4
+
+scheduling. A simpli?ed circuit design 2 is shown Which
+
+and a maximum slack value. The edge Weight function can
+
+includes a set of tWelve early vertices (e. g., gates) 4a, a set of
+tWelve late vertices 4b, and tWo bottleneck vertices 4c and 4d.
+The best partitionment 6 for placement (only one cut betWeen
+the bottleneck vertices) is the Worst partitionment in terms of
+
+parallelism and is entirely unsuitable for simulation. An opti
+
+assign a minimum edge Weight to any edge having a slack
+greater than a predetermined threshold. The hypergraph can
+be coarsened by clustering prior to the partitioning, and then
+re?ned after the partitioning. In a preferred implementation
+vertex Weights are assigned associated With resource require
+
+mum partitionment 8 for simulation bisects the sets of early
+and late vertices, and has a considerably higher cut count
+
+ments of different node types, and the partitioning is con
+strained to prevent vertex movement that Would result in
+
+(four).
+
+vertex Weights for a given partition exceeding a partition
+
+Classical models and methods for partitioning are inca
+
+resource capacity based on an architecture of the particular
+
+pable of distinguishing the temporal distribution of vertices.
+
+hardWare accelerator being used. Partitioning can change
+delays incurred along the nets, so the edge Weights can be
+
+In addition, minimiZing the pure number of nets cut neglects
+the directionality of the connections, Whereas a proper for
+mulation must consider the connectivity limits mandated by
+the machine architecture. Furthermore, the fundamental
+
+recomputed and the hypergraph partitioned again using the
+recomputed edge Weights. This process can be repeatedly
+iteratively until a termination criterion is met, the termination
+criterion being based at least in part on the number of directed
+cuts in each of the partitions.
+The above as Well as additional objectives, features, and
+
+building blocks of the accelerator (e.g., its memories, arith
+metic logic units, etc.) are often not distributed homoge
+
+neously. Speci?c portions of the netlist, especially arrays,
+may be restricted to a subset of processing units. These
+
+advantages of the present invention Will become apparent in
+restrictions are further compounded by complex constraints 20 the folloWing detailed Written description.
+that limit the number of cycles and bits used collectively by
+BRIEF DESCRIPTION OF THE DRAWINGS
+those entities. Finally, existing partitioning algorithms fail to
+account for changes in problem formulation that can occur at
+
+intermediate levels; for instance, arrays may be assigned to
+different memory classes as a result of the partial assignment,
+
+25
+
+and the criticality of edges may also change depending on
+
+The present invention may be better understood, and its
+numerous objects, features, and advantages made apparent to
+those skilled in the art by referencing the accompanying
+
+Where in the topology nets are cut. Because existing methods
+for partitioning fail in each of these cases, they threaten to
+
+draWings.
+
+undermine the ability and e?icacy of compiling large models
+
+ing early gates, late gates, and bottleneck gates, illustrating a
+
+FIG. 1 is a pictorial representation of a circuit design hav
+
+30 preferred cut for placement and a preferred cut for schedul
+for hardWare acceleration.
+In light of the foregoing, it Would be desirable to devise an
+ing;
+improved method of partitioning an integrated circuit design
+FIG. 2 is a block diagram of a computer system pro
+for hardWare-accelerated simulation. It Would be further
+grammed to carry out partitioning of an integrated circuit
+design for hardWare-accelerated functional veri?cation of the
+advantageous if the method could take into consideration
+35 design in accordance With one implementation of the present
+temporal and directional dependencies in the design.
+
+invention;
+SUMMARY OF THE INVENTION
+
+FIG. 3 is a hypergraph having vertices corresponding to
+gates or arrays of an integrated circuit design and hyperedges
+It is therefore one object of the present invention to provide
+corresponding to connections betWeen the vertices, Which is
+an improved method of partitioning an integrated circuit 40 to be partitioned in accordance With one implementation of
+design for hardWare-accelerated simulation.
+the present invention;
+It is another object of the present invention to provide such
+FIG. 4 is a graph illustrating an edge Weighting function in
+a method Which is easily scaled to very large numbers of gates
+accordance With one implementation of the present invention;
+or cells.
+FIG. 5 is a pictorial representation illustrating multidimen
+It is yet another object of the present invention to provide 45 sional Weights for one of the vertices in the hypergraph of
+such a method Which takes into account the temporal strata of
+FIG. 3 in accordance With one implementation of the present
+a design.
+The foregoing objects are achieved in a method of parti
+
+invention; and
+FIG. 6 is a chart illustrating the logical ?oW for a partition
+ing process in accordance With one implementation of the
+
+tioning a circuit design for hardWare-accelerated functional
+
+veri?cation, by receiving a description of the circuit design 50 present invention.
+Which includes a plurality of nodes interconnected to form a
+
+The use of the same reference symbols in different draW
+ings indicates similar or identical items.
+
+plurality of nets, constructing a directed hypergraph With
+vertices representing the nodes and edges representing the
+nets, one of the vertices in each edge being a source, comput
+ing a slack for each edge based on the edge’s source, assign
+
+DESCRIPTION OF THE PREFERRED
+55
+
+EMBODIMENT(S)
+
+ing each edge a Weight Which is a function of the edge’s slack,
+With reference noW to the ?gures, and in particular With
+partitioning the hypergraph to create a vertex partitionment
+reference to FIG. 2, there is depicted one embodiment 10 of a
+Which optimiZes a total Weighted cut of the edges using the
+edge Weights, and mapping the vertex partitionment to a
+computer system in Which the present invention may be
+partitionment of the nodes. The slack may be computed by 60 implemented to carry out partitioning of an integrated circuit
+design for hardWare-accelerated functional veri?cation.
+determining an early rank of the edge’s source by performing
+a forWard topological traversal of the circuit design to the
+Computer system 10 is a symmetric multiprocessor (SMP)
+edge’s source, determining a late rank of the edge’s source by
+system having a plurality of processors 12a, 12b connected to
+performing a backWard topological traversal of the circuit
+a system bus 14. System bus 14 is further connected to a
+design to the edge’s source, and computing the slack as the 65 combined memory controller/host bridge (MC/HB) 16 Which
+difference of the early and late ranks. The Weight of an edge
+provides an interface to system memory 18. System memory
+may further be computed as the difference of the edge’ s slack
+
+18 may be a local memory device or alternatively may include
+
+US 8,327,304 B2
+5
+
+6
+
+a plurality of distributed memory devices, preferably
+dynamic random-access memory (DRAM). There may be
+
+gram code, service processor 32 may enter a mode of moni
+
+additional structures in the memory hierarchy Which are not
+
+depicted, such as on-board (L1) and second-level (L2) or
+
+third-level (L3) caches.
+MC/HB 16 also has an interface to peripheral component
+
+interconnect (PCI) Express links 20a, 20b, 200. Each PCI
+Express (PCIe) link 20a, 20b is connected to a respective
+PCIe adaptor 22a, 22b, and each PCIe adaptor 22a, 22b is
+connected to a respective input/ output (I/ O) device 24a, 24b.
+MC/HB 16 may additionally have an interface to an I/O bus
+
+26 Which is connected to a sWitch (I/O fabric) 28. SWitch 28
+provides a fan-out for the I/O bus to a plurality of PCI links
+20d, 20e, 20]. These PCI links are connected to more PCIe
+
+adaptors 22c, 22d, 22e Which in turn support more I/O devices
+24c, 24d, 24e. The I/O devices may include, Without limita
+tion, a keyboard, a graphical pointing device (mouse), a
+
+microphone, a display device, speakers, a permanent storage
+device (hard disk drive) or an array of such storage devices, an
+
+toring and reporting any operating parameters or errors, such
+as the cooling fan speed and operation, thermal sensors,
+poWer supply regulators, and recoverable and non-recover
+able errors reported by any of processors 12a, 12b, memory
+18, and MC/HB 16. Service processor 32 may take further
+action based on the type of errors or de?ned thresholds.
+
+As Will be appreciated by one skilled in the art, the present
+invention may be embodied as a system, method or computer
+
+program product. Accordingly, the present invention may
+take the form of an entirely hardWare embodiment, an entirely
+
+softWare embodiment (including ?rmWare, resident softWare,
+micro-code, etc.) or an embodiment combining softWare and
+hardWare aspects that may all generally be referred to herein
+as a “circuit,” “module” or “system.” Furthermore, the
+present invention may take the form of a computer program
+
+product embodied in any tangible medium of expression hav
+ing computer usable program code embodied in the medium.
+
+Any combination of one or more computer usable or com
+optical disk drive, and a netWork card. Each PCIe adaptor 20
+puter readable media may be utiliZed. The computer-usable
+provides an interface betWeen the PCI link and the respective
+I/O device. MC/HB 16 provides a loW latency path through
+or computer-readable medium may be, for example but not
+Which processors 12a, 12b may access PCI devices mapped
+limited to, an electronic, magnetic, optical, electromagnetic,
+anyWhere Within bus memory or I/ O address spaces. MC/HB
+infrared, or semiconductor system, apparatus, device, or
+16 further provides a high bandWidth path to alloW the PCI 25 propagation medium. More speci?c examples (a non-exhaus
+tive list) of the computer-readable medium Would include the
+devices to access memory 18. SWitch 28 may provide peer
+to-peer communications betWeen different endpoints and this
+folloWing: an electrical connection having one or more Wires,
+
+data traf?c does not need to be forWarded to MC/HB 16 if it
+a portable computer diskette, a hard disk, a random access
+does not involve cache-coherent memory transfers. SWitch 28
+memory (RAM), a read-only memory (ROM), an erasable
+is shoWn as a separate logical component but it could be 30 programmable read-only memory (EPROM or Flash
+
+integrated into MC/HB 16.
+In this embodiment, PCI link 20c connects MC/HB 16 to a
+service processor interface 30 to alloW communications
+betWeen I/O device 2411 and a service processor 32. Service
+processor 32 is connected to processors 12a, 12b via a JTAG 35
+interface 34, and uses an attention line 36 Which interrupts the
+
+memory), an optical ?ber, a portable compact disc read-only
+memory (CDROM), an optical storage device, a transmission
+media such as those supporting the Internet or an intranet, or
+
+a magnetic storage device. The computer-usable or computer
+readable medium could even be paper or another suitable
+
+medium upon Which the program is printed, as the program
+
+can be electronically captured, via, for instance, optical scan
+operation of processors 12a, 12b. Service processor 32 may
+have its oWn local memory 38, and is connected to read-only
+ning of the paper or other medium, then compiled, inter
+preted, or otherWise processed in a suitable manner, if neces
+memory (ROM) 40 Which stores various program instruc
+tions for system startup. Service processor 32 may also have 40 sary, and then stored in a computer memory. In the context of
+access to a hardWare operator panel 42 to provide system
+this invention, a computer-usable or computer-readable
+status and diagnostic information.
+medium may be any medium that can contain, store, commu
+In alternative embodiments computer system 10 may
+nicate, propagate, or transport the program for use by or in
+include modi?cations of these hardWare components or their
+connection With the instruction execution system, apparatus,
+interconnections, or additional components, so the depicted 45 or device. The computer-usable medium may include a
+example should not be construed as implying any architec
+propagated data signal With the computer-usable program
+tural limitations With respect to the present invention.
+code embodied thereWith, either in baseband or as part of a
+
+When computer system 10 is initially poWered up, service
+
+carrier Wave. The computer usable program code may be
+
+transmitted using any appropriate medium, including but not
+(host) processors 12a, 12b and MC/HB 16. After completing 50 limited to Wireless, Wireline, optical ?ber cable, RF, etc.
+Computer program code for carrying out operations of the
+the interrogation, service processor 32 acquires an inventory
+processor 32 uses JTAG interface 34 to interrogate the system
+
+and topology for computer system 10. Service processor 32
+
+present invention may be Written in any combination of one or
+
+then executes various tests such as built-in-self-tests (BISTs),
+
+more programming languages, including an object oriented
+programming language such as Java, Smalltalk, C++ or the
+
+basic assurance tests (BATs), and memory tests on the com
+
+ponents of computer system 10. Any error information for 55 like and conventional procedural programming languages,
+Written for a variety of platforms such as anAIX environment
+failures detected during the testing is reported by service
+or operating systems such as WindoWs 7 or Linux. The pro
+processor 32 to operator panel 42. If a valid con?guration of
+system resources is still possible after taking out any compo
+gram code may execute entirely on the user’s computer,
+partly on the user’s computer, as a stand-alone softWare pack
+nents found to be faulty during the testing then computer
+system 10 is alloWed to proceed. Executable code is loaded 60 age, partly on the user’s computer and partly on a remote
+into memory 18 and service processor 32 releases host pro
+cessors 12a, 12b for execution of the program code, e.g., an
+
+operating system (OS) Which is used to launch applications
+and in particular the partitioning application of the present
+
+computer or entirely on the remote computer or server. In the
+
+latter scenario, the remote computer may be connected to the
+
+user’s computer through any type of netWork, including a
+local area netWork (LAN) or a Wide area netWork (WAN), or
+
+invention, results of Which may be stored in a hard disk drive 65 the connection may be made to an external computer (for
+example, through the Internet using an Internet Service Pro
+of the system (an I/O device 24) or on another storage
+medium. While host processors 12a, 12b are executing pro
+vider).
+
+US 8,327,304 B2
+7
+
+8
+
+The present invention is described below with reference to
+
+nodes. In the illustrative embodiment hypergraph 50 is a
+
+?owchart illustrations and/or block diagrams of methods,
+apparatus (systems) and computer program products accord
+
+multidimensional, directed, weighted hypergraph. An edge is
+directed if exactly one of its vertices is designated as a source;
+all other vertices constitute the sinks of the edge. The source
+
+ing to embodiments of the invention. It will be understood
+that each block of the ?owchart illustrations and/or block
+diagrams, and combinations of blocks in the ?owchart illus
+trations and/ or block diagrams, can be implemented by com
+puter program instructions. These computer program instruc
+tions may be provided to a processor of a general purpose
+
+may be designated by convention as the ?rst element in the
+
+edge structure; for example, if the gate corresponding to
+vertex 52a is the source for the net corresponding to edge 5411,
+
+then edge 5411 can be denoted as [5211, 52b, 520]. The hyper
+
+graph structure G:(V, E) is de?ned computationally by the
+
+computer, special purpose computer, or other programmable
+data processing apparatus to produce a machine, such that the
+
+vertex set V:{vl, v2, . . . , vn} and the edge set E:
+{eh e2, . . . , em}. The structure can be annotated with various
+
+instructions, which execute via the processor of the computer
+or other programmable data processing apparatus, create
+means for implementing the functions/acts speci?ed in the
+?owchart and/or block diagram block or blocks.
+These computer program instructions may also be stored in
+
+properties including an edge weight function W(E) which
+maps each edge to a scalar weight. A set of types
+T:{t1,t2, . . . ,tp} canbe used to enumerate a set of ?xed vertex
+
+types. A vertex weight function W(V, T) can map a vertex
+
+type pair to a scalar weight. The problem formulation may
+additionally utiliZe a balance function B(I, T) which maps a
+
+a computer-readable medium that can direct a computer or
+
+other programmable data processing apparatus to function in
+
+partition index I and a type T to a maximum capacity. All of
+these features are discussed in further detail below.
+
+a particular manner, such that the instructions stored in the
+
+computer-readable medium produce an article of manufac 20
+A k-way partitionment P:{Cl, C2, . . . , Ck} is de?ned as a
+ture including instruction means which implement the func
+set of k mutually exclusive subsets of V (referred to as parti
+tion/ act speci?ed in the ?owchart and/or block diagram block
+tions) such that Union(C1, C2, . . . , Ck):V. An edge e has
+or blocks. Such storage media excludes transitory media such
+support in a partition Cl. if the intersection of e and Cl. is
+nonZero. An edge is cut if it has support in multiple partitions
+as propagating signals.
+The computer program instructions may further be loaded 25 of a partitionment. For a given hypergraph G and a k-way
+partitionment P, the total cut is de?ned as the number of all
+onto a computer or other programmable data processing
+
+edges that are cut by the partitioning, and the total weighted
+cut is the weighted version of this sum, using coe?icients
+
+apparatus to cause a series of operational steps to be per
+formed on the computer or other programmable apparatus to
+
+drawn from the edge weight function W(E). While the goal of
+
+produce a computer implemented process such that the
+instructions which execute on the computer or other pro gram
+
+30
+
+mable apparatus provide processes for implementing the
+functions/ acts speci?ed in the ?owchart and/ or block diagram
+block or blocks.
+
+The ?owchart and block diagrams in the ?gures illustrate
+
+the partitioner may be to minimize total weighted cut, the
+invention more generally optimiZes total weighted cut by
+reducing the total weighted cut but not necessarily to an
+absolute minimum value since the cut may only be a local
+minimum, or due to other considerations such as the balance
+
+the architecture, functionality, and operation of possible 35 constraints.
+implementations of systems, methods and computer program
+products according to various embodiments of the present
+invention. In this regard, each block in the ?owchart or block
+
+diagrams may represent a module, segment, or portion of
+code, which comprises one or more executable instructions 40
+
+for implementing the speci?ed logical function(s). In some
+
+In a preferred implementation of the present invention, the
+edge weights are a function of edge slack based on the source
+
+of the edge. Each gate g is annotated with an early rank Er(g)
+and a late rank La(g), computed by performing forward and
+
+backward topological traversals with predetermined delay
+values for various delay sources (unit delay, gate delay, chip
+
+alternative implementations, the functions noted in the block
+latency, etc.). The slack of an edge can be de?ned as
+may occur out of the order noted in the ?gures. For example,
+Slack(e):La(s(e))—Er(s(e)), where s(e) is the source of the
+two blocks shown in succession may, in fact, be executed
+edge. The maximum slack (Max_Slack) is the largest of these
+substantially concurrently, or the blocks may sometimes be 45 values, and generally is also equal to the largest value
+executed in the reverse order, depending upon the function
+of La( )and Er( ). The edge weight function can then be
+ality involved. Each block of the block diagrams and/ or ?ow
+de?ned as W(e):Max_Slack—[La(s(e))-Er(s(e))]. The edge
+weight function thus gives higher weight to nets that are more
+chart illustration, and combinations of blocks in the block
+critical for scheduling, penaliZing their cut more heavily than
+diagrams and/ or ?owchart illustration, can be implemented
+by special purpose hardware-based systems that perform the 50 others. This function also makes cutting very noncritical
+speci?ed functions or acts, or combinations of special pur
+edges almost free which the designer may not desire, so a
+minimum edge weight can be applied to the edge weight
+pose hardware and computer instructions.
+function as shown in FIG. 4. The designer can predetermine a
+Computer system 10 carries out program instructions for a
+threshold slack value to enforce the minimum edge weight.
+partitioning process that uses novel hypergraph techniques
+which explicitly encode directional and temporal dependen 55 Rather than being an absolute value, the threshold slack can
+represent a percentage of the bottom of noncritical nets that
+cies. Accordingly, a program embodying the invention may
+are to be assigned the same weight. The threshold slack and
+include conventional aspects of various partitioning tools,
+and these details will become apparent to those skilled in the
+minimum weight are generally arbitrary and subject to
+
+designer choice. The edge weight function can further be
+Referring now to FIG. 3, there is depicted a hypergraph 50 60 nonlinear.
+A ranking system can also be used to partition the logic into
+representing a simpli?ed layout of an integrated circuit
+strata of temporal classes. For a ?xed number S of strata in the
+design, or portion thereof, which is to be partitioned for
+hardware-accelerated functional veri?cation. The partition
+circuit design, a temporal mapping M(S):S a[Begin(S),
+ing may be global or detailed. Hypergraph 50 has vertices
+End(S)] maps each stratum s to an interval such that End(s)+
+art upon reference to this disclosure.
+
+52a-52g corresponding to nodes of the design (gates, arrays, 65 l:Begin(s+l) for any l§s<S. For s:l, Begin(s):0, and for
+cells, macros, etc.) and edges (hyperedges) 54a-54d corre
+sIS, End(s):Max_Er. Each stratum can be encoded as a dis
+sponding to nets formed by interconnections between the
+crete type in the hypergraph.
+
+US 8,327,304 B2
+10
+The present invention can advantageously perform hyper
+
+The vertex Weight function used according to a preferred
+implementation of the present invention may be understood
+With further reference to FIG. 5. For a gate primitive g and its
+associated vertex v, the vertex Weight function W(v, t) is equal
+to a positive constant for t:s(g) Where s(g) is the temporal
+
+graph coarsening While enforcing appropriate constraints
+over node aggregation so as to honor the balance function B(I,
+
+T) and the multidimensional vertex Weight function W(V, T).
+For a candidate clustering C(vl, v2, . . . , v”) (Which may be
+
+stratum of gate (that is, Begin(s(g))§Er(g)§End(s(g)). For
+
+invoked by any of the above proposed methods), a cluster
+Weight summation is constructed as W(C, T):
+
+all other t, W(v, t) is Zero. Such a vertex Weight function is
+used to signify the contribution of the gate to a speci?c tem
+
+W(v1, T) +W(v2, T)+. . . +W(vn, T). In cases Where the nodes
+
+poral region that the gate is likely to be scheduled in. In
+being merged themselves represent clusters of vertices (as is
+addition to the types de?ned by the temporal strata, there can 10 the case during union-?nd clustering), the same cluster
+also be types associated With the various resources of the
+Weight function is used to compute and cache their collective
+typed Weights. For a given vectorparameter R(T), a candidate
+accelerator (e.g., memories, arithmetic logic units, etc.) that
+
+clustering is rejected if for any T, the property W(C, T)§R(T)
+
+vertices may consume. Likewise, the vertex Weight function
+W(v, t) may be positive for any vertex v that consumes the
+resource of type t. FIG. 5 illustrates the multidimensional
+
+holds true. The vector parameter R(T) represents any multi
+dimensional balance constraint; for instance, it may be
+derived from the maximum value of B(I, T) across all I, or a
+dampened multiple of that value. In the case that some types
+
+Weights and exemplary types for source (S) vertex 5211,
+including number of stages, transparent latch stages, latch
+stages, internal SRAM cycles, internal SRAM bits, external
+SRAM cycles, external SRAM bits, external DRAM cycles,
+
+are mutually exclusive (e.g., if one resource is present on a
+
+partition only When another is absent), nodes With nonZero
+and external DRAM bits.
+20 Weights for one type may be precluded from combining With
+The vertex Weights can be used in conjunction With the
+those of another (as the cluster resulting from their union is
+balance function to optimiZe hypergraph coarsening and par
+unrealiZable).
+titioning as discussed further beloW. The architectural limits
+Other interactions betWeen the coarsening and the balance
+of the accelerator are encoded in the balance function B(I, T).
+conditions are possible; for instance, the biasing of node
+The value of B(i, t) for a partition index i and a type t can be 25 selection may be made to favor (or avoid) clusters of a speci?c
+derived a number of Ways. If t is a temporal stratum type, a
+
+siZe along one or more dimensions. The multidimensional
+
+threshold parameter may be speci?ed to indicate the amount
+
+coarsening constraint prohibits the aggregation of vertices
+
+that exceed the limits of the speci?cation, and thus honors
+both the temporal and raW capacity limits of the domain as
+throughput of the resource on that partition. As the speci?ca 30 encoded in the balance condition (i.e., the model of the archi
+tion of balance constraints controls a tradeoff betWeen cut/
+tecture for the hardWare accelerator). The vertex Weights of
+of tolerance for gates at this level. If t is a resource type, the
+value may re?ect a hard upper-bound on the capacity or
+
+any coarsened hypergraph k+l (derived from the ?ner hyper
+
+congestion and gate distribution, the proper setting for reduc
+ing simulation depth may be derived empirically or
+
+graph k) are draWn from this same cluster Weight function.
+Gain-based partitioning is a process Whereby vertices are
+The hypergraph of FIG. 3 has been simpli?ed for purposes 35 dynamically ordered based on their contribution to the obj ec
+tive function, and moved one-at-a-time (in the context of
+of illustration, but a hypergraph for a state-of-the-art micro
+multilevel partitioning, these vertices may represent clusters
+processor design Will be extremely complex. In order to ease
+of nodes from a ?ner graph, although this representation may
+the computational requirements for partitioning, a very large
+hypergraph can be coarsened by clustering vertices and con
+not be observable to the base partitioner). For the present
+solidating the cluster into a single neW vertex. Clustering may 40 invention, the objective function is the total Weighted cut
+be repeated at multiple levels until the number of vertices and
+using the edge Weights based on slack. Nodes With high gain
+edges becomes manageable. The number of cluster levels
+are preferred over those With loW gain, Where positive gain
+indicates a strict improvement to the total Weighted cut.
+should be large enough to present ample opportunities to
+For the multidimensional hypergraph, special care can be
+escape local minima during the iterative partitioning process.
+taken as vertices are moved betWeen partitions; violations to
+A random initialiZation may be used for the coarsest graph, or
+an initialization can be chosen having the feWest violations
+the overall balance function B(I, T) may invalidate any
+and then the feWest cuts or Weighted cuts. The clustering
+progress made during gain-based movement. A multidimen
+scheme preferably collapses high Weight edges to prevent
+sional demand[] vector for each partition can be established
+and maintained to store the aggregate demand of its nodes.
+cutting critical paths, and collapses loW-degree edges Which
+
+analytically.
+
+are more likely to remain uncut. Most preferably, no cluster 50 When a vertex v is moved betWeen from_part and to_part,
+
+balance updates can be calculated for each type t by subtract
+
+ever becomes larger (in any dimension) than half the maxi
+mum siZe of any partition, and mutually exclusive types (e.g.,
+
+ing W(v,t) from demand[from_part], and adding W(v, t) to
+
+external SRAM and external DRAM) never merge. The
+
+demand[to_part]. The demand[] vector may be used in any
+
+coarsening process may employ the Multi-Level Fiduccia
+
+number of Ways to ensure compliance With balance con
+
+Mattheyses (MLFM) algorithm, With gain-based movement 55 straints. For example, any move that creates violations (or
+increases their number) may be rejected outright, or they may
+be alloWed as intermediate solutions but precluded from
+however, be implemented With any clustering scheme includ
+being saved or cached as potential local optima.
+ing classical edge coarsening Which collapses at most tWo
+In order to prevent and repair constraint violation during
+nodes at a time, hyperedge coarsening Which collapses only
+entire hyperedges (any edge Which spans some vertices that 60 node movement, the gain buckets maintained during parti
+tioning may be indexable based on type. A vertex that has
+have already been condensed are left intact), modi?ed hyper
+nonZero demand for several types may be inserted into mul
+edge coarsening Which further clusters any singleton vertices
+tiple gain buckets. A traditional cut-minimization approach
+of all partial hyperedges that may remain, or union-?nd coars
+ening Which may collapse multiple nodes but does not nec
+can be implemented by select from any type-bucket When
+performed on the coarsened hypergraph. The invention can,
+
+essarily condense entire edges or hyperedges. After the coars
+
+ened hypergraph is partitioned, cluster assignments are
+projected onto re?ned hypergraphs.
+
+65
+
+determining a node to move; alternatively, to remove viola
+tions, the choice may be limited to a speci?c type index on a
+
+speci?c partition.
+
+US 8,327,304 B2
+11
+
+12
+
+The present invention can provide additional bene?ts by
+
+provided according to the speci?cations of the design, and the
+balance function is provided according to the speci?cations
+of the machine (68). The hypergraph is coarsened using clus
+tering, retaining the multidimensional vertex Weights (70).
+
+incrementally maintaining a directed cut value. In contrast to
+
+total cut or total Weighted cut (the principal objective tracked
+by classical min-cut partitioning), a directed cut factors cut
+contributions into separate counters based on a net’s source
+
+partition. The source itself may be chosen for movement,
+
+The hypergraph may be iteratively clustered at different lev
+els until it is coarse enough (72). Gain-based bipartitioning is
+
+complicating the procedure. A variable dircut is associated
+With each partition and initialiZed to the Weighted number of
+cuts in the given partition. Each partition maintains a sup
+port[] vector mapping each edge to the number of vertices in
+that partition that support the edge, to determine Whether the
+edge is cut. By convention, the ?rst vertex listed in the span of
+
+then applied to the coarsened hypergraph using total Weighted
+
+an edge is the source of that edge. When a vertex v is moved
+
+reached (80). If not, the edge and vertex Weights are refreshed
+
+cut (74). A check is then made to see if the partitioned hyper
+graph can be re?ned (76). If so, the hypergraph is re?ned (78),
+
+and partitioning is repeated iteratively on the re?ned hyper
+graph (74). Once re?nement is no longer possible, a further
+check is made to see if the partitioning leaf level has been
+
+from from_part to to_part, the support and directional cut
+(82), and the process repeats iteratively beginning With hyper
+elements can be updated. This approach Works not only for
+graph coarsening (70). Once the partitioning leaf level has
+been reached, partitioning is complete, and the vertex parti
+simple bisection, but also for the broader case of k-Way par
+tionment is mapped to the nodes of the integrated circuit
+titioning. The outer loop of gain-based movement may track
+the values in each partition’s dircut to determine local
+design (84).
+By using edge Weights related to net slack, the present
+minima, and may use any combination of total cut, total
+directed cut, total Weighted cut, etc., to establish the termina 20 invention improves the quality of the ?nished partitionment
+tion criteria.
+for hardWare-acceleration purposes, minimiZing or greatly
+As recursive bisection proceeds at each level of partition
+reducing simulation depth, Without signi?cantly increasing
+computational requirements. The invention further permits
+ing, tWo forms of improvement may be performed. Cuts
+the use of multidimensional vertex Weights that correspond to
+incurred at one level Will change the delay incurred along
+those nets (e.g., from a unit delay to one that re?ects the 25 orthogonal types, Which helps to preserve the parallelism of
+
+latency betWeen the tWo partition ranges). These cuts may be
+
+assignments by honoring the balance criteria. Intermediate
+
+used to recalculate rank, slack, criticality, and edge Weight.
+
+communication betWeen the partitioning engine and the core
+
+compiler also alloWs more accurate rank calculations and
+memory assignments at loWer levels. The result is a very lean
+be improved, due to the more accurate knoWledge of local 30 core engine, on the order of 1,000 lines of code. In compari
+distributions. In each case, a traditional standalone partition
+son, hMetis (a top academic engine) is on the order of 24,000
+The candidate assignment of vertices to various resources
+
+(e.g., the assignment of arrays to memory classes) may also
+
+ing scheme is incapable of reacting to these intermediate
+changes. The present invention alloWs for a callback method
+to enable the core compilation engine to refresh the various
+
+lines of code.
+Although the invention has been described With reference
+to speci?c embodiments, this description is not meant to be
+
+properties of the hypergraph, particularly the edge and vertex 35 construed in a limiting sense. Various modi?cations of the
+Weights; after level L of partitioning is performed, these call
+disclosed embodiments, as Well as alternative embodiments
+backs are triggered, and the reneWed hypergraph Will be used
+at level L+l to prevent the cutting of critical paths, as Well as
+
+of the invention, Will become apparent to persons skilled in
+the art upon reference to the description of the invention. It is
+therefore contemplated that such modi?cations can be made
+the poor allocation of competing resource consumers.
+Even When intermediate feedback is passed betWeen the 40 Without departing from the spirit or scope of the present
+invention as de?ned in the appended claims.
+partitioning engine and the core compiler, some decisions
+may present themselves as poor only in hindsight. With any
+What is claimed is:
+cut-based objective, the partitioner uses static (and myopic)
+1. A computer-implemented method of partitioning a cir
+delays and Weights; it may unknoWingly cut many paths one
+time each, or cut the same path many times. For the purposes 45 cuit design for hardWare-accelerated functional veri?cation,
+
+of simulation and scheduling, the latter possibility may incur
+
+prohibitively expensive delays during routing. To avoid this
+situation, a detailed partitioning step can revisits pairs of
+
+(possibly nonconsecutive) partitions to repair “Zig-Zag”
+paths, highly congested areas, or any other metric that is 50
+observable only at the tail-end of partitioning. Provided that
+the set of pairs considered is non-overlapping, the detailed
+
+partitioning attempts may be performed in parallel.
+The invention may be further understood With reference to
+the chart of FIG. 6 illustrating the How for one implementa 55
+tion of a partitioning process. The process may be carried out
+
+comprising:
+a description of the circuit design Which includes a plural
+ity of nodes interconnected to form a plurality of nets, by
+executing ?rst program instructions in a computer sys
+
+tem;
+constructing a directed hypergraph With vertices represent
+ing the nodes and edges representing the nets, one of the
+vertices in each edge being a source, by executing sec
+ond program instructions in the computer system;
+computing a slack for each edge based on the edge’s
+source, by executing third program instructions in the
+
+using computer system 1 0, and begins When computer system
+
+computer system, Wherein said computing includes
+
+10 receives a netlist or other description of the circuit (60).
+The netlist identi?es the various nodes to be partitioned and
+hoW those nodes are interconnected to form nets, including 60
+
+determining an early rank of the edge’s source by per
+forming a forWard topological traversal of the circuit
+design to the edge’s source, determining a late rank of
+the edge’s source by performing a backWard topological
+traversal of the circuit design to the edge’s source, and
+computing the slack as the difference of the early and
+
+directionality (source/ sink information), and the netlist is
+maintained during compilation. A hypergraph is constructed
+With vertices representing the nodes of the circuit and edges
+representing the nets (62). Slack is computed for each edge as
+the difference of early and late ranks for the source of an edge 65
+(64). The maximum slack can then be determined, and
+
+Weights computed for each edge (66). Vertex Weights are
+
+late ranks;
+assigning each edge a Weight Which is a function of the
+
+edge’s slack, by executing fourth program instructions
+in the computer system;
+
+US 8,327,304 B2
+13
+
+14
+
+partitioning the hypergraph to create a vertex partitionment
+
+11. The computer program product of claim 8 Wherein the
+
+Which optimizes a total Weighted cut of the edges using
+
+hypergraph is coarsened by clustering prior to said partition
+ing, and further comprising re?ning the coarsened hyper
+graph after said partitioning and prior to said mapping.
+
+the edge Weights, by executing ?fth program instruc
+tions in the computer system; and
+mapping the vertex partitionment to a partitionment of the
+
+nodes, by executing sixth program instructions in the
+computer system.
+2. The method of claim 1 Wherein the Weight of an edge is
+the difference of the edge’s slack and a maximum slack value.
+3. The method of claim 1 Wherein the edge Weight function
+assigns a minimum edge Weight to any edge having a slack
+greater than a predetermined threshold.
+4. The method of claim 1 Wherein the hypergraph is coars
+
+ened by clustering prior to said partitioning, and further com
+
+prising re?ning the coarsened hypergraph after said partition
+ing and prior to said mapping.
+
+12. The computer program product of claim 8 Wherein the
+nodes are of different types, and further comprising assigning
+each vertex a plurality of Weights associated With resource
+
+requirements of the type of its corresponding node, said par
+titioning being constrained to prevent vertex movement that
+Would result in vertex Weights for a given partition exceeding
+a partition resource capacity Which is based on an architecture
+
+of a speci?c hardWare accelerator.
+13. The computer program product of claim 8 Wherein said
+partitioning changes a delay incurred along at least one of the
+nets, and said program instructions further recompute the
+
+edge Weights after said partitioning, and partition the hyper
+
+graph to create another vertex partitionment Which optimiZes
+a total Weighted cut of the edges using the recomputed edge
+types, and further comprising assigning each vertex a plural
+ity of Weights associated With resource requirements of the 20 Weights.
+14. The computer program product of claim 8 Wherein said
+type of its corresponding node, said partitioning being con
+5. The method of claim 1 Wherein the nodes are of different
+
+strained to prevent vertex movement that Would result in
+
+program instructions further calculate a directed cut for each
+
+vertex Weights for a given partition exceeding a partition
+
+partition equal to the Weighted number of cuts in the partition,
+and iteratively repeat said recomputing and partitioning until
+
+resource capacity Which is based on an architecture of a
+
+25 a termination criterion is met, the termination criterion being
+speci?c hardWare accelerator.
+6. The method of claim 1 Wherein said partitioning changes
+based at least in part on the number of directed cuts.
+
+a delay incurred along at least one of the nets, and further
+
+comprising:
+recomputing the edge Weights after said partitioning; and
+partitioning the hypergraph to create another vertex parti 30
+tionment Which optimiZes a total Weighted cut of the
+
+edges using the recomputed edge Weights.
+7. The method of claim 6, further comprising:
+calculating a directed cut for each partition equal to the
+35
+Weighted number of cuts in the partition; and
+
+iteratively repeating said recomputing and partitioning
+until a termination criterion is met, the termination cri
+terion being based at least in part on the number of
+directed cuts.
+40
+8. A computer program product comprising:
+a computer-readable storage medium; and
+program instructions residing in said storage medium for
+partitioning a circuit design for hardware-accelerated
+functional veri?cation by receiving a description of the
+circuit design Which includes a plurality of nodes inter 45
+
+connected to form a plurality of nets, constructing a
+
+directed hypergraph With vertices representing the
+
+15. A computer-implemented method of partitioning a cir
+
+cuit design for hardware-accelerated functional veri?cation,
+
+comprising:
+a description of the circuit design Which includes a plural
+ity of nodes interconnected to form a plurality of nets, by
+executing ?rst program instructions in a computer sys
+
+tem;
+constructing a directed hypergraph With vertices represent
+ing the nodes and edges representing the nets, one of the
+vertices in each edge being a source, by executing sec
+ond program instructions in the computer system;
+computing a slack for each edge based on the edge’s
+source, by executing third program instructions in the
+
+computer system;
+assigning each edge a Weight Which is a function of the
+
+edge’s slack, by executing fourth program instructions
+in the computer system;
+
+coarsening the hypergraph by clustering, by executing ?fth
+program instructions in the computer system;
+after said coarsening, partitioning the hypergraph to create
+
+nodes and edges representing the nets, one of the verti
+
+a vertex partitionment Which optimiZes a total Weighted
+
+ces in each edge being a source, computing a slack for
+each edge based on the edge’ s source by determining an 50
+
+cut of the edges using the edge Weights, by executing
+
+early rank of the edge’s source by performing a forWard
+topological traversal of the circuit design to the edge’s
+source, determining a late rank of the edge’s source by
+performing a backWard topological traversal of the cir
+cuit design to the edge’ s source and computing the slack 55
+as the difference of the early and late ranks, assigning
+each edge a Weight Which is a function of the edge’s
+
+re?ning the coarsened hypergraph after said partitioning,
+
+slack, partitioning the hypergraph to create a vertex par
+titionment Which optimiZes a total Weighted cut of the
+
+cuit design for hardware-accelerated functional veri?cation,
+
+edges using the edge Weights, and mapping the vertex 60
+
+a description of the circuit design Which includes a plural
+ity of nodes of different types interconnected to form a
+
+partitionment to a partitionment of the nodes.
+9. The computer program product of claim 8 Wherein the
+Weight of an edge is the difference of the edge’s slack and a
+maximum slack value.
+10. The computer program product of claim 8 Wherein the 65
+
+edge Weight function assigns a minimum edge Weight to any
+edge having a slack greater than a predetermined threshold.
+
+sixth program instructions in the computer system;
+by executing seventh program instructions in the com
+
+puter system; and
+after said re?ning, mapping the vertex partitionment to a
+
+partitionment of the nodes, by executing eight program
+instructions in the computer system.
+16. A computer-implemented method of partitioning a cir
+
+comprising:
+plurality of nets, by executing ?rst program instructions
+in a computer system;
+
+constructing a directed hypergraph With vertices represent
+ing the nodes and edges representing the nets, one of the
+vertices in each edge being a source, by executing sec
+ond program instructions in the computer system;
+
+US 8,327,304 B2
+15
+
+16
+circuit design Which includes a plurality of nodes inter
+connected to form a plurality of nets, constructing a
+
+computing a slack for each edge based on the edge’s
+source, by executing third program instructions in the
+
+directed hypergraph With vertices representing the
+
+computer system;
+assigning each edge a Weight Which is a function of the
+
+nodes and edges representing the nets, one of the verti
+
+edge’s slack, by executing fourth program instructions
+
+ces in each edge being a source, computing a slack for
+
+in the computer system;
+assigning each vertex a plurality of Weights associated With
+resource requirements of the type of its corresponding
+node, by executing ?fth program instructions in the
+
+each edge based on the edge’s source, assigning each
+edge a Weight Which is a function of the edge’s slack,
+
+coarsening the hypergraph by clustering, partitioning
+the hypergraph after said coarsening to create a vertex
+
+partitionment Which optimiZes a total Weighted cut of
+
+computer system;
+
+the edges using the edge Weights, re?ning the coarsened
+
+partitioning the hypergraph to create a vertex partitionment
+
+hypergraph after said partitioning, and mapping the ver
+
+Which optimiZes a total Weighted cut of the edges using
+
+the edge Weights, by executing sixth program instruc
+tions in the computer system, said partitioning being 15
+constrained to prevent vertex movement that Would
+
+result in vertex Weights for a given partition exceeding a
+partition resource capacity Which is based on an archi
+
+tecture of a speci?c hardWare accelerator; and
+mapping the vertex partitionment to a partitionment of the
+
+nodes, by executing seventh program instructions in the
+computer system.
+
+20
+
+17. A computer-implemented method of partitioning a cir
+
+cuit design for hardWare-accelerated functional veri?cation,
+
+comprising:
+a description of the circuit design Which includes a plural
+ity of nodes interconnected to form a plurality of nets, by
+executing ?rst program instructions in a computer sys
+
+25
+
+tem;
+constructing a directed hypergraph With vertices represent 30
+ing the nodes and edges representing the nets, one of the
+vertices in each edge being a source, by executing sec
+ond program instructions in the computer system;
+computing a slack for each edge based on the edge’s
+source, by executing third program instructions in the 35
+
+computer system;
+
+edge’s slack, by executing fourth program instructions
+40
+
+the edges using the edge Weights, by executing ?fth
+program instructions in the computer system, Wherein
+said ?rst partitioning changes a delay incurred along at
+least one of the nets;
+
+recomputing the edge Weights after said ?rst partitioning,
+
+program instructions residing in said storage medium for
+partitioning a circuit design for hardWare-accelerated
+functional veri?cation by receiving a description of the
+circuit design Which includes a plurality of nodes of
+different types interconnected to form a plurality of nets,
+constructing a directed hypergraph With vertices repre
+senting the nodes and edges representing the nets, one of
+the vertices in each edge being a source, computing a
+slack for each edge based on the edge’s source, assign
+ing each edge a Weight Which is a function of the edge’s
+slack, assigning each vertex a plurality of Weights asso
+ciated With resource requirements of the type of its cor
+
+responding node, partitioning the hypergraph to create a
+vertex partitionment Which optimiZes a total Weighted
+
+cut of the edges using the edge Weights, said partitioning
+being constrained to prevent vertex movement that
+Would result in vertex Weights for a given partition
+exceeding a partition resource capacity Which is based
+on an architecture of a speci?c hardWare accelerator, and
+
+20. A computer program product comprising:
+a computer-readable storage medium; and
+
+in the computer system;
+partitionment Which optimiZes a total Weighted cut of
+
+said re?ning.
+19. A computer program product comprising:
+a computer-readable storage medium; and
+
+mapping the vertex partitionment to a partitionment of
+the nodes.
+
+assigning each edge a Weight Which is a function of the
+
+?rst partitioning the hypergraph to create a ?rst vertex
+
+tex partitionment to a partitionment of the nodes after
+
+program instructions residing in said storage medium for
+partitioning a circuit design for hardWare-accelerated
+functional veri?cation by receiving a description of the
+circuit design Which includes a plurality of nodes inter
+connected to form a plurality of nets, constructing a
+
+45
+
+by executing sixth program instructions in the computer
+
+system;
+second partitioning the hypergraph to create a second ver
+
+tex partitionment Which optimiZes a total Weighted cut
+
+of the edges using the recomputed edge Weights, by 50
+
+executing seventh program instructions in the computer
+system; and
+mapping the second vertex partitionment to a partition
+ment of the nodes, by executing eighth program instruc 55
+tions in the computer system.
+18. A computer program product comprising:
+a computer-readable storage medium; and
+program instructions residing in said storage medium for
+partitioning a circuit design for hardWare-accelerated
+functional veri?cation by receiving a description of the
+
+directed hypergraph With vertices representing the
+nodes and edges representing the nets, one of the verti
+ces in each edge being a source, computing a slack for
+
+each edge based on the edge’s source, assigning each
+edge a Weight Which is a function of the edge’s slack,
+?rst partitioning the hypergraph to create a ?rst vertex
+
+partitionment Which optimiZes a total Weighted cut of
+
+the edges using the edge Weights Wherein said ?rst par
+titioning changes a delay incurred along at least one of
+
+the nets, recomputing the edge Weights after said ?rst
+partitioning, second partitioning the hypergraph to cre
+ate a second vertex partitionment Which optimiZes a total
+
+Weighted cut of the edges using the recomputed edge
+Weights, and mapping the second vertex partitionment to
+a partitionment of the nodes.
+*
+
+*
+
+*
+
+*
+
+*
+
+

@@ -1,0 +1,162 @@
+US 8,183,882 B2
+
+23
+
+in a six loopered architecture, some embodiments use (1) six
+storage elements instead of four, (2) two multiplexers differ-
+ent than the multiplexers 2640 and 2645, and (3) two sets of
+three “one-hot” signals, STO[0], STO[1], STO[2], ST1[0],
+ST1[1], and ST1[2], instead of two signals STO and ST1.
+Three one-hot signals are three signals that at most have only
+one signal active (e.g., high) at any given time. FIG. 44
+illustrates an example of two sets of one-hot signals.
+
+FIG. 45 illustrates an example of a CPL-implementation of
+six storage elements 4505 and two modified multiplexers
+4540 and 4545, which are driven by two sets of three “‘one-
+hot” signals STO[0], STO[1], STO[2], ST1[0], ST1[1], and
+ST1[2]. Ina six loopered architecture of some embodiments,
+these six storage elements 4505 and two modified multiplex-
+ers 4540 and 4545 replace the four storage elements 2605 and
+two multiplexers 2640 and 2645, in each of the circuits illus-
+trated in FIGS. 26, 28, and 29.
+
+The modified multiplexers 4540 and 4545 of FIG. 45 are
+similar to the modified multiplexers 4240 and 4245 of FIG.
+42, except that each multiplexer 4540 or 4545 only includes
+three pairs of transistors, instead of four. Given the timing
+diagram of the STO and ST1 signals that is illustrated in FIG.
+44, the modified multiplexers 4540 and 4545 operate in a time
+interleaved manner that provides the configuration bits stored
+in the storage cells. Specifically, given that the timing signals
+STO and ST1 are offset by 90°, one multiplexer always is
+providing a stable output of the contents of a storage cell,
+while the other multiplexer is switching between the contents
+of a pair of its storage cells. When the six loopered circuitry
+illustrated in FIG. 45 is used in the multi-tiered circuitry of
+FIGS. 26, 28, and 29, the interleaved outputting and switch-
+ing operations are behind another multiplexer 2615 that is
+driven by signal CLK and its complement.
+
+FIG. 44 illustrates the timing between the CLK signals and
+the two sets of three one-hot signals. Given this timing rela-
+tionship, the multiplexer 2615 hides the switching operations
+of the multiplexers 4540 and 4545 by outputting, in each half
+CLK cycle, its input signal that comes from the multiplexer
+4540 or 4545 that is providing the stable signal for that half
+cycle.
+
+FIG. 46 illustrates an example of a CPL-implementation of
+a local sub-cycle signal generator 4600 that is used by some
+embodiments to generate the two sets of three one-hot signals
+STO and ST1. This local sub-cycle signal generator 4600 is
+similar to the local sub-cycle signal generator 4300 of FIG.
+43, except that it includes an AND gate 4605 and a NAND
+gate 4610.
+
+The AND and NAND gates 4605 and 4610 each receives
+the Q outputs of the latches 4310 and 4320. Although not
+shown in FIG. 46, these output are regenerated from CPL-
+levels to full CMOS-levels before being supplied to these
+gates. The output of the AND and NAND gates 4605 and 4610
+serve as a complementary signal pair, where the output of the
+AND gate is the true signal and the output of the NAND gate
+is the complement signal. This complementary signal pair is
+fed to the D-input of the first latch 4305 in an inverted manner.
+In particular, the AND gate 4605 output is fed to the D input
+of the first latch 4305, while the NAND gate 4610 output is
+fed to the D input of the first latch 4305.
+
+The “AND’ing” and “NAND ing” operation of gates 4605
+and 4610 causes the output of the latches 4305 and 4315, and
+the input of the decoder 4330, to only cycle through the bit
+pair values 11, 01, and 10. It also causes the output of the
+latches 4310 and 4320, and the input of the decoder 4335, to
+only cycle through these three sets of values. These more
+restricted set of inputs to the decoders 4330 and 4335 cause
+
+we
+oa
+
+w
+2
+
+wa
+On
+
+60
+
+24
+these decoders to generate two sets of three one-hot signals,
+which are illustrated in FIG. 44.
+
+C. Eight “Loopered” Architecture That Can Run In Eight
+or Six Loopered Mode
+
+Some embodiments provide an eight loopered architecture
+that can run in either an eight loopered mode or a six loopered
+mode. For instance, some embodiments employ an eight loo-
+pered architecture that uses the eight storage cells 4205 and
+the two multiplexers 4240 and 4245 of FIG. 42 to deliver each
+configuration bit to a configurable circuit. However, to pro-
+vide the ability to run either in an eight loopered mode ora six
+loopered mode, these embodiments use variably configurable
+local sub-cycle signal generators that can generate either the
+four one-hot signals necessary for the eight loopered mode, or
+the three one-hot signals necessary for the six loopered mode.
+
+FIG. 47 illustrates an example of one such variable loca
+sub-cycle signal generator 4700 of some embodiments of the
+invention. The variable local signal generator 4700 is similar
+to the local sub-cycle signal generator 4600 of FIG. 46, excep
+that it also includes a configurable two-to-one multiplexer
+4705 in the feedback paths between the outputs of the latches
+4310 and 4320 and the input of the first latch 4305. This
+two-to-one multiplexer 4705 allows the local sub-cycle signa
+generator 4700 to act either as the local sub-cycle signa
+generator 4300 for an eight loopered operation, or as the loca
+sub-cycle signal generator 4600 for a six loopered operation.
+
+Specifically, the select line 4715 of the multiplexer 4705 is
+tied to the output of the storage cells 4710, which stores the
+configuration of the multiplexer. When the configuration
+value is 0, the multiplexer 4705 connects the output of the
+fourth latch 4320 to the input of the first latch 4305 in a cross
+coupled manner. This results in the clock generator 4700
+operating like the clock generator 4300, and producing two
+sets of four one-hot signals that allow the multiplexers 4240
+and 4245 to operate in an eight loopered mode (i.e., to allow
+these multiplexers to loop through all eight storage elements
+4205).
+
+On the other hand, when the configuration value is 0, the
+multiplexer 4705 connects the output of the AND/NAND
+gates 4605 and 4610 to the input of the first latch 4305. This
+results in the clock generator 4700 operating like the clock
+generator 4600, and producing two sets of three one-hot sig-
+nals that allow the multiplexers 4240 and 4245 to operate ina
+six loopered mode. In other words, the two sets of three
+one-hot signals cause the multiplexers 4240 and 4245 to loop
+through all six of the eight storage elements 4205. When these
+multiplexers are operating in the six loopered mode, some
+embodiments set the signals that drive the fourth pairs of
+transistors in these multiplexers to values that tum off these
+transistors (i.e., set the STO[3] and ST1[3] to low).
+
+A slight modification to the local sub-cycle signal genera-
+tor 4700 would also allow this generator to generate sub-cycle
+signals STO and ST1 of FIG. 27, which, in turn, would allow
+the multiplexers 4240 and 4245 to operate in a four loopered
+mode (i.e., to allow these multiplexers to loop through four of
+the eight storage elements 4205). This modification entails
+(1) replacing the two-to-one multiplexer 4705 with a three-
+to-one multiplexer that also receives the inverted output of
+latch 4310, and (2) adding a circuit (e.g., an AND gate or a
+multiplexer) that can selectively feed a constant low signal
+into the latches 4315, to power down this latch and the latch
+4320 during a four-loopered operation.
+
+FIG. 48 illustrates the configurable IC 4800 of some
+embodiments that takes advantage of the variable local sub-
+cycle signal generator 4700. As shown in FIG. 48, the con-
+

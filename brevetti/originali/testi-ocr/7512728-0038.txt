@@ -1,0 +1,15 @@
+U.S. Patent Mar. 31, 2009 Sheet 37 of 102 US 7,512,728 B2
+
+VO PIN OVERVIEW OF
+FPGA LOGIC DEVICE
+
+FPGA : 10K130V, 10K250V with 599-pin PGA package
+
+45 Dedicated VO pins:
+GCLK, BUS[31..0], FLRD,
+FODATAXSFR, SRIRVIN,
+SPAGE{EDDUENAL,
+
+425 interconnect /O
+
+FIG. 36

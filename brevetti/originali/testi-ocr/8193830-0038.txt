@@ -1,0 +1,61 @@
+US 8,193,830 B2
+
+21
+
+12. The electronics system of claim 11, wherein the IC
+further comprises multiple interface circuits for communicat-
+ing with circuitry outside of the IC, wherein at least one of the
+interface circuits is for communicating with the circuitry
+outside of the IC at the first interface rate.
+
+13. The electronics system of claim 12, wherein the first
+interface rate is faster than a first operational rate of at least a
+second interface circuit, but slower than a second operational
+rate of a third interface circuit.
+
+14. The electronics system of claim 11, wherein the IC
+further comprises a signal generator for generating a configu-
+ration signal that causes a plurality of reconfigurable circuits
+on the IC to reconfigure at a reconfiguration rate that is faster
+than the first interface rate.
+
+15. A method of operating an integrated circuit (IC) com-
+prising a reconfigurable circuit for reconfigurably performing
+a plurality of operations, the method comprising:
+
+exchanging signals in at least one direction with a circuit
+
+outside of the IC at a first interface rate; and
+
+5
+
+10
+
+15
+
+22
+
+based on a plurality of different configuration data sets,
+reconfiguring the reconfigurable circuit at a second rate
+faster than the first interface rate, wherein the second
+rate is an integer multiple of the first interface rate.
+
+16. The method of claim 15, wherein the reconfigurable
+circuit reconfigures when configuration data that specifies the
+operation of the reconfigurable circuit changes from a first
+configuration data set to a second configuration data set.
+
+17. The method of claim 15, wherein the exchanging com-
+prises at least one of:
+
+sending signals from circuits inside the IC to circuits out-
+
+side the IC; and
+
+receiving signals from circuits outside the IC to circuits
+
+inside the IC.
+
+18. The method of claim 15, wherein the first interface rate
+is the rate that an interface circuit of the IC exchanges signals
+with circuits outside of the IC.

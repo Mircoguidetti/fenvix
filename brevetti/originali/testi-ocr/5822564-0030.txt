@@ -1,0 +1,30 @@
+U.S. Patent Oct. 13, 1998 Sheet 28 of 46 5,822,564
+
+3307
+oe}
+
+bypass
+clk
+din[7:0]
+load on
+scan om
+
+sin
+
+a
+
+dout[7:0]
+sout
+
+scan_cellx8
+
+FIG. 34
+
+din[7:0) &
+S502
+
+sinfS
+load [>
+scan (>
+
+FIG. 35

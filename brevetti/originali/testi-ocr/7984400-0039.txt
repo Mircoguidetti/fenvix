@@ -1,0 +1,196 @@
+US 7,984,400 B2
+
+29
+
+in the art will recognize what is meant by such expressions is
+that the functions result from execution of the code by a
+processor, such as the microprocessor 1103.
+
+A machine readable medium can be used to store software
+and data which when executed by a data processing system
+causes the system to perform various methods of the present
+invention. This executable software and data may be stored in
+various places including for example ROM 1107, volatile
+RAM 1105, non-volatile memory 1106 and/or cache 1104.
+Portions of this software and/or data may be stored in any one
+of these storage devices.
+
+Thus, a machine readable medium includes any mecha-
+nism that provides (1.e., stores and/or transmits) information
+in a form accessible by a machine (e.g., a computer, network
+device, personal digital assistant, manufacturing tool, any
+device with a set of one or more processors, etc.). For
+example, a machine readable medium includes recordable/
+non-recordable media (e.g., read only memory (ROM); ran-
+dom access memory (RAM); magnetic disk storage media;
+optical storage media; flash memory devices; etc.), as well as
+electrical, optical, acoustical or other forms of propagated
+signals (e.g., carrier waves, infrared signals, digital signals,
+etc.); etc.
+
+While the invention has been described in terms of several
+embodiments, the invention should not be limited to only
+those embodiments described, but can be practiced with
+modification and alteration within the spirit and scope of the
+appended claims. The description is thus to be regarded as
+illustrative instead of limiting.
+
+What is claimed is:
+
+1. A method comprising:
+
+receiving descriptions of a design circuitry including:
+
+design registers to receive register input signals; and a
+design memory to receive memory input signals; and
+generating additional descriptions through at least one
+
+computer program, which is executed in a computer,
+including:
+
+descriptions of additional registers to receive snapshots of
+
+the content from the design registers;
+
+descriptions of a counter to count clock cycles of a clock
+
+signal that clocks at least one of the additional registers
+and an enabling circuitry to enable writing to at least
+some of the additional registers after a particular number
+of clock cycles, wherein the additional registers provide
+register initial condition signals for use ina simulation of
+at least a portion of the design circuitry; and
+descriptions of a replicated memory to receive at least
+some of the memory input signals after they are delayed,
+and wherein the replicated memory provides memory
+initial condition signals for use in the simulation.
+
+2. The method of claim 1, wherein the additional descrip-
+tions include descriptions of an access circuitry to access the
+memory content.
+
+3. The method of claim 1, wherein the additional descrip-
+tions include descriptions of an input signal storage circuitry
+to store the memory and register input signals and to provide
+at least some of the stored signals as input signals for the
+simulation.
+
+4. The method of claim 3, wherein the input signal storage
+circuitry includes a first-in first-out circuitry.
+
+5. The method of claim 1, wherein the additional descrip-
+tions include descriptions of a counter read circuitry to read
+the count of the counter upon reception ofa trigger signal, and
+a control circuitry to cause the contents of the replicated
+memory to change in response to the reception of the trigger
+signal and the value of the count.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+30
+
+6. The method of claim 1, wherein the additional descrip-
+tions include descriptions of a delay circuitry to receive and
+delay the memory input signals and provide them for the
+replicated memory.
+
+7. The method of claim 6, wherein the additional descrip-
+tions include descriptions of a triggering logic to sense a
+trigger condition and generate a trigger signal in response
+thereto to freeze the operation of the delay circuitry and the
+providing of the input signals to the replicated memory and
+the additional registers.
+
+8. The method of claim 1, wherein the design circuitry
+includes an additional design memory to receive additional
+memory input signals and additional design registers to
+receive additional register input signals, and wherein the
+additional descriptions include descriptions of an additional
+replicated memory to receive at least some of the additional
+memory input signals and additional registers to receive snap-
+shots of the additional register input signals, wherein the
+additional replicated memory and additional registers pro-
+vide additional initial condition signals for use in the simula-
+tion.
+
+9. The method of claim 1, wherein the additional registers
+to receive snapshots of the design register content comprises
+registers forming one or more level deep.
+
+10. The method of claim 1, wherein the snapshot registers
+forming one-level deep include a group of additional registers
+to receive snapshots from the design registers.
+
+11. The method of claim 1, wherein the snapshot registers
+forming two or more levels deep comprise a first level group
+of additional registers to receive snapshots from the design
+registers and one or more level groups of additional registers
+to receive the snapshots from the previous level group of
+additional registers.
+
+12. The method of claim 11, wherein the design circuitry
+further includes a design memory to receive memory input
+signals, and the additional descriptions include descriptions
+ofa replicated memory to receive at least some of the memory
+input signals after they are delayed, and wherein the addi-
+tional descriptions include descriptions of a control circuitry
+to cause the contents of the replicated memory to clock for-
+ward to match the snapshot timing of the first level group of
+additional registers.
+
+13. The method of claim 1, wherein the generation of the
+additional descriptions is done in response to commands pro-
+vided by a user of a computer running the at least one pro-
+gram.
+
+14. An apparatus comprising a non-transitory machine
+readable medium that contains instructions which when
+executed cause a computer to:
+
+receive descriptions of a design circuitry including: design
+
+registers to receive register input signals; and a design
+memory to receive memory input signals;
+
+generate additional descriptions through at least one com-
+
+puter program including:
+
+descriptions of additional registers to receive snapshots o
+
+the content from the design registers;
+descriptions of a counter to count clock cycles of a clock
+signal that clocks at least one of the additional registers
+and an enabling circuitry to enable writing to at leas
+some of the additional registers after a particular number
+of clock cycles, wherein the additional registers provide
+register initial condition signals for use ina simulation o
+at least a portion of the design circuitry; and
+
+descriptions of a replicated memory to receive at leas
+some of the memory input signals after they are delayed,
+wherein the replicated memory provide memory initia’
+condition signals for use in the simulation.
+

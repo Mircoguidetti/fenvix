@@ -1,0 +1,157 @@
+US 7,512,728 B2
+
+39
+
+point forward in time. This value change dump method can
+link to any simulation waveform viewer for post-simulation
+analysis.
+
+VCD On-Demand System
+
+One embodiment of the present invention is a system that
+generates VCD on demand without simulation rerun. In
+accordance with one embodiment of the present invention,
+the VCD on-demand technology as described herein incor-
+porates the following high level attributes: (1) RCC-based
+parallel simulation history compression and recording, (2)
+RCC-based parallel simulation history decompression and
+VCD file generation, and (3) On-demand software regenera-
+tion for a selected simulation target range and design review
+without simulation rerun. Each of these attributes will be
+discussed in greater detail below.
+
+During a debug session, the EDA tool (hereinafter referred
+
+to as the RCC System, which incorporates the various aspects
+of the present invention) records the primary inputs from a
+test bench process so that any portion of the simulation can be
+reproduced. The user can then selectively command the EDA
+tool, or RCC System, to dump the hardware state information
+from any simulation time range into a VCD file for later
+analysis. Thereafter, the user can immediately begin debug-
+ging his design in the selected simulation time range. If the
+selected simulation time range does not include the bug that
+the user is seeking to fix, he can select another simulation time
+range for dump into the VCD file. The user can then analyze
+this new VCD file. With this VCD on-demand feature, the
+user can cease simulation at any point and request the gen-
+eration of another selective VCD file on-demand from any
+desired simulation time starting point to any simulation time
+end point.
+Ina typical debug session, the user debugs his design using
+the RCC System illustrated in FIG. 83. During the first simu-
+lation run, the user fast simulates his design from a desired
+beginning simulation time to any desired end simulation time,
+referred to herein as a simulation session range. During this
+fast simulation run, a highly compressed form of the primary
+inputs is recorded in an “input history” file so that any portion
+of the simulation session can be reproduced. At the end of the
+simulation session range, the RCC System saves the hard-
+ware state information from this end point in a “simulation
+history” file so that the user can return to debugging the
+design past this end point if desired.
+
+At the end of the fast simulation mun, the user will analyze
+the results and invariably detect some problem with his
+design. The user then makes a guess that the source of the
+problem (i.e., bug) is located in a particular narrow simulation
+time range, referred to herein as the simulation target range,
+which is within the broader simulation session range. For
+example, if the simulation session range encompassed 1,000
+simulation time steps, the narrower simulation target range
+might include only 100 simulation time steps at a particular
+location within the broader simulation session range.
+
+Once the user makes a guess as to the precise location of
+simulation target range to isolate the bug, the RCC System
+fast simulates from the beginning by decompressing the com-
+pressed primary inputs in the input history file and delivering
+the decompressed primary inputs into the hardware model for
+evaluation. When the RCC System reaches the simulation
+target range, it dumps the evaluated results (e.g., hardware
+node values and register states) into a VCD file. Thereafter,
+the user can analyze this region more carefully by replaying
+his design using the VCD file starting from the beginning of
+the simulation target range, rather than having to rerun the
+simulation from the beginning of the simulation session
+
+45
+
+w
+2
+
+35
+
+40
+
+range, or even from the very beginning of the simulation. This
+feature of saving the hardware states from the simulation
+target range as a VCD file saves the user an enormous amount
+of debug time—time that is not otherwise wasted on simula-
+tion rerun.
+
+Referring now to FIG. 83, a high level view of the RCC
+System that incorporates one embodiment of the present
+invention is illustrated. The RCC System includes an RCC
+Computing System 2600 and an RCC Hardware Accelerator
+2620. As described elsewhere in this patent specification, the
+RCC Computing System 2600 contains the computational
+resources that are necessary to allow the user to simulate the
+user’s entire software-modeled design in software and con-
+trol the hardware acceleration of the hardware-modeled por-
+tion of the design. To this end, the RCC Computing System
+2600 contains the CPU 2601, various clocks 2602 (including
+the software clock that is described elsewhere in this patent
+specification) that are needed by the various components of
+the RCC System, test bench processes 2603, and system disk
+2604. In contrast to some conventional hardware-based event
+history buffer, the system disk is used to record the com-
+pressed data rather than a small hardware RAM buffer.
+Although not shown, the RCC Computing System 2600
+includes other logic components and bus subsystems that
+provide the circuit designer with the computational power to
+run diagnostics, various software, and manage files, among
+other tasks that a computing system performs.
+
+The RCC Hardware Accelerator 2620, which is also
+referred to as the RCC Array in other sections of this patent
+specification, contains the reconfigurable array of logic ele-
+ments (e.g., FPGA) that can model at least a portion of the
+user’s design in hardware so that the user can accelerate the
+debugging process. To this end, the RCC Hardware Accelera-
+tor 2620 includes the array of reconfigurable logic elements
+2621 which provides the hardware model of a portion of the
+user design. The RCC Computing System 2600 is tightly
+coupled to the RCC Hardware Accelerator 2620 via the soft-
+ware clock as described elsewhere in this patent specification
+and a bus system, a portion of which is shown as lines 2610
+and 2611 in FIG. 83.
+
+The VCD on-demand aspect of the present invention will
+now be discussed with respect to FIG. 84. FIG. 84 shows a
+timeline of several simulation times—t0, tl, t2, and t3. The
+simulation session range is between simulation time t0 and
+simulation time t3, which of course includes simulation times
+t1 and t2. Simulation time t0 represents the first simulation
+time in the simulation session range where fast simulation
+begins. This simulation time t0 represents the first simulation
+time for any separable simulation session, or simulation ses-
+sion range. In other words, assume that today’s debug session
+includes an examination of the simulation session range from
+t=10,000 to t=12,000. The user guesses that the particular bug
+is located somewhere between t=10,500 and t=10,750. For
+this simulation session range, the simulation time t0 is t=10,
+000. Assume that the particular bug is located and fixed for
+this simulation session range t=10,000 to t=12,000. Tomor-
+row, the user then moves on to the next simulation session
+range t=12,000 to t=15,000. Here, the simulation time t0 is
+t=12,000. In some cases, simulation time t0 represents the
+very first simulation time for the user design’s first debug
+session; that is, t0 corresponds to t=0.
+
+Analogously, simulation time t3 represents the last simu-
+lation time for the selected simulation session range. In other
+words, assume that today’s debug session includes an exami-
+nation of the simulation session range from t=14,555 to t-16,
+750. For this simulation session range, the simulation time t3
+is t=-16,750. Assume that the particular bug is located and

@@ -1,0 +1,159 @@
+US 7,512,728 B2
+
+13
+
+clock is provided to the external interface to function as the
+external clock source for the target system and the external
+1/O devices. The use of this software clock provides the syn-
+chronization necessary to process incoming and outgoing
+data. Because the RCC computing system-generated soft-
+ware clock is the time base for the debug session, simulated
+and hardware-accelerated data are synchronized with any
+data that is delivered between the coverification system and
+the external interface.
+
+When the target system and the external I/O devices are
+coupled to the coverification system, pin-out data must be
+provided between the coverification system and its external
+interface. The coverification system contains a control logic
+that provides traffic control between: (1) the RCC computing
+system and the RCC hardware array, and (2) the external
+interface (which are coupled to the target system and the
+external I/O devices) and the RCC hardware array. Because
+the RCC computing system has the model of the, entire
+design in software, including that portion of the user design
+modeled in the RCC hardware array, the RCC computing
+system must also have access to all data that passes between
+the external interface and the RCC hardware array. The con-
+trol logic ensures that the RCC computing system has access
+to these data.
+
+Il. System Description
+
+FIG. 1 shows a high level overview of one embodiment of
+the present invention. A workstation 10 is coupled to a recon-
+figurable hardware model 20 and emulation interface 30 via
+PCI bus system 50. The reconfigurable hardware model 20 is
+coupled to the emulation interface 30 via PCI bus 50, as well
+as cable 61. A target system 40 is coupled to the emulation
+interface 30 via cables 60. In other embodiments, the in-
+circuit emulation set-up 70 which comprises the emulation
+interface 30 and target system 40 (as shown in the dotted line
+box) are not provided in this set-up when emulation of the
+user’s circuit design within the target system’s environment is
+not desired during a particular test/debug session. Without the
+in-circuit emulation set-up 70, the reconfigurable hardware
+model 20 communicates with the workstation 10 via the PCI
+bus 50.
+
+In combination with the in-circuit emulation set-up 70, the
+reconfigurable hardware model 20 imitates or mimics the
+user’s circuit design of some electronic subsystem in the
+target system. To ensure the correct operation of the user’s
+circuit design of the electronic subsystem within the target
+system’s environment, input and output signals between the
+target system 40 and the modeled electronic subsystem must
+be provided to the reconfigurable hardware model 20 for
+evaluation. Hence, the input and output signals of the target
+system 40 to/from the reconfigurable hardware model 20 are
+delivered via cables 60 through the emulation interface 30
+and the PCI bus 50. Alternatively, input/output signals of the
+target system 40 can be delivered to the reconfigurable hard-
+ware model 20 via emulation interface 30 and cables 61.
+
+The control data and some substantive simulation data pass
+between the reconfigurable hardware model 20 and the work-
+station 10 via the PCI bus 50. Indeed, the workstation 10 runs
+the software kernel that controls the operation of the entire
+SEmulation system and must have access (read/write) to the
+reconfigurable hardware model 20.
+
+A workstation 10 complete with a computer, keyboard,
+mouse, monitor and appropriate bus/network interface allows
+auser to enter and modify data describing the circuit design of
+an electronic system. Exemplary workstations include a Sun
+Microsystems SPARC or ULTRA-SPARC workstation or an
+Intel/Microsoft-based computing station. As known to those
+
+bE
+
+5
+
+25
+
+we
+oa
+
+14
+ordinarily skilled in the art, the workstation 10 comprises a
+CPU 11, a local bus 12, a host/PCI bridge 13, memory bus 14,
+and main memory 15. The various software simulation, simu-
+lation by hardware acceleration, in-circuit emulation, and
+post-simulation analysis aspects of the present invention are
+provided in the workstation 10, reconfigurable hardware
+model 20, and emulation interface 30. The algorithm embod-
+ied in software is stored in main memory 15 during a test/
+debug session and executed through the CPU 11 via the
+workstation’s operating system.
+
+As known to those ordinarily skilled in the art, after the
+operating system is loaded into the memory of workstation 10
+by the start-up firmware, control passes to its initialization
+code to set up necessary data structures, and load and initial-
+ize device drivers. Control is then passed to the command line
+interpreter (CLI), which prompts the user to indicate the
+program to be run. The operating system then determines the
+amount of memory needed to run the program, locates the
+block of memory, or allocates a block of memory and
+accesses the memory either directly or through BIOS. After
+completion of the memory loading process, the application
+program begins execution.
+
+One embodiment of the present invention is a particular
+application program for SEmulation. During the course of its
+execution, the application program may require numerous
+services from the operating system, including, but not limited.
+to, reading from and writing to disk files, performing data
+communications, and interfacing with the display/keyboard/
+mouse.
+
+The workstation 10 has the appropriate user interface to
+allow the user to enter the circuit design data, edit the circuit
+design data, monitor the progress of simulations and emula-
+tions while obtaining results, and essentially control the simu-
+lation and emulation process. Although not shown in FIG. 1,
+the user interface includes user-accessible menu-driven
+options and command sets which can be entered with the
+keyboard and mouse and viewed with a monitor. Typically,
+the user uses a computing station 80 with a keyboard 90.
+
+The user typically creates a particular circuit design of an
+electronic system and enters a HDL (usually structured RTL
+level) code description of his designed system into the work-
+station 10. The SEmulation system of the present invention
+performs component type analysis, among other operations,
+for partitioning the modeling between software and hard-
+ware. The SEmulation system models behavior, RTL, and
+gate level code in software. For hardware modeling, the sys-
+tem can model RTL and gate level code; however, the RTL
+level must be synthesized to gate level prior to hardware
+modeling. The gate level code can be processed directly into
+usable source design database format for hardware modeling.
+Using the RTL and gate level codes, the system automatically
+performs component type analysis to complete the partition
+step. Based on the partitioning analysis during software com-
+pile time, the system maps some portion of the circuit design
+into hardware for fast simulation via hardware acceleration.
+The user can also couple the modeled circuit design to the
+target system for real environment in-circuit emulation.
+Because the software simulation and the hardware accelera-
+tion engines are tightly coupled, through the software kernel,
+the user can then simulate the overall circuit design using
+software simulation, accelerate the test/debug process by
+using the hardware model of the mapped circuit design, return
+to the simulation portion, and return to the hardware accel-
+eration until the test/debug process is complete. The ability to
+switch between software simulation and hardware accelera-
+tion cycle-by-cycle and at will by the user is one of the
+valuable features of this embodiment. This feature is particu-
+

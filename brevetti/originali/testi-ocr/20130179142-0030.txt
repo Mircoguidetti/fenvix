@@ -1,0 +1,43 @@
+Patent Application Publication Jul. 11, 2013 Sheet 29 of 37.) = =US 2013/0179142 Al
+
+FIG. 25B
+
+@) ©) ©)
+
+$412
+
+Is rollback
+required?
+$414
+
+Perform rollback
+
+$416
+Is roll-forward ~>Yes
+required?
+
+1. Perform simulation using actual input to obtain actual output,
+
+$418 send the actual output to another local simulation using the actual
+output as input, and compare actual input with expected input
+
+2. Go to F when current simulation time is equal to simulation end time
+
+$421
+
+Generate checkpoint at|_ Yes
+current simulation time
+
+S422 actual rollback
+
+time
+
+Have all
+other simulations been
+terminated?
+
+Is rollback
+
+No required?
+
+Yes

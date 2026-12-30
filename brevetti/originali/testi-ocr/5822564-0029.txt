@@ -1,0 +1,49 @@
+U.S. Patent Oct. 13,
+
+1998 Sheet 27 of 46 5,822,564
+
+102
+310, ™~
+
+bypass
+clk =
+din[ 15:0]
+
+load Dl
+scan
+sin Go
+
+3102
+_
+
+bypass (>
+clk(Q
+
+din[15:0]
+S302
+
+sinfS
+load SG
+scan
+
+scan_cellx8 :
+
+scan_cellx16
+
+FIG. 32
+
+scan_cellx8
+
+3302
+
+FIG. 33
+
+dout[15:0]
+sout
+
+dout[15:8]
+f> dout[15:0]
+
+dout[ 7:0]
+_> sout
+

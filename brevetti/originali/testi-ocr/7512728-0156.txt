@@ -1,0 +1,172 @@
+US 7,512,728 B2
+
+105
+
+CLK2 toggles to logic “1”
+
+... and so forth as shown in FIG. 93.
+
+As discussed above, these two properties (i.e., the initial
+value of the clocks and the phase relationship between the
+clocks) make the dynamic clock generation possible. The
+absolute time duration and phase relationship of each clock in
+isolation are not relevant.
+
+Clock Generation Scheduler
+
+Ifonly one clock generator is used in the entire design, then
+only a loadable T flip-flop is needed to realize the clock
+generator inthe RCC system. TheT flip-flop must be loadable
+so that when swapping occurs, the current clock value can be
+programmed. When the RCC system’s EvalStart signal is
+provided, the emulator reads the next set of input data and
+evaluates the data. The EvalStart signal represents the start of
+this cycle. In one embodiment, the RCC system would control
+the toggling of the T flip-flop with the EvalStart signal.
+
+If more than one clock is generated, a clock generation
+logic is implemented in the RCC System. The RCC clock
+generation logic comprises a clock generation scheduler and
+a set of clock generation slices. The clock generation sched-
+uler schedules the execution of the clock generation slices.
+Each clock generation slice represents one clock in the clkgen
+specification.
+
+The clock generation scheduler schedules the execution of
+the clock generation slices, where each slice represents one
+clock in the clkgen specification. FIG. 94 shows a clock
+generation scheduler in accordance with one embodiment of
+the present invention. The clock generation scheduler
+includes a subtractor 2820, a Min register 2821, a finite state
+machine 2822, and a multiplexer 2823 which interact with a
+set of clock generation slices 2824-2826. Each clock genera-
+tion slice such as clock generation slice 2825 includes a 7
+register (e.g., 7 register 2852) and an RO register (e.g., RO
+register 2853). These and other components in the clock
+generation slice contains other components which will be
+discussed further below. In FIG. 94, only three clock genera-
+tion slices are shown because only three asynchronous clocks
+are generated in this example.
+
+The clock generation scheduler performs the following
+algorithm:
+
+(1) find the minimum value from the RO registers of all the
+
+clock generation slices; and
+
+(2) subtract the minimum value from the RO registers of all
+
+the clock generation slices and set the 7 register to logic
+“1” if the result of the subtraction is “0.”
+
+The structure of the clock generation scheduler is as fol-
+lows. In this example, three clock generation slices 2824-
+2826 are shown. The clock generation slices are coupled
+together through their respective Z and RO registers.
+
+Clock generation slice 2824 generates CLK1. Itis coupled
+to clock generation slice 2825 via line 2839 (which couples
+the Z registers in both slices together) and line 2842 (which
+couples the RO registers in both slices together). The RO
+register of slice 2824 is coupled via line 2831a to the Min
+register 2821 via line 2831c, the subtractor 2820 via line
+28315, and the mux 2823 via line 2831d. The slice 2824 also
+receives control signals from finite state machine 2822 via
+line 2836 (Next signal) and the RCC System via line 2835
+(EvalStart signal).
+
+Clock generation slice 2825 generates CLK2. Itis coupled
+to clock generation slice 2824 via line 2839 (which couples
+the Z registers in both slices together) and line 2842 (which
+couples the RO registers in both slices together). In addition,
+slice 2825 is coupled to slice 2826 via line 2838 (which
+couples the Z registers in both slices together) and line 2841
+(which couples the RO registers in both slices together). The
+
+=
+ca
+
+50
+
+60
+
+a
+on
+
+106
+slice 2825 also receives control signals from finite state
+machine 2822 via line 2836 (Next signal) and the RCC Sys-
+tem via line 2835 (EvalStart signal).
+
+Clock generation slice 2826 generates CLK3. Slice 2826 is
+coupled to slice 2825 via line 2838 (which couples the Z
+registers in both slices together) and line 2841 (which couples
+the RO registers in both slices together). Slice 2826 also
+receives the output of mux 2823 in its RO register via line
+2840, anda control signal from the subtractor 2820 into its 7
+register via line 2837. Slice 2826 also receives control signals
+from finite state machine 2822 via line 2836 (Next signal) and
+the RCC System via line 2835 (EvalStart signal).
+
+The subtractor 2820 receives as its inputs the value of the
+RO register in slice 2824 via line 28316 and the current mini-
+mum value in the Min register 2821 via line 2832. Inciden-
+tally, the value of the RO register in slice 2824 is also provided
+to mux 2823 via line 2831d as one of the inputs to the mux.
+These two input values in the subtractor 2820 are subtracted
+and the result (“SUB RESULT”) provided on line 2830 as one
+of the inputs to mux 2823.
+
+As described further below, the subtractor compares the RO
+values in all the slices and performs the subtraction. If the
+result of the subtraction is “0,” the subtractor provides a logic
+“1” to the Z register in slice 2826 via line 2837, otherwise the
+subtractor provides a logic “0” on line 2837. During the stage
+when the minimum value among the RO registers is being
+determined, the mux outputs the RO value, not the SUB
+RESULT in subtractor 2820.
+
+The Min register 2821 holds the minimum RO value and
+provides this minimum value to the subtractor 2820 via line
+2832. At the start of each EvalStart cycle, as indicated by the
+EvalStart signal on line 2835, the Min register 2821 is loaded
+with the maximum possible value based on the number of
+digits in the register. This is done by setting all the digits to
+logic “1.” Thereafter, the next RO that is received by the Min
+register 2821 via line 2831c will be the new minimum value.
+Anew RO value is provided from the RO register in slice 2824
+to the Min register via line 2831c. If this new RO value is less
+than the current minimum, this new RO value displaces the
+current minimum value as the new minimum value. A load
+signal on line 2834 from the finite state machine 2822 loads
+this RO value as the new minimum value.
+
+The mux 2823 receives as its inputs the current RO value
+from the RO register in slice 2824 via line 2831d and the
+current subtraction result from the subtractor 2820 via line
+2830. The output of the mux 2823 is provided on line 2840 to
+the RO register in slice 2826. A control signal is provided by
+the finite state machine 2822 via line 2845.
+
+As discussed further below, the clock scheduler performs
+its operations through two stages—(1) determine the mini-
+mum value among the RO register values, and (2) subtract this
+minimum value from the RO register values. The contro.
+signal selects the RO register value on line 2831d during the
+minimum RO value seek stage. However, during the subtrac-
+tion stage, the control signal selects the subtraction resul
+from the subtractor 2820 on line 2830. Whatever value is
+output from the mux 2823 writes over the RO register of slice
+2826.
+
+The finite state machine 2822 schedules the execution o
+the above two-step algorithm by providing control signals to
+the various components of this clock generation scheduler. I
+the current RO value in the RO register of slice 2824 is less
+than the current minimum value in the Min register 2821, then
+a logic “1” signal is provided to the finite state machine 2822
+via line 2833. In addition, the load signal on line 2834 loads
+the current RO value as the new minimum value in the Min
+register 2821 if this new RO value is less than the minimum
+

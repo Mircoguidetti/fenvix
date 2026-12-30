@@ -1,0 +1,32 @@
+U.S. Patent May 11, 2021 Sheet 25 of 27 US 11,003,471 B2
+
+compile hardware component with library
+component and forward function
+
+Lec ce ce ee ne ne ne ee cee epee ee Nene eee nena eee eee eneceneeeeeneceeseeal
+
+\ invoke forward( function
+in hardware engine via ABI |
+
+1798 i
+
+Received(compiled hardware component
+from runtime system)
+
+v i fo a
+
+[oo »< function » aca No
+active?
+_ :
+
+Yas
+
+x
+17
+
+. ~
+_ ‘There are ™.
+updates’? “4
+
+FIG. 178
+

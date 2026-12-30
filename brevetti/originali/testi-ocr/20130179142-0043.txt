@@ -1,0 +1,146 @@
+US 2013/0179142 Al
+
+[0080] For instance, it is defined that the netlist of a zero-
+delay model is at a higher abstraction level than the netlist of
+a unit-delay model, and the netlist of the unit-delay model is
+at a higher abstraction level than the netlist of a full-timing
+model using a standard delay format (SDF), even though the
+netlists are at the same GL.
+
+[0081] SoC design can include a procedure for defining an
+object, which is eventually implemented as a chip, as an
+initial design object and the initial design object is refined
+from the initial abstraction level, e.g., the transaction-level, to
+the final abstraction level, e.g., the GL, through a progressive
+refinement process, shown for example at FIG. 16.
+
+[0082] Design methodology using the progressive refine-
+ment process is the only design methodology that can effi-
+ciently cope with the recent design complexity of SoC apart
+from platform-based design methodology. SoC design is usu-
+ally carried out using the progressive refinement process.
+[0083] The core of design methodology using the progres-
+sive refinement process may be to progressively refine design
+blocks existing inside a design object MODEL_DUV(HIGH)
+modeled at a high abstraction level so that a design object
+MODEL_DUV(LOW) modeled at a lower abstraction level
+than the design object MODEL_DUV(HIGH) is obtained
+automatically, for example, through logic synthesis or high-
+level synthesis, and/or obtained manually.
+
+[0084] For instance, in the refinement process from ESL to
+RTL in which an implementable RTL model is obtained from
+an ESL model, the ESL model is MODEL_DUV(HIGH) and
+the implementable RTL model is MODEL_DUV(LOW),.
+This process can be carried out by manual labor, high-level
+synthesis, or a combination thereof. In the refinement process
+of RTL to GL in whicha GL model, i.e., GLnetlist, is obtained
+from an implementable RTL model, the RTL model is MOD-
+EL_DUV(HIGH) and the GL model is MODEL_DUV
+(LOW). This process can be carried out by logic synthesis.
+[0085] The GL model with the back-annotation of delay
+information, referred to as SDF, extracted in a placement and
+routing process can become a timing-accurate GL model.
+Unless otherwise defined, the term “model” can refer to both
+DUV and TB.
+
+[0086] Itis not necessary that all design objects in the ESL
+model beat the system level. It is not necessary that all design
+objects in the RTL model be at the RTL. For instance, even
+when some of the design objects in the ESL model are at the
+RTL, it is possible that they are treated as the ESL model if
+they are surrounded by an abstraction wrapper to be at an
+agreeable abstraction level with other design objects at the
+system level.
+
+[0087] Also, even when some of the design objects in the
+RTL model are at the GL, it is possible that they are treated as
+the RTL like other design objects existing at the RTL.
+[0088] Moreover, ina GL model some design objects, e.g.,
+memory block which does not produce a GL netlist by logic
+synthesis, can exist at the RTL.
+
+[0089] Therefore, in accordance with the inventive con-
+cept, “a model at a specific abstraction level” may refer to a
+model at any one of various abstraction levels that can exist in
+a progressive refinement process from ESL to GL. The vari-
+ous abstraction levels include not only ESL, RTL, and GL but
+also any mixed levels of abstraction such as a mixed level of
+ESL and RTL, a mixed level of RTL and GL, and/or a mixed
+level of ESL, RTL and GL.
+
+[0090] Also, the “abstraction level” includes not only ESL,
+RTL, and GL but also any mixed levels of abstraction such as
+
+Jul. 11, 2013
+
+a mixed level of ESL and RTL, a mixed level of RTL and GL,
+and/or a mixed level of ESL, RTL and GL.
+
+[0091] For instance, when DUV includes four design
+objects A, B, C, and D as sub modules, the design objects A
+and B are at the ESL, the design object C is at the RTL, and the
+design object D is at the GL. The DUV can serve as a model
+at the mixed level of ESL, RTL and GL, but can be referred to
+as a model at a specific abstraction level. Moreover, the DUV
+may be specified as a model at a mixed abstraction level of
+ESL/RTL/GL. Hereinafter, a model at a mixed level of
+abstraction will be referred to as a “mixed high/low abstrac-
+tion level model” or “mixed abstraction level model” when it
+must be clearly mentioned that the model is represented at the
+mixed level of abstraction.
+
+[0092] The term “transaction,” which is the important con-
+cept in the ESL, can correspond to a signal or pin in the RTL.
+Information in the signal or pin can be expressed as a bit or bit
+vector. A transaction can refer to information that represents
+logically related multiple signals or pins in a single unit. A
+transaction can be transmitted using a function call.
+
+[0093] For instance, when signals of a total of (N+M+P)
+bits including N bits of an address signal, M bits of a data
+signal, and P bits of a control signal are made into logically
+related N-bit address bus, M-bit data bus and P-bit control bus
+in a design including a processor module and a memory
+module; each cycle can be expressed as an interpretable sym-
+bol, such as a read address and its corresponding data, a write
+address and its corresponding data, a read-wait address and its
+corresponding data, or a write-wait address and its corre-
+sponding data, instead of a binary vector, which includes an
+(N+M+P)-bit vector and is very hard to interpret, which is
+referred to as a transaction.
+
+[0094] A transaction may be defined cycle-by-cycle. This
+type of transaction will be referred to as cycle-accurate trans-
+action and can be shortened to “ca-transaction”, or over mul-
+tiple cycles. This type of transaction will be referred to as a
+timed transaction, cycle-count transaction, or PV-T transac-
+tion, and generally, timed-transaction in short.
+
+[0095] A timed-transaction defined over multiple cycles
+may be represented by Transaction_name(start_time, end_
+time, other_attributes). Also, a transaction may include a
+transaction without the concept of time. This type of transac-
+tion will be referred to as “untimed-transaction” in short.
+Although there is no standard definition about the term trans-
+action, it can be classified into untimed-transaction, timed-
+transaction, and ca-transaction.
+
+[0096] An untimed-transaction is at the highest level of
+abstraction but is the least accurate in timing, aca-transaction
+is at the lowest level of abstraction but is the most accurate in
+timing, and a timed-transaction is between in terms of
+abstraction level and time accuracy. The refinement process is
+progressive so that design objects at a transaction level ina VP
+are progressively transformed through refinement into design
+objects at an RTL with at least bit-level cycle accuracy.
+[0097] At the end of the transformation, all design objects
+at the transaction level in the VP are translated into design
+objects at the RTL. As a result, the transaction-level VP is
+translated into an implementable RTL model. In addition, the
+design objects at the RTL in the implementable RTL model
+are progressively transformed into design objects at the GL
+with habit-level timing accuracy, or better. At the end of the
+transformation, design objects at the RTL are translated into
+design objects at the GL, and therefore, the RTL model is
+translated into a GL model.

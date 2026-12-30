@@ -1,0 +1,154 @@
+US 8,806,404 B2
+
+31
+
+the pair of plusses in each RMUX. Row 1843, with four
+RMUX configurations is the next most preferable, indicated
+by the single plus in each RMUX. Row 1844 is almost empty,
+so it is less preferable than the more full rows, but more
+preferable than the completely empty row 1841. Therefore,
+row 1844 is marked witha single minus in each RMUX, while
+row 1841 is marked with two minuses in each RMUX.
+
+As mentioned above, FIG. 18A is an example provided to
+conceptually illustrate how costs of adding a configuration to
+a tile increases or decrease relative to each other depending on
+how full or empty a row is. Placement and routing processes
+of some embodiments include many tiles and multiple sub-
+cycles. FIG. 18B illustrates the placement of configuration of
+multiple circuits on two LUT rows over four sub-cycles. The
+placements take into account a preference for placements in
+fullrows. FIG. 18B includes layout stages 1850-1880. Layout
+stages 1850-1870 are stages before the completion of place-
+ment and routing at stage 1880. Each layout stage 1850-1870
+illustrates the preferred rows for placement with plus symbols
+and the non-preferred rows with minus symbols. Each stage
+shows two LUT rows 1851 and 1852, and a representation
+1853 of the remaining LUT configurations to be placed to
+implement the user design. The LUT rows have a loopered
+number of four so there are four sub-cycles in which contigu-
+rations can be placed for each LUT. The sub-cycles are indi-
+cated here and in some other figures by the letters “SC”
+followed by a number identifying the particular sub-cycle
+(e.g., “SCO” represents sub-cycle 0).
+
+In stage 1850, all twenty-four LUT configurations are
+unplaced as represented by the dark squares in representation
+1853. Each LUT row 1851 and 1852 represents six physical
+LUTs into which configurations can be placed in any of the
+four sub-cycles. LUT rows 1851 and 1852 are empty.
+
+In stage 1860, sixteen LUT configurations are unplaced as
+represented by the dark squares in representation 1853. LUT
+row 1851 is almost full in sub-cycle 0 and has one contigu-
+ration in sub-cycle 1. LUT row 1851 is empty in sub-cycles 2
+and 3. The placement process has increased the cost ofadding
+configurations to the empty and almost empty sub-cycles and
+decreased the cost of adding configurations to the almost full
+sub-cycle. The increased and decreased costs are relative to
+some base cost for placing a configuration for a LUT. This is
+shown by plus signs indicating preferable locations for place-
+ment and minus signs representing less favorable locations
+for placement. Similarly, the fullest sub-cycle of LUT row
+1852 is indicated as a preferable location for further place-
+ment. In some embodiments, sub-cycle 0 of LUT row 1851 is
+amore preferable location for placement than sub-cycle 0 of
+LUT row 1852 because sub-cycle 0 of LUT row 1851 is more
+full than sub-cycle 0 of LUT row 1852. Stage 1870 continues
+this trend with more full sub-cycles being preferred and emp-
+tier sub-cycles being less preferred. Stage 1880 illustrates the
+completed placement, which has three empty TOWS.
+
+At the end of the placement process of some embodiments,
+some rows are still designated in the layout as entirely unused
+(i.e., “don’t care”) during a given sub-cycle. Because they are
+unused, their configuration will be irrelevant to the user
+design in the given sub-cycle. Because the configurations are
+irrelevant to the user design in the given sub-cycle, and
+because it takes extra energy to switch the select line to
+activate a different set of configuration circuits, the ICs of
+some embodiments “gate” the reconfiguration signal during
+that sub-cycle. Gating the reconfiguration signal means leav-
+ing the same select line (as the previous sub-cycle) active.
+Because the same select line is active, the configurable cir-
+cuits in the row maintain the same configuration as in the
+previous sub-cycle. That is, the configurations of the previous
+
+60
+
+32
+
+sub-cycles are held over into the next sub-cycle. Holding over
+a configuration into an empty sub-cycle (during runtime of
+the IC) does not affect the functional operations of the user-
+design.
+
+Gating a row during a particular sub-cycle does not leave
+the circuits in that row unconfigured during that sub-cycle.
+Gating a row leaves the circuits in that row with the same
+configuration as the previous sub-cycle. Therefore, in addi-
+tion to gating rows with only “don’t care” configurations,
+some embodiments also gate reconfiguration signals for
+“empty” rows that contain only configurations that are either
+unused or identical to the configurations of the same row in
+the previous sub-cycle. That is, since gating maintains the
+same configuration over multiple sub-cycles, a row that is
+unchanged from one sub-cycle to the next can be gated, just
+like a row whose circuits are all “don’t care” from one sub-
+cycle to the next. Accordingly, some embodiments incentiv-
+ize placement of identical configurations for a circuit in adja-
+cent sub-cycles or penalize placement of non-identical
+configurations in adjacent sub-cycles. Gating of reconfigura-
+tion signals is further described below.
+
+V. Sub-Cycle Reconfiguration Signal Gating
+
+As described above, the fewer configuration bits ofa recon-
+figurable circuit that are changed from one sub-cycle to the
+next, the less energy is used. In some embodiments, a recon-
+figurable circuit that does not have any configuration bits
+changed in a given sub-cycle presents an opportunity for
+saving even more energy.
+
+As previously shown in FIG. 10, extra energy is required to
+change from one active select line to another, even if the end
+result is a configuration bit with the same value as in the
+previous cycle. In cases where a configuration bit is supposed
+to change values from one sub-cycle to the next, the next
+select line of the configuration selecting multiplexer (e.g.,
+multiplexer 735 in FIG. 7) 1s activated to produce that change.
+For example, if a configuration bit is supposed to be “O” in
+sub-cycle 1 and “1” in sub-cycle 2, then the select line con-
+necting to the sub-cycle 1 configuration cell (that stores a “0°’)
+is turned off and the select line connecting to the sub-cycle 2
+configuration cell (that stores a “1’’) is turned on. In that
+example, leaving the select line for sub-cycle 1 on instead of
+switching to the select line for sub-cycle 2 would result in the
+configuration bit being incorrect in sub-cycle 2 (ie. still “0”
+instead of changed to “1”’).
+
+However, in configurations where a configuration bit is not
+supposed to change from one sub-cycle to the next, keeping
+the same select line active does not produce the wrong con-
+figuration bit in sub-cycle 2. For example, if a configuration
+bit is “1” in both sub-cycle 1 and sub-cycle 2, then the con-
+figurable circuit would receive the correct bit “1” in sub-cycle
+2, whether the multiplexer supplied a connection to the sub-
+cycle 1 configuration cell (that stores a“1”) or a connection to
+the sub-cycle 2 configuration cell (that also stores a “1”).
+Therefore, switching the select line (or not switching the
+select line) from sub-cycle 1 to sub-cycle 2 would make no
+difference to the configuration of that particular bit of the
+configurable circuit. Accordingly, some embodiments pro-
+vide circuitry that maintains the same active select line as
+long as none of the configuration values driven by a particular
+select driver change from one sub-cycle to the next. Main-
+taining the same active select line through a sub-cycle (for a
+particular set of circuits) is sometimes referred to herein as
+“skipping the sub-cycle”. For example, if the select line for
+sub-cycle 0 is kept hot through sub-cycle 1, for brevity that
+may be described as “skipping SC1”.
+
+There are at least three circumstances in which none of the
+configuration values driven by a particular select driver
+

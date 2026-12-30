@@ -1,0 +1,177 @@
+US 7,512,728 B2
+
+129
+
+lation server will be “0” if the command is executed success-
+fully or a “1” if the command failed. For command “5” which
+requests queue status, one embodiment of the command’s
+return response is ASCTI text terminated by a “\0” character
+for display onto the user’s screen. With these system socket
+calls, the appropriate communication protocol signals are
+transmitted to and received from the reconfigurable hardware
+unit via device drivers.
+
+FIG. 48 shows one embodiment of the architecture of the
+Simulation server in accordance with the present invention.
+As explained above, multiple users or multiple processes may
+be served by the single Simulation server for simulation and
+hardware acceleration of the users’ designs in a time-shared
+manner. Thus, user/process 1147, 1148, and 1149 are coupled
+to the Simulation server 1140 via inter-process communica-
+tion paths 1150, 1151, and 1152, respectively. The inter-
+process communication paths 1150, 1151, and 1152 may
+reside in the same workstation for multiprocessor configura-
+tion and operation, or in the network for multiple worksta-
+tions. Each simulation session contains software simulation
+states along with hardware states for communication with the
+reconfigurable hardware unit. Inter-process communication
+among the software sessions is performed using UNIX socket
+or system calls which provide the capability to have the simu-
+lation session reside on the same workstation where the Simu-
+lator plug-in card is installed or on a separate workstation
+connected via a TCP/IP network. Communication with the
+Simulation server will be initiated automatically.
+
+In FIG. 48, Simulation server 1140 includes the server
+monitor 1141, a simulation job queue table 1142, a priority
+sorter 1143, a job swapper 1144, device driver(s) 1145, and
+the reconfigurable hardware unit 1146. The simulation job
+queue table 1142, priority sorter 1143, and job swapper 1144
+make up the scheduler 1137 shown in FIG. 47.
+
+The server monitor 1141 provides user interface functions
+for the administrator of the system. The user can monitor the
+status of the Simulation server state by commanding the
+system to display simulation jobs in the queue, scheduling
+priority, usage history, and simulation job swapping effi-
+ciency. Other utility functions include editing job priority,
+deleting simulation jobs, and resetting the simulation server
+state.
+
+The simulation job queue table 1142 keeps a list of all
+outstanding simulation requests in the queue which was
+inserted by the scheduler. The table entries include job num-
+ber, software simulation process number, software simulation
+image, hardware simulation image file, design configuration
+file, priority number, hardware size, software size, cumulative
+time of the simulation run, and owner identification. The job
+queue is implemented using a first-in first-out (FIFO) queue.
+Thus, when a new job is requested, it is placed at the end of the
+queue.
+
+The priority sorter 1143 decides which simulation job in
+the queue to execute. In one embodiment, the simulation job
+priority scheme is user definable (i.e., controllable and defin-
+able by the system administrator) to control which simulation
+process has priority for current execution. In one embodi-
+ment, the priority levels are fixed based on the urgency of
+specific processes or importance of specific users. In another
+embodiment, the priority levels are dynamic and can change
+during the course of the simulation. In the preferred embodi-
+ment, priority is based on the user ID. Typically, one user will
+have a high priority and all other users will have lower but
+equal priority.
+
+Priority levels are settable by the system administrator.
+Simulator server obtains all user information from the UNIX
+facility, typically found in the UNIX user file called “/etc/
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+130
+
+passwd”. Adding new users is consistent with the process of
+adding new users within the UNIX system. After all users are
+defined, the Simulator server monitor can be used to adjust
+priority levels for the users.
+
+The job swapper 1144 temporarily replaces one simulation
+job associated with one process or one workstation for
+another simulation job associated with another process or
+workstation based on the priority determination programmed
+for the scheduler. If multiple users are simulating the same
+design, the job swapper swaps in only the stored simulation
+state for the simulation session. However, if multiple users are
+simulating multiple designs, the job swapper loads in the
+design for hardware configuration before swapping in the
+simulation state. In one embodiment, the job swapping
+mechanism enhances the performance of the time-sharing
+embodiment of the present invention because the job swap-
+ping need only be done for reconfigurable hardware unit
+access. So, if one user needs software simulation for some
+time period, the server swaps in another job for another user
+so that this other user can access the reconfigurable hardware
+unit for hardware acceleration. The frequency of the job
+swapping can be user adjustable and programmable. The
+device driver also communicates with the reconfigurable
+hardware unit to swap jobs.
+
+The operation of the Simulation server will now be dis-
+cussed. FIG. 49 shows a flow diagram of the Simulation
+server during its operation. Initially, at step 1160, the system
+is idle. When the system is idle in step 1160, the Simulation
+server is not necessarily inactive or that a simulation task is
+not running. Indeed, idleness may mean one of several things:
+(1) no simulation is running; (2) only one user/workstation is
+active in a single processor environment so that time-sharing
+is not required; or (3) only one user/workstation in a multi-
+processing environment is active but only one process is
+running. Thus, conditions 2 and 3 above indicate that the
+Simulation server has only one job to process so that queuing
+jobs, determining priorities, and swapping jobs are not nec-
+essary and essentially, the Simulation server is idle because it
+receives no requests (event 1161) from other workstations or
+processes.
+
+When a simulation request occurs due to one or more
+request signals from a workstation in a multi-user environ-
+ment or from a microprocessor in a multiprocessor environ-
+ment, the Simulation server queues the incoming simulation
+job or jobs at step 1162. The scheduler keeps a simulation job
+queue table to insert all outstanding simulation requests onto
+its queue and list all outstanding simulation requests. For
+batch simulation jobs, the scheduler in the server queues all
+the incoming simulation requests and automatically pro-
+cesses the tasks without human intervention.
+
+The Simulation server then sorts the queued jobs to deter-
+mine priority at step 1163. This step is particularly important
+for multiple jobs where the server has to prioritize among
+them to provide access to the reconfigurable hardware unit.
+The priority sorter decides which simulation job in the queue
+to execute. In one embodiment, the simulation job priority
+scheme is user definable (i.e., controllable and definable by
+the system administrator) to control which simulation process
+has priority for current execution if a resource contention
+exists.
+
+After priority sorting at step 1163, the server then swaps
+simulation jobs, if necessary, at step 1164. This step tempo-
+rarily replaces one simulation job associated with one process
+or one workstation for another simulation job associated with
+another process or workstation based on the priority determi-
+nation programmed for the scheduler in the server. If multiple
+users are simulating the same design, the job swapper swaps
+

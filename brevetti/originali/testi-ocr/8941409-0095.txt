@@ -1,0 +1,164 @@
+US 8,941,409 B2
+
+43
+
+the IC is a component. In some embodiments (e.g., some
+embodiments that are not runtime reconfigurable), the con-
+figuration data storages store one configuration data set (e.g.,
+one bit or more than one bit) for all clock cycles. In other
+embodiments (e.g., embodiments that are runtime reconfig-
+urable and have runtime reconfigurable circuits), the configu-
+ration data storages store multiple configuration data sets,
+with each set defining the operations of the storage element
+and destination circuit during differing clock cycles. These
+differing clock cycles might be different user design clock
+cycles, or different sub-cycles of a user design clock cycle or
+some other clock cycle.
+
+For some embodiments, FIG. 39 illustrates a circuit 3900
+that is an example implementation of the routing fabric sec-
+tion 3800 of FIG. 38. As shown in this figure, the circuit 3900
+includes a source multiplexer 3910, a destination multiplexer
+3920, a direct connection 3970 and latches 3975 and 3980,
+and a delay chain 3985. The latch 3975 includes a tri-state
+inverters 3925 and 3945, a first transmission gate 3930, a first
+pair of NAND gates 3935 and 3940. The latch 3980 includes
+a second transmission gate 3950, a second pair of NAND
+gates 3955 and 3960, and an inverter pair 3965.
+
+The source multiplexer 3910 provides the input to the rest
+of the circuit 3900. In some embodiments, some other types
+of circuits, e.g., a LUT, act as the source of data to the direct
+connection 3970 and the latch 3975.
+
+The latches 3975 and 3980 are connected in series to form
+a master-slave flip-flop that corresponds to the conduit 3830
+in FIG. 38. In the latch 3975, the tri-state inverter 3925 drives
+the output of multiplexer 3910 to one of the inputs of NAND
+gate 3940, which in turn drives it to NAND gate 3935. The
+NAND gate 3940 has another input that is driven by an active
+low set signal, while the NAND gate 3935 has another input
+that is driven by an active low reset signal. The NAND gate
+3935 in turn drives the transmission gate 3930. The output of
+transmission gate 3930 shares the same wire as the output of
+tri-state inverter 3925 to form an input of the NAND gate
+3940.
+
+The transmission gate 3930 is enabled by the negative
+clock signal. When the clock signal is low, the transmission
+gate 3930 conducts current. When the clock signal is high, the
+transmission gate 3930 is in a high impedance state, effec-
+tively removing the output from the transmission gate 3930.
+The positive value of clock signal controls tri-state inverter
+3925. When the clock signal is high, the tri-state inverter 3925
+is turned on. When the clock signal is low, the tri-state inverter
+3925 is turned off.
+
+Because the negative value of clock signal enables the
+transmission gate 3930 while the positive value of clock
+signal enables tri-state inverter 3925, the transmission gate
+3930 and the tri-state inverter 3925 will not conduct current at
+the same time. So there will not be any short circuit even
+though their outputs share the same wire.
+
+When the set and reset signals are both high (i.e., de-
+asserted, since set and reset are both active low signals in this
+example), whatever value comes in as input of NAND gate
+3940 will reach the input of transmission gate 3930. So for the
+latch 3975 to function normally (i.e., storing or passing sig-
+nals from source to destination), the set and reset signals must
+remain high (i.e., inactive).
+
+In the latch 3980, the tri-state inverter 3945 drives the
+output of NAND gate 3940 to one of the inputs of NAND gate
+3960, which in turn drives it to NAND gate 3955. The NAND
+gate 3955 has another input that is driven by an active-low set
+signal, while the NAND gate 3960 has another input that is
+driven by an active-low reset signal. The NAND gate 3955 in
+turn drives the transmission gate 3950. The output of trans-
+
+Ne
+ca
+
+we
+oa
+
+60
+
+44
+
+mission gate 3950 shares the same wire as the output of
+tri-state inverter 3945 to form an input of the NAND gate
+3960.
+
+The transmission gate 3950 is enabled by the positive value
+of clock signal. When the clock signal is high, the transmis-
+sion gate 3950 conducts current. When the clock signal is low,
+the transmission gate 3950 is in a high impedance state,
+effectively removing the output from the transmission gate
+3950. The negative value of clock signal controls tri-state
+inverter 3945. When the clock signal is low, the tri-state
+inverter 3945 is turned on (i.e., conducts current). When the
+clock signal is high, the tri-state inverter 3945 is turned off.
+
+Because the positive value of the clock signal enables the
+transmission gate 3950 while the negative value of the clock
+signal enables tri-state inverter 3945, the transmission gate
+3950 and the tri-state inverter 3945 will not conduct current at
+the same time. So there will not be any short circuit even
+though their outputs share the same wire.
+
+When the set and reset signals are both high, whatever
+value comes in as input of NAND gate 3960 will reach the
+input of transmission gate 3950. So for the latch 3980 to
+function normally, the set and reset signals must remain high.
+
+When the clock signal is changed to high, the tri-state
+inverter 3925 is enabled while the transmission gate 3930 is
+disabled. At the same time, the tri-state inverter 3945 is dis-
+abled while the transmission gate 3950 is enabled. As a result,
+the current output of multiplexer 3910 passes transparently
+through the circuit section 3975 but stops at the tri-state
+inverter 3945.
+
+When the clock signal is changed from high to low, the
+tri-state inverter 3925 is disabled while the transmission gate
+3930 is enabled. At the same time, the tri-state inverter 3945
+is enabled while the transmission gate 3950 is disabled. As a
+result, the first latch 3975 stores the output value of multi-
+plexer 3910 when the clock signal transitions from high to
+low, while the second latch 3980 passes the value stored by
+the first latch transparently to an input of the destination
+circuit 3920.
+
+When the clock signal returns to high, the tri-state inverter
+3925 is enabled while the transmission gate 3930 is disabled.
+At the same time, the tri-state inverter 3945 is disabled while
+the transmission gate 3950 is enabled. As a result, the current
+output of multiplexer 3910 passes transparently through the
+circuit section 3975 and stops at the tri-state inverter 3945.
+The value previously stored in the first latch 3975 is now
+stored in the second latch 3980 and continue to drive one input
+of the destination circuit 3920.
+
+The destination multiplexer 3920 is a 2:1 multiplexer. A
+configuration signal C is supplied by the inverter pair 3965
+and controls the output of the destination multiplexer 3920.
+The output of 3920 is either the current output of source
+multiplexer 3910 passed directly through the direct connec-
+tion 3970, or the output of source multiplexer 3910 at the
+previous clock cycle stored in the master-slave flip flop
+described in sections 3975 and 3980.
+
+In some ICs, the rising edge of the clock signal is slower
+than its falling edge. For those ICs, closing the latch 3975 or
+3980 on the rising edge of clock signal will cause a hold time
+violation because the output of the multiplexer 3910 would
+have already changed before the rising edge of clock signal.
+Unfortunately, at any given time, one of the latches in sections
+3975 and 3980 will close on the rising edge of clock signal. In
+order to mitigate the potential hold time violation, a delay
+chain (e.g., one that includes one or more inverters) is inserted
+in some embodiments into the data path between the output of
+multiplexer 3910 and the input to tri-state inverter 3925. In
+some embodiments, instead of inserting a delay chain into the

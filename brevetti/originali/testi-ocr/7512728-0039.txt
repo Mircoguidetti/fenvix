@@ -1,0 +1,15 @@
+U.S. Patent Mar. 31, 2009 Sheet 38 of 102 US 7,512,728 B2
+
+FPGA INTERCONNECT BUSES
+
+NH[27:0] _N[73:0)
+
+WI73:0] XH[72:37
+)
+
+XH[36:0 4 > E(73:0
+] }
+
+SH[27:0 S[73:0
+
+FIG. 37

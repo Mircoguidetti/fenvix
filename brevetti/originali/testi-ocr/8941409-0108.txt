@@ -1,0 +1,163 @@
+US 8,941,409 B2
+
+69
+
+As illustrated in FIG. 59, each of the configuration retrieval
+multiplexers has eight configuration data storages associated
+with it. Each of the eight associated configuration data stor-
+ages stores a configuration data bit for a particular reconfigu-
+ration sub-cycle. The configuration retrieval multiplexers
+receive a set of select lines 5955 from the row configuration
+controller 5950. Based on the received the select lines 5955,
+each of the configuration retrieval multiplexers (5970 and
+5975) selects one of the associated configuration bits as its
+output.
+
+The row configuration controller 5950 includes a select
+driver 5945 and a consort processor 5940. The select driver
+5945 drives select lines 5955 for selecting among the stored
+configuration bits (e.g., configuration bits 1-8) for the con-
+figuration retrieval multiplexers 5975 and 5970. The consort
+processor 5940 receives a consort signal 5965 as input. Based
+on the received consort signal 5965, the consort processor
+5940 determines whether to drive the select driver 5945 into
+consort mode.
+
+Runtime flicker prevention is accomplished by the consort
+signal 5965. When the consort signal 5965 is asserted, the
+consort processor 5940 drives the select driver 5945 into the
+consort mode. The select driver 5945 in consort mode drives
+the select lines 5955 so the configuration retrieval multiplex-
+ers 5975 and 5970 each select their “init” inputs. An “init”
+input is an input that is hardwired to a default value (e.g.,
+ground) rather than from a loadable configuration data stor-
+age circuit. In some embodiments such as the example circuit
+5900 in which there are 8 associated configuration data stor-
+ages for each of the configuration retrieval multiplexers 5975
+and 5970, the init inputs are the 9” input (or the 15” input) of
+the configuration retrieval multiplexers. The init inputs of
+configuration retrieval multiplexers keep storage elements in
+the routing fabric at a known state before the chip is contig-
+ured. When the init inputs of configuration retrieval multi-
+plexers 5975 and 5970 are selected during runtime (i.e., con-
+sort mode), zeros are outputted as the configuration bits to the
+routing circuit 5910 and the destination circuit 5920. The
+zeroed configuration bits under consort mode forces the rout-
+ing circuit 5910 to select input 5980 as its output and the
+destination circuit to select input from the direct connection
+5935 as its output 5960. The output 5960 of the destination
+circuit 5920 feeds back to the input 5980 of the routing circuit
+5910 through a feedback path 5915 to form a latch function.
+This latch ensures that there is no new data coming out the
+output 5960 of the destination circuit 5920. Consequently, the
+output 5960 remains stable and bit flickering is prevented.
+The consort signal 5965 essentially forces zeros out of the
+configuration retrieval multiplexers without actually having
+zeros stored in their associated configuration data storages.
+
+In some embodiments, further power saving at the RMUX/
+KMUX pair 5905 can be accomplished by selecting the init
+inputs of the configuration during certain sub-cycles. Some of
+these embodiments make compile time determination as to
+during which sub-cycles the init inputs is to be selected. For
+several consecutive sub-cycles that the RMUX/KMUX pair
+5905 needs to be put into sleep to save power consumption,
+the init inputs of configuration retrieval multiplexers 5975
+and 5970 are selected in the first of the consecutive sub-cycles
+to force the RMUX/KMUxX pair to form a latch to prevent
+new data from coming out of the RMUX/KMUX pair 5905.
+The select lines 5955 are then frozen in the subsequent con-
+secutive sub-cycles to further save power. In some embodi-
+ments, the clocked storage element 5930 is frozen (e.g., with-
+holding clocking) to further save power.
+
+FIG. 60 conceptually illustrates forcing a configuration
+retrieval circuit 6010 to output zero for a configurable circuit
+
+10
+
+w
+ca
+
+w
+2
+
+fon
+3
+
+65
+
+70
+
+6075. As illustrated in this figure, the circuit 6000 includes a
+row configuration controller 5950, several configuration
+retrieval circuits 6050, and a configurable circuit row 6075.
+
+The configuration retrieval circuits 6050 are all controlled
+by the same row configuration controller 5950 through the
+same set of select lines 5955, Each configuration retrieval
+circuit 6050 provides a configuration signal 6020 to a config-
+urable circuit in the configurable circuit row 6075. Each con-
+figuration retrieval circuit 6050 includes a configuration
+retrieval multiplexer 6010 for selecting configuration data
+from associated configuration data storages 6070. The con-
+figuration retrieval multiplexer 6010 provides a configuration
+signal 6020 to a configurable circuit on the configurable cir-
+cuit row 6075. The configuration retrieval multiplexer 6010
+has eight configuration data storages 6070 associated with it.
+Each of the eight associated configuration data storages 6070
+stores a configuration data bit for a particular reconfiguration
+sub-cycle. The configuration retrieval multiplexer 6010
+receives a set of select lines 5955 from the row configuration
+controller 5950. Based on the received select lines 5955, the
+configuration retrieval multiplexer 6010 selects one of the
+associated configuration bits as its output.
+
+The row configuration controller 5950 includes a selec
+driver 5945 and a consort processor 5940. The select driver
+5945 drives select lines 5955 for selecting among the stored
+configuration bits for the configuration retrieval multiplexer
+6010. The consort processor 5940 receives a consort signa
+5965 as input. Based on the received consort signal 5965, the
+consort processor 5940 determines whether to drive the selec
+driver 5945 into consort mode. When the consort signal 5965
+is asserted, the consort processor 5940 drives the select driver
+5945 into the consort mode. The select driver 5945 in consort
+mode drives the select lines 5955 to generate a select signa
+that will select the “init” input 6030 of the configuration
+retrieval multiplexer 6010 of each configuration retrieval cir-
+cuit 6050. An “init” input is an input that is hardwired to a
+default value (e.g., ground) rather than from a loadable con-
+figuration data storage circuit. When the “init” inputs of con-
+figuration retrieval multiplexers 6010 are selected during
+runtime (i.e., consort mode), zeros are outputted as the con-
+figuration bit. The consort signal 5965 essentially forces
+zeros out of the configuration retrieval multiplexers 6010
+without actually having zeros stored in their associated con-
+figuration data storages.
+
+In some embodiments, consort signals such as the consort
+signal 5880 in FIG. 58 and the consort signal 5965 in FIG. 59
+come from existing user signals in the user design. In some
+embodiments, the routing and placement software identifies
+and routes the existing signal to the consort processor as the
+consort signal. FIG. 61 illustrates identifying and routing a
+user signal 6130 in a user design 6100 for forcing configura-
+tion retrieval circuits to output zero for a row of configurable
+circuits. Specifically, FIG. 61 illustrates two stages 6170 and
+6180 of identifying and routing a consort signal during logic
+synthesis or placement and route of the user design 6100. The
+first stage 6170 shows a two-to-one multiplexer 6110 that has
+two inputs 6120 and 6125 and one output 6140. A user signa
+6130 selects one of the two inputs 6120 and 6125 as outpu
+6140 of the multiplexer 6110. A first set of logic circuits 6150
+provides the input 6120 to the multiplexer 6110 and a second
+set of logic circuits 6155 provides the input 6125 to the
+multiplexer 6110.
+
+At some point during the execution of the software tool (for
+logic synthesis or placement and route), if it is determined
+that in a number of sub-cycles the select signal 6130 is always
+going to select input 6125 (from the second set of logic
+circuits 6155) as the output of the multiplexer 6110, the
+

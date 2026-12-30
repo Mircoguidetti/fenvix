@@ -1,0 +1,144 @@
+US 2013/0179142 Al
+
+[0324] Local simulation times T_rb=(t_rb(1), t_rb(2),...,
+t_rb(N-1), t_rb(N)) of the respective local simulations with
+rollback possibility become possible rollback times, for
+example, where t_rb(i) is a possible rollback time of local
+simulation “1” having rollback possibility. An actual rollback
+time is the least value, i.e., the earliest time T_rb(FINAL)
+=min(t_rb(1), t_rb(2), . . . , t_rb(N-1), t_rb(N) among the
+local simulation times t_rb(1), t_rb(2), . . . , t_rb(N-1), and
+t_rb(N). Ifa current simulation time t_c(k) of a specific local
+simulation LP(k), 1.e., the current local simulation, is equal to
+or greater than the earliest time T_rb(FINAL), rollback is
+required for the local simulation LP(k). If the current simu-
+lation time t_c(k) is smaller than the earliest time T_rb(FI-
+NAL), roll-forward is required for the local simulation LP(x).
+[0325] When itis determined that the rollback is required in
+operation $412, the method proceeds to operation $414. Oth-
+erwise, the method proceeds to operation S416. When it is
+determined that the roll-forward is required in operation
+$416, the method proceeds back to operation $402. Other-
+wise, the method proceeds to operation S418. The rollback is
+performed for the local simulation in operation $414. A simu-
+lation is performed using an actual input to obtain an actual
+output. The actual output is transmitted to another local simu-
+lation having the actual output as its input in operation S418.
+At the same time, the actual input and the expected input are
+compared with each other. If the current simulation time of
+the local simulation is equal to the simulation end time, the
+flow ends. If the current simulation time is not equal to the
+simulation end time, the method proceeds to operation $420.
+[0326] In operation S420, it is determined whether the
+number of matches between the actual input and the expected
+input made in operation $418 is at least a predetermined
+number, for example, three. When the number of matches is at
+least the predetermined number, the method proceeds to
+operation $421. Otherwise, the method proceeds to operation
+$418.
+
+[0327] In operation S422, when it is determined that all of
+other local simulations have been terminated, the current
+local simulation is terminated. Otherwise, the method pro-
+ceeds to operation $424. It is determined whether the current
+local simulation requires rollback in operation $424. If the
+rollback is required, the method proceeds to operation $426.
+Otherwise, the method proceeds to operation S422. The roll-
+back is performed after the actual roil-back time is deter-
+mined in operation S426. Subsequently, the method proceeds
+to operation 8418.
+
+[0328] FIGS. 26A and 26B are flowcharts of a local simu-
+lation executed by a local simulator for executing a distrib-
+uted-processing-based parallel simulation according to other
+embodiments of the inventive concept.
+
+[0329] The flowcharts schematically show another
+example of the local simulation executed by each local simu-
+lator for operation S212 illustrated in FIG. 24B. Other various
+flowcharts for the distributed-processing-based parallel
+simulation may equally apply. In addition, the order of opera-
+tions in the entire flowchart may be changed and at least two
+operations may be executed at the same time unless it disturbs
+the correct execution of the entire simulation.
+
+[0330] Referring to FIGS. 26A and 268, there are sixteen
+operations in total excluding a start and an end in the distrib-
+uted-processing-based parallel simulation.
+
+[0331] A current simulation time is set to 0 in operation
+$298. When information indicating there is rollback possibil-
+ity is received from any other local simulation in operation
+
+Jul. 11, 2013
+
+$300, the method proceeds to operation $310. Otherwise, the
+method proceeds to operation $302.
+
+[0332] When a checkpoint should be generated at the cur-
+rent simulation time of a local simulation and there is no
+checkpoint generated earlier, a checkpoint is generated and
+the method proceeds to operation $318 when the curren
+simulation time of the local simulation is equal to an actua.
+roll-forward time. Alternatively, the method proceeds to
+operation S322 when the current simulation time is greater
+than or equal to a simulation end time. In otherwise cases, the
+simulation is run using an expected input to obtain an actua
+output and the actual output is compared with an expected
+output in operation S302. Subsequently, the method proceeds
+to operation S306.
+
+[0333] When the match between the actual output obtained
+in operation $302 and the expected output is determined in
+operation S306, the method proceeds to operation $304.
+When the mismatch therebetween is determined, the method
+proceeds to operation S308. The event time of the actua
+output, ie., time when a change occurs, is set as the curren’
+simulation time of the local simulation in operation $304, and
+the method proceeds back to operation $300.
+
+[0334] The simulation can be stopped temporarily, infor-
+mation indicating there is a rollback possibility and the cur-
+rent simulation time, i.e., a possible rollback time, is trans-
+mitted to other local simulations in operation $308.
+Subsequently, the method proceeds to operation $310.
+
+[0335] In operation S310, a current simulation time, or
+possible rollback time, of each local simulation having a
+rollback possibility is obtained, and the necessity of rollback/
+roll-forward and an actual rollback time and an actual roll-
+forward time are determined for the local simulation based on
+the possible rollback times of the local simulations. Subse-
+quently, the method proceeds to operation $312.
+
+[0336] Local simulation times T_rb=(t_rb(1), t_rb(2), .. .,
+t_rb(N-1), t_rb(N)) of the respective local simulations having
+a rollback possibility become possible rollback times, i.e.,
+where t_rb(i) is a possible rollback time of local simulation
+“7 having rollback possibility. An actual rollback time is the
+least value, i.e., the earliest time T_rb(FINAL)=min(t_rb(1),
+t_rb(2), ... , t_rb(N-1), t_rb(N) among the local simulation
+times t_rb(1), t_rb(2), ..., t_rb(N-1), and t_rb(N). Ifa current
+simulation time t_c(x) of a specific local simulation LP(k),
+ie., the current local simulation, is equal to or greater than the
+earliest time T_rb(FINAL), then a rollback is required for the
+local simulation LP(k). Ifthe current simulation time t_c(k) is
+smaller than the earliest time T_rb(FINAL), a roll-forward is
+required for the local simulation LP(k). When it is determined
+that the rollback is required in operation S312, the method
+proceeds to operation S314. Otherwise, the method proceeds
+to operation S316.
+
+[0337] When it is determined that the roll-forward is
+required in operation $316, the method proceeds back to
+operation $302. Otherwise, the method proceeds to operation
+8318. The rollback is performed for the local simulation in
+operation $314.
+
+[0338] A simulation is performed using an actual input to
+obtain an actual output, and the actual output is sent to another
+local simulation having the actual output as its input in opera-
+tion $318. At the same time, the actual input and the expected
+input are compared with each other, and if the current simu-
+lation time of the local simulation is equal to the simulation
+

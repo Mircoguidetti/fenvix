@@ -1,0 +1,220 @@
+US 7,707,021 B2
+
+13
+
+those precise embodiments, and that various other changes
+and modifications may be effected therein by one of ordinary
+skill in the pertinent art without departing from the scope or
+spirit of the present disclosure. All such changes and modifi-
+cations are intended to be included within the scope of the
+present disclosure as set forth in the appended claims.
+
+What is claimed is:
+
+1.A method of emulating a circuit, the method comprising:
+
+modeling the circuit:
+
+providing at least one storage unit in the model;
+
+emulating the circuit with the model,
+
+extracting a state of the at least one storage unit during
+
+emulation;
+
+storing the extracted state; and
+
+simultaneously restoring the stored state to at least one
+
+storage unit through a feedback loop at substantially the
+same time as storing the extracted state.
+
+2. A method as defined in claim 1, further comprising:
+
+receiving external data; and
+
+storing the received external data into the trace memory in
+
+place of an extracted state.
+
+3. A method as defined in claim 1, further comprising:
+
+providing a plurality of storage units in serial signal com-
+
+munication within the model;
+
+sequentially extracting states of each of the plurality of
+
+storage units between emulation clock transitions;
+storing the extracted states; and
+
+sequentially restoring the stored states through a feedback
+
+loop.
+
+4. A method as defined in claim 3, further comprising
+switching the plurality of storage units into serial signal com-
+munication using a plurality of multiplexers.
+
+5. A method as detined in claim 3 wherein the plurality of
+storage units shares a common clock domain.
+
+6. A method as defined in claim 3 wherein the plurality of
+storage units spans multiple clock domains.
+
+7. A method as defined in claim 3, further comprising:
+
+providing a second plurality of storage units in serial signal
+
+communication within the model;
+
+sequentially extracting states of each of the second plural-
+
+ity of storage units in parallel with extracting states of
+each of the first plurality of storage units;
+
+storing the extracted states of each of the second plurality
+
+of storage units; and
+
+sequentially restoring the extracted states of each of the
+
+second plurality of storage units through the feedback
+loop in parallel with restoring states of each of the first
+plurality of storage units.
+
+8. A method as defined in claim 7 wherein the number of
+the first plurality of storage units is the same as the number of
+the second plurality of storage units.
+
+9. A method as defined in claim 7 wherein the number of
+the first plurality of storage units is less than the number of the
+second plurality of storage units, the method further compris-
+ing providing a number of trace-balancing storage units in
+serial signal communication with the first plurality of storage
+units to increase their number to that of the second plurality of
+storage units.
+
+10. A method as defined in claim 7 wherein the number of
+the first plurality of storage units is less than the number of the
+second plurality of storage units, the method further compris-
+ing holding the clock to the first plurality of storage units for
+cycles equaling the difference in the numbers while extract-
+ing the second plurality of storage units.
+
+11. A method as defined in claim 1, further comprising:
+
+modeling storage units of the circuit;
+
+10
+
+N
+on
+
+65
+
+14
+
+extracting states of the storage units; and
+
+emulating the circuit in accordance with the extracted
+
+states.
+
+12. A method as defined in claim 1, further comprising:
+
+providing a plurality of multiplexers, each connecting a
+
+storage unit in serial signal communication with another
+storage unit to form a trace chain;
+
+sequentially extracting states of each of the plurality of
+
+storage units in the trace chain between emulation clock
+transitions;
+
+storing the extracted states; and
+
+restoring the extracted states to the trace chain through a
+
+feedback loop.
+13. A method as defined in claim 12, further comprising:
+providing a second plurality of multiplexers, each connect-
+ing a storage unit in serial signal communication with
+another storage unit to form a second trace chain;
+
+sequentially extracting states of each of the plurality of
+storage units in the second trace chain between emula-
+tion clock transitions;
+
+storing the extracted states; and
+
+restoring the extracted states to the second trace chain
+
+through a feedback loop.
+
+14. A method as defined in claim 1, further comprising
+providing a plurality of trace chains of different lengths.
+
+15. A method as defined in claim 14 wherein the number of
+trace chains is equal to the number of parallel bit lines on an
+interface bus.
+
+16. A method as defined in claim 14, further comprising
+storing and restoring all trace chains at each emulator clock
+transition.
+
+17. A method as defined in claim 1 wherein at least one of
+the plurality of storage units is a cell comprising a pseudo
+storage unit in each of its output ports.
+
+18. A method as defined in claim 1 wherein the step of
+emulating is cycle-based with zero delay.
+
+19. A method as defined in claim 18, the plurality of storage
+units comprising real and pseudo storage units.
+
+20. A method as defined in claim 1 wherein the step of
+emulating is event-driven with non-zero delay.
+
+21.A method as defined in claim 20, the plurality of storage
+units comprising real storage units.
+
+22. A method as defined in claim 1 wherein the circuit is
+digital.
+
+23. A method of emulating a circuit, the method compris-
+ing:
+
+modeling the circuit;
+
+providing at least one storage unit in the model;
+
+emulating the circuit with the model;
+
+extracting a state of the at least one storage unit during
+
+emulation;
+
+storing the extracted state;
+
+restoring the stored state through a feedback loop;
+
+providing a plurality of trace chains of different lengths;
+
+and
+
+balancing the lengths of the trace chains by at least one of:
+
+adding trace-balancing storage units to at least one trace
+chain to increase its length;
+
+holding the clock of the at least one trace chain to read
+fewer states than for other trace chains;
+
+combining two or more shorter trace chains to form a
+longer trace chain; or
+
+disconnecting one or more longer trace chain to form
+two or more shorter trace chains.

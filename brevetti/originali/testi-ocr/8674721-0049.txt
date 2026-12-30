@@ -1,0 +1,43 @@
+U.S. Patent Mar. 18, 2014 Sheet 46 of 52 US 8,674,721 B2
+
+4700
+
+\,
+
+Receive user design that includes multiple user operations
+
+4705
+
+Assign the uscr opcrations to multiple reconfigurable circuits for
+
+multiple reconfiguration cycles
+
+4710
+
+Identify list of any reconfigurable circuits whose outputs are not
+
+examined during one or more reconfiguration cycles and that are
+
+associated with one or more reconfigurable storage circuits
+4715
+Retrieve next identified reconfigurable circuit from list
+4720
+Identify an associated reconfigurable storage circuit
+
+4725
+
+Define the configuration of the associated reconfigurable storage
+
+circuit to hold its output value in order to prevent unnecessary
+transitions at its output
+
+4730
+
+Other reconfigurable
+circuits in list?
+4735
+
+No
+End
+
+Figure 47A

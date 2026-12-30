@@ -1,0 +1,159 @@
+US 8,230,182 B2
+
+13
+
+1. Data Path Shifting
+
+Multiple NNOCs, parallel to each other, can be used. to
+shift later parts of a data path to a different set of columns. An
+embodiment is illustrated in FIG. 12. Tile set 1230 contains 8
+tiles, 1205a-1205/. Tile set 1240 also contains 8 tiles 1215a-
+1215/. The data path includes the tiles in those tile sets, along
+with the tiles above tile set 1230 and the tiles below tile set
+1240. Connections between the tiles above tile set 1230 and
+connections between tiles below tile set 1250 go vertically
+from one row to the next and are not shown, for clarity.
+
+The output of each look up table (not shown) in tile set 1230
+is directly connected to an input of an IMUX (not shown) in
+tile set 1240 through an NNOC (2,3). Tile 1205a is connected
+to tile 12152 through NNOC (2,3) 1210a. Tile 12056 is con-
+nected to tile 12154 through NNOC (2,3) 12106, and so forth.
+Each of the parallel NNOCs (2,3) has the effect of moving the
+data path of one bit two columns to the left. The combined
+effect of all 8 NNOCs (2,3) is to move the 8-bit data path two
+columns to the left.
+
+2. Example Of Using NNOCS
+
+One example of a specific application accomplished with
+the use of NNOCs is an adding operation followed by a
+logical AND operation. In FIG. 12, the tiles 1205a-1205h in
+tile set 1230 can be configured as an 8-bit adder (inputs not
+shown), and the tiles 1215a-1215/ in tile set 1240 can take the
+results of that addition, and perform a logical AND operation
+on each bit along with a separate set of 8 bits from some other
+source (not shown).
+
+A more detailed picture of such an arrangement can be
+found in FIG. 13. Though more detailed, it will be clear to
+those skilled in the art that details have been omitted for the
+purpose of clarity, including carry-over logic for the adder
+and the source of some inputs. The tile set configured as a
+group of eight 1-bit adders 1230 of FIG. 13 takes inputs of two
+8-bit numbers 1330-1337 and 1340-1347. These inputs come
+in as two sets of eight 1-bit numbers to the individual 1-bit
+adders 1205a-1205h. The tile set configured as a group of
+eight 1-bit adders 1230 outputs the sum of the two numbers.
+The NNOCs 1210¢-1210/ connect the outputs of the tile set
+configured as a group of eight 1-bit adders to inputs of the
+individual AND gates 1215a-1215* in the tile set configured
+as a group of eight logical AND gates 1240.
+
+The combined result of the tiles and connections produces
+the same result as using a single 8-bit adder and eight logical
+AND-gates. A single 8-bit adder and eight logical and gates
+are represented in conceptual form in FIG. 14. In this figure,
+only one logical AND-gate 1440 is shown, but it represents a
+group of eight logical and gates. Input lines 1407a and 14076
+each represent eight input wires going into the 8-bit adder
+1430 and connection line 1410 represents the eight parallel
+NNOCs from the previous figure.
+
+F. Layouts
+
+1. Actual Wire Paths
+
+The NNOCs previously shown are topological representa-
+tions of connections, rather than actual wire paths. In some
+embodiments, actual wire paths for topologically identical
+connections are themselves identical, such as those shown in
+FIG. 15. Here, the tiles in tile set 1530 are connected to the
+tiles in tile set 1540 by identical wire connections 1510a-
+1510%. Some other embodiments implement NNOCs with
+non-identical wiring connections, such as shown in FIG. 16.
+This figure shows wire connections 1610a-1610/ that are not
+all identical. It will be clear to those skilled in the art that these
+are merely some examples of actual wiring. Other examples
+may contain vias, multiple wire layers, buffer circuits, or even
+diagonal wires, while all still being within the scope of the
+invention.
+
+20
+
+14
+
+2. Topological Sequence of Tiles
+
+In addition to the illustrated connections being topological,
+rather than physical paths of wires, the arrangement of suc-
+cessive tiles may also be topological rather than physical. For
+example, the array shown in FIG. 10 might be a topological
+representation of a set of tiles whose physical arrangement
+matches that shown in FIG. 17. In both FIG. 10 and FIG. 17
+there are tiles 1000-1031. Each row of eight tiles shown in
+FIG. 10 is a topological representation of a double row of tiles
+shown in FIG. 17. Note that the numbering of the tiles is the
+same in FIG. 10 and FIG. 17. In some embodiments, the tiles
+in FIG. 17 may have that physical arrangement to make
+fabrication easier, or to make it easier for sets of four tiles to
+share resources. In those embodiments, the topological model
+shown in FIG. 10 may make it easier for a layman to under-
+stand the parallelism of the NNOC tile connections. The
+NNOCs of these embodiments are considered topologically
+parallel. They are topologically parallel (i.e. shown as parallel
+in the topological representation) because they connect cor-
+responding outputs on one set of tiles with corresponding
+inputs on another set of tiles. In some embodiments, the
+NNOCs shown in FIG. 17 connect to corresponding input loci
+on their respective tiles. This is illustrated in FIG. 18. This
+figure shows an enlarged view of tiles 1004-1007. The
+NNOCs 1045a-1045d all go to the corresponding inputs
+1107, 1106c, 1805c and 1804c on their respective tiles.
+
+G. Variations of NNOCS
+
+There are several variations on parallel NNOCs illustrated
+in the following figures. Parallel NNOCs can be long, such as
+the ones shown in FIG. 19. This figure shows the tiles in tile
+set 1930 connecting to the tiles in tile set 1940 through
+NNOCs (8,12) 1910a-1910h/. In this figure, the parallel
+NNOCs shift the data path by as many columns as the length
+of the word. Those skilled in the art will realize that NNOCs
+can also shift a data path by more than the length of the word
+or less than the length of the word.
+
+FIG. 20 shows two sets of parallel NNOCs bringing two
+4-bit data paths together into one 8-bit data path. Here, the
+tiles in tile set 2030 are connected to the tiles in tile set 2040
+by NNOCs (8,12) 2010a-2010d and the tiles in tile set 2035
+are connected to the tiles in tile set 2040 by NNOCs (-2,7)
+2015a-2015d. This figure also shows that multiple sets of
+parallel NNOCs can exist within one configurable IC. The
+parallel NNOCs 2015a-2015d and 2010a-2010d are the same
+within each set, but the NNOCs in one set are not necessarily
+the same as the NNOCs of another set.
+
+FIG. 21 shows multiple sets of parallel NNOCs connecting
+o different inputs on the same set of tiles. The tiles in tile set
+2130 are connected to one set of inputs of the tiles 2120a-
+2120d by NNOCs (5,6) 2110a-2110d. The tiles in tile set
+2140 are connected to a second set of inputs of the tiles
+2120a-2120d by NNOCs (-4,4) 2115a-2115d. The figure
+also shows an expanded view of tile 2120d. This expanded
+view shows NNOC (5,6) 2110d connecting to one input and
+NNOC (-4,4) 2115¢ connecting to a second input. This wir-
+ing arrangement could be used, for example, to implement a
+4-bit adder. The 4-bit adder would include the look-up table
+805, and the look-up tables (not shown) in tiles 21205-2120d
+configured as 1-bit adders, and additional circuitry (not
+shown) used to accommodate carried values. Accordingly,
+with the appropriate pairs of inputs on each tile selected, this
+wiring arrangement would allow two 4-bit words to be added
+to each other, one 4-bit word from tile set 2130 and another
+from tile set 2140.
+
+FIG. 22 illustrates an embodiment in which successive
+rows of tiles 2210 and 2220 have a set of parallel NNOCs that
+lead to successive rows of tiles 2230 and 2240. In some
+

@@ -1,0 +1,96 @@
+U.S. Patent
+
+user specified design
+
+Configuration a
+
+Configura
+
+Configura
+
+iona
+
+ion a
+
+Configuration at 135°
+
+Configuration at 180°
+
+Configura
+Configura
+
+Configura
+
+iona
+ion a
+
+ion a
+
+225°
+270°
+315°
+
+Feb. 11, 2014
+
+Con
+
+Con
+Con!
+
+mM
+Con
+Cont
+
+Con
+
+Configuration data for
+
+Configuration data for
+copy 0 of logic region
+
+1970
+
+Frequency = 1600 MHz
+
+rescaled design
+
+iguration at 0°
+iguration at 45°
+iguration at 90°
+iguration at 135°
+iguration at 180°
+figuration at 225°
+figuration at 270°
+
+iguration at 315°
+
+Logic region
+
+Sheet 23 of 29
+
+Frequency = 3200 MHz
+
+US 8,650,514 B2
+
+Configuration at 360°
+
+Configura
+
+Configura
+
+jon a
+
+ion ai
+
+405°
+450°
+
+Configura
+
+ion a’
+
+679°
+
+Configuration data for
+copy 1 of logic region
+

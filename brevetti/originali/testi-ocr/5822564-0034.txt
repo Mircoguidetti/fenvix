@@ -1,0 +1,19 @@
+U.S. Patent Oct. 13, 1998 Sheet 32 of 46 5,822,564
+
+4107
+_"
+
+bypass (>
+clk L>—
+din S-—— dout
+lad Oo sout
+scan L>—
+sin GQ
+
+scan_cell
+
+FIG. 42
+
+logic 1 = 4302
+Y
+

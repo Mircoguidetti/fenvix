@@ -1,0 +1,97 @@
+US 8,806,404 B2
+
+55
+
+adjusting the first cost based on how different the second
+set of configuration values is from the fourth set of
+configuration values.
+
+12. The non-transitory machine readable medium of claim
+8, wherein the reconfigurable circuit is a reconfigurable look-
+up table (LUT).
+
+13. The non-transitory machine readable medium of claim
+8, wherein the reconfigurable circuit is a reconfigurable rout-
+ing multiplexer (RMUX).
+
+14. The non-transitory machine readable medium of claim
+8, wherein the reconfigurable circuit is a reconfigurable input
+multiplexer MUX).
+
+15. A non-transitory machine readable medium storing a
+program which when executed by at least one processing unit
+generates a layout for implementing a user design on an
+integrated circuit (IC) that comprises a plurality of reconfig-
+urable circuits, the program comprising sets of instructions
+for:
+
+assigning a first set of configuration values to a reconfig-
+
+urable circuit in a first reconfiguration cycle;
+for each of a plurality of other sets of configuration values
+that differ from the first set of configuration values,
+computing a cost for assigning that other set of configu-
+ration values to the reconfigurable circuit in a second
+reconfiguration cycle, wherein the cost for assigning
+each of the other sets of configuration values depends on
+an amount of difference the other set of configuration
+values has from the first set of configuration values;
+
+from the plurality of other sets of configuration values,
+selecting a second set of configuration values to assign to
+the reconfigurable circuit in the second reconfiguration
+cycle based at least partly on the computed costs of the
+selected second set of configuration values; and
+
+assigning the second set of configuration values to the
+reconfigurable circuit in the second reconfiguration
+cycle.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+56
+
+16. The non-transitory machine readable medium of claim
+15, wherein an amount of difference between two sets of
+configuration values comprises a number of corresponding
+bit values that are different between the two sets of configu-
+ration values.
+17. The non-transitory machine readable medium of claim
+16, wherein a set of configuration values in the plurality of
+other sets of configuration values with the least amount of
+differences from the first set of configuration values has a
+lowest cost of the plurality of other sets of configuration
+values.
+18. The non-transitory machine readable medium of claim
+15, wherein the program further comprises a set of instruc-
+tions for, when the configuration value of the reconfigurable
+circuit in the second reconfiguration cycle does not affect the
+user design, assigning a same set of configuration values to
+the reconfigurable circuit in the second reconfiguration cycle
+as the first reconfiguration cycle.
+19. The non-transitory machine readable medium of claim
+15, wherein the second reconfiguration cycle is between the
+first reconfiguration cycle and a third reconfiguration cycle,
+wherein the program further comprises sets of instructions
+for:
+assigning a third set of configuration values to the recon-
+figurable circuit in the third reconfiguration cycle; and
+
+adjusting the costs of each of the plurality of other sets of
+configuration values based on how different the other set
+of configuration values is from the third set of configu-
+ration values.
+
+20. The non-transitory machine readable medium of claim
+15, wherein the reconfigurable circuit is a reconfigurable
+routing multiplexer (RMUX).
+
+* * * * *

@@ -1,0 +1,1169 @@
+US008650514B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Weber et a].
+
+(54)
+
+(56)
+
+RESCALING
+
+Christopher D. Ebeling, San Jose, CA
+(US); Andrew Caldwell, Santa Clara,
+CA (US); Steven Teig, Menlo Park, CA
+
+6/2010 Millar et al.
+
+WO 2007/011203
+WO 2009/002600
+WO 2011/162858
+
+(73) Assignee: Tabula, Inc., Santa Clara, CA (US)
+
+1/2007
+12/2008
+12/2011
+
+OTHER PUBLICATIONS
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+International Search Report for PCT/US2011/031482, Jun. 27, 2011,
+Tabula, Inc.
+
+USC 154(b) by 0 days.
+
+(Continued)
+
+(21) Appl. No.: 13/426,592
+
+Primary Examiner * Suchin Parihar
+
+Mar. 21, 2012
+
+(65)
+
+6/2010 Young et al.
+
+FOREIGN PATENT DOCUMENTS
+
+Yeole, Milpitas, CA (US)
+
+Filed:
+
+4/2008 Chang
+
+(Continued)
+
+Sun, San Jose, CA (US); Shilpa V.
+
+(22)
+
+References Cited
+
+7,362,135 B1
+7,733,123 B1
+7,737,740 B2
+
+(US); Timothy J. Callahan,
+Mantorville, MN (US); Hung Q.
+Nguyen, San Jose, CA (US); Shangzhi
+
+Notice:
+
+Feb. 11, 2014
+
+U.S. PATENT DOCUMENTS
+
+(75) Inventors: Scott J. Weber, Piedmont, CA (US);
+
+(*)
+
+US 8,650,514 B2
+
+(74) Attorney, Agent, or Firm * Adeli & Tollen LLP
+
+Prior Publication Data
+
+Jul. 12,2012
+
+(57)
+ABSTRACT
+A novel method for designing an integrated circuit (“IC”) by
+
+Related US. Application Data
+
+rescaling an original set of circuits in a design of the IC is
+disclosed. The original set of circuits to be rescaled includes
+
+US 2012/0176155 A1
+
+(63) Continuation
+
+of
+application
+PCT/US2011/031482, ?led on Apr. 6, 2011.
+
+sequential nodes, combinational nodes, and interconnects.
+
+No.
+
+Each sequential node is associated With a phase of a clock.
+The method generates a rescaled set of circuits that includes
+
+(60)
+
+Provisional application No. 61/357,983, ?led on Jun.
+
+multiple replica sets of the circuits. Each replica set of circuits
+
+23, 2010, provisional application No. 61/415,341,
+
+includes sequential nodes, combinational nodes, and inter
+
+?led on Nov. 18, 2010, provisional application No.
+
+connects that are identical to nodes and interconnects in the
+
+61/454,967, ?led on Mar. 21, 2011.
+
+(51)
+(52)
+
+Int. Cl.
+G06F 17/50
+US. Cl.
+USPC
+
+(58)
+
+original set of circuits. Each sequential node is associated
+With a phase of a clock that is at a fraction of the phase of its
+
+corresponding sequential element in the original set. The
+
+(2006.01)
+
+method connects nodes in each replica set of circuits to a
+
+logically equivalent node in another replica set. The method
+
+........................................................ ..
+
+716/101
+
+replaces the original set of circuits With the rescaled set of
+circuits.
+
+Field of Classi?cation Search
+USPC
+
+................................................ .. 716/100, 101
+
+See application ?le for complete search history.
+
+200\
+
+26 Claims, 29 Drawing Sheets
+
+w
+
+identi?ed CirWiIS
+
+Generals description 01 physical
+
+design
+
+US 8,650,514 B2
+Page 2
+(56)
+
+References Cited
+
+OTHER PUBLICATIONS
+
+U.S. PATENT DOCUMENTS
+
+Written Opinion for PCT/US2011/031482, Jun. 27, 2011, Tabula,
+Inc.
+
+2003/0025564 A1
+
+2/2003 Franca-Neto
+
+2009/0293028 A1 *
+2011/0068858 A1 *
+
+11/2009
+3/2011
+
+2013/0097575 A1
+
+4/2013 Weber et a1.
+
+Hiraoglu et al. ................ .. 716/5
+Chawla et al. .............. .. 327/538
+
+International Preliminary Report on Patentability for PCT/US2011/
+031482, Jan. 10, 2013, Tabula, Inc.
+
+* cited by examiner
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 1 0129
+
+US 8,650,514 B2
+
+v959m
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 2 0129
+
+US 8,650,514 B2
+
+\ 252
+
+Figure 2a
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 3 0129
+
+US 8,650,514 B2
+
+Figure 2b
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 4 0129
+
+US 8,650,514 B2
+
+\ 275
+
+Figure 2c
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 5 0129
+
+US 8,650,514 B2
+
+mmEzmE
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 6 0129
+
+US 8,650,514 B2
+
+an2%.E
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 7 0129
+
+US 8,650,514 B2
+
+kikibikikiyimy?l
+12121212
+
+A0
+
+B0
+
+A0
+
+B0
+
+A0
+
+B0
+
+A0
+
+B0
+
+4x Clock
+400
+
+/
+
+\\
+\
+
+\
+\
+
+405\
+
+. . . \I
+I
+/
+/
+I
+
+{I
+
+i 420
+
+450\
+((1,2),(1,2),(1,2),(1,2))+
+
+Figure 4
+
+4x Clock _
+
+J!
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 8 0129
+
+US 8,650,514 B2
+
+T1x
+
+1xC|oc
+1
+
+2
+
+I A1
+
+A2
+
+A0
+
+01 C)
+
+1
+
+2
+
+A4
+
+B0
+
+1
+
+A2
+
+A1
+
+B1
+
+r
+
+2
+
+A4
+
+1
+
+2
+
+A2
+
+A2
+
+A1
+
+B2
+
+A3
+\
+
+O\
+
+I A2
+
+\
+
+I
+
+\
+
+\
+
+I
+
+I
+
+/
+
+\
+
+\
+
+B3
+
+\\
+
+505
+
+#2 <32
+
+(1)
+
+450
+
+#w252
+
+((1,2),(1,2),(1,2),(1,2))+
+
+'
+
+Figure 5
+
+1xC|ock
+
+‘
+
+\
+
+. . .
+
+/
+
+/& 520
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 9 0129
+
+US 8,650,514 B2
+
+V
+
+A0
+
+B0
+
+4x Clock
+
+/
+
+A0
+
+B0
+
+A0
+
+B0
+
+A0
+
+B0
+
+600
+
+I,
+
+III’
+
+'1’
+
+610
+
+\\\\ \
+
+A0 0
+
+I
+
+000
+
+605
+
+/
+
+-T
+
+\
+
+\
+
+18
+\
+
+BO
+\
+\
+
+\\
+
+611/- ’
+
+620-]
+f 650
+
+((1,2),(1,2),(1,2),(1,2))+
+
+Figure 6
+— 4x Clock
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 10 0129
+
+US 8,650,514 B2
+
+".31
+
+A
+
+700
+
+\
+
+705
+
+f 650
+
+((1,2),(1,2),(1,2),(1,2))+
+
+\
+
+Figure 7
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 11 0129
+
+US 8,650,514 B2
+
+800
+
+K810
+
+[
+
+Identify region to rescale
+
+K 820
+
+V
+
+[Identify and resolve 0 degree crossing]
+00 3 O
+
+elk
+[
+t
+
+ent
+
+n%grew.sanAeIUtwaved“mamepm06amW
+
+Wa d
+
+S in a m d
+
+K 840
+
+Replicate region to be rescaled
+K 850
+
+V
+
+Set fractional phases of each
+
+sequential element
+
+e
+
+M. .u
+
+mmDrerw, omn %B
+arer
+cm
+m
+m
+a
+m
+m
+eO.
+08SCenua“.VnHSV"nb0wd.%v.ms %.muImS gba td O.9eInall
+.
+9
+Sp
+U
+|
+.Q
+.m
+n
+
+F[E
+
+DZC
+
+na
+
+OC.l
+
+8 867 0O
+
+(I5()6(I,
+Figure 8
+
+US. Patent
+
+Feb. 11, 2014
+
+US 8,650,514 B2
+
+Sheet 12 0f 29
+
+930
+
+935
+900
+
+/
+
+3-LUT
+910
+
+905
+EU
+
+GU
+
+GU
+
+GE
+
+GE
+
+GE
+
+GE
+
+GU
+
+GU
+
+WWW
+GE
+
+‘GU
+
+GE
+
+GE
+
+GD
+
+TIWFII
+GE
+
+GE
+
+T/WWI
+GE
+
+EU
+
+EU
+
+GU
+
+GE
+
+DU
+
+GE
+
+TIWW/
+GE
+
+GE
+
+GE
+
+Tlwrll
+GE
+
+GE
+
+EU
+
+EU
+
+GE
+
+GE
+
+WWW WWW WWW TIT/WI
+
+WWW
+GE
+
+GD
+
+Tlrlrll
+
+IWWWI
+GU
+
+GU
+
+TIFIFII IWWWI T/WWI
+
+WWW
+GE
+
+GU
+
+GE
+
+TIFIWI
+
+T/WWI
+
+EU
+
+WWW
+GE
+
+WWW
+
+Tit/WI
+
+T/WWI Tit/W Tlwrll
+
+WWW
+
+WWW
+
+T/WWI
+
+TIWFII WWW
+
+GU
+
+GU
+
+GE
+
+GU
+
+WWW
+
+WWW]
+
+T/WWI
+
+WWW
+
+GD
+
+GD
+
+GE
+
+GE
+
+GE
+
+GD
+
+GD
+
+GE
+
+GE
+
+GE
+
+GE
+
+GE
+
+CG
+
+CG
+
+CG
+
+GD
+
+GE
+
+CG
+
+CG
+
+CG
+
+GD
+
+GE
+
+GE
+
+CG
+
+CG
+
+GE
+
+GE
+
+GE
+
+GE
+
+GE
+
+GE
+
+GE
+
+GE
+
+GD
+
+GE
+
+GE
+
+GE
+
+GE
+
+WWW
+
+WWW
+
+TIT/WI
+
+Figure 9
+
+WWW
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 13 0129
+
+Figure 10
+
+US 8,650,514 B2
+
+US. Patent
+
+Feb. 11, 2014
+
+Sheet 14 0f 29
+
+US 8,650,514 B2
+
+1100
+
+RMUX
+
+RMUX
+
+/’I1'IO
+/
+
+ST Gen ST Gen
+
+CfgRAM
+
+ST Gen ST Gen
+
+IMUX-LUT lMUX-LUT
+IMUX-LUT lMUX-LUT
+
+CfgRAM
+
+CfgRAM
+IMUX-LUT lMUX-LUT/
+IMUX-LUT lMUX-LUT
+
+21322 21822
+
+CfQRAM \
+
+RMUX
+
+RMUX
+
+RMUX
+
+RMUX
+
+IMUX-LUT lMUX-LUT 213:: 212:: IMUX-LUT lMUX-LUT
+IMUX-LUT lMUX-LUT
+
+CfgRAM
+
+RMUX
+
+/11O5
+
+IMUX-LUT lMUX-LUT
+
+ST Gen ST Gen
+
+ST Gen ST Gen
+
+TILE
+
+Figure 11
+
+CfgRAM
+
+RIVIUX
+
+“15
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 15 0129
+
+US 8,650,514 B2
+
+1210
+
+1205
+A first set
+
+A second set
+
+of operations of operations
+Non Configurable lC that
+
+X MHZ
+
+X MHZ
+
+performs
+
+m
+
+E
+
+A third set of
+
+A fourth set
+
+a set ofXoperations
+MHZ
+at
+
+P I“.
+
+. t
+
+:d'.1:f0n
+Into
+' ere“
+
+operations
+of operations
+x MHz
+x MHz
+
+sets
+of
+
+1230
+
+1235
+
+operations
+
+Reconfigurable
+
+Reconfigurable
+
+Reconfigurable
+
+IC performing
+
+IC performing
+
+IC performing
+
+IC performing
+
+a first set
+
+a second set of
+
+a third set of
+
+a fourth set of
+
+of operations
+
+operations
+
+operations
+
+operations
+
+4X MHz
+
+4X MHz
+
+4X MHz
+
+4X MHz
+
+1st sub-cycle
+
+Reconfigurable
+
+| 2nd sub-cycle | 3rd sub-cycle I 4th sub-cycle
+Primary Cycle
+
+Figure 12
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 16 0129
+
+US 8,650,514 B2
+
+1300 \
+
+1310 \
+
+sub-cycle clock
+(at 4x userdesign clock frequency)
+
+'
+
+I sub-CV0Ie
+
+signal generator
+
+recon?guration
+signal (p
+1330 \
+
+1320 \
+
+"
+
+Con?guration at 0°
+Reconfigurable
+-
+
+Loglc
+
+<
+
+Context Switcher ‘
+
+1340
+
+\1360
+
+.
+Con? uration at 90°
+
+\
+
+g
+I
+Con?guration at 180
+
+\1362
+1364
+
+Con?guration at 270
+
+\1366
+
+Con?guration data storage
+\
+
+1350 J
+
+Reconfigurable
+Interconnect
+
+Figure 13
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 17 0129
+
+1360
+
+Con?guration at 0°
+
+1362
+
+/
+
+Con?guration at 90°
+
+Figure 14b
+
+US 8,650,514 B2
+
+US. Patent
+
+Feb. 11,2014
+
+Sheet 18 0129
+
+US 8,650,514 B2
+
+1364
+
+Con?guration at 180°
+
+Figure 14c
+
+1366
+
+Con?guration at 270°
+
+Figure 14d
+
+

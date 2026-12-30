@@ -1,0 +1,172 @@
+US 7,257,802 B2
+
+17
+
+both sides of the communication. These transactors may be
+broadly classified into two categories:
+
+a) Tasks that do not return any values to the HDL side may
+be classified as one-way task or non-blocking tasks.
+HDL side execution need not wait for such tasks, as
+they are only messages to the workstation. These tasks
+require a single transaction to be sent from the HDL
+side to the C side. Examples of such tasks are display
+tasks ($display, $write etc).
+
+b) Tasks that return values (such as Srandom, $fopen) may
+be classified as two-way tasks or blocking tasks. The
+HDL process that makes a blocking task call waits for
+its return before it resumes execution. Furthermore,
+such tasks use two transactions, one from the HDL side
+to the C side and the other from the C side to the HDL
+side that fetches the return values.
+
+FIGS. 9 and 10 depict examples of one-way and two-way
+
+system tasks, respectively.
+
+FIG. 11 illustrates an example of the system tasks infra-
+structure. On the reconfigurable hardware platform 201, an
+HDL transactor 1101 is coupled to all of the system tasks of
+the design 1102. At any point, the design 1102 can activate
+one or more system tasks. The HDL transactor 1001 uses an
+optimized queuing logic and sends tasks in series to the
+workstation 204. A C dispatcher receives these tasks and
+calls appropriate C functions. For example, a $display
+results in a printf (), whereas Srandom first generates a
+random number and then sends it back to the emulator. A call
+to a Srandom from the design 1102 puts the HDL transactor
+1101 in the blocking state. Note that the transactor 1102 also
+controls the bhvclk input to the design 1102, and in its
+blocking state, the HDL transactor 1101 disables the design
+1102. When a random number is received from the C side,
+the HDL transactor 1101 releases the blocking state and
+enables the bhvclk input.
+
+Up to now it has been described at a conceptual level how
+behavioral HDL is transformed into an intermediate RTL
+representation. An illustrative system that implements the
+transformations described previously may be created as
+shown in FIG. 17. Such a system takes the DUT (described
+in RTL HDL) and the testbench (described in behavioral
+HDL) and partitions the DUT into portions that need to
+execute on the emulator and portions that execute on the
+workstation. For the portions that execute on the emulator,
+the transformations described so far may be used to convert
+the behavioral HDL into an intermediate RTL representa-
+tion. This RTL representation is known as the Control Data
+Flow Graph (CDFG) in traditional RTL synthesis tools. The
+conversion involves an intermediate representation known
+as Behavioral Control Data Flow Graph which then may be
+converted into the CDFG. The RTL portions of the design
+may be directly converted into CDFG. This combined
+CDFG may then be taken through traditional RTL synthesis
+process and converted into emulation netlist. At this point,
+interface synthesis (transformations for the system tasks that
+require dynamic support from workstation) may be per-
+formed, and the interfaces for the two sides may be created
+that enables the communication between the workstation
+and the emulator when the design is simulated.
+
+5
+
+10
+
+20
+
+25
+
+40
+
+18
+
+What is claimed is:
+
+1. A method for verifying a circuit design by mapping a
+circuit design and an associated testbench onto a reconfig-
+urable hardware platform, said method comprising the steps
+of:
+
+synthesizing the circuit design into a structural model;
+
+mapping the structural model of the circuit design onto a
+
+reconfigurable hardware platform;
+transforming a behavioral model of a testbench into a
+structural model maintaining exact simulation seman-
+tics of the behavioral model, said structural model
+including a plurality of finite state machines (FSMs)
+corresponding to each time advancing and time non-
+advancing block of code in said behavioral model;
+
+mapping and executing said finite state machines onto the
+reconfigurable hardware platform,
+
+generating a global scheduler for synchronized execution
+
+of said finite state machines;
+
+automatically partitioning portions of said structural
+
+model of the testbench for execution on a sequential
+computation platform; and
+
+automatically synthesizing an interface for interaction
+
+between the reconfigurable hardware platform and the
+sequential computation platform to enable execution of
+said portions partitioned by the computation platform.
+
+2. The method as claimed in claim 1, wherein said circuit
+design is described in at least one of Verilog and VHDL.
+
+3. The method as claimed in claim 1, wherein the behav-
+ioral model of the testbench is described in Verilog.
+
+4. The method as claimed in claim 3, wherein the struc-
+tural model of the testbench is synchronous to a clock signal.
+
+5. The method as claimed in claim 3, wherein the struc-
+tural model of the testbench includes a register for main-
+taining simulation time.
+
+6. The method as claimed in claim 5, wherein the register
+updates non-monotonically relative to the clock signal.
+
+7. The method as claimed in claim 5, wherein during a
+least some cycles of the clock signal there is no change in the
+register.
+
+8. The method as claimed in claim 5, wherein during a
+least some cycles of the clock signal there is no change in the
+register due to triggering of an event(@) statement.
+
+9. The method as claimed in claim 5, wherein during a
+least some cycles of the clock signal there is no change in the
+register due to maturing of a wait statement.
+
+10. The method as claimed in claim 5, wherein during a’
+least some cycles of the clock signal there is no change in the
+register due to completion of an iteration of a zero time
+unbounded looping statement.
+
+11. The method as claimed in claim 3, wherein the
+simulation semantics are associated with ordering of events
+and signal assignments.
+
+12. The method as claimed in claim 11, wherein said
+signal assignments include at least one of a blocking delta
+delay, a non-blocking delta delay, and a #0 construct.
+
+13. The method as claimed in claim 1, wherein blocking
+and non-blocking assignments occur after blocking and
+non-blocking delta delays, respectively.
+
+14. The method as claimed in claim 1, wherein the
+simulation semantics are associated with procedural assign-
+ments on a register from multiple processes.
+
+15. The method as claimed in claim 1, wherein the
+simulation semantics are associated with force/release state-
+ments.
+

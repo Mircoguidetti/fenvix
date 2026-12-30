@@ -1,0 +1,143 @@
+US 2013/0179142 Al
+
+1,000 ns and 1,080 ns, respectively, the two transactions
+should match if their transaction semantics is the same. A
+mismatch, or difference, in the absolute simulation time
+between the expected transaction and the actual transaction
+may come from the inaccuracy of a model at a high abstrac-
+tion level or the loss of information by abstraction. Therefore,
+these factors are taken into account in matching between an
+expected value and an actual value. Also, between transac-
+tions at different abstraction levels or between a transaction at
+a specific abstraction level and an event sequence at an RTL,
+their appearing order as well as their simulation times can be
+different. For example, between a transaction T_timed={T1,
+T2, T3, T4} at a timed-transaction level and its refined trans-
+action T_ca={T3, T1, T4, T2} at a ca-transaction level where
+T3={t31, 132}, TI={t11, t12, 113, t14}, T4={T41, t42}, and
+T2={t21, t22, t23} (where tij is a cycle-unit ca-transaction,
+for example, timed-transaction T3 is made of two ca-transac-
+tions t31 and t32), simulation time is different. Accordingly,
+this factor needs to be considered in matching between an
+expected value and an actual value at a transaction level. Such
+a process of enhancing s-DCP accuracy using a transaction-
+level s-DCP is referred to as “s-DCP accuracy enhancement
+by transaction transformation”.
+
+[0247] Such s-DCP accuracy enhancement by a transaction
+transformation may be applied to dynamic information
+obtained from a simulation model at a high abstraction level
+during the execution ofa local simulation, in particular, when
+an s-DCP is a simulation model at the high abstraction level.
+[0248] According to the above-described simulation using
+expected inputs and expected outputs, the performance of
+distributed parallel simulation using at least two processors
+can be increased. In addition, even when simulation using a
+single processor, for example, which may include a multi-
+core from Intel Corporation, needs to be divided into at least
+two processes or threads, inter-process communication over-
+head and process synchronization overhead between the at
+least two processes or threads can be dramatically reduced.
+[0249] Even in distributed parallel simulation using
+expected inputs and outputs according to some embodiments
+of the inventive concept, if expected values are incorrect,
+conventional distributed parallel simulation using actual
+inputs and actual outputs is executed in the run-with-actual
+input/output mode. In this conventional distributed parallel
+simulation using actual inputs and actual outputs, as
+described above, excessive communication overhead may
+occur during communication. Methods of reducing the exces-
+sive communication overhead in such circumstances are
+described below.
+
+[0250] Infirst approach, actual inputs and actual outputs are
+used together with expected inputs and expected outputs in a
+distributed parallel simulation executed in the run-with-ac-
+tual input/output mode. Even when an expected output is
+different from an actual output, they are not entirely different
+but can be somewhat different. In other words, since an
+expected output is obtained from simulation of a model at a
+high abstraction level, the expected output is, if different, very
+partially different from an actual output during most of simu-
+lation time. Therefore, if values of the actual output different
+from the expected output and position information of the
+different values is transmitted instead of the entire actual
+output, then communication overhead between local simula-
+tions can be greatly reduced.
+
+[0251] The above approach is described in detail herein
+using the above-described example of communication in dis-
+
+Jul. 11, 2013
+
+tributed parallel simulation. In the example, for the distrib-
+uted parallel simulation for design in which 128-bit outputs
+A[127:0] and B[127:0] exist in a design object X, a 128-bit
+input C[127:0] exists in a design object Y, a 128-bit input
+D[127:0] exists in a design object Z, the output A[127:0] and
+the input C[127:0] are connected with each other, and output
+B[127:0] and the input D[127:0] are connected with each
+other, three local design objects for respective first through
+third local simulations are defined as the design object X, the
+design object Y, and the design object Z, respectively, through
+the partition.
+
+[0252] Itis assumed that zero-th bit A[0] among the 128 bits
+A[127:0] and tenth bit B[10] among the 128 bits B[127:0] are
+different between an actual output and an expected output.
+Instead of two data items of 128 bits corresponding to the
+entire actual outputs, only actual values different from the
+expected output and their position information, 1.e., the actua.
+value and position of the zero-th bit in vector A, and the actua.
+value and position of the tenth bit in vector B, are transmitted
+from the first local simulation to the second and third simu-
+lations, respectively.
+
+[0253] In general, when local design objects are defined
+through a partition for a distributed parallel simulation, con-
+nections among the local design objects can be complex. Thar
+is, a great number of signals can be used for the connection
+among the local design objects. In such a situation, transmit-
+ting only values ofan actual output different from an expected
+output in communication can provide for a very effective
+method with respect to the dramatic reduction of communi-
+cation overhead.
+
+[0254] A local simulation can receive only values of the
+actual output different from the expected output and combine
+the received values into the expected input already existing in
+the local simulation to completely reproduce the entire actual
+input. This can include an actual output in the point of view of
+a local simulation transmitting it and is an actual input in the
+point of view of a local simulation receiving it. The local
+simulation can use the reproduced actual input as its correct
+input.
+
+[0255] Ina distributed parallel simulation that does not use
+expected inputs and expected outputs, communication over-
+head among local simulations may be reduced by comparing
+current values with logic values used in previous communi-
+cation and transmitting only different value information and
+position information of a different value.
+
+[0256] This is described in detail using the above-described
+example. It is assumed that logic values are transmitted from
+design object X to design objects Y and Z at two consecutive
+simulation times of 1,000,000 ns and 1,000,002 ns through
+communication in a distributed parallel simulation. It is also
+assumed that a value transmitted from the vector A[127:0],
+ie., an output of design object X, to the vector C[127:0], i.e.,
+an input of design object Y, at the simulation time of 1,000,
+000 ns is a decimal number of 0, a value transmitted from the
+vector B[127:0], i-e., another output of design object X, to the
+vector D[127:0], ie., an input of design object Z, at the
+simulation time of 1,000,000 ns is also a decimal number of 0,
+a value transmitted from the vector A[127:0] to the vector
+C[127:0] at the simulation time of 1,000,002 ns is a decimal
+number of 1, anda value transmitted from the vector B[127:0]
+to the vector D[127:0] at the simulation time of 1,000,002 ns
+is a decimal number of 256.
+
+[0257] In this case, when the first local simulation having a
+design object X as a local design object communicates at the
+

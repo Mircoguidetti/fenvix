@@ -1,0 +1,157 @@
+US 7,512,728 B2
+
+21
+
+either combinational type or latch form of register type by
+language definition. Initialization code are treated as test-
+benches of initialization type.
+
+An always process that drives nets without using the nets is
+a test-bench of driver type. An always process that reads nets
+without driving the nets is a test-bench of monitor type. An
+always process with delay controls or multiple event controls
+are test-benches of general type.
+
+An always process with a single event control and driving
+asingle net can be one of the following: (1) Ifthe event control
+is edge-triggered event, then the process is an edge-triggered
+type register component. (2) Ifa net driven in a process is not
+defined in all possible execution paths, then the net is a latch
+type of register. (3) Ifa net driven ina process is defined in all
+possible execution paths, then the net is a combinational
+component.
+
+An always process with a single event control but driving
+multiple nets can be decomposed into several processes driv-
+ing each net separately to derive their respective component
+types separately. The decomposed processes can then be used
+to determine component type.
+
+Step 304 generates a software model for all HDL compo-
+nents, regardless of component type. With the appropriate
+user interface, the user is capable of simulating the entire
+circuit design using the complete software model. Test-bench
+processes are used to drive the stimulus input, test vector
+patterns, control the overall simulation, and monitor the simu-
+lation process.
+
+Step 305 performs clock analysis. The clock analysis
+includes two general steps: (1) clock extraction and sequen-
+tial mapping, and (2) clock network analysis. The clock
+extraction and sequential mapping step includes mapping the
+user’s register components into the SEmulation system’s
+hardware register model and then extracting clock signals out
+of the system’s hardware register components. The clock
+network analysis step includes determining primary clocks
+and derived clocks based on the extracted clock signals, and
+separating the gated clock network and gated data network. A
+more detailed description will be provided with respect to
+FIG. 16.
+
+Step 306 performs residence selection. The system, in con-
+junction with the user, selects the components for hardware
+models; that is, of the universe of possible hardware compo-
+nents that can be implemented in the hardware model of the
+user’s circuit design, some hardware components will not be
+modeled in hardware for a variety of reasons. These reasons
+include component types, hardware resource constraints (1.e.,
+floating point operations and large multiply operations stay in
+software), simulation and communication overhead (e.,
+small bridge logic between test-bench processes stay in soft-
+ware, and signals that are monitored by test-bench processes
+stay in software), and user preferences. For a variety of rea-
+sons including performance and simulation monitoring, the
+user can force certain components that would otherwise be
+modeled in hardware to stay in software.
+
+Step 307 maps the selected hardware models into a recon-
+figurable hardware emulation board. In particular, step 307
+maps takes the netlist and maps the circuit design into specific
+FPGA chips. This step involves grouping or clustering logic
+elements together. The system then assigns each group to a
+unique FPGA chip or several groups to a single FPGA chip.
+The system may also split groups to assign them to different
+FPGA chips. In general, the system assigns groups to FPGA
+chips. More detailed discussion will be provided below with
+respect to FIG. 6. The system places the hardware model
+components into a mesh of FPGA chips to minimize inter-
+chip communication overhead. In one embodiment, the array
+
+40
+
+35
+
+22
+
+comprises a 4x4 array of FPGAs, a PCI interface unit, and a
+software clock control unit. The array of FPGAs implements
+a portion of the user’s hardware circuit design, as determined
+above in steps 302-306 of this software compilation process.
+The PCI interface unit allows the reconfigurable hardware
+emulation model to communicate with the workstation via
+the PCI bus. The software clock avoids race conditions for the
+various clock signals to the array of FPGAs. Furthermore,
+step 307 routes the FPGA chips according to the communi-
+cation schedule among the hardware models.
+
+Step 308 inserts the control circuits. These control circuits
+include the I/O address pointers and data bus logic for com-
+municating with the DMA engine to the simulator (discussed
+below with respect to FIGS. 11, 12, and 14), and the evalua-
+tion control logic to control hardware state transitions and
+wire multiplexing (discussed below with respect to FIGS. 19
+and 20). As known to those ordinarily skilled in the art, a
+direct memory access (DMA) unit provides an additional data
+channel between peripherals and main memory in which the
+peripherals can directly access (i.e., read, write) the main
+memory without the intervention of the CPU. The address
+pointer in each FPGA chip allows data to move between the
+software model and the hardware model in light of the bus
+size limitations. The evaluation control logic is essentially a
+finite state machine that ensures that the clock enable inputs to
+registers to be asserted before the clock and data inputs enter
+these registers.
+
+Step 309 generates the configuration files for mapping the
+hardware model to FPGA chips. In essence, step 309 assigns
+circuit design components to specific cells or gate level com-
+ponents in each chip. Whereas step 307 determines the map-
+ping of hardware model groups to specific FPGA chips, step
+309 takes this mapping result and generates a configuration
+file for each FPGA chip.
+
+Step 310 generates the software kernel code. The kernel is
+
+a sequence of software code that controls the overall SEmu-
+lation system. The kernel cannot be generated until this point
+because portions of the code require updating and evaluating
+hardware components. Only after step 309 has the appropri-
+ate mapping to hardware models and FPGA chips occurred.
+More detailed discussion will be provided below with respect
+to FIG. 5. The compilation ends at step 311.
+As mentioned above with respect to FIG. 4, the software
+kernel code is generated in step 310 after the software and
+hardware models have been determined. The kernel is a piece
+of software in the SEmulation system that controls the opera-
+tion of the overall system. The kernel controls the execution
+of the software simulation as well as the hardware emulation.
+Because the kernel also resides in the center of the hardware
+model, the simulator is integrated with the emulator. In con-
+trast to other known co-simulation systems, the SEmulation
+system in accordance with one embodiment of the present
+invention does not require the simulator to interact with the
+emulator from the outside. One embodiment of the kernel is a
+control loop shown in FIG. 5.
+
+Referring to FIG. 5, the kernel begins at step 330. Step 331
+evaluates the initialization code. Beginning at step 332 and
+bounded by the decision step 339, the control loop begins and
+cycles repeatedly until the system observes no active test-
+bench processes, in which case the simulation or emulation
+session has completed. Step 332 evaluates the active test-
+bench components for the simulation or emulation.
+
+Step 333 evaluates clock components. These clock com-
+ponents are from the test-bench process. Usually, the user
+dictates what type of clock signal will be generated to the
+simulation system. In one example (discussed above with

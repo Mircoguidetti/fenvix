@@ -1,0 +1,193 @@
+US 8,941,409 B2
+
+3
+
+Tn some embodiments, the configurable storage element in
+the routing fabric performs both routing and storage opera-
+tions by a parallel distributed path that includes a clocked
+storage element and a bypass connection. In some embodi-
+ments, the configurable storage element perform both routing
+and storage operations by a pair of master-slave latches but
+without a bypass connection. The routing fabric in some
+embodiments supports the borrowing of time from one clock
+cycle to another clock cycle by using the configurable storage
+element that can be configure to perform both routing and
+storage operations in different clock cycles. In some embodi-
+ments, the routing fabric provide a low power configurable
+storage element that includes multiple storage elements that
+operates at different phases of a slower running clock.
+
+In addition to having storage elements, the configurable
+routing fabric of some embodiments further includes arith-
+metic elements that can configurably perform arithmetic
+operations such as add and compare. The arithmetic element
+in some embodiments does use any configurable logic cir-
+cuits outside of the routing fabric to perform its arithmetic
+operation.
+
+The routing fabric in some embodiments provides a run-
+time power-saving circuit that forces configurable routing
+circuits in the fabric to select a quiet path. In some embodi-
+ments, the run-time flicker prevention circuit provides a“con-
+sort” signal that, when asserted, forces a row of configurable
+circuits into their “init” state. Some embodiments identify the
+“consort” signal as a user signal is able to indicate whether the
+row of configurable circuits is active during certain clock
+cycles.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+The novel features of the invention are set forth in the
+appended claims. However, for the purpose of explanation,
+several embodiments of the invention are set forth in the
+following figures.
+
+FIG. 1 illustrates an example ofa configurable logic circuit.
+
+FIG. 2 illustrates an example ofa configurable interconnect
+circuit.
+
+FIG. 3A illustrates a portion of a prior art configurable IC.
+
+FIG. 3B illustrates an alternative way of constructing half
+a slice in a logic circuit of FIG. 3A.
+
+FIG. 4 illustrates a configurable circuit architecture that is
+formed by numerous configurable tiles that are arranged in an
+array with multiple rows and columns of some embodiments.
+
+FIG. 5 provides one possible physical architecture of the
+configurable IC illustrated in FIG. 4 of some embodiments.
+
+FIG. 6 illustrates the detailed tile arrangement of some
+embodiments.
+
+FIG. 7 illustrates an example ofa sub-cycle reconfigurable
+IC of some embodiments.
+
+FIG. 8 illustrates two multiplexers of some embodiments
+used for retrieving configuration data.
+
+FIG. 9 illustrates a multiplexer of some embodiments that
+uses tri-state inverters.
+
+FIG. 10 illustrates a multiplexer of some embodiments that
+uses tri-state inverters with shared control signals.
+
+FIGS. 11A and 11B illustrate circuit level representations
+for tri-state inverters of some embodiments.
+
+FIG. 12 illustrates the operations of storage elements
+within the routing fabric of a configurable IC of some
+embodiments.
+
+FIG. 13 illustrates placement of storage elements within
+the routing fabric ofa configurable IC of some embodiments.
+
+FIG. 14 illustrates routing circuit with a storage element at
+its output stage for some embodiments.
+
+30
+
+40
+
+50
+
+60
+
+4
+
+FIG. 15 illustrates a circuit level implementation of a rout-
+ing circuit with a storage element at its output stage.
+
+FIG. 16 illustrates a routing circuit with two storage ele-
+ments at its output stage for some embodiments.
+
+FIG. 17 illustrates a circuit level implementation of a rout-
+ing circuit with two storage elements at its output stage.
+FIG. 18 illustrates a storage element at input of a routing
+circuit.
+
+FIG. 19 illustrates a circuit level implementation of a rout-
+ing circuit having a storage element at its input stage.
+
+FIG. 20 illustrates a routing fabric section that includes a
+parallel distributed path.
+
+FIG. 21 illustrates a parallel distributed output path for
+configurably providing a pair of transparent storage elements.
+FIG. 22 illustrates an example implementation for the cir-
+cuit of FIG. 21 of some embodiments.
+
+FIG. 23 illustrates a parallel distributed output path for
+configurably providing a pair of transparent storage elements
+that are control by different sets of configuration data.
+
+FIG. 24 illustrates a parallel distributed output path for
+configurably providing a pair of transparent storage elements
+and a bypass connection.
+
+G. 25 illustrates an example implementation for the cir-
+cuit of FIG. 24 of some embodiments.
+
+FIG. 26 illustrates an example in which different delays are
+introduced in different configuration data retrieval paths.
+FIG. 27A illustrates different examples of clock and con-
+figuration data signals that may be used to drive circuits of the
+Ic.
+FIG. 27B illustrates the operations of clocked storage ele-
+ments within the routing fabric of a configurable IC of some
+embodiments.
+
+FIG. 28 illustrates placement of clocked storage elements
+within the routing fabric of a configurable IC of some
+embodiments.
+
+FIG. 29 illustrates alternative embodiments of clocked
+storage elements placed within the routing fabric of a config-
+urable IC of some embodiments.
+
+FIG. 30 illustrates the configuring of a configurable
+clocked storage element of some embodiments.
+
+FIG. 31A illustrates a transparent storage element placed
+between a first circuit’s output and a second circuit’s input of
+some embodiments.
+
+FIG. 31B illustrates the operation of the circuit from FIG.
+31A where the output is latched and unlatched in alternating
+reconfiguration cycles of some embodiments.
+
+FIG. 31C illustrates the operation of the circuit from FIG.
+31A where the output is latched for multiple reconfiguration
+cycles of some embodiments.
+
+FIG. 32 illustrates the timing of the circuit from FIG. 314A
+under the operating conditions described by FIG. 31B of
+some embodiments.
+
+FIG. 33 illustrates the timing of the circuit from FIG. 31A
+under the operating conditions described by FIG. 31C of
+some embodiments.
+
+FIG. 34A illustrates a clocked storage element placed
+between a first circuit’s output and a second circuit’s input of
+some embodiments.
+
+FIG. 34B illustrates the operation of the circuit from FIG.
+34A of some embodiments.
+
+G. 35 illustrates the timing using different embodiments
+of the circuit from FIG, 34A of some embodiments.
+
+FIG. 36 illustrates a configurable clocked storage element
+placed between a first circuit’s output and a second circuit’s
+input of some embodiments.
+
+FIG. 37 illustrates the timing of the circuit from FIG. 36
+using different configuration data of some embodiments.
+
+a
+
+ial
+

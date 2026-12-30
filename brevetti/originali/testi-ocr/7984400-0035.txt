@@ -1,0 +1,152 @@
+US 7,984,400 B2
+
+21
+
+stage 2 register 512. The bit of stage 2 register 512 is available
+to serial out circuit 516 which operates in response to JTAG
+signals.
+
+Although design registers Al and B1 may receive bits from
+register input signals Al and B1 with each cycle of clock A
+and clock B, respectively, the stage 1 and 2 registers 488, 492,
+508, and 512 only latch new signals when they are enabled
+through a register enable signal from zero detect circuitry
+484. This enabling happens as follows. A counter 482 counts
+with each cycle of clock A and has a count length equal to a
+recall length. In the example, the recall length is a count
+length of 1000 (in this example, 1000 clock cycles of clock
+A). When counter 482 counts down from the count length to
+zero, zero detect circuitry 484 asserts the recall register
+enable signal which enables stage 1 registers 488 and 508 and
+stage 2 register 492 and 512. Counter 482 goes back to the
+full-depth count minus one after reaching zero. Accordingly,
+every 1000 clock cycles of clock A, stage 1 and 2 registers 488
+and 492 receive the register value of the previous stage. That
+is, stage 2 register 492 receives the register value of stage 1
+register 488, and stage 1 register 488 receives the register
+value of design register Al. Thus, at the moment the zero
+detect circuit 484 provides the enable signal, stage 1 register
+488 will hold the current value of the design register Al and
+stage 2 register 492 will hold the register value of design
+register Al from 1000 clocks cycles previous. Likewise,
+when the enable signal is asserted, stage 1 register 508 latches
+the current register value of design register B1, and stage 2
+register 512 receives the register value of stage 1 register 508,
+which was the register value of design register B1 1000 clock
+A cycles previous.
+
+When a trigger condition happens, the trigger signal
+freezes counter 482 so that the register values of stage 1 and
+2 registers 488, 492, 508, and 512 do not change. As an
+example, assume the zero detect circuitry 482 enables the
+register enable signal so that stage 1 and 2 registers 488, 492,
+508, and 512 are updated. Then, 55 clocks later a trigger
+signal freezes counter 482 so that the count of the counter is
+1000-1 -55=944. From the count of 55, the system can know
+that the value in the stage 1 registers 488 and 508 are from 55
+clock cycles previous and the value in the stage 2 registers 492
+and 512 are from 1055 clock cycles previous. Counter read &
+serial out 490 circuit provides the count value for use by a
+control circuitry (FIG. 25).
+
+The trigger signal(s) in FIG. 25 is the same as in FIG. 24 so
+memories Al and B1 are frozen at the same time as are stage
+1 and 2 registers 488, 492, 508, and 512. Since the memory
+input FIFO is twice the depth of the specified number of clock
+cycles, the content of the replicated memory is the same as in
+the design memory from 2000 cycles prior to the time of the
+trigger. In some embodiments, the number of clock cycles can
+be specified by a designer. Since stage 2 register 492 has the
+register value of design register Al from 1055 cycles previ-
+ous, JTAG control signals advance the content of replicated
+memory Al to the same clock cycle by advancing FIFO 450
+by 945 clock cycles (2000-1055=945) to provide the contents
+of the FIFO 450 for these 945 clock cycles to replicated
+memory Al through recall control circuit 454. Note that not
+all (if any) of these memory clock cycles actually perform a
+memory write cycle—meaning the memories do not neces-
+sarily change with each clock cycle. At the end of the 945
+cycles, replicated memory A1 isa snapshot of design memory
+Al from 1055 cycles previous. This matches the clock cycle
+time of stage 2 registers 492 and 512.
+
+The circuit shown in FIG. 25 illustrates an exemplary
+embodiment, and other variations are within the scope of the
+present invention. For example, the snapshot registers can be
+
+22
+
+clocked by clock B, or the snapshot registers can be clocked
+by a snapshot pulse generator without the enabling port.
+
+FIG. 26 illustrates a clock A domain input FIFO 520
+clocked by clock A and a clock B domain input FIFO 522
+clocked by clock B. FIFO 520 receives the memory data tha
+is received by design memory Al and FIFO 450 in FIG. 24
+and design register Al in FIG. 26. FIFO 522 receives the
+memory data that is received by design memory B1 and FIFO
+460 in FIG. 24 and design register B1 in FIG. 26. The depth of
+FIFO 520 may match the depth of FIFO 450 in FIG. 24 and
+the depth of FIFO 522 may match the depth of FIFO 460 in
+FIG. 26. In the example, the outputs of FIFO 520 and 522 do
+not feed design logic, but could in other embodiments.
+
+FIFOs 520 and 522 stop receiving input signals in response
+to the trigger signal. JTAG control signals from JTAG control
+logic 420 (FIG. 21) cause certain of the input data to be
+written out through serial-out control 524 as TdoA inputs and
+TdoB inputs. Contents of FIFOs 520 and 522 for the time
+after the trigger condition are provided as input signals. In the
+example, that would be for the most recent 1055 cycles of
+input signals for FIFO 520 and a related number for FIFO
+522. In some embodiments, this may involve a pointer or
+other mechanism in FIFO 520 being advanced by 945 cycles
+and FIFO 522 being advanced by an amount to arrive at the
+same position.
+
+At this point, contents of replicated memory Al and B1 and
+stage 2 registers 492 and 512 can be provided under JTAG
+control as initial condition signals, and contents of input
+FIFOs 520 and 522 can be provided under JTAG control as
+input signals. There may be additional replicated memories
+(or other forms of memory) and stage 2 registers that provide
+additional portions of the initial condition signals, and there
+may be additional FIFOs to provide additional input signals
+for particular simulations. As noted, other memories such as
+Xilinx SRLs (shift registers) in the user design may also be
+replicated in the same fashion as is done for the memory
+discussed above. In some embodiments, the contents of the
+SRL can be retrieved through controlling its input manipu-
+lated by the JTAG control signals. As an example, the conten’
+of the SRL also may be 2000 clocks behind the design SRL.
+
+Even though some of the illustrated memory and register
+units and FIFOs in FIGS. 24-26 are clocked by clock A and
+others clocked by clock B, there is not a problem with syn-
+chronizing up the different components. Rather, the initia:
+conditions and input signals are merely output for use.
+
+There are various ways in which the snapshot solutions can
+be implemented. For example, a system that includes cir-
+cuitry like that of FIG. 26 may include only a single stage o
+snapshot registers (that is, only stage 1 register 488 and no
+also stage 2 register 492). A system that includes circuitry like
+that of FIG. 26 may include more than two stages of snapsho
+registers (for example, stage 1 register 488, stage 2 register
+492, and a stage 3 registers (not shown)). In above example,
+FIFO 450 twice the maximum recall look back length, but in
+other embodiments it could be other lengths such as more
+than twice the maximum recall look back length.
+
+An exemplary embodiment of the snapshot solution can
+include snapshot registers for selected registers (or memory
+or any storage element) of the design module. In an aspect, all
+registers are replicated. In another aspect, only selected reg-
+isters are replicated. The replicated module also includes
+delay circuit, for example, a FIFO, to store the input data of
+the design module. The depth of the delay circuit should be
+adequate for the period of the snapshot pulse. If there is a
+plurality of snapshot registers for each design register, the
+depth of the delay circuit is a multiple of the snapshot period.
+Replicated circuit for the selected memory portions of the
+

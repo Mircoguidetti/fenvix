@@ -1,0 +1,160 @@
+US 8,941,409 B2
+
+27
+inverter 2230, the second transmission gate 2255, and the
+second pair of NAND gates 2260 and 2265.
+
+In section 2275, the tri-state inverter 2225 drives the output
+of multiplexer 2210 to one of the inputs of NAND gate 2250,
+which in turn drives it to NAND gate 2245, The NAND gate
+2250 has another input that is driven by an active-low set
+signal, while the NAND gate 2245 has another input that is
+driven by an active low reset signal. The NAND gate 2245 in
+turn drives the transmission gate 2240. The output of trans-
+mission gate 2240 shares the same wire as the output of
+tri-state inverter 2225 to form an input of the NAND gate
+2250.
+
+The first inverter pair 2235 supplies the original and the
+negative value of a configuration signal C, to the circuits in
+sections 2275 and 2280. The transmission gate 2240 is
+enabled by the configuration signal C,. When the signal C, is
+high, the transmission gate 2240 conducts current. When the
+signal C, is low, the transmission gate 2240 is in high imped-
+ance state, effectively removing the output from the transmis-
+sion gate 2240. The negative value of configuration signal C,
+controls tri-state inverter 2225. When the signal C, is low, the
+tri-state inverter 2225 is turned on. When the signal C, is high,
+the tri-state inverter 2225 is turned off.
+
+Because the configuration signal C, enables the transmis-
+sion gate 2240 while the inverted version of the configuration
+signal C, enables tri-state inverter 2225, the transmission gate
+2240 and the tri-state inverter 2225 will not conduct current at
+the same time.
+
+The section 2275 includes a storage element that is con-
+trolled by set and reset signals. When the set and reset signals
+are both high (i.e., de-asserted, since set and reset are both
+active low signals in this example), whatever value comes in
+as input of NAND gate 2250 will reach the input of transmis-
+sion gate 2240. So for the configurable storage element in
+section 2275 to function normally (i.e., storing or passing
+signals from source to destination), the set and reset signals
+must remain high (1.e., inactive).
+
+In section 2280, the tri-state inverter 2230 drives the output
+of multiplexer 2210 to one of the inputs of NAND gate 2265,
+which in turn drives it to NAND gate 2260. The NAND gate
+2265 has another input that is driven by an active-low set
+signal, while the NAND gate 2260 has another input that is
+driven by an active-low reset signal. The NAND gate 2260 in
+turn drives the transmission gate 2255. The output of trans-
+mission gate 2255 shares the same wire as the output of
+tri-state inverter 2230 to form an input of the NAND gate
+2265.
+
+The transmission gate 2255 is enabled by the negative
+value of configuration signal C,. When the signal C, is low,
+the transmission gate 2255 conducts current. When the signal
+C, is high, the transmission gate 2255 is in high impedance
+state, effectively removing the output from the transmission
+gate 2255. The original value of configuration signal C, con-
+trols tri-state inverter 2230. When the signal C, is high, the
+tri-state inverter 2230 is turned on. When the signal C, is low,
+the tri-state inverter 2230 is turned off.
+
+Because the inverted version of the configuration signal C,
+enables the transmission gate 2255 while the configuration
+signal C, enables tri-state inverter 2230, the transmission gate
+2255 and the tri-state inverter 2230 will not conduct current at
+the same time.
+
+The section 2280 also includes a storage element that is
+controlled by set and reset signals. When the set and reset
+signals are both high (i.e., de-asserted, since set and reset are
+both active low signals in this example), whatever value
+comes in as input of NAND gate 2265 will reach the input of
+transmission gate 2255. So for the configurable storage ele-
+
+=
+ca
+
+w
+2
+
+28
+
+ment in section 2280 to function normally (i.e., storing or
+passing signals from source to destination), the set and reset
+signals must remain high.
+
+When the configuration signal C, is changed to high, the
+tri-state inverter 2230 is enabled while the transmission gate
+2255 is disabled. At the same time, the tri-state inverter 2225
+is disabled while the transmission gate 2240 is enabled. As a
+result, the current output of multiplexer 2210 passes transpar-
+ently through the circuit section 2280 and drives one input of
+the destination multiplexer 2220, while the previous output
+(the one before C, turned high) of multiplexer 2210 is stored
+in the configurable storage element in section 2275 and drives
+another input of the destination multiplexer 2220.
+
+Similarly, when the configuration signal C, is changed to
+low, the tri-state inverter 2225 is enabled while the transmis-
+sion gate 2240 is disabled. At the same time, the tri-state
+inverter 2230 is disabled while the transmission gate 2255 is
+enabled. As a result, the current output of multiplexer 2210
+passes transparently through the circuit section 2275 and
+drives one input of the destination multiplexer 2220, while the
+previous output (the one before C, turned low) of multiplexer
+2210 is stored in the configurable storage element in section
+2280 and drives another input of the destination multiplexer
+2220.
+
+The destination multiplexer 2220 is a 2:1 multiplexer. A
+configuration signal C, is supplied by the second inverter pair
+2270 and controls the output of the destination multiplexer
+2220. The output of 2220 is either the current output of source
+multiplexer 2210 passed transparently through one of the
+configurable storage elements, or the previous output of
+source multiplexer 2210 stored in another configurable stor-
+age element.
+
+It will be evident to one of ordinary skill in the art that the
+various components and functionality of FIG. 22 may be
+implemented differently without diverging from the essence
+of the invention. For example, other implementations of a
+latch may replace the configurable storage elements
+described in sections 2275 and 2280.
+
+In some ICs, the rising edge of the configuration signal C,
+is slower than its falling edge. For those ICs, closing the
+configurable storage element in section 2275 or 2280 on the
+rising edge of configuration signal C, will cause a hold time
+violation because the output of the multiplexer 2210 would
+have already changed before the rising edge of C,. Unfortu-
+nately, at any given time, one of the configurable storage
+elements in sections 2275 and 2280 will close on the rising
+edge of configuration signal C,. In order to mitigate the
+potential hold time violation, a delay chain (e.g., one that
+includes one or more inverters) is inserted in some embodi-
+ments into the data path between the output of multiplexer
+2210 and the inputs to tri-state inverters 2225 and 2230. In
+some embodiments, instead of inserting a delay chain into the
+data path following the output of the multiplexer 2210, a
+delay chain 2285 is inserted into the configuration retrieval
+circuitry of multiplexer 2210.
+
+FIG. 23 illustrates a parallel distributed output path for
+configurably providing a pair of transparent storage elements
+that are control by different set of configuration data. FIG. 23
+illustrates a routing fabric section 2360 that performs routing
+and storage operations by distributing an output signal of a
+routing circuit 2310 through a PDP to a first input of a desti-
+nation 2340. The PDP includes a first path and a second path.
+The first path 2320 of the PDP passes the output of the routing
+circuit 2310 through a controllable storage element 2305,
+where the output may be optionally stored (e.g., when the
+storage element 2305 is enabled) before reaching a first input
+of the destination 2340. The storage operation of the control-

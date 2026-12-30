@@ -1,0 +1,40 @@
+U.S. Patent Mar. 20, 2012
+
+2500
+
+oa
+Storage Element
+BL 2520a_—=w&BL
+
+Po
+D 1*Stage D
+
+Q 2530a
+7
+
+D 24 Stage D
+
+Q
+
+Q 2540a
+
+INO
+
+: Decoder
+i 2510c
+
+Configurable Circuits
+
+2550
+
+Sheet 42 of 69
+
+Figure 25C
+
+2560
+
+| | 0 |
+po | 1 |
+Life |
+
+US 8,138,789 B2

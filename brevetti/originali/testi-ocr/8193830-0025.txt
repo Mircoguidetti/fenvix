@@ -1,0 +1,25 @@
+U.S. Patent Jun. 5, 2012 Sheet 19 of 21 US 8,193,830 B2
+
+Instruction 1
+Instruction 2
+
+Microprocessor
+3000
+
+Instruction 3
+
+Instruction N
+
+Memory 3010 q
+
+Processor
+3205
+
+Tar eS:
+
+Memory
+3210
+
+eae evermore.
+
+~ Figure 32

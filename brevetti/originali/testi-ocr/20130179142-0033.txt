@@ -1,0 +1,46 @@
+Patent Application Publication
+
+Jul. 11,2013 Sheet 32 of 37
+
+FIG. 27A
+
+Set current simulation time to 0
+
+1. Generate current simulation time information
+should be generated at current
+
+2, Generate checkpoint if checkpoint
+simulation time and checkpoint has not been generated earlier
+e of local simulation is equal to
+
+3. Go to R when current simulation tim
+actual forward time and go to E when the current simulation time is equal
+
+to or greater than simulation end time
+nput to obtain actual output and
+
+4, Perform simulation using expected i
+compare actual output with expected output
+
+$498
+
+US 2013/0179142 Al
+
+No
+
+$502
+$504 $506
+Set current Is match
+simulation time |_Yes between actual output
+to event time of and expected output
+actual output detected?
+$508
+
+Temporarily stop simulation and transmit information indicating there is
+rollback possibility and current simulation time (i.e., possible rollback time)
+to S/W server module
+$510
+a
+
+Obtain actual rollback time/actual roll-forward time from S/W server module
+

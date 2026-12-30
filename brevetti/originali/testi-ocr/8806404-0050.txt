@@ -1,0 +1,171 @@
+US 8,806,404 B2
+
+27
+
+sub-cycles, there will be two transitions from one configura-
+tion to another. There will be a transition from configuration
+Ato configuration B, and a transition from configuration B to
+configuration A.
+
+Once the routing process 1600 finishes setting (at 1650) the
+configurations for the unused sub-cycles of each configurable
+circuit, the process 1600 ends. In some embodiments, the
+placement and routing processes start with processes 1500
+and 1600 and then continue as described in section V1., below.
+
+The placement and routing processes of some embodi- 1
+ments run iteratively. The routing process may result in a
+situation where placed LUTs need to be moved. The routing
+process determines the routing fora layout to be implemented
+on a particular reconfigurable IC. Any particular reconfig-
+urable IC has finite routing resources. Therefore, forexample, 1
+if too many LUT configurations are placed in a particular part
+of the layout, the routing process may not have enough avail-
+able routing capacity to handle all the placed LUTs. Changing
+the placement of some of the LUT configurations may resolve
+the issue. The placement and routing processes of some
+embodiments have other reasons for adjusting the placement
+of LUT configurations after the routing process. For example,
+adjusting the placement of LUTs may result in a need for
+more rerouting, so the placement and routing processes may
+run to replace and re-route a layout multiple times.
+
+Some embodiments provide a separate post-placement and
+routing process for “cleaning up” any issues caused by the
+original placement and routing. Furthermore, as described in
+section VI, below, some embodiments may provide programs
+that perform other processes that affect placement and routing
+after the main placement and routing processes are finished.
+
+The placement process 1500 and the routing process 1600
+of some embodiments consider more than one reconfigurable
+circuit (as a potential location to place a configuration) when
+determining the increased or decreased cost of changing the
+configuration of a circuit from one sub-cycle to the next. The
+placement and routing processes of some such embodiments
+consider all configurable circuits in a particular group of
+configurable circuits (as potential locations to place a con-
+figuration). The placement and routing processes of some 4
+embodiments that do this are further described in section
+IV.D., below. In some such embodiments, the placement pro-
+cess 1500 and routing process 1600 impose a higher cost for
+adding circuits that are in rows with fewer reconfigurations
+(e.g., mostly empty rows). In some embodiments, the cost of 4
+adding reconfigurations of the first n LUTs in a particular
+group in a sub-cycle are increased relative to the cost of
+adding the last m LUTs in the particular group in that sub-
+cycle.
+
+The placement and routing processes of some embodi-
+ments fill-in the “don’t care” configurations with configura-
+tion values that are the same as the configuration values in a
+previous or a subsequent sub-cycle. Because of the filled-in
+configurations, the configuration bit values do not change
+from one sub-cycle to the next during the operation of the IC.
+That is, when the IC is running, the values in those configu-
+ration cells are the same for those sub-cycles.
+
+FIG. 17 illustrates multiple configurations for unused sub-
+cycles that minimize configuration bit changes. The configu-
+ration bit changes are minimized in each of the examples. The 6
+placement and routing processes of various embodiments
+configure the unused sub-cycles for a configurable circuit in
+different manners. Furthermore, in some cases, the placement
+and routing processes of a single embodiment may configure
+the unused sub-cycles differently depending on the cireum-
+stances. The figure provides some examples of setting con-
+figurations for configurable circuits that are unused in various
+
+2:
+
+5
+
+6
+
+5
+
+0
+
+5
+
+2
+
+5
+
+0
+
+5
+
+28
+
+sub-cycles. However the examples are not exhaustive. The
+number of possible examples of configurations of unused
+sub-cycles with two or more used sub-cycles and one or more
+unused sub-cycles is larger than is shown here. Accordingly,
+other examples of filling in configurations are within the
+scope of the invention.
+
+FIG. 17 includes configuration sets 1710, 1720, 1730, and
+1740 planned in the layout for reconfigurable circuit 1750.
+The configuration sets 1710-1740 show the planned configu-
+rations of a reconfigurable circuit with 8-configuration bits
+over eight sub-cycles. The sub-cycles are indicated in FIG. 17
+and in some other figures and in some places in the text by the
+letters “SC” followed by a number identifying the particular
+sub-cycle (e.g., “SCO” represents sub-cycle 0). The configu-
+ration sets 1710-1740 represent data in a layout being gener-
+ated by the placement process. They are presented in columns
+(labeled BO to B7 for “bit 0” to “bit 7”) connected to recon-
+figurable circuit 1750 to conceptually illustrate that the data
+in the layout will eventually be used to configure actual cir-
+cuits. Configuration set 1710 shows the configuration as set in
+the layout before operation 1550 (or 1650 if the circuit is a
+routing circuit). Configuration sets 1720-1740 show possible
+configurations defined in the layout by operation 1550 or
+1650.
+
+Configuration set 1710 shows that the placement and rout-
+ing process has determined that the configurable circuit must
+be in configuration “A” in sub-cycle 3, and in configuration
+“B” in sub-cycle 6. In this figure, “A” and “B” represent two
+sets of configuration data that are different from each other.
+All “A” values ina given column are the same as the other “A”
+values in the same column, but not necessarily the same as the
+“A” values in the other columns. Similarly, all “B” values in
+a given column are the same as the other “B” values in the
+same column, but not necessarily the same as the “B” values
+in the other columns. The placement and routing processes
+have not determined a configuration for the configurable cir-
+cuit in sub-cycles 0-2, 4-5, or 7. Accordingly, set 1710 shows
+these sub-cycles as “u’’ (unused). Given the cyclical nature of
+the reconfigurable circuits, in the actual operation of an IC, a
+sub-cycle 0 follows a sub-cycle 7 of a previous user design
+clock cycle. In configuration set 1710, the configuration tran-
+sitions four times, from unconfigured to “A” (sub-cycle 2 to
+sub-cycle 3), from “A” to unconfigured (sub-cycle 3 to sub-
+cycle 4), from unconfigured to “B” (sub-cycle 5 to sub-cycle
+6), and from “B” to unconfigured (sub-cycle 6 to sub-cycle 7).
+
+Since the configurations in all sub-cycles except sub-cycle
+3 and sub-cycle 6 are don’t-cares in this example, the con-
+figuration in those sub-cycles will not affect the user design.
+Since the configuration will not affect the user design, the
+placement process 1500 (or routing process 1600) will set (at
+1550 or 1650) the configurations of the unused sub-cycles to
+a configuration that reduces power use. In some embodi-
+ments, the placement or routing process fills in the unconfig-
+ured values with the configurations of “A” and “B” to reduce
+the number of transitions from one configuration to another.
+At some point after sub-cycle 3 and before sub-cycle 6, the
+configurable circuit must be reconfigured from “A” to “B”.
+Similarly, at some point after sub-cycle 6 and before sub-
+cycle 3 (of the next user design clock cycle), the configurable
+circuit must be reconfigured from “B” to “A”. The placement
+and routing processes of some embodiments determine in
+which sub-cycle to reconfigure a reconfigurable circuit on a
+case by case basis. Configuration sets 1720-1740 show some
+possible sequences of sub-cycle reconfigurations that all
+reduce the number of reconfigurations from four to two.
+
+Set 1720 shows the results of operation 1550/1650 if the
+earliest used configuration determines the configuration in

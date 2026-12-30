@@ -1,0 +1,18 @@
+U.S. Patent Mar. 31, 2009 Sheet 86 of 102 US 7,512,728 B2
+
+RCC System
+
+RCC Computing System RCC Hardware Accelerator
+
+2601
+CPU Array of
+Reconfigurable
+
+2602 Logic Elements
+‘otcts |
+2603 Pp
+Test Bench
+DUT modeled
+2604 in hardware
+
+FIG. 83

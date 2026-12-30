@@ -1,0 +1,551 @@
+US007984400B2
+
+(12) United States Patent
+
+(10) Patent N0.:
+(45) Date of Patent:
+
+Maixner et al.
+
+(54)
+(75)
+
+(58)
+
+TECHNIQUES FOR USE WITH AUTOMATED
+CIRCUIT DESIGN AND SIMULATIONS
+
+US 7,984,400 B2
+*Jul. 19, 2011
+
+Field of Classi?cation Search ............ .. 716/1, 4*5,
+
+716/17*18,10(%104,106*108,110*113,
+716/136; 703/13*18
+See application ?le for complete search history.
+
+Inventors: Richard C. MaiXner, West Linn, OR
+
+(US); Mario Larouche, Portland, OR
+(US); Chun Kit Ng, Portland, OR (US);
+
+(56)
+
+References Cited
+
+Kenneth S. McElvain, Menlo Park, CA
+U.S. PATENT DOCUMENTS
+l/l997 AgarWal et a1.
+
+(Us)
+
+5,596,742 A
+
+(73) Assignee: Synopsys, Inc., Mountain View, CA
+(Us)
+
+(Continued)
+FOREIGN PATENT DOCUMENTS
+
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+EP
+
+1 441 296
+
+This patent is subject to a terminal dis
+claimer.
+
+OTHER PUBLICATIONS
+PCT Invitation to Pay Additional Fees, PCT/US2008/005989, Oct.
+13, 2008, 6 pages.
+
+(21) Appl. N0.: 12/117,705
+(22) Filed:
+
+(Continued)
+
+May 8, 2008
+
+(65)
+
+Primary Examiner * Nghia M Doan
+
+Prior Publication Data
+
+(74) Attorney, Agent, orFirm * Blakely, Sokoloff, Taylor &
+US 2008/0313578 A1
+
+Dec. 18, 2008
+
+Zafman, LLP; Judith A. SZepesi
+
+Related US. Application Data
+
+(60)
+
+(57)
+ABSTRACT
+Various techniques involving snapshots of the contents of
+
+Provisional application No. 60/917,015, ?led on May
+
+9, 2007, provisional application No. 60/917,024, ?led
+on May 9, 2007, provisional application No.
+60/917,027, ?led on May 9, 2007, provisional
+application No. 60/917,033, ?led on May 9, 2007.
+
+(51)
+
+registers are described and claimed. In some embodiments, a
+
+method includes receiving descriptions of design circuitry
+including design registers to receive register input signals.
+The method also includes generating additional descriptions
+through at least one computer program including descriptions
+of additional registers (snapshot registers) to receive snap
+shots of the register input signals, Wherein the additional
+registers provide register initial condition signals for use in a
+simulation of at least a portion of the design circuitry. Other
+
+Int. Cl.
+
+G06F 17/50
+G06F 9/455
+
+(52)
+
+7/2004
+
+(Continued)
+
+U.S.C. 154(b) by 455 days.
+
+(2006.01)
+(2006.01)
+
+US. Cl. ...... .. 716/106; 716/100; 716/101; 716/102;
+
+716/103; 716/104; 716/107; 716/108; 716/110;
+716/111; 716/112; 716/113; 716/136; 703/13;
+
+embodiments are described.
+
+703/14
+
+Design
+Circuitry
+
+CIOCMS)
+
+40 Claims, 22 Drawing Sheets
+
+Design Logic
+
+126 j
+
+under lest
+
+Control
+
+B1180“!
+
+(JTAG)
+
+Additional Dara in
+Logic
+
+.
+
+Data ln
+
+121
+
+‘
+
+L_J1l_
+
+E}
+
+m
+
+Trigger Logic
+
+114 7
+
+12;
+
+J l
+r.._’.__c_____..s.,_~l
+
+Chip
+mg
+
+~>| Delay 11-
+
+Replicate-d loglc
+
+J3_
+
+under test
+
+Input Signals
+
+Reg
+
+for Simulator
+
+??
+
+Delay
+
+3-1‘!
+mp“! Signals
+
+for Simulator
+
+Replication Module
+1%
+
+1
+
+“39
+
+-
+
+lnliial
+
+@_—_
+T C|°°k(5)
+
+eg Conditions
+for
+Simulator
+
+US 7,984,400 B2
+Page 2
+US. PATENT DOCUMENTS
+
+5,721,890 A
+
+2/1998 Langendorf
+
+5,761,488 A *
+
+6/1998
+
+Donath et a1. ................ .. 703/13
+
+5,850,537 A
+
+12/1998 Selvidge etal.
+
+6,618,839 B1
+
+9/2003 Beardslee et al.
+
+6,694,464 B1
+6,701,491 B1
+6,904,576 B2
+7,072,818 B1
+7,213,216 B2
+7,398,445 B2
+
+2/2004 Quayle et al.
+3/2004 Yang
+6/2005 Ng etal.
+7/2006 Beardslee et al.
+
+2002/0156614 A1
+2004/0222857 A1
+
+5/2007
+7/2008
+10/2002
+11/2004
+
+Ng etal.
+Ng et al.
+Goode
+Adkisson
+
+2005/0081113 A1*
+
+4/2005
+
+Beard et al. ................... .. 714/39
+
+2006/0022724 A1
+2006/0190860 A1
+2006/0259834 A1
+
+2/2006 Zerbe et al.
+8/2006 Ng et al.
+11/2006 Ng et al.
+
+2008/0250365 A1*
+2008/0313579 A1*
+
+10/2008
+12/2008
+
+Chou et al. ...................... .. 716/5
+Larouche et al. ............... .. 716/3
+
+FOREIGN PATENT DOCUMENTS
+KR
+KR
+KR
+
+10-0710972 B1
+10-0767957 B1
+10-0812938 B1
+
+4/2007
+10/2007
+3/2008
+
+OTHER PUBLICATIONS
+PCT International Search Report and Written Opinion, PCT/
+US2008/005989, Dec. 29, 2008, 23 pages.
+PCT Invitation to Pay Additional Fees, PCT/US2008/006011, Sep.
+30, 2008, 6 pages.
+PCT International Search Report and Written Opinion, PCT/
+US2008/006009, Sep. 25, 2008, 10 pages.
+PCT Invitation to Pay Additional Fees, PCT/US2008/006012, Oct.
+16, 2008, 6 pages.
+Chuang, Chin-Lung, et al., “A Snapshot Method to Provide Full
+
+Visibility for Functional Debugging using FPGA,” Proceedings of
+the 13th Asian Test Symposium, IEEE Computer Society, Nov. 15,
+2004, 6 pages.
+
+Chuang, Chin-Lung, et al., “Hybrid Approach to Faster Functional
+Veri?cation With Full Visibility,” IEEE Design & Test of Computers,
+Advances in Functional Validation through Hybrid Techniques, vol.
+24, No. 2, Mar. 1, 2007, pp. 154-162.
+Koch, Gernot, et al., “Debugging of Behavioral VHDL Speci?cations
+by Source Level Emulation,” Design Automation Conference, IEEE
+
+Computer Society, Sep. 18, 1995, pp. 256-261.
+PCT International Search Report and Written Opinion, PCT/
+US2008/006012, Jan. 14, 2009, 21 pages.
+PCT International Search Report and Written Opinion, PCT/
+US2008/006011, mailing date Mar. 17, 2009, 21 pages.
+
+* cited by examiner
+
+US. Patent
+
+Jul. 19, 2011
+
+Sheet 8 0122
+
+US 7,984,400 B2
+
+E61Ex8
+
+:
+Z
+BS5
+8$238
+
+2_§6LIF
+
+.mw@_n_
+
+MDJ
+2,20,0m
+To
+
+M_#11
+
+.OE3,
+Z
+Q6:\
+82MT
+@Z
+05 8
+
+MEN.w@NAaAllml
+
+w
+o
+w1. Q5
+o
+
+W
+
+2ow263magmw
+
+go@250956
+
+20@5EQ69g0 MB3m8mmw9O5mX0
+
+US. Patent
+
+0w
+w
+
+i
+
+Sheet 9 0122
+
+US 7,984,400 B2
+
+01E
+
+www
+
+O’LOI
+
+Jul. 19, 2011
+
+10
+m
+
+.OE@r
+
+.01E,
+
+M
+
+w
+0
+
+N50
+
+Epsom 3:0
+
+26 @x6w325
+0HEE59.6www
+
+0E3&53w“E 0HEE5&3www
+
+01“m03wX9m:?0
+
+US. Patent
+
+Jul. 19, 2011
+
+Sheet 10 0f 22
+
+US 7,984,400 B2
+
+.l 2cmom
+
+in
+
+_EmEoQ
+M3is
+EmEoQO
+_
+
+202%‘M1202053
+
+:2mQaw8mEQ 0aAli ‘ mom
+EmaE
+
+>U2wEQo8EmwQKmoEo
+xN0x006<N20
+
+520Emama
+
+_EmEoQ
+
+OQAil}?
+
+wlmlw.
+
+x020PV620F<
+
+xw020
+
+US. Patent
+
+Jul. 19, 2011
+
+Sheet 15 0122
+
+US 7,984,400 B2
+
+$0-9,6
+3155m
+Q
+m
+1
+o
+O
+u
+r
+U
+.
+m
+P
+“
+,
+3.A65
+A<02..w
+u
+H
+£0
+m
+
+wx6EEmrEAglou:
+
+.OEom
+,10:0gag<was.
+
+PE1%.
+
+h.mOMt?h
+
+IA
+Al
+
+wQ42: mgco x5<EmEov mam":_.
+
+£04
+
+50mmwmEov 23E
+
+jomv.
+
+US. Patent
+
+oE,m_.a“
+
+Jul. 19, 2011
+
+\EOQEwm3wm&3 iEma.50
+
+£0
+F
+
+.3w
+
+<
+
+Sheet 17 0122
+
+<EmaSo
+$
+5
+1
+.
+6
+9
+wmE0m“;
+
+wvw
+
+w
+v=0
+*
+
+US 7,984,400 B2
+
+

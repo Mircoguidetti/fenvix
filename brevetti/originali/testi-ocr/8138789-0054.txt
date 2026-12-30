@@ -1,0 +1,22 @@
+U.S. Patent Mar. 20, 2012 Sheet 48 of 69 US 8,138,789 B2
+
+3000
+EQ
+VREE
+WL fo
+Storage Element /
+1* Stage
+3010b
+H i 24 Stage /
+lo-mid CLK | Second
+
+Stage
+
+3020b
+bismid CL | el
+
+i 30200
+
+3030
+
+3040 ; i Figure 30A

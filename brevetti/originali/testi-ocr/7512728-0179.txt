@@ -1,0 +1,147 @@
+US 7,512,728 B2
+
+151
+block is present in the FPGA logic devices, then the evalua-
+tion period ends and the memory access period begins.
+
+The SHIFTIN signal 1356 is asserted with a logic | at trace
+1375. This indicates that the preceding FPGA has completed
+its evaluations and all desired data have been accessed
+to/from this preceding FPGA logic device. Now, the next
+FPGA logic device in the bank is ready to begin memory
+accesses.
+
+In traces 1377 to 1386, the following nomenclature will be
+used. ACj_k indicates that the address and control signal is
+associated with FPGAj and memory block k, where j and k
+are integers including 0. WDj_k indicates write data for
+FPGAj and memory block k. RDj_k indicates read data for
+FPGAj and memory block k. Thus, AC3_1 indicates the
+address and control signals associated with FPGA3 and
+memory block 1. The low bank SRAM accesses and the high
+bank SRAM accesses 1361 are shown as trace 1387.
+
+The next few traces 1377 to 1387 will show how memory
+access is accomplished. Based on the logic level of wrx signal
+to the EVALFSMX and consequently, the mem_wr signal to
+the MEMEFSM, either a write or read operation is performed.
+If a write operation is desired, the memory model interfaces
+with the user’s memory block N interface (Mem_Block_N
+interface 1253 in FIG. 57) to provide wrx as one of its control
+signals. This control signal wrx is provided to the FD bus
+driver as well as the EVALFSM«x unit. If wrx is at logic 1, the
+proper select signal and output_en signal are provided to the
+FD bus driver to place the memory write data on the FD bus.
+This same control signal which is now on the FD bus can be
+latched by the memory address/control latch in the CTRL_
+FPGA unit. The memory address/control latch sends the
+address and control signals to the SRAM via a MA[18:2]/
+control bus. The wrx control signal, which is at logic 1, is
+extracted from the FD bus and because a write operation is
+requested, the data associated with the address and control
+signals on the FD bus is sent to the SRAM memory device.
+
+Thus, as shown on FIG. 61, this next FPGA logic device,
+which is logic device FPGAO0 in the low bank, places ACO_0
+on FD[31:0] as indicated by trace 1377. The Simulation sys-
+tem performs a write operation for WD0_0. Then, ACO_1 is
+placed on the FD[31:0] bus. If, however, a read operation was
+requested, the placement of the ACO_1 on the FD bus FD[31:
+0] would be followed by some time delay before RDO_0
+instead of WD0_0 corresponding to ACO_0 is placed on the
+FD bus by the SRAM memory device.
+
+Note that placement of the AC0_0 on the MA[18:2]/contro
+bus as indicated by trace 1383 are slightly delayed than the
+placement of the address, control, and data on the FD bus.
+This is because the MEMFSM unit requires time to latch the
+address/control signals in from the FD bus, extract the
+mem_wr signal, and generate the proper select signal to the
+address/control mux so that address/control signals can be
+placed on the MA[18:2]/control bus. Furthermore, after
+placement of the address/control signals on the MA[18:2]/
+control bus to the SRAM memory device, the Simulation
+system must wait for the corresponding data from the SRAM
+memory device to be placed on the FD bus. One example is
+the time offset between trace 1384 and trace 1381, where the
+RD1_1 is placed on the FD bus after the AC1_1 is placed on
+the MA[18:2]/control bus.
+
+a
+
+20
+
+50
+
+35
+
+60
+
+65
+
+152
+
+On the high bank, FPGA1 is placing AC10 on the bus
+FD[63:32], which is then followed by WD1_0. Thereafter;
+AC1_1 is placed on the bus FD[63:32]. This is indicated by
+trace 1380. When AC1_1 is placed on the FD bus, the control
+signal indicates a read operation in this example. Thus, as
+described above, the proper wrx and mem_wr signals at logic
+0 are presented in the address/control signals to the EVALF-
+SMx and MEMFSM units as AC1_1 is placed on the MA[18:
+2)/control bus as indicated by trace 1384. Because the Simu-
+lation system knows that this is a read operation, write data
+will not be transported to the SRAM memory device; rather,
+read data associated with AC1_1 is placed on the FD bus by
+the SRAM memory device for subsequent reading by the
+user’s design logic via the Simulation memory block inter-
+face. This is indicated by trace 1381 on the high bank. On the
+low bank, RDO_1 is placed on the FD bus as indicated by trace
+1378, following the ACO_1 on the MA[18:2]/control bus (not
+shown).
+
+The reading operation by the user’s design logic via the
+Simulation memory block interface is accomplished when
+the EVALFSMx generates the rd_lat0 signal 1362 to the
+memory read data double buffer in the Simulation memory
+block interface as indicated by trace 1388. This rd_lat0 signal
+is provided to both the low bank FPGAO and the high bank
+FPGAI.
+
+Thereafter, the next memory block for each FPGA logic
+
+device is placed on the FD bus. AC2_0 is placed on the low
+bank FD bus, while AC3_0 is placed on the high bank FD bus.
+If a write operation is desired, WD2_0 is placed on the low
+bank FD bus and WD3_0 is placed on the high bank FD bus.
+AC3_0 is placed on the high bank MA[18:2]/control bus as
+indicated on trace 1385. This process continues for the next
+memory block for write and read operations. Note that the
+write and read operations for the low bank and the high bank
+can occur at differing times and speeds and FIG. 61 shows one
+particular example where the timing for the low and high
+banks are the same. Additionally, write operations for the low
+and high banks occur together, followed by read operations
+on both banks. This may not always be the case. The existence
+of low and high banks allows parallel operation of the devices
+coupled to these banks; that is, activity on the low bank is
+independent of activity on the high bank. Other scenarios can
+be envisioned where the low bank is performing a series of
+write operations while the high bank is performing a series of
+read operations in parallel.
+When the last data in the last FPGA logic device for each
+bank is encountered, the SHIFTOUT signal 1357 is asserted
+as indicated by trace 1376. For read operations, a rd_latl
+signal 1363 corresponding to FPGA2 on the low bank and
+FPGAS on the high bank is asserted as indicated by trace 1389
+o read RD2_1 on trace 1379 and RD3_1 on trace 1382.
+Because the last data for the last FPGA units have been
+accessed, the completion of the Simulation write/read cycle is
+indicated by the DONE signal 1364 as indicated by trace
+1390.
+
+The following Table H lists and describes the various com-
+ponents on the Simulation system boards and their corre-
+sponding register/memory, PCI memory address, and local
+address.
+

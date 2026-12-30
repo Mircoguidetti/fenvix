@@ -1,0 +1,152 @@
+US 7,984,400 B2
+
+1
+
+TECHNIQUES FOR USE WITH AUTOMATED
+CIRCUIT DESIGN AND SIMULATIONS
+
+RELATED APPLICATIONS
+
+This application claims benefit of U.S. Provisional Appli-
+cation No. 60/917,015, filed May 9, 2007, U.S. Provisional
+Application No. 60/917,024, filed May 9, 2007, U.S. Provi-
+sional Application No. 60/917,027, filed May 9, 2007, and
+US. Provisional Application No. 60/917,033, filed May 9,
+2007; these applications are hereby incorporated herein by
+reference in their entirety. This application is being filed on
+the same day as application Ser. No. 12/117,693, filed May 8,
+2008, entitled: “Techniques for Use with Automated Circuit
+Design and Simulations’, application Ser. No. 12/117,711,
+filed May 8, 2008, now U.S. Pat. No. 7,908,574, issued Mar.
+15, 2011, entitled: “Techniques for Use with Automated Cir-
+cuit Design and Simulations ”, and application Ser. No.
+12/117,714, filed May 8, 2008, now U.S. Pat. No. 7,904,859,
+issued Mar. 8, 2011, entitled: “Method and Apparatus for
+Determining a Phase Relationship Between Asynchronous
+Clock Signals”. These four applications are the same except
+for this paragraph, the title, the summary section, the claims,
+and the abstract.
+
+FIELD
+
+Embodiments of the inventions relate generally to auto-
+mated circuit design and/or circuit simulation.
+
+BACKGROUND
+
+Integrated circuits (ICs or Chips) are used in a wide variety
+of systems including personal computers, embedded control-
+lers, cell phones, and other communication devices to name
+only a few. Circuit designers often employ computer aided
+techniques for circuit design and simulation. Standard lan-
+guages such as Hardware Description Languages (HDLs)
+have been developed to describe digital circuits to aide in the
+design and simulation of complex digital circuits. Several
+hardware description languages, including but not limited to
+VHDL and Verilog, have evolved as industry standards.
+VHDL and Verilog are general purpose hardware description
+languages that allow definition of a hardware model at the
+gate level, the register transfer level (RTL) or the behavioral
+level using abstract data types. As device technology contin-
+ues to advance, various product design tools have been devel-
+oped to adapt HDLs for use with newer devices and design
+styles.
+
+In designing an integrated circuit with an HDL code, the
+code is first written and then compiled by an HDL compiler.
+The HDL source code describes at some level the circuit
+elements, and the compiler produces an RTL netlist from this
+compilation. The RTL netlist is typically a technology inde-
+pendent netlist in that it is independent of the technology/
+architecture of a specific vendor’s integrated circuit, such as
+field programmable gate arrays (FPGA) or an application-
+specific integrated circuit (ASIC). The RTL netlist corre-
+sponds to a schematic representation of circuit elements (as
+opposed to a behavioral representation). A correlating (map-
+ping) operation is then performed to convert from the tech-
+nology independent RTL netlist to a technology specific
+netlist which can be used to create circuits in the vendor’s
+technology/architecture. FPGA vendors utilize different
+technology/architecture to implement logic circuits within
+their integrated circuits. Thus, the technology independent
+
+25
+
+30
+
+50
+
+2
+
+RTL netlist is mapped to create a netlist which is specitic to a
+particular vendor’s technology/architecture.
+
+After the HDL code is written and compiled, the design of
+an integrated circuit (IC or chip) or a system which includes
+multiple ICs is verified to be correct. Continually advancing
+processing technology and the corresponding explosion in
+design size and complexity have led to verification problems
+for complex circuit designs, such as but not limited to ASICs
+that are difficult to solve using traditional simulation tools and
+techniques. Examples of current simulation tools include
+ModelSim, VCS and NCSIM simulation tools.
+
+As a result, some designers build prototype boards using
+multiple ICs such as FPGAs to verify their ASIC designs.
+However, there are still problems with debugging the hard-
+ware designs. When an error is detected during debug, design-
+ers may attempt to tap signals of interest from the circuit and
+use a logic analyzer to determine the cause of the error. JTAG
+(Joint Test Action Group) is a well known technique for
+testing and debugging sub-blocks of integrated circuits
+through gaining access to information about the sub-block.
+However, this is a difficult process and is often not effective,
+especially in the case of intermittent errors. Simulators can be
+used to debug errors. However, errors that have already
+occurred are often difficult to repeat and reconstruct. Further,
+depending on the complexity, it may take a simulation a
+substantial amount of time to get to the point where an error
+has occurred.
+
+SUMMARY
+
+In some embodiments, a method includes receiving
+descriptions of design circuitry including design registers to
+receive register input signals. The method also includes gen-
+erating additional descriptions through at least one computer
+program including descriptions of additional registers to
+receive snapshots of the register input signals, wherein the
+additional registers provide register initial condition signals
+for use in a simulation of at least a portion of the design
+circuitry.
+
+In some embodiments, a method includes operating a chip
+including a replicated memory to receive delayed memory
+input signals and additional registers to receive snapshots of
+register input signals to provide initial condition signals for
+use in a simulation of operation of circuitry, and input signal
+storage circuitry to store the memory input signals and reg-
+ister input signals. The method also includes providing the
+provided initial conditions and at least some of the memory
+and register input signals to at least one simulation program,
+and performing the simulation through the at least one simu-
+lation program.
+
+In some embodiments, an apparatus includes design regis-
+ters to receive register input signals and additional registers to
+receive snapshots of content of the design registers. The appa-
+ratus also includes input signal storage circuitry to receive the
+register input signals, wherein in response to a trigger condi-
+tion, the additional registers provide initial condition signals
+and the input signal storage circuitry provides register input
+signals.
+
+Other embodiments may be implemented in methods,
+apparatuses, systems, chips, software, signals, and computers
+running the software or processing the signals as described
+below.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+Embodiments of the inventions may be understood by
+referring to the following description and accompanying

@@ -1,0 +1,158 @@
+US 7,257,802 B2
+
+13
+
+state. A force statement then moves the register to the SF
+state, and a release statement moves the register to the SREL
+state. At a later point, a normal assignment can then move
+the register back to the SN state. The MUX 1201 selects
+between the forced values and the normally assigned values
+depending upon the state of the register. In the release state,
+the latch on the MUX 1201 output, maintains the last forced
+value until a normal assignment takes place. For a wire, the
+sole difference is that the release state is not required, as in
+that case the normal assignment happens to be a continuous
+assignment which immediately takes effect. The same strat-
+egy is applied for the assign-deassign construct. Below is
+shown an illustrative transformation of a force/release con-
+struct.
+
+always @ (t1 or t2)
+
+begin
+if (tl)
+al Lore begin
+ways @ ttl ort2) outl_value = t2;
+begin at outl_release_active = 0;
+if (t1) end
+outl = 2; .
+begin
+else
+else
+outl = ~t2s outl_value = ~t2;
+end .
+out]_release_active = 0;
+initial
+. end
+begin 4
+#3 force outl =0; en .
+initial
+#6 release outl; .
+begin
+end
+#3 outl_force_value = 0;
+outl_force_active = 1;
+out] _release_active = 0;
+#6 outl_force_active = 0;
+outl_release_active = 1;
+end
+always @ ((outl_release_active or
+outl force active or outl_force_value
+or outl_value)
+begin
+outl = out] _force_value ?
+outl_force_value :
+(outl_release_active ?
+outl_force_value :
+outl_value);
+end
+Fork-Join
+
+A fork-join block is converted into a structural FSM
+where each branch of the fork-join statement represents one
+of a parallel set of child FSMs. The child FSMs wait for an
+enable to be asserted in their start state and indicate their
+completion to the parent FSM. The parent FSM asserts the
+enable simultaneously to all of the child FSMs when the
+control flow reaches the fork-join statement. The parent
+FSM then waits for the end state of each child FSM
+associated with a branch of the statement. Below and in FIG.
+18 are shown an illustrative transformation in accordance
+with the principles just discussed.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+14
+always always
+begin begin
+fork start_branches = 1;
+#5 a=b; @ posedge BHVCLOCK;
+Ab-g while (tbrl_end || !bz2_end)
+jom @ posedge BHVCLK;
+end end
+always
+begin
+always
+begin
+
+while (!start_branches)
+@ posedge BHVCLK;
+br!_end = 1;
+end
+always
+begin
+#/ Similar code for branch 2
+
+end
+
+Behavioral Tasks and Functions
+
+Behavioral tasks are detined as those tasks that require
+time advance within such tasks or that have data-dependent
+zero delay loops. Behavioral tasks and functions may
+require one or more behavioral clock cycles to execute and
+need to be transformed into FSMs. The compilation process
+for behavioral tasks and functions is similar to fork-join,
+where body of the task/function is converted into a FSM.
+This FSM is triggered from the parent FSM, when the
+control flow reaches the task/function invocation call, as
+shown for example in FIG. 19.
+
+Inter-Block Disable Statements
+
+Disabling from within a respective named block is com-
+mon and is part of RTL synthesis. However, special trans-
+formations need to be implemented for handling inter-block
+disables. For compilation of inter-block disable statements
+all the named blocks which may be disabled are identified.
+For each such block, conditional disables are added in all
+user states within the block. The condition depends on the
+assertion of a special signal by the block enforcing the
+disable. A similar strategy may be adopted for those tasks
+that may be disabled by other blocks. This strategy is
+illustrated in FIG. 20.
+
+Non-Blocking Assignments
+
+Non-blocking procedural assignments do not block the
+execution flow for their completion. While handling a non-
+blocking assignment, the value to be assigned is set aside.
+After all the blocking assignments as well as all event/wait
+statements in the current simulation cycle have been
+completed/matured, this value is assigned to the target
+register(s). After this assignment, if new events/waits are to
+be matured they will be matured and new simulation cycle
+will start. As long as there are these simulation cycles, time
+cannot advance.

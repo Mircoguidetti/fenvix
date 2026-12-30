@@ -1,0 +1,172 @@
+US 8,781,808 B2
+
+35
+
+first, and in the unit of cycle next for finding an expected
+transaction matched with an actual transaction. Therefore,
+when the comparison is made in the unit of transaction, the
+absolute time of simulation is not used for the comparison
+between an expected transaction and an actual transaction.
+Instead, the transaction semantic should be used for match-
+ing. For example, even though the start time and end time of
+a specific expected transaction is 1,080 ns and 1,160 ns
+respectively and the start time and end time of its correspond-
+ing actual transaction is 1,000 ns and 1,080 ns, two transac-
+tions should be matched if their transaction semantic is same.
+The mismatch in the absolute time of simulation may come
+from a less accurate model at higher level of abstraction, or
+the lost of corresponding information by abstraction. There-
+fore a matching between an expected value and an actual
+value can take count of it. Also, between transactions at
+different levels, or transaction at a specific level and its refined
+RTL sequence, their appearing order could be different as
+well as the simulation time. For example, between a transac-
+tion T_timed={T1, T2, T3, T4} at timed-transaction level and
+its refined transaction T_ca={T3, T1, T4, T2} where
+T3={131, 32}, T1={t11, t12, 113, t14}, T4={t41, t42}, and
+T2={t21, t22, t23} (tij: cycle-unit ca-transaction, e.g. a timed-
+transaction T3 is made of two ca-transaction, t31 and 132),
+their order and their simulation times are different. But they
+can be matched with each other semantically at timed-trans-
+action level. A matching between an expected value and an
+actual value should take count of it, too).
+
+Such a process for s-DCP with enhanced accuracy using
+transaction-level s-DCP is called “‘s-DCP accuracy enhance-
+ment by transaction transformation”. Such s-DCP enhance-
+ment by transaction transformation is possible with the
+dynamic information obtained from a simulation model at
+higher level of abstraction during the execution of a local
+simulation if s-DCP is a simulation model at higher level of
+abstraction. Also, when a local design object fora local simu-
+lation is executed on a hardware-based verification platform
+(for example, an FPGA board connected to a computer with
+simulation acceleration capability) and s-DCP of said local
+simulation is a DUV and TB at higher level of abstraction, it
+is more general said s-DCP is not simulated in said hardware-
+based verification platform, but simulated in a computer con-
+nected to it for generating expected inputs and expected out-
+puts. In such a situation, the communication between said
+hardware-based verification platform where said local design
+object exists and said computer where TB exists is possible in
+either signal level or transaction level (for the case of trans-
+action level, a transactor should be realized in said hardware-
+based verification platform).
+
+Said simulation method with expected input and expected
+output can increase not only the simulation performance of
+distributed parallel simulation using two or more processors,
+but also the performance of simulation with a single processor
+which has two or more processes or threads so that there are
+inter-process communication overhead and process synchro-
+nization overhead because those overheads are also greatly
+reduced.
+
+With t-DCP, TPE-based parallel simulation is possible.
+With s-DCP, DPE-based parallel simulation is possible. In
+TEP-based parallel simulation, the entire simulation time is
+decomposed into two or more simulation-time sub-intervals
+(we'll call these slices), and each of slices is simulated inde-
+pendently. In DEP-based parallel simulation, the entire
+design object (DUV and TB) is partitioned into two or more
+smaller design objects, and each of these design objects are
+simulated by each of local simulators in distributed parallel
+fashion.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+36
+
+It is desirable to use a design object at specific level of
+abstraction in the regression test or when the design is modi-
+fied locally, and to use a design object at higher level of
+abstraction for obtaining t-DCP ors-DCP fast with high accu-
+racy.
+
+The detailed explanation of three usage methods in TPE-
+based parallel simulation is followed. In usage method 1, the
+state information of a model at higher level of abstraction is
+collected at one or more specific stimulation points or periods
+in time and translated into the state information of a model at
+lower level of abstraction at one or more those specific simu-
+lation points or periods (for detail on the translation, see
+Korean patent application 10-2005-116706), and the simula-
+tion with a model at lower level of abstraction is performed in
+parallel over entire slices or for some special slice. In usage
+method 2, the state information of two or more models at
+mixed level of abstraction is collected at one or more specific
+simulation points or periods in time and the state information
+of a model at lower level of abstraction is extracted from it
+(the state information of two or more models at mixed level of
+abstraction) at one or more those specific simulation points or
+periods, and the simulation with a model at lower level of
+abstraction is performed in parallel over entire slices or for
+some special slice (See FIG. 6). The detailed explanation for
+TPE will be omitted in this present invention because the
+detailed can be found in Korean patent application 10-2005-
+116706. Like obtaining s-DCP at higher level of abstraction,
+the accuracy of t-DCP obtained at higher level of abstraction
+could be low, therefore it may be necessary to increase its
+accuracy. To do this, the state information ofa model at higher
+level of abstraction saved in front-end simulation from simu-
+lation time T_f to simulation time T_r needs to set at T_f (or
+at earlier than t_f), i.e. forcing the state value, and release at
+T_r, Le. releasing the state value, for the model while main-
+taining its input information unchanged after T_r as the simu-
+lation time advances to a certain time T_s. The design state
+information at T_s is t-DCP with enhanced accuracy (if there
+are a source of an user clock in DUV, e.g. PLL, the value of
+this signal at T_r should be unchanged after T_r). If there are
+two or more asynchronous user clocks and there is some event
+in an user clock between T_r and T_s, the above process
+should be repeated.
+
+Also, it is possible to get 1st t-DCP with low accuracy by
+the misalignment in time of the dynamic information due to
+the less accurate model at higher level of abstraction. Such a
+case, the time alignment explained for a process for s-DCP
+with enhanced accuracy can increase the accuracy of t-DCP,
+too. It is called any process to increase the accuracy of t-DCP
+a process for t-DCP with enhanced accuracy. Parallel simu-
+lation method using t-DCP in this present invention is called
+TPE-based parallel stimulation using t-DCP, or time-sliced
+parallel simulation.
+
+The simulation method proposed in the present invention
+can increase the simulation speed at the simulation with a
+model at lower level of abstraction using the simulation result
+from the simulation with a model at the higher level or mixed
+level of abstraction, but also examine the model consistency
+between a model at higher level of abstraction and a model at
+lower level of abstraction.
+
+In DPE and TPE, both front-end simulation and back-end
+simulation can use same design at a specific level of abstrac-
+tion, but in general two designs at two different levels of
+abstraction. For front-end simulation whose purpose to obtain
+s-DCP or t-DCP fast as much as possible, a model at higher
+level of abstraction is used. For back-end simulation which is
+for the original simulation, a model at lower level of abstrac-
+tion is used (But, as already mentioned, front-end simulation

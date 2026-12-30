@@ -1,0 +1,158 @@
+US 8,650,514 B2
+
+17
+
+entitled “Configurable IC with Routing Circuits with Offset
+Connections”, issued on Nov. 13, 2007.
+
+Several embodiments are described below by reference to
+a “direct connection.” In some embodiments, a direct connec-
+tion is established through a combination of one or more wire
+segments, and potentially one or more vias, but no interven-
+ing circuit. In some embodiments, a direct connection might,
+however, include one or more intervening buffer circuits but
+no other type of intervening circuits. In yet other embodi-
+ments, a direct connection might include intervening non-
+configurable circuits instead of or in conjunction with buffer
+circuits. In some of these embodiments, the intervening non-
+configurable circuits include interconnect circuits, while in
+other embodiments they do not include interconnect circuits.
+
+In the discussion below, two circuits might be described as
+directly connected. This means that the circuits are connected
+through a direct connection. Also, some connections are
+referred to below as configurable connections and some cir-
+cuits are described as configurably connected. Such refer-
+ences signify that the circuits are connected through a con-
+figurable interconnect circuit (such as a configurable routing
+circuit).
+
+Tn some embodiments, the examples illustrated in FIG. 9
+represent the actual physical architecture of a configurable
+IC. However, in other embodiments, the examples illustrated
+in FIG. 9 topologically illustrate the architecture of a config-
+urable IC (e., they conceptually show the configurable IC
+without specifying a particular geometric layout for the posi-
+tion of the circuits).
+
+In some embodiments, the position and orientation of the
+circuits in the actual physical architecture ofa configurable IC
+are different from the position and orientation of the circuits
+in the topological architecture of the configurable IC. Accord-
+ingly, in these embodiments, the physical architecture of the
+IC appears quite different than its topological architecture.
+FIG. 10 provides one such possible physical architecture of
+the configurable IC 900 illustrated in FIG. 9.
+
+Having the aligned tile layout with the same circuit ele-
+ments of FIG. 10 simplifies the process for designing and
+fabricating the IC, as it allows the same circuit designs and
+mask patterns to be repetitively used to design and fabricate
+the IC. In some embodiments, the similar aligned tile layout
+not only has the same circuit elements but also has the exact
+same internal wiring between their circuit elements. Having
+such a layout further simplifies the design and fabrication
+processes by further simplifying the design and mask making
+processes.
+
+Some embodiments might organize the configurable cir-
+cuits in an arrangement that does not have all the circuits
+organized in an array with several aligned rows and columns
+Therefore, some arrangements may have configurable cir-
+cuits arranged in one or more arrays, while other arrange-
+ments may not have the configurable circuits arranged in an
+array.
+
+Some embodiments might utilize alternative tile structures.
+For instance, FIG. 11 illustrates an alternative tile structure
+that is used in some embodiments. This tile 1100 has four sets
+1105 of 4-aligned LUTs along with their associated IMUXs.
+It also includes eight sets 1110 of RMUXs and eight banks
+1115 of configuration RAM storage. Each 4-aligned LUT tile
+shares one carry chain. One example of which is described in
+USS. Pat. No. 7,295,037, entitled “Configurable IC with Rout-
+ing Circuits with Offset Connections”, issued on Nov. 13,
+2007. One of ordinary skill in the art would appreciate that
+other organizations of LUT tiles may also be used in conjunc-
+tion with the invention and that these organizations might
+have fewer or additional tiles.
+
+35
+
+fon
+3
+
+18
+
+IL. Reconfigurable IC Architecture
+
+Some embodiments of the invention can be implemented in
+a reconfigurable integrated circuit that has reconfigurable
+circuits that reconfigure (i.e., base their operation on different
+sets of configuration data) one or more times during the
+operation of the IC. Specifically, reconfigurable ICs are con-
+figurable ICs that can reconfigure during runtime. A recon-
+figurable IC typically includes reconfigurable logic circuits
+and/or reconfigurable interconnect circuits, where the recon-
+figurable logic and/or interconnect circuits are configurable
+logic and/or interconnect circuits that can “reconfigure” more
+than once at runtime. A configurable logic or interconnect
+circuit reconfigures when it bases its operation on a different
+set of configuration data.
+
+A reconfigurable circuit of some embodiments that oper-
+ates on four sets of configuration data receives its four con-
+figuration data sets sequentially in an order that loops from
+the first configuration data set to the last configuration data
+set. Such a sequential reconfiguration scheme is referred to as
+a4 “loopered” scheme. Other embodiments, however, might
+be implemented as six or eight loopered sub-cycle recontig-
+urable circuits. In a six or eight loopered reconfigurable cir-
+cuit, a reconfigurable circuit receives six or eight configura-
+tion data sets in an order that loops from the last configuration
+data set to the first configuration data set.
+
+FIG. 12 conceptually illustrates an example of a sub-cycle
+reconfigurable IC (i.e., an IC that is reconfigurable on a sub-
+cycle basis). In this example, the sub-cycle reconfigurable IC
+implements an IC design 1205 that operates at a clock speed
+of X MHz. The operations performed by the components in
+the IC design 1205 can be partitioned into four sets of opera-
+tions 1220-1235, with each set of operations being performed
+at a clock speed of X MHz.
+
+FIG. 12 then illustrates that these four sets of operations
+1220-1235 can be performed by one sub-cycle reconfigurable
+IC 1210 that operates at 4xMHz. In some embodiments, four
+cycles of the 4xMHz clock correspond to four sub-cycles
+within a cycle of the X MHz clock. Accordingly, this figure
+illustrates the reconfigurable IC 1210 reconfiguring four
+times during four cycles of the 4x MHz clock (i.e., during four
+sub-cycles of the X MHz clock). During each of these recon-
+figurations (i.e., during each sub-cycle), the reconfigurable IC
+1210 performs one of the identified four sets of operations
+1220-1235. In other words, the faster operational speed of the
+reconfigurable IC 1210 allows this IC to reconfigure four
+times during each cycle of the X MHz clock, in order to
+perform the four sets of operations 1220-1235 sequentially at
+a 4xMHz rate instead of performing the four sets of opera-
+tions in parallel at an X MHz rate.
+
+Several embodiments were described above by reference
+to examples of sub-cycle reconfigurable circuits that operate
+based on four different sets of configuration data. In some of
+these examples, a reconfigurable circuit receives its four dif-
+ferent configuration data sets sequentially in an order that
+loops from the last configuration data set to the first configu-
+ration data set. Such a sequential reconfiguration scheme is
+referred to as a 4-loopered scheme. Higher order loopered
+schemes (e.g., 8, 16, 32, etc.,) can likewise be implemented.
+
+For some embodiments, real-time reconfigurable circuits
+as described above by reference to FIGS. 9-12 are used to
+implement user designs that have been rescaled according to
+the techniques discussed above by reference to FIGS. 1-8. In
+some of these embodiments, the different phases of the clock
+that drive a rescaled logic region of the IC can be mapped to
+the different reconfiguration sub-cycles of a user design
+clock.

@@ -1,0 +1,33 @@
+U.S. Patent Jun. 4, 2013 Sheet 40 of 52
+
+4100
+4110 C2n
+
+OPx IPy
+Clock
+
+Figure 41A
+
+Sub-cycle 4
+
+Sub-cycle 3 OP x3
+
+Able to store new
+data every subcycle
+
+Sub-cycle 2 OP x
+
+Sub-cycle | OP x1
+Time
+
+Space
+
+Figure 41B
+
+US 8,456,190 B2
+
+Data available to
+
+next input every
+subcycle (after
+intial delay)

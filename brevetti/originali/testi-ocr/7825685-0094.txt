@@ -1,0 +1,166 @@
+US 7,825,685 B2
+
+37
+
+turned off, thus removing the pull-down path, while one or
+both of the pmos transistors p1 or p2 are turned on, pulling-up
+the output to logic high. The inputs to the other NAND gates
+2565, 2570, and 2575 are connected in a similar manner, such
+that each gate will produce a logic low output for only one set
+of inputs, as described by the truth table 2560.
+
+FIG. 25B illustrates a 2:3 decoder used in some embodi-
+ments. The decoder operates in a similar manner to that
+described above in reference to FIG. 25A with two input bits
+being used to generate three output bits.
+
+FIG. 25C illustrates a 1:1 decoder used in some embodi-
+ments. The decoder generates a complementary pair of output
+bits for each complementary pair of input bits.
+
+One of ordinary skill in the art will recognize that the
+decoders 2510 may be implemented using different embodi-
+ments. For example, NOR gates could be substituted for the
+NAND gates of the decoder.
+
+E. Decoder and Second Stage Variations
+
+The decoder discussed above can be placed before or after
+the second stage of the context switcher. In some embodi-
+ments, the second stage and decoder are combined into a
+single element. Several of these variations on the encoder and
+second stage signal paths and architectures are described
+below.
+
+1. Decoder Drives Second Stages
+
+FIG. 26 illustrates a variation of the context switcher 2600
+where the decoder 2610 takes its inputs from the first stages
+2620 and provides its output to the second stages 2630a and
+2630. As shown, the context switcher includes two columns
+of storage elements or two first stages 2620, a decode 2610,
+four second stages 2630a, 26305, 2630c, and 2630d, anda set
+of configurable circuits 2640. The decoder 2610 includes four
+NAND gates 2576, 2570, 2575, and 2580.
+
+FIG. 26 represents a 2:4 decoder 2610 as an example, the
+actual decoder could be any of the embodiments described
+above in reference to FIG. 25A, 25B, or 25C among others.
+This embodiment of the slave and decoder elements of the
+context switcher allows the second stages to hide the decode
+delay of the decoder and minimize clock skew at the inputs of
+the configurable circuits. Combined with the first stages 2620
+and the second stages 2630a and 26308, the decoder 2610
+illustrates one embodiment of the context switcher described
+in reference to FIG. 3, element 1208, or 120e.
+
+As shown in FIG. 26, the half decoder 2610 includes two
+NAND gates, each including an inverter to provide comple-
+mentary outputs. The second stages 2630 each contain a pair
+of cross-coupled inverters, a controllable pull-down transis-
+tor, and two other pull-down transistors connected to its stor-
+age nodes/outputs.
+
+As shown in FIG. 26, the decoder takes the complementary
+outputs of the first stages 2620 of the context switcher and the
+decoder provides its outputs to the second stages 2630a and
+26305. The second stages then provide their outputs to the
+configurable circuits 2640. The first stages 2620 could be any
+of the first stages described in reference to FIGS. 11-15C or
+any of the master/slave variations described in reference to
+FIGS. 22-24. The second stages could be any of the second
+stages described in reference to FIGS. 16A-21B or the mas-
+ter/slave variations described in reference to FIGS. 22-24.
+
+One of ordinary skill in the art will recognize that the
+decoder-slave combination may be implemented using dif-
+ferent embodiments. For example, the decoder 2610 could
+provide single-ended outputs.
+
+2. Second Stages Drive Decoder
+
+FIG. 27 illustrates a variation of the context switcher 2700
+where the second stages 2710 drive the decoder 2720 which
+provides its outputs to the configurable circuits 2730. As
+
+10
+
+25
+
+38
+
+shown, context switcher 2700 includes two columns of stor-
+age elements or a pair of first stages 2730, a pair of second
+stages 2710, and a half decoder 2720, and a set of config-
+urable circuits 2740.
+
+This embodiment of the slave and decoder elements of the
+context switcher minimizes the number of second stages,
+saving area and clock load, which also reduces power which
+varies linearly with clock load. Combined with the first stages
+2730, the second stages 2710 the decoder 2720 illustrate one
+embodiment of the context switcher described in reference to
+FIG, 3, element 120c, or 120f
+
+As shown in FIG. 27, the decoder 2720 takes the comple-
+mentary outputs of the second stages 2710 of the context
+switcher which receive their inputs form the first stages 2730.
+The outputs of the decoder drive the configurable circuits
+2740. The first stages 2630 could be any of the first stages
+described in reference to FIGS. 11-15C or any of the master/
+slave variations described in reference to FIGS. 22-24. The
+second stages could be any of the second stages described in
+reference to FIGS. 16A-21B or the master/slave variations
+described in reference to FIGS. 22-24.
+
+One of ordinary skill in the art will recognize that the
+slave-decoder combination may be implemented using dif-
+ferent embodiments. For example, the second stages 2710
+could provide single-ended outputs.
+
+3. Combined Decoder and Second Stage
+
+FIG. 28 illustrates a variation of the context switcher 2800
+where the second stages are combined with the decoder to
+form one element 2810 which takes its inputs from the firs
+stages 2820 and provides its outputs to the configurable cir-
+cuits 2830. As shown, the context switcher 2800 includes a
+pair of storage elements or first stages 2820, a combined
+second stage and decoder 2810, and a set of configurable
+circuits 2830. As shown, the combined second stage and hal
+decoder 2810 includes six inverters, eight pull-down transis-
+tors, and four controllable pull-down transistors.
+
+FIG. 28 represents a half slave-decoder element 2810 for
+clarity. This embodiment of the slave and decoder elements 0
+the context switcher minimizes circuit area. Combined with
+the first stages 2810, the slave-decoder 2810 illustrates one
+embodiment of the context switcher described in reference to
+FIG. 3, element 120d, or 120g.
+
+As shown in FIG. 28, the half slave-decoder 2810 includes
+a pair of cross-coupled inverters to store each decoded bit
+(e.g. inverters 2840 and 2850 store the value to be output at the
+Q0 node (after inversion). The output of each cross-coupled
+storage element is passed through a buffering inverter (e.g.
+inverter 2860 buffers the Q’s complement output of inverter
+2850) before being provided to the configurable circuits
+2830. In addition, two parallel-connected pull-down transis-
+tors are connected to the Q node of the storage cell (e.g. n3 and
+n4 are connected to the Q node that produces the QO output).
+As shown, two series connected pull-down transistors are
+connected to the Q’s complement node of the storage cell
+(e.g. n5 and n6 are connected to the Q’s complement node that
+provides the QO output). The decoder 2810 also includes two
+controllable pull-down transistors which connect the series
+and parallel pull-down transistors to ground (e.g. transistors
+nl provides a path to ground for n3 and n4, and n2 provides a
+path to ground for n5 and n6 in the QO section of the slave-
+decoder).
+
+As shown in FIG. 28, the half slave-decoder 2810 takes the
+complementary outputs of the first stages 2820 of the context
+switcher 2800. The outputs of the slave-decoder drive the
+configurable circuits 2830. The first stages 2830 could be any
+of the first stages described in reference to FIGS. 11-15C.
+

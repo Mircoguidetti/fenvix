@@ -1,0 +1,157 @@
+US 7,317,331 B2
+
+11
+
+FIGS. 13 and 14 illustrate examples of two connections,
+each between two circuits in a configurable circuit arrange-
+ment. Each of these connections has one or more intervening
+buffer circuits. Specifically, FIG. 13 illustrates an example of
+a connection 1315 between two nodes 1305 and 1310. As
+shown in this figure, this connection has an intervening
+buffer circuit 1320. In some embodiments, the buffer circuit
+1320 is an inverter. Accordingly, in these embodiments, the
+connection 1315 inverts a signal supplied by one of the
+nodes 1305 to the other node 1310.
+
+FIG. 14 illustrates an example of a connection 1415
+between two circuits 1405 and 1410 in a configurable circuit
+arrangement. As shown in this figure, this connection 1415
+has two intervening buffer circuits 1420 and 1425. In some
+embodiments, the buffer circuits 1420 and 1425 are invert-
+ers. Hence, in these embodiments, the connection 1415 does
+not invert a signal supplied by one of the circuits 1405 to the
+other circuit 1410.
+
+Alternatively, the intermediate buffer circuits between the
+logic and/or interconnect circuits can be viewed as a part of
+the devices illustrated in these figures. For instance, the
+inverters that can be placed between the circuits 1405 and
+1410 can be viewed as being part of these circuits. Some
+embodiments use such inverters in order to allow an IC
+design to reconfigure logic circuits less frequently and/or use
+fewer types of logic circuits
+Several figures below “topologically” illustrate several
+direct connections between circuits in a configurable circuit
+arrangement. A topological illustration is an illustration that
+is only meant to show a direct connection between two
+circuits without specifying a particular geometric layout for
+the wire segments that establish the direct connection or a
+particular position of the two circuits.
+
+I]. Storage at the Interconnects
+
+Some embodiments of the invention are configurable IC’s
+that have (1) logic circuits, (2) interconnect circuits, and (3)
+storage elements for storing data computed by the logic
+circuits and routed between the logic circuits by the inter-
+connect circuits. Some or all of the storage elements are
+located at the interconnect circuits in some embodiments.
+The interconnect circuits are the storage elements in some
+embodiments, while they contain the storage elements in
+other embodiments.
+
+Having the storage elements at some or all of the inter-
+connect circuits is highly advantageous. For instance, such
+storage elements obviate the need to route data computed by
+a first logic circuit to a second logic circuit that stores the
+computed data before routing the data to a third logic circuit
+that will use the data. Instead, such computed data can be
+stored at an interconnect circuit that is at an optimal location
+along the routing path between the first and third logic
+circuits. Such flexibility in routing data is highly advanta-
+geous in reconfigurable IC’s that often need to pass data
+between logic circuits that operate in different configuration
+sub-cycles.
+
+Instead of using registers for all of the storage elements,
+some embodiments use latches for some or all the storage
+elements. In some situations, latches have several advan-
+tages over registers. For instance, registers are edge trig-
+gered, 1.e., their operation is driven by the rising or falling
+edge of a clock. This limitation on their operation imposes
+an arbitrary temporal restriction on when data can be passed
+between a register and another circuits. Latches, on the other
+hand, do not suffer from such arbitrary constraints as they
+can operate solely in response to an enable signal. Hence,
+they can typically operate asynchronously in response to
+
+10
+
+35
+
+12
+
+asynchronous enable signals. This ability to operate asyn-
+chronously allows the operations of the latches to adjust
+flexibly to receive and output data whenever such data is
+provided or needed.
+
+FIGS. 15-21 illustrate examples of circuit array architec-
+tures that include several interconnect circuits with storage
+elements for storing computation data from logic circuits in
+route to other logic circuits. FIG. 15 illustrates a config-
+urable node array 1500 formed by numerous configurable
+interconnect circuits 1505 arranged in numerous rows and
+columns. Dispersed within this array are numerous logic
+circuits 1510, which may or may not be configurable. Also,
+dispersed within this array is a non-logic, non-interconnec
+block 1515 (e.g., a memory array).
+
+As shown in FIG. 15, certain configurable interconnec
+circuits 1505a—1505/f can serve as storage circuits. In other
+words, each of these interconnect circuits 1505a—1505/ can
+be configured to operate either as an interconnect circuit tha
+passes data between other circuits, or as a storage circuit tha
+stores data, such as computation data from one logic circuit
+in route to another logic circuit.
+
+Different embodiments implement interconnect/storage
+circuits differently. For instance, as shown in FIG. 16, the
+interconnect circuit 1600 (which in this case is an eight-to-
+one multiplexer) itself can be configured as a latch by
+feeding back its output 1610 to one of its inputs 1615.
+Specifically, the select bits 1605 that are supplied to this
+multiplexer 1600 cause this multiplexer to select one of its
+inputs for output 1610. When these bits select the multi-
+plexer input that is tied to this multiplexer’s output, the
+multiplexer 1600 acts as a latch that holds its output. When
+the select bits are configuration bits stored in a storage
+structure, the multiplexer 1600 is a configurable multiplexer
+that can be configured to act as an interconnect circuit or a
+storage circuit by changing the value of the configuration
+bits.
+
+The multiplexer 1600 can also be employed as a recon-
+figurable circuit that can be reconfigured multiple times
+during run time, as illustrated in FIG. 17. Specifically, FIG.
+17 illustrates an interconnect circuit 1700 that includes the
+interconnect circuit 1600 and a multiplexer 1705. The mul-
+tiplexer 1705 receives a two-bit reconfiguration signal 1715
+that directs this multiplexer to select one of its four inputs for
+output. Each input of the multiplexer 1705 is three-bits wide
+and connects to three storage elements 1710 that store three
+configuration bits. The output of the multiplexer 1705 is also
+three-bits wide, and this output drives the three select lines
+of the multiplexer 1600. Accordingly, the selection of any
+input of the multiplexer 1705 causes this multiplexer to
+provide three configuration bits.
+
+When these three configuration bits select the first input of
+the multiplexer 1600 for output, the multiplexer 1600 acts as
+a latch. On the other hand, the multiplexer 1600 serves as an
+interconnect circuit when the three configuration bits cause
+it to select any other input than its first input. By changing
+the reconfiguration signal, the operation of the multiplexer
+1600 can be changed from a latching operation to an
+interconnect operation.
+
+A latch can also be placed at an input or an output of an
+interconnect circuit. For example, FIG. 18 illustrates an
+interconnect circuit 1800 that is formed by a seven-to-one
+multiplexer 1805, a latch 1810, and a logic gate 1815. The
+latch receives the output 1830 of the multiplexer 1805 as its
+input. It also receives the output of the logic gate as its
+enable signal. The logic gate 1815 produces its output (.e.,
+produces the enable signal) based on the select bits 1820 that
+the multiplexer 1805 receives. Hence, for a particular set of
+

@@ -1,0 +1,161 @@
+US 7,512,728 B2
+
+183
+
+used to represent physical connections between structural
+entities such as gates. Because HDL is primarily used to
+model digital circuits, wire variables are necessary variables.
+Usually, “q” (e.g., ql, q2, q3) represents output wire lines and
+“d” (e.g., dl, d2, d3) represents input wire lines.
+
+Reference number 908 shows “sigin” which is a test-bench
+output. Register number 909 shows “‘sigout” which is a test-
+bench input.
+
+Reference number 901 shows register components $1, S2,
+and S3. Reference number 902 shows combinational compo-
+nents S4, S5, S6, and 87. Note that combinational compo-
+nents S4-S7 has output variables d1, d2, and d3 which are
+inputs to the register components S1-S3. Reference number
+903 shows clock component S8.
+
+The next series of code line numbers show test-bench com-
+ponents. Reference number 904 shows test-bench component
+(driver) S9. Reference number 905 shows test-bench compo-
+nents (initialization) $10 and S11. Reference number 906
+shows test-bench component (monitor) S12.
+
+The component type analysis is summarized in the follow-
+ing table:
+
+Component Type
+
+Sl Register
+
+$2 Register
+
+$3 Register
+
+S4 Combinational
+
+$5 Combinational
+
+S6 Combinational
+
+S7 Combinational
+
+S8 Clock
+
+89 Test-bench (driver)
+
+$10 Test-bench (initialization)
+S11 Test-bench (initialization)
+$12 Test-bench (monitor)
+
+Based on the component type analysis, the system gener-
+ates a software model for the entire circuit and a hardware
+model for the register and combinational components. S1-S3
+are register components and S4-S7 are combinational com-
+ponents. These components will be modeled in hardware to
+allow the user of the SEmulation system to either simulate the
+entire circuit in software, or simulate in software and selec-
+tively accelerate in hardware. In either case, the user has
+control of the simulation and hardware acceleration modes.
+Additionally, the user can emulate the circuit with a target
+system while still retaining software control to start, stop,
+inspect values, and assert input values cycle by cycle.
+
+FIG. 29 shows a signal network analysis of the same struc-
+tured RTL level HDL code. As illustrated, S8, S9, S10, and
+S11 are modeled or provided in software. S9 is essentially the
+test-bench process that generates the sigin signals and S12 is
+essentially the test-bench monitor process that receives the
+sigout signals. In this example, S9 generates arandom sigin to
+simulate the circuit’s. However, registers S1 to S3 and com-
+binational components S4 to S7 are modeled in hardware and
+software.
+
+For the software/hardware boundary, the system allocates
+memory space for the various residence signals (i.e., q1, q2,
+q3, CLK, sigin, sigout) that will be used to interface the
+software model to the hardware model. The memory space
+allocation is as follows in the table below:
+
+15
+
+25
+
+30
+
+35
+
+184
+Signal Memory Address Space
+ql REG
+qQ REG
+Pr) REG
+clk CLK
+sigin S2H
+sigout H28
+
+FIG. 30 shows the software/hardware partition result for
+this example circuit design. FIG. 30 is a more realizable
+illustration of the software/hardware partition. The software
+side 910 is coupled to the hardware side 912 through the
+software/hardware boundary 911 and the PCI bus 913.
+
+The software side 910 contains and is controlled by the
+software kernel. In general, the kernel is the main control loop
+that controls the operation of the overall SEmulation system.
+So long as any test-bench processes are active, the kernel
+evaluates active test-bench components, evaluates clock com-
+ponents, detects clock edges to update registers and memories
+as well as propagate combinational logic data, and advances
+the simulation time. Even though the kernel resides in the
+software side, some of its operations or statements can be
+executed in hardware because a hardware model exists for
+those statements and operations. Thus, the software controls
+both the software and hardware models.
+
+The software side 910 includes the entire model of the
+user’s circuit, including S1-S12. The software/hardware
+boundary portion in the software side includes I/O buffers or
+address spaces S2H, CLK, H2S, and REG. Note that driver
+test-bench process S9 is coupled to the S2H address space,
+monitor test-bench process S12 is coupled to the H2S address
+space, and the clock generator S8 is coupled to the CLK
+address space. The register S1-S3 output signals q1-q3 will be
+assigned to REG space.
+
+The hardware model 912 has a model of the combinational
+components 84-S7, which resides in the pure hardware side.
+On the software/hardware boundary portion of the hardware
+model 912, sigout, sigin, register outputs q1-q3, and the soft-
+ware clock 916 are implemented.
+
+In addition to the model of the user’s custom circuit design,
+the system generates software clocks and address pointers.
+The software clock provides signals to the enable inputs to
+registers S1-S3. As discussed above, software clocks in
+accordance with the present invention eliminate race condi-
+tions and hold-time violation issues. When a clock edge is
+detected in software by the primary clock, the detection logic
+triggers a corresponding detection logic in hardware. In time,
+the clock edge register 916 generates an enable signal to the
+register enable inputs to gate in any data residing in the input
+to the register.
+
+Address pointer 914 is also shown for illustrative and con-
+ceptual purposes. Address pointers are actually implemented
+in each FPGA chip and allow the data to be selectively and
+sequentially transferred to its destination.
+
+The combinational components S4-S7 are also coupled to
+register components S1-S3, the sigin, and the sigout. These
+signals travel on the I/O bus 915 to and from the PCI bus 913.
+
+Prior to the mapping, placement, and routing steps, a com-
+plete hardware model is shown in FIG. 31, excluding the
+address pointers. The system has not mapped the model to
+specific chips yet. Registers S1-S3 are provided coupled to
+the I/O bus and the combinational components S4-S6. Com-

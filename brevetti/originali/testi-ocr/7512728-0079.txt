@@ -1,0 +1,31 @@
+U.S. Patent Mar. 31, 2009 Sheet 78 of 102 US 7,512,728 B2
+
+SHIFT REGISTER
+
+2400 2401 2402
+
+Clock
+
+FIG. 75(A)
+
+HOLD TIME ASSUMPTION
+FOR SHIFT REGISTER
+
+or t,
+| H
+—
+i
+
+f
+
+!
+i)
+i}
+i}
+|
+Clock
+I
+|
+i}
+i}
+|

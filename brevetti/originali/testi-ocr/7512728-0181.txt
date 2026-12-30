@@ -1,0 +1,163 @@
+US 7,512,728 B2
+
+155
+
+TABLE K
+
+156
+
+XSFR_EVAL REGISTER for all 6 boards (Local Addr: 0h’
+
+Field Signal Description
+
+7:0 EVALTIME[7:0]
+8 EVAL_DONE
+9 XSFRDONE
+
+Eval time in cycles of PCI clock
+
+Eval_done flag. Cleared by setting WR_XSFR bit.
+Xsfr_done flag for both read and write. Cleared by
+writing XSFR_EVAL register.
+
+Enable DMA-read-transfer. Cleared by
+XSFR_DONE.
+
+Enable DMA-write-transfer. Cleared by
+XSFR_DONE. When both WR_XSFR and
+RD_XSFR are set, CTRL_FPGA executes DMA-
+write-transfer first, then DMA-read-transfer
+automatically.
+
+Reserved
+
+Resets all FPGA[3:0] when low.
+
+10 RD_XSFR_EN
+
+11 WR_XSFR_EN
+
+19:12
+20 F_CLRN
+21 WAIT_EVAL
+are set.
+When 1, DMA-read-transfer starts after
+EVAL_DONE. When 0, DMA-read-transfer starts
+
+after CLK_EN.
+22) MEM_EN Enable on-board SRAM
+31:23 Reserved
+
+25
+
+The following Table L lists the contents of the CON-
+FIG_JTAG [6:1] register. The CPU configures the FPGA
+logic devices and runs the boundary scan test for FPGA logic
+devices through this register. Each board has one dedicated
+register.
+
+TABLE L
+
+CONFIG_JTAG [6:1] REGISTER
+
+FIELD SIGNAL DESCRIPTION
+
+15:0 CONF_D[15:0] Config data for FPGA[15:0]
+16 NCONFIG Start configuration at low-to-high transition.
+17. CONFDONE Config done
+18 CONF_CLK Config clock
+19  NSTATUS Config status, error when low
+20 F_OE Output enable to all on-board Simulation FPGAs
+
+21) JTAG_TCK
+22. JTAG_TMS
+23. JTAG_TDI
+24 JTAG_TDO
+25. JTAG_NR
+
+JTAG clock
+
+ITAG mode select
+
+JTAG data in - send to TDI of FPGAO
+ITAG data out - from TDO of FPGA3
+Reset JTAG test when low.
+
+26 LED? 1 =turn on LED? for Config__status. 0 = turn off.
+27 ~=LED3 1 =turn on LED3 for DataXsfi/Diag. 0 = turn off.
+31:28 Reserved
+
+FIGS. 62 and 63 show timing diagrams of another embodi-
+ment of the present invention. These two figures show the
+
+operation of the Simulation system with respect to the 55
+
+XSFR_EVAL register. The XSFR_EVAL register is used by
+the host computing system to program the EVAL period,
+control DMA read/write, and read the status of the EVAL_
+DONE and XSFR_DONE fileds. The host computing system
+
+also uses this register to enable memory access. One of the
+
+main differences between these two figures is the state of the
+WAIT_EVAL field. When WAIT_EVAL field is set to “0,” as
+is the case for FIG. 62, the DMA read transfer starts after
+CLK_EN. When WAIT_EVAL field is set to “1,” as is the case
+
+for FIG. 63, the DMA read transfer starts after FVAL_DONE. 65
+
+In FIG. 62, both WR_XSFR_EN and RD_XSFR_EN are
+set to “1” These two fields enable DMA write/read transfers
+
+This bit is effective if both RD_XSFR and WR_XSFR
+
+Value After
+R/W Reset
+RW Oh
+R 0
+R 0
+RW 0
+RW 0
+RW Oh
+RW 0
+RW 0
+RW 0
+
+and can be cleared by XSFR_DONE. Because both fields are
+set to “1,” the CTRL_FPGA unit automatically executes
+DMA write transfer first and then DMA read transfer. The
+WAIT_EVAL field, however, is set to “O” indicating that the
+DMA tread transfer starts after the assertion of CLK_EN (and
+
+VALUE
+AFTER
+R/W RESET
+RW Oh
+R/W Oh
+R —_
+R/W 0
+R —_
+RW Oh
+RW 0
+RW 0
+RW 0
+R —_
+RW 0
+RW 0
+RW 0
+
+after the completion of the DMA write operation). Thus, in
+FIG. 62, the DMA read operation occurs almost immediately
+after the completion of the DMA write operation as soon as
+the CLK_EN signal (software clock) is detected. The DMA
+read transfer operation does not wait for the completion of the
+EVAL period.
+
+At the beginning of the timing diagram, EVAL_REQ_N
+signals experience contention as multiple FPGA logic
+devices vie for attention. As explained previously, the EVAL_
+REQ_N (or EVAL_REQ#) signal is used to start the evalua-
+tion cycle if any of the FPGA logic devices asserts this signal.
+At the end of the data transfer, the evaluation cycle begins
+including address pointer initialization and the operation of
+the software clocks to facilitate the evaluation process.

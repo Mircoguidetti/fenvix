@@ -1,0 +1,39 @@
+U.S. Patent Jan. 27, 2015 Sheet 45 of 70 US 8,941,409 B2
+
+4425
+
+Master
+4510
+
+>
+
+,eeoey
+
+4 Scleet
+Line
+
+Config Storage
+& Config Retrieval
+Circuit
+
+Reconfiguration
+Signals
+
+4 Select
+Line
+
+Slave
+b> 4531
+
+Reconfiguration
+Signals
+
+UC+phi 2-7
+4420
+
+Figure 45
+
+Config Storage
+
+& Config Retrieval
+Circuit

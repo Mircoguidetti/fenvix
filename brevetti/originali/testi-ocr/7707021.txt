@@ -1,0 +1,1931 @@
+US007707021B2
+
+(12) Ulllted States Patent
+
+(10) Patent N0.:
+
+Cha et al.
+(54)
+
+(45) Date of Patent:
+
+CIRCUIT EMULATION WITH STATE
+
+6,377,912 B1 *
+
+RECOVERY
+
+‘75)
+.
+
+(73)
+
+4/2002 Sample etal. .............. .. 703/28
+
+Chi'H" Chas Hwamng'si (KR);
+
+5835/8531??? iii 11/5385 Sample ‘1'1""" "
+
+Hyunuk Jung’ Seoul (KR)
+
+2003/0182641 A1 *
+
+9/2003
+
+Yang
+amp e..............
+e a .
+..
+
+2006/0075367
+
+4/2006
+
+Chan .............. ..
+
+_
+
+.
+
+Asslgnee' sams‘mg. Electron“ Co" Ltd"
+
+Notice:
+
+Apr. 27, 2010
+
+6,694,464 B1* 2/2004 Quayle et al.
+2002/0161568 A1* 10/2002 Sample et al.
+
+suwon'sl (KR)
+
+(*)
+
+US 7,707,021 B2
+
+A1*
+
+2007/0083353 A1 *
+
+4/2007 Selvidge et al.
+
+2008/0098339 A1 *
+
+4/2008
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+714/725
+703/25
+
+' ' 333/5?
+.. 716/4
+716/6
+
+. 703/23
+
+Chan ........................... .. 716/6
+
+FOREIGN PATENT DOCUMENTS
+
+U.S.C. 154(b) by 516 days.
+
+KR
+i?
+
+1997-59925
+
+8/1997
+
+(21) App1.N0.: 11/673,368
+OTHER PUBLICATIONS
+(22)
+
+Filed:
+
+Feb. 9, 2007
+
+(65)
+
+_
+
+Prior Publication Data
+
+Us 2007/0265823 A1
+_
+
+(30)
+
+_
+
+Nov. 15, 2007
+
+* Cited by examiner
+
+_
+
+Primary ExamineriThai Phan
+
+_
+
+_
+
+Forelgn Apphcatlon Pnonty Data
+
+May 12,2006
+
+(KR)
+
+_
+
+(74) Attorney, A gent, 0r FirmiF. Chau & Associates, LLC
+
+.................... .. 10-2006-0043080
+
+(57)
+(51)
+
+_
+
+Engllsh Abstract for Japanese Publ1cat10n N0. 10-187790.
+English Abstract for Japanese Publication No. 06-119207.
+
+Int. Cl.
+
+ABSTRACT
+_
+
+G061: 9/455
+G06F 11/22
+
+(200601)
+(200601)
+
+_
+
+_
+
+_
+
+A circuit emulation system and method are provided, the
+system including at least one trace chain and a trace memory
+
+(52) us. Cl. .......................... .. 703/23; 703/16; 717/134
+
+1“ slgnal ilommullmnonlwlth mg?‘ 1?“ Ogle ‘rice/1:111:11 for
+
+(58)
+
+Field Of Classi?cation Search ................. .. 703/14,
+703/23 16_ 716/4_ 717/13 4
+
+sequent? y receivmg. V?‘ ues an ee 19%‘ 61.“. ac ‘ Ough
+the chain to their onginal storage umt positions; and the
+
+See a lication ?le for Com leté see’lrch hist’o
+
+method including modeling the circuit, providing at least one
+
+pp
+
+p
+References Cited
+
+(56)
+
+ry'
+
+storage unit in the model, emulating the circuit With the
+model, extracting a state of the at least one storage unit during
+
+emulation, storing the extracted state, and restoring the stored
+U'S' PATENT DOCUMENTS
+
+state through a feedback loop.
+
+5,321,828 A *
+
+6/1994 Phillips et al. .............. .. 703/28
+
+5,812,823 A
+
+9/1998 Kahle et al.
+
+23 Claims, 14 Drawing Sheets
+
+1&1
+
+13/10
+THEY": PPPPPPPPP
+
+__18—'14T—FF 1
+
+‘91C
+
+/
+
+801 Mare
+
+' v b. t
+-
+
+‘
+
+I
+
+lemulato! 0
+Trace chal ns
+
+1
+
+‘
+
+“
+:
+
+11 ‘611:
+‘
+
+M b 1 ‘1
+
+1
+
+1
+I,
+
+2 2 i i m ? m _ e i i “i—_
+
+:::l:::i::;__,:l:"_:
+
+‘
+
+1326
+
+,
+
+~
+
+1
+
+‘1320
+
+_::‘?i,
+
+2_/__,
+
+‘
+
+‘3)
+
+j
+
+1
+
+1323|
+
+Trace 111e'110ry
+
+I
+
+hardware
+
+‘; emulator
+
+compressor
+
+Data /
+
+i
+
+De"
+
+:
+
+l
+
+CUFI'IDIEESSOT
+
+|
+
+1
+
+,
+
+1
+
+1
+
+‘1322
+
+» ~
+
+1
+K
+
+1:21;“; >
+
+~»
+
+01110111 to excerna‘
+1110911309
+
+1
+
+External memory
+
+a
+
+1mm from
+
+i
+
+externa/
+mlerface
+
+1
+
+L ___________________________________________ 221‘
+Emula or
+
+Interface block
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 3 0f 14
+
+US 7,707,021 B2
+
+Fig. 3
+PRIOR ART)
+
+@
+31.2
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 4 0f 14
+
+US 7,707,021 B2
+
+>
+
+Vs
+
+31b) Storage t acer 7
+1
+
+1
+
+(d) Trace cnai n
+
+S .
+
+(e) Symbc! of a trace chai n
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 5 0f 14
+
+US 7,707,021 B2
+
+\
+mwm
+
+@E
+
+53m;@E_H296.:3%
+
+3T
+_0?|FFw
+E
+:,
+
+wk
+":2,
+
+_
+n
+A
+:27,
+
+\1Pg
+/,__é
+
+O
+I
+A
+sK
+0
+
+3%1i
+
+Q
+\
+
+_
+r
+i
+
+P
+1
+N?,,
+
+0.
+A.
+,
+N
+V
+_
+
+L_O _
+
+View. A
+
+a
+Em;.
+
+1/mamm9mm
+
+,j9a£22:
+E
+@E
+
+:3m ,Q“@5 3x2
+1..
+
+9%,
+
+,x2
+
+$3E259052w; Em
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 6 0f 14
+
+US 7,707,021 B2
+
+Fig. 6
+
+Emulator
+interface block
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 8 0f 14
+
+US 7,707,021 B2
+
+Fig. 8A
+810
+
+800
+
+f1 915F219?““ii_____,____i________plil“ffi 950% E51?
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 9 0f 14
+
+US 7,707,021 B2
+
+Fig. 8B
+830
+PI iIIIaI' 3/ Input 8 i de
+
+@Q
+
+0
+
+Fr imary Output 8 I de
+
+i ____________________________ __
+
+I I
+I :
+
+I00
+
+I
+
+I
+
+I00
+
+I:
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I‘
+
+—
+
+II
+
+I
+
+I
+
+I I I’IA CUE‘
+
+I
+
+I
+
+II
+I
+
+I
+.
+
+:
+
+I~~-8II I
+
+II II
+
+II
+
+I
+I
+
+I
+I
+
+I
+
+I'
+
+II
+
+IOUIBJJKI II
+
+II
+
+I
+
+I
+
+"h
+
+I I I II B Ch I.,_
+?gs/II
+
+I
+
+I
+
+I
+
+I
+
+“
+
+__
+
+I
+
+I
+
+I
+
+I
+
+_
+
+I
+
+I
+
+I I
+
+I
+
+I
+
+I |
+
+I
+
+I
+
+I
+
+I
+
+I , IIIc_cI<I-—
+
+—IOuIA_cI<I I
+
+I
+|
+
+*
+
+“
+
+_
+
+n
+
+~
+
+I
+
+I
+.
+
+I
+
+I
+
+A MHOUIILCIII I
+
+I I
+
+C I ocI<I
+
+_
+
+I
+
+I
+
+I
+
+I
+
+C I ocIgI
+
+I
+
+I
+
+I I
+I I
+
+doma I n
+
+IDI
+
+I
+
+i
+
+TDI
+
+doma l n
+nor t
+
+I
+I
+
+I
+I
+
+I
+
+I
+
+I___.____________(iJ
+
+I
+
+I
+;
+
+'
+
+I
+
+I
+
+I
+
+I
+
+7*
+
+I
+
+II
+
+TDO
+
+II
+
+I
+
+I IIIA QI<2l-———I
+
+I I I
+
+I
+
+I
+
+~-
+
+-
+
+____ _ _
+
+_I
+
+I
+
+I
+
+I
+
+——-————HOUI.A_CI<2 I
+
+I
+
+I
+,
+
+I
+
+I
+
+|
+
+I
+
+I
+
+I
+I
+
+|
+I
+
+I
+I
+
+I
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+I
+
+I
+I
+
+I
+I
+
+I
+I
+
+I
+I
+
+I
+I
+
+834 ,,_I
+I Ina cI<2l—-~»-—
+I
+|
+
+7
+
+I
+I
+
+I
+I
+
+i
+
+I
+
+-
+
+--
+
+|
+I
+
+—--—IOutBicI<2
+- "
+
+I
+I
+
+I
+
+I
+I
+
+I
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I II‘IC Ck2I-----
+
+I
+
+I
+
+I
+
+-—IUu-IC_CI<2 I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+I
+
+éITDI
+
+I I
+
+'
+
+{3 IockB
+
+I
+
+éITDi
+
+I
+
+I
+
+C lIockI
+
+I
+
+I
+
+L ______ ,EIiIiIE BILII I @QIIELIPBLI ____ "J
+
+I
+
+I
+
+I
+I
+
+01*,_____________ "I",
+
+I D) Trace cIIa I n symbol connected
+
+I
+
+I0 the I mum/output ‘Der Is of a macro cel I.
+
+832
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 10 0f 14
+
+US 7,707,021 B2
+
+Cl 00k A
+
+( a) Gated 0| 00k
+retwork
+
+Clock
+Net tracer
+
+(d) Gated clock
+network model for
+
+DS--CBS
+C | 00K B
+
+9210
+
+951
+Clock}
+
+D Q
+
+/
+
+>
+
+K
+
+/
+
+D Q
+
+CiockmB
+964
+
+96
+
+:968
+
+90 2
+
+/
+
+(in) Muxed mock
+
+9/
+
+'
+
+966
+
+955
+/
+
+>
+
+D Q 7—|
+>
+
+I 935
+
+Clock
+Net tracer
+f d) Muxed ciock
+network madei for
+DS-CBS
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 13 0f 14
+
+US 7,707,021 B2
+
+'1 a) 'Savi mg @310] , M810] , sMIO} in ser 1 af format i n a trace memory
+
+1 220
+
+(a) Sam 09 M343] , M310] , SMIO] in" para] l-el format in a 1 race
+memmy, another data or dummy data bi t XHH , y[0]
+
+US. Patent
+
+Apr. 27, 2010
+
+Sheet 14 0f 14
+
+US 7,707,021 B2
+
+l
+
+1 Set tware
+1
+
+iemu I ator o
+l hardware
+
+N. bi t
+
+l emulator
+
+to
+\
+
+Trace morno ry
+
+M bll
+
+Data
+compressor
+
+VJ
+CUHIDFESSOI’
+
+l
+
+1
+
+I
+
+l
+
+13/28
+!
+
+f‘
+
+1
+
+//
+
+Trace data
+outout to external
+interface
+
+1322
+
+1329
+
+External memory
+
+/1
+
+Modl t led
+trace c'ata
+{nput from
+external
+l ntor face
+
+Emulator
+l rtter face block
+
+|
+I
+\
+
+US 7,707,021 B2
+1
+
+2
+
+CIRCUIT EMULATION WITH STATE
+RECOVERY
+
+communication With the second NAND gate, a third NAND
+
+gate 222 in signal communication With the second ?ip-?op,
+and a third ?ip-?ap 224 in signal communication With the
+third NAND gate.
+The additional logic 230 includes a ?rst multiplexer 232 in
+signal communication With the ?rst ?ip-?op 212, a fourth
+?ip-?ap 234 in signal communication With the ?rst multi
+plexer, a second multiplexer 236 in signal communication
+With the second ?ip-?op 220 and the fourth ?ip-?op, a ?fth
+?ip-?ap 238 in signal communication With the second multi
+plexer, and a third multiplexer 240 in signal communication
+With the ?fth ?ip-?op.
+
+CROSS-REFERENCE TO RELATED
+APPLICATION
+
+This application claims foreign priority under 35 U.S.C. §
+119 to Korean Patent Application No. 2006-43080 , ?led on
+
+May 12, 2006 in the Korean Intellectual Property O?ice, the
+disclosure of Which is incorporated by reference herein in its
+
+entirety.
+BACKGROUND OF THE INVENTION
+
+The conventional system 200 has no embedded memory,
+
+but does have the additional control logic and ?ip-?ops to
+monitor the states of original ?ip-?ops and nets. The system
+
+The present disclosure relates to hardWare development
+tools. More particularly, the present disclosure relates to digi
+tal circuit testing and emulation systems.
+
+200 uses register shifting to save the captured states of the
+
+additional logic in order to monitor the original logic. That is,
+
+The simulation time of a conventional simulation system
+
+the additional logic is used to monitor or test the original
+logic. Unfortunately, the system 200 also lacks a feedback
+
+generally increases exponentially With an increasing circuit
+
+siZe. If there is an error during a functional veri?cation, an 20 path to restore the captured states to the original logic.
+
+additional simulation needs to be made from the beginning of
+
+Turning noW to FIG. 3, yet another conventional digital
+
+the simulation to a time after the error position. The error
+
+circuit testing system is indicated generally by the reference
+
+position is typically detected by searching backwards from
+
+numeral 300. Here, a ?rst model 310 includes a sequential
+
+the primary port in the top level.
+
+circuit 312 in signal communication With ?ip-?ops 314, 316
+
+If the states are knoWn for all of the storage units in a target 25 (not shoWn) and 318. A second model 340 includes the
+digital circuit, a distributed simulation can be made in terms
+sequential circuit 312 in signal communication With the ?ip
+of time and space. The ability to quickly save, restore and
+?ops 314, 316 and 318, and a scan circuit 350.
+change the states of the storage units is important in Distrib
+The scan circuit 350 includes a scan_enable terminal 368;
+uted Simultaneous-Cycle Based Simulation (DS-CBS), for
+a scan_in terminal 352; a ?rst multiplexer 354 in signal com
+
+example.
+
+munication With the scan_enable terminal, the combinational
+circuit 312, and the scan_in terminal; the ?rst ?ip-?op 314 in
+system is indicated generally by the reference numeral 100.
+signal communication With the ?rst multiplexer; a second
+The system 100 includes original logic 110 and additional
+multiplexer 358 in signal communication With the scan_en
+logic 120. Here, the original logic 110 includes a ?rst ?ip-?op
+able terminal, the combinational circuit 312, and the ?rst
+112 combinational logic 114 in signal communication With 35 ?ip-?op; the second ?ip-?op 316 in signal communication
+the ?rst ?ip-?op 112, and a second ?ip-?op 116 in signal
+With the second multiplexer; a third multiplexer 362 in signal
+communication With the combinational logic 114. The addi
+communication With the scan_enable terminal, the combina
+tional logic 120 includes control logic 122, a multiplexer 124
+tional circuit 312, and the second ?ip-?op; the third ?ip-?op
+in signal communication With the control logic 122 and the
+318 in signal communication With the third multiplexer; and
+?rst ?ip-?op 112, a third ?ip-?op 126 in signal communica 40 a scan_out terminal 366 in signal communication With the
+tion With the multiplexer 124, and a memory 128 in signal
+third ?ip-?op.
+communication With the third ?ip-?op 126.
+Unfortunately, the system 300 uses the scan chain or circuit
+In the conventional digital circuit testing system 100, the
+350 only to test the original logic. A real scan ?ip-?op is used
+30
+
+As shoWn in FIG. 1, a conventional digital circuit testing
+
+additional logic 120 is used to save the states of the storage
+units. The additional control logic, ?ip-?ops and memory are 45
+used to monitor the states of the original ?ip-?ops and nets.
+For example, the additional ?ip-?op F3 or 126 is assigned to
+save the state of the original ?ip-?op F1 or 112. A Normal
+
+in a scan chain to capture and shift the states of the original
+
+logic. NeW test bench data is serially input during serial
+outputting of the captured data. In addition, no feedback path
+is provided to restore the captured states to the original logic
+during serial outputting of the captured data.
+
+clock, Nclk and a sampling clock, Dclk, are provided. States
+Thus, various conventional systems may require an extra
+of the storage units of the original logic are sampled and saved 50 hardWare ?ip-?op to measure an existing ?ip-?op, cannot
+to the ?xed capacity embedded memory 128, and the data in
+monitor in realtime, have no feedback loop, and/or are only
+the memory is output With a Joint Test Action Group (J TAG)
+suited for testing rather than for emulation. The present dis
+interface.
+
+closure addresses these and other issues.
+
+Unfortunately, the storage capacity has a ?xed limit
+because of the siZe of the embedded memory 128. Because 55
+
+SUMMARY OF THE INVENTION
+
+Nclk and Dclk are alWays running, it is impossible to monitor
+These and other draWbacks and disadvantages of the prior
+the original logic in real time. The memory outputs the pre
+art are addressed by systems and methods for digital circuit
+vious states of the running logic. In addition, no feedbackpath
+emulation system With state extraction.
+is provided to restore the stored states to the original logic.
+An exemplary system for digital circuit emulation system
+Turning to FIG. 2, another conventional digital circuit test 60
+
+ing system is indicated generally by the reference numeral
+200. The system 200 includes original logic 210 and addi
+tional logic 230. The original logic includes a ?rst ?ip-?op
+
+With state extraction includes at least one trace chain and a
+
+tion With the ?rst NAND gate, a second ?ip-?op 220 in signal
+
+at least one storage unit in the model, emulating the circuit
+
+trace memory in signal communication With the at least one
+
+trace chain for sequentially receiving values and feeding them
+back through the chain to their original storage unit positions.
+212, an inverter 214 in signal communication With the ?rst
+?ip-?op, a ?rst NAND gate 216 in signal communication With 65
+An exemplary method for digital circuit emulation system
+With state extraction includes modeling the circuit, providing
+the inverter, a second NAND gate 218 in signal communica
+
+US 7,707,021 B2
+3
+
+4
+
+With the model, extracting a state of the at least one storage
+
+An environment for Distributed Simultaneous-Cycle
+Based Simulation (DS-CBS) is created by saving and restor
+ing states of storage units in the original logic. A digital circuit
+may be divided into independent segments closed by storage
+units. Here, the independent segments can be simulated
+simultaneously such that many independent circuits are
+
+unit during emulation, storing the extracted state, and restor
+ing the stored state through a feedback loop.
+The present disclosure Will be understood from the folloW
+
+ing description of exemplary embodiments, Which is to be
+read in connection With the accompanying draWings.
+
+simultaneously processed. The independent segments closed
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+by storage units are said to have “spatial independence”. In
+addition, a simulation may be started from any particular time
+
+The present disclosure presents methods and apparatus for 10 based on the data stored from the digital circuit during a
+digital circuit testing and emulation systems in accordance
+previous simulation. This property is called “time-Wise inde
+With the folloWing exemplary ?gures, Wherein like elements
+pendence”.
+may be indicated by like reference characters, and in Which:
+The storage states may be saved every clock cycle during
+FIG. 1 shoWs a schematic circuit diagram for a conven
+
+pre-layout, such as RTL or gate layout or during post-layout
+simulation. Similarly the storage states may be used every
+
+tional digital circuit testing system;
+
+clock cycle during pre-layout and/or post-layout simulation
+
+FIG. 2 shoWs a schematic circuit diagram for another con
+
+ventional digital circuit testing system;
+
+to save simulation time. An aspect of the present disclosure
+FIG. 3 shoWs a schematic circuit diagram for yet another
+provides a basic logic model for a DS-CBS system.
+conventional digital circuit testing system;
+As used herein, “pre-layout simulation” is a Zero delay
+FIG. 4 shoWs a schematic circuit diagram for a digital 20 simulation before a delay annotation is applied to the circuit
+circuit emulation system With state extraction in accordance
+elements (e. g., ?ip-fops, gates, transistors) and nets. Pre
+
+With an exemplary embodiment of the present disclosure;
+layout simulation includes RTL and gate simulation Without
+FIG. 5 shoWs a schematic timing diagram for a digital
+a delay annotation. Post-layout simulations is a delay simu
+circuit emulation system With clock toggling in accordance
+lation after delays are annotated into the circuit elements
+With an exemplary embodiment of the present disclosure;
+25 (e.g., ?ip-?ops, gates, transistors) and nets. “Clock domain”
+FIG. 6 shoWs a schematic block diagram for a digital circuit
+emulation system With state restoration in accordance With an
+
+means a group of clock nets that are connected to the same
+
+exemplary embodiment of the present disclosure;
+
+?ip-?op or latch. “Net tracer” uses a pseudo storage element,
+
+clock. “Storage tracer” uses a real storage element such as a
+
+FIG. 7 shoWs a schematic circuit diagram for a digital
+and is closed by inserting storage elements into inputs and
+circuit emulation system With trace chain in accordance With 30 outputs of an addressable memory and clock control nets,
+an exemplary embodiment of the present disclosure;
+Which makes an effective clock state at every clock cycle.
+FIG. 8 shoWs a schematic circuit diagram for a digital
+“Clock tracer” uses a pseudo storage element to store a state
+circuit emulation system With different clock domains in
+of a clock net at every clock cycle. A “storage unit” includes
+accordance With an exemplary embodiment of the present
+any real storage elements synchronous With a clock such as
+35 ?ip-?op or latch. A “memory cell” or “macro cell” may have
+disclosure;
+FIG. 9 shoWs a schematic circuit diagram for digital circuit
+a pseudo storage element such as a ?ip-fop in the input and/or
+emulation clock netWorks in accordance With an exemplary
+output ports to store the input and/or output states at every
+
+embodiment of the present disclosure,
+
+clock cycle, respectively. A “net/ clock tracer” includes
+FIG. 10 shoWs a schematic circuit diagram for digital cir
+pseudo storage elements such as a ?ip-?op to monitor or store
+cuit emulation chain depths in accordance With an exemplary 40 any desired net and clock nodes at every clock cycle.
+embodiment of the present disclosure;
+The concepts of equivalent circuit and storage unit are used
+FIG. 11 shoWs a schematic circuit diagram for digital cir
+in the present disclosure. Every digital circuit generally con
+cuit emulation trace chains in accordance With an exemplary
+sists of a sequential circuit and a combinational circuit. Every
+
+embodiment of the present disclosure;
+
+digital circuit generally has an equivalent circuit, Which mod
+
+FIG. 12 shoWs a schematic data diagram for digital circuit 45 els the original circuit With storage units and combinational
+emulation state data compression in accordance With an
+units betWeen the storage units.
+exemplary embodiment of the present disclosure; and
+Embodiments of the present disclosure may save all of the
+FIG. 13 shoWs a schematic block diagram for a digital
+states of the target digital circuit at every clock cycle by
+circuit emulation system With state data compression in
+invoking the concept of “storage unit”. These and other
+accordance With an exemplary embodiment of the present 50 embodiments of the present disclosure, Which may be appli
+disclosure.
+cable to various kinds of digital circuits, save all of the states
+at every clock cycle, and restore all of the states at a particular
+DETAILED DESCRIPTION OF PREFERRED
+simulation time by reusing the stored data of the storage units.
+EMBODIMENTS
+
+In the target digital circuit. Thus, exemplary embodiments
+55
+
+can quickly generate the states of the storage units for either
+
+The present disclosure sets forth exemplary hardWare emu
+
+Zero delay simulation and/or hardWare emulation With a hard
+
+lation systems, including debugging and processing system to
+
+Ware emulator or a Field Programmable Gate-Array (FPGA).
+
+save, restore and change states of storage units in a target
+
+If all of the states of storage units in the target digital circuit
+
+digital circuit for any particular simulation cycle. A preferred
+are available, the state of the digital circuit can be restored at
+embodiment provides a fast debugging system using trace 60 any predetermined cycle Without an additional simulation
+chains to save, restore and change the states for all of the
+
+storage units in a target digital circuit.
+If all of the storage states are saved at every clock cycle, the
+data can be quickly reused for tasks such as monitoring,
+
+from the beginning. The stored states of storage units in the
+target digital circuit can be applied to the equivalent net lists
+synthesiZed in different environments or design libraries, as
+Well as to the original digital circuit because the storage units
+
+simulation, and/or analysis. Feedback paths are provided to 65 betWeen the tWo different net lists are maintained to be
+restore the captured states to the original logic during serial
+mapped equally even if the combinational logic may be dif
+outputting of the captured data to an external interface.
+ferent after synthesis.
+
+US 7,707,021 B2
+5
+
+6
+
+In addition to the fast simulation, a functional veri?cation
+
+communication With the output of the ?ip-?op 476. The cir
+cuit betWeen the inputs to the multiplexer 467 and the output
+of the ?ip-?op 468 comprises a ?rst Storage Tracer. The
+circuit betWeen the output of the inverter 470 and the input of
+the NAND gate 473 comprises a Net Tracer. The circuit
+betWeen the inputs to the multiplexer 475 and the output of
+the ?ip-?op 476 comprises a second Storage Tracer.
+
+can be made according the expected states of storage units
+and the calculated states of storage units betWeen tWo equiva
+
+lent net lists during the digital circuit design.
+As shoWn in FIG. 4, a digital circuit emulation system With
+state extraction in accordance With an exemplary embodi
+
+ment of the present disclosure is indicated generally by the
+reference numeral 400. An original circuit 410 includes a
+
+normal data in (NDi) terminal 412.An inverter 414 is in signal
+communication With the terminal 412. A ?rst ?ip-?op 416 is
+
+A trace chain circuit 480 represents the trace chain of the
+DS-CBS model 460, and includes a test data in (TDi) terminal
+
+482, a ?rst Storage Tracer (ST) 484 in signal communication
+in signal communication With the inverter 414, and With a
+With the TDi terminal, a Net Tracer (NT) 486 in signal com
+normal clock input (NCk) terminal 430. An inverter 418 is in
+munication With the ?rst ST 484, a second ST 488 in signal
+signal communication With the ?ip-?op 416, and a NAND
+communication With the NT 486 and a test data out (TDo)
+gate 420 is in signal communication With the inverter 418. An
+terminal 489 in signal communication With the second ST
+inverter 422 is in signal communication With the NAND gate
+488. A trace chain (TC) schematic 490 is de?ned as equiva
+420. A second ?ip-?op 424 is in signal communication With
+lent to the trace chain circuit 480.
+the inverter 422, and is in signal communication With the NCk
+Thus, to extract the states of the storage units, a net tracer
+terminal 43 0. An inverter 426 is in signal communication With
+is inserted into the original net list to monitor and store the
+the second ?ip-?op 424, and a normal data out (NDo) termi
+state of the node (e.g. net_1 is the node betWeen the output of
+20
+nal is in signal communication With the inverter 426.
+the inverter 470 and the input of the NAND gate 473) or
+A Storage Tracer (ST) circuit 440 includes a multiplexer
+boundary of a macro cell at every clock cycle for a DS-CBS
+442, and a ?ip-?op 444 having an input in signal communi
+simulation. As described, the presently disclosed Net Tracer
+cation With the output of the multiplexer 442. The Storage
+elements
+may be applied to a con?guration of logic combined
+Tracer circuit 440 has four signal inputs and one signal out
+
+put. A Storage Tracer schematic 446 is de?ned as equivalent 25 With a scan test or Storage Tracer con?guration.
+Turning to FIG. 5, a trace chain and corresponding timing
+to the Storage Tracer circuit 440.
+diagram are indicated generally by the reference numeral
+A Net Tracer (NT) circuit 450 includes a multiplexer 452,
+500. A trace chain 510 includes input terminals for normal
+and a ?ip-?op 454 having an input in signal communication
+data (NData) 512, test data (TData) 514, test enable (TEn)
+With the output of the multiplexer 452. In addition, a ?rst
+input of the Net Tracer is bridged as an output. This, the Net 30 516, normal clock (NClk) 518, and test clock (TClk) 520. A
+multiplexer 522 is in signal communication With the NClk
+Tracer circuit 450 has four signal inputs and tWo signal out
+and TClk terminals. A ?rst tracer element 524 is in signal
+puts. A Net Tracer schematic 456 is de?ned as equivalent to
+communication With the NData and TData terminals, the TEn
+the Net Tracer circuit 450.
+terminal, and the output of the multiplexer 522. A combina
+A DS-CBS model 460 includes a normal data in (NDi)
+terminal 461, a test data in (TDi) terminal 462, a normal clock 35 tional logic circuit 526 is in signal communication With the
+output of the ?rst tracer element 524. A second tracer element
+(NCk) terminal 463, a test clock (TCk) terminal 464, and a
+528 is in signal communication With the output of the circuit
+test enable (TEn) terminal 465. An inverter 466 is in signal
+526, the output of the ?rst tracer element 524, the TEn termi
+communication With the NDi terminal, a multiplexer 468 is in
+nal, and the output of the multiplexer 522. Intermediate tracer
+signal communication With the inverter 466, and a data input
+of a ?ip-?op 468 is in signal communication With the output 40 elements are omitted for brevity. A ?nal tracer element 530 is
+in signal communication With a previous tracer element as for
+of the multiplexer 467. A clock input of the multiplexer 468 is
+the element 528. A ?nal combinational logic circuit 532 is in
+in signal communication With the test enable terminal.
+signal communication With the output of the ?nal tracer ele
+Another multiplexer 469 is in signal communication With the
+ment 530. A ?nal multiplexer 534 is in signal communication
+With the NCk and TCk terminals. A clock input of the ?ip -?op
+468 is in signal communication With the output of the multi 45 With the ?nal combinational logic circuit 532 and the ?nal
+tracer element 530, and has a clock input in signal commu
+plexer 469. The output of the ?ip-?op 468 is in signal com
+nication With the TEn terminal. An output terminal 536 is in
+munication With an inverter 470. A ?rst input of a multiplexer
+signal communication With the ?nal multiplexer 534. Thus,
+471 is in signal communication With the inverter 470, and a
+the multiplexer 522 toggles betWeen tWo clock signals, the
+second input is in signal communication With the output of the
+?ip-?op 468. The multiplexer 471 has a clock input in signal 50 test clock (TClk) and the normal clock (NClk), to monitor and
+store the states of the storage units of the target logic in real
+communication With the test enable terminal. A ?ip-?op 472
+time.
+is in signal communication With the multiplexer 471, and has
+a clock input in signal communication With the output of the
+Turning noW to FIG. 6, a digital circuit emulation system
+With state restoration is indicated generally by the reference
+multiplexer 469. A NAND gate 473 is in signal communica
+tion With the output of the inverter 470. An inverter 474 is in 55 numeral 600. The system 600 includes a softWare or hardWare
+emulator 610 and an emulator interface block 620. The emu
+signal communication With the NAND gate 473, and a ?rst
+input of a multiplexer 475 is in signal communication With the
+lator 610 includes a M-bit multiplexers 612, and M-bit trace
+chains in signal communication With the M-bit multiplexers.
+output of the inverter 474. A second input of the multiplexer
+Outputs of the trace chains are provided as feedback to ?rst
+475 is in signal communication With the output of the ?ip-?op
+472. The multiplexer 475 has a clock input in signal commu 60 inputs of the multiplexers. The emulator interface block 620
+nication With the test enable terminal. A ?ip-?op 476 is in
+includes a block 622 for receiving modi?ed trace data input
+signal communication With the multiplexer 475, and has a
+from an external source, a trace memory in signal communi
+cation With the block 622 and the output of the trace chains
+clock input in signal communication With the output of the
+multiplexer 469. An inverter 477 is in signal communication
+614, M-bit de-multiplexers 626 in signal communication With
+With the output of the ?ip-?op 476. A normal data out (NDo) 65 the trace memory 624, With ?rst outputs of the de-multiplex
+ers in signal communication With seconds inputs of the mul
+terminal 478 is in signal communication With the output of the
+tiplexers 612, and second outputs of the de-multiplexers 626
+inverter 477, and a test data out (TDo) terminal 479 is in signal
+
+US 7,707,021 B2
+7
+
+8
+
+in signal communication With a block 628 for providing trace
+
+chain by connecting the trace data output from one trace chain
+element to the trace data input of the next trace chain element.
+As above, this is possible because the ?rst through third trace
+chain elements are all in the same clock domain using Clock
+1. Thus, each trace chain may be serially connected to another
+
+data output to an external interface.
+Thus, the system 600 saves and restores the states of stor
+
+age units by (a) extracting M-bit states of the storage units
+comprising the M trace chains at every trace cycle from the M
+
+trace chains through path 1; (b) providing the output M-bit
+
+trace chain as tong as the trace chains to be connected are in
+the same clock domain.
+
+data from the M-bit output of the trace chains as feedback to
+
+the M-bit input of the trace chains synchronous With the same
+trace clock during the extraction of M trace chains (N cycles)
+
+Turning noW to FIG. 9, clock netWorks for use in DS-CBS
+
+(synchronous With the same trace clock) during the extraction
+
+are indicated generally by the reference numeral 900. A gated
+clock netWork 910 includes a plurality of storage elements,
+such as ?ip-?ops 911 and 912, each optionally in series With
+combinational logic such as 913 and 914, respectively, Where
+
+of M trace chains through path 3; (d) providing the M-bit
+
+their outputs are ANDed together With a clock input, such as
+
+output data from path 4 to an external interface through 5 or
+
+Clock_A terminal 916, and the output of the AND gate 915 is
+used as a gated clock signal for other storage elements, such
+as 917 and 918. A gated clock netWork model 940 for DS
+CBS includes a ?rst ?ip-?op 941 and a second ?ip-?op 942,
+?rst combinational logic 943 in signal communication With
+
+through path 2; (c) storing the M-bit output data from the
+M-bit output of the trace chains to an M><N trace memory
+
+restoring it to the target logic through 7; (e) optionally modi
+fying the stored data in the trace memory to change the states
+
+of storage units in the target logic through 6; and (f) at the end
+of the trace cycles executing the successive normal operation
+
+the ?rst ?ip-?op 941 second combinational logic 944 in sig
+
+at the next normal clock cycle.
+As shoWn in FIG. 7, a trace chain for a macro cell is
+
+20
+
+indicated generally by the reference numeral 700. An original
+macro block 710 includes an original macro cell 712 having
+
+input ports data_in_1, data_in_2 and data_in_3 With
+
+nal communication With the second ?ip-?op 942, a ?rst Net
+Tracer (NT) 945 in signal communication With the ?rst com
+binational logic 943, a second Net Tracer (NT) 946 in signal
+communication With the second combinational logic 944, a
+
+clock input terminal 947, and anAND gate 948 having inputs
+unknoWn input states 714 and output ports data_out_1,
+data_out_2 and data_out_3 With unknoWn output states 716. 25 in signal communication With the outputs of the NT 945, the
+NT 946, and the clock terminal 947. The output of the AND
+gate 948 is used as a gated clock signal for other ?ip-?ops or
+storage elements, such as 949 and 950, and as input to a clock
+net tracer 951. Here, a clock control point (CCP) is de?ned at
+each of the NT outputs to the AND gate.
+element 734 connected to the input ports to measure the input
+A clock domain is a region having storage units connected
+states 714 and a Trace Chain element 736 connected to the
+to the same clock. A clock node is de?ned in order to detect
+states of the clock node in advance With Net Tracers inserted
+output ports to measure the output states 716.
+Thus, there is no need to save all of the states of the memory
+into a clock control point (CCP). The CCP is a node used to
+cells or elements inside of the macro cell. Sampling the inputs 35 control a ?nal clock state, to pre-determine the state of the
+clock source With the stored states of storage units inside a
+or the outputs is all that is needed to save all of the pertinent
+states of the macro cell. This is accomplished by making trace
+region connected to the clock node, and then to make a DS
+CBS simulation.
+chains for input ports and for the output ports With Net Trac
+ers. Each trace chain may be serially connected to another
+A multiplexed clock netWork 920 includes a plurality of
+trace chain in the same clock domain. A control signal Sel_1 40 clock input terminals, such as Clock_A terminal 921 and
+
+A macro block 720 includes the macro cell 712, With Net
+Tracer elements 724 connected to the input ports to measure
+the input states 714 and Net Tracer elements 726 connected to
+the output ports to measure the output states 716. A macro
+block 730 includes the macro cell 712, With a Trace Chain 30
+
+is provided to a Net Tracer element to select a multiplexer’s
+
+Clock_B terminal 922: a multiplexer 923 having data inputs
+
+?rst input D0 path during normal operation and to select the
+
+in signal communication With the terminals 921 and 922: a
+
+multiplexer’s second input D1 path during shifting mode.
+
+storage unit 924 in signal communication With combinational
+logic 925, the output of Which is used as an enabling input to
+different clock domains in a hierarchical level are indicated 45 the multiplexer 923. The output of the multiplexer 923 is used
+generally by the reference numeral 800. A system schematic
+as a multiplexed clock signal for other storage elements, such
+as 926 and 927. A multiplexed clock netWork model 960 for
+using tracer elements is indicated by the numeral 810, and
+includes a ?rst clock domain 812, and a second clock domain
+DS-CBS includes a plurality of cock input terminals, such as
+814. The ?rst clock domain 812 includes a ?rst sub-chain 816,
+Clock_A terminal 961 and Clock_B terminal 962, a multi
+Turning to FIG. 8, a digital circuit emulation system With
+
+50
+
+plexer 963 having data inputs in signal communication With
+
+chain 818, Which traces the inputs of a second macro block,
+and a third sub-chain 820, Which traces the outputs of the
+second macro block. The ?rst through third sub-chains are
+connected together as a single trace chain by connecting the
+trace data output from one sub-chain to the trace data input of 55
+
+the terminals 961 and 962, a storage unit 964 in signal com
+munication With combinational logic 965, and an inserted Net
+
+Which traces the outputs of one macro block, a second sub
+
+Tracer (NT) 966 in signal communication With the combina
+tional logic 965, the output of Which is used as an enabling
+
+input to the multiplexer 963. The output of the multiplexer
+
+the next sub-chain. This is possible because the ?rst through
+
+963 is used as a multiplexed clock signal for other storage
+
+third sub-chains are all in the same clock domain using Clock
+1.
+
+elements, such as 967 and 968, and as input to a clock net
+
+ments are connected together as a single or combined trace
+
+is no need to insert a Net Tracer into a divided clock netWork
+
+tracer 969. Here, a clock control point (CCP) is de?ned at the
+A system schematic using trace chain elements is indicated
+NT output to the multiplexer.
+A divided clock netWork 930 includes a clock input termi
+by the numeral 830, and includes a ?rst clock domain 832, 60
+and a second clock domain 834. The ?rst clock domain 832
+nal 931 in signal communication With a clock input of a
+includes a ?rst trace chain element 836, Which traces the
+storage unit 932, an inverter in signal communication With the
+output of the storage unit, and a data input of the storage unit
+outputs of one macro block, a second trace chain element 838,
+932 in signal communication With the inverter 933. In addi
+Which traces the inputs of a second macro block, and a third
+trace chain element 840, Which traces the outputs of the 65 tions the output of the storage unit is used as a divided clock
+second macro block. The ?rst through third trace chain ele
+signal for other storage elements, such as 934 and 935. There
+
+US 7,707,021 B2
+9
+
+10
+
+since the original clock source, such as Clock_1, in a divided
+clock network can become a reference clock for all of the
+
+input chain 1121 of the memory 1120. The input chain 1121,
+
+storage units following the T ?ip-?op connected to Clock_1.
+As shoWn in FIG. 10, trace chains With different depths are
+
+indicated generally by the reference numeral 1 000. TWo origi
+nal trace chains With mis-matched depths are indicated gen
+
+erally by 110. The user de?ned logic With trace chains 1012
+
+in turn, is connected to the input chain 1141 of the macro cell
+1140.
+The second clock domain 1160 includes three inputs,
+
+lnA_Ck2, lnB_Ck2 and lnC_Ck2, and three outputs, Out
+A_Ck2, OutB_Ck2 and OutC_Ck2. The inputs are connected
+to a Clock2 input trace chain 1162, and the outputs are con
+nected to a Clock2 output trace chain 1164. A third trace chain
+
+includes a ?rst trace chain 1014 With a depth of N-2, and a
+second trace chain 1016 With a depth of N. A trace chain data
+memory 1018 includes a 2xN bit memory, With a ?rst portion
+or lxN bit memory 1020 connected to the ?rst trace chain
+1014, and a second portion or lxN bit memory 1022 con
+nected to the second trace chain 1016. Thus, in order to match
+
+memory 1165 is in signal communication With the output
+trace chain 1164 for receiving output test data (TDo) from the
+
+the trace chain depth of trace chain 1014, Which is N-2, to the
+
+nication With the input trace chain 1162 for providing input
+
+output chain 1164. A third internal trace chain 1166 is in
+signal communication With the third chain memory
+
+1165>and provides input test data (TDi) to the output chain
+1164. A fourth trace chain memory 1167 is in signal commu
+
+depth of its memory allotment, Which is N, tWo dummy Net
+
+test data (TDi) to the input chain 1162. A fourth internal trace
+Tracers may be added to the trace chain 1014. The original
+chain 1168 is in signal communication With the input chain
+trace chain 1014 includes a plurality of storage units preceded
+1162 and receives output test data (TDo) from the input chain
+1162. The fourth chain memory 1167 is in signal communi
+by a trace data input terminal 1024 and a multiplexer 1025.
+TWo Net Tracers 1026 are inserted betWeen the terminal 1024 20 cation With the fourth trace chain 1168.
+Here, the trace chains may be divided according to the
+and the multiplexer 1025. In an alternate solution using the
+clock domains that are connected to the trace chains. In addi
+circuit 1030, no Net Tracers need to be added, but appropriate
+tion, the trace chains may be divided according to the port
+delays are applied to the clock signal received on terminal
+direction of the trace chains, such as all input chains or all
+1032, such as With an AND gate 1034, to provide a modi?ed
+25 output chains. A trace chain may be divided into several
+N-depth trace chain With a tWo crock cycle hold time.
+Thus, a trace chain is made to have substantially the same
+depth as a trace memory to store the states of the storage units.
+The depth of the trace memory may be selected as the maxi
+mum depth needed for any one of a plurality of trace chains to 30
+
+be processed simultaneously. If a trace chain depth is smaller
+than the depth of the trace memory, the trace chain may have
+dummy net tracers added to adjust the depth of the trace chain.
+Alternatively, if the trace chain depth is smaller than the depth
+
+pieces of chains, Which each have a suitable depth of chain. If
+a trace chain does not ?t into the depth of the trace memory,
+the trace chain may be modi?ed to have the same depth of the
+chain memory by means of a dummy Net Tracer or by means
+ofa clock hold.
+Turning noW to FIG. 12, equivalent trace chains are indi
+
+cated generally by the reference numeral 1200. A serial trace
+chain 1210 includes data bits a[3:0], b[3:0] and s[4:0]
+
+arranged in a serial format for storage in a trace memory.
+of the trace memory, the trace clock input to the trace chain 35 Parallel trace chains 1220, including chains 1230, 1240,
+may be held to adjust the depth of the trace chain.
+1250, 1260 and 1270: include the same data arranged in a
+Turning to FIG. 11, a digital emulation circuit With trace
+parallel format. Here, each of the Zeroth data bits are stored in
+chains is indicated generally by the reference numeral 1100.
+the chain 1270, each of the ?rst data bits are stored in the chain
+The circuit 1100 includes a ?rst clock domain 1110 and a
+1260, each of the second data bits are stored in the chain 1250,
+second clock domain 1160. The ?rst clock domain 1110 40 each of the third data bits are stored in the chain 1240, and
+includes three inputs, lnA_Ck1, lnB_Ck1 and lnC_Ck1, and
+each of the fourth data bits are stored in the chain 1230. Since
+three outputs, OutA_Ck1, OutB_Ck1 and OutC_Ck1. The
+there are feWer fourth data bits than Zeroth through third data
+inputs are connected to a Clock1 input trace chain 1112 and
+bits, The chain 1230 may be padded With dummy data bits.
+the outputs are connected to a Clock1 output trace chain 1114.
+The state data of the storage units may be compressed. That
+A ?rst trace chain memory 1115 is in signal communication 45 is, the changes in the states of the storage units in a target logic
+With the output trace chain 1114 for receiving output test data
+circuit for successive clock cycles provides a chance to com
+(TDo) from the output chain 1114. A ?rst internal trace chain
+press the state data into a small siZed memory. Apor‘tion of the
+1116 is in signal communication With the ?rst chain memory
+trace memory such as a[3:0], b[3:0], and s[4:0] may have a
+1115, and provides input test data (TDi) to the output chain
+relation to the next portion to store the states of the same
+1114. A second trace chain memory 1117 is in signal com 50 storage units in next clock cycle. The trace data may be
+munication With the input trace chain 1112 for providing
+compressed according to a relation betWeen the successive
+input test data (TDi) to the input chain 1112. A second inter
+portions in order to store states of the same storage units. The
+
+nal trace chain 1 1 18 is in signal communication With the input
+trace data may also be compressed according to bit sequences
+chain 1112 and receives output test data (TDo) from the input
+in the trace memory. The compression algorithm may include
+chain 1112. The second chain memory 1117 is in signal 55 any kind of compression algorithms such as Huffman, arith
+communication With the second trace chain 1118.
+The circuit 1100 further includes a memory 1120 and a
+macro cell 1140. The memory 1120 is connected betWeen an
+
+input trace chain 1121 and an output trace chain 1122. The
+macro cell 1140 is connected betWeen an input trace chain
+1141 and an output trace chain 1142. The output chain 1142
+is connected to a macro output trace chain memory 1144,
+
+metic compression algorithms, and the like.
+As shoWn in FIG. 13, digital circuit emulation system With
+state data compression is indicated generally by the reference
+numeral 1300. The system 1300 includes a softWare or hard
+Ware emulator 1310 and an emulator interface block 1320.
+
+The emulator 1310 includes a M-bit multiplexers 1312, and
+M-bit trace chains in signal communication With the M-bit
+multiplexers. Outputs of the trace chains are provided as
+Which is connected to the output chain 1122 of the memory
+feedback to ?rst inputs of the multiplexers. The emulator
+1120. The output chain 1122, in turn, is connected to the
+output chain 1142 of the macro cell 1140. The input chain 65 interface block 1320 includes a block 1322 for receiving
+1141 of the macro cell 1140 is connected to a macro input
+modi?ed trace data input from a compressed external
+trace chain memory 1146. The chain 1146 is connected to the
+memory 1329, a data de-compressor 1323 in signal commu
+
+

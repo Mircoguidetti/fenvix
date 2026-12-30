@@ -1,0 +1,160 @@
+US 10,997,338 B2
+
+5
+
+design and checks regarding the target FPGA into which the
+design is to be loaded. Each of the hardware engines 486,
+488, 490 is configured to execute the placed and routed
+design of a component of the design. Each of the software
+engines 466, 468, 470 is configured to simulate a software
+version (HDL) of a component of the design. Communica-
+tions memory 460 permits software engines 466, 468, 470,
+hardware engines 486, 488, 490, and FPGAs in bank 472 of
+FPGAs to communicate with each other by receiving mes-
+sages from engine monitors 462.
+
+FIG. 5A depicts a flowchart of operations for processing
+a design change in one embodiment. In step 502, upon
+receiving design input from the user, runtime system 452
+calls a function, ParseCheck 550, in step 504, which is
+further described in reference to FIG. 5B and in step 506
+stores a representation of distributed system 300 in FIG. 3 in
+storage 414. Alternatively, upon receiving in step 508 a
+request to inline a sub-tree of the design in step 510 as
+depicted in FIG. 2 from dispatcher 458, runtime system 452
+stores in step 506 the updated representation of distributed
+system 300 in storage 414. The fusing of sub-trees is
+discussed further below.
+
+FIG. 5B depicts a flowchart of operations performed by
+ParseCheck function 550 in one embodiment. Upon function
+550 being called in FIG. 5A, parser 454 parses the design of
+FIG. 1 in step 552 into the representation depicted in FIG.
+2, i.¢., a tree of modules. If there is an error in the design
+input from the user, as determined in step 554, the user input
+is dropped and a notice is sent in step 562 to the user via
+terminal 416. Next, in step 556, type checker 464 in Parse-
+Check function 550 type checks each module of the design
+and if there is any error as determined in step 558, again the
+user input is dropped and a notice is sent in step 562 to the
+user via terminal 416. After parsing and type checking the
+design input, generator 456 in ParseCheck function 550
+generates in step 560 a representation of the design as a set
+of components of distributed system 300 depicted in FIG. 3
+and function 550 returns the representation in step 564,
+where a component is a representation suitable for running
+in a software or hardware engine.
+
+In one embodiment, the representation of a component as
+a module for a software engine is an intermediate represen-
+tation (IR). The IR is an alternate representation of the user’s
+program in which module instantiations are replaced by
+hooks for communication with the runtime. Using the hooks,
+the original hierarchy of a module is maintained by modules
+in the hierarchy communicating via the runtime system. The
+format of a component for a software engine is further
+described in reference to FIG. 11B.
+
+In the embodiment, the representation of a component for
+a hardware engine is one that that includes a number of code
+sections and is further described in reference to FIG. 11B. In
+addition, a component for a hardware engine may be a
+standard library component, which is a pre-compiled com-
+ponent that is available to be connected to user-components
+and is targeted for a particular FPGA type.
+
+FIG. 6A depicts a flowchart of operations performed by an
+aspect of dispatcher 458 of runtime system 452 in FIG. 4B
+according to an embodiment. In FIG. 6A, upon detecting in
+step 602 that one of the components of the stored represen-
+tation of distributed system 300 has been changed, dis-
+patcher 458 sends the changed component in step 604 to
+hardware compiler 478 and at the same time to one of the
+available software engines 466, 468, 470 in step 606. In
+addition, if one of the hardware engines 486, 488, 490 was
+running the component prior to the change, then dispatcher
+458 sends in step 608 a stop notice to that hardware engine.
+
+wn
+
+25
+
+40
+
+45
+
+6
+
+Thus, one of the software engines 466, 468, 470 simulates
+the changed component while at the same time hardware
+compiler 478 compiles the changed component.
+
+FIG. 6B depicts a flowchart 620 of operations performed.
+by another aspect of dispatcher 458 of runtime system 452
+in FIG. 4B according to an embodiment. In FIG. 6B, when
+dispatcher 458 receives any message from hardware com-
+piler 478 in step 622, it forwards in step 624 the message to
+the user via user terminal 416. These messages inform the
+user of any errors detected by dispatcher 458 or hardware
+compiler 478 and which require user correction.
+
+FIG. 6C depicts a flowchart 640 of operations performed.
+by yet another aspect of dispatcher 458 of runtime system
+452 in FIG. 4B according to an embodiment. In FIG. 6C,
+when dispatcher 458 receives notice of completion from
+hardware compiler 478 in step 642, dispatcher 458 transfers
+the component in step 644 to one of the available hardware
+engines 486, 488, 490 and in step 646 sends a stop notice to
+the software engine simulating the component.
+
+FIG. 6D depicts a flowchart 660 of operations performed
+by yet another aspect of dispatcher 458 of runtime system
+452 in FIG. 4B according to an embodiment. In FIG. 6D,
+when dispatcher 458 discovers that all of the components of
+a sub-tree of the design in FIG. 2 have met a stability test in
+step 662, dispatcher 458 sends in step 664 an inline message
+to generator 456. In one embodiment, the stability test
+determines that the components of a given sub-tree, say, for
+example, components 104, 112, 114 in FIG. 2, have been
+running for a certain amount of time without requiring
+correction by the user and thus represent a stable design. The
+inline message requests that generator 456 inline the com-
+ponents of the sub-tree together to become a single compo-
+nent. The request initiates storage of the updated design as
+described in reference to FIG. 5A.
+
+FIG. 6E depicts the distributed system 680 of FIG. 3 after
+fusions have occurred. In the figure, components 112 and
+114 have been running for a predetermined amount of time
+without requiring correction by the user and thus meet a
+criterion for a stable design. So, components 112 and 114 are
+inlined into component 104, which is now treated as a single
+component. Similarly, components 116 and 118 have been
+inlined into component 106 and component 120 is inlined
+onto 108. Eventually, the entire design becomes inlined into
+a single component.
+
+FIG. 7A depicts a flow chart 700 of an aspect of hardware
+compiler 478 in runtime system 452 of FIG. 4B according
+to an embodiment. When hardware compiler 478 receives a
+component from dispatcher 458 in step 702, hardware
+compiler 478 performs a place and route in step 704, and a
+timing analysis in step 706 of the component. In one
+embodiment, the place and route and timing analysis con-
+form to the design flow of Quartus®. Also, in some embodi-
+ments, pre-compiled components are added to the compo-
+nent for communicating with communications memory 460
+in runtime system 452 and for interacting with any external
+devices, such as buttons, switches and transducers. In step
+708, hardware compiler 478 compiles the component so that
+it can run on a hardware engine and in step 710, performs
+checks to ensure that the design of the component is oper-
+able in a target FPGA according to the constraints imposed
+by the particular FPGA. In step 712, hardware compiler 478
+generates an appropriate bitstream for programming the
+targeted FPGA. Steps 704-712 are repeated for each com-
+ponent received from dispatcher 458.
+
+FIG. 7B depicts a flowchart 750 of operations performed
+by another aspect of the hardware compiler in the runtime
+system of FIG. 4B according to an embodiment. In FIG. 7B,

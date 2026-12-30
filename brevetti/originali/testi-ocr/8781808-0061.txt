@@ -1,0 +1,168 @@
+US 8,781,808 B2
+
+7
+SUMMARY OF THE INVENTION
+
+(1) Technical Problem
+
+The object of present invention is to provide a systematic
+verification method through the progressive refinement from
+the system level to the gate level.
+
+Another object of present invention is to provide a system-
+atic verification method which can solve the degradation of
+verification performance as the progressive refinement goes
+down to the low level of abstraction.
+
+Still, another object of present invention is to allow the
+entire design and verification process using progressive
+refinement from the high level of abstraction to the low level
+of abstraction in a systematic and automatic way.
+
+Still, another object of present invention is to provide a
+verification method in which the model consistency is effec-
+tively maintained among two or more models existed at dif-
+ferent levels of abstraction.
+
+Still, another object of present invention is to provide an
+efficient verification method through progressive refinement,
+in which a model at the low level of abstraction is efficiently
+verified using a model at the high level of abstraction as a
+reference model.
+
+Still, another object of present invention is to provide a
+method for increasing the speed of distributed parallel simu-
+lation by eliminating synchronization overhead and commu-
+nication overhead.
+
+Still, another object of present invention is to provide a
+systematic and consistent fast debugging method for correct-
+ing design errors (these design errors are not only HW design
+errors, but also SW design errors) in the entire veritication
+phase from simulation-based verification to physical proto-
+type-based verification.
+
+Still, another object of present invention is to provide a
+high visibility and controllability throughout virtual proto-
+types or simulators for debugging the incorrect behavior of
+physical prototype in which DUV is operated in the in-circuit
+or in-system environment where DUV has one or more user
+clocks (in the case of two or more user clocks, these are
+asynchronous with no phase relation).
+
+In the design verification of complex system-level designs
+such as embedded systems, the verification includes not only
+HW-centric verification, but also SW-centric verification so
+that it must be a system-level design verification. Therefore,
+in the present invention, the design verification covers not
+only traditional HW verification, but also HW/SW co-verifi-
+cation verifying SW as well as HW.
+
+(2) Technical Solution
+
+According to an embodiment of the present invention, a
+distributed parallel simulation method for a predetermined
+model which has a specific abstraction level comprising:
+
+(a) obtaining expected inputs and expected outputs for at
+least one local simulation among a plurality of local simula-
+tions in the distributed parallel simulation for the predeter-
+mined model, wherein the local simulation is defined as each
+of simulations for local design objects in case of executing a
+parallel simulation by spatially dividing the predetermined
+model into a plurality of local design objects; and
+
+(b) executing said at least one local simulation in the dis-
+tribution parallel simulation for the predetermined model by
+using the expected inputs and the expected outputs, for at least
+a part of entire simulation time period.
+
+20
+
+25
+
+50
+
+8
+
+Anexample of this embodiment is shown in FIGS. 6, 7, and
+so on. Also, an example of flow chart of a distributed parallel
+simulation is shown in FIG. 24.
+
+More preferably, the step (b) comprises:
+
+(cl) determining whether said at least one local simulation
+among the plurality of local simulations can be executed
+independently with other local simulations by using the
+expected inputs and the expected outputs while omitting a
+communication and a synchronization with other local simu-
+lations; and
+
+(c2) executing said at least one local simulation indepen-
+dently with other local simulations if it is determined that said
+at least one local simulation can be independently executed in
+the step (c1), or executing said at least one local simulation by
+using actual inputs which are obtained through the commu-
+nication and the synchronization with the other local simula-
+tions if it is determined that said at least one local simulation
+cannot be independently executed in the step (cl).
+
+An example of this embodiment is shown in FIGS. 6, 7, and
+so on.
+
+More preferably, the step (b) comprises:
+
+(d1) determining whether the actual outputs match with the
+expected outputs obtained in the step (a), wherein said actual
+outputs are outputs obtained from an execution in which said
+at least one local simulation among the plurality of local
+simulations is executed independently with other local simu-
+lations by using the expected inputs as inputs of simulation
+for local design object corresponding to the local simulation
+while omitting a communication and a synchronization with
+other local simulations; and
+
+(d2) if it is determined that the actual outputs do not match
+with the expected outputs in the step (d1), executing at least
+one local simulation among the plurality of local simulations
+by using the actual inputs as inputs of simulation for local
+design object corresponding to the local simulation, wherein
+the actual inputs are inputs obtained from an execution in
+which the at least one local simulation is executed while
+performing a communication and a synchronization with
+other local simulations.
+
+Flow charts for this embodiment are shown in FIG. 25.
+
+More preferably, through the step (b), at least one local
+simulation among said plurality of local simulations is
+executed while performing at least one checkpoint, the check-
+point being performed for roll-back which can happen in the
+future,
+
+wherein the step (b) comprises:
+
+(e1) determining whether the actual outputs match with the
+expected outputs obtained in the step (a), wherein the actual
+outputs are outputs obtained from an execution in which said
+at least one local simulation among the plurality of local
+simulations is executed independently with other local simu-
+lations by using the expected inputs as inputs of simulation
+for local design object corresponding to the local simulation
+while omitting a communication and a synchronization with
+other local simulations;
+
+(e2) if the actual outputs do not match with the expected
+outputs in the step (e1), informing other local simulations of
+an occurrence of mismatch and a corresponding simulation
+time at which the mismatch occurred,
+
+(e3) in each of the local simulations, determining whether
+the roll-back is needed by comparing the corresponding
+simulation time informed by the local simulation in which the
+mismatch occurred in the step (e2) to a current simulation
+time, and performing the roll-back if it is determined that the
+roll-back is needed, and
+
+(e4) executing at least one local simulation among said
+plurality of local simulations by using the actual inputs as

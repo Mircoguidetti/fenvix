@@ -1,0 +1,51 @@
+SIMULATION DATA TRANSFER TIMING
+
+WR XSER PLxownal (WR_XSFR_EN=RD_XSFR_EN=1, WAIT_EVAL=0) |
+
+EVAL 1409 | Set EVALTIME = 8+X
+
+EVAL_DONE 1411 ¥i413)
+MEM_EN { |
+
+i mI" Mato ek | fel |
+
+WPLX ADS_N | |
+| 1413 i
+
+|
+
+RD_XSFR PLX ovhd |
+| | PLX starts DMA read A |
+| aed inabout 24 CLK 1416 |
+
+F063.) BWA wi DMAead [ SRAW data
+
+| i 1429.) |
+st
+LD[31:0] | DMA write DMA read Register read/write data
+
+5 CLK per access |
+
+EVAL_REQ_N
+from FPGAO-3
+
+CONTENTION_N
+
+3 GLK _Maxtime of EVAL_REQ_N for dated ok # 23 CLK.
+EVAL_REG_N longer than ts prod wit bo ignored.
+
+bone. [EORTENTIN pone [eva Rea [pon] | ron
+
+XSFR_DONE
+
+CPU polls PLX. |
+I 6 ) interrupt register
+e
+
+U.S. Patent
+
+Mar. 31, 2009
+
+Sheet 65 of 102
+
+US 7,512,728 B2

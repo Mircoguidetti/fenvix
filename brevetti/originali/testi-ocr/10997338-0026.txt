@@ -1,0 +1,46 @@
+U.S. Patent May 4, 2021 Sheet 23 of 27 US 10,997,338 B2
+
+( Start }-—--— ~ Runtime
+\ /
+
+1692,
+| compile hardware component with cade
+| supporting open_loop function
+
+1606 «
+Invoke ‘open_ioop(ny to hardware engine
+via ABI
+
+hardware engine
+
+1608 van oN |
+“ . a S |
+So ON BN |
+4“ Received( a Received( \. |
+oe vy ‘display(sy from _- finishQ)) from
+| mS hardware ae No N hardware ; a
+| “\ engine)? U~ SO enginey?
+NC a“ ~ x
+| _ a“ _ a
+NU NU
+Y y
+|
+Yes
+1620
+| 1610 ; Sane ¥
+Enqueue ‘display(sy onto Invoke ‘end()’ to hardware
+| interrupt Queue
+|
+No
+1612 ON —— on
+“Scheduler ( End \
+oa \ /
+<_ between Sent _-
+| “S clocks?
+| NU
+Yes
+“~ Send(‘s’ to display terminal)
+yp
+~ invoke ‘end_step()’ to FIG. 16A
+| :
+

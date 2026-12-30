@@ -1,0 +1,18 @@
+U.S. Patent Jan. 18, 2011 Sheet 19 of 21 US 7,872,496 B2
+
+Instruction 1
+Instruction 2
+Instruction 3
+
+Instruction N
+
+a
+
+Memory 3010
+
+Microprocessor
+3000
+
+3020
+
+” Figure 32

@@ -1,0 +1,167 @@
+5,822,564
+
+17
+
+compiles the circuit. Thus, when registers are checkpointed
+as described above, the contents of a retained bus in the
+circuit being emulated is also checkpointed.
+
+FIG. 51 is an example of how a latch in a design to be
+emulated is implemented in the emulator of the present
+invention. A latch is a circuit element that is not edge
+triggered in accordance with a clock, but that can change
+value at any point in a timing cycle. A latch also represents
+a state value in a circuit and therefore needs to be check-
+pointed. As is shown in the Figure, the compiler of the
+present invention converts latches to binary logic elements.
+The last output of the binary circuit representing the state of
+the latch is retained in a register. This register value will be
+stored in one of the 256 shift/shadow register pairs, depend-
+ing on the actions of the compiler when it compiles the
+circuit. Thus, when registers are checkpointed as described
+above, the contents of a latch in the circuit being emulated
+is also checkpointed.
+
+FIG. 52 is an example of a format expected by a simulator
+interfacing with an emulator according to the present inven-
+tion. This format is shown for the purpose of example only
+and any output format expected by a simulator can be used
+in conjunction with the present invention. State values,
+registers, latches, retained busses, and memory of the emu-
+lator correspond to memory locations in the simulator. The
+format of FIG. 52 is one format expected by Synopsys’s
+Cyclone Simulator.
+
+In the format of FIG. 52, a first line 5202 specifies the
+radix (hexadecimal, octal, or binary) used to represent
+addresses and data values, respectively. The default prefer-
+ably is hexadecimal. Each succeeding line has a start address
+and an optional end address, followed by one or more data
+values. If the line does not specify enough values for the
+address range, the last value preferably is stored in the
+remaining addresses. Any line beginning with a pound sign
+(“#’) is a comment and is ignored.
+
+FIG. 53 shows an example of data using the format of
+FIG. 52. In the example, the value a (10 hexadecimal) is
+stored in each of the first four address. A value of 0 is stored
+at addresses 4 through 7. A value of 4 is stored at address 8
+and the specified values are stored at addresses 9 through f.
+In the described embodiment, the simulator “maps” state
+values such as register values, latches, retained values, and
+memory values to a memory space in the simulator.
+
+FIG. 54 shows an example of an apparatus for converting
+between an output format of an emulator and an input
+method of a simulator and viceversa. In the described
+embodiment, the simulator uses the format of FIG. 52 and
+the emulator uses a format of a “raw” bit stream thal is one
+bit wide. The emulator bit stream is output on a scan_out
+line from one or both or the registers and memory of the
+emulator. The apparatus of FIG. 54 can be implemented, for
+example, on a data processing system having a memory and
+a CPU and connected to I/O ports of the simulator and
+emulator or stored in firmware in such a system.
+Alternatively, one or both of the simulator and emulator can
+contain hardware, software, or firmware implementing the
+portions of FIG. 55 that convert its output data into a form
+usable by the other system (or that receive input from the
+other system and convert that data into a usable format).
+
+FIG. 54 shows two mapping tables 5402 and 5404. Both
+tables are preferably stored in a memory in some other
+suitable storage medium. It should be understood that the
+tables of FIG. 54 are only an example of how such mapping
+data could be stored. Each entry of table 5402 includes a
+state name and a location in the simulator input/output
+where that state is located. For example, register R1 is stored
+
+a
+O
+
+20
+
+40
+
+50
+
+55
+
+60
+
+18
+
+at a corresponding memory location in data input to or
+output from the simulator. Similarly, memory location 100 is
+stored at a specific memory location in the simulator. Table
+5402 can also name states according to a higher level
+hierarchical name, such as the name of a sub-component of
+a design, instead of naming only low-level states. The table
+can also reference other files, data or tables that contain a
+description of all or part of the design.
+
+Each entry of table 5404 includes a state name and a
+location in the emulator input/output stream where that state
+is located (e.g., a bit number such as “the 60th bit”. For
+example, register R1 is located in a corresponding bi
+location in the scan chain input to or output from the
+emulator. Similarly, memory location 100 (one bit) is
+located at a specific bit location the simulator data stream.
+Table 5402 can also name states according to a higher leve
+hierarchical names as described above. Tables 5402 and
+5404 are input to a mapper element 5406, which is described
+below.
+
+FIGS. 55(a) and 55(b) are flow charts showing an
+example of a method for converting between an outpu
+format of an emulator and an input method of a simulator
+and vice versa. This method is preferably performed by
+mapper element 5406 of FIG. 54. FIG. 55(a) shows con-
+version of emulator data to simulator data. In this example,
+it is assumed that the emulator data is all read first and then
+certain emulator data is output to the simulator in accor-
+dance with target state names of the simulator read in step
+5506. After the simulator data is assembled in successive
+steps 5512, it is output to the simulator in step 5516. The
+mapping between the bit order of the emulator and the
+memory locations of the simulator is performed in accor-
+dance with the mapping tables.
+
+FIG. 55(b) shows conversion of simulator data to emu-
+lator data. In this example, it is assumed that the simulator
+data is being read in one line at a time. After all the data has
+been read, certain simulator data is output to the emulator in
+accordance with target state names of the emulator simulator
+read in step 5522. After the emulator data is assembled in
+successive steps 5530, it is output to the emulator in step
+5534. The mapping between the bit order of the emulator
+and the memory locations of the simulator is performed in
+accordance with the mapping tables. It should be understood
+that either the sequential reading method or the method of
+reading all input data before converting could be used in
+either of FIGS. 55(a) or 55(5).
+
+FIGS. 56(a) and 56(b) show respective examples of
+converting between an output format of an emulator and an
+input method of a simulator and vice versa. Note that one-bit
+emulator data may be converted to multi-bit simulator data
+and vice versa. In the described embodiment, mapper 5406
+automatically pads with zeroes or divides bytes of data into
+individual bits as needed.
+
+Although a preferred embodiment of an emulator has
+been described herein, it will be understood that the present
+invention can convert data provided by and required by
+various types of simulators and emulators. For example, if
+the emulator herein were implemented using FPGAs, such
+an emulator would still be capable of producing an output
+that could be mapped to an input format used by a simulator.
+Thus, the present invention can be used with a emulator
+implemented in, for example, FPGA technology, in any
+emulator using programmable chips that implement logic, or
+in any emulator using reconfigurable logic chips.
+
+Other embodiments will be apparent to those skilled in the
+art from consideration of the specification and practice of the
+invention disclosed herein. It is intended that the specifica-
+

@@ -1,0 +1,36 @@
+To logic/
+memory/
+output
+
+Data
+Out
+
+Q1 Q2
+| S$ Q S$ Q Data out
+FIFO 704 f12 714 |
+| R R 1X Clock
+| ‘A A
+
+Delayed S$ Q| 7
+Data Out 732 dos!
+
+Divide R Delayed
+By 2 4X Clock ZN data out
+
+706
+
+|
+
+SAREE on
+
+Tdos2 1X Clock
+
+FIG. 32
+
+U.S. Patent
+
+Jul. 19, 2011
+
+Sheet 20 of 22
+
+US 7,984,400 B2

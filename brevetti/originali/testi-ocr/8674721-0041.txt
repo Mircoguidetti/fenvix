@@ -1,0 +1,33 @@
+U.S. Patent Mar. 18, 2014 Sheet 38 of 52 US 8,674,721 B2
+
+New Data only
+available to next
+input every other
+subcycle (at best)
+
+- rie me.
+
+Sub-cycle 2. OPx2 —
+
+TV Latched, Unable Seer Beene” °
+to store new data a
+
+Space
+
+Figure 38B
+
+a
+
+Sub-cycle 4 OPx4 —>x
+
+- sy
+
+Data available to
+next input every
+subcycle after
+latched (until
+released)
+
+Space
+
+Figure 38C

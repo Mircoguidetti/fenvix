@@ -1,0 +1,173 @@
+US 8,138,789 B2
+
+3
+
+rarily stores each received configuration data set before pro-
+viding the received configuration data set to the configurable
+circuit.
+
+Acontext switcher that can switchably connect to different
+sets of configuration storage circuits can provide different
+sets of configuration data sets to the configurable circuit, in
+order to allow the configurable circuit to reconfigure while the
+IC is operating. In some embodiments, the context switcher
+can “loop” through several (e.g., four, six, eight, etc.) con-
+figuration data sets (i.e., by changing its connections to the
+configuration storage circuits based on a particular looping
+pattern) at a particular rate, so that the configurable circuit can
+potentially reconfigure its operation at that rate.
+
+In some embodiments, the set of latches or the set of
+clocked storage circuits are organized into a master circuit set
+and a slave circuit set. The master circuit set receives different
+configuration data sets from different sets of configuration
+storage circuits at different instances in time, and temporarily
+stores each received particular configuration data set before
+providing the received particular configuration data set to the
+slave circuit set. The slave circuit set then receives different
+configuration data sets from the master set at different
+instances in time, and provides each received particular con-
+figuration data set to the configurable circuit. In this manner,
+the master circuit set captures the data and the slave circuit set
+re-times and synchronizes the data.
+
+The clocked storage circuit of some embodiments includes
+a storage cell that stores configuration data. In some embodi-
+ments, the clocked storage circuit receives a clock signal that
+ina first state enables the storage cell to receive configuration
+data that the storage circuit receives, and in a second state
+causes the storage cell to maintain and store the configuration
+data that the storage cell received while the clock was in the
+first state. The storage cell can maintain the stored configu-
+ration data for a period of time even when the input to the
+storage circuit changes. In some embodiments, the clock
+signal enables at least one transistor that connects the storage
+cell to a power state (e.g., ground). Instead of using a clock
+signal, some embodiments employ a pulse signal, which may
+be derived from a clock signal.
+
+The set of latches of some embodiments include latches
+that are not clocked latches, but rather are controlled by
+enable signals. In some embodiments, the enable signals are
+stored as configuration data (e.g., are data defined and loaded
+as part of the configuration bit stream) and hence retrieved
+from configuration storage elements. In other embodiments,
+the enable signals are derived from configuration data
+retrieved from configuration storage elements, or from other
+data. In yet other embodiments, the set of latches includes at
+least one latch that is controlled by clock signals. In still other
+embodiments, the set of latches includes a set of data toggled
+circuits that toggle the latches storage operation based on the
+configuration data that the context switcher routes through
+the set of latches to the configurable circuit. The set of toggle
+circuits of some embodiments are active only on one chang-
+ing edge of the configuration data.
+
+Different embodiments of the invention read and supply
+the configuration data differently from the configuration stor-
+age elements. For instance, from the configuration data stor-
+age element, some embodiments read each logical configu-
+ration data bit as a single physical bit, while other
+embodiments read each logical configuration data bit as a pair
+of complementary physical bits. The context switcher of
+some embodiments might route and store each logical con-
+figuration data bit as a single physical bit or as a pair of
+complementary physical bit.
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+4
+
+Some embodiments of the invention read the configuration
+data directly from the storage node of a configuration storage
+circuit. To do this, these embodiments have a direct connec-
+tion that directly connects the context switcher with one or
+more of the internal storage nodes of the configuration stor-
+age circuit. For instance, the direct connection in some
+embodiments is implemented as a single physical connection
+that connects the context switcher to just one of two storage
+nodes ofan SRAM storage cell (e.g., an output node of one of
+two cross-coupled inverters), while the direct connection in
+other embodiments is implemented as a pair of physical con-
+nections that connect the context switcher to both storage
+nodes of the SRAM cell (e.g., to both output nodes of the
+cross-coupled pair of inverters). In either of these cases, the
+direct connection is a connection that does not traverse any
+other controllable interconnect circuit. In some embodi-
+ments, the direct connection can only include conductive
+interconnect segments and/or vias. In other embodiments, the
+direct connection can also include buffer circuits (e.g., invert-
+ers).
+
+In some embodiments, the direct connection is received by
+a single input line of an interconnect circuit of the context
+switcher. This input line may be implemented as a single
+physical bit line or a differential pair of bit lines. The inter-
+connect circuit has one or more other inputs that also directly
+connect to the internal storage nodes of one or more other
+storage circuits. The interconnect circuit then can controlla-
+bly switch between different inputs to provide the configura-
+tion data values appearing on these inputs along the intercon-
+nect circuit’s output, which again can be implemented as a
+single physical bit line or a pair of differential bit lines. In
+some embodiments, the interconnect circuit switches
+between different inputs at a particular rate, so that the context
+switcher can provide different configuration data sets to the
+configurable circuit at the particular periodic rate.
+
+Some embodiments of the invention store configuration
+data in the configuration storage circuits in an encoded man-
+ner. Storing encoded configuration data reduces the number
+of storage elements (e.g, SRAM cells) need to store the
+configuration data for a configurable circuit. To generate the
+encoded configuration data, some embodiments use severa’
+design automation processes (such as synthesis, placement,
+routing, etc.) to first define an unencoded configuration bi
+stream, and then encode the configuration bit stream using
+standard encode techniques (e.g., NAND or NOR encoding).
+Other embodiments, however, might encode the configura-
+tion data while the configuration bit stream is being defined
+for different parts of the design. For example, some embodi-
+ments encode the configuration bit stream by performing an
+encoding operation after defining each configuration data se’
+for each configurable circuit (e.g., after defining each con-
+figuration data set for each configurable logic circuit or rout-
+ing circuit in a placement or routing operation). Other
+embodiments perform the encoding operation after each
+design automation operation is performed (e.g., encode the
+bit stream once after placement, once after routing, etc.). Yet
+other embodiments specify encoded configuration values
+(e.g., encoded 2 bit values instead of non-encoded 4 bit val-
+ues) from the start as part of identifying configuration data,
+without first generating unencoded configuration data values.
+
+Once the encoded configuration bit stream is generated,
+some embodiments store the encoded configuration bit
+stream in a data storage. This configuration bit stream can
+then be stored in a memory that is within the same IC, on the
+same board as the IC, or in the same device as the IC. In some
+embodiments, the memory is a non-volatile memory (e.g.,
+flash memory) from which the configuration data is later on
+

@@ -1,0 +1,159 @@
+US 8,941,409 B2
+
+33
+
+timing margins for its source or destination circuits. In order
+to mitigate possible hold time problems between transparent
+(or hybrid) storage elements and their source or destination
+circuits for routing fabric sections described throughout this
+section, some embodiments insert different timing delays in
+different configuration data retrieval paths.
+
+FIG. 26 illustrates an example circuit 2600 in which dif-
+ferent delays are introduced at different configuration data
+retrieval paths. As shown in this figure, the circuit 2600
+includes a source multiplexer 2610, a destination multiplexer
+2620, a first configurable storage element 2625, and a second
+configurable storage element 2630. The source multiplexer
+2610 receives its configuration data through a configuration
+retrieval path 2635 that includes a delay element 2665. The
+configurable storage elements 2625 and 2630 receive their
+configuration bit through a configuration retrieval path 2640
+that includes a delay element 2670. The destination mullti-
+plexer 2620 receives its configuration bit through a configu-
+ration retrieval path 2645 that includes a delay element 2675.
+
+To ensure that signals coming from the source multiplexer
+2610 have sufficient hold time at the configurable storages
+2625 and 2630, some embodiments make the configuration
+retrieval path 2635 slower than the configuration retrieval
+path 2640. In order to further ensure that the outputs of the
+first and second configurable storage elements 2625 and 2630
+have sufficient hold time at the destination multiplexer 2620,
+some embodiments make the configuration retrieval path
+2640 slower than the configuration retrieval path 2645. In
+some embodiments, the desired relative delay between the
+different configuration retrieval paths 2635, 2640, and 2645 is
+accomplished by insertion of delay elements (e.g., inverters)
+in these paths. Specifically, the configuration retrieval path
+2635 have delay element 2665 that is longer than the delay
+element 2670 of the configuration retrieval path 2660. Thus
+the configuration retrieval path 2635 is slower than the con-
+figuration retrieval path 2640. Similarly, and the configura-
+tion retrieval path 2640 have delay element 2670 that is longer
+than the delay element 2675 of the configuration retrieval
+path 2645. Thus the configuration retrieval path 2640 is
+slower than the configuration retrieval path 2645.
+
+It will be evident to one of ordinary skill in the art that the
+principle illustrated in FIG. 26 may be applied to different
+types of hybrid storage elements such as those described
+above by reference to FIGS. 12-25 without diverging from the
+essence of the invention. For example, to ensure that signals
+having sufficient hold time at the configurable storage ele-
+ments 2425 and 2430 and the output multiplexer 2420 as
+illustrated in FIG. 24, some embodiments of the routing fabric
+section 2400 have configuration retrieval path for the routing
+circuit 2410 that is slower than the configuration retrieval path
+for the configurable storage elements 2425 and 2430, whichis
+made slower than the configuration retrieval path for the
+output multiplexer 2420. Similarly, to ensure that signals
+having sufficient hold time at the destination circuit 3820 as
+illustrated in FIG. 38, some embodiments of the routing fabric
+section 3800 have configuration retrieval path 3870 for the
+source circuit 3810 (which can be a RMUX) that is slower
+than the configuration retrieval path 3875 for the output mul-
+tiplexer circuit 3820.
+
+IV. Clocked Storage Elements within the Routing Fabric
+
+As mentioned above, the configurable routing fabric of
+some embodiments is formed by configurable RMUXs along
+with the wire-segments that connect to the RMUXs, vias that
+connect to these wire segments and/or to the RMUXs, and
+buffers that buffer the signals passing along one or more of the
+wire segments. In addition to these components, the routing
+fabric of some embodiments further includes non-transparent
+
+N
+on
+
+40
+
+w
+2
+
+34
+
+(i.e., clocked) storage elements, also referred to as “conduits.”
+Although the examples shown below are all driven by clock
+signals, one of ordinary skill in the art will also recognize tha’
+the clocked storage elements can also be driven otherwise
+(e.g., by configuration data, user data, etc.).
+
+Having clocked storage elements is highly advantageous.
+For instance, such storage elements allow data to be stored
+every clock cycle (or sub-cycle, configuration cycle, recon-
+figuration cycle, etc.). In addition, new data may be stored a’
+the input during the same clock cycle that stored data is
+presented at the output of the storage element. These clocked
+storage elements may be placed within the routing fabric or
+elsewhere on the IC.
+
+In much of the discussion above, transparent or hybrid
+storage elements driven by configuration data were intro-
+duced and described. In this section, we introduce and
+describe clocked storage elements. A clocked storage element
+is one where a clock signal directly drives the storage opera-
+tion, whereas a transparent or hybrid storage element is one
+where the configuration signal directly drives the storage
+operation. In some cases a transparent or hybrid storage ele-
+ment is synchronous with the clock because the configuration
+data is received synchronously with the clock. However, a
+clocked storage circuit necessarily changes at transitions in
+the clock, whereas, with a transparent or hybrid storage cir-
+cuit, the transitions are driven by the state of supplied con-
+figuration data. Thus, in many cases a transparent or hybrid
+storage circuit can change its output when its configuration
+data is held constant (i.e., when a latch is configured to oper-
+ate in pass-through mode and its input is changing). Configu-
+ration data may be maintained differently for different
+sequences of configuration cycles. Thus the transparent or
+hybrid storage circuit can behave in a more arbitrary manner
+than a clocked storage circuit.
+
+In addition, some embodiments discussed below use a
+hybrid of clock and configuration signals. These are called
+either a “hybrid conduit” or a “programmable conduit”,
+because their storage operations are directly driven both by a
+clock signal and configuration signal.
+
+FIG. 27A illustrates different examples of clock and con-
+figuration data signals 2700 that may be used to drive circuits
+described herein. As shown, a typical clock signal 2705 is
+periodic. Thus, the clock signal continuously repeats the pat-
+tern of one period 2710, which, typically, has one rising edge
+2715 and one falling edge 2720 of the clock signal. In addi-
+tion, a clock signal typically has a duty cycle of 50% (i.e., the
+clock is at logic high for 50% of its period and logic low for
+50% of the period). In contrast, the example configuration
+data signals 2725-2733 may or may not be periodic, may have
+multiple rising and falling edges during any identified period
+or cycle, and do not typically have any particular duty cycle.
+
+For instance, the configuration signal 2725 is an example
+of a four-loopered configuration, inasmuch as the signal
+repeats every four clock cycles (i.e., the configuration signal
+2725 is periodic, with a period of four clock cycles 2726).
+However, as shown, the signal has multiple rising 2715 and
+falling 2720 edges in one cycle (two of each in this example),
+and its duty cycle is not 50% in this example. The example
+configuration signal 2727 is simply at a logic high level for the
+entire period of operation illustrated by FIG. 27A. Thus, the
+configuration signal 2727 is not periodic, and does not tran-
+sition from either high to low or low to high in this example.
+Likewise, the configuration signal 2729 is not periodic, and
+also does not transition during the period of operation shown
+in the example of FIG. 27A, however this signal is at a logic
+low instead of a logic high
+

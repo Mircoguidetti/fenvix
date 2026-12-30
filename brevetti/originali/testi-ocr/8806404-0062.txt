@@ -1,0 +1,164 @@
+US 8,806,404 B2
+
+51
+
+to a bus 3130, which communicatively couples the IC to other
+circuits, such as an off-chip memory 3135. Bus 3130 concep-
+tually represents all conductive paths between the system
+components.
+
+This processor 3115 can read and write instructions and/or
+data from an on-chip memory 3120 or an off-chip memory
+3135. The processor 3115 can also communicate with the
+configurable block 3150 through memory 3120 and/or 3135
+through buses 3125 and/or 3130. Similarly, the configurable
+block can retrieve data from and supply data to memories
+3120 and 3135 through buses 3125 and 3130.
+
+Instead of, or in conjunction with, the system on chip
+(“SoC”) implementation for a configurable IC, some embodi-
+ments might employ a system in package (“SiP”’) implemen-
+tation for a configurable IC. FIG. 32 illustrates one such SiP
+3200. As shown in this figure, SiP 3200 includes four ICs
+3220, 3225, 3230, and 3235 that are stacked on top of each
+other on a substrate 3205. At least one of these ICs is a
+configurable IC that includes a configurable block, such as the
+configurable block 3150 of FIG. 31. Other ICs might be other
+circuits, such as processors, memory, etc.
+
+As shown in FIG. 32, the IC communicatively connects to
+the substrate 3205 (e.g., through wire bondings 3260). These
+wire bondings allow the ICs 3220-3235 to communicate with
+each other without having to go outside of the SiP 3200. In
+some embodiments, the ICs 3220-3235 might be directly
+wire-bonded to each other in order to facilitate communica-
+tion between these ICs. Instead of, or in conjunction with the
+wire bondings, some embodiments might use other mecha-
+nisms to communicatively couple the ICs 3220-3235 to each
+other.
+
+As further shown in FIG. 32, the SiP includes a ball grid
+array (“BGA”) 3210 and a set of vias 3215. The BGA 3210 is
+a set of solder balls that allows the SiP 3200 to be attached to
+a printed circuit board (“PCB”). Each via connects a solder
+ball in the BGA 3210 on the bottom of the substrate 3205, to
+a conductor on the top of the substrate 3205.
+
+The conductors on the top of the substrate 3205 are elec-
+trically coupled to the ICs 3220-3235 through the wire bond-
+ings. Accordingly, the ICs 3220-3235 can send and receive
+signals to and from circuits outside of the SiP 3200 through
+the wire bondings, the conductors on the top of the substrate
+3205, the set of vias 3215, and the BGA 3210. Instead of a
+BGA, other embodiments might employ other structures
+(e.g., a pin grid array) to connect a SiP to circuits outside of
+the SiP. As shown in FIG. 32, a housing 3280 encapsulates the
+substrate 3205, the BGA 3210, the set of vias 3215, the ICs
+3220-3235, the wire bondings to form the SiP 3200. This and
+other SiP structures are further described in U.S. patent appli-
+cation Ser. No. 11/081,820, now issued as U.S. Pat. No.
+7,530,044, entitled “Method for Manufacturing A Program-
+mable System In Package”, which is incorporated herein by
+reference.
+
+FIG. 33 conceptually illustrates a more detailed example of
+acomputing system 3300 that has an IC 3305, which includes
+aconfigurable circuit arrangement with configurable circuits,
+storage elements, and routing fabric of some embodiments of
+the invention that were described above. The system 3300 can
+be a stand-alone computing or communication device, or it
+can be part of another electronic device. As shown in FIG. 33,
+the system 3300 not only includes the IC 3305, but also
+includes a bus 3310, a system memory 3315, a read-only
+memory 3320, a storage device 3325, input device(s) 3330,
+output device(s) 3335, and communication interface 3340.
+
+The bus 3310 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+
+BR
+on
+
+w
+ca
+
+45
+
+35
+
+52
+
+ous internal devices of the system 3300. For instance, the bus
+3310 communicatively connects the IC 3310 with the read-
+only memory 3320, the system memory 3315, and the per-
+manent storage device 3325. The bus 3310 may be any of
+several types of bus structure including a memory bus or
+memory controller, a peripheral bus, and a local bus using any
+of a variety of conventional bus architectures. For instance,
+the bus 3310 architecture may include any of the following
+standard architectures: PCI, PCI-Express, VESA, AGP,
+Microchannel, ISA and EISA, to name a few.
+
+From these various memory units, the IC 3305 receives
+data for processing and configuration data for configuring the
+ICs configurable logic and/or interconnect circuits. When the
+IC 3305 has a processor, the IC also retrieves from the various
+memory units instructions to execute. The read-only-memory
+(ROM) 3320 stores static data and instructions that are
+needed by the IC 3305 and other modules of the system 3300.
+
+Some embodiments of the invention use a mass-storage
+device (such as a magnetic disk to read from or write to a
+removable disk or an optical disk for reading a CD-ROM disk
+or to read from or write to other optical media) as the perma-
+nent storage device 3325. Other embodiments use a remov-
+able storage device (such as a flash memory card or memory
+stick) as the permanent storage device. The drives and their
+associated computer-readable media provide non-volatile
+storage of data, data structures, computer-executable instruc-
+tions, etc. for the system 3300. Although the description of
+computer-readable media above refers to a hard disk, a
+removable magnetic disk, and a CD, it should be appreciated
+by those skilled in the art that other types of media which are
+readable by a computer, such as magnetic cassettes, digital
+video disks, and the like, may also be used in the exemplary
+operating environment.
+
+Like the storage device 3325, the system memory 3315 is
+a read-and-write memory device. However, unlike storage
+device 3325, the system memory is a volatile read-and-write
+memory, such as a random access memory. Typically, system
+memory 3315 may be found in the form of random access
+memory (RAM) modules such as SDRAM, DDR, RDRAM,
+and DDR-2. The system memory stores some of the set of
+instructions and data that the processor needs at runtime.
+
+The bus 3310 also connects to the input and output devices
+3330 and 3335. The input devices enable the user to enter
+information into the system 3300. The input devices 3330 can
+include touch-sensitive screens, keys, buttons, keyboards,
+cursor-controllers, touch screen, joystick, scanner, micro-
+phone, etc. The output devices 3335 display the output of the
+system 3300. The output devices include printers and display
+devices, such as cathode ray tubes (CRT), liquid crystal dis-
+plays (LCD), organic light emitting diodes (OLED), plasma,
+projection, etc.
+
+Finally, as shown in FIG. 33, bus 3310 also couples system
+3300 to other devices through a communication interface
+3340. Examples of the communication interface include net-
+work adapters that connect to a network of computers, or
+wired or wireless transceivers for communicating with other
+devices. Through the communication interface 3340, the sys-
+tem 3300 can be a part of a network of computers (such as a
+local area network (“LAN”), a wide area network (“WAN”),
+oran Intranet) or a network of networks (such as the Internet).
+The communication interface 3340 may provide such con-
+nection using wireless techniques, including digital cellular
+telephone connection, Cellular Digital Packet Data (CDPD)
+connection, digital satellite data connection or the like.
+
+While the invention has been described with reference to
+numerous specific details, one of ordinary skill in the art will
+recognize that the invention can be embodied in other specific

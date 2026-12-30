@@ -1,0 +1,1595 @@
+USOO8739090B1
+
+(12) United States Patent
+
+(10) Patent N0.:
+
+Gao et al.
+(54)
+
+US 8,739,090 B1
+
+(45) Date of Patent:
+
+PROBE SIGNAL COMPRESSION METHOD
+
+(58)
+
+May 27, 2014
+
+Field of Classi?cation Search
+
+AND APPARATUS FOR HARDWARE BASED
+VERIFICATION PLATFORMS
+
+None
+
+See application ?le for complete search history.
+
+(71) Applicant: Cadence Design Systems, Inc., San
+
+(56)
+
+References Cited
+
+Jose, CA (US)
+U.S. PATENT DOCUMENTS
+
+(72) Inventors: Jingbo Gao, San Jose, CA (US);
+
+7,571,400 B2 *
+8,341,570 B2 *
+
+Tsair-Chin Lin, Saratoga, CA (US)
+
+2007/0168790 A1 *
+2011/0307233 A1 *
+
+(73) Assignee: Cadence Design Systems, Inc., San
+Jose, CA (US)
+
+8/2009
+
+Park et a1.
+
+12/2012
+
+Jain et a1. ..... ..
+
+. ..
+
+7/2007 Cooper et a1.
+12/2011
+
+Tseng et a1.
+
+716/136
+
+716/106
+
+714/724
+.................. .. 703/14
+
+* cited by examiner
+
+(*)
+
+Notice:
+
+Subject to any disclaimer, the term of this
+patent is extended or adjusted under 35
+
+Primary Examiner * Leigh Garbowski
+
+U.S.C. 154(b) by 0 days.
+
+(74) Attorney, Agent, or Firm * Dickstein Shapiro LLP
+
+(21) Appl. No.: 13/903,672
+
+(57)
+
+(22) Filed:
+
+for compressing probe system data in hardware functional
+veri?cation systems used to verify user logic designs. Such
+
+The present patent document relates a method and apparatus
+
+May 28, 2013
+Related US. Application Data
+
+(60)
+
+Provisional application No. 61/799,979, ?led on Mar.
+
+15, 2013.
+
+(51)
+(52)
+
+systems can create large amounts of data every data cycle,
+which can include many bits that do not toggle from one cycle
+
+to the next. Compressing such data is possible by arranging
+the data in bytes and determining which bytes contain bits that
+have changed. A status byte may be generated that conveys
+which bytes contain changed bits. Together the status byte
+and only the bytes that contain changed bits are transmitted to
+
+Int. Cl.
+
+G06F 17/50
+G06F 11/26
+
+ABSTRACT
+
+(2006.01)
+(2006.01)
+
+US. Cl.
+CPC ........ .. 6an 11/261 (2013.01); G06F 17/5022
+
+a host workstation, saving bandwidth on the communication
+interface.
+
+(2013.01); G06F 17/5027 (2013.01)
+28 Claims, 6 Drawing Sheets
+
+USPC ............................ .. 716/106; 716/136; 703/23
+
+Cycle i Data Set m
+
+Cycle i+1 Data Set Q
+
+Result Data Set m
+
+OR logic
+15.0
+
+Status Byte
+
+@
+V
+
+Compressed output 1 0
+
+1
+
+US. Patent
+
+May 27, 2014
+
+Sheet 1 0f 6
+
+US 8,739,090 B1
+
+$32.4
+
+w.UHm
+
+US. Patent
+
+226a6m88._
+
+205OSmm28H:
+
+May 27, 2014
+
+:B36S2m
+
+M
+
+US 8,739,090 B1
+
+Sheet 2 0f 6
+
+2B5>9%m g
+
+>
+
+ma#ew5Eo0u
+
+NAura
+
+US. Patent
+
+May 27, 2014
+
+US 8,739,090 B1
+
+Sheet30f6
+
+H
+
+.._..
+....
+
+QHOogmazSn?oHQ
+
+“om0 oa ?ow
+
+“QHOQHW .
+03252.5 8%
+
+one:
+
+.._.
+i
+A
+
+m.UHH
+
+mQ5e3HBEo0u
+
+US. Patent
+
+May 27, 2014
+
+I
+
+'
+'
+'
+'
+'
+'
+
+US 8,739,090 B1
+
+Sheet 5 0f 6
+
+Hardware Functional
+Verification System
+w
+I_
+
+_
+
+_
+
+x
+
+I ’
+
+\ x
+
+I
+
+x ‘ \
+
+\
+
+\
+
+\\
+
+Design Logic
+
+\
+
+Q
+\
+
+\l
+|
+I
+
+|
+|
+|
+|
+|
+|
+|
+
+Probe Capture Memory
+
+I
+
+'
+'
+'
+'
+'
+'
+'
+
+m
+
+|
+
+i
+
+|
+|
+|
+|
+|
+|
+|
+
+Compression Logic
+?
+
+Workstation
+
+?
+
+FIG. 5
+
+US. Patent
+
+May 27, 2014
+
+I
+
+'
+'
+'
+'
+'
+'
+
+US 8,739,090 B1
+
+Sheet 6 0f 6
+
+Hardware Functional
+Verification System
+w
+I_
+
+_
+
+_
+
+x
+
+I ’
+
+~ \
+
+I
+
+x ‘ \
+
+\
+
+\
+
+\\
+
+Design Logic
+
+\
+
+\l
+
+Q
+
+|
+
+\
+
+I
+
+x \ ~
+
+I,
+
+|
+|
+|
+|
+|
+|
+|
+
+Buffer
+
+|
+
+'
+'
+'
+'
+'
+'
+'
+
+E
+
+|
+
+i
+i
+
+|
+|
+|
+|
+|
+|
+|
+
+Compression Logic
+M
+
+Probe Capture Memory
+?
+
+Workstation
+
+?
+
+FIG. 6
+
+US 8,739,090 B1
+1
+
+2
+
+PROBE SIGNAL COMPRESSION METHOD
+AND APPARATUS FOR HARDWARE BASED
+VERIFICATION PLATFORMS
+
+the second plurality of emulation bits into a second plurality
+
+of emulation bytes; comparing the ?rst plurality of emulation
+bits with the second plurality of emulation bits to generate a
+
+plurality of result bytes containing information about which
+emulation bits have changed value from the ?rst emulation
+cycle to the second emulation cycle; calculating a status byte
+containing information about which of the second plurality of
+emulation bytes contain emulation bits that have changed
+value; and compressing together the status byte and one of:
+
+CROSS-REFERENCE TO RELATED
+APPLICATION
+
+This application claims the bene?t of Provisional Applica
+tion No. 61/799,979, ?led Mar. 15, 2013. Priority to this
+
+any one or more emulation bytes of the second plurality of
+
+provisional application is expressly claimed, and the disclo
+sure of the provisional application is hereby incorporated
+herein by reference in its entirety.
+
+emulation bytes containing bits that have changed value; or
+any one or more result bytes corresponding to the any one or
+
+FIELD
+
+more emulation bytes.
+In an embodiment a computer-readable non-transitory
+
+The present patent document relates generally to verifying
+the functionality of integrated circuit designs prior to fabri
+
+storage medium having stored thereon a plurality of instruc
+tions is disclosed. The plurality of instructions when executed
+by a computer, cause the computer to perform running a ?rst
+
+cation. In particular, the present patent document relates to a
+
+emulation cycle for a circuit design under test to generate a
+
+?rst plurality of emulation bits representing waveform data
+
+method and apparatus for compressing probe system data in
+hardware functional veri?cation systems.
+
+20
+
+BACKGROUND
+
+captured from at least one net of the circuit design under test
+at a ?rst time; organiZing the ?rst plurality of emulation bits
+into a ?rst plurality of emulation bytes; running a second
+emulation cycle for the circuit design under test to generate a
+
+second plurality of emulation bits representing waveform
+Hardware functional veri?cation systems (“emulators” or
+“emulation systems”) utilize arrays of processing devices or 25 data captured from the at least one net of the circuit design
+under test at a second time; organiZing the second plurality of
+programmable logic devices, and are used to verify circuit
+emulation bits into a second plurality of emulation bytes;
+designs. A common method of design veri?cation is to use
+comparing the ?rst plurality of emulation bits with the second
+hardware emulators to emulate the circuit design prior to
+plurality of emulation bits to generate a plurality of result
+physically manufacturing the integrated circuit of the hard
+ware. Processor-based emulators sequentially evaluate com
+
+30
+
+binatorial logic levels in the design under veri?cation, starting
+at the inputs and proceeding to the outputs. Hardware emu
+
+lators, both processor-based and programmable logic device
+
+bytes containing information about which emulation bits
+have changed value from the ?rst emulation cycle to the
+second emulation cycle; calculating a status byte containing
+information about which of the second plurality of emulation
+bytes contain emulation bits that have changed value; and
+
+based, allow engineers and hardware designers to test and
+verify the operation of an integrated circuit, an entire board of 35 compressing together the status byte and one of: any one or
+more emulation bytes of the second plurality of emulation
+integrated circuits, or an entire system without having to ?rst
+bytes containing bits that have changed value; or one or more
+physically fabricate and manufacture the electronic hard
+result bytes corresponding to the any one or more emulation
+
+ware.
+
+bytes.
+Debugging a logic design is the search for and correction of
+According to another embodiment, comparing the ?rst plu
+errors in the design. To improve debugging of the user’s 40
+rality of emulation bits with the second plurality of emulation
+circuit design, full visibility into the circuit design being
+bits comprises performing an XOR operation on the ?rst
+veri?ed is desired. Full visibility means that the user of the
+plurality of emulation bits and the second plurality of emula
+emulator can get waveform data for all signals in their design,
+tion bits.
+regardless of where in the circuit that signal is found. Such
+Another embodiment further comprises grouping the sec
+full visibility can require the emulator to handle huge 45
+ond plurality of emulation bytes into a plurality of groups,
+amounts of waveform data, also known as probe data. For
+each group containing a number of emulation bytes, wherein
+example, if a user design contains ten million gates, the wave
+calculating a status byte further comprises calculating a status
+form for one million cycles would include ten trillion bits,
+byte separately for each group of the plurality of groups.
+using the assumption that each signal requires a single bit in
+According to another embodiment, the status byte for each
+each cycle. This data will need to be moved from the emulator 50
+group of the plurality of groups comprises a number of status
+to the user’s workstation in order to generate a waveform for
+bits that equals the number of emulation bytes in the group.
+the user.
+According to another embodiment, each emulation byte of
+SUMMARY
+the ?rst plurality of emulation bytes and the second plurality
+A method and apparatus for compressing probe system
+
+of emulation bytes comprises eight emulation bits.
+Another embodiment further comprises storing the ?rst
+
+data in hardware functional veri?cation systems is disclosed.
+
+and second plurality of emulation bits in a memory before
+
+55
+
+comparing the ?rst plurality of emulation bits with the second
+plurality of emulation bits.
+prises running a ?rst emulation cycle for a circuit design
+Another embodiment further comprises transmitting the
+under test to generate a ?rst plurality of emulation bits rep 60
+resenting waveform data captured from at least one net of the
+compressed output for receipt by a host workstation without
+circuit design under test at a ?rst time; organiZing the ?rst
+storing the compressed output in the memory.
+plurality of emulation bits into a ?rst plurality of emulation
+Another embodiment further comprises storing the com
+bytes; running a second emulation cycle for the circuit design
+pressed output in a memory; and transmitting the compressed
+under test to generate a second plurality of emulation bits 65 output for receipt by a host workstation.
+In an embodiment a computer-implemented method com
+
+representing waveform data captured from the at least one net
+of the circuit design under test at a second time; organiZing
+
+In an embodiment a hardware functional veri?cation sys
+
+tem comprises a plurality emulation chips to emulate a circuit
+
+US 8,739,090 B1
+3
+
+4
+
+design under test and to run a plurality of emulation cycles to
+generate a ?rst plurality of emulation bits representing wave
+form data captured from at least one net during a ?rst emula
+tion cycle at a ?rst time and organized into a ?rst plurality of
+emulation bytes, and to generate a second plurality of emu
+
+herein may be employed in various and numerous embodi
+ments without departing from the scope of the claims.
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+lation bits representing waveform data captured from the at
+
+The accompanying drawings, which are included as part of
+
+least one net during a second emulation cycle at a second time
+
+the present speci?cation, illustrate the presently preferred
+embodiments and together with the general description given
+
+and organized into a second plurality of emulation bytes; a
+comparison logic to generate a plurality of result bytes con
+taining information about which emulation bits have changed
+value from the ?rst emulation cycle to the second emulation
+cycle by comparing the ?rst plurality of emulation bits to the
+second plurality of emulation bits; a plurality of logic gates to
+calculate a status byte containing information about which of
+the second plurality of emulation bytes contain emulationbits
+that have changed value; and a compression logic to create a
+
+above and the detailed description of the preferred embodi
+ments given below serve to explain and teach the principles
+described herein.
+FIG. 1 is an illustration of an overview of an emulation
+
+system (hardware functional veri?cation system).
+FIG. 2 is an illustration of compression for a cycle of
+
+functional veri?cation data having arbitrary size according to
+an embodiment.
+
+compressed output by compressing together the status byte
+and one of: any one or more emulation bytes of the second
+
+plurality of emulation bytes containing bits that have changed 20
+value; or one or more result bytes corresponding to the any
+one or more emulation bytes.
+
+According to another embodiment, the comparison logic
+
+FIG. 3 is an illustration of compression for sixty-four bits
+of a cycle of functional veri?cation data according to an
+embodiment.
+FIG. 4 is an illustration of compression for sixty-four bits
+of a cycle of functional veri?cation data according to an
+embodiment.
+FIG. 5 is an illustration of a hardware functional veri?ca
+
+comprises one or more exclusive OR (XOR) circuits.
+
+tion system employing compression according to an embodi
+
+According to another embodiment, the plurality of logic 25 ment.
+gates to calculate a status byte comprise a plurality of OR
+
+FIG. 6 is an illustration of a hardware functional veri?ca
+
+gates.
+According to another embodiment, the compression logic
+comprises a plurality of shift logic.
+
+tion system employing compression according to an another
+embodiment.
+The ?gures are not necessarily drawn to scale and the
+
+According to another embodiment, the ?rst plurality of 30 elements of similar structures or functions are generally rep
+emulation bytes comprise eight emulation bytes, each emu
+resented by like reference numerals for illustrative purposes
+lation byte comprising eight emulation bits, and the second
+throughout the ?gures. The ?gures are only intended to facili
+
+plurality of emulation bytes comprise eight emulation bytes,
+
+tate the description of the various embodiments described
+herein; the ?gures do not describe every aspect of the teach
+According to another embodiment, the status byte com 35 ings disclosed herein and do not limit the scope of the claims.
+
+each emulation byte comprising eight emulation bits.
+
+prises eight bits.
+According to another embodiment, the plurality of logic
+
+DETAILED DESCRIPTION
+
+gates to calculate a status byte comprise eight eight-input OR
+
+A method and apparatus for compressing probe system
+gates.
+According to another embodiment, the compression logic 40 data in hardware functional veri?cation systems is disclosed.
+Each of the features and teachings disclosed herein can be
+is further con?gured to group the second plurality of emula
+utilized separately or in conjunction with other features and
+tion bytes into a plurality of groups, and the plurality of logic
+gates calculate a status byte separately for each group of the
+teachings. Representative examples utilizing many of these
+additional features and teachings, both separately and in com
+plurality of groups.
+According to another embodiment, the status byte for each 45 bination, are described in further detail with reference to the
+
+group of the plurality of groups comprises a number of status
+bits that equals the number of emulation bytes in the group.
+
+attached drawings. This detailed description is merely
+
+Another embodiment further comprises a memory in com
+
+practicing preferred aspects of the present teachings and is
+
+intended to teach a person of skill in the art further details for
+
+munication with the compression logic to receive and store
+
+the compressed output.
+Another embodiment further comprises a memory in com
+
+not intended to limit the scope of the claims. Therefore,
+50
+
+combinations of features disclosed in the following detailed
+description may not be necessary to practice the teachings in
+
+munication with the plurality of emulation chips to receive
+and store the ?rst plurality of emulation bits and the second
+plurality of emulation bits, and in communication with the
+
+the broadest sense, and are instead taught merely to describe
+
+a plurality of sub-memories, each sub-memory residing in an
+
+speci?c details are not required to practice the concepts
+
+particularly representative examples of the present teachings.
+
+In the following description, for purposes of explanation
+compression logic to provide the ?rst and second plurality of 55 only, speci?c nomenclature is set forth to provide a thorough
+understanding of the various embodiments described herein.
+emulation bits to the compression logic.
+However, it will be apparent to one skilled in the art that these
+According to another embodiment, the memory comprises
+
+described herein.
+emulation chip of the plurality of emulation chips.
+Some portions of the detailed descriptions that follow are
+The above and other preferred features described herein, 60
+including various novel details of implementation and com
+presented in terms of algorithms and symbolic representa
+bination of elements, will now be more particularly described
+
+tions of operations on data bits within a computer memory.
+
+with reference to the accompanying drawings and pointed out
+These algorithmic descriptions and representations are the
+in the claims. It will be understood that the particular methods
+means used by those skilled in the data processing arts to most
+and apparatuses are shown by way of illustration only and not 65 effectively convey the substance of their work to others
+as limitations of the claims. As will be understood by those
+skilled in the art. An algorithm is here, and generally, con
+skilled in the art, the principles and features of the teachings
+ceived to be a self-consistent sequence of steps leading to a
+
+US 8,739,090 B1
+5
+
+6
+
+desired result. The steps are those requiring physical manipu
+
+processors and/or microcontrollers. The support circuits 508
+are well known circuits that are used to support the operation
+of the CPU 506. These supporting circuits comprise power
+
+lations of physical quantities. Usually, though not necessarily,
+these quantities take the form of electrical or magnetic signals
+
+capable of being stored, transferred, combined, compared,
+
+supplies, clocks, input/output interface circuitry, cache, and
+
+and otherwise manipulated. It has proven convenient at times,
+
+other similar circuits. Also included is a mass storage devices
+such as a hard disk drive, solid state drive, or the like, which
+can store data as well as software that implements various
+
+principally for reasons of common usage, to refer to these
+
+signals as bits, values, elements, symbols, characters, terms,
+numbers, or the like. It should be borne in mind, however, that
+all of these and similar terms are to be associated with the
+
+appropriate physical quantities and are merely convenient
+labels applied to these quantities. Unless speci?cally stated
+otherwise as apparent from the following discussion, it is
+
+appreciated that throughout the description, discussions uti
+lizing terms such as “processing” or “computing” or “calcu
+lating” or “determining” or “displaying” or the like, refer to
+the action and processes of a computer system, or similar
+
+features of the embodiments described herein.
+Memory 510, sometimes referred to as main memory, may
+comprise random access memory, read only memory, disk
+memory, ?ash memory, optical storage, and/ or various com
+binations of these types of memory. Memory 510 may in part
+be used as cache memory or buffer memory. Memory 510
+stores various forms of software and ?les for the emulation
+
+system, such as an operating system (OS) 512, a compiler
+
+514, and emulation support software 516. The compiler 514
+electronic computing device, that manipulates and trans
+converts a hardware design, such as hardware described in
+forms data represented as physical (electronic) quantities
+VHDL or Verilog, to a sequence of instructions that can be
+within the computer system’s registers and memories into
+other data similarly represented as physical quantities within 20 evaluated by the emulation board 520.
+the computer system memories or registers or other such
+information storage, transmission or display devices.
+Also disclosed is an apparatus for performing the opera
+
+The ho st workstation 505 allows a user to interface with the
+
+emulation engine via communications channels 518, includ
+ing emulation board 520, and con?gure and control the emu
+lation process and collect emulation results for analysis. The
+
+tions herein. This apparatus may be specially constructed for
+the required purposes, or it may comprise a general purpose 25 host workstation 505 runs software that con?gures and man
+ages the allocation of emulation resources. Under control of
+computer selectively activated or recon?gured by a computer
+the host workstation 505, pro gramming information and data
+program stored in the computer. Such a computer program
+is loaded to the emulation engine 500. The emulation board
+may be stored in a computer readable storage medium, such
+520 has on it a number of individual emulation chips, for
+as, but is not limited to, any type of disk, including ?oppy
+disks, optical disks, CD-ROMs, and magnetic-optical disks, 30 example the sixty-four emulation chips 522 l to 52264 (collec
+tively 522), in addition to miscellaneous support circuitry.
+read-only memories (ROMs), random access memories
+The term “emulation chip” is used broadly to include both
+(RAMs), EPROMs, EEPROMs, magnetic or optical cards, or
+monolithic integrated circuits as well as multi-chip packages.
+any type of media suitable for storing electronic instructions,
+In response to programming received from the emulation
+and each coupled to a computer system bus.
+The algorithms presented herein are not inherently related 35 support software 516, emulation engine emulates a portion
+525 of the target system 530. Portion 525 of the target system
+to any particular computer or other apparatus.Various general
+purpose systems may be used with programs in accordance
+530 may be an integrated circuit, a memory, a processor, or
+any other object or device that may be emulated in a pro gram
+with the teachings herein, or it may prove convenient to
+construct a more specialized apparatus to perform the
+
+ming language. Exemplary emulation programming lan
+
+required method steps. The required structure for a variety of 40 guages include Verilog and VHDL.
+Emulation can involve a series of cycles, or steps. Each
+these systems will appear from the description below. It will
+be appreciated that a variety of programming languages may
+cycle generates a set of data, and the data may be arranged
+be used to implement the present teachings.
+according to cycles and stored in probe capture memory.
+Compression of this data can be used to reduce the total size
+Moreover, the various features of the representative
+examples and the dependent claims may be combined in ways 45 of the data, easing the burden of uploading the data to the
+that are not speci?cally and explicitly enumerated in order to
+workstation. Compression, however, is not easy to apply in
+provide additional useful embodiments of the present teach
+practice in an emulator. The compression method may be
+ings. It is also expressly noted that all value ranges or indica
+simple to allow it to be implemented in hardware, and also
+result in a good compression method.
+tions of groups of entities disclose every possible intermedi
+ate value or intermediate entity for the purpose of original 50
+According to an embodiment, sets of data for cycles of
+emulation are obtained in probe capture and organized cycle
+disclosure, as well as for the purpose of restricting the
+claimed subject matter. It is also expressly noted that the
+by cycle. Most of the signals do not toggle from one cycle to
+dimensions and the shapes of the components shown in the
+the next. In a ?rst compression step, an exclusive OR (XOR)
+operation is performed for one cycle with the next cycle.
+?gures are designed to help to understand how the present
+teachings are practiced, but not intended to limit the dimen 55 Alternatively, the XOR operation can be performed with the
+sions and the shapes shown in the examples.
+previous cycle. The resulting data set, assuming most signals
+FIG. 1 depicts an overview of an emulation system (also
+called a hardware functional veri?cation system) 500,
+according to an embodiment. The system comprises a host
+
+do not toggle, are mostly bits having a value of zero. Orga
+
+nizing the resulting data set into bytes can yield certain bytes
+
+having only zero-valued bits, and certain bytes containing
+
+computer workstation 505, an emulation engine including 60 one or more bits having a value of one. A status byte is then
+emulation board 520, and a target system 530.
+created, the status byte indicating which bytes contain only
+The host workstation 505 provides emulation support
+zero-valued bits, and which bytes contain one or more bits
+facilities to the emulation engine and emulation board 520.
+having a value of one. The bytes containing one or more bits
+having a value of one are then associated with the status byte,
+The computer workstation 505, for example a personal com
+puter, comprises at least one central processing unit (CPU) 65 creating a compressed output. Since few numbers of signals
+toggle from one cycle to the next, the compressed output will
+506, support circuits 508, and a memory 510. The CPU 506
+may comprise one or more conventionally available micro
+
+likely be smaller than the uncompressed data set it replaces.
+
+US 8,739,090 B1
+7
+
+8
+
+FIG. 2 illustrates a compression method according to an
+embodiment. Cycle i data set 110 is a data set output from a
+
+other numbers of bytes may be used in the data set, thus
+changing the size of the status byte, and the corresponding
+shift logic may be more complicated (for example for a larger
+
+single cycle of an emulator for a circuit design. Here, data set
+110 is the ith cycle. The data set is stored in probe capture
+memory and organized cycle by cycle. Data set 110 can be
+arranged in an array of M bytes, each byte having an arbitrary
+number of bits N. For example, a sixty-four bit data set 110
+can have eight bytes of eight bits per byte. Or, for example, a
+sixty-four bit data set 110 can have sixteen bytes of four bits
+per byte. The next data set output is cycle i+l data set 120 is
+also stored in probe capture memory and has the same byte
+structure as the ith data set 110, that is, the bits of data set 110
+line up with the bits of data set 120. By performing a bitwise
+XOR operation with XOR logic 130, a result data set 140 is
+generated. This result data set 140 will likewise be structured
+according to the same byte structure as data set 110 and data
+
+status byte length) or may be less complicated (for example
+for a smaller status byte length).
+According to this embodiment, the data set of each cycle
+are arranged in an array of bytes M, each byte having an
+arbitrary number of bits N. In such case, the status byte would
+have a bit length M, where M is at least the number of bytes
+in the array of bytes. The length of the status byte may be the
+same as (MIN) or different from (M#N) the length of the
+bytes in the array of bytes for the data set for each cycle,
+
+for each bit position where the bit did not toggle between data
+
+depending on the particular byte length used. In general for a
+particular data set, if the number of bits per byte N of the data
+set is smaller, the status byte length M will be larger, and if on
+the other hand the number of bits per byte N of the data set is
+larger, the status byte length M will be smaller. Selecting a
+
+set 110 and data set 120, and a value of one for each bit
+
+value for N that is larger may improve the compression ratio,
+
+set 120. In the results data set 140, each bit has a value of zero
+
+position where the bit toggled between data set 110 and data 20 but may also increase the implementation complexity for both
+the hardware compression logic on the emulator side and the
+set 120.
+software decompression on the workstation side. Here the
+Having now performed an operation to produce the result
+data set 140, a status bit can be calculated for each byte of the
+length of the compressed output may vary between one byte
+result data set 140 by performing OR operations with OR
+(the status byte) and the number of bytes plus one (in the
+gates 150, each having a multiplicity of inputs. Each bit of the 25 circumstance where each byte contains at least one bit that is
+?rst byte of result data set 140 can be one input of a ?rst OR
+gate. Each bit of the second byte of result data set 140 is one
+input of a second OR gate, and so on for each byte of the result
+data set. The number of OR gates for OR logic 150 can be the
+
+toggled).
+
+FIG. 3 illustrates an exemplary embodiment having certain
+values for the data sets 110 and 120. The particular data
+illustrated is not material, but is used to further explain the
+number of bytes in result data set 140. With OR logic 150, if 30 embodiments. An exemplary sixty-four bits in data set 110
+are illustrated. The data set is treated as an array of eight bytes,
+at least one of the bits of the byte has a value of one, the OR
+each byte having eight bits each. Here, the bit values of data
+operation will return a value of one. However, if all of the bits
+of the result data byte have a value of zero, the OR operation
+set 110 are as follows (in hexadecimal): 0xd3, 0xb4, 0x2d,
+
+0xd2, 0xd3, 0xd2, 0x76, 0xda. The bit values of data set 120
+status byte, the status byte in the whole indicating which bytes 35 are: 0xdb, 0xb4, 0x2d, 0xd2, 0xd3, 0xc2, 0x76, 0xda.
+Between data set 110 and data set 120 only two bits have
+contain any toggled bit values, and which bytes contain no
+toggled bit value.
+toggled, the bit at position 111 (the ?fth bit of the ?rst byte,
+reading the data set from left to right) and the bit at position
+With the status byte 160 calculated, it may be put into the
+compressed output 170. Each of the bytes of the result data set
+116 (the fourth bit of the ?fth byte). After performing a
+140 having any non-zero value bits are then put into the 40 bitwise XOR operation using XOR logic 130, the result data
+compressed output 170. Thus, the length of compressed out
+set 140 has bit values as follows: 0x08, 0x00, 0x00, 0x00,
+put 170 may not be the same from one cycle of data to the
+0x00, 0x10, 0x00, 0x00. Thus, the ?fth bit position of the ?rst
+
+will return a value of zero. Each status bit is included in the
+
+next. If no bits toggle between data set 110 and data set 120,
+then all bits of results data set 140 will have a value of zero,
+
+byte 141 has a value of one, and the fourth bit position of the
+?fth byte 146 has a value of one. Each of the remaining bits of
+
+and the length of the compressed output 170 can be just one 45 result data set 140 have a value of zero. Because the byte
+structure of the data sets comprises eight bytes of eight bits
+byte (the status byte). If at least one bit toggles in each byte
+between data set 110 and data set 120, then all bits of status
+byte 160 can have a value of one, and the length of the
+
+each, OR logic 150 comprises eight OR gates 151 through
+
+158, where each OR gate has eight inputs, and returns a single
+bit value according to an OR operation. Each bit of the cor
+compressed output 170 can be the length of all the bytes of the
+50 responding byte in the result data set 140 is an input in each
+result data set 140 plus the status byte.
+OR gate. Thus, OR logic 151 operates on the eight bits of byte
+In an embodiment, the compressed output can be con
+structed using shift logic controlled by the status byte to shift
+141 to return a value of one, this bit value of one is included
+in status byte 160. This “one” is in the ?rst bit position
+non-zero input bytes to the output. This shift logic can com
+(reading from left to right) of status byte 160. Each of OR
+prise a number of synthesized combinatorial gates pro
+grammed in the functional veri?cation system. The shift logic 55 gates 152 to 155 return a value of zero included in status byte
+shifts out only those bytes of the data set for which the status
+160 at bit positions two through ?ve (reading the status byte
+byte contains a value of one in the position for that data set
+byte. A shift logic module can be written comprising a set of
+
+from left to right). OR gate 156 returns a value of one because
+there is at least a single bit having value of one in result data
+set byte 146. This value of one is included in bit position six
+cases, for example in Verilog, where each status byte con?gu
+ration comprises a case, and shifts out the corresponding data 60 of status byte 160. Each of OR gates 157 and 158 return a
+value of zero and ?ll in bits positions seven and eight of status
+set bytes. For example, where a data set has eight data set
+
+bytes (and thus an eight-bit status byte), two hundred ?fty-six
+cases are possible. Each case assigns to the output data set
+
+byte 160. Status byte 160 then has the value 0x84. To generate
+the compressed output 170, the ?rst byte 141 of result data set
+
+bytes corresponding to the bits having a value of one in the
+
+140 and the sixth byte 146 of result data set 140 are added to
+
+status byte. Using this shifter, the correct data set bytes (those 65 status byte 160, and thus the compressed output 170 has the
+following contents for this particular data cycle: 0x84, 0x08,
+bytes having any toggled bits) may be shifted to the output
+0x10.
+within a clock cycle. According to alternative embodiments,
+
+US 8,739,090 B1
+10
+FIG. 2 illustrates the creation of a compressed output for a
+
+temporarily storing captured data. The waveform data can be
+
+single cycle (using a prior cycle), which will typically be just
+
+generated in cycles by design logic 312 running in hardware
+
+one among many cycles. Thus there may be a next data set for
+
+functional veri?cation system 310, which outputs raw data
+sets in cycles, each cycle saved in PCM 316 as it is generated.
+Sometime after it is initially stored, the raw data sets can be
+
+cycle i+2 resulting in a further compressed output. This fur
+ther compressed output may be three bytes in length, for
+example 0x84, 0x08, 0x10, or the compressed output may be
+of different length depending on which bits toggle between
+cycle i+l and cycle i+2. Where a sixty-four bit data set struc
+tured as eight bytes, each byte having eight bits, as in FIG. 3,
+the length of compressed output 170 may vary between a
+
+compressed according to the disclosed embodiments using
+compression logic 318. The compressed data sets are stored
+back into another portion of PCM 316, then transmitted from
+the hardware functional veri?cation system to workstation
+320 for the user to observe.
+
+Additional control logic may be used with the compression
+logic when compressing the waveform data prior to sending
+
+minimum of one byte and a maximum of nine bytes. The
+
+compressed output is one byte (the status byte) where no bits
+toggle between data set 110 and data set 120. The compressed
+
+the waveform data to the workstation, according to another
+embodiment. This control logic can control the compression
+logic to read the uncompressed data stored in the PCM 316 a
+
+output is nine bytes (the status byte plus each of the other
+eight bytes) where at least one bit of every byte toggles
+
+single time, without having to store the compressed data back
+
+between data set 110 and data set 120.
+FIG. 4 illustrates an exemplary embodiment employing an
+alternative form of compression. As in FIG. 3 and the accom
+
+into the PCM 316 prior to sending to the workstation.
+Because PCM 316 can read data quickly, the PCM memory
+can be read in groups of data to be compressed in different
+
+panying description above, the exemplary bit values of data
+set 110 are 0xd3, 0xb4, 0x2d, 0xd2, 0xd3, 0xd2, 0x76, 0xda, 20 sizes than a single cycle of the data set. In such case a buffer
+317 can be used to hold the current cycle data. The buffer 317
+can be in the control logic to hold current cycle data. For
+
+and the bit values of data set 120 are 0xdb, 0xb4, 0x2d, 0xd2,
+0xd3, 0xc2, 0x76, 0xda. The calculated status byte 160 is thus
+the same: 0x84. However, to generate the compressed output
+170, the ?rst byte 121 and the sixth byte 126 of the second
+data set 120 are added to status byte 160. Thus, the com
+
+example the buffer size could be sixteen kilobytes, while the
+number of bytes compressed in a group could be sixty-four
+25
+
+bits.
+
+pressed output 170 has the following contents for this alter
+The control logic can perform the following procedures.
+Since the number of bytes of the intermediate buffer size K
+native embodiment: 0x84, 0xdb, 0xc2. This alternative com
+pression method is another validmethodusing the status byte.
+may be smaller than the number of bytes in one cycle L, the
+data is split for one cycle into multiple groups, and K bytes
+According to an embodiment, a data set containing sixty
+four bits can be organized into four bytes, each byte compris 30 processed in each group. The number of bytes to handle in the
+ing sixteen bits. Here the status byte will have a bit length of
+current group is then determined from K and L. The buffer is
+four. If a data set has only a single bit toggle from an initial
+then set to zero. The control logic performs a series of steps as
+a loop, looping through all of the cycles to be compressed, C.
+data set, then the compressed output will comprise twenty
+bits: the four bits of the status byte, plus the sixteen bits of the
+The control logic points to the PCM address of the group of
+35 data for the current cycle to be compressed. The control logic
+byte containing the toggled bit.
+increments through the groups, modifying the pointer to the
+According to another embodiment, a data set for one cycle
+PCM for each group. Each group is then compressed accord
+may be split into multiple groups for compression. For
+example, a data set comprising sixty-four bits may be split
+ing to one of the above-described compression methods,
+wherein the compressed data comprises a status byte together
+into two thirty-two bit groups, each thirty-two bit group com
+prising four bytes of eight bits each. In such case, two status 40 with bytes having bits that have toggled in the current cycle
+bytes may be generated, each status byte comprising fourbits.
+from an adjacent cycle. The compressed group may then be
+The resultant compressed data then can vary from one byte
+
+stored in a buffer while other groups are compressed to form
+
+the compressed data, prior to the compressed data being
+(the status byte alone; no bits toggle between data cycles) to
+transmitted to the workstation.
+?ve bytes (the status byte plus each of the result data bytes; at
+least one bit toggles between data cycles for each data byte). 45
+In an embodiment, when the user, interacting with higher
+The data set for a particular cycle need not be divided into
+groups of the same size. The data set groups can be of differ
+
+level software that may be running on the workstation, wants
+to upload PCM data to the workstation, the control logic may
+
+ent length, for example a data set may comprise one hundred
+sixty bits. This data set may be grouped into three groups: a
+
+be programmed according to the above-described procedures
+
+group comprising eight bytes of eight bits each; and a third
+group comprising four bytes of eight bits each. A bitwise
+
+buffer to hold data for a previous cycle, the output buffer to
+hold compressed data, and the addresses to bytes in the PCM.
+Here, M represents the data offset in PCM for the ?rst cycle to
+
+by that higher-level software, setting the parameters used by
+?rst group comprising eight bytes of eight bits each; a second 50 the control logic, including C, K, L, M, N, the intermediate
+XOR operation may still be used to generate a result data set
+
+compress, N represents the offset increment from one cycle to
+(also having three corresponding groups) and ?nd toggled
+bits within the bytes. A status byte can be calculated sepa 55 the next cycle, and C, K, and L are previously de?ned. After
+setting up the control logic, the higher-level software can
+rately for each data set group, resulting in three status bytes.
+initiate the compression logic to compress PCM data.
+Three compressed outputs are then assembled, one for each
+group. Each compressed output starts with the status byte,
+According to another embodiment, the control logic can
+interact with parallel hardware implementations of the com
+followed by any bytes from its corresponding data set group
+60 pression methods, such as the embodiment illustrated in FIG.
+having any toggled bits.
+3, where a single group of eight bytes of cycle data are
+According to an embodiment, waveform data may be
+
+stored in probe capture memory (“PCM”) as uncompressed
+data generated by the design logic under test. This uncom
+
+pressed data may be organized cycle by cycle in the PCM.
+
+compressed per compression block. For example, using two
+implementations, two groups of eight bytes may be com
+
+pressed inparallel. Any number of compressionblocks can be
+FIG. 5 illustrates an architecture for waveform data captured 65 implemented in parallel. The readout speed of the PCM usu
+ally exceeds the speed of the compression block and related
+and stored in PCM 316, and thereafter compressed. PCM 316
+logic. By implementing a plurality of compression blocks, the
+can be RAM, such as DDR RAM, or other storage suitable for
+
+US 8,739,090 B1
+11
+
+12
+
+readout speed of the PCM may be better matched, increasing
+the overall speed of compression. Similarly, the speed to
+upload compressed data to the workstation may be better
+matched by changing the number of compression blocks
+
+We claim:
+
+1. A computer-implemented method, comprising:
+running a ?rst emulation cycle for a circuit design under
+test to generate a ?rst plurality of emulation bits repre
+senting waveform data captured from at least one net of
+the circuit design under test at a ?rst time;
+organizing the ?rst plurality of emulation bits into a ?rst
+
+implemented in parallel.
+Because the size of the compressed data may vary depend
+ing on the bits toggled, the compression buffer used to store
+
+plurality of emulation bytes;
+
+compressed data may be implemented as a FIFO that can
+
+running a second emulation cycle for the circuit design
+
+accumulate compressed output bytes and ?ush them out of
+
+under test to generate a second plurality of emulation
+
+the buffer when it is full. According to an embodiment, the
+compressed data may be saved back to PCM. In this imple
+mentation, the PCM may be split. For example, if PCM is a
+DDR memory, then the DDR memory is divided into two
+segments. The ?rst segment may be used to capture the
+
+bits representing waveform data captured from the at
+least one net of the circuit design under test at a second
+
+time;
+organizing the second plurality of emulation bits into a
+
+second plurality of emulation bytes;
+
+uncompressed waveform data generated from the design
+logic being functionally veri?ed. The second segment may be
+
+20
+
+comparing the ?rst plurality of emulation bits with the
+second plurality of emulation bits to generate a plurality
+of result bytes containing information about which emu
+lation bits have changed value from the ?rst emulation
+cycle to the second emulation cycle;
+calculating a status byte containing information about
+which of the second plurality of emulation bytes contain
+emulation bits that have changed value; and
+compressing together the status byte and one of:
+
+25
+
+any one or more emulation bytes of the second plurality
+
+used as a temporary buffer to hold the compressed data. After
+
+compression, the compressed data may be saved to the work
+station from this second segment.
+FIG. 6 illustrates an architecture for waveform data cap
+
+tured and compressed prior to storage in probe capture
+memory. Waveform data is generated from design logic 312
+programmed in a hardware-based functional veri?cation sys
+tem 310. Each cycle of the system generates a raw, uncom
+
+pressed data set, that is buffered into buffer 313 prior to
+compression. Buffer 313 should be at least large enough to
+hold the data of the previous cycle, as well the current cycle,
+for compression. The data sets are compressed by compres
+sion logic 314 prior to storage in PCM 316. PCM 316 can be 30
+
+of emulation bytes containing bits that have changed
+value; or
+any one or more result bytes corresponding to the any
+one or more emulation bytes.
+
+2. The method of claim 1, wherein comparing the ?rst
+plurality of emulation bits with the second plurality of emu
+RAM, such as DDR RAM, or other storage suitable for tem
+porarily storing prior captured data. The waveform data is
+lation bits comprises performing an XOR operation on the
+?rst plurality of emulation bits and the second plurality of
+thus compressed according to the disclosed embodiments to
+emulation bits.
+increase the compression ratio prior to storage of the wave
+3. The method of claim 1, further comprising grouping the
+form data in the memory. For a given size of memory, com 35
+pression prior to storage can increase the number of cycles of
+second plurality of emulation bytes into a plurality of groups,
+each group containing a number of emulation bytes, wherein
+data that may be stored for a given size of storage memory.
+The compressed data may have a variable size. An index table
+calculating a status byte further comprises calculating a status
+may be built as the data is compressed. This index table may
+byte separately for each group of the plurality of groups.
+4. The method of claim 1, wherein the status byte for each
+be used to quickly ?nd the offset in PCM for the compressed 40
+data for every cycle. Since PCM 316 is physically located at
+group of the plurality of groups comprises a number of status
+bits that equals the number of emulation bytes in the group.
+the hardware functional veri?cation system 310, the com
+pressed waveform data can then be transferred to the work
+5. The method of claim 1, wherein each emulation byte of
+station 320 so that the user can observe the data.
+the ?rst plurality of emulation bytes and the second plurality
+According to an embodiment, a compressed stream of data 45 of emulation bytes comprises eight emulation bits.
+is decompressed on the workstation side. The decompression
+6. The method of claim 1, further comprising storing the
+operation may be performed in software on the workstation
+?rst and second plurality of emulation bits in a memory
+before comparing the ?rst plurality of emulation bits with the
+side. Knowing the number of bytes in the data sets prior to
+second plurality of emulation bits.
+compression, and possessing the status byte and any bytes
+having bits that toggle, the uncompressed data set can be 50
+7. The method of claim 6, further comprising transmitting
+reconstructed using data from prior cycles.
+the compressed output for receipt by a host workstation with
+The various embodiment can be particularly effective
+out storing the compressed output in the memory.
+where there are few changes in data from cycle to cycle.
+8. The method of claim 1, further comprising:
+Prototype systems have been created using compression
+storing the compressed output in a memory; and
+methods according to the disclosed embodiments. Based on 55
+
+exemplary circuit designs, compression ratios between ?ve
+
+workstation.
+
+9. A hardware functional veri?cation system, comprising:
+a plurality emulation chips to emulate a circuit design
+
+and seven times have been obtained for probe data obtained
+
+during hardware functional veri?cation, signi?cantly
+decreasing the size of data uploaded from the emulator to the
+user workstation.
+
+transmitting the compressed output for receipt by a host
+
+under test and to run a plurality of emulation cycles to
+60
+
+generate a ?rst plurality of emulation bits representing
+
+Although various embodiments have been described with
+respect to speci?c examples and subsystems, it will be appar
+ent to those of ordinary skill in the art that the concepts
+
+waveform data captured from at least one net during a
+?rst emulation cycle at a ?rst time and organized into a
+?rst plurality of emulation bytes, and to generate a sec
+
+disclosed herein are not limited to these speci?c examples or
+subsystems but extends to other embodiments as well. 65
+Included within the scope of these concepts are all of these
+other embodiments as speci?ed in the claims that follow.
+
+data captured from the at least one net during a second
+emulation cycle at a second time and organized into a
+
+ond plurality of emulation bits representing waveform
+
+second plurality of emulation bytes;
+
+US 8,739,090 B1
+13
+
+14
+
+a comparison logic to generate a plurality of result bytes
+containing information about which emulation bits have
+changed value from the ?rst emulation cycle to the sec
+
+running a ?rst emulation cycle for a circuit design under
+test to generate a ?rst plurality of emulation bits repre
+senting waveform data captured from at least one net of
+the circuit design under test at a ?rst time;
+organiZing the ?rst plurality of emulation bits into a ?rst
+
+ond emulation cycle by comparing the ?rst plurality of
+emulation bits to the second plurality of emulation bits;
+a plurality of logic gates to calculate a status byte contain
+
+plurality of emulation bytes;
+
+ing information about which of the second plurality of
+emulation bytes contain emulation bits that have
+
+running a second emulation cycle for the circuit design
+under test to generate a second plurality of emulation
+
+changed value; and
+
+bits representing waveform data captured from the at
+
+a compression logic to create a compressed output by com
+pressing together the status byte and one of:
+any one or more emulation bytes of the second plurality
+
+least one net of the circuit design under test at a second
+
+time;
+organiZing the second plurality of emulation bits into a
+
+of emulation bytes containing bits that have changed
+
+second plurality of emulation bytes;
+
+value; or
+one or more result bytes corresponding to the any one or
+
+more emulation bytes.
+10. The hardware functional veri?cation system of claim 9,
+wherein the comparison logic comprises one or more exclu
+sive OR C(OR) circuits.
+11. The hardware functional veri?cation system of claim 9, 20
+wherein the plurality of logic gates to calculate a status byte
+comprise a plurality of OR gates.
+12. The hardware functional veri?cation system of claim 9,
+
+wherein the compression logic comprises a plurality of shift
+
+logic.
+13. The hardware functional veri?cation system of claim 9,
+
+wherein the ?rst plurality of emulation bytes comprise eight
+emulation bytes, each emulation byte comprising eight emu
+lation bits, and wherein the second plurality of emulation
+
+comparing the ?rst plurality of emulation bits with the
+second plurality of emulation bits to generate a plurality
+of result bytes containing information about which emu
+lation bits have changed value from the ?rst emulation
+cycle to the second emulation cycle;
+calculating a status byte containing information about
+which of the second plurality of emulation bytes contain
+emulation bits that have changed value; and
+compressing together the status byte and one of:
+any one or more emulation bytes of the second plurality
+
+of emulation bytes containing bits that have changed
+25
+
+value; or
+one or more result bytes corresponding to the any one or
+
+more emulation bytes.
+
+22. The computer-readable non-transitory storage medium
+of claim 21, wherein comparing the ?rst plurality of emula
+
+bytes comprise eight emulation bytes, each emulation byte 30
+tion bits with the second plurality of emulation bits comprises
+comprising eight emulation bits.
+14. The hardware functional veri?cation system of claim
+
+13, wherein the status byte comprises eight bits.
+15. The hardware functional veri?cation system of claim
+13, wherein the plurality of logic gates to calculate a status
+
+byte comprise eight eight-input OR gates.
+16. The hardware functional veri?cation system of claim 9,
+wherein the compression logic is further con?gured to group
+the second plurality of emulation bytes into a plurality of
+groups, and wherein the plurality of logic gates calculate a
+status byte separately for each group of the plurality of
+groups.
+
+17. The hardware functional veri?cation system of claim
+16, wherein the status byte for each group of the plurality of
+groups comprises a number of status bits that equals the
+number of emulation bytes in the group.
+18. The hardware functional veri?cation system of claim 9,
+further comprising a memory in communication with the
+
+performing an XOR operation on the ?rst plurality of emula
+tion bits and the second plurality of emulation bits.
+
+23. The computer-readable non-transitory storage medium
+of claim 21, the plurality of instructions when executed by a
+computer, cause the computer to further perform grouping the
+second plurality of emulation bytes into a plurality of groups,
+each group containing a number of emulation bytes, wherein
+calculating a status byte further comprises calculating a status
+byte separately for each group of the plurality of groups.
+
+24. The computer-readable non-transitory storage medium
+of claim 21, wherein the status byte for each group of the
+plurality of groups comprises a number of status bits that
+equals the number of emulation bytes in the group.
+
+25. The computer-readable non-transitory storage medium
+of claim 21, wherein each emulation byte of the ?rst plurality
+of emulation bytes and the second plurality of emulation
+
+bytes comprises eight emulation bits.
+
+compression logic to receive and store the compressed out
+
+26. The computer-readable non-transitory storage medium
+
+having stored thereon a plurality of instructions, the plurality
+
+transmitting the compressed output for receipt by a host
+
+of claim 21, the plurality of instructions when executed by a
+put.
+50 computer, cause the computer to further perform storing the
+19. The hardware functional veri?cation system of claim 9,
+?rst and second plurality of emulation bits in a memory
+further comprising a memory, wherein the memory is in com
+before comparing the ?rst plurality of emulation bits with the
+munication with the plurality of emulation chips to receive
+second plurality of emulation bits.
+and store the ?rst plurality of emulation bits and the second
+27. The computer-readable non-transitory storage medium
+plurality of emulation bits, and wherein the memory is in
+of
+claim 26, the plurality of instructions when executed by a
+communication with the compression logic to provide the
+computer, cause the computer to further perform transmitting
+?rst and second plurality of emulation bits to the compression
+the compressed output for receipt by a host workstation with
+logic.
+out storing the compressed output in the memory.
+20. The hardware functional veri?cation system of claim
+28. The computer-readable non-transitory storage medium
+19, wherein the memory comprises a plurality of sub-memo
+of claim 21, the plurality of instructions when executed by a
+ries, each sub-memory residing in an emulation chip of the
+computer, cause the computer to further perform:
+plurality of emulation chips.
+storing the compressed output in a memory; and
+21. A computer-readable non-transitory storage medium
+of instructions when executed by a computer, cause the com
+
+puter to perform:
+
+workstation.
+
+

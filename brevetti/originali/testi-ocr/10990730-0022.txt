@@ -1,0 +1,168 @@
+US 10,990,730 B2
+
+1
+JUST-IN-TIME HARDWARE FOR FIELD
+PROGRAMMABLE GATE ARRAYS
+
+CROSS-REFERENCE TO RELATED
+APPLICATION(S)
+
+This is a continuation-in-part application of U.S. appli-
+cation Ser. No. 15/881,654, filed Jan. 26, 2018.
+
+BACKGROUND
+
+Every year the semiconductor industry makes improve-
+ments in the size of a transistor and thus the number of
+transistors available on a semiconductor device of a given
+die area increases. However, the improved transistor density
+of the semiconductor device encounters a problem. As the
+transistor density increases, the device consumes more
+power and ultimately exceeds safe thermal limits for the
+given die area. Because the power consumed by the die is a
+direct function of clock speed, the power limit acts as a
+barrier that constrains the maximum clock speed and com-
+puting performance available from a single-threaded-gen-
+eral purpose processor. In response to this power barrier,
+processor architectures have incorporated parallelism in the
+form of multiple core processors. However, the power
+consumption problem remains even with multi-core proces-
+sors, regardless of the multi-core architecture. In addition,
+the degree of parallelism achievable by multi-core architec-
+tures is limited and this limitation along with the power
+barrier becomes a significant source of “dark silicon,” i.e
+unpowered silicon. In one study, the speedup of the system
+increased only by about a factor of eight although improved
+transistor density offered a potential performance increase
+by a factor of more than 32.
+
+Clearly, the performance that is potentially available from
+improved transistor technology is not being realized by
+today’s processing architectures. To extract more perfor-
+mance, alternatives to current processing architectures are
+needed. One alternative is the use of field programmable
+gate arrays (FPGAs). The performance of FPGA-imple-
+mented tasks or functions can easily exceed the performance
+of a general purpose processor by several orders of magni-
+tude. However, design of an FPGA is a difficult and lengthy
+process. The process involves writing a design in a hardware
+description language (HDL), such as Verilog or VHDL,
+simulating the design, synthesizing the HDL design to a
+register transfer language (RTL), and then placing and
+routing the design for a specific type of FPGA. This process
+can take hours or even days. In addition, if and when the
+design is loaded onto the FPGA and the result does not
+function as expected or has an error, the entire process must
+be repeated to find the error.
+
+This design flow impedes the adoption of FPGA designs
+because the debug cycle is too long and the design is targeted
+to a specific type of FPGA. The long design cycles makes
+the use of different FPGAs difficult and almost rules out
+optimizing the design, as the optimization would take even
+more design cycles. Therefore, an improved design process,
+including an improved simulation process, is desirable to
+make FPGA development easier.
+
+SUMMARY
+
+One embodiment is a method for executing a runtime on
+one or more processors to implement a distributed hardware
+system. The method includes retrieving from storage a
+hardware design described in a hardware description lan-
+
+25
+
+uw
+
+5
+
+60
+
+2
+
+guage, where the hardware design includes a plurality of
+modules. The method further includes sending each module
+of the plurality of modules to one of a plurality of software
+engines to simulate the module, where the runtime manages
+an event queue for each module such that each software
+engine simulating a module runs concurrently with other
+software engines simulating a module, and monitoring com-
+munication by each of the software engines so that each
+software engine can interact with other modules in other
+software engines.
+
+Further embodiments of the present invention include a
+non-transitory computer-readable storage medium compris-
+ing instructions that cause a computer system to carry out
+one or more aspects of the above method, and a computer
+system configured to carry out one or more aspects of the
+above method.
+
+BRIEF DESCRIPTION OF THE DRAWINGS
+
+FIG. 1 depicts a design of a number of functional modules
+be loaded and executed on hardware such as an FPGA.
+FIG. 2 depicts a parsing of the design in FIG. 1 to capture
+the hierarchy of functional modules in the design.
+
+FIG. 3 depicts a physical distributed system that imple-
+ments the hierarchical set of functional modules in the
+design of FIG. 2.
+
+FIG. 4A depicts a system in which embodiments
+described herein may be practiced.
+
+FIG. 4B depicts processing modules in a system used to
+develop and implement the design of FIG. 1 in one embodi-
+ment.
+
+FIG. 5A depicts a flow chart for processing a design
+change in one embodiment.
+
+FIG. 5B depicts a flow chart of the ParseCheck function
+one embodiment.
+
+FIG. 6A depicts a flow chart of an aspect of the dispatcher
+of the runtime system in FIG. 4B according to an embodi-
+ment.
+
+FIG. 6B depicts a flow chart of another aspect of the
+dispatcher of the runtime system in FIG. 4B according to an
+embodiment.
+
+FIG. 6C depicts a flow chart of yet another aspect of the
+dispatcher of the runtime system in FIG. 4B according to an
+embodiment.
+
+FIG. 6D depicts a flow chart of yet another aspect of the
+dispatcher of the runtime system in FIG. 4B according to an
+embodiment.
+
+FIG. 6E depicts the distributed system of FIG. 3 after
+fusions have occurred.
+
+FIG. 7A depicts a flow chart of an aspect of the hardware
+compiler in the runtime system of FIG. 4B according to an
+embodiment.
+
+FIG. 7B depicts a flow chart of another aspect of the
+hardware compiler in the runtime system of FIG. 4B accord-
+ing to an embodiment.
+FIG. 8 depicts a flow chart of a hardware engine in the
+runtime system of FIG. 4B according to an embodiment.
+FIG. 9 depicts a flow chart of one of the software engines
+runtime system of FIG. 4B according to an embodiment.
+FIG. 10 depicts a time line in one embodiment for the
+activities of generator, dispatcher, hardware compiler, one of
+the software engines, one of the hardware engines and the
+engine monitors of FIG. 4B.
+
+FIG. 11 depicts details of a runtime 1102 for a runtime
+management of execution of software and hardware, accord-
+ing to an embodiment.
+
+to
+
+in
+

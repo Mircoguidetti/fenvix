@@ -1,0 +1,164 @@
+US 7,512,728 B2
+
+95
+
+the short trigger period occurs after the evaluation period.
+Prior to this short trigger period, the input signals are propa-
+gated throughout the hardware model-configured portion of
+the user design circuit during the evaluation period. The short
+trigger period, marked by a change in the logic state of
+the ~EVAL signal in accordance with one embodiment of the
+present invention, controls all the TIGF latches and flip-flops
+in the user design so that they can be updated with the new
+values that have been propagated from the evaluation period
+after steady-state has been achieved. This short trigger period
+is globally distributed with a low skew network and can be as
+short (i.e., duration from t, to t,, as well as duration t, to t;, as
+shown in FIG. 82) as the reconfigurable logic devices will
+allow for proper operation. During this short trigger period,
+the new primary inputs are sampled at every input stage of the
+TIGF latches and flip-flops and the old stored values at the
+same TIGF latches and flip-flops are exported out to the next
+stage in the RCC hardware model of the user design. In the
+discussion below, the portion of the global trigger signal that
+occurs during the short trigger period will be referred to as the
+TIGF trigger, TIGF trigger signal, trigger signal, or simply
+the trigger.
+
+FIG. 80(A) shows the latch 2470 originally shown in FIG.
+18(A). This latch operates as follows:
+
+if (#8), Q<-1
+
+else if (AR), Q<0
+
+else if (en), Qe-D
+
+else Q keeps the old value.
+
+Because this latch is level-sensitrve and asynchronous, so
+long as the clock input is enabled and the latch enable input is
+enabled, the output Q tracks the input D.
+
+FIG. 80(B) shows the TIGF latch in accordance with one
+embodiment of the present invention. Like the latch of FIG.
+80(A), the TIGF latch has a D input, an enable input, a set (S),
+a reset (R), and an output Q. Additionally, it has a trigger
+input. The TIGF latch includes a D flip-flop 2471, a multi-
+plexer 2472, an OR gate 2473, an AND gate 2474, and various
+interconnections.
+
+D flip-flop 2471 receives its input from the output of AND
+gate 2474 via line 2476. The D flip-flop is also triggered at its
+clock input by a trigger signal on line 2477, which is globally
+distributed by the RCC system in accordance with a strict
+schedule dependent on the evaluation cycle. The output of D
+flip-flop 2471 is coupled to one input of multiplexer 2472 via
+line 2478. The other input of multiplexer 2472 is coupled to
+the TIGF latch D input on line 2475. The multiplexer is
+controlled by an enable signal on line 2484. The output of the
+multiplexer 2472 is coupled to one input of OR gate 2473 via
+line 2479. The other input of OR gate 2473 is coupled to the
+set (S) input on line 2480. The output of the OR gate 2473 is
+coupled to one input of AND gate 2474 via line 2481. The
+other input of AND gate 2474 is coupled to the reset (R) signal
+on line 2482. The output of AND gate 2474 is fed back to the
+input of the D flip-flop 2471 via line 2476, as mentioned
+above.
+
+The operation of this TIGF latch embodiment of the
+present invention will now be discussed. In this embodiment
+of the TIGF latch, the D flip-flop 2471 holds the current state
+(i.e., old value) of the TIGF latch. Line 2476 at the input of D
+flip-flop 2471 presents the new input value that has yet to be
+latched into the TIGF latch. Line 2476 presents the new value
+because the main input (D input) of the TIGF latch on line
+2475 ultimately makes its way from the input of the multi-
+plexer 2472 (with the proper enable signal on line 2484,
+which will ultimately be presented) through the OR gate
+2473, and finally through the AND gate 2474 onto line 2483,
+
+BR
+on
+
+25
+
+we
+oa
+
+50
+
+35
+
+96
+
+which feeds back the new input signal of the TIGF latch to the
+D flip-flop 2471 on line 2476. A trigger signal on line 2477
+updates the TIGF latch, by clocking the new input value on
+line 2476 into the D flip-flop 2471. Thus, the output on line
+2478 of the D flip-flop 2471 indicates the current state (i.e.,
+old value) of the TIGF latch, while the input on line 2476
+indicates the new input value that has yet to be latched by the
+TIGF latch.
+
+The multiplexer 2472 receives the current state from D
+flip-flop 2471 as well as the new input value on line 2475. The
+enable line 2484 functions as the selector signal for the mul-
+tiplexer 2472. Because the TIGF latch will not update (i.e.,
+store new input value) until the trigger signal is provided on
+line 2477, the D input of the TIGF latch on line 2475 and the
+enable input on line 2484 can arrive at the TIGF latch in any
+order. If this TIGF latch (and other TIGF latches in the hard-
+ware model of the user design) encounters a situation that
+would normally cause hold time violation in a circuit that
+used a conventional latch, such as in the discussion above
+with respect to FIGS. 76(A) and 76(B) where one clock signal
+arrived much later than another clock signal, this TIGF latch
+will function properly by keeping the proper old value until
+the trigger signal is provided on line 2477.
+
+The trigger signal is distributed through the low-skew glo-
+bal clock network.
+
+This TIGF latch also solves the clock glitch problem. Note
+that the clock signal is replaced by the enable signal in the
+TIGF latch. The enable signal on line 2484 can glitch often
+during the evaluation period but the TIGF latch will continue
+to hold the current state without fail. The only mechanism by
+which the TIGF latch can be updated is through the trigger
+signal, which is provided after the evaluation period, in one
+embodiment, when the signals have attained steady-state.
+
+FIG. 81(A) shows a flip-flop 2490 originally shown in FIG.
+18(B). This flip-flop operates as follows:
+
+if #S),Q<1
+
+else if (AR), Q=- 0
+else if (positive edge of CLK), Q<— D
+else Q keeps the old value.
+
+Because this latch is edge-triggered, so long as flip-flop
+enable input is enabled, the output Q tracks the input D at the
+positive edge of the clock signal.
+
+FIG. 81(B) shows the TIGF D-type flip-flop in accordance
+with one embodiment of the present invention. Like the flip-
+flop of FIG. 81(A), the TIGF flip-flop has a D input, a clock
+input, a set (S), a reset (R), and an output Q. Additionally, it
+has a trigger input. The TIGE flip-flop includes three D flip-
+flops 2491, 2492, and 2496, a multiplexer 2493, an OR gate
+2494, two AND gates 2495 and 2497, and various intercon-
+nections.
+
+Flip-flop 2491 receives the TIGF D input on line 2498, the
+trigger input on line 2499, and provides a Q output on line
+2500. This output line 2500 also serves as one of the inputs to
+multiplexer 2493. The other input to the multiplexer 2493
+comes from the Q output of flip-flop 2492 via line 2503. The
+output of multiplexer 2493 is coupled to one of the inputs of
+OR gate 2494 via line 2505. The other input of OR gate 2492
+is the set (S) signal on line 2506. The output of OR gate 2494
+is coupled to one of the inputs of AND gate 2495 via line
+2507. The other input of AND gate 2495 is the reset (R) signal
+on line 2508. The output of AND gate 2495 (which is also the

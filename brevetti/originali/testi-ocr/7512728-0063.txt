@@ -1,0 +1,72 @@
+U.S. Patent Mar. 31, 2009 Sheet 62 of 102 US 7,512,728 B2
+
+EVALFSM - EVAL
+Finite State Machine in
+each FPGA logic device
+
+Pie | (Ay~1326B
+: 1327 p wat SHIFTIN=
+
+SHIFTIN =
+signal.
+It enables the clocks of all the flip-
+of User’s Logicflopbis FPGA in 4328
+cycle this &
+
+If User’ i
+ise ident Aida 4329
+
+Generate the Select
+output_earaignals for
+bus driveF Dp put
+addresshand controls
+
+Mem_Blo€k_N on FD
+
+Mem seficdat are sent to Ueaca Logic
+this in
+cle.
+
+Generate INPUT_EN
+signal.
+
+It latches the input signals sent
+
+CPU by DMA tannfer, and send
+
+User's ta
+
+1330
+
+Generate the Select
+output_eanaignals for
+bus driv€iDto put the
+
+¢ ajapt ManiteB lock | N
+
+bus.
+
+signal.
+It tums on the
+circuinultipitedhg
+cordmunicétien with 1331
+
+Wait one cycle to
+SRAM
+
+Generate the rd]
+le hear Pepe Pa aot
+die datdetdton FD
+SRAM bus.
+
+‘ecteplete
+cle.
+
+Tum on
+M>O o N>M
+1926 FI fe (er)
+(A) SEM_FPGA
+
+EVAL inter_FPG
+—_—_—_ rr a Memory ee
+k communicate ote Access >|

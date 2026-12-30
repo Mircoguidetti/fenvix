@@ -1,0 +1,183 @@
+US 10,997,338 B2
+
+17
+
+4. The method of claim 3, wherein the scheduler main-
+tains a queue of pending user interactions including the
+“display(s)’ function and the runtime system handles the
+queue of pending user interactions during the window of
+time.
+
+5. The method of claim 3, wherein the ‘display(s)’ func-
+tion is part of an application binary interface (ABI) of the
+hardware component.
+
+6. The method of claim 1, wherein the hardware compo-
+nent includes an additional interface for communicating
+with other components in the plurality of components.
+
+7. The method of claim 6, wherein the additional interface
+is an advanced extensible interface (AXI).
+
+8. A system for executing a hardware component of a
+design that includes a plurality of components, the system
+comprising:
+
+one or more processors and a memory configured with:
+a plurality of hardware engines configured to execute
+
+one or more of the plurality of components,
+a plurality of software engines configured to simulate
+one or more of the plurality of components,
+a scheduler configured to schedule interactions among the
+plurality of hardware engines and the plurality of
+software engines, and
+a runtime system configured to:
+compile the hardware component to run in one of the
+plurality of hardware engines, wherein the hardware
+component corresponds to one of the plurality of
+components, and wherein the compiling includes
+adding a directive that supports a ‘display(s)’ func-
+tion;
+
+transfer the compiled hardware component to the one
+hardware engine for execution under control of the
+scheduler that is part of the runtime system having a
+user output interface;
+
+while the hardware component is executing in the one
+hardware engine, receive a request from the one
+hardware engine to display a specified value on the
+user output interface caused by executing the direc-
+tive;
+
+based on executing the directive, display the specified
+value on the user output interface; and
+
+cause the one hardware engine to resume execution
+based on completion of execution of the directive.
+
+9. The system of claim 8, wherein the hardware engine
+pauses after sending the request.
+
+10. The system of claim 8,
+
+wherein the scheduler has a window of time during which
+the runtime system handles system tasks including the
+‘display(s)’ function; and
+
+wherein the runtime system performs the ‘display(s)’
+function during the window of time.
+
+11. The system of claim 10, wherein
+
+the scheduler maintains a queue of pending user interac-
+tions including the ‘display(s)’ function and
+
+the runtime system handles the queue of pending user
+interactions during the window of time.
+
+12. The system of claim 10, wherein ‘display(s)’ function
+
+is part of an application binary interface (ABI) of the
+hardware component.
+
+0
+
+5
+
+25
+
+w
+
+0)
+
+35
+
+40
+
+50
+
+35
+
+18
+
+13. The system of claim 8, wherein the hardware com-
+ponent includes an additional interface for communicating
+with other components in the plurality of components.
+14. The system of claim 13, wherein the additional
+interface is an advanced extensible interface (AXI).
+15. A non-transitory computer-readable storage medium
+storing instructions that when executed by one or more
+processors, cause the one or more processors to perform a
+method for executing a hardware component of a design that
+includes a plurality of components, the method comprising:
+compiling the hardware component to run in hardware
+engine, wherein the hardware component corresponds
+to one of the plurality of components, and wherein the
+compiling includes adding a directive that supports a
+“display(s)’ function;
+
+transferring the compiled hardware component to the
+hardware engine for execution under control of a
+scheduler that is part of a runtime system having a user
+output interface;
+
+while the hardware component is executing in the hard-
+
+ware engine, receiving a request from the hardware
+engine to display a specified value on the user output
+interface caused by executing the directive;
+
+based on executing the directive, displaying the specified
+
+value on the user output interface; and
+
+causing the hardware engine to resume execution based
+
+on completion of execution of the directive.
+
+16. The non-transitory computer-readable storage
+medium of claim 15, wherein the hardware engine pauses
+after sending the request.
+
+17. The  non-transitory
+medium of claim 15,
+
+wherein the scheduler has a window of time during which
+
+the runtime system handles system tasks including the
+“display(s)’ function; and
+
+wherein the runtime system performs the ‘display(s)’
+
+function during the window of time.
+
+18. The non-transitory computer-readable storage
+medium of claim 17, wherein the scheduler maintains a
+queue of pending user interactions including the ‘display(s)’
+function and the runtime system handles the queue of
+pending user interactions during the window of time.
+
+19. The non-transitory computer-readable storage
+medium of claim 17, wherein ‘display(s)’ function is part of
+an application binary interface (ABI) of the hardware com-
+ponent.
+
+20. The non-transitory computer-readable storage
+medium of claim 15, wherein the hardware component
+includes an additional interface for communicating with
+other components in the plurality of components.
+
+21. The method of claim 1,
+
+wherein the plurality of components is arranged in a
+
+hierarchy, and
+
+wherein each of the plurality of components has func-
+
+tionality according to a position of the component in
+the hierarchy.
+
+computer-readable — storage

@@ -1,0 +1,186 @@
+US 7,512,728 B2
+
+3
+
+of the signal activity. The virtual wires technology trades off
+the extra communication cycles (and lower performance)
+with the dedicated hardware cost/resources.
+
+Both systems are also inefficient. Research conducted by
+the inventors on a large number of ASIC designs shows that
+for every evaluation cycle, less than 10% of the communica-
+tion signals on the FPGA chip boundary changes value.
+Therefore, over 90% of the these signals retain the same
+value. Nonetheless, both the virtual wires technology and the
+direct connection cross-bar technology force signals crossing
+the FPGA chip boundary to be transferred in each evaluation
+cycle regardless of whether signal values change or not.
+
+Accordingly, a need exists in the industry for a system or
+method that addresses problems raised above by currently
+known simulation systems, hardware emulation systems,
+hardware accelerators, co-simulation, and coverification sys-
+tems.
+
+SUMMARY OF THE INVENTION
+
+An object of the present invention is to use less hardware
+resources than the dedicated hardware cross-bar technology
+while achieving similar performance levels.
+
+Another object of the present invention is to be more
+resourceful than the virtual wires technology without the
+decrease in performance arising from the use of extra evalu-
+ation cycles for the transfer of inter-chip data.
+
+One embodiment of the present invention is an inter-chip
+communication system that transfers signals across FPGA
+chip boundaries only when these signals change values. This
+is accomplished with a series of event detectors that detect
+changes in signal values and packet schedulers which can
+then schedule the transfer of these changed signal values to
+another designated chip.
+
+These and other embodiments are fully discussed and illus-
+trated in the following sections of the specification.
+
+BRIEF DESCRIPTION OF THE FIGURES
+
+The above objects and description of the present invention
+may be better understood with the aid of the following text
+and accompanying drawings.
+
+FIG. 1 shows a high level overview of one embodiment of
+the present invention, including the workstation, recontig-
+urable hardware emulation model, emulation interface, and
+the target system coupled to a PCI bus.
+
+FIG. 2 shows one particular usage flow diagram of the
+present invention.
+
+FIG. 3 shows a high level diagram of the software compi-
+lation and hardware configuration during compile time and
+run time in accordance with one embodiment of the present
+invention.
+
+FIG. 4 shows a flow diagram of the compilation process,
+which includes generating the software/hardware models and
+the software kernel code.
+
+FIG. 5 shows the software kernel that controls the overall
+SEmulation system.
+
+FIG. 6 shows a method of mapping hardware models to
+reconfigurable boards through mapping, placement, and rout-
+ing.
+
+FIG. 7 shows the connectivity matrix for the FPGA array
+shown in FIG. 8.
+
+FIG. 8 shows one embodiment of the 4x4 FPGA array and
+their interconnections.
+
+FIGS. 9(A), 9(B), and 9(C) illustrate one embodiment of
+the time division multiplexed (TDM) circuit which allows a
+group of wires to be coupled together in a time multiplexed
+
+20
+
+35
+
+60
+
+4
+
+fashion so that one pin, instead of a plurality of pins, can be
+used for this group of wires in a chip. FIG. 9(A) presents an
+overview of the pin-out problem, FIG. 9(B) provides a TDM
+circuit for the transmission side, and FIG. 9(C) provides a
+TDM circuit for the receiver side.
+
+FIG. 10 shows a SEmulation system architecture in accor-
+dance with one embodiment of the present invention.
+
+FIG. 11 shows one embodiment of address pointer of the
+present invention.
+
+FIG. 12 shows a state transition diagram of the address
+pointer initialization for the address pointer of FIG. 11.
+FIG. 13 shows one embodiment of the MOVE signal gen-
+erator for derivatively generating the various MOVE signals
+for the address pointer.
+
+FIG. 14 shows the chain of multiplexed address pointers in
+each FPGA chip.
+
+FIG. 15 shows one embodiment of the multiplexed cross
+chip address pointer chain in accordance with one embodi-
+ment of the present invention.
+
+FIG. 16 shows a flow diagram of the clock/data network
+analysis that is critical for the software clock implementation
+and the evaluation of logic components in the hardware
+model.
+
+FIG. 17 shows a basic building block of the hardware
+model in accordance with one embodiment of the present
+invention.
+
+FIGS. 18(A) and 18(B) show the register model implemen-
+tation for latches and flip-flops.
+
+FIG. 19 shows one embodiment of the clock edge detection
+logic in accordance with one embodiment of the present
+invention.
+
+FIG. 20 shows a four state finite state machine to control
+the clock edge detection logic of FIG. 19 in accordance with
+one embodiment of the present invention.
+
+FIG. 21 shows the interconnection, JTAG, FPGA bus, and
+global signal pin designations for each FPGA chip in accor-
+dance with one embodiment of the present invention.
+
+FIG. 22 shows one embodiment of the FPGA controller
+between the PCI bus and the FPGA array.
+
+FIG. 23 shows a more detailed illustration of the CTRL_F-
+PGA unit and data buffer which were discussed with respect
+to FIG. 22.
+
+FIG. 24 shows the 4x4 FPGA array, its relationship to the
+FPGA banks, and expansion capability.
+
+FIG. 25 shows one embodiment of the hardware start-up
+method.
+
+FIG. 26 shows the HDL code for one example of a user
+circuit design to be modeled and simulated.
+
+FIG. 27 shows a circuit diagram that symbolically repre-
+sent the circuit design of the HDL code in FIG. 26.
+
+FIG. 28 shows the component type analysis for the HDL
+code of FIG. 26.
+
+FIG. 29 shows a signal network analysis of a structured
+RTL HDL code based on the user’s custom circuit design
+shown in FIG. 26.
+
+FIG. 30 shows the software/hardware partition result for
+the same hypothetical example.
+
+FIG. 31 shows a hardware model for the same hypothetical
+example.
+
+FIG. 32 shows one particular hardware model-to-chip par-
+tition result for the same hypothetical example of a user’s
+custom circuit design.
+
+FIG. 33 shows another particular hardware model-to-chip
+partition result for the same hypothetical example of a user’s
+custom circuit design.
+
+FIG. 34 shows the logic patching operation for the same
+hypothetical example of a user’s custom circuit design.
+

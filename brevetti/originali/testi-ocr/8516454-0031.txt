@@ -1,0 +1,190 @@
+US 8,516,454 B2
+
+35
+
+18. The method according to any of claims 1-7, wherein
+arranging the PEs in the invocation data structure comprises,
+for a given PE and for a set of potential positions within the
+execution sequences, computing respective allocation costs
+that would be incurred by placing the given PE at the potential
+positions, and placing the given PE at one of the potential
+position having a lowest allocation cost.
+
+19. The method according to claim 18, wherein computing
+the allocation costs comprises evaluating an allocation cost of
+a given potential position within a given execution sequence
+responsively to at least one factor selected from a group of
+factors consisting of:
+
+an increase in execution time of the invocation data struc-
+ture that would be caused by placing the given PE in the
+given potential position;
+
+a first number of the PEs in the given execution sequence
+that share a common driving PE with the given PE;
+
+a second number of the PEs in the given execution
+sequence that share a common driven PE with the given
+PE;
+
+a third number of the PEs in the given execution sequence
+that share a common execution dependency with the
+given PE; and
+
+a distance from an optimal position computed for the given
+PE.
+
+20. The method according to any of claims 1-7, wherein
+arranging the PEs in the invocation data structure comprises
+arranging the PEs within each execution sequence in warps,
+each warp comprises one or more PEs of a given type.
+
+21. The method according to any of claims 1-7, wherein
+compiling the computing task comprises, for a given execu-
+tion sequence, defining a deterministic caching pattern of
+fetching variables from a device memory of the multiproces-
+sor device into a cache memory and discarding at least some
+of the variables from the cache memory during execution of
+the given execution sequence, and causing the multiprocessor
+device to carry out the deterministic caching pattern when
+executing the given execution sequence.
+
+22. The method according to claim 21, wherein the PEs in
+the given execution sequence are grouped into PE Groups
+(PEG), and wherein defining the caching pattern comprises:
+
+for each variable that is present in the cache memory during
+execution of a given PEG, identifying a respective next
+PEG in the given execution sequence that will use the
+variable;
+
+upon a need to discard one or more of the variables from the
+cache memory following execution of the given PEG,
+selecting one of the variables whose respective next PEG
+has a largest distance from the given PEG along the
+given execution sequence; and
+
+defining in the caching pattern that the selected variable is
+to be discarded following the execution of the given
+PEG.
+
+23. The method according to claim 21, wherein defining
+the caching pattern comprises combining fetching of two or
+more variables in a single fetch command.
+
+24. The method according to claim 23, wherein combining
+the fetching comprises defining, for each variable, a fetching
+interval along the given execution sequence that begins when
+the variable becomes valid and ends when the variable is first
+used, defining the single fetch command to contain at least
+two variables whose respective fetching intervals have an
+overlap, and positioning the single fetch command to occur
+during the overlap.
+
+25. The method according to claim 24, wherein combining
+the fetching comprises selecting a given variable to be com-
+bined into the single fetch command by identifying the given
+
+10
+
+15
+
+20
+
+25
+
+30
+
+35
+
+40
+
+45
+
+50
+
+35
+
+60
+
+65
+
+36
+
+variable having a smallest distance between a position of the
+single fetch command and a time at which the given variable
+is first used.
+
+26. The method according to claim 21, wherein defining
+the caching pattern comprises combining storage of two or
+more variables in a single store command.
+
+27. The method according to claim 21, wherein the deter-
+ministic caching pattern of the given execution sequence
+fetches the variables from the device memory ata given order,
+and wherein compiling the computing task comprises pre-
+ordering the variables in the device memory in successive
+addresses according to the given order.
+
+28. The method according to any of claims 1-7, wherein
+compiling the computing task comprises causing a first
+execution sequence to provide one or more variables as input
+to a second execution sequence by accessing a device
+memory of the multiprocessor device.
+
+29. The method according to any of claims 1-7, wherein
+compiling the computing task comprises producing multiple
+invocation data structures, each comprising one or more
+execution sequences, and causing at least some of the execu-
+tion sequences to exchange variables between different invo-
+cation data structures by accessing a device memory of the
+multiprocessor device.
+
+30. The method according to claim 29, wherein each of the
+variables exchanged between the different invocation data
+structures is produced by one or more source execution
+sequences and used by one or more target sequences, and
+wherein compiling the computing task comprises aggregat-
+ing the variables into groups according to the source and
+target execution sequences, and storing each of the groups in
+consecutive addresses in the device memory.
+
+31. The method according to claim 30, wherein causing the
+execution sequences to exchange the variables comprises
+causing the execution sequences to read the variables from
+the device memory in read commands, each read command
+reading data of a predefined size from one of the groups.
+
+32. The method according to claim 31, and comprising,
+when the variables in two or more of the groups jointly do not
+exceed the predefined size, defining a combined read com-
+mand that reads the variables from the two or more of the
+groups.
+
+33. The method according to claim 29, and comprising,
+when a set of multiple execution sequences in a given invo-
+cation data structure use a group of the variables, causing only
+a partial subset of the multiple execution sequences to read
+the group of the variables from the device memory and to
+transfer the variables to the other execution sequences in the
+set.
+
+34. The method according to claim 33, wherein causing the
+partial subset of the execution sequences to transfer the vari-
+ables comprises identifying at least one execution sequence in
+the set that is unable to receive the variables from other
+execution sequences in the invocation data structure, and
+adding the identified sequence to the partial subset.
+
+35. The method according to claim 33, wherein causing the
+partial subset of the execution sequences to transfer the vari-
+ables comprises identifying synchronization elements in the
+given invocation data structure, which connect the partial
+subset to the other execution sequences in the set, and allo-
+cating communication resources associated with the synchro-
+nization elements for transferring the variables.
+
+36. The method according to any of claims 1-7, wherein
+compiling the computing task and invoking the multiproces-
+sor device comprise running an event-driven simulation that
+simulates the computing task.

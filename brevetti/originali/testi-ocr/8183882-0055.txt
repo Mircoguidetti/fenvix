@@ -1,0 +1,160 @@
+US 8,183,882 B2
+
+27
+
+One of ordinary skill will realize that other embodiments
+might implement the two tiered circuit 4900 differently. For
+instance, some embodiments might have one or more circuits
+between the multiplexer 2615 and the storage element section
+(i.e., the section with the storage elements 2625 and their
+sense amplifiers).
+
+VII. Configurable IC and System
+
+Some embodiments described above are implemented in
+configurable IC’s that can compute configurable combina-
+tional digital logic functions on signals that are presented on
+the inputs of the configurable IC’s. In some embodiments,
+such computations are state-less computations (i.e., do not
+depend on a previous state of a value). Some embodiments
+described above are implemented in configurable IC’s that
+can perform a continuous function. In these embodiments, the
+configurable IC can receive a continuous function at its input,
+and in response, provide a continuous output at one of its
+outputs.
+
+FIG. 50 illustrates a portion of a configurable IC 5000 of
+some embodiments of the invention. As shown in this figure,
+this IC has a configurable circuit arrangement 5005 and 1/O
+circuitry 5010. The contigurable circuit arrangement 5005
+can be any of the invention’s configurable circuit arrange-
+ments that were described above. The I/O circuitry 5010 is
+responsible for routing data between the configurable nodes
+5015 of the configurable circuit arrangement 5005 and cir-
+cuits outside of this arrangement (i.c., circuits outside of the
+IC, or within the IC but outside of the configurable circuit
+arrangement 5005). As further described below, such data
+includes data that needs to be processed or passed along by
+the configurable nodes.
+
+The data also includes in some embodiments configuration
+data that configure the nodes to perform particular operations.
+FIG. 51 illustrates a more detailed example of this. Speciti-
+cally, this figure illustrates a configuration data pool 5105 for
+the configurable IC 5000. This pool includes N configuration
+data sets (CDS). As shown in FIG. 51, the input/output cir-
+cuitry 5010 of the configurable IC 5000 routes different con-
+figuration data sets to different configurable nodes of the IC
+5000. For instance, FIG. 51 illustrates configurable node
+5145 receiving configuration data sets 1, 3, and J through the
+V/O circuitry, while configurable node 5150 receives configu-
+ration data sets 3, K, and N-1 through the I/O circuitry. In
+some embodiments, the configuration data sets are stored
+within each configurable node. Also, in some embodiments, a
+configurable node can store multiple configuration data sets
+so that it can reconfigure quickly by changing to another
+configuration data set. In some embodiments, some config-
+urable nodes store only one configuration data set, while other
+configurable nodes store multiple such data sets.
+
+Aconfigurable IC of the invention can also include circuits
+other than a configurable circuit arrangement and I/O cir-
+cuitry. For instance, FIG. 52 illustrates a system on chip
+(“SoC”) implementation of a configurable IC 5200. This IC
+has a configurable block 5250, which includes a configurable
+circuit arrangement 5105 and I/O circuitry 5110 for this
+arrangement. It also includes a processor 5215 outside of the
+configurable circuit arrangement, a memory 5220, and a bus
+5210, which conceptually represents all conductive paths
+between the processor 5215, memory 5220, and the contig-
+urable block 5250. As shown in FIG. 52, the IC 5200 couples
+to a bus 5230, which communicatively couples the IC to other
+circuits, such as an off-chip memory 5225. Bus 5230 concep-
+tually represents all conductive paths between the compo-
+nents of the IC 5200.
+
+This processor 5215 can read and write instructions and/or
+data from an on-chip memory 5220 or an offchip memory
+
+50
+
+fon
+3
+
+65
+
+28
+5225. The processor 5215 can also communicate with the
+configurable block 5250 through memory 5220 and/or 5225
+through buses 5210 and/or 5230. Similarly, the configurable
+block can retrieve data from and supply data to memories
+5220 and 5225 through buses 5210 and 5230.
+
+Instead of, or in conjunction with, the system on chip
+(“SoC”) implementation for a configurable IC, some embodi-
+ments might employ a system in package (“SiP”) implemen-
+tation for a configurable IC. FIG. 53 illustrates one such SiP
+5300. As shown in this figure, SiP 5300 includes four IC’s
+5320, 5325, 5330, and 5335 that are stacked on top of each
+other on a substrate 5305. At least one of these IC’s is a
+configurable IC that includes a configurable block, such as the
+configurable block 5250 of FIG. 52. Other IC’s might be other
+circuits, such as processors, memory, etc.
+
+As shown in FIG. 53, the IC communicatively connects to
+the substrate 5305 (e.g., through wire bondings 5360). These
+wire bondings allow the IC’s 5320-5335 to communicate
+with each other without having to go outside of the SiP 5300.
+In some embodiments, the IC’s 5320-5335 might be directly
+wire-bonded to each other in order to facilitate communica-
+tion between these IC’s. Instead of, or in conjunction with the
+wire bondings, some embodiments might use other mecha-
+nisms to communicatively couple the IC’ s 5320-5335 to each
+other.
+
+As further shown in FIG. 53, the SiP includes a ball grid
+array (“BGA”) 5310 and a set of vias 5315. The BGA 5310 is
+aset of solder balls that allows the SiP 5300 to be attached to
+a printed circuit board (“PCB”). Each via connects a solder
+ball in the BGA 5310 on the bottom of the substrate 5305, to
+a conductor on the top of the substrate 5305.
+
+The conductors on the top of the substrate 5305 are elec-
+trically coupled to the IC’s 5320-5335 through the wire bond-
+ings. Accordingly, the IC’s 5320-5335 can send and receive
+signals to and from circuits outside of the SiP 5300 through
+the wire bondings, the conductors on the top of the substrate
+5305, the set of vias 5315, and the BGA 5310. Instead of a
+BGA, other embodiments might employ other structures
+(e.g., a pin grid array) to connect a SiP to circuits outside of
+the SiP. As shown in FIG. 53, a housing 5380 encapsulates the
+substrate 5305, the BGA 5310, the set of vias 5315, the IC’s
+5320-5335, the wire bondings to form the SiP 5300. This and
+other SiP structures are further described in U.S. patent appli-
+cation Ser. No. 11/081,820, entitled “Method for Manufac-
+turing a Programmable System in Package,” filed on Mar. 15,
+2005, now issued as U.S. Pat. No. 11/081,820.
+
+FIG. 54 conceptually illustrates a more detailed example of
+acomputing system 5400 that has an IC 5405, which includes
+one of the invention’s configurable circuit arrangements that
+were described above. The system 5400 can be a stand-alone
+computing or communication device, or it can be part of
+another electronic device. As shown in FIG. 54, the system
+5400 not only includes the IC 5405, but also includes a bus
+5410, a system memory 5415, a read-only memory 5420, a
+storage device 5425, input devices 5430, output devices 5435,
+and communication interface 5440.
+
+The bus 5410 collectively represents all system, peripheral,
+and chipset interconnects (including bus and non-bus inter-
+connect structures) that communicatively connect the numer-
+ous internal devices of the system 5400. For instance, the bus
+5410 communicatively connects the IC 5410 with the read-
+only memory 5420, the system memory 5415, and the per-
+manent storage device 5425.
+
+From these various memory units, the IC 5405 receives
+data for processing and configuration data for configuring the
+IC’s configurable logic and/or interconnect circuits. When
+the IC 5405 has a processor, the IC also retrieves from the
