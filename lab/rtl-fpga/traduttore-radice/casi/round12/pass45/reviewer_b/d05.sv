@@ -1,0 +1,2 @@
+module d05(input clk, input signed [11:0] x [8], input [2:0] k, output logic signed [15:0] y, output logic [2:0] ai); // argmax with break and nested function min/max; cordic
+ always_ff @(posedge clk) begin automatic logic signed [11:0] b = x[0]; automatic int j = 0; for (int i = 1; i < 8; i++) begin if (i > k) break; if (x[i] > b) begin b = x[i]; j = i; end end ai <= j; y <= 16'(b) - (x[k] >>> k); end endmodule

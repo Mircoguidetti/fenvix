@@ -1,0 +1,2 @@
+module c17(input clk, rst, input [3:0] n, output logic [7:0] y, output logic [3:0] g); // generate case/if with nested names and hier refs
+ for (genvar i = 0; i < 4; i++) begin : r logic [7:0] c; if (i == 0) begin : f always_ff @(posedge clk) if (rst) c <= 0; else c <= c + n; end else begin : f wire en = &r[i-1].c[1:0]; always_ff @(posedge clk) if (rst) c <= i; else if (en) c <= c + r[i-1].c; end end always_comb begin y = 0; y = r[0].c ^ r[1].c ^ r[2].c ^ r[3].c; end assign g = {r[3].f.en, r[2].f.en, r[1].f.en, 1'b1}; endmodule

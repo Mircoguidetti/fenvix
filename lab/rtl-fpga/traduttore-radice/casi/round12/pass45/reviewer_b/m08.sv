@@ -1,0 +1,1 @@
+module m08(input clk, input rst, input we, input [12:0] a, input [15:0] d, output logic [15:0] q); logic [15:0] m [8192]; logic [12:0] c; logic run; always_ff @(posedge clk) if (rst) begin c <= 0; run <= 1; end else if (run) begin c <= c + 1; if (&c) run <= 0; end always_ff @(posedge clk) begin if (run) m[c] <= {3'b101, c}; else if (we) m[a] <= m[a] + d; q <= m[a]; end endmodule

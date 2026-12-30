@@ -1,0 +1,3 @@
+module c08 #(N=4)(input clk, rst_n, input [N-1:0] v, input [N-1:0][15:0] d, input [N-1:0] l, output logic [15:0] q, output logic ov, output logic [N-1:0] rd); logic [N-1:0][15:0] m [2]; logic [$clog2(N)-1:0] rr, sel; logic lock, any;
+ always_comb begin any = 0; sel = rr; if (lock) any = v[rr]; else for (int i = N; i > 0; i--) begin automatic int j = (rr + i) % N; if (v[j]) begin sel = j[$clog2(N)-1:0]; any = 1; end end rd = N'(any) << sel; end
+ always_ff @(posedge clk or negedge rst_n) begin if (!rst_n) begin rr <= '0; lock <= 0; ov <= 0; q <= '0; end else begin ov <= any; if (any) begin rr <= sel; lock <= !l[sel]; q <= d[sel]; end end end endmodule

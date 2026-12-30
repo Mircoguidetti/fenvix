@@ -1,0 +1,1 @@
+module m14(input clk, input [7:0] we, input [7:0][11:0] wa, input [7:0][31:0] d, input [11:0] ra, output logic [31:0] q); logic [31:0] m [4096]; always_ff @(posedge clk) begin for (int i = 0; i < 8; i++) if (we[i]) m[wa[i]] <= d[i]; q <= m[ra]; end endmodule

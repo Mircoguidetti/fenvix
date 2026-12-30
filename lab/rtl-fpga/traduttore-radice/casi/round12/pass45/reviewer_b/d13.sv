@@ -1,0 +1,2 @@
+module d13(input clk, rst, input [3:0] q, output logic [3:0] n, output logic y); // initial values and assert/cover
+ logic [3:0] c = 4'd9; logic y0 = 1; initial begin n = 4'hc; end always @(posedge clk) begin if (rst) c <= 5; else c <= c + q; n <= c; y0 <= ^c; assert (c != 4'hf) else $display("x"); end assign y = y0; cover property (@(posedge clk) c == 3); assert property (@(posedge clk) disable iff (rst) q == 1 |=> c != 0); endmodule

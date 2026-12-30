@@ -1,0 +1,1 @@
+module d01(input ck [2], input rs_n [2], input [7:0] d [2], input en, output logic [7:0] q [2], s); for (genvar i = 0; i < 2; i++) always_ff @(posedge ck[i] or negedge rs_n[i]) if (!rs_n[i]) q[i] <= 0; else if (en) q[i] <= d[i] + q[i]; always_ff @(posedge ck[0]) s <= q[1]; endmodule

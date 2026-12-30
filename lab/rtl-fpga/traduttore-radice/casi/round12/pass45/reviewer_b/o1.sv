@@ -1,0 +1,2 @@
+package o1p; typedef struct packed {logic clk, rst_n; logic [1:0] m;} ck_t; endpackage
+module o1 import o1p::*; (input ck_t c, input logic signed [7:0] d [2][3], input logic [0:2][3:0] e [0:1], output logic signed [9:0] q [2], output ck_t co); assign co = c; for (genvar i = 0; i < 2; i++) always_ff @(posedge c.clk or negedge c.rst_n) if (!c.rst_n) q[i] <= 0; else q[i] <= d[i][0] + d[i][1] - d[i][2] + $signed(e[i][c.m % 3]); endmodule

@@ -1,0 +1,2 @@
+module c18(input clk, rst, input [7:0] d, input v, l, output logic [31:0] h, output logic [63:0] o); // fnv + shift reg packed arrays 
+ logic [3:0][7:0] s; logic [1:0] n; always_ff @(posedge clk) if (rst) begin h <= 32'h811c9dc5; n <= 0; s <= '0; o <= '0; end else if (v) begin h <= l ? 32'h811c9dc5 : (h ^ d) * 32'h01000193; s <= {s[2:0], d}; n <= n + 1; if (n == 2'd3) o <= {o[31:0], s[2:0], d}; end endmodule

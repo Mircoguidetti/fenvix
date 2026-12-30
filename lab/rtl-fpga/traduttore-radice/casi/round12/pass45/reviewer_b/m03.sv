@@ -1,0 +1,1 @@
+module m03(input clk, rst_n, input [2:0] bk, input [9:0] a, input [31:0] d, input we, rmw, output logic [31:0] q); logic [31:0] m [8][1024]; logic [31:0] o; always_ff @(posedge clk) begin o = m[bk][a]; if (rmw) o[15:0] = o[15:0] + d[15:0]; else if (we) o = d; if (we | rmw) m[bk][a] = o; q <= m[bk][a ^ 10'd1]; end endmodule

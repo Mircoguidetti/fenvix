@@ -1,0 +1,14 @@
+module t70(input clk, input [5:0] sel, input [63:0][7:0] d, output logic [7:0] y, output logic [63:0] oh); // wide mux and one-hot-or
+ logic [63:0][7:0] t; always_comb begin oh = '0; oh[sel] = 1'b1; for (int i = 0; i < 64; i++) t[i] = d[i] & {8{oh[i]}}; y = '0; foreach (t[i]) y |= t[i]; end endmodule
+module pr(input logic [7:0] a, output logic [7:0] y); parameter K = 3; assign y = a * K; endmodule
+module t71(input clk, input [3:0][7:0] a, output logic [3:0][7:0] y, output logic [9:0] s); wire [3:0][7:0] w; pr #(.K(5)) u [3:0] (.a(a), .y(w)); always_ff @(posedge clk) begin y <= w; s <= w[0] + w[1] + w[2] + w[3]; end endmodule
+module t72(input clk, input rst, input [7:0] d, output logic [7:0] q, output logic [3:0] c); // two always writing diff fields; blocking temp
+ logic [7:0] tmp; always @(posedge clk) begin : b integer i; tmp = d; for (i = 0; i < 8; i = i + 2) tmp[i] = tmp[i+1] ^ q[7-i]; if (rst) q <= 0; else q <= tmp; end always @(posedge clk, posedge rst) if (rst) c <= '0; else if (&c) c <= 4'd3; else c <= c + 1'b1; endmodule
+module t73(input clk, input [3:0] n, input [31:0] x, output logic [31:0] r, output logic [15:0] sq); // sqrt, bit-serial div loops
+ function automatic logic [15:0] isqrt(input logic [31:0] v); logic [31:0] rem, t; logic [15:0] q; rem = v; q = 0; for (int i = 15; i >= 0; i--) begin t = (32'(q) << (i + 1)) + (32'd1 << (2 * i)); if (rem >= t) begin rem -= t; q[i] = 1'b1; end end return q; endfunction
+ always_ff @(posedge clk) begin sq <= isqrt(x); r <= x; for (int i = 0; i < n; i++) if (i < 16) r[i] <= x[31-i]; end endmodule
+module t74(input clk, rst_n, input push, pop, input [7:0] d, output logic [7:0] q, output logic e, f, output logic [2:0] lvl); logic [3:0][7:0] sr; logic [2:0] n; assign q = sr[n-1], e = n == 0, f = n == 4, lvl = n;
+ always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin n <= 0; sr <= '0; end else begin if (push && (!f || pop)) sr <= {sr[2:0], d}; n <= n + 3'(push && (!f || pop)) - 3'(pop && !e); end endmodule
+module t75(input clk, input [7:0] a, b, input signed [7:0] c, output logic [15:0] o1, output logic signed [15:0] o2, output logic o3, o4, output logic [8:0] o5); always_comb begin o1 = a * c; o2 = $signed(a) * c; o3 = c < b; o4 = $signed(b) < c; o5 = {1'b0, a} - b + c; end endmodule
+module t76(input clk, wr, input [2:0] a, input [7:0] d, output logic [7:0] q); logic [7:0] m [0:7]; initial for (int i = 0; i < 8; i++) m[i] = i * 17; always_ff @(posedge clk) begin if (wr) m[a] <= d; q <= wr ? d : m[a]; end endmodule
+module t77(input c0, c1, s, rst_n, input [3:0] d, output logic [3:0] q); logic s0a, s0b, s1a, s1b; always_ff @(negedge c0 or negedge rst_n) if (!rst_n) {s0b, s0a} <= '1; else {s0b, s0a} <= {s0a, ~s & ~s1b}; always_ff @(negedge c1 or negedge rst_n) if (!rst_n) {s1b, s1a} <= '0; else {s1b, s1a} <= {s1a, s & ~s0b}; wire g = c0 & s0b | c1 & s1b; always_ff @(posedge g or negedge rst_n) if (!rst_n) q <= 0; else q <= q + d; endmodule

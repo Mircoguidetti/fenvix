@@ -1,0 +1,1 @@
+module m02(input ca, cb, input [1:0] wa, wb, input [11:0] aa, ab, input [15:0] da, db, output logic [15:0] qa, qb); logic [1:0][7:0] m [0:4095]; always_ff @(posedge ca) begin if (wa[0]) m[aa][0] <= da[7:0]; if (wa[1]) m[aa][1] <= da[15:8]; qa <= m[aa]; end always_ff @(posedge cb) begin if (wb[0]) m[ab][0] <= db[7:0]; if (wb[1]) m[ab][1] <= db[15:8]; qb <= m[ab]; end endmodule

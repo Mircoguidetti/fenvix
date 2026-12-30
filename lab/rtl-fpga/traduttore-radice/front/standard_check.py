@@ -1,6 +1,6 @@
 """Is there a remark wherever Verilator does not do what the standard says? Small circuits at random, in the forms where standard.py has to know it by itself; in each of them the same thing is written twice, the second time in a
 way that leaves nothing to be decided (one comparison for each value, a copy of the array, all the elements one by one), so that the right value is known without another simulator, also for what no other simulator reads.
-Usage: python3 standard_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: inside, array, list, sign, repeat, index, call, order, place, name, path, cast, early, default, twice, truth, or all. Every circuit where the two are not the same must have the remark. Exit 1 if one has not.
+Usage: python3 standard_check.py KIND FIRST LAST: the seeds from FIRST to LAST. KIND: inside, array, list, sign, repeat, index, turn, call, order, place, name, path, cast, early, default, twice, truth, or all. Every circuit where the two are not the same must have the remark. Exit 1 if one has not.
 "Not needed": a remark where the two were always the same."""
 import os
 import random
@@ -169,7 +169,8 @@ class Index:
             a, w, s = make(deep - 1)
             if k < 0.4: return f"$signed({a})", w, 1
             if k < 0.5: return f"$unsigned({a})", w, 0
-            if k < 0.6: m = r.choice([2, 3, 4, 5]); return f"{m}'({a})", m, s
+            if k < 0.6:   # a size, or a type, may have a name
+                m = r.choice([2, 3, 4, 5]); kind = r.randrange(8); size = m if kind < 3 else [f"C{m}", f"(C{m} + 0)", f"$clog2({1 << m})", f"tu{m}", f"ts{m}"][kind - 3]; return f"{size}'({a})", m, s if kind < 6 else kind == 7
             if k < 0.68: return f"({a} {r.choice(['>>>', '>>', '<<'])} 1)", w, s
             if k < 0.75: return f"({r.choice('~-')}{a})", w, s
             if k < 0.8: return f"{{{a if a not in ('1',) else 'y'}}}", w if a != "1" else 4, 0
@@ -179,7 +180,7 @@ class Index:
             text = r.choice([f"[{a} +: {m}]", f"[{b} -: {m}]", f"[{first}:{last}]"]); each = " ".join(f"w[{k}] = s[{16 + (b - k if up else k - a)}];" for k in range(a, b + 1) if low <= k <= high)
             return f"logic {size} v, w; always_comb begin v = s[{high - low}:0]; w = v; v{text} = s[16 +: {m}]; {each} end assign g = v != w; assign h = 0;"
         e, w, s = make(r.choice([0, 1, 1, 2])); kind = r.randrange(3); low, high = r.choice([(0, 7), (0, 7), (0, 15), (0, 4), (2, 6), (0, 3)])
-        inside = f"n >= {low} && n <= {high}" if s else f"n >= 32'd{low} && n <= 32'd{high}"; at = f"{high.bit_length()}'($unsigned(n))"; head = f"struct packed {{logic signed [3:0] i; logic [3:0] j;}} f; assign f = u; logic signed [2:0] z [2]; assign z[0] = p; assign z[1] = y[2:0]; wire {'signed ' * s}[{w - 1}:0] n = {e}; "
+        inside = f"n >= {low} && n <= {high}" if s else f"n >= 32'd{low} && n <= 32'd{high}"; at = f"{high.bit_length()}'($unsigned(n))"; head = "".join(f"localparam C{m} = {m}; typedef logic [C{m} - 1:0] tu{m}; typedef logic signed [{m - 1}:0] ts{m}; " for m in (2, 3, 4, 5)) + f"struct packed {{logic signed [3:0] i; logic [3:0] j;}} f; assign f = u; logic signed [2:0] z [2]; assign z[0] = p; assign z[1] = y[2:0]; wire {'signed ' * s}[{w - 1}:0] n = {e}; "
         if kind == 0: return head + f"logic [{high}:{low}] v, w; always_comb begin v = s[{high}:{low}]; w = v; v[{e}] = c; if ({inside}) w[{at}] = c; end assign g = v != w; assign h = 0;"
         if kind == 1: return head + f"logic [{high}:{low}] v, w; always_comb begin v = s[{high}:{low}]; w = v; v[{e} +: 2] = y[1:0]; for (int k = {low}; k <= {high}; k++) begin if (k == 64'(n)) w[k] = y[0]; if (k == 64'(n) + 64'sd1) w[k] = y[1]; end end assign g = v != w; assign h = 0;"
         return head + f"logic [1:0] v [{low}:{high}], w [{low}:{high}]; logic [{high}:{low}] o; always_comb begin for (int k = {low}; k <= {high}; k++) begin v[k] = s[k*2 +: 2]; w[k] = s[k*2 +: 2]; end v[{e}] = y[1:0]; if ({inside}) w[{at}] = y[1:0]; for (int k = {low}; k <= {high}; k++) o[k] = v[k] != w[k]; end assign g = |o; assign h = 0;"
@@ -555,7 +556,23 @@ class Truth:
         return f"logic v; {text} wire w; assign w = {right}; assign g = v != w; assign h = 0;{more}"
 
 
-KINDS = {x.__name__.lower(): x for x in (Inside, Array, List, Sign, Repeat, Index, Call, Order, Place, Name, Path, Cast, Early, Default, Twice, Truth)}
+class Turn:
+    """a write inside of the loops of a function, at a position that only depends on their rounds: Verilator unrolls them, and the index is already cut in the tree that is translated"""
+    says = Index.says
+    ports = {"y": "[7:0]", "s": "[15:0]", "c": ""}
+
+    @staticmethod
+    def one(r, n):
+        many = r.choice([5, 8, 8, 8, 12, 16]); wide = r.choice([1, 1, 2, 4]) if many < 9 else 1; first, last, step = r.choice([(0, many, "i++"), (0, many // 2, "i++"), (0, many + 1, "i++"), (1, many, "i += 2"), (0, many, "i += 2")]); down = r.random() < 0.3
+        loop = f"for (int i = {last - 1}; i >= {first}; i--)" if down else f"for (int i = {first}; i < {last}; {step})"; outer = r.choice(["", "", f"for (int j = {many // 2}; j > 0; j {r.choice(['/= 2', '= j >> 1', '-= 3'])}) ", "for (int j = 0; j < 2; j++) "]); j = "j" if outer else "2"
+        at = r.choice(["i", "i", "k", f"i + {j}", f"i ^ {j}", f"i | {j}", "2 * i", "2 * i + 1", f"i * {j}", f"i % {j if j == '2' else '3'}", "i / 2", f"{many - 1} - i", "i - 1", "k + 1", "i + k", "$bits(y) - 1 - i", "3'(i)", "4'(i)", "unsigned'(3'(i))"])
+        guard = r.choice(["", "", f"if ((i & {j}) == 0) ", "if (y[i % 8]) ", f"if ({at} < {many}) ", "if (i == 3) continue; else ", "if (i > 5) break; else " if not down else ""]); then = r.choice(["k++;", "k++;", "k += 2;", "if (y[0]) k++;", "k = i;", "if (i[0]) k++;"])
+        size = f"[{many - 1}:0]" + f"[{wide - 1}:0]" * (wide > 1); form = r.choice([f"logic {size} v, w;", f"logic {size} v, w;", f"logic {f'[{wide - 1}:0] ' * (wide > 1)}v [{many}], w [{many}];"]); value = "s[i % 8 +: " + f"{wide}]"
+        clear = f"for (int q = 0; q < {many}; q++) begin v[q] = 0; w[q] = 0; end"; end = f"f = 0; for (int q = 0; q < {many}; q++) if (v[q] != w[q]) f = 1;"
+        return f"function automatic logic f(input [7:0] y, input [15:0] s, input c); {form} int k, m; k = 0; {clear} {outer}{loop} begin {guard}begin m = {at}; v[{at}] = {value}; if (m >= 0 && m < {many}) w[m] = {value}; end {then} end {end} endfunction assign g = f(y, s, c); assign h = 0;"
+
+
+KINDS = {x.__name__.lower(): x for x in (Inside, Array, List, Sign, Repeat, Index, Turn, Call, Order, Place, Name, Path, Cast, Early, Default, Twice, Truth)}
 
 
 def run(kind, seed):

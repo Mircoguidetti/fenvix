@@ -1,0 +1,2 @@
+module d10(input clk, rst_n, input [15:0] a, b, input st, output logic [15:0] q, output logic bz); // seq gcd FSM with nested func using enum
+ typedef enum logic {I, R} s_t; struct packed {s_t s; logic [15:0] a, b;} r, n; always_comb begin n = r; unique case (r.s) I: if (st) n = '{s: R, a: a, b: b}; R: if (r.a == r.b || r.b == 0) n.s = I; else if (r.a > r.b) n.a = r.a - r.b; else begin n.b = r.b - r.a; end endcase end always_ff @(posedge clk, negedge rst_n) if (~rst_n) r <= '{I, 0, 0}; else r <= n; assign q = r.a, bz = r.s == R; endmodule

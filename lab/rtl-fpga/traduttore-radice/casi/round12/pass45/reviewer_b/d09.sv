@@ -1,0 +1,1 @@
+module d09(input clk, input [255:0] d, input [4:0] n, input fl, output logic [255:0] q, output logic [31:0] k); logic [511:0] b; always_ff @(posedge clk) begin b <= {d, b[511:256]}; for (int i = 0; i < 32; i++) begin q[8*i +: 8] <= b[8*(i + n) +: 8]; k[i] <= fl ? i < n : 1'b1; end end endmodule

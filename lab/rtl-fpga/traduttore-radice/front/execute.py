@@ -8,6 +8,7 @@ import os
 import re
 
 import standard
+import turns
 from graph import ones
 from tree import Stop, number, place, walk
 
@@ -452,8 +453,8 @@ class Runner:
                 bits[a] = bits.get(a, 0) | ones(g.width(x.data)) << x.low; full += bits[a] == ones(w)
             if full == words:
                 values, end = [None] * words, k
-                while end < len(log) and (a := g.value((x := log[end]).address)) is not None and self.surely(x.cond, path):
-                    if a < words: values[a] = x.data if x.low == 0 and g.width(x.data) == w else after(g, g.const(0, w) if values[a] is None else values[a], x.address, [x])
+                while end < len(log) and (a := g.value((x := log[end]).address)) is not None:   # one that may not happen is a choice between two values of its element: left for later, every read at a place that changes would make all of them again
+                    if a < words: values[a] = x.data if self.entire(x, path, shape) else after(g, g.const(0, w) if values[a] is None else values[a], x.address, [x])
                     end += 1
                 self.covered[key] = log, ([g.const(0, w) if x is None else x for x in values], log[end:])   # what is still 0 here is written by one of those that come after. The log is kept, so that its id stays its own
             else: self.covered[key] = log, (None, log)
@@ -713,6 +714,7 @@ class Runner:
             if here and not always and here["type"] == "VARREF" and (low := standard.number(index["lsbp"][0])) and (many := standard.taken_from(self.tree, n["loc"], low)):
                 a = self.expr(here, st); a = g.extract(a, low, min(many, g.width(a) - low))
                 if g.width(a) <= w or g.within(st.path, a)[1] < 1 << w: continue
+            if index["type"] == "CONST" and turns.fits(self.tree).get(n["loc"]): return   # a loop inside a function, whose index is already cut: its rounds are counted again in the tree where it is whole
             places.add(place(n)); return
 
     def outside(self, n, at, st, what):
@@ -768,7 +770,7 @@ class Runner:
         a = self.expr(n["fromp"][0], st) if a is None else a; wa = g.width(a); self.outside(n, low, st, "read")
         if not self.tree.folder: self.risks.append((n, "sel", low, w, wa, self.here(st)))
         if g.value(low) is not None:   # `t.v[9:5]` with only 3 of them: with more than 64 bits the C++ gives all ones, also for the bits that are there (VL_SEL_WWII)
-            beyond = g.value(low) + w > wa and self.strange(n, "bits that are read past the end of a vector")   # with less, V3Const.cpp may take them from what the vector has been cut from
+            beyond = g.value(low) + w > wa and g.value(self.here(st)) != 0 and self.strange(n, "bits that are read past the end of a vector")   # with less, V3Const.cpp may take them from what the vector has been cut from. here is 0: `k < 14 && !r[13 - k]` in the last round of a loop
             return g.extract(a, g.value(low), w) if not beyond else self.unknown(w) if wa > 64 else g.extract(g.concat([self.unknown(w), a]), g.value(low), w)
         beyond = g.highest(low) + w > wa and not (wa >= w and (g.never(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))])) or g.within(self.here(st), low)[1] <= wa - w)) and self.strange(n, "bits that may be read past the end of a vector")
         if beyond and wa > 64: return g.mux(g.op("ugt", 1, [low, g.const(wa - w, g.width(low))]), self.unknown(w), g.extract_at(a, low, w)) if wa >= w else self.unknown(w)   # here too all ones, and not only for the bits that are not there

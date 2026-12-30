@@ -145,6 +145,14 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
     "registers with a name each, written in a `case`": (128, lambda n: f"module t(input clk, rst_n, we, input [15:0] ad, input [31:0] d, output logic [31:0] q); logic [31:0] " + ", ".join(f"r{k}" for k in range(n)) + "; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin " + " ".join(f"r{k} <= 0;" for k in range(n)) + " end else if (we) case (ad) " + " ".join(f"{k}: r{k} <= d;" for k in range(n)) + " default: ; endcase always_comb case (ad) " + " ".join(f"{k}: q = r{k};" for k in range(n)) + " default: q = 0; endcase endmodule\n"),
     "a score board: a small machine for each element, in one loop": (512, lambda n: f"module t(input clk, rst, input [15:0] b, r, input act, pre, output logic ok); logic [1:0] s [{n//16}][16]; logic [3:0] k [{n//16}][16]; always_ff @(posedge clk) for (int i = 0; i < {n//16}; i++) for (int j = 0; j < 16; j++) if (rst) begin s[i][j] <= 0; k[i][j] <= 0; end else begin "
         "if (k[i][j] != 0) k[i][j] <= k[i][j] - 1; case (s[i][j]) 0: if (act && b == i && r == j) begin s[i][j] <= 1; k[i][j] <= 5; end 1: if (pre && k[i][j] == 0) begin s[i][j] <= 2; k[i][j] <= 3; end 2: if (k[i][j] == 0) s[i][j] <= 0; default: s[i][j] <= 0; endcase end assign ok = s[b][r] == 0; endmodule\n"),
+    "allocator, two rounds of arbiters": (128, lambda n: (lambda k: f"""module t(input clk, rst_n, input [{k-1}:0][{k-1}:0] rq, input [{k-1}:0][7:0] d, output logic [{k-1}:0][7:0] q, output logic [{k-1}:0] v); // the choices of a round, that are read while they are written
+logic [{k-1}:0][7:0] gp, ap; logic [{k-1}:0] g [{k}], a [{k}];
+always_comb begin for (int o = 0; o < {k}; o++) begin g[o] = '0; for (int j = 0; j < {k}; j++) if (!(|g[o]) && rq[(gp[o] + j) % {k}][o]) g[o][(gp[o] + j) % {k}] = 1; end
+ for (int i = 0; i < {k}; i++) begin a[i] = '0; for (int j = 0; j < {k}; j++) if (!(|a[i]) && g[(ap[i] + j) % {k}][i]) a[i][(ap[i] + j) % {k}] = 1; end end
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin gp <= '0; ap <= '0; q <= '0; v <= '0; end
+ else begin v <= '0; for (int i = 0; i < {k}; i++) for (int o = 0; o < {k}; o++) if (a[i][o]) begin v[o] <= 1; q[o] <= d[i]; gp[o] <= (i + 1) % {k}; ap[i] <= (o + 1) % {k}; end end
+endmodule
+""")(side(n))),
 }
 
 

@@ -1,0 +1,1 @@
+module m12(input clk, rst_n, input v, input [6:0] x, input [7:0] px, output logic [8:0][7:0] w); logic [7:0] lb [2][128]; always_ff @(posedge clk) if (v) begin for (int i = 0; i < 2; i++) lb[i][x] <= i == 0 ? px : lb[i-1][x]; for (int r = 0; r < 3; r++) for (int c = 0; c < 3; c++) w[3*r+c] <= c < 2 ? w[3*r+c+1] : r == 2 ? px : lb[1-r][x]; end endmodule

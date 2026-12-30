@@ -1,0 +1,1 @@
+module m09(input clk, input en, te, we, input [7:0] a, input [255:0] d, bm, output logic [255:0] q); logic l; always_latch if (!clk) l = en | te; wire g = clk & l; logic [255:0] m [256]; always_ff @(posedge g) begin if (we) m[a] <= (m[a] & ~bm) | (d & bm); else q <= m[a]; end endmodule

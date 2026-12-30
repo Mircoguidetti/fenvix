@@ -1,0 +1,1 @@
+module c21(input clk, rst_n, input [3:0] p, input [7:0] d, output logic [7:0] q[4]); logic [7:0] f [4]; for (genvar g = 3; g >= 0; g--) always_ff @(posedge clk or negedge rst_n) if (~rst_n) f[g] <= 8'(g); else if (p[g]) f[g] <= g == 0 ? d : f[g == 0 ? 0 : g-1]; assign q = f; endmodule

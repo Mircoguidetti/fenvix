@@ -1,0 +1,1 @@
+module m10(input clk, input [1:0] we, input [11:0] a0, a1, input [31:0] d0, d1, output logic [31:0] q0, q1, output logic [63:0] w); logic [31:0] m [4096]; always_ff @(posedge clk) begin if (we[0]) m[a0] <= d0; if (we[1]) m[a1] <= d1; q0 <= we[1] && a1 == a0 ? d1 : m[a0]; q1 <= m[a1]; w <= {m[{a0[11:1],1'b1}], m[{a0[11:1],1'b0}]}; end endmodule

@@ -642,7 +642,7 @@ class Side:
     """one translation while it runs"""
 
     def __init__(self, ref, net, fnx, lowered):
-        self.ref, self.net, self.fnx, self.seen = ref, net, fnx, {}
+        self.ref, self.net, self.fnx, self.seen, self.refused = ref, net, fnx, {}, 0
         self.v2 = Version2(fnx, lowered) if fnx.regs or fnx.mems else None; self.junk = [(n, w) for _, n, w in fnx.ingressi if n.startswith("junk~")]
         if self.v2: self.settle()
 
@@ -696,7 +696,47 @@ class Side:
             if self.v2: self.load(saved)
             for w, x in now.items(): out[w] |= (x or 0) ^ (first[w] or 0)
             if not any((a ^ b) & ~out[w] for _, _, w, a, b in found): break
+        for kind, _, w, a, b in found:
+            if (a ^ b) & ~out[w] and self.junk and self.refused < 8:   # after some that are really different there is nothing left to excuse
+                if self.can_be(saved, inputs, kind, w, b, r): out[w] = -1   # an overflow of 8 bits out of 256 values: the samples may never meet it
+                else: self.refused += 1
         return out
+
+    def can_be(self, saved, inputs, kind, where, wanted, r):
+        """does some value of the extra inputs give `wanted`, that Verilator has, to this output or register? The solver looks for it, with the registers and the other inputs as they are. False when it is not known"""
+        from ops import OPS
+        fnx, extra = self.fnx, {i: w for i, n, w in self.fnx.ingressi if n.startswith("junk~")}; node = dict(fnx.uscite).get(where) if kind == "output" else fnx.regs[self.net.state_ids[where]]["next"] if where in self.net.state_ids else None
+        if node is None or node not in fnx.nodi: return False
+        old = {k: saved[0][i] for k, i in self.v2.regs.items()} if saved else {}; memories = {k: saved[1][i] for k, i in self.v2.mems.items()} if saved else {}
+
+        def whole(values):
+            v = {i: values.get(n, 0) for i, n, _ in fnx.ingressi} | old
+            for i, (op, w, args, numbers) in fnx.nodi.items():
+                if op == "memr": v[i] = memories[args[0]][v[args[1]]] if v[args[1]] < len(memories[args[0]]) else 0
+                else: v[i] = OPS[op][2](w, [fnx.larghezze[a] for a in args], [v[a] for a in args], numbers)
+            return v
+        moved = kind == "output"
+        for _ in range(4):   # is this node what the circuit gives? A register may not be written at this edge
+            values = {**inputs, **{n: r.getrandbits(w) for n, w in self.junk}}; v = whole(values); seen = self.step(values); now = seen[where] if kind == "output" else self.value(*where)
+            if saved: self.load(saved)
+            if now != v[node]: return False
+            moved = moved or v[node] != old[self.net.state_ids[where]]
+        if not moved: return False
+        cone, todo = set(), [node]
+        while todo:
+            x = todo.pop()
+            if x not in cone: cone.add(x); todo += fnx.nodi[x][2][fnx.nodi[x][0] == "memr":] if x in fnx.nodi else ()
+        import bitwuzla
+        import solver
+        m = bitwuzla.TermManager(); f = solver.Formula(self.net, fnx, m); depends = set(); terms = f.terms[0]
+        for x in sorted(cone):
+            if x in extra: depends.add(x); continue
+            if x in fnx.nodi and any(a in depends for a in fnx.nodi[x][2][fnx.nodi[x][0] == "memr":]):
+                if fnx.nodi[x][0] == "memr": return False   # an address that depends on them: it is left out
+                depends.add(x); continue
+            terms[x] = m.mk_bv_value(m.mk_bv_sort(fnx.larghezze[x]), v[x])
+        if node not in depends: return False
+        ask = solver.new_solver(m); ask.assert_formula(m.mk_term(bitwuzla.Kind.EQUAL, [f.term(node), m.mk_bv_value(m.mk_bv_sort(fnx.larghezze[node]), wanted)])); return ask.check_sat() == bitwuzla.Result.SAT
 
     def everything(self, state):
         """function (variable, element): the state of Verilator, or ours for what cannot be read there"""
@@ -728,7 +768,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
     scenes = [({}, False), *ref.limits.ticks(ticks if ticks < 100 else 1 << 30)] if seed == LIMITS and ref.limits else []   # few ticks: a large memory
     if seed == LIMITS: ticks = len(scenes) if len(scenes) > 1 else 0
     follow_clock = {x for v in net.clock_outputs for x in ports(net.outputs[v], net.shape(v))}   # only the clock: ours is worth the level before the edge, always
-    ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}
+    ours = Side(ref, net, fnx, lowered); second = Side(ref, *junk, lowered) if junk else None; twins = [Side(ref, *free, lowered) for _ in range(TWINS)] if free else []; other = random.Random(seed + 1); loose = {}; unborn = {}
 
     def given(k):
         d = {}; r = random.Random(f"{seed} {k}"); scene, exact = ({}, scenes[k][0]) if scenes else (ref.aims.scene(seed, k), {})   # the same inputs for every model of the circuit, however many registers it shows
@@ -768,7 +808,8 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
             for j, (a, x) in enumerate(zip(mine, words)):
                 if a not in (None, x) and (v, j) not in late: found.append(("memory" if v in net.memory_ids else "register", net.names[v] + (f"[{j}]" if net.shape(v).dims else ""), (v, j), a, x))
         if found or follow and k >= 0: ours.align(theirs)
-        if k < 0: found = [x for x in found if x[2][0] not in net.unset]   # before the first tick some variables have no value yet
+        if k < 0: unborn.update((x[2], x[4]) for x in found if x[2][0] in net.unset and x[2] not in net.state_ids)
+        found = [x for x in found if x[2][0] not in net.unset or k >= 0 and unborn.get(x[2]) != x[4]]   # before the first tick some variables have no value yet, and one that no process ever writes keeps what was in memory
         return found, theirs
 
     def report(k, x, found, theirs=None):
@@ -799,6 +840,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
                 if where[0] in new and where not in held: bits = net.driven_bits(where[0], where[1]); new[where[0]][where[1]] = value & bits | old[where[0]][where[1]] & ~bits   # a bit that nobody writes never changes
             asked = new; ref.write_state(asked); new = ref.read_state()
             if exact and any(new[v][j] != old[v][j] for v in new if v not in net.memory_ids for j in range(len(new[v])) if (v, j) not in net.state_ids and (v, j) not in net.views):
+                ref.write_state(old); ref.write_state(old)   # back to where it was, twice: the first one may start processes. Then what the registers start when they get their values starts again
                 ref.write_state({v: old[v] if v in net.latches or v not in net.memory_ids and not any((v, j) in net.state_ids for j in range(len(x))) else x for v, x in asked.items()}); new = ref.read_state()   # something that never changes has changed: a latch had a value that it cannot have, and a clock made of it has moved
             for side in (ours, second) if second else (ours,): side.align(new)
         found = []

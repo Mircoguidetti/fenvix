@@ -1,0 +1,1 @@
+module c24(input clk, input [3:0] s, input [7:0] a, output logic [7:0] y, output logic [15:0] z); logic [7:0] rom [16]; initial for (int i = 0; i < 16; i++) rom[i] = 8'(i * i + 3); logic [15:0] tab [0:7]; initial begin tab = '{default: 16'h1234, 3: 16'hbeef}; end always_ff @(posedge clk) begin y <= rom[s] ^ a; z <= tab[s[2:0]]; end endmodule

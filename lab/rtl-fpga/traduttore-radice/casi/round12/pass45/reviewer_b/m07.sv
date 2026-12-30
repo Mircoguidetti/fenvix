@@ -1,0 +1,1 @@
+module m07(input clk, input we, input [6:0] a, input [6:0] ra, input [1023:0] d, input [31:0] m, output logic [1023:0] q); logic [31:0][31:0] r [128]; for (genvar i = 0; i < 32; i++) always_ff @(posedge clk) if (we && m[i]) r[a][i] <= d[32*i +: 32]; always_ff @(posedge clk) q <= r[ra]; endmodule

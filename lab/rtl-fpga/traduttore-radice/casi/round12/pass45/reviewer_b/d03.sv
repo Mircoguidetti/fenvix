@@ -1,0 +1,1 @@
+module d03 #(N=4)(input clk, input [N-1:0] en, input [N-1:0][7:0] d, output logic [N-1:0][7:0] q); wire [N-1:0] g; for (genvar i = 0; i < N; i++) begin : c logic l; always_latch if (!clk) l <= en[i]; assign g[i] = l & clk; always_ff @(posedge g[i]) q[i] <= d[i] + (i ? q[(i+N-1)%N] : 0); end endmodule

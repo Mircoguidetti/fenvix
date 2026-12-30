@@ -1,0 +1,1 @@
+module t4(input clk, rst_n, we, input [4:0] be, input [11:0] wa, ra, input [31:0] d, output logic [31:0] q); logic [31:0] m [4096]; always_ff @(posedge clk) if (!rst_n) m <= '{default: '0}; else begin if (we) m[wa] <= d; if (be[0]) m[ra] <= ~d; end always_ff @(posedge clk) q <= m[ra]; endmodule

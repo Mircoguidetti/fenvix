@@ -1,0 +1,1 @@
+module d04(input clk, rst, input [2:0] s, input [7:0] d, output logic [7:0] q [3], output logic [23:0] y); logic [7:0] a [3]; always_ff @(posedge clk) begin if (rst) a <= '{3{8'h0}}; else begin a[1:2] <= a[0:1]; a[0] <= d; if (s[0]) a <= '{a[2], a[0], a[1]}; end end assign q = s[1] ? a : '{d, d, d}; assign y = {a[0], a[1], a[2]}; endmodule

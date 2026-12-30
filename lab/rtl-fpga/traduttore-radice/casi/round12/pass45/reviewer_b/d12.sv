@@ -1,0 +1,1 @@
+module d12(input clk, input rst, input [7:0] i, output logic [7:0] o); logic [7:0] a, b, c; always_comb a = i ^ c; always_comb begin b = a + 1; if (a[0]) b = b << 1; end always_ff @(posedge clk) c <= rst ? '0 : b; always_comb begin : x automatic logic [7:0] t = b; for (int k = 0; k < 8; k += 2) {t[k], t[k+1]} = {t[k+1], t[k]}; o = t; end endmodule

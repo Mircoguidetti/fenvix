@@ -1,0 +1,2 @@
+module c23(input clk, rst_n, input [1:0][3:0] x, output logic [7:0] y); // functions static & void, do while, return early
+ function automatic void acc(ref logic [7:0] s, input logic [3:0] v); if (v == 0) return; s += v; endfunction logic [7:0] n; always_comb begin int i; n = y; i = 0; do begin acc(n, x[i]); i++; end while (i < 2); if (n > 200) n = 200; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) y <= 0; else y <= n; endmodule

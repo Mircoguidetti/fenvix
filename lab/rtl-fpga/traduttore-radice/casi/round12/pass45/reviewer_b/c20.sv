@@ -1,0 +1,1 @@
+module c20(input clk, input [127:0] a, b, output logic signed [127:0] y, output logic [127:0] z, w, output logic [6:0] p, output logic lt); always_ff @(posedge clk) begin y <= $signed(a) >>> b[6:0]; z <= a * b; w <= a - (b >> 1) + {128{a[0]}}; p <= $countones(a ^ b); lt <= $signed(a) < $signed(b); end endmodule

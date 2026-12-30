@@ -1,0 +1,1 @@
+module c12(input clk, input [63:0] a, input [5:0] i, j, input [2:0] w, output logic [63:0] y, output logic [7:0] z, output logic [15:0] t); logic [63:0] r; always_comb begin y = a; y[i -: 4] = y[j +: 4]; y[{i[5:3], 3'b0} +: 8] ^= 8'h3c; z = a >> {w, 3'b000}; t = a[{w[2:1], 4'd0} +: 16]; end endmodule

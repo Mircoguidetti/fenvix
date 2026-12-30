@@ -1,0 +1,1 @@
+module u1 #(N=8)(input clk, input [N-1:0] a, b, input ci, output logic [N:0] q, output [N-1:0] s); wire [N:0] c; wire [N-1:0] g = a & b, p = a ^ b; assign c[0] = ci; for (genvar i = 0; i < N; i++) assign c[i+1] = g[i] | (p[i] & c[i]); assign s = p ^ c[N-1:0]; always_ff @(posedge clk) q <= {c[N], s}; endmodule

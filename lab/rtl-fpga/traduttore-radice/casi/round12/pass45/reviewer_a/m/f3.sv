@@ -1,0 +1,8 @@
+module t80(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); localparam W = 3; always_comb begin v = s; v[W'(u ^ x) +: 2] = y[1:0]; end endmodule
+module t81(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); typedef logic signed [2:0] i_t; always_comb begin v = s; v[i_t'(u ^ x) +: 2] = y[1:0]; end endmodule
+module t82(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); always_comb begin v = s; v[3'(u ^ x) +: 2] = y[1:0]; end endmodule
+module t83(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); always_comb begin v = s; v[$clog2(8)'(u ^ x)] = y[0]; end endmodule
+module t84(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); always_comb begin v = s; v[signed'(3'(u ^ x))] = y[0]; end endmodule
+module t85(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); parameter W = 3; always_comb begin v = s; v[(W)'(u + x)] = y[0]; end endmodule
+module t86(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); always_comb begin v = s; v[(1+2)'(u ^ x) +: 2] = y[1:0]; end endmodule
+module t87(input logic signed [3:0] x, input logic signed [3:0] u, input logic [3:0] y, input logic [15:0] s, output logic [15:0] v); logic signed [2:0] i; assign i = u ^ x; always_comb begin v = s; v[i +: 2] = y[1:0]; end endmodule

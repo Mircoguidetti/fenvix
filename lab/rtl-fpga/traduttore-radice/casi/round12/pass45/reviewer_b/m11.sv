@@ -1,0 +1,1 @@
+module m11(input clk, input we, input [11:0] a, b, input [31:0] d, output logic [31:0] q, s); logic [31:0] m [4096]; always @(negedge clk) if (we) m[a] <= d; always @(posedge clk) begin q <= m[a]; end always_latch if (clk) s = m[b]; endmodule

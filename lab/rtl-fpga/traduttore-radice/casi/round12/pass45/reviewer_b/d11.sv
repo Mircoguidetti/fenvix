@@ -1,0 +1,2 @@
+module d11(input clk, input [3:0] a, output logic [3:0] y, z, w); // packed ascending, negative ranges
+ logic [-1:2] p; logic [5:2] t; logic [0:3] u; logic [7:4][1:0] v; always_comb begin p = a; t = {p[-1], p[0:1], p[2]}; u[0:1] = t[5:4]; u[2 +: 2] = t[3 -: 2]; v = {a, a}; v[a[1:0] + 4] = ~u[1:2]; end always_ff @(posedge clk) begin y <= u; z <= {v[7], v[4]}; w <= {p[a[1:0] % 3], u[a[3:2]], t[a[1:0] + 3'd2], p[-1]}; end endmodule

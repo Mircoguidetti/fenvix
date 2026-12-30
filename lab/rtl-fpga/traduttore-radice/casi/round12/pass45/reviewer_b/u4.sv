@@ -1,0 +1,1 @@
+module u4(input clk, rst_n, input [3:0] d, output logic [3:0] q, output logic [1:0] dv, output w); always_ff @(posedge clk or negedge rst_n) if (!rst_n) dv <= 0; else dv <= dv + 1; always_ff @(posedge dv[1] or negedge rst_n) if (!rst_n) q <= 0; else if (d > q) q <= d; else q <= q - 1; assign w = clk ? q[0] : dv[0]; endmodule

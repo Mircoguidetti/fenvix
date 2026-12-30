@@ -1938,11 +1938,17 @@ def unsigned_numbers(alone, there, note):
             if d.get("signed") and there[v]["childDTypep"][0]["type"] == "PACKARRAYDTYPE": note(FORGOTTEN, n)
 
 
+KEEPING = {"LTS", "LTES", "GTS", "GTES", "DIVS", "MODDIVS", "MULS", "POWSS", "POWSU", "SHIFTRS"}
+SAME_SIGN = {"ADD", "SUB", "MULS", "DIVS", "MODDIVS", "NEGATE", "NOT", "AND", "OR", "XOR", "CASTWRAP"}
+
+
 def unsigned_(t, every, at, note):
     """V3WidthSel.cpp takes the sign away from the type of a vector of vectors, and not only from the element that is read"""
     cast = {id(x): x for n in every if n["type"].startswith("CAST") for x in parts(n)[:1]}
     if not cast: return
     cuts(t); _, kind, _ = kinds(t, at); right = {n["lhsp"][0]["loc"] for n in walk(t.wide.root) if n["type"] == "EXTENDS"}
+    todo = [x for n in walk(t.wide.root) if n["type"] in KEEPING for x in parts(n)[:1 if n["type"].startswith(("POW", "SHIFT")) else 2]]   # `32'(w) < 5` with a w of 32 bits: nothing is made wider, and the operator says that the sign is still there
+    while todo: n = todo.pop(); right.add(n["loc"]); todo += parts(n) if n["type"] in SAME_SIGN else []
     for n in every:   # `t <= 32'(w)`, with a w of 32 bits: nothing is made wider
         if n["type"].startswith("ASSIGN") and n.get("rhsp") and (c := n["rhsp"][0])["type"].startswith("CAST") and (x := next(iter(parts(c)), None)) and None not in (many := kind(x)[0], size := kind(c)[0], into := kind(n["lhsp"][0])[0]) and into <= size <= many: cast.pop(id(x), None)
     for x in cast.values():
@@ -1952,14 +1958,61 @@ def unsigned_(t, every, at, note):
         if d["type"] == "BASICDTYPE" and not d.get("signed") and (at.get(d["addr"], {}).get("signed") or whole.get("signed")): note(FORGOTTEN, x)   # whole: a parameter, where another one that reads an element of it has already taken the sign away
 
 
+KEYWORDS = {"logic": 1, "bit": 1, "byte": 8, "shortint": 16, "int": 32, "integer": 32, "longint": 64, "time": 64}
+
+
+def named_sizes(t):
+    """a function: an expression of the source where every cast to a size with a name (`W'(n)`, `$clog2(D)'(n)`, `index_t'(n)`) is one to a number. In the tree of the source each copy of a module has its own parameters"""
+    at = {x["addr"]: x for x in walk(t.written()) if "addr" in x}; first = lambda n, k: next(iter(n.get(k) or ()), None)   # noqa: E731
+
+    def number_(n, deep=0):
+        """the value of a size, None if it is not known"""
+        op, both = n["type"] if n else None, [n[k][0] for k in ("lhsp", "rhsp") if n and n.get(k)]
+        if deep > 60 or not op: return None
+        if op == "CONST": return number(n)
+        if op == "VARREF" and (v := at.get(n.get("varp"), {})).get("isParam"): return number_(first(v, "valuep"), deep + 1)
+        if op == "ATTROF" and n.get("attrType") == "DIM_BITS" and not n.get("dimp"): return typed(first(n, "fromp"), deep + 1)[0]
+        xs = [number_(x, deep + 1) for x in both]
+        if not xs or None in xs: return None
+        if op == "CLOG2": return (xs[0] - 1).bit_length() if xs[0] else 0
+        if op in ("ADD", "SUB", "MUL"): return {"ADD": int.__add__, "SUB": int.__sub__, "MUL": int.__mul__}[op](*xs) & ones(32)
+        return xs[0] // xs[1] if op == "DIV" and xs[1] else None
+
+    def typed(d, deep=0):
+        """(bits, sign) of a type, or of a variable; None for what is not known"""
+        op = d["type"] if d else None; into = lambda x: typed(x, deep + 1)   # noqa: E731
+        if deep > 60: return None, False
+        if op == "VARREF": return into(first(at.get(d.get("varp"), {}), "childDTypep"))
+        if op == "REFDTYPE": return into(at.get(d.get("typedefp") or d.get("refDTypep")))
+        if op in ("TYPEDEF", "PARAMTYPEDTYPE", "REQUIREDTYPE", "MEMBERDTYPE"): return into(first(d, "childDTypep") or first(d, "lhsp"))
+        if op == "ENUMDTYPE": return into(first(d, "childDTypep")) if d.get("childDTypep") else (32, True)
+        if op in ("STRUCTDTYPE", "UNIONDTYPE"):
+            xs = [into(x)[0] for x in d.get("membersp", [])]; return (None if None in xs or not d.get("packed") else (sum if op == "STRUCTDTYPE" else max)(xs)), bool(d.get("signed"))
+        if op not in ("BASICDTYPE", "PACKARRAYDTYPE") or op == "BASICDTYPE" and d.get("keyword") not in KEYWORDS: return None, False
+        one, sign = into(first(d, "childDTypep")) if op == "PACKARRAYDTYPE" else (KEYWORDS[d["keyword"]], bool(d.get("signed"))); r = first(d, "rangep")
+        if op == "BASICDTYPE" and re.fullmatch(r"-?\d+:-?\d+", d.get("range", "")): r, ends = None, [int(x) for x in d["range"].split(":")]; one = abs(ends[0] - ends[1]) + 1   # already worked out
+        if r: ends = [number_(first(r, k), deep + 1) for k in ("leftp", "rightp")]; one = None if None in (*ends, one) else one * (abs(ends[0] - ends[1]) + 1)
+        return one, sign
+
+    def plain(n):
+        if not any(x["type"] == "CASTPARSE" and x["dtp"][0]["type"] != "CONST" for x in walk(n)): return n
+        n = {k: [plain(x) if isinstance(x, dict) and "type" in x else x for x in v] if isinstance(v, list) else v for k, v in n.items()}
+        if n["type"] != "CASTPARSE" or (d := n["dtp"][0])["type"] == "CONST": return n
+        bits, sign = typed(d) if d["type"].endswith("DTYPE") else (number_(d), None)
+        if not bits or bits >= 10000: return n
+        n["dtp"] = [{"type": "CONST", "name": f"?32?sh{bits:x}", "loc": d["loc"]}]
+        return n if sign is None else {"type": "SIGNED" if sign else "UNSIGNED", "name": "", "loc": n["loc"], "lhsp": [n]}   # a type has a sign of its own, a size keeps that of what is in it
+    return plain
+
+
 def cuts(t):
     """{place of an index: [(its expression, the bits that the array needs, how many elements it has (elements_of), its shape)]} for the indexes that have more bits than that, from the tree of the pass `width`: later Verilator moves the cut inside of the
     expression, and nobody can see any more that `m[i + 1]` had 32 bits. All the copies that a `generate` makes have the same place"""
     if t.selects is None:
-        t.selects, t.turns, t.outlines = {}, {}, {}; source, sorted_ = {}, {}; t.wide = type(t)(t.dumped("width"), last=True); rounds(t.wide, t.dumped("cells"))
+        t.selects, t.turns, t.outlines = {}, {}, {}; source, sorted_ = {}, {}; sized = named_sizes(t); t.wide = type(t)(t.dumped("width"), last=True); rounds(t.wide, t.dumped("cells"))
         t.wide.casts = {y["loc"] for n in walk(t.written()) if n["type"].startswith("CAST") for y in parts(n)}
         for m, n in ((m, n) for v in t.written().values() if isinstance(v, list) for m in v if isinstance(m, dict) for n in walk(m)):   # each copy of a module has its own values, and each round of a `generate for`
-            if n["type"] in SELECTS and n.get("bitp"): source.setdefault((m.get("name"), n["loc"]), []).append(n["bitp"][0])
+            if n["type"] in SELECTS and n.get("bitp"): source.setdefault((m.get("name"), n["loc"]), []).append(sized(n["bitp"][0]))
         own = {}   # {id of a selection: what the source writes there in that copy}, where there are as many in the two trees, one after the other, and their numbers agree
         for m in (m for v in t.wide.root.values() if isinstance(v, list) for m in v if isinstance(m, dict)):
             there = {}

@@ -1,0 +1,1 @@
+module c19(input c1, c2, sel, rst_n, input [3:0] d, output logic [3:0] a, b, m); wire c = sel ? c1 : c2; always_ff @(posedge c1 or negedge rst_n) if (!rst_n) a <= 0; else a <= a + d; always_ff @(posedge c2 or negedge rst_n) if (!rst_n) b <= 0; else b <= a; always_ff @(posedge c) m <= a ^ b; endmodule

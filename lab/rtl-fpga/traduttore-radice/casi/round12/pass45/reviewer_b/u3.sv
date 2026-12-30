@@ -1,0 +1,1 @@
+module u3(input clk, en, we, input [2:0] a, ra, input [7:0] d, output logic [7:0] q, output o, output logic [3:0] k); logic l; always_latch if (!clk) l = en; wire g = clk & l; logic [7:0] m [8]; always_ff @(posedge g) begin if (we) m[a] <= d + m[ra]; k <= k + 1; end always_ff @(posedge clk) q <= m[ra]; assign o = g ^ k[0]; endmodule

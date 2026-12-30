@@ -1,0 +1,1 @@
+module u5(input clk, input [2:0] we, input [2:0][3:0] a, input [2:0][3:0] be, input [15:0] d, input [3:0] ra, output logic [15:0] q); logic [15:0] m [16]; always_ff @(posedge clk) begin for (int p = 0; p < 3; p++) if (we[p]) for (int b = 0; b < 4; b++) if (be[p][b]) m[a[p]][4*b +: 4] <= d[4*b +: 4] ^ 4'(p); q <= m[ra]; end endmodule

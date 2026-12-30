@@ -6,7 +6,8 @@ the C++ does not define and all that may excuse a difference: `unseen.py` puts i
   python3 -I misread.py memory COUNT SEED [PART/PARTS] [JOBS]   the same, only with circuits that have an array of more than 64 words: there the proof speaks of the whole array, and the bench of its words
   python3 -I misread.py FILE.sv:TOP...
 Prints the mistakes that are called something else; EXCUSED where the outcome is a good one and the text does not say NOT PROVED,
-or says it but has called the difference a value that the C++ does not define, and there is no note about that value that the right circuit does not have."""
+or says it but has called the difference a value that the C++ does not define, and there is no note about that value that the right circuit does not have.
+THE OTHER ANSWER: the models of Verilator are not equal on the right circuit, and with the mistake ours is worth what another one of them is: to be looked at, not a hole."""
 import collections
 import os
 import random
@@ -86,7 +87,7 @@ def one(row, turn, seed):
 
 
 def main(a):
-    start, total, bad, wide = time.time(), collections.Counter(), 0, a[0] == "memory"; a = a[wide:]; part, parts, jobs, seed = 0, 1, os.cpu_count(), 0
+    start, total, bad, wide = time.time(), collections.Counter(), 0, a[0] == "memory"; a = a[wide:]; part, parts, jobs, seed = 0, 1, os.cpu_count(), 0; twice = set()
     if ":" in a[0]: rows = [([os.path.abspath(f)], top, None, "") for f, _, top in (x.partition(":") for x in a)]
     else:
         seed = int(a[1])
@@ -94,6 +95,7 @@ def main(a):
         if len(a) > 3: jobs = int(a[3])
         with open(unseen.LIST) as h: known = [x.split("\t") for x in h.read().splitlines() if x[0] != "#"]
         known = [x for x in known if x[5] in ("same", "two answers") and not x[4] and (not wide or large([os.path.join(unseen.FOLDER, f) for f in x[0].split(",")]))]
+        twice = {(os.path.join(unseen.FOLDER, x[0].split(",")[0]), x[1]) for x in known if x[5] == "two answers"}
         rows = [([os.path.join(unseen.FOLDER, f) for f in x[0].split(",")], x[1], None if not x[2] or not x[3] else [] if x[2] == "-" else x[2].split(","), x[3]) for x in random.Random(seed).sample(known, int(a[0]))][part::parts]
     with ProcessPoolExecutor(jobs, initializer=unseen.quiet) as pool:
         todo = {pool.submit(one, x, k, seed): (x, k) for x in rows for k in range(EACH)}
@@ -101,7 +103,7 @@ def main(a):
             row, turn = todo[done]; outcome, what, text = done.result(); total[outcome] += 1
             if not sum(total.values()) % 20: print(dict(total), file=sys.stderr, flush=True)
             if outcome in ("different", "nothing to change", "stops", "no difference"): continue
-            word = "SEEN AS" if outcome in ("unwarned", "no witness") else "DECLARED" if "NOT PROVED" in text and ("does not define" not in text or "A NEW NOTE" in what) else "NOT DONE" if outcome in ("slow", "broken") else "EXCUSED"; bad += word == "EXCUSED"; total[word] += 1
+            word = "SEEN AS" if outcome in ("unwarned", "no witness") else "DECLARED" if "NOT PROVED" in text and ("does not define" not in text or "A NEW NOTE" in what) else "NOT DONE" if outcome in ("slow", "broken") else "THE OTHER ANSWER" if outcome == "two answers" and (row[0][0], row[1]) in twice else "EXCUSED"; bad += word == "EXCUSED"; total[word] += 1
             print(word, os.path.relpath(row[0][0], unseen.FOLDER), row[1], turn, "|", what, "|", outcome, "|", text[:500], flush=True)
     print("COUNT misread |", len(rows), "circuits", dict(total), f"| {time.time() - start:.0f} s"); return bool(bad)
 

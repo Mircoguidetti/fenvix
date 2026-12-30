@@ -1,0 +1,1 @@
+module m16(input clk, input we, input [5:0] a, input [3:0] c, input [127:0] d, output logic [127:0] q, output logic [7:0] t [16]); logic [7:0] m [64][16]; always_ff @(posedge clk) begin if (we) for (int i = 0; i < 16; i++) m[a][i] <= d[8*i +: 8]; for (int i = 0; i < 16; i++) q[8*i +: 8] <= m[a][(i + c) % 16]; end assign t = m[a]; endmodule

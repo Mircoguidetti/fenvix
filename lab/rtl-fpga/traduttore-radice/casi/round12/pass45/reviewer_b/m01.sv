@@ -1,0 +1,1 @@
+module m01(input clk, input [63:0] be, input [511:0] d, input [9:0] wa, ra, input we, re, output logic [511:0] q, output logic [7:0] b); logic [511:0] m [1000]; logic [9:0] rr; always_ff @(posedge clk) begin if (we) for (int i = 0; i < 64; i++) if (be[i]) m[wa][i*8 +: 8] <= d[i*8 +: 8]; if (re) q <= m[ra]; rr <= ra; end assign b = m[rr][be[5:0]*8 +: 8]; endmodule
