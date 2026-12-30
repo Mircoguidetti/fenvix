@@ -188,7 +188,7 @@ class Netlist:
         if self.begun: out.append((f"processes that start before the first clock edge, because their signal is active from the beginning: {some(self.begun)}", written(p for p in self.edge if place(p.node) in self.begun)))
         self.tree.doubts(); quiet = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and any(s.kind == "CHANGED" for s in p.senses) and all(map(self.same_for_ever, p.senses)) and any(x["type"].startswith("ASSIGN") and x["loc"] in self.tree.at_once or x["type"] == "CONST" and x["loc"] in self.tree.given_once for x in walk(p.node))]
         if quiet: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): the usual Verilator runs it once at the beginning (V3Const.cpp), with -O0 or with public variables it never does, and nor does this circuit: {some(place(p.node) for p in quiet)}", written(quiet), {""}))
-        waits = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and p not in quiet and all(s.kind == "CHANGED" and self.quiet(s) for s in p.senses)]
+        waits = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and p not in quiet and any(s.kind == "CHANGED" for s in p.senses) and any(map(self.quiet, p.senses)) and all(self.quiet(s) or self.same_for_ever(s) for s in p.senses)]
         if waits: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): for the standard it runs once at the beginning, when they get their value; for Verilator and here it never does: {some(place(p.node) for p in waits)}", set()))
         hasty = [p for p in self.edge if id(p) not in self.begun_ids and any(s.kind != "POS" and self.worked_out(s) and self.g.nodes[s.free][0] not in ("clock", "in") for s in p.senses)] if self.tree.hasty else ()
         if hasty: out.append((f"a process that starts when a signal made by logic changes, or goes down (`wire w = a != 0; always @(w) ...`): the usual Verilator may start it once more at the very beginning, because it looks at the signal before it has worked out all of it: {some(place(p.node) for p in hasty)}", written(hasty), {""}))
@@ -465,7 +465,7 @@ class Netlist:
         while to["type"] in ("SEL", "WORDSEL"): to = to["fromp"][0]
         read = set()
         while to["type"] in ("ARRAYSEL", "SEL"): read |= {y["varScopep"] for y in walk((to.get("bitp") or to["lsbp"])[0]) if y["type"] == "VARREF"}; to = to["fromp"][0]
-        v = to.get("varScopep"); return [v] if to["type"] == "VARREF" and read and v in self.names and self.shape(v).dims and self.shape(v).width > 64 and (v in read or v in self.seen_through(read)) else []
+        v = to.get("varScopep"); return [v] if to["type"] == "VARREF" and read and v in self.names and self.shape(v).dims and self.shape(v).width > 64 and (v in read or v in self.seen_through(read, exact=True)) else []
 
     def worth_always(self, n, w, signed):
         """(value, value) of a variable that is worth always the same, for standard.span; None if it changes, or if its copies are not all equal"""
@@ -1625,7 +1625,7 @@ class Netlist:
     def direct(self, p):
         """{variable that process p reads itself: registers and memories that its value depends on, through the wires}"""
         if id(p) not in self.directly:
-            g, out = self.g, {}; leaves = {i for x in self.nodes_of(p) for i in g.support(x, sampled=False)}
+            g, out, known = self.g, {}, set(); leaves = {i for x in self.nodes_of(p) for i in g.support(x, known, sampled=False)}
             for v in {g.nodes[i][3][0] for i in leaves if g.nodes[i][0] in ("ref", "aref", "keep")}:
                 out[v] = self.behind_wires(v)
             for v in self.shared & self.assigned & p.runner.writes.keys():   # bits that it leaves alone are not read
@@ -2478,11 +2478,11 @@ class Netlist:
                 if s.kind == "CHANGED": continue
                 found = sorted({g.nodes[i][3][0] for i in g.support(self.signal(self.free, s)) if g.nodes[i][0] == "in" and g.width(i) == 1}, key=str)
                 if len(found) == 1 and found[0] not in roots: roots.append(found[0])
-                elif len(found) > 1: mixed.append(found)
+                elif len(found) > 1: mixed.append(found); others = True
                 elif not found: others = True
             if len(roots) < 2 and not others: clocks |= set(roots); continue
             read = {n for v in self.written(p.node, "RD") if self.tree.shape(self.tree.variables[v][1]["dtypep"]) and self.shape(v).width == 1 and not self.shape(v).dims
-                    for n in self.root(self.free.resolve(g.make("ref", 1, (), (v, 0))))}
+                    for n in {g.nodes[i][3][0] for i in g.support(self.free.resolve(g.make("ref", 1, (), (v, 0)))) if g.nodes[i][0] == "in" and g.width(i) == 1}}   # also through logic: a reset that a register may turn on, `rst_n & ~soft`
             data = [n for n in roots if n in read]; data = data if len(data) < len(roots) or others else data[1:]
             resets |= set(data); clocks |= {n for n in roots if n not in data}
         for found in mixed:   # a clock with an enable: one of its inputs is the clock

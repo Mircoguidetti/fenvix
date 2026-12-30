@@ -1,0 +1,1 @@
+module h11(input logic clk, input logic [7:0] a, output logic [7:0] y); function automatic void f(input logic [7:0] x, output logic [7:0] o, output logic [7:0] p); o = x + 1; p = x - 1; endfunction logic [7:0] u, v; always_comb f(a, u, v); always_ff @(posedge clk) y <= u ^ v; endmodule

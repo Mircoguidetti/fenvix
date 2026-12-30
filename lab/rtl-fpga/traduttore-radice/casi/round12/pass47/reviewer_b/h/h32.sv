@@ -1,0 +1,1 @@
+module h32(input logic clk, input logic [7:0] a, output logic [7:0] y); wire [7:0] w; genvar i; for (i = 7; i >= 0; i = i - 1) begin: g if (i % 2) assign w[i] = a[i-1]; else assign w[i] = a[i+1]; end always_ff @(posedge clk) y <= w; endmodule

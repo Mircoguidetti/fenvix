@@ -1,0 +1,5 @@
+package q; typedef enum logic [1:0] {A, B, C, D} e; typedef struct packed {e m; logic signed [9:0] v; logic [3:0] s;} t; function automatic signed [15:0] rs(input signed [23:0] a, input [3:0] s, input e m); reg signed [23:0] h; begin h = (24'sd1 <<< s) >>> 1; case (m) A: rs = a >>> s; B: rs = (a + h) >>> s; C: rs = (a + h - ((a[23] && s != 0) ? 1 : 0)) >>> s; default: rs = a / (1 << s); endcase end endfunction endpackage
+module i03 (input logic clk, input logic [15:0] i, input logic signed [23:0] a, output logic signed [15:0] y, output logic signed [15:0] z, output logic signed [23:0] d1, d2, output logic [3:0] lz, output logic signed [12:0] k, output logic [9:0] ex); q::t t; assign t = i; integer j;
+  assign y = q::rs(a, t.s, t.m); always @(posedge clk) z <= q::rs(a + t.v, t.s, t.m) + $signed(t.v); assign d1 = a / $signed({1'b0, t.s, 1'b1}); assign d2 = a % $signed({t.v[4:0], 1'b1});
+  always_comb begin lz = 10; for (j = 0; j < 10; j = j + 1) if ((i >> (4 + j)) & 1) lz = 9 - j; end assign k = t.v <<< 2; assign ex = 10'(t.v + 10'sd127) - 10'(lz);
+endmodule

@@ -1,0 +1,1 @@
+module h28(input logic clk, input logic [7:0] a, output logic [7:0] y); always_ff @(posedge clk) unique case (a) inside [0:9]: y <= 1; [10:99]: y <= 2; 8'b11??_???1: y <= 3; default: y <= 4; endcase endmodule

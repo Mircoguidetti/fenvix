@@ -1,0 +1,1 @@
+module t26_4096 #(parameter N = 4096) (input logic clk, input logic [N-1:0] d, e, input logic [N/8-1:0] v, output logic [N-1:0] y); wire [N-1:0] n; for (genvar i = 0; i < N; i++) begin : g assign n[i] = v[i/8] ? d[i] : e[N-1-i]; end always_ff @(posedge clk) y <= n; endmodule

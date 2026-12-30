@@ -1,0 +1,1 @@
+module v20(input logic clk, arn, en, d, output logic q, g); logic l; always_latch if (!clk) l = en; assign g = clk & l; always_ff @(posedge g or negedge arn) if (!arn) q <= 0; else q <= q ^ d; endmodule

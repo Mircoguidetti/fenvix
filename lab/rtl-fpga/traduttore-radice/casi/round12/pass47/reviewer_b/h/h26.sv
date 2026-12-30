@@ -1,0 +1,1 @@
+module h26(input logic clk, input logic [7:0] a, output logic [7:0] y); generate case (3) 1: begin assign y = a; end 3: begin : g logic [7:0] q; always_ff @(posedge clk) q <= a; assign y = g.q; end endcase endgenerate endmodule

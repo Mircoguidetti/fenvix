@@ -1,6 +1,7 @@
 """The circuit as Verilator has read it: its own tree after the pass "active", where modules, functions, parameters, widths, `case`, tri-states and
 unknown values are already decided and every process stands under what starts it. Verilator is not changed: the tree comes from its option --dumpi-tree-json."""
 import glob
+import itertools
 import json
 import os
 import re
@@ -61,7 +62,7 @@ def customer(files, top, defines=(), options=(), unrolled=True):
     folder = tempfile.mkdtemp(prefix="front_")
     try:
         verilator(files, top, folder, defines, options, ("V3Unroll", "V3Cast") if unrolled else ("V3Active", "V3Cast"), None)
-        return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"} if unrolled else Tree(dumped(folder, "active")), last(folder)
+        end = last(folder, EQUAL); return {x["loc"] for x in walk(dumped(folder, "unroll")) if x["type"] == "LOOP"} if unrolled else Tree(dumped(folder, "active", ("CONST",))), end
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
@@ -77,23 +78,28 @@ def reached(t, name):
             if x["type"] == "CCALL" and x.get("funcp") in t.at: todo.append(t.at[x["funcp"]])
 
 
-def dumped(folder, name):
-    """the tree after this pass"""
+EQUAL = {"CONST", "VARREF", "CCAST", "EQ", "NEQ", "COND", "AND", "OR", "XOR", "NOT", "NEGATE", "ADD", "SUB", "MUL", "SEL", "WORDSEL", "ARRAYSEL", "CONCAT", "EXTEND", "SHIFTL", "SHIFTR", "GT", "GTE", "LT", "LTE", "REDOR", "REDAND", "REDXOR"}   # expressions that nobody looks for by their address
+
+
+def dumped(folder, name, once=()):
+    """the tree after this pass. once: of the nodes of these types that are equal, with all that they have inside, and that differ only in their address, one is kept, and it is in more than one place of the tree: a table in a
+    module that is there hundreds of times (the S-box of a cipher) is, in the C++ of -O0, hundreds of chains of `if` that are all the same"""
     found = glob.glob(os.path.join(folder, f"Vt_*_{name}.tree.json"))
     if len(found) != 1: raise Stop(f"the tree of Verilator after the pass `{name}` is not there")
-    kept = {}; same = kept.setdefault
+    kept, whole = {}, {}; same = kept.setdefault
 
     def shared(n):
         """each place, type and name is kept once: a grid of cells has them thousands of times, and the trees are most of the memory"""
         for k in ("loc", "type", "dtypep", "name", "varp"):
             if k in n and n[k].__class__ is str: n[k] = same(n[k], n[k])
-        return n
-    with open(found[0]) as h: return json.load(h, object_hook=shared)
+        return whole.setdefault((*n, *(tuple(map(id, v)) if v.__class__ is list else v for k, v in n.items() if k != "addr")), n) if n.get("type") in once else n   # what is inside is already there once, and stays as long as `whole` does
+    with open(found[0]) as h: text = "".join(iter(lambda: "".join(map(str.lstrip, itertools.islice(h, 9999))), ""))   # half of the file, or more, is the spaces before each line
+    return json.loads(text, object_hook=shared)
 
 
-def last(folder):
+def last(folder, once=()):
     """the tree after the last pass. `narrow` = {variable: its bits, where the JSON has a type of whole words}: only the other file with the same tree, for people, says so; None if the two do not go together"""
-    t = Tree(dumped(folder, "cast"), last=True); name, = glob.glob(os.path.join(folder, "Vt_*_cast.tree"))
+    t = Tree(dumped(folder, "cast", once), last=True); name, = glob.glob(os.path.join(folder, "Vt_*_cast.tree"))
     with open(name, errors="replace") as h: lines = [x for x in h if re.match(r"\s+[\d:]+ VAR 0x", x)]
     names = [x["addr"] for x in walk(t.root) if x["type"] == "VAR"]; found = [re.search(r"@dt=\S*w[us]?\d+/(\d+)\)", x) for x in lines]
     t.narrow = {v: int(m.group(1)) for v, m in zip(names, found) if m} if len(names) == len(lines) else None
@@ -181,11 +187,12 @@ class Tree:
         self.root, self.at, self.folder, self.schedule, self.controlled, self.fits, self.halves, self.fitting, self.joined = root, {}, None, None, False, {}, {}, None, ()   # halves: see mixed.py. fits: standard.fitting; fitting: turns.fits. controlled: the circuit turns its assertions on and off ($asserton, $assertoff...). schedule: see Netlist.schedule
         stack = [root]
         while stack:
-            n = stack.pop()
+            n = stack.pop(); where = n.get("addr")
+            if where in self.at and self.at[where] is n: continue   # in more than one place: see `dumped`
             if not last: unsliced(n)
-            if "addr" in n: self.at[n["addr"]] = n
+            if where: self.at[where] = n
             self.controlled |= n["type"] == "ASSERTCTL"
-            stack.extend(children(n))
+            stack += [y for v in n.values() if v.__class__ is list for y in v if y.__class__ is dict]
         self.variables = {}   # addr of the VARSCOPE -> (full name, VAR)
         self.active = []
         self.shapes = {}
@@ -228,7 +235,7 @@ class Tree:
             self.unsure, self.after, self.at_once, self.given_once, self.hasty = {}, {}, set(), set(), False   # at_once: the places of what the model of a customer does once, at the beginning; given_once: those of the numbers that it writes there, when what is left is only the wire that shows them; hasty: there it also looks at a signal that starts processes before it has worked out a piece of it, that V3DfgRegularize.cpp keeps in a variable of its own
             if not self.source: return self.unsure
             with ThreadPoolExecutor(2) as pool: other = pool.submit(customer, *self.source, ["-O0"], False); self.left, t = customer(*self.source); self.plain, plainest = other.result(); self.plain.text = self.written()
-            for model, t in (("", t), ("only with public variables", last(self.folder)), ("only with -O0", plainest)):
+            for model, t in (("", t), ("only with public variables", last(self.folder, EQUAL)), ("only with -O0", plainest)):
                 self.after[model] = {x["loc"] for x in t.at.values() if x["type"] in ("DIV", "DIVS")}, any(x["type"] == "VARREF" and x["name"].startswith("CONSARRAY_") for x in t.at.values())
                 reader = cxx.Reader(t)
                 for x, names in reader.bad.items(): models, found, copies = self.unsure.setdefault(x, ([], set(), set())); models.append(model); found |= names; copies |= reader.copies[x]

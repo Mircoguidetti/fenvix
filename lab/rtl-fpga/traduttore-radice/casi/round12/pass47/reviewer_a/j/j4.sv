@@ -1,0 +1,3 @@
+module sb #(parameter D = 4, parameter W = 8, localparam A = $clog2(D)) (input clk, we, input [W-1:0] d, input [31:0] wa, input [A-1:0] ra, output logic [W-1:0] q); logic [W-1:0] m [D]; function automatic int sz(input int x); int r = 0; while (x > 1) begin r++; x = (x + 1) / 2; end return r; endfunction
+localparam B = sz(D); always_ff @(posedge clk) begin if (we) m[B'(wa)] <= d; q <= m[ra]; end endmodule
+module t(input clk, we, input [15:0] d, input [31:0] wa, input [3:0] ra, output [15:0] q0, output [7:0] q1, q2); sb #(16, 16) u0(clk, we, d, wa, ra, q0); sb #(6) u1(clk, we, d[7:0], wa, ra[2:0], q1); sb u2(clk, we, d[15:8], wa, ra[1:0], q2); endmodule

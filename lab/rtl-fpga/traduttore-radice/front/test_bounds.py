@@ -1,12 +1,14 @@
-"""What graph.py says about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`, `steady`, `values_of`, `spots`), and what `extract` reads at such a position, against all the values of its leaves: random expressions
+"""What graph.py, and `decided` of execute.py, say about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`, `steady`, `values_of`, `spots`), and what `extract` reads at such a position, against all the values of its leaves: random expressions
 on few bits, where the same signal, or a piece of it, comes back in more than one place, under paths that grow one condition at a time as those of an `else if` do.
 
   python3 -I test_bounds.py [COUNT] [SEED]"""
 import os
 import random
 import sys
+import types
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import execute  # noqa: E402
 import graph  # noqa: E402
 
 COMPARES = ("ult", "ule", "ugt", "uge", "slt", "sle", "sgt", "sge", "eq", "ne")
@@ -22,7 +24,7 @@ class Few:
     def node(self, deep):
         g, r = self.g, self.r
         if not deep or r.random() < 0.2: return r.choice(self.made)
-        k = r.choice(("concat", "concat", "again", "wide", "signed", "extract", "extract", "add", "add", "sub", "mul", "and", "or", "xor", "mux", "modu", "divu")); a = self.node(deep - 1); w = g.width(a)
+        k = r.choice(("concat", "concat", "again", "wide", "signed", "extract", "extract", "add", "add", "sub", "mul", "and", "or", "xor", "mux", "modu", "divu", "mods", "divs", "shrs")); a = self.node(deep - 1); w = g.width(a)
         if w > 12: k = "extract"
         if k in ("and", "or") and r.random() < 0.3: a = g.op("and", w, [a, g.const(graph.ones(w) >> (j := r.randrange(w)) << j, w)]); a = g.op("add", w, [a, self.number(w)]) if r.random() < 0.3 else a; b = r.getrandbits(min(w, j + r.randint(0, 1))) if k == "or" else graph.ones(w); out = g.op(k, w, [a, g.const(b, w)])   # `(p & 12) | 1`
         elif k == "extract": low = r.randrange(w); out = g.extract(a, low, r.randint(1, w - low))
@@ -31,8 +33,8 @@ class Few:
         elif k == "again": out = g.concat([a, *r.choice(((), (self.node(deep - 1),), (self.number(r.randint(1, 3)),))), a])
         elif k == "concat": out = g.concat([a, self.node(deep - 1)][::r.choice((1, -1))])
         else:
-            b = self.number(w) if r.random() < 0.6 else g.fit(self.node(deep - 1), w); pair = [a, b] if k in ("modu", "divu") or r.random() < 0.7 else [b, a]
-            if k in ("modu", "divu") and not g.value(b): pair = [a, g.const(r.randint(1, graph.ones(w)), w)]
+            b = self.number(w) if r.random() < 0.6 else g.fit(self.node(deep - 1), w); pair = [a, b] if k in ("modu", "divu", "mods", "divs", "shrs") or r.random() < 0.7 else [b, a]
+            if k in ("modu", "divu", "mods", "divs", "shrs") and not g.value(b): pair = [a, g.const(r.randint(1, graph.ones(w)), w)]
             out = g.mux(self.test(deep - 1), *pair) if k == "mux" else g.op(k, w, pair)
         if len(self.made) < 12: self.made.append(out)
         return out
@@ -46,9 +48,9 @@ class Few:
 
 
 def main(a):
-    count, seed = int(a[0]) if a else 2000, int(a[1]) if len(a) > 1 else 1; asked = wrong = 0; tried = graph.TRIED
+    count, seed = int(a[0]) if a else 2000, int(a[1]) if len(a) > 1 else 1; asked = wrong = decided = 0; tried = graph.TRIED
     for s in range(seed, seed + count):
-        r = random.Random(s); g = graph.Graph(); p = Few(g, r); graph.TRIED = r.choice((0, 0, tried, 3)); path, bad = g.const(1, 1), None   # with 0 only the rules are left, without trying the values
+        r = random.Random(s); g = graph.Graph(); p = Few(g, r); runner = types.SimpleNamespace(g=g); runner.excluded = lambda i, sure, me=runner: execute.Runner.excluded(me, i, sure); graph.TRIED = r.choice((0, 0, tried, 3)); path, bad = g.const(1, 1), None   # with 0 only the rules are left, without trying the values
         bits = sum(g.width(i) for i in p.leaves); at = [sum(g.width(i) for i in p.leaves[:k]) for k in range(len(p.leaves))]; memos = [({}, lambda i, n=n: n >> at[g.nodes[i][3][0]] + g.nodes[i][3][1]) for n in range(1 << bits)]   # noqa: B023
         values = lambda i: [g.compute(i, *x) for x in memos]   # noqa: B023, E731
         for _ in range(r.randint(1, 4)):   # an `else if` more
@@ -69,8 +71,12 @@ def main(a):
                 read = g.extract(g.op("shru", wide, [g.const(full, wide), at_]), low, w)
                 if any(y != full >> x + low & graph.ones(w) for x, y in zip(all_, values(read))): bad = "a read at a place that changes", i, wide, low, w
             if g.never(path_) and any(there): bad = "never", path_
+            asks = [p.test(1), here, *(a for x in (path_, here) for a in g.nodes[x][2] if g.width(a) == 1)]; c = r.choice(asks); d = p.test(1); joined = g.both(g.either(g.both(path_, g.invert(d)), g.both(g.both(path_, d), c)), r.choice((d, d, g.invert(d), c)))   # `if (!d) ... else if (!c) break;`, and then somebody asks again
+            for q in (path_, joined):
+                known = execute.Runner.decided(runner, q, c); decided += known is not None
+                if known is not None and any(y and x != known for x, y in zip(values(c), values(q))): bad = "decided", q, c, known
         if bad: wrong += 1; print("WRONG seed", s, *bad)
-    print(f"COUNT bounds | {count} graphs, {asked} expressions, wrong: {wrong}"); return 1 if wrong else 0
+    print(f"COUNT bounds | {count} graphs, {asked} expressions, {decided} conditions already decided by the path, wrong: {wrong}"); return 1 if wrong else 0
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))

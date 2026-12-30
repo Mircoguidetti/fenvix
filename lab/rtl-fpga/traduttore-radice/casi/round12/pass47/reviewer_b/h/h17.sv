@@ -1,0 +1,1 @@
+module h17(input logic clk, input logic [3:0] a, output logic [3:0] y, output logic [1:0] q); logic [3:0] mem [16]; initial begin for (int i = 0; i < 16; i++) mem[i] = i ^ 5; q = 2; end always_ff @(posedge clk) begin y <= mem[a]; q <= q + 1; end endmodule

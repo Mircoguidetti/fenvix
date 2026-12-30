@@ -1,0 +1,1 @@
+module h20(input logic clk, input logic [7:0] a, output logic [7:0] y); typedef logic [7:0] b_t [4]; function automatic b_t f(input b_t x); for (int i = 0; i < 4; i++) f[i] = x[3-i]; endfunction b_t q, r; assign r = f(q); always_ff @(posedge clk) begin q[0] <= a; for (int i = 1; i < 4; i++) q[i] <= q[i-1]; end assign y = r[1]; endmodule

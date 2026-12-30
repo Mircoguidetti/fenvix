@@ -1,0 +1,1 @@
+module h08(input logic clk, input logic [2:0] s, input logic [7:0][3:0] d, output logic [3:0] y, output logic o); typedef enum logic [2:0] {A = 3'b001, B = 3'b010, C = 3'b100} e; e st; always_ff @(posedge clk) begin if (!(st inside {A, B, C})) st <= A; else st <= st.next; end assign y = d[s], o = st == B; endmodule

@@ -1,0 +1,1 @@
+module h22(input logic clk, input logic [7:0] a, output logic [7:0] y); always @(posedge clk) begin : blk reg [7:0] t; integer i; t = a; for (i = 0; i < 3; i = i + 1) t = {t[6:0], t[7]}; y <= t; end endmodule

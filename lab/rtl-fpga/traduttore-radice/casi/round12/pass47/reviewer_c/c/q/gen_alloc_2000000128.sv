@@ -1,0 +1,10 @@
+module q2000000128(input logic clk, rst, input logic [2:0] p, p2, input logic [7:0] en, input logic [23:0] d, input logic [7:0][2:0] ix, output logic [104:0] y, z, output logic [7:0] co);
+  typedef logic [4:0] e_t;
+  e_t q [21]; logic [2:0] st;
+  e_t g [21], h [21]; logic [7:0] cnt;
+  always_comb begin
+    g = q; if (en[7]) g = '{default: '1}; h = q; cnt = 0; for (int i = 0; i < 8; i++) begin case (p[1:0]) 0: g[3*((int'(ix[i]) * 5 + 6) % 7) + ((int'(ix[i]) * 4 + 4) % 3)] = 5'd3; 1: h[3*((int'(ix[i]) * 5 + 5) % 7) + (2 - 1)][3:2] = (cnt < 6 ? 2'd1 : 2'(h[3*(int'(p[0]) * 3 + (i % 4)) + (i % 3)])); 3: g[3*(3 == 6 ? 0 : (i % 6)) + 0] = 5'(5'(h[3*(i % 7) + (i % 3)]) ^ 5'(d >> i)); default: ; endcase for (int j = 0; j < 8; j++) begin case (st[1:0]) 0: h[((int'(p) + j) % 21)][2:1] = 2'(q[3*(6 - (int'(ix[i]) % 7)) + (i % 3)][4:2]); 1: if (!(j < 0 || g[((int'(ix[i]) * 3 + 1) % 21)][4:4] > 1'd0)) begin h[3*(int'(p[0]) * 3 + (i % 4)) + ((int'(ix[i]) * 1 + 5) % 3)] = (en[j] ? 5'd3 : 5'(g[3*((int'(ix[j]) + j) % 7) + (j % 3)])); g[(p2 > 2 ? (i % 7) : (i % 7))*3 + 2] = 5'(5'd26 - 5'(h[(j % 7)*3 + 0])); end 3: if (!(h[6*3 + 2][4:3] > 2'd3 || g[3*(6 == 6 ? 0 : (i % 6)) + ((int'(ix[i]) * 4 + 5) % 3)] == 5'd0)) g = q; default: ; endcase end  end for (int i = 0; i < 8; i++) begin case (p[1:0]) 0: g[(20 - (i % 21))] = 5'(q[3*(int'(p[0]) * 3 + (i % 4)) + 1][4:4]); 1: g[3*(i % 7) + (p2 > 3 ? (i % 3) : (i % 3))] = 5'(5'd19 | 5'd24); 3: g[3*((int'(p) + i) % 7) + ((int'(ix[i]) * 2 + 8) % 3)] = 5'(5'd20 ^ 5'(g[3*(p2 > 5 ? 3 : 0) + ((int'(ix[i]) + i) % 3)][3:3])); default: ; endcase for (int j = 0; j < 8; j++) begin if (h[((int'(p) + j) % 21)] != 5'd12) begin if ((g[((int'(ix[j]) + j) % 21)][2:0] > 3'd2 && en[j])) g = h;  end g[3*(int'(ix[i]) % 7) + (int'(p[0]) * 1 + (i % 2))][4:0] = 5'(d >> (i + 2*j)); g[3*((int'(ix[i]) * 4 + 2) % 7) + (int'(p[0]) * 1 + (i % 2))] = 5'(5'(d >> i) - 5'(d >> j)); end  end
+    for (int i = 0; i < 21; i++) begin y[i*5 +: 5] = g[i]; z[i*5 +: 5] = h[i]; end
+    co = cnt; end
+  always_ff @(posedge clk) begin if (rst) q <= '{default: '0}; else q <= h; st <= rst ? 0 : st + p2; end
+endmodule

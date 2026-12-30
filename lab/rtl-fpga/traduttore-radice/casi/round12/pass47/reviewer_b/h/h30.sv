@@ -1,0 +1,1 @@
+module h30(input logic clk, input logic [7:0] a, output logic [7:0] y); logic [7:0] q; always_ff @(posedge clk) begin q <= a; end always_ff @(posedge clk) begin y <= $sampled(q) + $past(a, 2); end endmodule

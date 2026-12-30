@@ -1,0 +1,6 @@
+// store queue with forwarding by bytes: 32 entries, 2 loads, age by circular pointers, merge of the youngest byte
+module t17 #(parameter D = 32) (input logic clk, rst, input logic al, input logic wv, input logic [4:0] wi, input logic [31:0] wa, input logic [63:0] wd, input logic [7:0] wb, input logic dq, input logic [1:0][31:0] la, input logic [1:0][4:0] lt, output logic [1:0][63:0] fd, output logic [1:0][7:0] fm, output logic [1:0] st);
+  typedef struct packed {logic v, av; logic [31:0] a; logic [63:0] d; logic [7:0] b;} e_t; e_t [D-1:0] q; logic [5:0] h, t;
+  always_comb for (int l = 0; l < 2; l++) begin fd[l] = '0; fm[l] = '0; st[l] = 0; for (int k = 0; k < D; k++) begin automatic logic [4:0] i = h[4:0] + 5'(k); if (k < 6'(t - h) && 5'(lt[l] - h[4:0]) > 5'(k)) begin if (!q[i].av) st[l] = 1; else if (q[i].a[31:3] == la[l][31:3]) for (int b = 0; b < 8; b++) if (q[i].b[b]) begin fd[l][8*b +: 8] = q[i].d[8*b +: 8]; fm[l][b] = 1; end end end end
+  always_ff @(posedge clk) begin if (al) begin q[t[4:0]].v <= 1; q[t[4:0]].av <= 0; t <= t + 1; end if (wv) begin q[wi].av <= 1; q[wi].a <= wa; q[wi].d <= wd; q[wi].b <= wb; end if (dq) begin q[h[4:0]].v <= 0; h <= h + 1; end if (rst) begin q <= '0; h <= 0; t <= 0; end end
+endmodule

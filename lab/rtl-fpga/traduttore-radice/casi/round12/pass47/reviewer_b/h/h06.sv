@@ -1,0 +1,1 @@
+module h06(input logic clk, input logic en, input logic [7:0] a, output logic [7:0] y); wire gclk; logic l; always_latch if (~clk) l = en; and (gclk, clk, l); always_ff @(posedge gclk) y <= a; endmodule

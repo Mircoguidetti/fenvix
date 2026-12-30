@@ -412,6 +412,8 @@ class Runner:
         if v is None and len(log) >= s.words():
             values, log = self.all_written(log, state.path, s)
             if values: return after(g, self.choose(values, address), address, log)
+        if v is None and len(log) >= 4 * LATE:   # the writes at fixed places that this read never gets to, those of the other columns of a table, do not count
+            (n, r), some = g.steady(address), g.values_of(address); log = [x for x in log if (k := g.value(x.address)) is None or (k % n == r if n else k == r) and (some is None or k in some)]
         items = log if v is not None and log else None
         if items is not None: log = log.touching(g, v)
         for k in range(len(log) - 1, -1, -1) if v is not None else ():   # the last write of the whole element on this path: what it was worth before does not count any more
@@ -514,13 +516,22 @@ class Runner:
 
     def decided(self, path, c):
         """1 or 0 if a path has just looked at the condition c, otherwise None: `for (i ...) begin if (j > last) break; ...` leaves at the first round or never, and N ways out would be put together one by one"""
-        g = self.g; no, todo = g.invert(c), [path]
-        for _ in range(16):
-            if not todo: return None
-            i = todo.pop(0)
+        g, sure, ways = self.g, set(), []; no, todo = g.invert(c), [path]
+        for _ in range(2 * FEW):   # a grid in one loop, `if (k % N > col) break;`, looks again at each round at one of the N conditions that it has already looked at: if they were not found, the path would have one more each time
+            if not todo:   # `if (!rst) ... else begin if (j > last) break; ... end`: the path is `!rst | !(j > last)`, and in the `else` of the next round only the second one is left
+                k = next((k for k, i in enumerate(ways) if sum(not self.excluded(a, sure) for a in g.nodes[i][2]) == 1), None)
+                if k is None: return None
+                todo = [a for a in g.nodes[ways.pop(k)][2] if not self.excluded(a, sure)]
+            i = todo.pop()
             if i in (c, no): return int(i == c)
-            if g.nodes[i][0] == "and": todo += g.nodes[i][2]
+            sure.add(i); op, _, args, _ = g.nodes[i]
+            if op == "and": todo += args
+            if op == "or": ways.append(i)
         return None
+
+    def excluded(self, i, sure):
+        """condition i cannot be true together with those that are sure"""
+        g = self.g; op, _, args, _ = g.nodes[i]; return g.invert(i) in sure or op == "and" and any(g.invert(a) in sure for a in args)
 
     def surely(self, cond, path):
         """cond is one of the conditions that make up the path"""

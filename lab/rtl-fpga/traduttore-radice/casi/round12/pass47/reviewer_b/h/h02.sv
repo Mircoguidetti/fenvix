@@ -1,0 +1,1 @@
+module h02(input logic clk, rst, input logic [7:0] a, output logic [7:0] y); assert property (@(posedge clk) disable iff (rst) a != 8'hff |=> y == $past(a)); cover property (@(posedge clk) a == 3); always_ff @(posedge clk) y <= a; always_comb assert (y !== 8'hxx) else $error("x"); endmodule

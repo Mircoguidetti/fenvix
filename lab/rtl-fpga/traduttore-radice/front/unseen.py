@@ -127,7 +127,7 @@ def together(one, other):
                 if i.tick_reale() == t: i.fronte()   # one of the two may have nothing to do on this edge
             else: out.append(bench.combinational(x, {**{n: 0 for _, n, _ in x.ingressi}, **now}))
         if any(out[0][n] != out[1][n] for n in same): return False
-    return True
+    return bool(now) or not free   # one follows only one edge of the clock and the other only the other one: the inputs have never moved, and nobody can say that the two are the same
 
 
 def forgotten(files, top, folder, t, given, resets):

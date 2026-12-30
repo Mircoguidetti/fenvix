@@ -1,0 +1,1 @@
+module h27(input logic clk, input logic [63:0] a, input logic [5:0] s, output logic [63:0] y, output logic [6:0] c); assign y = {a, a} >> s; always_comb c = $countones(a) + 7'($onehot(a)) + 7'($countbits(a, '0)); endmodule

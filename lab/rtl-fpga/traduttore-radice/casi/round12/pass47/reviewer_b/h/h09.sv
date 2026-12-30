@@ -1,0 +1,1 @@
+module h09 #(parameter real F = 2.5, parameter int N = int'(F * 4.0)) (input logic clk, output logic [7:0] y); localparam int D = $rtoi($ceil(F)); always_ff @(posedge clk) y <= y == N - 1 ? 8'(D) : y + 1; endmodule

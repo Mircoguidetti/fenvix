@@ -1,0 +1,1 @@
+module h03(input logic clk, input logic [7:0] a, output logic [7:0] y); always_ff @(posedge clk) begin y <= a; if (a == 8'h33) $display("%0t hit %h", $time, a); if (a == 8'h77) $warning("w"); end final $display("bye"); endmodule

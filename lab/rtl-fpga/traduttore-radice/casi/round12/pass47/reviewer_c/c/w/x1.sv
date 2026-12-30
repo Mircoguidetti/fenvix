@@ -1,0 +1,1 @@
+module x1 (input logic clk, input logic a, b, output logic q, output logic r, output logic l); logic g; assign g = a & clk; always_ff @(posedge clk) q <= g; logic m; always_latch if (g) m = b; always_ff @(posedge clk) r <= m; assign l = m; endmodule

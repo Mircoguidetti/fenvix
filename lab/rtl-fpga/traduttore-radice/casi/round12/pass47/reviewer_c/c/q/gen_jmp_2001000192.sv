@@ -1,0 +1,5 @@
+module q2001000192(input logic clk, input logic [7:0] a, b, input logic [1:0] s, input logic [2:0] last, output logic [23:0] o, output logic [7:0] ot, output logic [23:0] q);
+  function automatic logic [23:0] f(input logic [7:0] a, b, input logic [1:0] s, input logic [2:0] last); logic [2:0][7:0] y; logic [7:0] t; y = '0; t = '0; for (int i = 0; i < 3; i++) begin if (a > b) begin if (y[i] == 8'(b)) begin y[i] = t; if (a > b) return f; end if (y[i] == 8'(b)) begin y[(2 - i)] = y[i] ^ t; if (i > last) continue; end else begin if (y[(2 - i)] == 8'(b)) return f; end end for (int j = 0; j < 3; j++) begin if (s[0] || s[1]) begin t = 8'(a + b); t = t + 8'(i); end if (y[0] == 8'(b)) begin y[(2 - i)] = 8'(i); y[1] = y[1] + 8'(1); end end  end  for (int i = 0; i < 3; i++) begin if (s[0] || s[1]) begin y[0] = 8'(b); y[0] = 8'(i); end y[(2 - i)] = y[(2 - i)] ^ t;   end f = {y[2], y[1], y[0]}; endfunction
+  assign o = f(a, b, s, last); assign ot = a ^ b;
+  always_ff @(posedge clk) q <= o;
+endmodule

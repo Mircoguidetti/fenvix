@@ -1,0 +1,1 @@
+module h13(input logic clk, input logic [15:0] a, output logic [15:0] y, output logic [4:0] n); logic [15:0] t; always_comb begin t = a; n = 0; while (t[0] == 0 && n < 16) begin t = t >> 1; n++; end end always_ff @(posedge clk) y <= t; endmodule

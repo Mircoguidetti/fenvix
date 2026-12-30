@@ -1,0 +1,1 @@
+module h34(input logic clk, input logic [7:0] a, output logic [7:0] y); logic [7:0] m [16]; logic [3:0] p; always_ff @(posedge clk) begin p <= p + 1; m[p] <= a; end assign y = m[p] | (p == 0 ? m[15] : m[p - 1]); endmodule

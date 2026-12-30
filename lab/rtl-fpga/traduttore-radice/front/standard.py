@@ -75,7 +75,7 @@ def against(t, alone=False, shown=3):
         if n["type"] == "DELAY" and id(n) not in silent: note(DELAY, n)
         if n["type"].startswith("ASSIGN") and any(d["type"] != "DELAY" for d in n.get("timingControlp", [])): note("an assignment that waits for an edge or an event before it writes (`q <= @(posedge clk) d`): for this circuit, as for Verilator with --no-timing, it does not wait; for the standard, and for Verilator with --timing, it writes later", n)
         if n["type"] == "STRENGTHSPEC" and id(n) not in silent: note("a wire driven with a strength (weak, pull): Verilator and this circuit may keep the weak value also when a strong one is there", n)
-        if n["type"] in ("BUFIF0", "BUFIF1", "NOTIF0", "NOTIF1") and id(n) not in silent: note("a wire that may be left without a value (z): Verilator and this circuit give 0 there", n)
+        if n["type"] in ("BUFIF0", "BUFIF1", "NOTIF0", "NOTIF1") and id(n) not in silent: note("a wire that may be left without a value (z): Verilator and this circuit give 0 there, or what something else pulls it to (`tri1`, `pullup`)", n)
         if n["type"] == "PIN" and not n.get("exprp") and at.get(n.get("modVarp"), {}).get("direction") == "INPUT" and not (v := at[n["modVarp"]]).get("hasUserInit") and v.get("varType") not in ("TRI0", "TRI1", "SUPPLY1"): note("an input of a module that nothing is connected to: it is z for the standard, 0 for Verilator and here (1 after `unconnected_drive pull1`, and there it is right)", n)
     first = used(t, opened(t.dumped("cells")))
     inside = {id(x) for c in itertools.chain(every, first) if c["type"] in CASES for i in c.get("itemsp", []) for k in i.get("condsp", []) for x in walk(k)} | {id(x) for n in itertools.chain(every, first) if n["type"] in ("EQWILD", "NEQWILD", "EQCASE", "NEQCASE", "INSIDE", "INSIDERANGE") for x in walk(n)}
@@ -98,7 +98,7 @@ def against(t, alone=False, shown=3):
         if n["type"] == "INSIDE" and any(i["type"] in ("VARREF", "VARXREF") and any(d["type"] != "BASICDTYPE" for d in at_.get(i.get("varp"), {}).get("childDTypep", ())) and any("x" in digits(y) for v in at_.get(i.get("varp"), {}).get("valuep") or () for y in valued(v, at_)) for i in n.get("itemsp", [])): note("`inside` with an array that has digits x: for the standard they are equal to anything, for Verilator and here they are 0", n)
         if n["type"] == "CASE" and n.get("caseType") in ("CASE", "CASEZ", "CASEINSIDE") and any(set(digits(x)) & set("x" if n["caseType"] == "CASEZ" else "xz") for x in valued(n["exprp"][0], at_)): note("a `case` that looks at something with digits x or z: for the standard they are equal only to the same digits, for Verilator and here they are 0", n)
         if "z" in digits(n) and id(n) not in inside | silent:   # silent: with a pullup or a pulldown it is right, the other driver wins
-            note("a wire that may be left without a value (z): Verilator and this circuit give 0 there" if id(n) in driven else "a value with digits z: they are 0 for Verilator and here", n)
+            note("a wire that may be left without a value (z): Verilator and this circuit give 0 there, or what something else pulls it to (`tri1`, `pullup`)" if id(n) in driven else "a value with digits z: they are 0 for Verilator and here", n)
     inner = {i["loc"] for n in every if n["type"] == "INSIDE" for i in n.get("itemsp", [])}; arrays = {n["loc"] for n in every if n["type"] == "INSIDE" and not n["exprp"][0]["type"].startswith("CAST")}
     turned = {x["loc"] for n in every if n["type"].startswith("ASSIGN") for r in n.get("rhsp", []) if r["type"] in STILL or r["type"].startswith("CAST") for x in inner_of(r) if x["type"] in STREAMS}; chosen = [n for n in every if n["type"] == "INSIDE" or n["type"] == "CASE" and n.get("caseType") == "CASEINSIDE"]; powers = {n["loc"] for n in every if n["type"] == "POW"}; alone = {x["loc"] for n in every if n["type"].startswith("CAST") or n["type"] in ("SIGNED", "UNSIGNED") for v in n.values() if isinstance(v, list) for x in v if isinstance(x, dict) and x.get("type") == "POW"}; counts = {n["loc"]: n["rhsp"][0] for n in every if n["type"] == "ASSIGN" and n["lhsp"][0].get("name", "").startswith("__Vrepeat") and n["rhsp"][0]["loc"] != n["loc"] and n["rhsp"][0]["type"] not in ("CONST", "VARREF")}
     given = any(n["type"] in ("TASKREF", "FUNCREF") for n in every) and any(n["type"] == "VAR" and n.get("isFuncLocal", True) and n.get("direction") in ("OUTPUT", "INOUT") and not n.get("isPrimaryIO") for n in every)
@@ -219,9 +219,17 @@ def beside(t, first, at, note):
         if any(map(loose, (c["lhsp"][0], c["rhsp"][0]) if c["type"] == "CONCAT" else c["srcp"])) and ((w := kind(x)[0]) is None or w > 32 or (kind(c)[0] or 33) > 32): note(JOINED, c)
 
 
+def seen_outside(m):
+    """what is inside a package, without what is inside its functions and classes: nobody can use those names from outside"""
+    todo = [m]
+    while todo:
+        n = todo.pop(); yield n
+        if n["type"] not in ("FUNC", "TASK", "CLASS", "LET"): todo += [*parts(n)][::-1]
+
+
 def scopes(first, at, note):
     """names that Verilator looks for in another place than the standard: V3SymTable.cpp keeps the first of two imports, and a name used before it is declared takes that declaration, not the one outside"""
-    named_ = {"VAR", "TYPEDEF", "FUNC", "TASK", "CLASS"}; packages = {m["addr"]: {n["name"]: n for n in walk(m) if n["type"] in named_ | {"ENUMITEM"}} for m in first if m["type"] == "PACKAGE"}; unit = next((packages[m["addr"]] for m in first if m["type"] == "PACKAGE" and m["name"] == "$unit"), {})
+    named_ = {"VAR", "TYPEDEF", "FUNC", "TASK", "CLASS"}; packages = {m["addr"]: {n["name"]: n for n in seen_outside(m) if n["type"] in named_ | {"ENUMITEM"}} for m in first if m["type"] == "PACKAGE"}; unit = next((packages[m["addr"]] for m in first if m["type"] == "PACKAGE" and m["name"] == "$unit"), {})
     spot = lambda n: (n["loc"].split(",")[0], *map(int, n["loc"].split(",")[1].split(":")))   # noqa: E731
     for m in [m for m in first if m["type"] == "PACKAGE"] * 2:   # `export p::X`: a name that comes from another package; two times, for those that come from there too
         for x in parts(m):
@@ -233,7 +241,7 @@ def scopes(first, at, note):
         todo = [(m, (unit,) if m["name"] != "$unit" else ())]   # (node, {name: what it is} of each place around it, the nearest one last)
         while todo:
             n, around = todo.pop(); inside = parts(n)
-            if n["type"] in ("MODULE", "PACKAGE", "IFACE", "GENBLOCK", "GENFOR", "BEGIN", "FUNC", "TASK"):
+            if n["type"] in ("MODULE", "PACKAGE", "IFACE", "GENBLOCK", "GENFOR", "BEGIN", "FUNC", "TASK", "LET"):
                 brought, placed = {}, {}   # placed: the import that brings each name
                 for x in inside:
                     if x["type"] != "PACKAGEIMPORT": continue
@@ -290,7 +298,7 @@ def constant(first, live, imported):
         found_, todo = [], [(m, unit.new_child(), False)]   # (expression, {name: its variable, as seen from there}); body: inside of a function that is worked out before
         while todo:
             n, names, body = todo.pop(); inside = parts(n); body = body or id(n) in early
-            if n["type"] in ("MODULE", "PACKAGE", "IFACE", "GENBLOCK", "GENFOR", "BEGIN", "FUNC", "TASK"):
+            if n["type"] in ("MODULE", "PACKAGE", "IFACE", "GENBLOCK", "GENFOR", "BEGIN", "FUNC", "TASK", "LET"):
                 for x in sorted(inside, key=lambda x: x["name"] != "*" if x["type"] == "PACKAGEIMPORT" else 0):   # what is declared here comes before what `import pkg::D` brings, and that before `import pkg::*`
                     if x["type"] == "PACKAGEIMPORT" and x["addr"] in imported: mine = packages.get(imported[x["addr"]], {}); names = names.new_child(mine if x["name"] == "*" else {x["name"]: mine[x["name"]]} if x["name"] in mine else {})
                 names = names.new_child({x["name"]: x for x in inside if x["type"] == "VAR"})
@@ -2626,8 +2634,11 @@ def signed_bits(t, place):
 
 
 def intact(t, place, here):
-    """the index that is run still has all the operations of the one of the source: Verilator has taken away none of the bits that are cut"""
-    left = {x["type"] for x in walk(here)}; return not any(scaled(t.wide, y[0]) for y in cuts(t).get(place, ())) and all({x["type"] for x in walk(y[0])} - PLAIN <= left for y in cuts(t).get(place, ()))
+    """the index that is run still has all the operations of the one of the source: Verilator has taken away none of the bits that are cut. `y[k++]` has by now a variable of Verilator's own in the place of `k++`"""
+    left, own = {x["type"] for x in walk(here)}, any("__Vincrement" in x.get("name", "") for x in walk(here))
+
+    def kept(x): return {x["type"]}.union(*(kept(y) for y in parts(x))) if not own or x["type"] != "EXPRSTMT" else set().union(*(kept(y) for y in x.get("resultp", [])))
+    return not any(scaled(t.wide, y[0]) for y in cuts(t).get(place, ())) and all(kept(y[0]) - PLAIN <= left for y in cuts(t).get(place, ()))
 
 
 def constant_element(t, n):

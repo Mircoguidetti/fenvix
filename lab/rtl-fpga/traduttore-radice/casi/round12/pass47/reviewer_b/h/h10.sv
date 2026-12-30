@@ -1,0 +1,1 @@
+module h10(input logic clk, input logic [7:0] a, output logic [7:0] y); typedef struct {logic [3:0] a; logic [3:0] b [2];} s; s q; always_ff @(posedge clk) begin q.a <= a[3:0]; q.b[0] <= a[7:4]; q.b[1] <= q.b[0]; end assign y = {q.a, q.b[1]}; endmodule

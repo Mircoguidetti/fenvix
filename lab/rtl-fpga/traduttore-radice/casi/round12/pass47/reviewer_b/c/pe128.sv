@@ -1,0 +1,1 @@
+module pe128(input logic [127:0] i, output logic [7:0] n, output logic [127:0] s); always_comb begin n = 8'(128); for (int k = 0; k < 128; k++) if (i[k]) n = 8'(127 - k); end assign s = i << n; endmodule

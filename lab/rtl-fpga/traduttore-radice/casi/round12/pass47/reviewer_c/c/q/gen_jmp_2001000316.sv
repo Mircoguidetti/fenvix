@@ -1,0 +1,5 @@
+module q2001000316(input logic clk, input logic [3:0] a, b, input logic [1:0] s, input logic [2:0] last, output logic [11:0] o, output logic [3:0] ot, output logic [11:0] q);
+  function automatic logic [11:0] f(input logic [3:0] a, b, input logic [1:0] s, input logic [2:0] last); logic [2:0][3:0] y; logic [3:0] t; y = '0; t = '0; for (int i = 0; i < 3; i++) begin y[0] = 4'(b); if (!s[0]) begin if (a > b) break; if (y[2] == 4'(b)) begin if (!s[0]) continue; y[i] = 4'(a + b); end end case (s) 0: y[0] = 4'(a + b); 2: y[(2 - i)] = 4'(i); default: ; endcase for (int j = 0; j < 3; j++) begin t = 4'(i); case (s) 0: y[(2 - i)] = 4'(a + b); 2: if (y[(2 - i)] == 4'(b)) continue; default: ; endcase end  end  for (int i = 0; i < 3; i++) begin if (!s[0]) begin if (!s[0]) begin y[(2 - i)] = y[(2 - i)] + 4'(1); if (!s[0]) break; end else begin if (a > b) break; end if (!s[0]) break; end if (y[(2 - i)] == 4'(b)) break; for (int j = 0; j < 3; j++) begin if (!s[0]) continue; end  end f = {y[2], y[1], y[0]}; endfunction
+  assign o = f(a, b, s, last); assign ot = a ^ b;
+  always_ff @(posedge clk) q <= o;
+endmodule

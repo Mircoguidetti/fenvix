@@ -1,0 +1,1 @@
+module h33(input logic clk, input logic [7:0] a, output logic [7:0] y); class P #(int N = 4); static function logic [7:0] f(logic [7:0] x); return x + N; endfunction endclass always_ff @(posedge clk) y <= P#(9)::f(a); endmodule

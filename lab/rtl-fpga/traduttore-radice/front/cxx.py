@@ -39,7 +39,7 @@ class Reader:
         anywhere |= {x["varp"] for c in tree.at.values() if c["type"] == "CCALL" for y in c.get("argsp", []) for x in T.walk(y) if x["type"] == "VARREF" and x.get("access") != "RD"} if short else set()   # and those given to another function, that writes them there
         for f in (n for n in tree.at.values() if n["type"] == "CFUNC"):
             self.dirty = {}   # (local vector, word) -> its bits that still hold what was in memory
-            pieces = {x["varp"] for y in T.walk(f) if y["type"].startswith("ASSIGN") and "lhsp" in y and (y["lhsp"][0]["type"] != "VARREF" or any(z["type"] == "VARREF" and z["varp"] == y["lhsp"][0]["varp"] for z in T.walk(y["rhsp"][0]))) for x in T.walk(y["lhsp"][0]) if x["type"] == "VARREF"} if short else set()   # written here a piece at a time, on some path
+            pieces = {x["varp"] for y in T.walk(f) if y["type"].startswith("ASSIGN") and "lhsp" in y and (y["lhsp"][0]["type"] != "VARREF" or any(z["type"] == "VARREF" and z["varp"] == y["lhsp"][0]["varp"] for z in T.walk(y["rhsp"][0]))) for x in T.walk(y["lhsp"][0]) if x["type"] == "VARREF" and x.get("access") != "RD"} if short else set()   # written here a piece at a time, on some path
             self.fresh = {x["addr"] for x in T.walk(f) if x["type"] == "VAR" and x["addr"] in short} | (short - anywhere) | short & pieces   # the same for those of not more than 64 bits, until something is written in all of their bits
             self.stale = set()   # vectors of Verilator's own that nothing clears (`noReset`), written a piece at a time: what is past their width is what was in memory
             self.past = {}    # local vector -> the bits of its last word that are right, when what is above them may be anything
@@ -93,9 +93,8 @@ class Reader:
 
     def reads(self, n, x):
         """statement n reads what is inside of x"""
-        parts = {id(y["fromp"][0]) for y in T.walk(x) if y["type"] in ("SEL", "WORDSEL")}   # they take their own bits only; of a word `value` knows how many are right
-        for y in T.walk(x):
-            if y["type"] == "VARREF" and y.get("varp") in self.stale and id(y) not in parts: self.report(n, DIRTY)
+        for y, part in [(x, False), *((z, k == "fromp" and y["type"] in ("SEL", "WORDSEL")) for y in T.walk(x) for k, v in y.items() if v.__class__ is list for z in v if z.__class__ is dict)]:   # part: they take their own bits only; of a word `value` knows how many are right. Two that are equal may be the same node (tree.dumped)
+            if y["type"] == "VARREF" and y.get("varp") in self.stale and not part: self.report(n, DIRTY)
             if y["type"] == "VARREF": self.readers.setdefault(self.key(y["varp"]), set()).add((T.place(n), self.target))
 
     def width(self, n):

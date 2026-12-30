@@ -15,7 +15,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I sample.py RACCOLTA/CARTELLA DA-A SEME LAVORO` | un lotto a caso di una raccolta intera, un modulo per file; `exam.py REGISTRO...` fa i totali senza doppioni |
 | `python3 -I mutants.py QUANTI SEME [PARTE/PARTI] [PROCESSI] [FILE.v,ALTRO.v TOP]` | errori messi apposta nella traduzione: il banco li deve vedere |
 | `python3 -I regress.py [PARTE/PARTI] [PROCESSI]` | le prove a caso di N5 (`n5-clock/fuzz/esiti`): quello che oggi passa deve passare |
-| `python3 -I test_bounds.py [QUANTI] [SEME]` | i limiti che `graph.py` legge dalle condizioni, contro tutti i valori possibili |
+| `python3 -I test_bounds.py [QUANTI] [SEME]` | i limiti che `graph.py` legge dalle condizioni, e quello che `decided` (`execute.py`) dà per già deciso, contro tutti i valori possibili |
 | `python3 -I test_graph.py [QUANTI] [SEME]` | le semplificazioni di `graph.py` contro le operazioni semplici, su espressioni a caso |
 | `python3 -I blind.py [PARTE/PARTI] [PROCESSI] [FORMA...]` | ogni forma di confronto con ogni altra, sbagliata al limite o persa: dice quali sbagli il banco non vede |
 | `python3 -I unseen.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | fino a 24 sbagli in ogni circuito noto (confronti, somme, riporti, scelte, ordine delle scritture): dice quali il giudice non vede senza dirlo, e in che stato si vedrebbero |
@@ -37,7 +37,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I table.py [PARTE/PARTI] [PROCESSI] [FILE...] [-v] [-copies]` | (con `-copies`: ogni riga con un `localparam` in due copie con numeri diversi) le tabelle di `casi/tables/`: ogni forma in ogni posto del linguaggio, una riga per circuito, `quello che viene prima del modulo ||| quello che c'è dentro`, dove `y` è la forma ed `e` il valore giusto, 16 bit: dove il valore non è quello ci deve essere l'avviso |
 | `python3 -I by_value/constants.py DAL_SEME AL_SEME` (anche `running.py`, `functions.py`; `J=` processi) | espressioni a caso in tutti i posti dove serve un numero, mentre il circuito gira, e dentro le funzioni; il valore giusto lo calcola il programma secondo lo standard |
 | `python3 -I scale.py grid PRIMA QUANTE LATO [PROCESSI]` | griglie scritte in tanti modi da `gen_grid.py`, ognuna con LATO, 2 LATO e 4 LATO celle per lato: `SLOW` se il tempo o la memoria crescono più delle celle, `STOP` se solo una misura si ferma |
-| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 101 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato, o se la più grande passa 1 GB di memoria e la memoria cresce più del doppio |
+| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 104 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato, o se la più grande passa 1 GB di memoria e la memoria cresce più del doppio |
 | `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 

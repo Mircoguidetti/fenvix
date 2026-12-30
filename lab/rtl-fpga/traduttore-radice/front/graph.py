@@ -55,7 +55,7 @@ class Graph:
     room = None   # how many nodes, besides constants, may still be made: only inside of `inner`
 
     def __init__(self):
-        self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps, self.positions, self.alike = {}, 0, {}, {}, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
+        self.vast, self.made_of = set(), {}; self.index, self.nodes, self.nevers, self.unknown, self.parts, self.tops, self.bottoms, self.ends = {}, [], {}, 0, {}, {}, {}, {}; self.tables, self.cells, self.numbers, self.steps, self.positions, self.alike = {}, 0, {}, {}, {}, {}; self.leaves, self.ranges, self.known, self.surely, self.abouts = {}, {}, {}, {}, {}
         self.folded = {}   # the comparisons, and the conditions that go together, that turned out to be always the same
         self.holding, self.held = bytearray(), False   # for each node, 1 if one of its leaves is the old value of a latch ("held")
 
@@ -418,19 +418,22 @@ class Graph:
 
     def under(self, node):
         """the leaves of a node, or None if they have more bits than can be tried, or one of them is an element of an array or a value that was kept. It stops as soon as it knows: a condition of a path may stand on half of the circuit"""
-        out, seen, stack, most = set(), set(), [node], 2 * TRIED
+        if node in self.vast: return None
+        out, seen, stack, most = set(), set(), [node], 2 * TRIED; self.vast.add(node)   # vast: the nodes with too many bits under them, and so what is made of them
         while stack:
             i = stack.pop()
             if i in seen: continue
             seen.add(i); op, _, args, _ = self.nodes[i]
-            if op in ("memr", "aref", "sampled"): return None
+            if op in ("memr", "aref", "sampled") or i != node and i in self.vast: return None
             if op != "const" and not args:
+                if self.width(i) > TRIED: return None   # an input of thousands of bits: the rest does not matter
                 out.add(i)
                 if len(out) >= most:
                     if self.spread(tuple(sorted(out)))[1] > TRIED: return None
                     most *= 2
             stack += args
-        return out
+        if self.spread(tuple(out))[1] > TRIED: return None
+        self.vast.discard(node); return out
 
     def hopeless(self, node, deep=4):
         """True if what is known already is enough to say that a 1 bit node is surely 0: a condition of a path is often made of others that `never` has looked at, and of something that has too many leaves to be tried"""
@@ -459,17 +462,28 @@ class Graph:
         if i not in self.abouts: leaves = frozenset(self.under(i) or ()); self.abouts[i] = leaves, frozenset(self.piece(x)[0] for x in leaves)
         return self.abouts[i]
 
+    def conditions(self, path):
+        """the conditions that a path is made of: a grid in one loop asks for them at every write, and they are nearly always the same"""
+        if path not in self.made_of:
+            out, stack, seen = {}, [path], set()
+            while stack:
+                i = stack.pop()
+                if i in self.made_of: out.update(dict.fromkeys(self.made_of[i]))
+                elif self.nodes[i][0] != "and": out[i] = None
+                elif i not in seen: seen.add(i); stack += self.nodes[i][2]
+            if len(out) > 2 * TRIED ** 2: return out   # not kept: there may be thousands of paths, each one longer than the one before
+            self.made_of[path] = tuple(out)
+        return self.made_of[path]
+
     def within(self, path, node):
         """(smallest, largest) value of a node where `path`, 1 bit, is 1. Of a path made of more conditions, only those that say something about the variables of the node count, as long as all the values can be tried"""
         key = path, node
         if key not in self.ranges:
-            few = self.few(node); parts, stack, low, high = [], [path], *self.ranged(path, node)
+            few = self.few(node); parts, low, high = [], *self.ranged(path, node)
             if few:
                 mine = self.about(node)[1]; whole, leaves = node, self.about(node)[0]
-                while stack:
-                    i = stack.pop()
-                    if self.nodes[i][0] == "and": stack += self.nodes[i][2]
-                    elif self.value(i) is None and (a := self.about(i)[1]) & mine: parts.append((bool(a - mine), len(a), i))
+                for i in self.conditions(path):
+                    if self.value(i) is None and (a := self.about(i)[1]) & mine: parts.append((bool(a - mine), len(a), i))
                 parts, held = [i for *_, i in sorted(parts)], None
                 for i in parts:   # first those about nothing else
                     more = self.about(i)[0]
@@ -726,7 +740,7 @@ class Graph:
         while stack:
             i = stack[-1]; op, w, args, numbers = self.nodes[i]; most = ones(w)
             if i in top: stack.pop(); continue
-            missing = [a for a in args if a not in top] if op in ("concat", "mux", "and", "or", "xor", "add", "mul", "extract", "divu", "modu", "sub") else []
+            missing = [a for a in args if a not in top] if op in ("concat", "mux", "and", "or", "xor", "add", "mul", "extract", "divu", "modu", "divs", "mods", "shrs", "sub") else []
             if missing: stack += missing; continue
             h = [top.get(a, 0) for a in args]; r = most
             if op == "const": r = numbers[0]
@@ -742,6 +756,8 @@ class Graph:
             elif op == "extract": r = h[0] >> numbers[0]
             elif op == "divu": r = h[0] // max(self.value(args[1]) or 1, 1)
             elif op == "modu" and self.value(args[1]): r = min(h[0], self.value(args[1]) - 1)
+            elif op in ("divs", "mods") and h[0] < 1 << w - 1 and 0 < (k := self.value(args[1]) or 0) < 1 << w - 1: r = h[0] // k if op == "divs" else min(h[0], k - 1)   # `(int'(p) + i) % N`: neither side is ever negative
+            elif op == "shrs" and h[0] < 1 << w - 1: r = h[0] >> (self.value(args[1]) or 0)
             top[i] = r if r <= most else most; stack.pop()
         return top[node]
 

@@ -725,3 +725,10 @@ round12/pass27/rows_c/t16_7.sv:t16_7	race: two processes, or a wire and who read
 round12/pass27/rows_c/t16_4.sv:t16_4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
 round12/pass43/reviewer_c/dd/u.sv:u4	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
 round12/pass43/reviewer_c/e/sg.sv:sg	Icarus: an element of a `logic signed [1:0][3:0]` has no sign for the standard (7.4.1), one of a type that is signed by itself has it: Icarus does the opposite
+round12/pass44/own/h.sv:h4	Icarus: `always @(a)` does not run before a changes; the inputs start as they are
+round12/pass45/reviewer_a/m/e6.sv:t211	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
+round12/pass45/reviewer_a/m/e6.sv:t212	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
+round12/pass43/reviewer_c/s/s24.sv:s24	Icarus: a field of a packed struct inside another one
+round12/pass43/reviewer_c/x/x05.sv:x05	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass27/rows_c/t16_22.sv:t16_22	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass42/own/fire.sv:fi1	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose

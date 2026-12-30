@@ -1,0 +1,1 @@
+module h01(input logic clk, input logic [7:0] a, output logic [7:0] y); logic [7:0] p [0:3]; assign p[0] = a; always_ff @(posedge clk) for (int i = 1; i < 4; i++) p[i] <= p[i-1]; assign y = p[3]; endmodule

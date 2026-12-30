@@ -1,0 +1,1 @@
+module h18(input logic clk, input logic [3:0] a, output logic [6:0] seg); localparam logic [6:0] T [16] = '{7'h3f, 7'h06, 7'h5b, 7'h4f, 7'h66, 7'h6d, 7'h7d, 7'h07, 7'h7f, 7'h6f, 7'h77, 7'h7c, 7'h39, 7'h5e, 7'h79, 7'h71}; assign seg = ~T[a]; endmodule

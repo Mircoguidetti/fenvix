@@ -177,6 +177,19 @@ always_comb begin for (int i = 0; i < {k}; i++) begin mi[i] = 0; mo[i] = 0; end 
 always_ff @(posedge clk) begin g <= acc; for (int i = 0; i < {k}; i++) if (rst) begin gp[i] <= 0; ap[i] <= 0; end else for (int o = 0; o < {k}; o++) if (acc[i][o]) begin ap[i] <= (o + 1) % {k}; gp[o] <= (i + 1) % {k}; end end
 endmodule
 """)(side(n))),
+    "an arbiter with arrays of bits written with = in a clocked process": (8192, lambda n: (lambda k: f"""module t(input clk, rst, input [{k-1}:0][{k-1}:0] rq, input [{k-1}:0][31:0] d, output logic [{k-1}:0][{k-1}:0] g, output logic [{k-1}:0][31:0] q);
+  logic [{(k-1).bit_length()-1}:0] ptr [{k}]; logic busy [{k}]; logic gr [{k}][{k}];
+  always_ff @(posedge clk) begin for (int i = 0; i < {k}; i++) begin busy[i] = 0; for (int o = 0; o < {k}; o++) gr[o][i] = 0; end
+    for (int o = 0; o < {k}; o++) for (int j = 0; j < {k}; j++) begin automatic logic [{(k-1).bit_length()-1}:0] i; i = ptr[o] + {(k-1).bit_length()}'(j); if (rq[i][o] && !busy[i]) begin gr[o][i] = 1; busy[i] = 1; q[o] <= d[i]; ptr[o] <= rst ? 0 : i + 1; break; end end
+    for (int o = 0; o < {k}; o++) for (int i = 0; i < {k}; i++) g[o][i] <= gr[o][i]; end
+endmodule
+""")(round(n ** (1 / 3)))),   # the work is that of the cube of the side
+    "accumulators written with = in a clocked process, that reads a row of them": (1024, lambda n: (lambda k: f"""module t(input clk, rst, clr, en, input [{k-1}:0][7:0] a, b, input [{k.bit_length()-2}:0] r, output logic [{k-1}:0][23:0] q); logic [23:0] acc [{k}][{k}];
+  always_ff @(posedge clk) begin for (int i = 0; i < {k}; i++) for (int j = 0; j < {k}; j++) begin if (clr) acc[i][j] = 0; if (en) acc[i][j] = acc[i][j] + a[i] * b[j]; if (rst) acc[i][j] = 0; end
+    for (int j = 0; j < {k}; j++) q[j] <= acc[r][j]; end
+endmodule
+""")(side(n))),
+    "a table written with `case`, in each of many copies of a module": (100, lambda n: "module box(input logic [7:0] a, output logic [7:0] y); always_comb case (a) " + " ".join(f"8'd{k}: y = 8'd{k * 167 + 91 & 255};" for k in range(256)) + f" endcase endmodule\nmodule t(input clk, input [{n-1}:0][7:0] d, output logic [{n-1}:0][7:0] q); for (genvar i = 0; i < {n}; i++) begin : g logic [7:0] y; box u(d[i] ^ q[i], y); always_ff @(posedge clk) q[i] <= y; end endmodule\n"),
     "a systolic array, one process for each cell": (256, lambda n: (lambda k: f"""module t #(parameter R = {k}, C = {k}) (input logic clk, rst_n, input logic [R-1:0] ren, input logic clr, drain, input logic signed [7:0] a [R], b [C], output logic signed [31:0] o [C]);
   logic signed [7:0] ah [R][C+1], bv [R+1][C]; logic signed [31:0] acc [R+1][C]; logic cl [R][C+1], dr [R][C+1];
   for (genvar r = 0; r < R; r++) begin : gr
