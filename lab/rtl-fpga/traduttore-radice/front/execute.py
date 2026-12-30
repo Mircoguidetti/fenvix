@@ -338,7 +338,7 @@ class Runner:
         - a value of 32 bits shifted left by 32 or more for a wider result (undefined in C++, 0 here);
         - `~(a != b) >> n` and `-(a != b) < c` on 32 bits, where Verilator 5.054 is wrong: in its C++ such a value is an `int`, and when it is negative ones come in from
           the left and it is less than zero (the standard wants a number without sign, as here)"""
-        self.junk, self.asked = junk, {}   # asked: see `grown`
+        self.junk, self.asked, self.made = junk, {}, (None, ())   # asked: see `grown`; made: see `surely`
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.columns = {}     # Netlist.columns
@@ -535,16 +535,20 @@ class Runner:
 
     def surely(self, cond, path):
         """cond is one of the conditions that make up the path"""
-        g, known, left = self.g, {}, [200]
-        if g.value(cond) == 1: return True
+        if self.g.value(cond) == 1 or cond == path or self.g.value(path) == 0: return True
+        if self.made[0] != path: self.made = path, self.makes(path)   # the same path asks for many conditions, one after the other: the writes of `busy[k]` in an allocator
+        return cond in self.made[1]
+
+    def makes(self, path):
+        """the conditions that are true where the path is. What two paths have done is on `a | b`, or on `c ? a : b`"""
+        g, known, left = self.g, {}, [400]
 
         def leads(i):
-            """where i is true cond is too. What two paths have done is on `a | b`, or on `c ? a : b`"""
-            if i == cond or g.value(i) == 0: return True
-            if i not in known:
-                known[i] = False; left[0] -= 1; op, _, args, _ = g.nodes[i]
-                if left[0] > 0: known[i] = any(map(leads, args)) if op == "and" else all(map(leads, args)) if op == "or" else op == "mux" and all(map(leads, args[1:]))
-            return known[i]
+            if i in known: return known[i]
+            known[i] = {i}; left[0] -= 1; op, _, args, _ = g.nodes[i]
+            if left[0] <= 0 or op not in ("and", "or", "mux"): return known[i]
+            ways = [leads(a) for a in (args[1:] if op == "mux" else args) if g.value(a) != 0]
+            known[i] = {i}.union(*ways) if op == "and" else {i} | (set.intersection(*ways) if ways else set()); return known[i]
         return leads(path)
 
     def choose(self, values, address):

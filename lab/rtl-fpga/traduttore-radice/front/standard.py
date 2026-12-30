@@ -2319,12 +2319,14 @@ def still(t, leaf=lambda *_: None):
         """the variables of what never changes in a chain of the same operator, or in a part of `{b, k}`: Verilator brings it out, beside what is at the side of the whole chain (`(a | k) << x` is `a << x | k << x`,
         `(a >> k) >> x` is `a >> k + x`, `x ^ {b, k}` is `{x ^ b, x ^ k}`)"""
         if z["addr"] not in pulled:
-            shifts = ("SHIFTL", "SHIFTR", "SHIFTRS"); kinds = {*(shifts if z["type"] in shifts else (z["type"],)), "CONCAT"}; todo, out = [z] if z["type"] in ("AND", "OR", "XOR", "ADD", "SUB", "MUL", "MULS", "CONCAT", *shifts) else [], set()
+            shifts = ("SHIFTL", "SHIFTR", "SHIFTRS"); start = z
+            while z["type"] in ("REPLICATE", "EXTEND", "EXTENDS"): z = (z.get("srcp") or z["lhsp"])[0]   # `({b, k})` is a REPLICATE of one time
+            kinds = {*(shifts if z["type"] in shifts else (z["type"],)), "CONCAT"}; todo, out = [z] if z["type"] in ("AND", "OR", "XOR", "ADD", "SUB", "MUL", "MULS", "CONCAT", *shifts) else [], set()
             while todo:
                 for i in parts(todo.pop()):
                     if i["type"] in kinds: todo.append(i)
                     elif (read := gather(i)[0]): out.add(read)
-            pulled[z["addr"]] = frozenset(out)
+            z = start; pulled[z["addr"]] = frozenset(out)
         return pulled[z["addr"]]
 
     def anywhere(n, above):

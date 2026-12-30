@@ -193,8 +193,8 @@ class Netlist:
         hasty = [p for p in self.edge if id(p) not in self.begun_ids and any(s.kind != "POS" and self.worked_out(s) and self.g.nodes[s.free][0] not in ("clock", "in") for s in p.senses)] if self.tree.hasty else ()
         if hasty: out.append((f"a process that starts when a signal made by logic changes, or goes down (`wire w = a != 0; always @(w) ...`): the usual Verilator may start it once more at the very beginning, because it looks at the signal before it has worked out all of it: {some(place(p.node) for p in hasty)}", written(hasty), {""}))
         if self.defaulted: out.append((f"a variable that where it is declared (`logic r = e;`) reads a port that is connected and has a default, or a variable that an instance drives: it starts from that default, or from the value written there, for Verilator and here; for the standard it never can: {first(self.defaulted)}", set()))
-        shared = self.shared_starts()
-        if shared: out.append((f"variables connected through a port, and one of them has a value where it is declared, or in an `initial` (`logic w = 1'b1; sub u(.q(w));`, `input logic e = 1'b1`): for the usual Verilator, and with -O0, they are one variable, that starts from that value; with public variables, and here, each one starts from its own; for the standard the default of a port counts only when nothing is connected: {first(self.names[v] for v in shared)}", shared, {"", "only with -O0"}))
+        shared, moved = self.shared_starts()
+        if shared: out.append((f"variables connected through a port, and one of them has a value where it is declared, or in an `initial` (`logic w = 1'b1; sub u(.q(w));`, `input logic e = 1'b1`): for the usual Verilator, and with -O0, they are one variable, that starts from that value; with public variables, and here, each one starts from its own; for the standard the default of a port counts only when nothing is connected: {first(self.names[v] for v in shared)}", moved, {"", "only with -O0"}))
         lost, waiting = self.lost_starts()
         if lost: out.append((f"processes that start before the first clock edge with -O0, because their signal is active from the beginning; the usual Verilator knows that it never changes and takes them away: {first({x for x, _ in lost})}", {v for _, vs in lost for v in vs}, {"only with -O0"}))
         if never := [(x, vs) for x, vs, late in waiting if not late]: out.append((f"a process whose signals never change (`wire w = a & !a, z = 0; always @(w or posedge z) ...`): the usual Verilator, and this circuit, run it at the beginning, with -O0 it never runs: {first({x for x, _ in never})}", {v for _, vs in never for v in vs}, {"only with -O0"}))
@@ -679,7 +679,7 @@ class Netlist:
 
     def shared_starts(self):
         """the variables that a port connects, whole, with one that has another value at the beginning: Verilator makes one variable of them, unless they are public. Logic writes over that value before anybody reads it,
-        but not where nothing drives the bits"""
+        but not where nothing drives the bits; and what starts a process remembers the value from before the logic. Second: the variables where it can be seen"""
         side = lambda x: x[0]["varScopep"] if x and x[0]["type"] == "VARREF" else None   # noqa: E731
         ports = {x["loc"] for x in walk(self.tree.written()) if x["type"] == "VAR" and x.get("direction") in ("INPUT", "OUTPUT", "INOUT")}; sources = {}   # with public variables a port stays a variable of its own
         above = lambda v: self.names[v].rpartition(".")[0]   # noqa: E731
@@ -702,7 +702,12 @@ class Netlist:
         def other(root, v):
             """v starts from something else than what drives it. An input of the circuit is written over, at the first call of eval()"""
             return v != root and (x := begins(v)) is not None and (root in self.inputs or x != (begins(root) or ({} if self.shape(v).dims else 0)))
-        return set().union(*(vs for root, vs in groups.items() if (root in self.inputs or root in self.registers or root in self.latches or root not in self.by_variable or root in loose) and any(other(root, v) for v in vs)))
+        groups = {root: vs for root, vs in groups.items() if any(other(root, v) for v in vs)}; g = self.g
+        kept = set().union(*(vs for root, vs in groups.items() if root in self.inputs or root in self.registers or root in self.latches or root not in self.by_variable or root in loose)); made = set().union(*groups.values()) - kept; begun, seen = set(), set()
+        for p in self.edge if made else ():
+            asked = {g.nodes[i][3][0] for s in p.senses for i in g.support(s.node) if g.nodes[i][0] in ("ref", "aref")} & made
+            if asked: begun |= set(p.runner.writes); seen |= {v for vs in groups.values() if vs & asked for v in vs}
+        return kept | seen, kept | begun
 
     def early_reads(self):
         """[(place, variables)] of the `initial` that with -O0 read a wire: Verilator has seen that it never changes, and has put its value there, but with -O0 the `initial` may run before the wire has it"""
