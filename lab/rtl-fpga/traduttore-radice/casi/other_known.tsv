@@ -672,3 +672,49 @@ round12/pass37/reviewer_a/ai/scan.sv:scan	race: a clock chosen by an input that 
 round12/pass37/reviewer_b/gen2/k122.sv:k122	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/pass37/reviewer_b/gen2/k35.sv:k35	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
 round12/run41/case_500002299.sv:case_500002299	Icarus: `foreach` over a packed vector goes from the last place to the first
+round12/pass26/reviewer_c/s13.sv:s13	race: a clock that goes through a `?:` chosen by an input that changes in the same instant: a passing value
+round12/pass29/reviewer_a/x/y9_199.sv:y9_199	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass29/reviewer_a/y/y55.sv:y55	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass41/reviewer_a/a/df.sv:df5	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass41/reviewer_a/a/df.sv:df6	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_a/h/n4.sv:e1	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_a/a2_other_forms.sv:b1	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass30/reviewer_b/b/x3.sv:t	Icarus: an index past the end of a dimension reads the next row
+round12/pass30/reviewer_b/b/x4.sv:t	Icarus: an index past the end of a dimension reads the next row
+round12/pass30/reviewer_c/h_1800060092.sv:mcase_1800060092	Icarus: the default of a port (`input [69:0] p0 = ~D`) is worked out with the D of the module that is around; 23.2.2.4 says with the one of the module where it is written
+round12/pass32/reviewer_c/a3/q12gen.sv:t	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass36/reviewer_b/c/j4.sv:j4	Icarus: `foreach` on [7:0] goes from 0 to 7
+round12/pass36/reviewer_c/c/d3.sv:d3	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass38/reviewer_a/ck/a.sv:k7	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass37/reviewer_b/gen2/k66.sv:k66	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass37/reviewer_c/a/cg.sv:cgtop	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass41/reviewer_a/a/de.sv:de4	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_a/h/n4.sv:e5	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div1.sv:e1	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div1.sv:e2	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div2.sv:f1	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div2.sv:f3	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div3.sv:g2	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div3.sv:g3	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div3.sv:g5	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/div4.sv:h1	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/gb2.sv:b2	x: a division by 0 is x for the standard, and so is what is made of it; it is 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/gg.sv:e1	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/gg.sv:e4	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/ow3.sv:p1	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/ow3.sv:p2	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/ow3.sv:p3	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/ow3.sv:p4	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/ow3.sv:p7	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/own.sv:o3	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/own.sv:o4	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass38/reviewer_c/p3/rstsync.sv:rstsync	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass39/reviewer_b/g/g4.sv:t	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass40/reviewer_c/puliti/b04.sv:b04	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass39/reviewer_a/a/h1.sv:h5	start: a reset, or a divided clock, that goes from x to 0 at time 0 is an edge for Icarus, not for Verilator, that starts from 0
+round12/pass39/reviewer_a/a/h1.sv:h10	start: the order at time 0, or a process that Verilator runs once at the beginning and the standard does not
+round12/pass41/reviewer_a/a/de.sv:de1	Icarus: `foreach` on [7:0] goes from 0 to 7
+round12/pass41/reviewer_a/a/n5.sv:q6	Icarus: the sign of an element of a packed array
+round12/pass42/reviewer_b/n/wr.sv:w3	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass42/reviewer_b/n/wr.sv:w4	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)
+round12/pass42/reviewer_b/n/wr.sv:w6	x: an index past the end is x for the standard, Verilator and this circuit read another place (section 3 of the plan)

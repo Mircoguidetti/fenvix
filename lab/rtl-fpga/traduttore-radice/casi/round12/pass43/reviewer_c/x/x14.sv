@@ -1,0 +1,2 @@
+module x14(input clk, sclk, mosi, cs_n, output reg [7:0] r, output reg v, output miso); // SPI slave oversampled + direct
+ reg [2:0] s; reg [7:0] sh; reg [2:0] n; always @(posedge clk) begin s <= {s[1:0], sclk}; v <= 0; if (cs_n) n <= 0; else if (s[2:1] == 2'b01) begin sh <= {sh[6:0], mosi}; n <= n + 1; if (n == 7) begin r <= {sh[6:0], mosi}; v <= 1; end end end reg o; always @(negedge sclk or posedge cs_n) if (cs_n) o <= 0; else o <= sh[7]; assign miso = cs_n ? 1'bz : o; endmodule

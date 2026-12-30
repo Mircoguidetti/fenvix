@@ -1,0 +1,2 @@
+module q12(input clk, rst_n, input v, input [4:0] rs, rd, input [31:0] wd, output logic [31:0] q, output logic [31:0] bz); // int regfile w/ x0 & scoreboard bitvector ops
+ logic [31:1][31:0] x; always_ff @(posedge clk or negedge rst_n) if (!rst_n) x <= '0; else if (v && rd != 0) x[rd] <= wd; assign q = rs == 0 ? '0 : (v && rs == rd) ? wd : x[rs]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) bz <= '0; else bz <= (bz | (32'(v) << rd)) & ~(32'(!v) << rs) & ~32'b1; endmodule

@@ -1,0 +1,1 @@
+module b05(input clk, input [15:0] a, b, input [1:0] f, output reg [31:0] r); reg [31:0] pipe [1:0]; always @(posedge clk) begin case (f) 2'b00: pipe[0] <= a * b; 2'b01: pipe[0] <= $signed(a) * $signed(b); 2'b10: pipe[0] <= $signed(a) * b; 2'b11: pipe[0] <= {a, b}; endcase pipe[1] <= pipe[0]; r <= pipe[1]; end endmodule

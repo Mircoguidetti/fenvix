@@ -1,0 +1,1 @@
+module a2(input clk, input [3:0] a, input [7:0] d [16], output logic [7:0] q [16], output logic [7:0] y); logic [7:0] v [16]; logic [7:0] t; always_comb begin v = d; for (int s=0;s<4;s++) for (int i=0;i<15;i++) if (v[i] > v[i+1]) begin t = v[i]; v[i] = v[i+1]; v[i+1] = t; end end always_ff @(posedge clk) q <= v; assign y = v[a]; endmodule

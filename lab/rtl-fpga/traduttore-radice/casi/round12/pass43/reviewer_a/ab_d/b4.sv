@@ -1,0 +1,1 @@
+module b4(input clk, input [1:0] we, input [1:0][3:0] be, input [1:0][2:0] a, input [1:0][31:0] d, output logic [31:0] q); logic [3:0][7:0] m [8]; for (genvar p=0;p<2;p++) for (genvar b=0;b<4;b++) always_ff @(posedge clk) if (we[p] && be[p][b]) m[a[p]][b] <= d[p][b*8+:8]; assign q=m[a[0]]; endmodule

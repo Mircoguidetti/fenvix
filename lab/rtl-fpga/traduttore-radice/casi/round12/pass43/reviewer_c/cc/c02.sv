@@ -1,0 +1,2 @@
+module c02 #(parameter N=4)(input clk, rst_n, input v, input [7:0] d, input r, output rdy, output ov, output [7:0] q); // valid chain [N:0], ready comb chain, stage regs with bubble collapse
+ logic [N:0] vld; logic [N:0] rd; logic [N:0][7:0] x; assign vld[0]=v, x[0]=d, rd[N]=r; assign rdy=rd[0], ov=vld[N], q=x[N]; genvar i; for (i=0;i<N;i++) begin assign rd[i] = rd[i+1] | ~vld[i+1]; always_ff @(posedge clk or negedge rst_n) if (!rst_n) vld[i+1] <= 0; else if (rd[i]) vld[i+1] <= vld[i]; always_ff @(posedge clk) if (rd[i] & vld[i]) x[i+1] <= x[i] + 8'(i); end endmodule

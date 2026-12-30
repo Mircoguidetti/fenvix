@@ -1,0 +1,1 @@
+module g4(input ca, cb, sel, input [7:0] d, output logic [7:0] q, output logic [3:0] n); logic ea, eb; always_ff @(negedge ca) ea <= ~sel & ~eb; always_ff @(negedge cb) eb <= sel & ~ea; wire ck = (ca & ea) | (cb & eb); always_ff @(posedge ck) begin q <= d; n <= n+1; end endmodule

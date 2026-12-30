@@ -1,0 +1,1 @@
+module x08(input clk, rst_n, sft, input [7:0] d, output reg [7:0] q, output reg z); wire rn = rst_n & ~z; always @(posedge clk) z <= sft; always @(posedge clk or negedge rn) if (!rn) q <= 8'h11; else q <= q + d; endmodule

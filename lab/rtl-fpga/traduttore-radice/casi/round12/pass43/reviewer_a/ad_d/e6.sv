@@ -1,0 +1,1 @@
+module e6(input clk, input en, input [1:0] a, input [7:0] d, output logic [7:0] y); logic [7:0] n [4]; always_latch if (en) begin n[a] = d; if (d[0]) n[a][7] = 0; if (d[1]) n[2] = n[a]; else n[2][3:0] = d[7:4]; end assign y = n[2]^n[a]; endmodule

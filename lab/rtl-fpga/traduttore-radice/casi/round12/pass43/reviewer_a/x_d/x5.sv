@@ -1,0 +1,3 @@
+module x5(input clk, rst, input [3:0] v, input [3:0][1:0] dst, input [3:0][15:0] d, input [3:0] rdy, output logic [3:0] ov, ack, output logic [3:0][15:0] o); // xbar with rr
+ logic [3:0][1:0] ptr; logic [3:0][3:0] g; always_comb begin g='0; o='0; ov='0; ack='0; for (int t=0;t<4;t++) for (int k=0;k<4;k++) begin automatic logic [1:0] s = ptr[t] + 2'(k); if (!ov[t] && v[s] && dst[s]==t) begin ov[t]=1; g[t][s]=1; o[t]=d[s]; ack[s]=rdy[t]; end end end
+ always_ff @(posedge clk) if (rst) ptr<='0; else for (int t=0;t<4;t++) if (ov[t] & rdy[t]) for (int s=0;s<4;s++) if (g[t][s]) ptr[t] <= 2'(s+1); endmodule

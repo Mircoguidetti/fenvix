@@ -1,0 +1,1 @@
+module z12(input clk, rst, input [9:0] h, output reg [9:0] x, output reg hs, output reg [3:0] st); parameter A=640, B=16, C=96, D=48; always @(posedge clk) if (rst) x <= 0; else if (x == A+B+C+D-1) x <= 0; else x <= x + 1'd1; always @(posedge clk) hs <= ~(x >= A+B && x < A+B+C); always @(posedge clk) st <= (h > x) + (h == x)*2 + (h - x > 100)*4 + (~h > x)*8; endmodule

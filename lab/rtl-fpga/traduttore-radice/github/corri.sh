@@ -37,6 +37,7 @@ while read -r elenco modo quanti seme; do
   if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == blind || "$elenco" == starts ]]; then python3 -I "$RADICE/front/$elenco.py" "$1/$2" 4 || esito=1; continue; fi
+  if [[ "$elenco" == scale && "$modo" == grid ]]; then set -- "$1" "$2" $seme; python3 -I "$RADICE/front/scale.py" grid "$(( quanti + $1 * $3 ))" "$3" "$4" 2 || esito=1; continue; fi   # "scale grid FIRST COUNT SIDE" (COUNT for each part): grids written in many ways, at three sizes
   if [[ "$elenco" == scale ]]; then python3 -I "$RADICE/front/scale.py" "$1/$2" 2 || esito=1; continue; fi
   if [[ "$elenco" == unseen ]]; then python3 -I "$RADICE/front/unseen.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi   # "unseen COUNT SEED"
   if [[ "$elenco" == misread ]]; then python3 -I "$RADICE/front/misread.py" "$modo" "$quanti" $seme "$1/$2" 4 || esito=1; continue; fi   # "misread COUNT SEED" or "misread memory COUNT SEED"

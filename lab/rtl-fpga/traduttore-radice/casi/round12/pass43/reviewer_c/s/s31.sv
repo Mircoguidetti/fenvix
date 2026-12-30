@@ -1,0 +1,2 @@
+`define REG(n, w) logic [w-1:0] n``_q, n``_d; always_ff @(posedge clk) if (rst) n``_q <= '0; else n``_q <= n``_d;
+module s31(input clk, rst, input [7:0] d, output [7:0] q); `REG(cnt, 8) `REG(st, 2) always_comb begin cnt_d = cnt_q; st_d = st_q; case (st_q) 0: if (d[0]) st_d = 1; 1: begin cnt_d = cnt_q + d; st_d = 2'd2; end 2: st_d = cnt_q[7] ? 2'd3 : 2'd0; 3: begin cnt_d = '0; st_d = 0; end endcase end assign q = cnt_q; endmodule

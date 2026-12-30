@@ -1,0 +1,1 @@
+module y1(input signed [15:0] x, output [15:0] a, output [7:0] b, output [3:0] c, output [31:0] e); logic signed [3:0][3:0] v; assign v=x; assign a = 16'(v); assign c = v[1]; assign b = 8'(v); assign e = 32'(16'(v)); endmodule

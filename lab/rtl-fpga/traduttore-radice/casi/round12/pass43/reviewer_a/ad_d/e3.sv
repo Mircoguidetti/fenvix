@@ -1,0 +1,1 @@
+module e3(input clk, input [3:0] s, input [3:0][7:0] d, input [1:0] a, output logic [7:0] y); logic [7:0] n [4]; always_ff @(posedge clk) for (int i=0;i<4;i++) begin if (s[i]) begin n[i][7:4] = d[i][3:0]; if (d[i][0]) n[i][3:0] = n[i][7:4]; end else begin n[i][5:2] = d[i][7:4]; if (s[a]) n[i][7:6] = n[i][3:2]; end y <= n[i] + n[(i+1)%4]; end endmodule

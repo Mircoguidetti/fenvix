@@ -1,0 +1,1 @@
+module y06 #(parameter N=32, D=256, W=256)(input clk, input [N-1:0] we, input [N-1:0][$clog2(D)-1:0] a, input [N-1:0][W-1:0] d, output logic [N-1:0][W-1:0] q); for (genvar i=0;i<N;i++) begin: b (* ram_style="block" *) logic [W-1:0] m [D]; always_ff @(posedge clk) begin if (we[i]) m[a[i]] <= d[i]; q[i] <= m[a[i]]; end end endmodule

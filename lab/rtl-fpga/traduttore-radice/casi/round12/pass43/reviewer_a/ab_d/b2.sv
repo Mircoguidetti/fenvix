@@ -1,0 +1,1 @@
+module b2(input [1:0] clk, input [1:0] en, we, input [1:0][3:0] be, input [1:0][2:0] a, input [1:0][31:0] d, output logic [1:0][31:0] q); logic [31:0] m [8]; for (genvar p=0;p<2;p++) always_ff @(posedge clk[p]) if (en[p]) begin if (we[p]) for (int b=0;b<4;b++) if (be[p][b]) m[a[p]][b*8+:8] <= d[p][b*8+:8]; q[p] <= m[a[p]]; end endmodule

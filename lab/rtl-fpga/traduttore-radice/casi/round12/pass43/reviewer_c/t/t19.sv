@@ -1,0 +1,2 @@
+module t19(input clk, rst, input [7:0] a, output logic [15:0] ps); // running checksum ones-complement; parity trees; real width param from package function clog2 handwritten
+ function integer clogb2; input integer v; begin v = v - 1; for (clogb2=0; v>0; clogb2=clogb2+1) v = v >> 1; end endfunction localparam L = clogb2(300); reg [L-1:0] c; always @(posedge clk) if (rst) begin ps <= 0; c <= 0; end else begin {c} <= c + 1'b1; ps <= ps + {8'h0, a} + (({1'b0,ps} + {9'h0, a}) >> 16); if (c == 299) begin c <= 0; ps <= 16'hffff; end end endmodule

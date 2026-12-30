@@ -1,0 +1,1 @@
+module y8(input clk, rst, ld, input [7:0] d, input [3:0] b, output logic [7:0] q, output logic [7:0] z); function [7:0] f(input [7:0] x); f = x ^ {4'd0,b}; endfunction wire [7:0] w = d + 1; logic [7:0] tmp; always @(posedge clk or posedge ld) if (ld) begin tmp = f(w); q <= tmp; end else q <= q + 1; assign z = q; endmodule

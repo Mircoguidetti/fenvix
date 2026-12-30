@@ -1,0 +1,1 @@
+module z03(input clk, input signed [7:0] a, input [2:0] s, input u, output signed [15:0] y, output signed [15:0] z, output signed [7:0] t, output [15:0] c); assign y = u ? a : 8'hff; assign z = u ? a : -8'sd1; assign t = a >>> s; assign c = {a >>> 1, $signed(a[7:4]) >>> 1}; endmodule

@@ -1,0 +1,1 @@
+module s23(input clk, rst_n, input scan_mode, scan_clk, input d, output logic q, r); wire c = scan_mode ? scan_clk : clk; wire rn = scan_mode ? 1'b1 : rst_n; always_ff @(posedge c or negedge rn) if (!rn) q <= 0; else q <= d; always_ff @(negedge c) r <= q; endmodule

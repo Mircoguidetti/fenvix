@@ -1,0 +1,1 @@
+module x01(input clk2x, rst, input [7:0] d, output reg [7:0] a, b, c, output reg clk); always @(posedge clk2x) if (rst) clk <= 0; else clk <= ~clk; always @(posedge clk) a <= d; always @(posedge clk2x) b <= a; always @(posedge clk) c <= b; endmodule

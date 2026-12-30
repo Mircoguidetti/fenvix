@@ -1,0 +1,2 @@
+package pk; typedef enum logic [3:0] {X0='h0, X1='h3, X2='hA} e; function automatic e nxt(e s); return s.next(); endfunction virtual class C #(int W=8); static function logic [W-1:0] rev(logic [W-1:0] i); for (int k=0;k<W;k++) rev[k]=i[W-1-k]; endfunction endclass endpackage
+module s12(input clk, rst, input [15:0] a, output pk::e s, output [15:0] y); import pk::*; always_ff @(posedge clk) if (rst) s <= X0; else s <= nxt(s); assign y = C#(16)::rev(a); endmodule

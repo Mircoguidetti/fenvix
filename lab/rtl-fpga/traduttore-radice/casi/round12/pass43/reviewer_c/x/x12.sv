@@ -1,0 +1,1 @@
+module x12(input clk, input wire logic [3:0] d, output var logic [3:0] q, output tri1 w); var logic [3:0] t; always_ff @(posedge clk) t <= d; always_comb q = t; assign w = d[0] ? 1'b0 : 1'bz; endmodule

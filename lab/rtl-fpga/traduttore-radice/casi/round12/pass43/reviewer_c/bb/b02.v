@@ -1,0 +1,2 @@
+module b02(input clk, input rst, input [7:0] din, input we, output reg [7:0] dout, output full, empty); // mix = and <= in ptr process
+ reg [7:0] mem[7:0]; reg [2:0] wp, rp; reg [3:0] cnt; always @(posedge clk) begin if (rst) begin wp = 0; rp = 0; cnt = 0; end else begin if (we && cnt < 8) begin mem[wp] = din; wp = wp + 1; cnt = cnt + 1; end else if (!we && cnt > 0) begin dout = mem[rp]; rp = rp + 1; cnt = cnt - 1; end end end assign full = cnt[3]; assign empty = ~|cnt; endmodule

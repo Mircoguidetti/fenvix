@@ -1,0 +1,2 @@
+module q09(input clk, rst, input [1:0] ph, input [15:0] d, output logic [15:0] q); // multi-cycle path w/ clock enables, reg slices, unused arrays, nested ternaries lhs concat
+ logic [15:0] a, b; logic c; always_ff @(posedge clk) begin {c, a[7:0], b[15:8]} <= {ph[0], d} + 17'd1; {b[7:0], a[15:8]} <= ph[1] ? {a[7:0], b[15:8]} : {d[0 +: 8], d[15 -: 8]}; if (rst) {a, b} <= '0; end assign q = c ? a : b; endmodule

@@ -1,0 +1,1 @@
+module t(input clk,clr,en,b,input [47:0][7:0] a,x,input [7:0] r,c,output logic [31:0] y); logic [1:0][47:0][47:0][31:0] s; always_ff @(posedge clk) for(int i=0;i<48;i++) for(int j=0;j<48;j++) if(clr) s[~b][i][j]<='0; else if(en) s[b][i][j]<=s[b][i][j]+a[i]*x[j]; assign y=s[~b][r[$clog2(48)-1:0]][c[$clog2(48)-1:0]]; endmodule

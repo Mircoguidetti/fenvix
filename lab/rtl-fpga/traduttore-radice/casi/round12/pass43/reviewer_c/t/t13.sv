@@ -1,0 +1,3 @@
+module t13(input clk, input [7:0] a, b, input cin, output [7:0] s, output co, output [7:0] g); // prefix adder Kogge-Stone generate loops 2d wires
+ wire [7:0] gg [0:3], pp [0:3]; assign gg[0] = a & b, pp[0] = a ^ b; genvar l, i; generate for (l=0;l<3;l=l+1) for (i=0;i<8;i=i+1) if (i >= (1<<l)) begin assign gg[l+1][i] = gg[l][i] | (pp[l][i] & gg[l][i-(1<<l)]); assign pp[l+1][i] = pp[l][i] & pp[l][i-(1<<l)]; end else begin assign gg[l+1][i] = gg[l][i]; assign pp[l+1][i] = pp[l][i]; end endgenerate
+ wire [7:0] c = gg[3] | (pp[3] & {8{cin}}); assign s = pp[0] ^ {c[6:0], cin}; assign co = c[7]; assign g = gg[3]; endmodule

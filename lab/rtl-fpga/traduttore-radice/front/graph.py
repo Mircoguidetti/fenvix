@@ -227,14 +227,18 @@ class Graph:
         """w bits of x from `amount` + low up, as a tree of choices, if in the engine it costs less than moving all of x (one of the elements of a vector, or a table)"""
         wide = self.width(x); found = self.places(amount, wide)
         if found is None: return None
-        bits, past, at = found; row = [self.extract(x, p + low, w) if p + low < wide else self.const(0, w) for p in at]
+        bits, past, at = found; some = self.values_of(amount); element = lambda p: self.extract(x, p + low, w) if p + low < wide else self.const(0, w)   # noqa: E731
+        if some and len(some) == 2 < len(at):   # its bits move together, as those of `b * 640 + 60`; with more places than two the tree is smaller
+            (p, _), (q, second) = self.which(amount, sorted(some)); return self.op("mux", w, [second, element(q), element(p)])
+        row = [*map(element, at)]
         for b in bits[::-1]: row = [self.op("mux", w, [b, row[k + 1], row[k]]) for k in range(0, len(row), 2)]
-        r = self.op("mux", w, [past, self.const(0, w), row[0]]); cost, seen, stack = 0, {x, amount, *bits}, [r]
+        r = self.op("mux", w, [past, self.const(0, w), row[0]]); most = 8 + 0.65 * len(at) * min(wide // len(at), w + 4); cost, seen, stack = 0, {x, amount, *bits}, [r]
         while stack:
+            if cost >= most: return None
             i = stack.pop()
             if i in seen or self.value(i) is not None: continue
             seen.add(i); cost += words(self.width(i)); stack += self.nodes[i][2]
-        step = wide // len(at); return r if cost < 8 + 0.65 * len(at) * min(step, w + 4) else None
+        return r if cost < most else None
 
     def push(self, a, low, w, memo):
         """like extract, but it goes through the operations that work bit by bit: needed when a variable depends on other bits of itself"""
@@ -591,8 +595,11 @@ class Graph:
     def _values_of(self, i):
         op, w, args, numbers = self.nodes[i]; found = None
         if op == "const": return frozenset(numbers)
-        if op in ("add", "mul", "concat") and len(args) == 2 and None not in (sets := [self.values_of(a) for a in args]) and len(sets[0]) * len(sets[1]) <= 4 * MAX_PLACES:
-            up = self.width(args[1]); found = {(x + y if op == "add" else x * y if op == "mul" else x << up | y) & (1 << w) - 1 for x in sets[0] for y in sets[1]}
+        if op in ("add", "sub", "mul", "concat") and len(args) == 2 and None not in (sets := [self.values_of(a) for a in args]) and len(sets[0]) * len(sets[1]) <= 4 * MAX_PLACES:
+            up = self.width(args[1]); found = {(x + y if op == "add" else x - y if op == "sub" else x * y if op == "mul" else x << up | y) & (1 << w) - 1 for x in sets[0] for y in sets[1]}
+        elif op == "concat" and len(args) > 2 and None not in (sets := [self.values_of(a) for a in args]) and functools.reduce(lambda n, x: n * len(x), sets, 1) <= 4 * MAX_PLACES:
+            found = {0}
+            for a, x in zip(args, sets): found = {v << self.width(a) | y for v in found for y in x}
         elif op == "mux" and None not in (sets := [self.values_of(a) for a in args[1:]]): found = sets[0] | sets[1]
         elif op == "extract" and (x := self.values_of(args[0])) is not None: found = {v >> numbers[0] & (1 << w) - 1 for v in x}
         elif (top := self.highest(i)) < MAX_PLACES: found = range(self.lowest(i), top + 1)
@@ -769,19 +776,36 @@ class Graph:
         if near: first, size, low = near; return self.extract_at(self.extract(a, first, size), low, w)
         return self.extract(self.op("shru", self.width(a), [a, low]), 0, w)
 
+    def which(self, low, some):
+        """[(place, is it this one?)] for each of the values that a position can have"""
+        back = 0
+        while self.nodes[low][0] in ("add", "sub") and (k := self.value(self.nodes[low][2][1])) is not None: back += k if self.nodes[low][0] == "add" else -k; low = self.nodes[low][2][0]   # the same question for all the cells of a row
+        n = self.width(low); return [(p, self.op("eq", 1, [low, self.const(p - back & ones(n), n)])) for p in some]
+
+    def spots(self, low, wn, w, far=False):
+        """[(place, is it this one?)] for a position that is a node, where wn bits of a vector of w bits go to one of its elements, that do not touch each other; None if it is not so, or if they are too many: to look at
+        each one costs less than moving a mask over all of them. far: also with a position that is a sum, as the cells of a bank that changes (`w[~b][i][j]`)"""
+        some = sorted(self.values_of(low) or ()) if far else ()
+        if some and all(p + wn <= q for p, q in zip(some, some[1:])) and len(some) * (3 + words(wn)) < 16 + 1.3 * (some[-1] + wn - some[0]):
+            return [(p, c) for p, c in self.which(low, some) if p < w]
+        near = self.window(low, wn, w)
+        if near: first, size, at = near; found = self.spots(at, wn, size); return found and [(p + first, c) for p, c in found]
+        found = self.places(low, w)
+        if found is None: return None
+        bits, past, at = found
+        if any(p + wn > q for p, q in zip(at, at[1:])) or len(at) * (3 + words(wn)) >= 16 + 1.3 * w: return None
+        index = self.concat(bits) if bits else self.const(0, 1); inside = self.invert(past)
+        return [(p, self.both(inside, self.op("eq", 1, [index, self.const(k, max(len(bits), 1))]))) for k, p in enumerate(at) if p < w]
+
     def insert_at(self, old, new, low):
         """the same with a position that is a node; bits past the end are lost, like VL_ASSIGNSEL of Verilator"""
         if self.value(low) is not None: return self.insert(old, new, self.value(low))
         w, wn = self.width(old), self.width(new); near = self.window(low, wn, w)
         if near: first, size, at = near; return self.insert(old, self.insert_at(self.extract(old, first, size), new, at), first)
-        found = self.places(low, w)
+        found = self.spots(low, wn, w)
         if found is not None:
-            bits, past, at = found
-            if all(p + wn <= q for p, q in zip(at, at[1:])) and len(at) * (3 + words(wn)) < 16 + 1.3 * w:   # elements that do not touch each other: each one is the new value or the old one. It costs less than moving a mask over all of them
-                index = self.concat(bits) if bits else self.const(0, 1); inside = self.invert(past)
-                for k, p in enumerate(at):
-                    if p < w: old = self.insert(old, self.op("mux", wn, [self.both(inside, self.op("eq", 1, [index, self.const(k, max(len(bits), 1))])), new, self.extract(self.extend(old, max(w, p + wn)), p, wn)]), p)
-                return old
+            for p, c in found: old = self.insert(old, self.op("mux", wn, [c, new, self.extract(self.extend(old, max(w, p + wn)), p, wn)]), p)
+            return old
         wide = self.fit(new, w)
         mask = self.op("shl", w, [self.const(ones(self.width(new)), w), low])
         return self.op("or", w, [self.op("and", w, [old, self.invert(mask)]), self.op("shl", w, [wide, low])])

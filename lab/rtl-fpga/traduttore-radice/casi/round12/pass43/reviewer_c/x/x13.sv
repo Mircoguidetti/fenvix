@@ -1,0 +1,1 @@
+module x13 #(parameter logic [3:0][15:0] TBL = {16'h1, 16'h22, 16'h333, 16'h4444}, parameter int A [4] = '{1, 2, 3, 4})(input clk, input [1:0] i, output logic [15:0] y); always_ff @(posedge clk) y <= TBL[i] * A[i]; endmodule

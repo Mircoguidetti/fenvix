@@ -1,0 +1,2 @@
+module x7(input clk, input wen, input [3:0] ben, input [5:0] wa, ra, input [31:0] wd, output logic [31:0] rd, input bank, sw, output logic [31:0] rb); // two banks, byte enable, write first
+ logic [31:0] m [2][64]; logic b; always_ff @(posedge clk) begin if (sw) b <= ~b; if (wen) for (int i=0;i<4;i++) if (ben[i]) m[b][wa][i*8+:8] <= wd[i*8+:8]; rd <= m[~b][ra]; for (int i=0;i<4;i++) rb[i*8+:8] <= wen && ben[i] && wa==ra ? wd[i*8+:8] : m[b][ra][i*8+:8]; end endmodule

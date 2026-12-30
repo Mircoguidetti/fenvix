@@ -1,10 +1,12 @@
 """How the time of the translation and of the notes grows with the size of the circuit. Every family of circuits is made at three sizes, each one twice the one before: where the time grows like the square, the
 last doubling costs about four times as much. The time of Verilator is not counted.
 
+  python3 -I scale.py grid FIRST COUNT SIDE [JOBS]          the grids FIRST ... of gen_grid.py, with SIDE, 2 SIDE and 4 SIDE cells on a side: SLOW where twice the side costs more than CELLS times
   python3 -I scale.py [PART/PARTS] [JOBS] [FAMILY ...]      prints a line for each family, with SLOW where the last doubling costs more than LIMIT times and the last circuit more than LEAST seconds, or where that one needs more than MOST megabytes and MORE times those of the one before"""
 import os
 import resource
 import shutil
+import signal
 import sys
 import tempfile
 import time
@@ -13,10 +15,11 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.setrecursionlimit(20000)
 import check  # noqa: E402
+import gen_grid  # noqa: E402
 import netlist  # noqa: E402
 import tree  # noqa: E402
 
-LIMIT, LEAST, BOTH, MOST, MORE = 3.2, 5, 4.6, 1000, 2.8   # MOST: megabytes; MORE: times those of the circuit of half the size
+LIMIT, LEAST, BOTH, MOST, MORE, CELLS = 3.2, 5, 4.6, 1000, 2.8, 5.6   # MOST: megabytes; MORE: times those of the circuit of half the size
 J = "\n".join
 REG = "module r(input clk, en, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) if (en) q <= d; endmodule\n"
 GATE = "module g(input clk, en, input [7:0] d, output logic [7:0] q); logic l; always_latch if (!clk) l = en; wire c = clk & l; always_ff @(posedge c) q <= d; endmodule\n"
@@ -141,18 +144,40 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
 }
 
 
+def late(*_): raise TimeoutError("more than 300 seconds")
+
+
 def one(kind, n):
     folder = tempfile.mkdtemp(prefix="scale_"); path = os.path.join(folder, "t.sv")
+    if isinstance(kind, int):   # Verilator itself, with the usual options, may need more than ten minutes, or 13 GB, for two loops with a `break`: it is stopped, and nothing is said of that size
+        signal.signal(signal.SIGXCPU, late); resource.setrlimit(resource.RLIMIT_CPU, (300, 600)); resource.setrlimit(resource.RLIMIT_AS, (6 << 30, 6 << 30))
     try:
-        with open(path, "w") as h: h.write(FAMILIES[kind][1](n))
-        os.mkdir(folder + "/v"); tree.verilator([path], "t", folder + "/v"); t = tree.load(folder + "/v", ([path], "t", ())); t.doubts()
+        with open(path, "w") as h: h.write(gen_grid.sized(kind, n) if isinstance(kind, int) else FAMILIES[kind][1](n))
+        os.mkdir(folder + "/v"); tree.verilator([path], "t", folder + "/v"); t = tree.load(folder + "/v", ([path], "t", ())); t.doubts(); read = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10   # the trees of Verilator, that may be large by themselves
         start = time.process_time(); _, net = netlist.translate(t, check.periods(netlist.clocks_of(t)[0])[0], None, False, True); middle = time.process_time(); net.remarks()
-        return middle - start, time.process_time() - middle, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10
-    except tree.Stop as e: return str(e)[:100]
+        return middle - start, time.process_time() - middle, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10, read
+    except (tree.Stop, tree.NoReference, RecursionError, MemoryError, TimeoutError) as e: return f"{type(e).__name__}: {e}"[:160]
     finally: shutil.rmtree(folder, ignore_errors=True)
 
 
+def grids(a):
+    """grids written in many ways (gen_grid.py), each one at three sizes: twice the side is four times the cells"""
+    first, count, side_, jobs = *map(int, a[:3]), int(a[3]) if len(a) > 3 else 2; slow = 0
+    with ProcessPoolExecutor(jobs, max_tasks_per_child=1) as pool:
+        work = {k: [pool.submit(one, k, side_ << s) for s in range(3)] for k in range(first, first + count)}
+        for k, tries in work.items():
+            found = [f.result() for f in tries]; bad = []; text = "; ".join(x if isinstance(x, str) else f"{x[0]:.1f} s and {x[1]:.1f} s, {x[2]} MB" for x in found)
+            if any(isinstance(x, str) and x.startswith("NoReference") for x in found): what = "none"   # not even Verilator
+            elif any(isinstance(x, str) for x in found): bad = ["stop"] if not all(isinstance(x, str) for x in found) or not all(x.startswith("Stop") for x in found) else []; what = "STOP"   # all the sizes alike: a form that is refused, as fuzz.py says
+            else:
+                bad = [what for j, what in enumerate(("translation", "notes")) if found[2][j] > LEAST and found[2][j] > CELLS * found[1][j]] + ["memory"] * (found[2][2] > MOST / 2 and found[2][2] > 1.2 * found[2][3] and found[2][2] - 40 > CELLS * (found[1][2] - 40)); what = "SLOW" if bad else "ok  "   # 40 MB: Python itself
+            slow += bool(bad); print(what, k, *bad, "|", text, flush=True)
+    print("COUNT grids |", count, "ways to write a grid, too slow or stopped:", slow)
+    return bool(slow)
+
+
 def main(a):
+    if a and a[0] == "grid": return grids(a[1:])
     part, parts = map(int, a.pop(0).split("/")) if a and "/" in a[0] else (0, 1)
     grow = {k: "gates */" in f[1](1) for k, f in FAMILIES.items()}   # n signals behind 20 n gates: twice of both is four times the work, not more
     jobs = int(a[0]) if a else 2; names = (a[1:] or list(FAMILIES))[part::parts]; slow = 0

@@ -1,0 +1,2 @@
+module t20(input clk, rst, input v, r, input [15:0] d, output vo, ro, output [15:0] q); // credit/valid-ready elastic pipe generated
+ localparam N=3; wire [N:0] vv, rr; wire [15:0] dd [N:0]; assign vv[0]=v, dd[0]=d, ro=rr[0], vo=vv[N], q=dd[N], rr[N]=r; for (genvar i=0;i<N;i++) begin: s logic f; logic [15:0] x; assign rr[i] = !f || rr[i+1]; assign vv[i+1]=f; assign dd[i+1]=x; always_ff @(posedge clk) begin if (rst) f <= 0; else if (rr[i]) f <= vv[i]; if (rr[i] && vv[i]) x <= dd[i] + i; end end endmodule

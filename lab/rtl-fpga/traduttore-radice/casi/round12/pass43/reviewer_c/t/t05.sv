@@ -1,0 +1,2 @@
+module t05(input clk, rst, input [15:0] x, output logic signed [31:0] acc, output logic [7:0] e); // blocks FP: enum in struct in fifo + signed shift accum
+ typedef struct packed { logic s; logic [4:0] e; logic [9:0] m; } h_t; h_t h; assign h = x; logic signed [31:0] f; always_comb begin f = {21'b0, |h.e, h.m}; f = h.e > 15 ? f <<< (h.e - 15) : f >>> (15 - h.e); if (h.s) f = -f; end always_ff @(posedge clk) if (rst) acc <= 0; else acc <= acc + f; assign e = h.e - 8'd15; endmodule

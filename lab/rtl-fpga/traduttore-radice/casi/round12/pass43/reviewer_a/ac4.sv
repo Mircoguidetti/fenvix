@@ -1,0 +1,2 @@
+module d4(input clk, rst, push, input [15:0] d, input [9:0] ra, output logic [16:0] y, output logic full); typedef struct packed {logic v; logic [15:0] d;} e_t; e_t [1023:0] q;
+ always_ff @(posedge clk) if (rst) q <= '0; else if (push) for (int i=0;i<1024;i++) if (!q[i].v) begin q[i].v <= 1; q[i].d <= d; break; end always_comb begin full=1; for (int i=0;i<1024;i++) if (!q[i].v) full=0; end assign y = q[ra]; endmodule

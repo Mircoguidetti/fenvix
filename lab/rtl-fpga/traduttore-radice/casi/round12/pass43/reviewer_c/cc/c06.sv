@@ -1,0 +1,2 @@
+module c06(input clk, rst_n, input [1:0][3:0] rq, output logic [1:0][3:0] gt, output logic [7:0] st); // 2-level loops with 'foreach' and logic loops on own vector (ripple grant)
+ logic [1:0][3:0] base; logic [1:0][4:0] c; always_comb foreach (rq[k]) begin c[k][0] = 1'b1; for (int i=0;i<4;i++) begin gt[k][i] = rq[k][i] & c[k][i]; c[k][i+1] = c[k][i] & ~rq[k][i]; end end always_ff @(posedge clk or negedge rst_n) if (!rst_n) base <= '0; else foreach (gt[k]) if (|gt[k]) base[k] <= {gt[k][2:0], gt[k][3]}; assign st = base; endmodule

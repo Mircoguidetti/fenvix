@@ -614,8 +614,9 @@ class Netlist:
         if not gone: return [], []
         still = {x for x in gone if 0 in ours.get(x, ()) and 0 not in theirs[x]}
         other = self.plainest(); begun = None if other is None else set(other.begun)   # None: it may be any of them
+        awake = {p.node.get("loc") for p in other.edge if any(other.moves(s) for s in p.senses)} if other else ()   # with -O0 it waits for something that does change: a list written by hand with the elements of an array, that here is plain logic
         ps = [n for a in plain.active for n in a.get("stmtsp", []) if n.get("loc") in gone]; about = lambda ns: [(place(n), self.same_writes(n)) for n in ns]   # noqa: E731
-        return about(n for n in ps if begun is None or place(n) in begun), about(n for n in ps if n["loc"] in still and (begun is None or place(n) not in begun))
+        return about(n for n in ps if begun is None or place(n) in begun), about(n for n in ps if n["loc"] in still and n["loc"] not in awake and (begun is None or place(n) not in begun))
 
     def carried(self, n):
         """what this process of the tree of -O0 writes, and what is made from it there: in this tree some of them are numbers by now, and nobody can see what they come from"""
@@ -715,8 +716,9 @@ class Netlist:
     def blind(self, p):
         """the wires that process p reads when a signal starts it that is neither a clock nor made only of registers"""
         g, out = self.g, set(); named = lambda x: {g.nodes[i][3][0] for i in g.support(x) if g.nodes[i][0] in ("ref", "aref", "keep")} & self.by_variable.keys()   # noqa: E731
+        plain = lambda x: g.nodes[x][0] == "in" or g.nodes[x][0] == "extract" and plain(g.nodes[x][2][0])   # noqa: E731   some bits of an input
         for s in p.senses:
-            if s.kind != "CHANGED" and (s.clocks or not s.outside): continue
+            if s.kind != "CHANGED" and (s.clocks or not s.outside or plain(s.free)): continue   # the edge of one bit of an input (`posedge clks[0]`) is as that of a clock: the wires are worked out before it is looked at
             known = self.facts(s.node, s.kind); out |= {v for x in self.nodes_of(p, known, self.passing(p)) for v in named(g.replace(x, known) if known else x)}
         return out - {v for s in p.senses for v in named(s.node)}
 
@@ -1350,21 +1352,28 @@ class Netlist:
 
     def reached(self, x, own, memo, choosing=False):
         """1 bit: the value of node x may come from one of the nodes in `own`; choosing: also when they only decide a choice"""
-        g = self.g
-        if x in memo: return g.const(0, 1) if g.nevers.get(memo[x]) else memo[x]   # in a loop the answer for one step is often made of the one before, that `never` has already looked at
-        op, _, args, _ = g.nodes[x]; seen = memo.setdefault("touches", {})
-        if x in own: r = g.const(1, 1)
-        elif not g.touches(x, own.__contains__, seen): r = g.const(0, 1)
-        elif op == "mux": r = g.either(g.both(args[0], self.reached(args[1], own, memo, choosing)), g.both(g.invert(args[0]), self.reached(args[2], own, memo, choosing))); r = g.either(self.reached(args[0], own, memo, True), r) if choosing else r
-        elif op in ("and", "or") and g.width(x) == 1:   # `c ? x : 0` of one bit is c & x: the other operand says when it counts
-            r = g.const(0, 1)
-            has = {y: g.touches(y, own.__contains__, seen) for y in args}
-            for a, b in (args, args[::-1]):
-                if has[a]: r = g.either(r, g.both(self.reached(a, own, memo, choosing), g.const(1, 1) if has[b] else b if op == "and" else g.invert(b)))
-        else:
-            r = g.const(0, 1)
-            for a in args: r = g.either(r, self.reached(a, own, memo, choosing))
-        memo[x] = r; return r
+        g = self.g; seen = memo.setdefault("touches", {}); told = lambda x: g.const(0, 1) if g.nevers.get(memo[x]) else memo[x]   # noqa: E731   in a loop the answer for one step is often made of the one before, that `never` has already looked at
+        touches = lambda y: g.touches(y, own.__contains__, seen); stack = [(x, choosing)]   # noqa: E731   by hand: a chain of choices may be thousands long
+        while stack:
+            x, deciding = stack[-1]
+            if x in memo: stack.pop(); continue
+            op, _, args, _ = g.nodes[x]; single = op in ("and", "or") and g.width(x) == 1
+            if x in own: memo[x] = g.const(1, 1); continue
+            if not touches(x): memo[x] = g.const(0, 1); continue
+            if op == "mux": asked = [(y, deciding) for y in args[1:]] + [(args[0], True)] * deciding
+            else: asked = [(y, deciding) for y in args if not single or touches(y)]
+            if missing := [a for a in asked if a[0] not in memo]: stack += missing; continue
+            if op == "mux":
+                r = g.either(g.both(args[0], told(args[1])), g.both(g.invert(args[0]), told(args[2])))
+                if deciding: r = g.either(told(args[0]), r)
+            else:
+                r = g.const(0, 1)
+                for a, b in ((args, args[::-1]) if single and len(args) == 2 else [(y, None) for y in args]):
+                    if single and len(args) == 2:   # `c ? x : 0` of one bit is c & x: the other operand says when it counts
+                        if touches(a): r = g.either(r, g.both(told(a), g.const(1, 1) if touches(b) else b if op == "and" else g.invert(b)))
+                    else: r = g.either(r, told(a))
+            memo[x] = r
+        return told(x)
 
     def blended(self, x, own):
         """the parts of node x that make a new value out of the nodes in `own`, instead of choosing between them and something else: y | w, not c ? w : y"""
@@ -1381,19 +1390,26 @@ class Netlist:
     def keeps(self, x, own, v, at, memo=None):
         """every bit of x that depends on the old value of v (the leaves `own`) is that same bit of v, or a choice between that and something else. at: position of x in v"""
         g, s = self.g, self.shape(v); own, memo = (set(own), {"touches": {}}) if memo is None else (own, memo)   # own: a set of nodes, or an Old
-        op, w, args, numbers = g.nodes[x]; old = lambda i: g.touches(i, own.__contains__, memo["touches"])   # noqa: E731
-        if (x, at) in memo: return memo[x, at]
-        if not old(x): r = True
-        elif x in own: r = at == (numbers[1] if op in ("ref", "keep") else numbers[1] * s.width)
-        elif op == "extract": r = self.keeps(args[0], own, v, at - numbers[0], memo)
-        elif op in ("and", "or"): r = all(self.keeps(a, own, v, at, memo) for a in args)
-        elif op == "mux": r = not old(args[0]) and all(self.keeps(a, own, v, at, memo) for a in args[1:])
-        elif op == "concat":
-            r = True
-            for a in reversed(args): r = r and self.keeps(a, own, v, at, memo); at += g.width(a)
-            memo[x, at - w] = r; return r
-        else: r = False
-        memo[x, at] = r; return r
+        old = lambda i: g.touches(i, own.__contains__, memo["touches"]); stack = [(x, at)]   # noqa: E731   by hand: a function that a loop calls for each cell of a grid makes a chain of thousands of choices
+        while stack:
+            key = i, low = stack[-1]
+            if key in memo: stack.pop(); continue
+            op, _, args, numbers = g.nodes[i]; more = None
+            if not old(i): r = True
+            elif i in own: r = low == (numbers[1] if op in ("ref", "keep") else numbers[1] * s.width)
+            elif op == "extract": more = [(args[0], low - numbers[0])]
+            elif op in ("and", "or"): more = [(a, low) for a in args]
+            elif op == "mux" and not old(args[0]): more = [(a, low) for a in args[1:]]
+            elif op == "concat":
+                more, up = [], low
+                for a in reversed(args): more.append((a, up)); up += g.width(a)
+            else: r = False
+            if more is not None:
+                known = [memo.get(k) for k in more]
+                if None in known and False not in known: stack += [k for k, y in zip(more, known) if y is None]; continue
+                r = False not in known
+            memo[key] = r; stack.pop()
+        return memo[x, at]
 
     def check_latch(self, v, free):
         """the value of a latch must not change when it is worked out twice with the same inputs, otherwise it would depend on how many times Verilator does it"""
@@ -1510,7 +1526,7 @@ class Netlist:
                 raise Stop(f"{place(p.node)}: a register written with both = and <=, with a condition that another process writes with = on the same edge: Verilator may put it between the two halves")
             steps = {v: self.schedule().at(self.names[v], self.places(p), p.runner.kinds[v] == {"<="}) for v in p.runner.writes}; region = {}
             for v, ks in steps.items():
-                found = {"act" if k < self.schedule().act else "nba" for k in ks or ()}; region[v] = found.pop() if len(found) == 1 else "act" if v in self.drive else None
+                found = self.schedule().regions(ks); region[v] = next(iter(found)) if len(found) == 1 else "act" if v in self.drive else None
             if id(p) not in near and "act" not in region.values(): region = dict.fromkeys(region, "nba")
             if len(set(region.values()) - {None}) == 1: only, = set(region.values()) - {None}; region = {v: x or (only if steps[v] is None and re.search(TEMPORARY, self.names[v]) else None) for v, x in region.items()}   # a variable of Verilator that its last passes have taken away
             if None in region.values(): (self.early if self.drive & set(region) else self.unsure).add(id(p)); self.unsure.add(id(p)); edge.append(p); continue

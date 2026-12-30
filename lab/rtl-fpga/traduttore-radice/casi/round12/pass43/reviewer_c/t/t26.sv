@@ -1,0 +1,2 @@
+module t26(input clk, rst, input [2:0] i, input [7:0] d, output logic [7:0] y); // struct w/ enum index arrays, enum-indexed
+ typedef enum logic [1:0] {R, G, B, A} c_e; logic [3:0][7:0] ch; logic [7:0] arr [4]; always_ff @(posedge clk) begin if (rst) ch <= '0; else begin ch[c_e'(i[1:0])] <= d; arr[A] <= d; arr[G] <= ch[R]; arr[c_e'(i[2:1])] <= ch[B]; end end assign y = arr[i[1:0]] ^ ch[A]; endmodule

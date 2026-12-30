@@ -1,0 +1,2 @@
+module b09(input clk, rst, input [3:0] hreq, output reg [1:0] own, output reg act); // while-based search in seq process, integer mod
+ integer j, n; always @(posedge clk or posedge rst) if (rst) begin own <= 0; act <= 0; end else if (!act || !hreq[own]) begin act <= 0; n = own; for (j = 1; j <= 4; j = j + 1) begin if (hreq[(own + j) % 4]) begin n = (own + j) % 4; act <= 1; j = 5; end end own <= n; end endmodule

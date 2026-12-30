@@ -1,0 +1,4 @@
+interface axi_if #(int A=32, D=64); logic [A-1:0] addr; logic [D-1:0] data; logic v, r; modport m(output addr, data, v, input r); modport s(input addr, data, v, output r); endinterface
+module slv(input clk, axi_if.s s, output logic [63:0] o); assign s.r = !o[0]; always_ff @(posedge clk) if (s.v && s.r) o <= s.data ^ 64'(s.addr); endmodule
+module dec(axi_if.s i, axi_if.m o[4]); logic [3:0] r; for (genvar g=0;g<4;g++) begin assign o[g].addr = i.addr; assign o[g].data = i.data; assign o[g].v = i.v && i.addr[13:12]==g; assign r[g] = o[g].r; end assign i.r = r[i.addr[13:12]]; endmodule
+module s03(input clk, v, input [31:0] a, input [63:0] d, output r, output [3:0][63:0] o); axi_if i(); axi_if x[4](); assign i.addr=a, i.data=d, i.v=v, r=i.r; dec u(.i(i), .o(x)); slv sl[4](.clk(clk), .s(x), .o(o)); endmodule

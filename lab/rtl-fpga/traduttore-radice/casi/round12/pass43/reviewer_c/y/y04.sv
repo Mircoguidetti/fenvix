@@ -1,0 +1,1 @@
+module y04 #(parameter N=1024)(input clk, input signed [N-1:0][15:0] d, output logic signed [31:0] s); logic signed [31:0] t [2*N]; always_comb begin t[0] = 0; for (int i=0;i<N;i++) t[N+i] = 32'(signed'(d[i])); for (int i=N-1;i>0;i--) t[i] = t[2*i] + t[2*i+1]; end always_ff @(posedge clk) s <= t[1]; endmodule

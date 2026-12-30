@@ -1,0 +1,2 @@
+module t(input clk,rst_n,we,swap,input [7:0] row,input [63:0][7:0] wd,input [63:0][7:0] x,output logic signed [63:0][23:0] y); logic signed [1:0][63:0][63:0][7:0] w; logic b; always_ff @(posedge clk or negedge rst_n) if(!rst_n) begin w<='0; b<=0; end else begin if(swap) b<=~b; for(int i=0;i<64;i++) for(int j=0;j<64;j++) if(we&&row==i) w[~b][i][j]<=wd[j]; end
+always_ff @(posedge clk) for(int i=0;i<64;i++) begin automatic logic signed [23:0] s='0; for(int j=0;j<64;j++) s=s+$signed(w[b][i][j])*$signed(x[j]); y[i]<=s; end endmodule

@@ -1,0 +1,3 @@
+module s24(input clk, input [6:0] op, input [31:0] i, output logic [31:0] imm); // riscv decoder union
+ typedef union packed { logic [31:0] w; struct packed { logic [6:0] f7; logic [4:0] rs2, rs1; logic [2:0] f3; logic [4:0] rd; logic [6:0] op; } r; struct packed { logic [11:0] imm; logic [4:0] rs1; logic [2:0] f3; logic [4:0] rd; logic [6:0] op; } i; } ins_t; ins_t x; assign x = i;
+ always_comb case (x.r.op[6:2]) 5'h00, 5'h04: imm = 32'(signed'(x.i.imm)); 5'h08: imm = {{20{x.w[31]}}, x.r.f7, x.r.rd}; 5'h18: imm = {{20{x.w[31]}}, x.w[7], x.w[30:25], x.w[11:8], 1'b0}; default: imm = {x.w[31:12], 12'h0}; endcase endmodule

@@ -1,0 +1,3 @@
+module x10(input wclk, rclk, rst, push, pop, input [7:0] d, output [7:0] q, output full, empty); logic [7:0] m [8]; logic [3:0] wb, rb, wg, rg, w1, w2, r1, r2; function automatic [3:0] g(input [3:0] b); return b ^ (b>>1); endfunction wire [3:0] wn = wb + (push&~full), rn = rb + (pop&~empty);
+ always_ff @(posedge wclk or posedge rst) if (rst) begin wb<=0; wg<=0; r1<=0; r2<=0; end else begin wb<=wn; wg<=g(wn); {r2,r1}<={r1,rg}; end always_ff @(posedge wclk) if (push&~full) m[wb[2:0]]<=d;
+ always_ff @(posedge rclk or posedge rst) if (rst) begin rb<=0; rg<=0; w1<=0; w2<=0; end else begin rb<=rn; rg<=g(rn); {w2,w1}<={w1,wg}; end assign q=m[rb[2:0]]; assign empty = rg==w2; assign full = wg=={~r2[3:2],r2[1:0]}; endmodule

@@ -1,0 +1,1 @@
+module f2(input clk, input [79:0] x, input a, output [7:0] y, output [2:0] v); typedef struct packed {logic [2:0] v; logic [6:0] h;} e_t; e_t [7:0] p; assign p = x; wire [3:0] k = {1'b1, 1'b0, 1'b0, a & !a}; assign y = p[k].h; assign v = p[k-1].v; endmodule

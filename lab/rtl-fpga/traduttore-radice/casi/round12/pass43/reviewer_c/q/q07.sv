@@ -1,0 +1,2 @@
+module q07(input clk, rst, input [7:0] a, output logic [3:0] y); // sm encoded one-hot reverse case w/ enum cast & default X
+ typedef enum logic [3:0] {I=4'b0001, R=4'b0010, W=4'b0100, E=4'b1000} s_t; s_t s, n; always_comb begin n = s_t'('x); unique case (1'b1) s[0]: n = a[0] ? R : I; s[1]: n = a[1] ? W : a[2] ? E : R; s[2]: n = I; s[3]: n = E; endcase end always_ff @(posedge clk) if (rst) s <= I; else s <= n; assign y = s; endmodule

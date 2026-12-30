@@ -1,0 +1,1 @@
+module x6(input clk, en, te, input [7:0] d, output logic [7:0] q, output [7:0] z); logic l; always_latch if (!clk) l <= en | te; wire g = clk & l; always_ff @(posedge g) q <= d; logic [7:0] r [4]; always_ff @(posedge g) begin r[0] <= q; for (int i=1;i<4;i++) r[i] <= r[i-1]; end assign z = r[3]; endmodule

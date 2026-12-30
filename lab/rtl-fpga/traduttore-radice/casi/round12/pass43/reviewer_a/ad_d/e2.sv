@@ -1,0 +1,1 @@
+module e2(input clk, input [3:0] s, input [3:0][7:0] d, input [1:0] a, output logic [7:0] y); typedef struct packed {logic v; logic [6:0] d;} e_t; e_t n [4]; always_comb for (int i=0;i<4;i++) begin if (s[i]) begin n[i].v = 1; n[i].d = d[i][6:0]; end else begin n[i].d[6:1] = d[i][7:2]; n[i].v = 0; end if (!s[i]) n[i].d[0] = n[i].v; end assign y = n[a]; endmodule

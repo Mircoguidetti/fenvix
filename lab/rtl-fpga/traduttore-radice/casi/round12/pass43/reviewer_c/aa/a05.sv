@@ -1,0 +1,2 @@
+module a05(input clk, rst, input [3:0][7:0] x, input [3:0] v, output logic [3:0][7:0] mn, output logic [9:0] s); // sat adder tree with signed'() and size casts, min tracker with foreach on packed
+ logic signed [3:0][7:0] h; always_ff @(posedge clk) if (rst) begin mn <= '1; h <= '0; end else foreach (x[i]) if (v[i]) begin h[i] <= x[i]; if (x[i] < mn[i]) mn[i] <= x[i]; end always_comb begin s = '0; foreach (h[i]) s = s + 10'(signed'(h[i])); end endmodule

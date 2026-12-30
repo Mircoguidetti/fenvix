@@ -1,0 +1,2 @@
+module z05(input clk, rst, input [15:0] d, input v, output logic [15:0] q, output logic [3:0] n); // local parameter shadowing & nested block scope, loops with step, repeat vars
+ localparam W = 16; logic [W-1:0] r; always_ff @(posedge clk) begin : p int i; for (i = 0; i < W; i += 4) begin : q logic [3:0] i4; i4 = d[i +: 4]; r[i +: 4] <= i4 ^ (i/4); end n <= i[3:0] + {3'b0, v}; end assign q = r; endmodule

@@ -1,0 +1,2 @@
+module q05(input clk, rst, input [2:0] cmd, input [7:0] d, output logic [7:0] tos, output logic [3:0] sp, output logic e); // stack machine
+ logic [7:0] st [16]; always_ff @(posedge clk) if (rst) begin sp <= 0; e <= 0; end else case (cmd) 1: begin st[sp] <= d; sp <= sp + 1; end 2: if (sp == 0) e <= 1; else sp <= sp - 1; 3: if (sp >= 2) begin st[sp-2] <= st[sp-2] + st[sp-1]; sp <= sp - 1; end 4: begin st[sp-1] <= st[sp-2]; st[sp-2] <= st[sp-1]; end default: ; endcase assign tos = st[sp-1]; endmodule

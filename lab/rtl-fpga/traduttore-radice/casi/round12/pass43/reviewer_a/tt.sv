@@ -1,0 +1,12 @@
+module c1 #(parameter int N=64, W=64)(input clk, rst, input [N-1:0][W-1:0] d, input [N-1:0] keep, output logic [N-1:0][W-1:0] q, output logic [$clog2(N+1)-1:0] n);
+ logic [N-1:0][W-1:0] c; logic [$clog2(N+1)-1:0] k; always_comb begin c = '0; k = '0; for (int i=0;i<N;i++) if (keep[i]) begin c[k[$clog2(N)-1:0]] = d[i]; k++; end end always_ff @(posedge clk) if (rst) begin q<='0; n<='0; end else begin q<=c; n<=k; end endmodule
+module c2 #(parameter int N=64, W=64)(input clk, rst, input [N-1:0][W-1:0] d, input [N-1:0] keep, output logic [N-1:0][W-1:0] q, output logic [$clog2(N+1)-1:0] n);
+ logic [$clog2(N+1)-1:0] k; always_ff @(posedge clk) if (rst) begin q<='0; n<='0; end else begin k = 0; for (int i=0;i<N;i++) begin q[i] <= keep[i] ? d[k[$clog2(N)-1:0]] : '0; k = k + keep[i]; end n<=k; end endmodule
+module c3(input clk, rst, input [15:0] v, input [15:0][6:0] a, input [15:0][31:0] d, output logic [127:0][31:0] q, output logic [15:0] hit); // scatter-add on packed, accumulating with conflicts
+ always_ff @(posedge clk) if (rst) q = '0; else for (int i=0;i<16;i++) if (v[i]) begin q[a[i]] = q[a[i]] + d[i]; hit[i] <= q[a[i]][31]; end endmodule
+module c4(input clk, input [255:0][15:0] x, input [7:0] st, input [3:0] lg, output logic [255:0][15:0] y); // shuffle: rotate + stride, stages
+ logic [255:0][15:0] s; always_comb begin s = x; for (int b=0;b<8;b++) if (st[b]) for (int i=0;i<256;i++) s[i] = x[(i + (1<<b)) % 256] ^ s[(i+1)%256]; for (int i=0;i<256;i++) if (lg[i%4]) s[i] = {s[i][7:0], s[i][15:8]}; end always_ff @(posedge clk) y <= s; endmodule
+module c5(input clk, rst, input vld, input [5:0] row, input [63:0][7:0] d, input [63:0] be, input [5:0] col, output logic [63:0][7:0] rowo, colo); // transpose buffer, packed 64x64x8 = 32768 bits
+ logic [63:0][63:0][7:0] t; always_ff @(posedge clk) if (rst) t <= '0; else if (vld) for (int c=0;c<64;c++) if (be[c]) t[row][c] <= d[c]; always_ff @(posedge clk) begin rowo <= t[row]; for (int r=0;r<64;r++) colo[r] <= t[r][col]; end endmodule
+module c6(input clk, rst, input vld, input [5:0] row, input [63:0][7:0] d, input [63:0] be, input [5:0] col, output logic [63:0][7:0] colo); // the same with the loop on rows
+ logic [63:0][63:0][7:0] t; always_ff @(posedge clk) for (int r=0;r<64;r++) for (int c=0;c<64;c++) if (rst) t[r][c] <= 0; else if (vld && row==r && be[c]) t[r][c] <= d[c]; else if (!vld) t[r][c] <= t[c][r]; always_comb for (int r=0;r<64;r++) colo[r] = t[r][col]; endmodule

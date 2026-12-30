@@ -1,0 +1,1 @@
+module t(input clk,ld,input [7:0] ofs,input [63:0][63:0][7:0] d,input [7:0] r,output logic [63:0][7:0] y); localparam L=$clog2(64); logic [63:0][63:0][7:0] g; always_ff @(posedge clk) if(ld) for(int i=0;i<64;i++) for(int j=0;j<64;j++) g[L'(i+ofs)][j]<=d[i][j]; assign y=g[r[L-1:0]]; endmodule

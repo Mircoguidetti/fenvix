@@ -1,0 +1,1 @@
+module t(input clk,we,b,input [7:0] row,input [63:0][7:0] wd,input [7:0] r,output logic [63:0][7:0] y); logic [1:0][63:0][63:0][7:0] q,d; always_comb begin d=q; for(int i=0;i<64;i++) for(int j=0;j<64;j++) if(we&&row==i) d[~b][i][j]=wd[j]; end always_ff @(posedge clk) q<=d; assign y=q[b][r[$clog2(64)-1:0]]; endmodule

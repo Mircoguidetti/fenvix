@@ -1,0 +1,2 @@
+module t18(input clk, input rst, input [31:0] key, input lk, output logic hit, output logic [3:0] ix); // cam w/ generate match + encoder by for w/ break in function
+ logic [31:0] k [16]; logic [3:0] wp; logic [15:0] m; always_ff @(posedge clk) if (rst) wp <= 0; else if (lk && !hit) begin k[wp] <= key; wp <= wp + 1; end for (genvar i=0;i<16;i++) assign m[i] = k[i] == key; function automatic logic [3:0] enc(logic [15:0] v); for (int i=0;i<16;i++) if (v[i]) return 4'(i); return '0; endfunction assign hit = |m, ix = enc(m); endmodule

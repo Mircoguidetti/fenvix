@@ -1,0 +1,1 @@
+module b03(input clk, input [2:0] a, input [7:0] d, output [7:0] q); reg [7:0] r [0:7]; integer i; initial for (i = 0; i < 8; i = i + 1) r[i] = 8'h11 * i; always @(posedge clk) r[a] <= d; assign q = r[a ^ 3'd1]; endmodule

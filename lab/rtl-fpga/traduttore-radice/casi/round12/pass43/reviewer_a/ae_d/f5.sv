@@ -1,0 +1,1 @@
+module f5(input clk, input [2:0] s, input [89:0] x, output logic [9:0] y); typedef struct packed {logic [2:0] v; logic [6:0] h;} e_t; e_t [8:0] p; always_ff @(posedge clk) for (int i=0;i<9;i++) begin p[i].h <= i==0 ? x[6:0] : p[i-1].h; if (i>7) p[i].v <= p[i+1].v; else p[i].v <= p[i+1].v + s; end assign y = p[s]; endmodule

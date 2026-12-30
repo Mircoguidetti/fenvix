@@ -1,0 +1,1 @@
+module t15(input clk, input [1:0] op, input signed [7:0] a, input [7:0] b, output logic signed [15:0] y); always_comb case (op) 0: y = a * b; 1: y = a * $signed(b); 2: y = $signed({1'b0,b}) * a; 3: y = a + b; endcase endmodule

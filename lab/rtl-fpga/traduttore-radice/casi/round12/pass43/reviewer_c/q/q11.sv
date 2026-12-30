@@ -1,0 +1,2 @@
+module q11(input clk, input [15:0] a, output logic [7:0] q, output logic p); // generate if/else-if with localparam str; functions returning struct member select
+ typedef struct packed {logic [7:0] s; logic c;} r_t; function automatic r_t add(input [7:0] x, y); add.s = x + y; add.c = (9'(x) + 9'(y)) >> 8; endfunction r_t r; assign r = add(a[7:0], a[15:8]); always_ff @(posedge clk) {q, p} <= {r.s, add(r.s, 8'hf0).c}; endmodule

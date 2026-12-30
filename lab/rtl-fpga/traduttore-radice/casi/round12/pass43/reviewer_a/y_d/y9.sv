@@ -1,0 +1,1 @@
+module y9(input clk, rst_n, input [7:0] d, output logic [7:0] q); function automatic [7:0] f(input [7:0] x, input k); if (k) return x + 3; f = ~x; endfunction wire [7:0] w = d + 1; always @(posedge clk or negedge rst_n) if (!rst_n) q <= 0; else q <= f(w, d[0]); endmodule

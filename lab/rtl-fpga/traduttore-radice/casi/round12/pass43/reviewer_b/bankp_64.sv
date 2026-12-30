@@ -1,0 +1,1 @@
+module t(input clk,we,b,input [7:0] row,input [63:0][7:0] wd,input [7:0] r,output logic [63:0][7:0] y); logic [63:0][63:0][7:0] w[2]; always_ff @(posedge clk) for(int i=0;i<64;i++) for(int j=0;j<64;j++) if(we&&row==i) w[~b][i][j]<=wd[j]; assign y=w[b][r[$clog2(64)-1:0]]; endmodule

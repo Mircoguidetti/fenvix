@@ -81,7 +81,14 @@ def dumped(folder, name):
     """the tree after this pass"""
     found = glob.glob(os.path.join(folder, f"Vt_*_{name}.tree.json"))
     if len(found) != 1: raise Stop(f"the tree of Verilator after the pass `{name}` is not there")
-    with open(found[0]) as h: return json.load(h)
+    kept = {}; same = kept.setdefault
+
+    def shared(n):
+        """each place, type and name is kept once: a grid of cells has them thousands of times, and the trees are most of the memory"""
+        for k in ("loc", "type", "dtypep", "name", "varp"):
+            if k in n and n[k].__class__ is str: n[k] = same(n[k], n[k])
+        return n
+    with open(found[0]) as h: return json.load(h, object_hook=shared)
 
 
 def last(folder):

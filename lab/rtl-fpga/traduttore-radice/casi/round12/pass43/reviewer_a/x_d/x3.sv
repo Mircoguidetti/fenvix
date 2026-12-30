@@ -1,0 +1,2 @@
+module x3 #(parameter int N=16)(input clk, rst, input [N-1:0][15:0] d, input [N-1:0] keep, output logic [N-1:0][15:0] q, output logic [$clog2(N+1)-1:0] n); // compactor
+ logic [N-1:0][15:0] c; logic [$clog2(N+1)-1:0] k; always_comb begin c = '0; k = '0; for (int i=0;i<N;i++) if (keep[i]) begin c[k[$clog2(N)-1:0]] = d[i]; k++; end end always_ff @(posedge clk) if (rst) begin q<='0; n<='0; end else begin q<=c; n<=k; end endmodule

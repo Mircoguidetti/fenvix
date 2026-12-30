@@ -1,0 +1,1 @@
+module a5(input clk, input [7:0] v, input [7:0][3:0] k, output logic [15:0] h, output logic [15:0][2:0] w); always_comb begin h='0; w='x; for (int i=7;i>=0;i--) if (v[i]) begin h[k[i]] = 1; w[k[i]] = 3'(i); end end endmodule

@@ -1,0 +1,1 @@
+module z09(input clk, input [7:0] a, output [7:0] y, output [3:0] z); function [7:0] g(input [7:0] x, input integer n); integer k; begin g = x; for (k=0;k<n;k=k+1) g = {g[6:0], g[7]^g[5]}; end endfunction assign y = g(a, 5); wire [3:0] #0 q = a[3:0]; assign z = q; endmodule

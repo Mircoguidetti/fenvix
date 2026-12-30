@@ -1,0 +1,1 @@
+module s32(input clk, input [1:0] a, input [3:0][1:0][7:0] x, output logic [1:0][7:0] y [2], output logic [63:0] f); always_ff @(posedge clk) begin y[0] <= x[a]; y[1] <= '{x[a][1] + 8'd1, x[a][0]}; f <= x; f[a*16 +: 16] <= x[~a]; end endmodule

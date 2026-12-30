@@ -1,0 +1,2 @@
+module q06(input clk, rst_n, input signed [11:0] i, output logic signed [15:0] o); // IIR biquad with genvar coefs real->fix, wrap arithmetic
+ localparam real B0 = 0.2929, A1 = -0.5858; localparam signed [15:0] b0 = $rtoi(B0 * 2.0**14), a1 = $rtoi(A1 * (1 << 14)); logic signed [15:0] y1, x1; logic signed [33:0] ac; always_comb ac = b0 * i + b0 * x1 - a1 * y1; always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin y1 <= 0; x1 <= 0; o <= 0; end else begin x1 <= i; y1 <= ac >>> 14; o <= (ac + (1 << 13)) >>> 14; end endmodule

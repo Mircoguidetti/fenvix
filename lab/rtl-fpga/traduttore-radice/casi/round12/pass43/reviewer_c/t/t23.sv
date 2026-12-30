@@ -1,0 +1,2 @@
+module t23(input clk, rst, input [31:0] x, output logic [31:0] y); // dsp48 cascaded preadd w/ opmode string generate
+ (* use_dsp = "yes" *) logic signed [24:0] ad; logic signed [17:0] b1; logic signed [42:0] mr; logic signed [47:0] p; always_ff @(posedge clk) begin ad <= $signed(x[31:16]) + $signed(x[15:0]); b1 <= signed'(x[17:0]); mr <= ad * b1; if (rst) p <= 48'sd0; else p <= p + 48'(mr); end assign y = p[47:16]; endmodule

@@ -1,0 +1,2 @@
+module s21 #(parameter W=8)(input clk, input [W-1:0] a, b, output [2*W-1:0] p); // carry-save multiplier with wires arrays
+ wire [2*W-1:0] pp [W-1:0]; wire [2*W-1:0] s [W:0], c [W:0]; genvar i; generate for (i=0;i<W;i=i+1) begin assign pp[i] = {{W{1'b0}}, a & {W{b[i]}}} << i; assign s[i+1] = s[i]^c[i]^pp[i]; assign c[i+1] = ((s[i]&c[i])|(s[i]&pp[i])|(c[i]&pp[i]))<<1; end endgenerate assign s[0]=0, c[0]=0; assign p = s[W]+c[W]; endmodule

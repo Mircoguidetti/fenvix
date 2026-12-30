@@ -1,0 +1,1 @@
+module s28(input clk, input [2:0] sel, input [7:0][15:0] d, output logic [15:0] y, output logic [2:0] k); always_comb begin y = 'x; k = 'x; unique case (1'b1) sel[0]: begin y = d[0]; k = 1; end sel[1]: begin y = d[1]; k = 2; end sel[2]: y = d[2]; endcase end endmodule

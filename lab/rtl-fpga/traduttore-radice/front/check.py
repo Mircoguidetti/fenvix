@@ -153,6 +153,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
         text, asked = differences(found, "".join(f"; NOTE {x}" for x in net.notes()))[1], {x[2] for x in found}
         so_far(*(("no witness", f"{text}; NOBODY SAYS {', '.join(sorted(asked))}") if net.notes() and net.explained(asked, PUBLIC) else ("different", text)))
     alone, left = {x[2] for x in found if not x[-1]}, {x[2] for x in found}   # what is different also without states chosen at random; what no other model has explained yet
+    hidden = lambda n: limits.proof and limits.proof.sure(n) and net.explained({n}, PUBLIC) or not mistaken(n) and any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random. Or it is proved that the program of Verilator, as its tree says it, does what we do: only its C++ is different, and the note says why
     if found:   # does Verilator give our values without its optimizations, or when its variables are not all public? Then they have no value of their own. What else that model has in its own way does not matter
         for options, public in ((["-O0"], True), ([], False), (["-fno-dfg"], True)):
             other = tempfile.mkdtemp(prefix="front_"); names = lambda xs: {x[2] for x in xs[0]}   # noqa: E731
@@ -167,7 +168,6 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
             if not left: break
         again = [x for x in found if x[2] in left]
         try:
-            hidden = lambda n: limits.proof and limits.proof.sure(n) and net.explained({n}, PUBLIC) or not mistaken(n) and any(models and CUSTOMER not in models | {None} and re.sub(r"\[\d+\]$", "", n) in {x for v in vs for x in (net.names[v], net.outputs.get(v))} for _, vs, models in net.remarks())   # noqa: E731   a note names this register or output, not only something before it, and says that the model of a customer is right: no output shows it (a copy whose inputs never change), or only from a state chosen at random. Or it is proved that the program of Verilator, as its tree says it, does what we do: only its C++ is different, and the note says why
             if again and all(n in alone or hidden(n) for n in left) and (not undefined or net.notes() and net.explained(unknown, PUBLIC)):   # the values that the C++ does not define are left out one by one, and a note says so
                 apart_ = {x[2] for x in outputs_only([], True)}; seen = lambda n: net.affected({v for v, x in net.names.items() if x == re.sub(r"\[\d+\]$", "", n)} | {v for v, x in net.outputs.items() if x == n}) & apart_   # noqa: E731
                 if all(x[2] not in left or x[2] in apart_ or hidden(x[2]) for x in found if x[1] == "output") and all(seen(n) or hidden(n) for n in left) and not outputs_only([], None): again = []   # the model of a customer gives our outputs, where this one does not. It has nothing to say about a register that no output shows, unless the note does
@@ -186,7 +186,7 @@ def compared(files, top, defines, folder, t, given, resets, ticks, runs, spoil, 
     loose = undefined and not (warned and net.explained(unknown, PUBLIC))   # a value that the C++ does not define, and nothing says so
     if found:
         lines, text = differences(found, note)
-        if again and not spoil and net.unwitnessed(asked := {x[2] for x in again}): return "no witness", f"{text}; NOBODY SAYS {', '.join(sorted(asked))}"   # witness.py asks another simulator for these
+        if again and not spoil and (asked := {n for n in {x[2] for x in again} if net.unwitnessed({n})}) and all(x[2] in asked or hidden(x[2]) for x in again): return "no witness", f"{text}; NOBODY SAYS {', '.join(sorted(asked))}"   # witness.py asks another simulator for these
         return "different" if again else "two answers" if warned and all(net.explained(names & lines.keys(), model) for model, names in where) and not loose else "unwarned", text
     if loose: return "unwarned", f"0 differenze{note}"
     moved, bits = ref.moved(); note = f", {moved * 100 // max(bits, 1)}% of the bits moved{limits.said()}{note}"   # first too: exam.py looks for it

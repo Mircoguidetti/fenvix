@@ -1,0 +1,1 @@
+module a8(input clk, en, input [3:0] i, input [7:0] d, output [7:0] y, o2); logic [7:0] m [16]; initial for (int k=0;k<16;k++) m[k] = 8'(k*k); logic [7:0] r; always_ff @(posedge clk) begin if (en) begin m[i] <= d; m[i][0] <= ~d[0]; if (d[7]) m[i ^ 1][7:4] <= d[3:0]; end r <= m[i]; end assign y=r; assign o2=m[i^4'd1]; endmodule

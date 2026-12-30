@@ -1,0 +1,1 @@
+module s22(input clk, input [7:0] a, output [7:0] y); wire [7:0] w; generate genvar i; for (i=0;i<8;i=i+1) begin: b wire t; if (i==0) assign t = a[0]; else assign t = b[i-1].t ^ a[i]; assign y[i] = t; end endgenerate endmodule

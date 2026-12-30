@@ -6,7 +6,7 @@ the C++ does not define and all that may excuse a difference: `unseen.py` puts i
   python3 -I misread.py memory COUNT SEED [PART/PARTS] [JOBS]   the same, only with circuits that have an array of more than 64 words: there the proof speaks of the whole array, and the bench of its words
   python3 -I misread.py FILE.sv:TOP...
 Prints the mistakes that are called something else; EXCUSED where the outcome is a good one and the text does not say NOT PROVED,
-or says it but has called the difference a value that the C++ does not define."""
+or says it but has called the difference a value that the C++ does not define, and there is no note about that value that the right circuit does not have."""
 import collections
 import os
 import random
@@ -72,16 +72,17 @@ def one(row, turn, seed):
     """(outcome, what has been changed, text of the judge)"""
     files, top, resets, clock = row; key, folder, what = f"{seed} {turn} {top}", tempfile.mkdtemp(prefix="misread_"), None
     try:
-        tree.verilator(files, top, folder); make = lambda t: netlist.translate(t, given, lambda: tree.divisions(files, top), False, True)[0]; load = lambda: tree.load(folder, (files, top, ()))   # noqa: E731
+        tree.verilator(files, top, folder); nets = []; make = lambda t: (n := netlist.translate(t, given, lambda: tree.divisions(files, top), False, True), nets.append(n[1]))[0][0]; load = lambda: tree.load(folder, (files, top, ()))   # noqa: E731
         t = load(); given = check.clocks(clock) if clock else check.periods(netlist.clocks_of(t)[0])[0]; right, wrong = make(load()), load(); what = spoil(wrong, key)
         if what is None: return "nothing to change", "", ""
         try: other = make(wrong)
         except (tree.Stop, netlist.Loop): return "stops", what, ""
         except Exception as e: return "stops", what, repr(e)   # a tree that Verilator would never write
         if unseen.together(right, other): return "no difference", what, ""
+        first, second = ({x[0] if isinstance(x, tuple) else str(x) for x in n.notes()} for n in nets); new = second - first   # what the judge says only of the circuit with the mistake: who reads it is told
     except (tree.Stop, tree.NoReference, netlist.Loop, RecursionError): return "nothing to change", "", ""
     finally: shutil.rmtree(folder, ignore_errors=True)
-    outcome, text, _ = check.apart(TIME, files, top, resets=resets, clock=clock or None, misread=key); return outcome, what, text
+    outcome, text, _ = check.apart(TIME, files, top, resets=resets, clock=clock or None, misread=key); return outcome, what + (" | A NEW NOTE" if any("leaves from the time before" in x for x in new) else ""), text
 
 
 def main(a):
@@ -100,7 +101,7 @@ def main(a):
             row, turn = todo[done]; outcome, what, text = done.result(); total[outcome] += 1
             if not sum(total.values()) % 20: print(dict(total), file=sys.stderr, flush=True)
             if outcome in ("different", "nothing to change", "stops", "no difference"): continue
-            word = "SEEN AS" if outcome in ("unwarned", "no witness") else "DECLARED" if "NOT PROVED" in text and "does not define" not in text else "NOT DONE" if outcome in ("slow", "broken") else "EXCUSED"; bad += word == "EXCUSED"; total[word] += 1
+            word = "SEEN AS" if outcome in ("unwarned", "no witness") else "DECLARED" if "NOT PROVED" in text and ("does not define" not in text or "A NEW NOTE" in what) else "NOT DONE" if outcome in ("slow", "broken") else "EXCUSED"; bad += word == "EXCUSED"; total[word] += 1
             print(word, os.path.relpath(row[0][0], unseen.FOLDER), row[1], turn, "|", what, "|", outcome, "|", text[:500], flush=True)
     print("COUNT misread |", len(rows), "circuits", dict(total), f"| {time.time() - start:.0f} s"); return bool(bad)
 

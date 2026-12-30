@@ -1,0 +1,2 @@
+module x12(input clk, rst, input start, input [15:0] n, dv, output logic [15:0] q, r, output logic done); logic [4:0] c; logic [15:0] a, b, d; logic [16:0] t; assign t = {a[14:0], b[15]} - {1'b0, d};
+ always_ff @(posedge clk) if (rst) begin c<=0; done<=0; end else if (start) begin c<=16; a<=0; b<=n; d<=dv; done<=0; end else if (c!=0) begin if (!t[16]) begin a<=t[15:0]; b<={b[14:0],1'b1}; end else begin a<={a[14:0],b[15]}; b<={b[14:0],1'b0}; end c<=c-1; done<=c==1; end assign q=b; assign r=a; endmodule

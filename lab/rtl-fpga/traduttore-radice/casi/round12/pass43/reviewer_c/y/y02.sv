@@ -1,0 +1,1 @@
+module y02 #(parameter N=64, W=512)(input clk, input [N-1:0][W-1:0] d, input [N-1:0][$clog2(N)-1:0] s, output logic [N-1:0][W-1:0] q); always_ff @(posedge clk) for (int i=0;i<N;i++) q[i] <= d[s[i]]; endmodule

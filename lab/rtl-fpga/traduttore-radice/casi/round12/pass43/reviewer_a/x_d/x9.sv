@@ -1,0 +1,2 @@
+module x9sub #(parameter type T=logic, parameter int D=2)(input clk, input T i, output T o); T p [D]; always_ff @(posedge clk) begin p[0] <= i; for (int k=1;k<D;k++) p[k] <= p[k-1]; end assign o = p[D-1]; endmodule
+module x9(input clk, input [12:0] a, output [12:0] b, output [3:0] c); typedef struct packed {logic [3:0] t; union packed {logic [8:0] r; struct packed {logic s; logic [7:0] v;} f;} u;} t_t; t_t x, y; assign x = a; x9sub #(.T(t_t), .D(3)) u(.clk, .i(x), .o(y)); assign b = {y.t, y.u.f.s, y.u.r[7:0]}; x9sub #(.T(logic [3:0])) w(.clk, .i(y.t), .o(c)); endmodule

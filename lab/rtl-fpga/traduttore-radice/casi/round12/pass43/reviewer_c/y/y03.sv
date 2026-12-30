@@ -1,0 +1,1 @@
+module y03 #(parameter W=4096)(input clk, input [W-1:0] d, input [$clog2(W)-1:0] s, input [$clog2(W/8)-1:0] b, output logic [W-1:0] q, r, output logic [W/8-1:0] m); always_ff @(posedge clk) begin q <= (d << s) | (d >> (W - s)); for (int i=0;i<W/8;i++) r[i*8+:8] <= d[((i + b) % (W/8))*8 +: 8]; m <= ~({W/8{1'b1}} << b); end endmodule

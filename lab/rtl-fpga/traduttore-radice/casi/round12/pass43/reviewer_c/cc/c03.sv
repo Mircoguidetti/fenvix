@@ -1,0 +1,2 @@
+module c03(input clk, en, input [3:0] s, input [7:0] d, output [7:0] q, output [31:0] all); // struct with comb field and reg field
+ typedef struct packed { logic [7:0] nx; logic [7:0] st; logic v; logic e; } c_t; c_t [3:0] c; for (genvar i=0;i<4;i++) begin assign c[i].e = en & s[i]; assign c[i].nx = c[i].st + d; always_ff @(posedge clk) begin c[i].v <= c[i].e; if (c[i].e) c[i].st <= c[i].nx; end end assign q = c[s[1:0]].st; assign all = {c[3].nx, c[2].nx, c[1].nx, c[0].v, c[1].v, c[2].v, c[3].v, 4'h0}; endmodule

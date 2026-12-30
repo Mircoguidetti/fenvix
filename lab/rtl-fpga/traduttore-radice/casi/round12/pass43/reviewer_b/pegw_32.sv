@@ -1,0 +1,1 @@
+module t(input clk,ld,b,en,input [31:0][7:0] w,input [7:0] r,c,output logic [31:0] y); typedef struct packed {logic [1:0][7:0] w; logic [31:0] s;} pe_t; pe_t [31:0][31:0] p; always_ff @(posedge clk) for(int i=0;i<32;i++) for(int j=0;j<32;j++) begin if(ld) p[i][j].w[b]<=w[j]; if(en) p[i][j].s<=p[i][j].s+1; end assign y=p[r[$clog2(32)-1:0]][c[$clog2(32)-1:0]].s; endmodule

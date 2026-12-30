@@ -19,11 +19,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "casi", "a-caso")]
 import check  # noqa: E402
 import gen_beyond  # noqa: E402
+import gen_by_zero  # noqa: E402
 import gen_chain  # noqa: E402
 import gen_clocks  # noqa: E402
 import gen_constants  # noqa: E402
 import gen_corners  # noqa: E402
 import gen_first  # noqa: E402
+import gen_grid  # noqa: E402
 import gen_given  # noqa: E402
 import gen_idle  # noqa: E402
 import gen_init  # noqa: E402
@@ -52,7 +54,7 @@ GENERATORS = {
 }
 TURNS = list(GENERATORS); GENERATORS["corners"] = lambda n, r: gen_corners.module(n, r, 5); GENERATORS["rare"] = lambda n, r: gen_rare.module(n, r, 6); GENERATORS["init"] = gen_init.module; GENERATORS["zero"] = gen_zero.module
 GENERATORS["first"] = gen_first.module; GENERATORS["idle"] = gen_idle.module; GENERATORS["given"] = gen_given.module; GENERATORS["beyond"] = gen_beyond.module; GENERATORS["twice"] = gen_twice.module; GENERATORS["refused"] = gen_twice.refused; GENERATORS["mix"] = gen_mix.module
-GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
+GENERATORS["by_zero"] = gen_by_zero.module; GENERATORS["grid"] = gen_grid.module; GENERATORS["moments"] = lambda n, r: gen_moments.module(n, r, int(n.split("_")[-1]))
 
 REVIEWERS = {**dict.fromkeys(("gcase", "gev", "gjump", "glat", "gmix", "garr", "gblk", "gclk", "gcom", "gloop", "gpart", "x_cond", "x_jump", "x_lane"), "module"),
              **dict.fromkeys(("g_beh", "g_ev", "g_mem", "g_quiet", "g_smp", "g_sys", "n_arr", "n_arr2", "n_clk", "n_cpu", "n_half", "n_init", "n_tab", "n_wide", "a_jump", "b_types", "c_multi", "c_small", "h_idx", "e_std", "gx", "gy"), "make"),

@@ -1,0 +1,1 @@
+module x06(input clk, ev, clr, input [3:0] d, output reg s, output reg [3:0] n); always @(posedge ev or posedge clr) if (clr) s <= 0; else s <= 1; reg [1:0] y; always @(posedge clk) begin y <= {y[0], s}; if (y == 2'b01) n <= n + d; end endmodule

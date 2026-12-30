@@ -1,0 +1,2 @@
+module leaf #(parameter W=8, parameter [W-1:0] RST = {W{1'b1}})(input clk, rst, input [W-1:0] d, output reg [W-1:0] q); always @(posedge clk) if (rst) q <= RST; else q <= d; endmodule
+module z01(input clk, rst, input [3:0] a, input signed [3:0] s, output [11:0] q, output [2:0] t, output o); leaf #(12) l0(clk, rst, s, q); leaf #(.W(6), .RST(0)) l1(.clk(clk), .rst(rst), .d(a), .q(t)); assign o = undeclared; leaf #(1) l2(clk, rst, a, undeclared); endmodule

@@ -1,0 +1,9 @@
+//@@
+module lane(input clk, rst, en, te, input [7:0] a, b, output logic [19:0] s, output logic v); logic l; always_latch if (!clk) l = en | te; wire g = clk & l; logic [15:0] p; always_ff @(posedge g or posedge rst) if (rst) begin p<=0; s<=0; v<=0; end else begin p <= $signed(a)*$signed(b); s <= s + 20'($signed(p)); v <= ~v; end endmodule
+module g1(input clk, rst, te, input [3:0] en, input [3:0][7:0] a, b, input [1:0] i, output logic [19:0] y, output [3:0] v, output logic [21:0] t); logic [3:0][19:0] s; for (genvar k=0;k<4;k++) lane u(.clk, .rst, .en(en[k]), .te, .a(a[k]), .b(b[k]), .s(s[k]), .v(v[k])); always_ff @(posedge clk) begin y <= s[i]; t <= 0; for (int k=0;k<4;k++) if (v[k]) t <= 22'(s[k]) + t; end endmodule
+//@@
+module g2(input clk, rst, input [1:0] div, input we, input [2:0] a, input [7:0] d, output logic [7:0] q, output logic [3:0] c); logic [1:0] n; logic hc; always_ff @(posedge clk or posedge rst) if (rst) begin n<=0; hc<=0; end else if (n==div) begin n<=0; hc<=~hc; end else n<=n+1; logic [7:0] m [8]; always_ff @(posedge hc) begin if (we) m[a] <= d; q <= m[a]; end always_ff @(negedge hc or posedge rst) if (rst) c<=0; else c <= c + q[0]; endmodule
+//@@
+module g3(input clk, arst_n, input si, se, input [7:0] d, input sel, output logic [7:0] q, output so); logic [1:0] rs; always_ff @(posedge clk or negedge arst_n) if (!arst_n) rs<=0; else rs<={rs[0],1'b1}; wire rn = rs[1]; for (genvar i=0;i<8;i++) always_ff @(posedge clk or negedge rn) if (!rn) q[i] <= 0; else if (se) q[i] <= i==0 ? si : q[(i+7)%8]; else q[i] <= sel ? d[i] : q[i] ^ d[7-i]; assign so = q[7]; endmodule
+//@@
+module g4(input ca, cb, sel, input [7:0] d, output logic [7:0] q, output logic [3:0] n); logic ea, eb; always_ff @(negedge ca) ea <= ~sel & ~eb; always_ff @(negedge cb) eb <= sel & ~ea; wire ck = (ca & ea) | (cb & eb); always_ff @(posedge ck) begin q <= d; n <= n+1; end endmodule

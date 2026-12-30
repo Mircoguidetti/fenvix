@@ -1,0 +1,3 @@
+module c01 #(parameter R=3,C=3)(input clk, rst, input [R-1:0][7:0] a, input [C-1:0][7:0] w, input ld, output logic [C-1:0][19:0] o); // borders as wires inside same packed array, interior registers
+ logic signed [R:0][C-1:0][19:0] p; logic [R-1:0][C:0][7:0] h; logic [R-1:0][C-1:0][7:0] k; always_comb begin p[0] = '0; for (int r=0;r<R;r++) h[r][0] = a[r]; end
+ always_ff @(posedge clk) if (rst) begin for (int r=0;r<R;r++) begin p[r+1] <= '0; for (int c=0;c<C;c++) h[r][c+1] <= '0; end k <= '0; end else for (int r=0;r<R;r++) for (int c=0;c<C;c++) begin h[r][c+1] <= h[r][c]; if (ld) k[r][c] <= r==0 ? w[c] : k[r-1][c]; p[r+1][c] <= $signed(p[r][c]) + $signed(h[r][c]) * $signed(k[r][c]); end assign o = p[R]; endmodule

@@ -1,0 +1,1 @@
+module z11 #(parameter N=3)(input clk, input [N*8-1:0] bus, input [1:0] s, output [7:0] y, output [7:0] m); wire [7:0] a [0:N-1]; genvar i; generate for (i=0;i<N;i=i+1) assign a[i] = bus[(N-1-i)*8 +: 8]; endgenerate assign y = a[s]; assign m = s < N ? a[s] : 8'h0; endmodule

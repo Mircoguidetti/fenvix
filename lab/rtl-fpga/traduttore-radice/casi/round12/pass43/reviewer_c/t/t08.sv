@@ -1,0 +1,1 @@
+module t08(input clk, rst, input [1:0] req, output logic [1:0] gnt); reg last; always @(posedge clk, posedge rst) if (rst) {last, gnt} <= 3'b0; else begin gnt <= 2'b0; casez ({last, req}) 3'b?01, 3'b111: begin gnt[0] <= 1; last <= 0; end 3'b?10, 3'b011: begin gnt[1] <= 1; last <= 1; end endcase end endmodule

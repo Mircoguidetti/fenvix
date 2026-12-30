@@ -1,0 +1,2 @@
+module c07(input clk, input [2:0] lvl, input [7:0][7:0] l, output logic [7:0] t); // heap/tree in vector with both comb nodes and registered level
+ logic [15:1][7:0] n; assign n[15:8] = l; always_ff @(posedge clk) for (int i=4;i<8;i++) n[i] <= n[2*i] > n[2*i+1] ? n[2*i] : n[2*i+1]; always_comb for (int i=3;i>0;i--) n[i] = n[2*i] > n[2*i+1] ? n[2*i] : n[2*i+1]; assign t = n[1] ^ {5'b0, lvl}; endmodule

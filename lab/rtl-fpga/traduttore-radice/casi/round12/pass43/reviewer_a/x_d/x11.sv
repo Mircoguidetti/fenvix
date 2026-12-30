@@ -1,0 +1,1 @@
+module x11(input clk, input [127:0] a, input [6:0] s, input [3:0] sz, output logic [127:0] y, output logic [7:0] lz); always_comb begin lz = 8'd128; for (int i=0;i<128;i++) if (a[i]) lz = 8'(127-i); end always_ff @(posedge clk) y <= (a << lz[6:0]) | (a >> s) ^ ((128'd1 << sz) - 1); endmodule

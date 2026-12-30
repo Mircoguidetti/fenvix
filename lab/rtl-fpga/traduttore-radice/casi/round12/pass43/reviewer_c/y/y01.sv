@@ -1,0 +1,1 @@
+module y01 #(parameter W=4096, D=512)(input clk, we, re, input [$clog2(D)-1:0] wa, ra, input [W-1:0] wd, input [W/8-1:0] be, output logic [W-1:0] q); logic [W-1:0] m [D]; always_ff @(posedge clk) begin if (we) for (int i=0;i<W/8;i++) if (be[i]) m[wa][i*8+:8] <= wd[i*8+:8]; if (re) q <= m[ra]; end endmodule

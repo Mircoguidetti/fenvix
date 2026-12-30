@@ -1,0 +1,1 @@
+module b8(input clk, rst, input [3:0] v, input [3:0][1:0] t, input [3:0][7:0] d, output logic [3:0][7:0] acc, output logic [3:0] hit); for (genvar p=0;p<4;p++) always_ff @(posedge clk or posedge rst) if (rst) begin acc <= '0; hit <= '0; end else if (v[p]) begin acc[t[p]] <= acc[t[p]] + d[p]; hit[t[p]] <= 1; end endmodule

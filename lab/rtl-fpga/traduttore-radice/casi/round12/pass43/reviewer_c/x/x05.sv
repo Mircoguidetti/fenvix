@@ -1,0 +1,1 @@
+module x05(input clk, rst, output [3:0] c); reg [3:0] q; assign c = q; always @(negedge clk or posedge rst) if (rst) q[0] <= 0; else q[0] <= ~q[0]; genvar i; generate for (i=1;i<4;i=i+1) always @(negedge q[i-1] or posedge rst) if (rst) q[i] <= 0; else q[i] <= ~q[i]; endgenerate endmodule

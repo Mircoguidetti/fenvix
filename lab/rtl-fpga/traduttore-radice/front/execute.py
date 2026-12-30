@@ -23,7 +23,7 @@ MAX_COLUMN = 1 << 14   # bits of a vector where the places of a column are looke
 MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 SMALLEST = "the smallest number divided by -1: Verilator gives it back when it does the division by itself, and 0 when the circuit does it"
 SHORT = 32          # writes that are copied when another path goes on from the same Log
-WIDE = int(os.environ.get("FRONT_WIDE") or 1 << 12)   # bits of a vector whose parts wait also when the paths of an `if` divide or come together; for a smaller one it is as quick to make it again each time. FRONT_WIDE=4 in the tests: the same way for small vectors
+WIDE = int(os.environ.get("FRONT_WIDE") or 1 << 9)   # bits of a vector whose parts wait also when the paths of an `if` divide or come together; for a smaller one it is as quick to make it again each time. FRONT_WIDE=4 in the tests: the same way for small vectors
 FEW = 256   # writes of an element that are looked at one by one, to know if the path that reads it has surely done them
 CELL = 0      # bits of such a vector whose parts are kept in one list; 0: it depends on how long the vector is (Row.empty)
 LONG = 1 << 10   # bits of the longest part
@@ -257,7 +257,7 @@ class Values(dict):
         g, a, b = self.g, self.waiting.get(v), other.waiting.get(v); under = self.below(v) if v in self else old
         if not (a or b) or under != (other.below(v) if v in other else old) or g.width(under) < WIDE: return None
         none = Row([[]] * len((a or b).cells), (a or b).size); row, made = (a or none).joined(g, c, b or none, under)
-        return under, row, v in self.sure and v in other.sure and not any(map(mine, made))
+        return under, row, (v in self.sure or v in other.sure) and not any(map(mine, made))   # what is not made here is in both of them
 
     def __getitem__(self, v):
         old, row = super().__getitem__(v), self.waiting.pop(v, None)
@@ -710,7 +710,7 @@ class Runner:
     def select(self, n, st):
         g, w = self.g, n.get("widthConst") or self.width(n); low = self.expr(n["lsbp"][0], st)
         (self.pieces.add if g.value(low) is not None or self.has_written(n["fromp"][0], g.lowest(low), g.highest(low) + w, st) else self.pieces.discard)(id(n["fromp"][0]))   # the index of a loop is a constant too
-        if (part := self.read_part(n["fromp"][0], g.value(low), w, st)) is not None:
+        if (part := self.read_part(n["fromp"][0], low, w, st)) is not None:
             self.outside(n, low, st, "read")
             if not self.tree.folder: self.risks.append((n, "sel", low, w, self.shape(self.variable(n["fromp"][0])).width, self.here(st)))
             return part
@@ -728,15 +728,18 @@ class Runner:
 
     def read_part(self, n, low, w, st):
         """w bits from `low` up of a large vector that this process is still writing, without making the whole of it. None if `read` has something to say, about its old value"""
-        if low is None or n["type"] != "VARREF" or not isinstance(st.now, Values) or not st.now.large(var := self.variable(n)) or low + w > self.shape(var).width or var not in self.halfway and st.now.own(var, self.mine(var)): return None
+        g = self.g; k, wide = g.value(low), 0
+        if n["type"] != "VARREF" or not isinstance(st.now, Values) or not st.now.large(var := self.variable(n)) or g.highest(low) + w > (wide := self.shape(var).width): return None
+        spots = g.spots(low, w, wide, True) if k is None else None   # one of a few places
+        if k is None and (spots is None or len(spots) > FEW) or var not in self.halfway and st.now.own(var, self.mine(var)): return None
         for _, where in self.loops: self.turning[where][0].add(var)
-        return st.now.part(var, low, w)
+        return st.now.part(var, k, w) if k is not None else functools.reduce(lambda r, x: g.mux(x[1], st.now.part(var, x[0], w), r), spots, g.const(0, w))
 
     def has_written(self, n, low, end, st):
         """the process has already written the bits of the variable n from `low` to `end`: `rq[2][p]`, when it has written only rq[2]"""
-        now = st.now.get(self.variable(n)) if n["type"] == "VARREF" else None; g = self.g
-        if now is None or not low < end <= g.width(now): return False
-        var = self.variable(n); part = g.extract(now, low, end - low); found = not g.touches(part, self.own(var), self.touched.setdefault(var, {}))
+        g = self.g; var = self.variable(n) if n["type"] == "VARREF" else None
+        if var is None or var not in st.now or not low < end <= self.shape(var).width: return False
+        part = st.now.part(var, low, end - low) if isinstance(st.now, Values) and st.now.large(var) else g.extract(st.now[var], low, end - low); found = not g.touches(part, self.own(var), self.touched.setdefault(var, {}))
         if found: self.found[id(n)] = (low, part)
         return found
 
@@ -923,6 +926,8 @@ class Runner:
             if len(ends) > 1: self.jumped.add("a jump out of two blocks, or a `continue` with a `return`: the pass `dfg` of Verilator 5.054 may give it the wrong value")
             path = ends[0].path
             for e in ends[1:]: path = self.g.either(path, e.path)
+        if len(ends) > FEW:   # a loop with a `break`: two by two, because what the first ones have in common is much more than what the first and the last one have
+            while len(ends) > 1: ends = [self.merge(a.path, a, b, self.g.either(a.path, b.path)) for a, b in zip(ends[::2], ends[1::2])] + ends[len(ends) & ~1:]
         out = ends[-1]
         for k in reversed(range(len(ends) - 1)): e = ends[k]; out = self.merge(e.path, e, out, self.g.either(e.path, out.path) if k else path)   # what is joined so far is worth only on its own paths
         out.path = path
@@ -986,14 +991,20 @@ class Runner:
             if not later and var in st.now: self.rewritten.add(var)
             if s.dims: raise Stop(f"{place(n)}: whole array {n['name']} written at once")
             values = st.later if later else st.now; k = g.value(at) if at is not None else None; waits = k is not None and k + g.width(value) <= s.width and isinstance(values, Values)
-            old = values.below(var) if waits and var in values else values.get(var)
-            if old is not None and later:
+            spots = g.spots(at, w, s.width, True) if k is None and at is not None and isinstance(values, Values) and s.width >= WIDE else None   # one of a few places, as a bank that changes: only those are looked at
+            old = values.below(var) if (waits or spots) and var in values else values.get(var)
+            if old is not None and later and spots:
+                if any(values.part(var, p, min(w, s.width - p)) != g.extract(self.before(var, later), p, min(w, s.width - p)) for p, _ in spots): self.rewritten_later.add(var)
+            elif old is not None and later:
                 first, end = (g.lowest(at), min(g.highest(at) + g.width(value), s.width)) if at is not None else (0, s.width)   # a position that changes may be any of them
                 here = values.part(var, k, g.width(value)) if waits else None
                 if first < end and (g.extract(old, first, end - first) if here is None else here) != g.extract(self.before(var, later), first, end - first): self.rewritten_later.add(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value
             if at is None: new, known = value, True
             elif waits: low, known = k, True; values.put(var, old, k, g.width(value), value, self.mine(var))
+            elif spots:
+                low, known, mine = 0, False, self.mine(var)
+                for p, c in spots: n_ = min(w, s.width - p); values.put(var, old, p, n_, g.mux(c, g.extract(value, 0, n_), values.part(var, p, n_) if var in values else g.extract(old, p, n_)), mine)
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
@@ -1004,7 +1015,7 @@ class Runner:
             if self.logic and var in self.common and not known and w < every and last - first <= MAX_COLUMN:   # a column of a table: the bits in between may belong to other processes
                 for x in range(first + (r - first) % every, min(last, s.width), every): self.note(var, x, min(w, s.width - x), later)
             elif first < s.width: self.note(var, first, min(last, s.width) - first, later)
-            if not waits: values[var] = new
+            if not waits and not spots: values[var] = new
             if not later: st.bound |= {var}
             for _, where in self.loops if later else (): self.turning[where][1].add(var)
         elif t == "ARRAYSEL":

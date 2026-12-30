@@ -1,0 +1,5 @@
+module a01 #(parameter EXP=5, MAN=10)(input clk, input [EXP+MAN:0] a, b, output reg [EXP+MAN:0] p, output reg ovf); // fp mult w/ subnormals & while normaliser
+ reg [2*MAN+1:0] m; reg signed [EXP+2:0] e; reg [MAN:0] ma, mb; reg g, r, s; integer k; always @(posedge clk) begin ma = {|a[MAN+:EXP], a[0+:MAN]}; mb = {|b[MAN+:EXP], b[0+:MAN]}; m = ma * mb; e = $signed({3'b0, a[MAN+:EXP]}) + $signed({3'b0, b[MAN+:EXP]}) - (2**(EXP-1) - 1) + (a[MAN+:EXP]==0) + (b[MAN+:EXP]==0);
+ if (m[2*MAN+1]) begin s = m[0]; m = m >> 1; e = e + 1; m[0] = m[0] | s; end else for (k=0; k<2*MAN && !m[2*MAN] && e > 1; k=k+1) begin m = m << 1; e = e - 1; end
+ if (e < 1) begin for (k=0; k<MAN+2 && e < 1; k=k+1) begin m = {1'b0, m[2*MAN+1:2], m[1] | m[0]}; e = e + 1; end end
+ g = m[MAN-1]; r = |m[MAN-2:0]; {m[2*MAN+1:MAN]} = m[2*MAN+1:MAN] + (g & (r | m[MAN])); if (m[2*MAN+1]) begin m = m >> 1; e = e + 1; end ovf <= e >= 2**EXP-1; p <= {a[EXP+MAN]^b[EXP+MAN], (e >= 2**EXP-1) ? {{EXP{1'b1}}, {MAN{1'b0}}} : {m[2*MAN] ? e[EXP-1:0] : {EXP{1'b0}}, m[MAN+:MAN]}}; end endmodule

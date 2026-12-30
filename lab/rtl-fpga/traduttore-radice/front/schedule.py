@@ -39,7 +39,7 @@ class Step:
 
 class Schedule:
     def __init__(self, folder):
-        self.names, self.twins, self.writers, self.families, self.placed, self.known, self.here = {}, set(), {}, {}, {}, {}, {}   # here: place in the source -> the names assigned there; placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
+        self.names, self.twins, self.writers, self.families, self.placed, self.known, self.halves = {}, set(), {}, {}, {}, {}, {}   # placed: (name, place in the source) -> steps; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
         self.cuts, self.steps, self.act, functions, found = set(), [], 0, {}, glob.glob(os.path.join(folder, "Vt_*_sched.tree.json"))
         if len(found) != 1: return
         with open(found[0]) as h: root = json.load(h)
@@ -55,7 +55,7 @@ class Schedule:
         if "nba" in bodies: self.follow(bodies["nba"].get("stmtsp", []), functions)
         for k, s in enumerate(self.steps):
             for x in s.writes: self.writers.setdefault(x, []).append(k)
-            for x in s.assigned: self.placed.setdefault(x, set()).add(k); self.here.setdefault(x[1], set()).add(x[0])
+            for x in s.assigned: self.placed.setdefault(x, set()).add(k)
         for x in self.writers:
             y = re.sub(DELAYED + r"[A-Za-z0-9_]*?__(?=\w)", r"\1", x)
             if x != y: y = re.sub(r"_\d+$", "", y)   # V3SharedTmps.h puts one number after the name, always: the `q_1` of the source is another variable, whose copy is `__Vdly__q_1_7`
@@ -72,7 +72,7 @@ class Schedule:
         """numbers of the steps where a process, that has its statements at these places of the source, writes a variable, or what Verilator has made of it. later: not the variable itself"""
         if name in self.twins: raise Stop(f"{name}: two variables with the same full name, in a circuit where the order of the processes counts")
         key = name, frozenset(places), later   # the processes of a `generate for` are all at the same places
-        if key not in self.known: family = self.families.get(name, ()); self.known[key] = {k for y in places for x in self.here.get(y, ()) if x in family and (not later or x != name) for k in self.placed.get((x, y), ()) if x in self.steps[k].writes}
+        if key not in self.known: family = self.families.get(name, ()); self.known[key] = frozenset(k for x in family if not later or x != name for y in places for k in self.placed.get((x, y), ()) if x in self.steps[k].writes)
         return self.known[key]
 
     def of(self, names, places):
@@ -81,8 +81,13 @@ class Schedule:
         for name in names:
             mine = self.done(name, places)
             if not mine: return None
-            out |= mine
+            out = out | mine if out else mine
         return frozenset(out)
+
+    def regions(self, steps):
+        """which of the two halves of a passage these steps are in"""
+        if steps not in self.halves: self.halves[steps] = {"act" if k < self.act else "nba" for k in steps or ()}
+        return self.halves[steps]
 
     def at(self, name, places, later):
         """numbers of the steps where a process works out what it writes in a variable, None if they are not found. later: written with <= (then the step that copies the
@@ -93,16 +98,20 @@ class Schedule:
         """for every process (its places in the source, the marks of its nodes) the step where it writes `name`; None if they are not all found, one after the other"""
         found = [self.of([name], p) for p in processes]
         if None in found: return None
-        at = {}
-        for k, steps in enumerate(found):
-            for n in steps: at.setdefault(n, []).append(k)
-        if any(len(ks) > 1 for ks in at.values()):   # the copies of a `generate for` have the same places: each step is of the only one that has something of its own in it
-            times = {ks: collections.Counter(x for k in ks for x in marks[k]) for ks in {tuple(ks) for ks in at.values() if len(ks) > 1}}
-            for n, ks in at.items():
-                whose = [k for k in ks if any(times[tuple(ks)][x] == 1 for x in marks[k] & self.steps[n].marks)] if len(ks) > 1 else ks
+        alike, at = {}, {}   # the copies of a `generate for` have the same places, so the same steps
+        for k, steps in enumerate(found): alike.setdefault(steps, []).append(k)
+        alike = [*alike.items()]
+        for j, (steps, _) in enumerate(alike):
+            for n in steps: at[n] = (*at.get(n, ()), j)
+        if any(len(js) > 1 or len(alike[js[0]][1]) > 1 for js in at.values()):   # each step is of the only copy that has something of its own in it
+            alone, found = {}, [set() for _ in found]
+            for js in {*at.values()}:   # for the processes that share a step: {mark: the only one that has it}
+                ks = [k for j in js for k in alike[j][1]]; times = collections.Counter(x for k in ks for x in marks[k]) if len(ks) > 1 else {}
+                alone[js] = ks[0] if len(ks) == 1 else {x: k for k in ks for x in marks[k] if times[x] == 1}
+            for n, js in at.items():
+                whose = {alone[js]} if isinstance(alone[js], int) else {alone[js][x] for x in self.steps[n].marks if x in alone[js]}
                 if len(whose) != 1: return None
-                at[n] = whose
-            found = [{n for n, (k,) in at.items() if k == j} for j in range(len(found))]
+                found[whose.pop()].add(n)
             if not all(found): return None
         spans = sorted((min(x), max(x)) for x in found)
         return [max(x) for x in found] if all(a[1] < b[0] for a, b in zip(spans, spans[1:])) else None

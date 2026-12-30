@@ -1,0 +1,1 @@
+module f4(input clk, input [79:0] x, output [3:0] y, output [2:0] v); typedef struct packed {logic [2:0] v; logic [6:0] h;} e_t; e_t [7:0] p; assign p = x; function automatic [3:0] g(input e_t [7:0] p, input int k); return p[k].h[k-:4]; endfunction assign y = g(p, 2); assign v = p[8-1].v + 3'(g(p, 7)); endmodule

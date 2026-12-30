@@ -1,4 +1,4 @@
-"""What graph.py says about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`, `steady`) against all the values of its leaves: random expressions
+"""What graph.py says about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`, `steady`, `values_of`, `spots`), and what `extract` reads at such a position, against all the values of its leaves: random expressions
 on few bits, where the same signal, or a piece of it, comes back in more than one place, under paths that grow one condition at a time as those of an `else if` do.
 
   python3 -I test_bounds.py [COUNT] [SEED]"""
@@ -62,6 +62,12 @@ def main(a):
                     if min(seen) < low or high is not None and max(seen) > high: bad = name, i, low, high, min(seen), max(seen)
                 n, rest = g.steady(i)
                 if any((x - rest) % n if n else x != rest for x in all_): bad = "steady", i, n, rest
+                if (few := g.values_of(i)) is not None and not few.issuperset(all_): bad = "values_of", i, sorted(few)[:9]
+                wide, w = r.choice((40, 70, 200)), r.choice((1, 3, 8)); spots = g.spots(i, w, wide, True)   # where it is written, and what is read there
+                if spots is not None and any([p for p, c in spots if g.compute(c, *m)] != [x] * (x < wide) for m, x in zip(memos, all_)): bad = "spots", i, wide, w
+                full, low = r.getrandbits(wide) | 1 << wide - 1, r.randrange(5); at_ = g.extend(i, wide) if g.width(i) < wide else i
+                read = g.extract(g.op("shru", wide, [g.const(full, wide), at_]), low, w)
+                if any(y != full >> x + low & graph.ones(w) for x, y in zip(all_, values(read))): bad = "a read at a place that changes", i, wide, low, w
             if g.never(path_) and any(there): bad = "never", path_
         if bad: wrong += 1; print("WRONG seed", s, *bad)
     print(f"COUNT bounds | {count} graphs, {asked} expressions, wrong: {wrong}"); return 1 if wrong else 0

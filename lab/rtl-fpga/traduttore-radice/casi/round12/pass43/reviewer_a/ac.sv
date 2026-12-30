@@ -1,0 +1,8 @@
+module d1(input clk, rst, push, input [15:0] d, input [8:0] ra, output logic [16:0] y, output logic full); typedef struct packed {logic v; logic [15:0] d;} e_t; e_t q [512], n [512];
+ always_comb begin n = q; full = 1; if (push) for (int i=0;i<512;i++) if (!q[i].v) begin n[i].v = 1; n[i].d = d; full = 0; break; end end always_ff @(posedge clk) if (rst) q <= '{default:'0}; else q <= n; assign y = q[ra]; endmodule
+module d2(input clk, rst, push, input [15:0] d, input [6:0] ra, output logic [16:0] y); typedef struct packed {logic v; logic [15:0] d;} e_t; e_t q [128], n [128];
+ always_comb begin n = q; for (int i=0;i<128;i++) begin n[i].d = d; n[i].v = ~q[i].v; if (q[i].v) break; n[i].d[0] = n[i].v; end end always_ff @(posedge clk) if (rst) q <= '{default:'0}; else q <= n; assign y = q[ra]; endmodule
+module d3(input clk, rst, push, input [15:0] d, input [7:0] ra, output logic [16:0] y); typedef struct packed {logic v; logic [15:0] d;} e_t; e_t [255:0] q, n;
+ always_comb begin n = q; for (int i=0;i<256;i++) begin n[i].d = d; n[i].v = ~q[i].v; if (q[i].v) break; n[i].d[0] = n[i].v; end end always_ff @(posedge clk) if (rst) q <= '0; else q <= n; assign y = q[ra]; endmodule
+module d4(input clk, rst, push, input [15:0] d, input [8:0] ra, output logic [16:0] y, output logic full); typedef struct packed {logic v; logic [15:0] d;} e_t; e_t [511:0] q;
+ always_ff @(posedge clk) if (rst) q <= '0; else if (push) for (int i=0;i<512;i++) if (!q[i].v) begin q[i].v <= 1; q[i].d <= d; break; end always_comb begin full=1; for (int i=0;i<512;i++) if (!q[i].v) full=0; end assign y = q[ra]; endmodule
