@@ -155,7 +155,7 @@ class Repeat:
 
 class Index:
     """a write at a position that may be past the end, or less than 0: only if the number, kept in a variable of its own with the same bits and the same sign, is one of the positions"""
-    says = ("an index with more bits", "past the end", "not all inside")
+    says = ("an index with more bits", "past the end", "not all inside", "an index with a sign")
     ports = {"x": "signed [3:0]", "p": "signed [2:0]", "u": "[7:0]", "y": "[3:0]", "s": "[31:0]", "c": ""}
 
     @staticmethod

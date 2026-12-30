@@ -1,0 +1,3 @@
+module subtree #(parameter N = 8, W = 8)(input logic signed [N-1:0][W-1:0] x, output logic signed [W+$clog2(N)-1:0] s); if (N == 1) begin : l assign s = $signed(x[0]); end else begin : t localparam H = N / 2; logic signed [W+$clog2(H)-1:0] a; logic signed [W+$clog2(N-H)-1:0] b; subtree #(H, W) u(x[H-1:0], a); subtree #(N-H, W) v(x[N-1:H], b); assign s = a + b; end endmodule
+module subcell(input logic clk, input logic [1:0] a, output logic [1:0] y); always_ff @(posedge clk) y <= a + y; endmodule
+module a10(input logic clk, rst_n, input logic [7:0] d, output logic [7:0] q, output logic [31:0] lf); always @(posedge clk, negedge rst_n) if (~rst_n) lf <= 32'h1; else begin lf <= {lf[30:0], lf[31] ^ lf[21] ^ lf[1] ^ lf[0]}; end always @(posedge clk) q <= lf[7:0] ^ d; endmodule

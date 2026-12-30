@@ -1,0 +1,5 @@
+module mm2(input logic clk, rst, input logic [3:0] c, input logic [6:0] a, b, input logic [15:0] d, e, output logic [15:0] o, q0, q1);
+ logic [15:0] m [65]; logic [6:0] p; always_ff @(posedge clk) p <= rst ? 0 : p + c[2:1];
+ always_ff @(posedge clk) begin case (c[1:0]) 0: begin case (c[1:0]) 0: begin m[(a ^ 1'b1)] = m[(p + 1'b1)]; end 1: ; 2: begin for (int i=0;i<2;i++) if (c[i+1]) m[(c[0] ? a : b)][i*8 +: 8] = d[i*8 +: 8]; end default: begin m[(a ^ 1'b1)] = d + e; end endcase m[(a ^ 1'b1)][8 +: 8] = e[15:8]; end 1: ; 2: begin if (a < b) begin for (int i=0;i<2;i++) if (c[i+1]) m[(a ^ 1'b1)][i*8 +: 8] = d[i*8 +: 8]; m[({a[6:1],1'b0})] = m[(63)] + d; end case (c[1:0]) 0: begin m[(c[0] ? a : b)][e[3:0]] = d[1]; end 1: ; 2: begin m[(p)] = d + e; m[(b)][8 +: 8] = 8'hff; end default: begin m[(a)] = q0; end endcase end default: begin m[(a)] = d + e; m[(b)][0 +: 8] = d[7:0]; end endcase for (int i=0;i<2;i++) if (c[i+1]) m[(p)][i*8 +: 8] = d[i*8 +: 8]; q0 <= m[(a ^ 1'b1)]; end
+ assign o = q0;
+endmodule

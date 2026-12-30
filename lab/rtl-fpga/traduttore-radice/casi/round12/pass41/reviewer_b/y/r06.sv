@@ -1,0 +1,2 @@
+module r06(input logic clk, rst, input logic [15:0] a, b, output logic [31:0] p, output logic v); logic [31:0] ac; logic [15:0] m; logic [4:0] c; always_ff @(posedge clk) if (rst) begin c <= 0; v <= 0; end else begin v <= 0; if (c == 0) begin ac <= '0; m <= b; c <= 16; end else begin {ac, m} <= {({1'b0, ac[31:16]} + (m[0] ? {1'b0,a} : 17'd0)), ac[15:1], m} >> 0; m <= m >> 1; c <= c - 1; if (c == 1) v <= 1; end end assign p = ac;
+endmodule

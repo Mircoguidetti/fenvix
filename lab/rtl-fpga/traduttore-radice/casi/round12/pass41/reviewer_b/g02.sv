@@ -1,0 +1,5 @@
+// nested packed struct arrays with functions modifying a struct by ref/inout + assignment patterns by type, array slices
+package g02p; typedef struct packed {logic [3:0] op; logic [1:0][5:0] r; logic imm;} i_t; typedef struct packed {logic v; i_t i; logic [2:0] age;} s_t; function automatic void bump(inout s_t s, input logic k); if (k) s.v = 0; else if (s.v && s.age != '1) s.age++; endfunction endpackage
+module g02 import g02p::*;(input logic clk, rst, input i_t in, input logic [1:0] w, k, input logic we, ke, output s_t [3:0] o, output i_t oldest, output logic [3:0][5:0] srcs, output s_t sl [2]);
+ s_t [3:0] q, n; always_comb begin n = q; for (int i=0;i<4;i++) bump(n[i], ke && k==i); if (we) n[w] = '{v:1, i:in, default:'0}; oldest = '0; begin logic [2:0] m; m = 0; for (int i=0;i<4;i++) if (n[i].v && n[i].age >= m) begin m = n[i].age; oldest = n[i].i; end end for (int i=0;i<4;i++) srcs[i] = n[i].i.r[i[0]]; end
+ always_ff @(posedge clk) if (rst) q <= '{default:'0}; else q <= n; assign o = q; assign sl = '{q[1], q[3]}; endmodule

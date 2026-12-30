@@ -570,6 +570,7 @@ class Graph:
             for a in args: n2, r2 = self.steady(a); n, r = plus((n << self.width(a), r << self.width(a)), (n2, r2))
             return n, r
         if op == "mux": (n, r), (n2, r2) = self.steady(args[1]), self.steady(args[2]); n = gcd(n, n2, abs(r - r2)); return n, r % n if n else r
+        if op == "and" and (c := next((v for v in map(self.value, args) if v), 0)): return c & -c, 0   # `(p + 1) % 4 * 4` is a sum & 12
         if op == "extract" and numbers[0] == 0: x, top = self.steady(args[0]), self.highest(args[0])
         elif op == "add": x, top = functools.reduce(plus, (self.steady(a) for a in args)), sum(self.highest(a) for a in args)
         elif op == "sub" and self.lowest(args[0]) >= self.highest(args[1]): n, r = self.steady(args[1]); return plus(self.steady(args[0]), (n, -r))

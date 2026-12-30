@@ -1,0 +1,1 @@
+module w20(input logic clk, rst, w, d, input logic [14:0] a, b, output logic q); logic v [20000]; always_ff @(posedge clk) if (rst) for (int i=0;i<20000;i++) v[i] <= 0; else if (w && a < 20000) v[a] <= d; assign q = b < 20000 ? v[b] : 1'b0; endmodule

@@ -1,0 +1,2 @@
+module subicg(input logic ck, e, te, output logic g); logic l; always_latch if (!ck) l = e | te; assign g = ck & l; endmodule
+module k4(input logic clk, rst_n, te, input logic [3:0] en, input logic [3:0][7:0] d, input logic [1:0] ra, output logic [7:0] q, output logic [9:0] s); logic [3:0] g; logic [7:0] r [4]; for (genvar i = 0; i < 4; i++) begin : b subicg u(clk, en[i], te, g[i]); always_ff @(posedge g[i] or negedge rst_n) if (!rst_n) r[i] <= '0; else r[i] <= d[i]; end always_ff @(posedge clk) q <= r[ra]; always_comb begin s = 0; foreach (r[i]) s += r[i]; end endmodule

@@ -1,0 +1,2 @@
+module s02c #(parameter int N=3, parameter int W [N] = '{4,8,2}, parameter logic [N-1:0][3:0] M = '1)(input logic clk, input logic [7:0] d, output logic [N-1:0][7:0] q); for (genvar i=0;i<N;i++) begin : g logic [W[i]-1:0] r; always_ff @(posedge clk) r <= W[i]'(d) + W[i]'(M[i]); assign q[i] = 8'(r); end endmodule
+module s02(input logic clk, input logic [7:0] d, output logic [2:0][7:0] q, output logic [3:0][7:0] z); s02c u(.*); s02c #(.N(4), .W('{1,2,3,5}), .M({4'd1,4'd2,4'd3,4'd4})) v(.clk,.d,.q(z)); endmodule

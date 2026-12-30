@@ -1,0 +1,2 @@
+module subicg(input logic ck, e, te, output logic g); logic l; always_latch if (!ck) l = e | te; assign g = ck & l; endmodule
+module k5(input logic clk, input logic we, input logic [4:0] wa, ra, input logic [15:0] d, output logic [15:0] q); logic [15:0] m [32]; logic [4:0] wl; logic [15:0] dl; logic wel; always_latch if (!clk) begin wl = wa; dl = d; wel = we; end always_latch if (clk && wel) m[wl] = dl; assign q = m[ra]; endmodule

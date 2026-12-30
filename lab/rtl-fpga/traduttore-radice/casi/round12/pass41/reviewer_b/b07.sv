@@ -1,0 +1,6 @@
+module b07(input logic clk, input logic [7:0] a, b, c, input logic [1:0] p, output logic [7:0] o);
+ logic [7:0] t [4]; logic [7:0] r [4]; logic [7:0] x;
+ task automatic tk(inout logic [7:0] t [4], inout logic [7:0] x); if (c[4]) return; t[p] = t[1]; endtask
+ always_comb begin x = b; for (int i=0;i<4;i++) t[i] = r[i]; if (c[1]) tk(t,x); x = a; if (c[0]) tk(t,x); end
+ always_ff @(posedge clk) for (int i=0;i<4;i++) r[i] <= t[i]; assign o = r[p] ^ x;
+endmodule

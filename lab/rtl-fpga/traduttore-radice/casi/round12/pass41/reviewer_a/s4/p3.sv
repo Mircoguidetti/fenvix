@@ -1,0 +1,2 @@
+module subram #(parameter INIT = 0)(input logic clk, input logic [3:0] a, input logic [7:0] d, input logic w, output logic [7:0] q); logic [7:0] m [16]; initial for (int k = 0; k < 16; k++) m[k] = 8'(INIT * k); always_ff @(posedge clk) begin if (w) m[a] <= d; q <= m[a]; end endmodule
+module p3(input logic clk, rst, input logic [3:0] i, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [16]; always_ff @(posedge clk) begin if (rst) m <= '{default: '0}; m[i] <= d; if (d[0]) m[i ^ 4'd1] <= m[i]; end assign q = m[~i]; endmodule

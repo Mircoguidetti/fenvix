@@ -1,0 +1,1 @@
+module f3(input clk, rst_n, input [3:0] v, output logic [2:0] n [4]); always_ff @(posedge clk or negedge rst_n) foreach (n[i]) if (!rst_n) n[i] <= 3'(i); else if (v[i]) n[i] <= n[(i + 1) % 4]; endmodule

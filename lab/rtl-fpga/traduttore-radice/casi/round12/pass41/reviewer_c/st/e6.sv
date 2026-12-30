@@ -1,0 +1,1 @@
+module e6(input clk, input [3:0] a, output logic [15:0] h, output logic [6:0] sg); always_comb begin h = 0; h[a] = 1; end always_comb case (a) inside [0:3]: sg = 7'h1 << a; [4:9]: sg = 7'h7f; default: sg = 0; endcase endmodule

@@ -1,0 +1,6 @@
+module tr1(input logic clk, input logic [3:0][7:0] a, output logic [3:0][7:0] o); for (genvar i=0;i<4;i++) begin:s logic [7:0] sa [0:i]; assign sa[0]=a[i]; for (genvar k=1;k<=i+1;k++) always_ff @(posedge clk) sa[k] <= sa[k-1]; assign o[i]=sa[i]; end endmodule
+module tr2(input logic clk, input logic [3:0][7:0] a, output logic [3:0][7:0] o); for (genvar i=0;i<4;i++) begin:s logic [7:0] sa [0:i]; assign sa[0]=a[i]; for (genvar k=1;k<=i;k++) always_ff @(posedge clk) sa[k] <= sa[k-1]; assign o[i]=sa[i+2]; end endmodule
+module tr3(input logic clk, input logic [3:0][7:0] a, output logic [7:0] o [3]); for (genvar i=0;i<4;i++) begin:s always_ff @(posedge clk) o[i] <= a[i]; end endmodule
+module tr4(input logic clk, input logic [3:0][7:0] a, output logic [3:0][7:0] o); for (genvar i=0;i<4;i++) begin:s logic [i:0] sa; always_ff @(posedge clk) sa[i+1] <= a[i][0]; always_ff @(posedge clk) o[i] <= sa; end endmodule
+module tr5s #(parameter N=2)(input logic clk, input logic [7:0] a, output logic [7:0] o); logic [7:0] m [N]; for (genvar k=0;k<3;k++) always_ff @(posedge clk) m[k] <= k ? m[k-1] : a; assign o = m[N-1]; endmodule
+module tr5(input logic clk, input logic [7:0] a, output logic [7:0] o,p); tr5s #(2) u(clk,a,o); tr5s #(3) v(clk,a,p); endmodule

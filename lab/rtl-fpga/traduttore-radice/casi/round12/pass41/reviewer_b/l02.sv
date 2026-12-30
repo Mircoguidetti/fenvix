@@ -1,0 +1,3 @@
+// 128 words memory, 2 write ports, byte enable, read reg, reg file with clear, notes about past the end
+module l02(input logic clk, clk2, rst, input logic [6:0] a, b, input logic [1:0] we, input logic [3:0] be, input logic [31:0] d, e, input logic [4:0] s, output logic [31:0] q, r, output logic [7:0] w, output logic [3:0] c);
+ logic [31:0] m [128]; always_ff @(posedge clk) begin if (we[0]) for (int i=0;i<4;i++) if (be[i]) m[a][8*i +: 8] <= d[8*i +: 8]; if (we[1]) m[b] <= e; q <= m[a]; end always_ff @(posedge clk2) r <= m[b] + 32'(c); always_comb w = q[s +: 8]; always_ff @(posedge clk or posedge rst) if (rst) c <= 0; else if (c == 4'd11) c <= 0; else c <= c + 4'(we[0]) ; endmodule

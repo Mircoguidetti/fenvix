@@ -1,0 +1,2 @@
+module r1(input logic clk, rst, input logic [5:0] wa, ra, input logic we, input logic [31:0] d, output logic [31:0] q); // write first bypass ram with parity
+  (* ram_style = "block" *) logic [32:0] m [0:63]; logic [32:0] rd, by; logic hit; always_ff @(posedge clk) begin if (we) m[wa] <= {^d, d}; rd <= m[ra]; hit <= we && wa == ra; by <= {^d, d}; end wire [32:0] x = hit ? by : rd; assign q = (^x) ? 32'hdead_beef : x[31:0]; endmodule

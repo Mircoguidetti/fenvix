@@ -1,0 +1,1 @@
+module t(input clk, rst, en, input [15:0] wa, ra, input [31:0] d, output logic [31:0] q); logic [4095:0][31:0] m; always_ff @(posedge clk) begin for (int i = 0; i < 4096; i++) if (rst) m[i] <= 0; else if (en && wa == i) m[i] <= d; end assign q = m[ra]; endmodule

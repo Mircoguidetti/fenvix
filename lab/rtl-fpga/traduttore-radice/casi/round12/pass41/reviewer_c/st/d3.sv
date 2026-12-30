@@ -1,0 +1,1 @@
+module d3(input clk, rst, input [3:0] rq, output logic [3:0] gn); logic [3:0] p; wire [7:0] d = {rq, rq} & ~({rq, rq} - {4'b0, p}); assign gn = d[7:4] | d[3:0]; always_ff @(posedge clk) if (rst) p <= 1; else if (|gn) p <= {gn[2:0], gn[3]}; endmodule

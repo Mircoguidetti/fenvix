@@ -1,0 +1,1 @@
+module z5(input logic clk, input logic [1023:0] d, output logic [9:0] fi, output logic [10:0] cnt, output logic any, output logic [1023:0] oh); assign any = |d; assign oh = d & (~d + 1); always_comb begin fi = '0; for (int i = 0; i < 1024; i++) if (oh[i]) fi |= 10'(i); cnt = 11'($countones(d)); end endmodule

@@ -1,0 +1,1 @@
+module w3(input logic clk, rst, input logic [6:0] a, input logic [79:0] d, input logic we, input logic [6:0] s, output logic [79:0] q, output logic [7:0] z); logic [79:0] m [70]; always_ff @(posedge clk) if (we) m[a] <= d >> s; assign q = m[a]; assign z = q[s +: 8]; endmodule

@@ -1,0 +1,1 @@
+module m2(input logic clk, input logic we, input logic [1:0] bk, input logic [9:0] a, input logic [127:0] d, input logic [3:0] be, output logic [3:0][127:0] q); logic [127:0] m [4][1024]; for (genvar g = 0; g < 4; g++) always_ff @(posedge clk) begin if (we && bk == g) for (int i = 0; i < 4; i++) if (be[i]) m[g][a][32*i +: 32] <= d[32*i +: 32]; q[g] <= m[g][a]; end endmodule

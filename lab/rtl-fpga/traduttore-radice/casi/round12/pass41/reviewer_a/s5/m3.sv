@@ -1,0 +1,1 @@
+module m3(input logic clk, input logic we, input logic [1:0] bk, input logic [9:0] a, input logic [127:0] d, output logic [127:0] q); logic [127:0] m [4][1024]; always_ff @(posedge clk) begin if (we) m[bk][a] <= d; q <= m[bk][a]; end endmodule

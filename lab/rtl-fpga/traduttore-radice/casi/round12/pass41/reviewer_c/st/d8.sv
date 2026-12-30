@@ -1,0 +1,1 @@
+module d8(input clk, rst_n, input v, input [31:0] d, output logic [31:0] q); typedef struct {logic [7:0] a; logic [23:0] b;} u_t; u_t u; always_ff @(posedge clk) begin u.a <= d[7:0]; u.b <= d[31:8]; end assign q = {u.b, u.a}; endmodule

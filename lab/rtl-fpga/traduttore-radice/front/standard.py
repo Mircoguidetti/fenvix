@@ -1329,11 +1329,13 @@ def partly(t, every, at, alone_, there, note):
                 yield x
                 if x["type"] in ("VARREF", "VARXREF") and (y := there["held"](x)) and id(y) not in seen: seen.add(id(y)); todo.append(y)
 
+    unknown_items = {x["name"] for x in every if x["type"] == "ENUMITEM" for y in x.get("valuep", []) if y["type"] == "CONST" and DIGIT.search(y["name"])}
+
     def digits(n, seen=None):
         """there is a digit x or z in what n is made of. seen: the values of the parameters already looked at"""
         seen = set() if seen is None else seen
         if id(n) in seen: return False
-        seen.add(id(n)); return any(x["type"] == "CONST" and DIGIT.search(x["name"]) or x["type"] in ("VARREF", "VARXREF") and (y := there["held"](x)) and digits(y, seen) for x in walk(n))
+        seen.add(id(n)); return any(x["type"] == "CONST" and DIGIT.search(x["name"]) or x["type"] in ("PARSEREF", "ENUMITEMREF") and x.get("name") in unknown_items or x["type"] in ("VARREF", "VARXREF") and (y := there["held"](x)) and digits(y, seen) for x in walk(n))
 
     outer = {id(b): a for a, b in (parts(n) for n in walk({"alone": alone_}) if n.get("type") == "DOT" and len(parts(n)) == 2)}   # what a field is taken from, in the tree where they are still so
 
@@ -1375,7 +1377,7 @@ def partly(t, every, at, alone_, there, note):
     for x in every:
         if x["type"] in SELECTS and (x["loc"] in landed or x["loc"] in taken) and (x["fromp"][0]["type"] != "VARREF" or x["loc"] not in landed or x["type"] != "SELBIT"): at["copies"]([x], lambda x=x: look(x, at))
     selects = {x["loc"] for x in every if x["type"] in SELECTS} - numbers
-    for x in walk(t.wide.root) if selects else ():   # `v[i * STEP + 15 +: 2]` with STEP = 0 is at a number too, once Verilator has done what it can
+    for x in alive(t.wide, t.wide.root) if selects else ():   # `v[i * STEP + 15 +: 2]` with STEP = 0 is at a number too, once Verilator has done what it can
         if x["type"] != "SEL" or x["loc"] not in selects or x["loc"] not in taken: continue
         k, y = x["lsbp"][0], x["fromp"][0]; y = y["lhsp"][0] if y["type"] == "EXTEND" else y
         if y.get("loc") == x["loc"]: continue   # `20'(h[i])`: this one is the cast
@@ -1599,6 +1601,9 @@ def listed(t, given, first, lists, note):
     seen = set()
 
     inner = lambda d: members(t, d)   # noqa: E731
+    values = {y["loc"] for n in lists for i in n.get("itemsp", []) for y in i.get("lhssp", []) if y["type"] not in ("PATTERN", "CONST")}; named_ = {}   # {place: the types of the variables that are read there}
+    for x in walk(t.wide.root) if values else ():
+        if x["loc"] in values and x["type"] in ("VARREF", "VARXREF", "ARRAYSEL", "STRUCTSEL"): named_.setdefault(x["loc"], set()).add(t.wide.struct(t.wide.at.get(x.get("dtypep"), {})).get("addr"))
 
     def go(n, d):
         """the list n goes to something of type d"""
@@ -1615,6 +1620,7 @@ def listed(t, given, first, lists, note):
     def fall(y, d, n):
         if y["type"] == "PATTERN" or y["type"] == "CONST" and (number(y) == 0 or y.get("name", "").startswith("'")): return
         for e in inner(d):
+            if t.wide.struct(e).get("addr") in named_.get(y["loc"], ()): continue   # `'{default: RESET}` with a RESET of the type of the elements: it goes in each of them as it is
             if e.get("type") == "PACKARRAYDTYPE" or e.get("packed"): note("`'{default: ...}` for something made of vectors of vectors, or of packed structs: for the standard the value goes to each of the smallest ones, Verilator and this circuit put it only once in each of the largest", n)
             else: fall(y, e, n)
     kinds = {}
@@ -1921,10 +1927,17 @@ def cuts(t):
         t.wide.casts = {y["loc"] for n in walk(t.written()) if n["type"].startswith("CAST") for y in parts(n)}
         for m, n in ((m, n) for v in t.written().values() if isinstance(v, list) for m in v if isinstance(m, dict) for n in walk(m)):   # each copy of a module has its own values, and each round of a `generate for`
             if n["type"] in SELECTS and n.get("bitp"): source.setdefault((m.get("name"), n["loc"]), []).append(n["bitp"][0])
+        own = {}   # {id of a selection: what the source writes there in that copy}, where there are as many in the two trees, one after the other, and their numbers agree
+        for m in (m for v in t.wide.root.values() if isinstance(v, list) for m in v if isinstance(m, dict)):
+            there = {}
+            for x in walk(m):
+                if x["type"] in ("SEL", "ARRAYSEL") and len(source.get((m.get("name"), x["loc"]), ())) > 1: there.setdefault(x["loc"], []).append(x)
+            for place_, xs in there.items():
+                if len(xs) == len(ys := source[m.get("name"), place_]) and all(y in worth_there(t.wide, x, ys, sorted_) for x, y in zip(xs, ys)): own.update({id(x): [y] for x, y in zip(xs, ys)})
         for m, x in ((m, x) for v in t.wide.root.values() if isinstance(v, list) for m in v if isinstance(m, dict) for x in alive(t.wide, m)):
             if x["type"] not in ("SEL", "ARRAYSEL"): continue
             found, all_ = [], (x, *chain(x))   # a bit of an element of a vector, a field of it: later only one selection is left of them all
-            for y in all_: found += [f for written in worth_there(t.wide, y, source.get((m.get("name"), y["loc"]), ()), sorted_) if (f := cut(t.wide, y, {y["loc"]: written})) and (f := (*f, elements_of(t.wide, y))) not in found]
+            for y in all_: found += [f for written in own.get(id(y)) or worth_there(t.wide, y, source.get((m.get("name"), y["loc"]), ()), sorted_) if (f := cut(t.wide, y, {y["loc"]: written})) and (f := (*f, elements_of(t.wide, y))) not in found]
             for shape in dict.fromkeys(outline(t.wide, y) for y in all_):
                 if found: t.selects.setdefault(x["loc"], []).extend((*f, shape) for f in found)
                 else: t.outlines.setdefault(x["loc"], set()).add(shape)   # in this copy the index fits
@@ -1992,6 +2005,29 @@ def rounds(t):
                 if None not in (start, end): t.loops[id(loop)] = v, range(start, found[1] + 1 if step > 0 else found[0] - 1, step) if one_round(kind, start, end) else ()
                 for x in inside:
                     if x.get("access") == "RD": t.turns[id(x)] = found; t.counted[id(x)] = range(start, found[1] + 1 if step > 0 else found[0] - 1, step) if None not in (start, end) else range(found[0], found[1] + 1)
+
+    given_there(t)
+
+
+def given_there(t):
+    """the same for the inputs of a function that nobody writes inside of it: from the smallest to the largest value that its calls give them (`lane(x, i)` in a loop that counts i)"""
+    calls, bodies = collections.defaultdict(list), {}
+    for n in walk(t.root):
+        if n["type"] in ("FUNCREF", "TASKREF"): calls[n.get("taskp")].append(n.get("argsp", []))
+        elif n["type"] in ("FUNC", "TASK"): bodies[n["addr"]] = n
+    inputs = []   # (the reads of it inside of the function, its smallest and its largest value, what each call gives)
+    for f, given in calls.items():
+        ports_ = [x for x in bodies.get(f, {}).get("stmtsp", []) if x["type"] == "VAR" and x.get("direction") not in (None, "NONE")]; read = collections.defaultdict(list)
+        for x in walk(bodies[f]) if ports_ else (): read[x.get("varp")].append(x) if x["type"] == "VARREF" else None
+        for k, v in enumerate(ports_):
+            s = t.shape(v.get("dtypep"))
+            if v["direction"] != "INPUT" or not s or s.dims or s.width > 64 or any(x.get("access") != "RD" for x in read[v["addr"]]) or any(len(g) != len(ports_) or any(a.get("name") for a in g) or not g[k].get("exprp") for g in given): continue
+            signed = t.struct(t.at.get(v["dtypep"], {})).get("signed", False); inputs.append((read[v["addr"]], -(1 << s.width - 1) if signed else 0, (1 << s.width - signed) - 1, [g[k]["exprp"][0] for g in given]))
+    for _ in range(4):   # a function that calls another one: each time what is known is right, and a little more is
+        for read, least, most, given in inputs:
+            low, high = (f(x) for f, x in zip((min, max), zip(*(span(t, x, lambda *_: None) for x in given))))
+            if least <= low <= high <= most and (low, high) != (least, most):
+                for x in read: t.turns[id(x)] = low, high; t.counted[id(x)] = range(low, high + 1)
 
 
 def one_round(kind, a, b):
@@ -2071,6 +2107,17 @@ def still(t, leaf=lambda *_: None):
             n = up
         return []
 
+    def apart_from_0(y, n, above):
+        """n is in the part of a `?:`, or of an `if`, that is taken only when y is not 0 (`k == 0 ? 0 : a / k`)"""
+        plain = lambda z: plain(z["lhsp"][0]) if z["type"] in ("EXTEND", "EXTENDS") else z; y = plain(y)   # noqa: E731
+        while above:
+            up, above = above; z = plain(up["condp"][0]) if up["type"] in ("COND", "IF") else {}; no = z.get("type") in ("LOGNOT", "EQ"); inside = up.get("elsep" if up["type"] == "COND" else "elsesp") if no else up.get("thenp" if up["type"] == "COND" else "thensp")
+            if z and any(i is n for i in inside or ()):
+                sides = [plain(z[k][0]) for k in ("lhsp", "rhsp")] if z["type"] in ("EQ", "NEQ") else []; one = next((i for i, j in (sides, sides[::-1]) if number(j) == 0), None) if sides else plain(z["lhsp"][0]) if z["type"] in ("LOGNOT", "REDOR") else z
+                if one and same(one, y): return True
+            n = up
+        return False
+
     def beside(n, above):
         """the variables of what is at the side of n, or of something that n is in, up to the whole expression: one set for each operand, and one for each condition in it. Kept for each node: in a long chain of `?:` they are the same ones for all"""
         way = []
@@ -2097,7 +2144,7 @@ def still(t, leaf=lambda *_: None):
                 if span(t.wide, x["lsbp"][0], leaf)[1] + t.wide.shape(x["dtypep"]).width > s.width and named(x["lsbp"][0]): out.append(("sel", place(x), around, named(x["lsbp"][0])))
             elif x["type"] in ("DIV", "DIVS", "MODDIV", "MODDIVS", "POWSS", "POWUS"):
                 a, b = (span(t.wide, x[k][0], leaf) for k in ("lhsp", "rhsp")); y = x["lhsp" if x["type"][0] == "P" else "rhsp"][0]; low, high = a if x["type"][0] == "P" else b
-                if low <= 0 <= high and named(y) and (x["type"][0] != "P" or b[0] < 0): out.append(("zero", place(x), around, named(y), True))
+                if low <= 0 <= high and named(y) and (x["type"][0] != "P" or b[0] < 0) and not (x["type"][0] != "P" and apart_from_0(y, x, above)): out.append(("zero", place(x), around, named(y), True))
                 if x["type"] == "DIVS" and low <= -1 <= high and named(y) and a[0] == -(1 << t.wide.shape(x["dtypep"]).width - 1): out.append(("divs", place(x), around, named(x), True))
             if unsure(t.wide, x, leaf) and not masks(x, above):   # beside something that never changes, or a value chosen by it: with -O0 Verilator does the sum with a 0
                 out.extend(("zero", place(x), around, read, True) for read in beside(x, above))

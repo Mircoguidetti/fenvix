@@ -1,0 +1,1 @@
+module e2(input clk, input [2:0] s, input [7:0] d, output logic [7:0] q); always_comb unique case (s) 3'd0, 3'd1: q = d; 3'd2: q = ~d; 3'd3: q = d << 1; 3'd4: q = d >> 1; 3'd5: q = 0; 3'd6: q = '1; 3'd7: q = 'x; endcase endmodule

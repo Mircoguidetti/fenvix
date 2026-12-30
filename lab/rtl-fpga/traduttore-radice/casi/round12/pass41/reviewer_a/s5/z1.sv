@@ -1,0 +1,1 @@
+module z1(input logic clk, input logic [4095:0] a, b, input logic [11:0] s, input logic c, output logic [4095:0] q, output logic lt, eq, output logic signed [4095:0] r); always_ff @(posedge clk) begin q <= a + b + c; lt <= $signed(a) < $signed(b); eq <= a[s +: 64] == b[63:0]; r <= $signed(a) >>> s; end endmodule

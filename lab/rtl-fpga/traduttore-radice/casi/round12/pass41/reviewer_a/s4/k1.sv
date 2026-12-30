@@ -1,0 +1,2 @@
+module subicg(input logic ck, e, te, output logic g); logic l; always_latch if (!ck) l = e | te; assign g = ck & l; endmodule
+module k1(input logic ca, cb, wa, wb, input logic [5:0] aa, ab, input logic [15:0] da, db, output logic [15:0] qa, qb); logic [15:0] m [64]; always_ff @(posedge ca) begin if (wa) m[aa] <= da; qa <= m[aa]; end always_ff @(posedge cb) begin if (wb) m[ab] <= db; qb <= m[ab]; end endmodule

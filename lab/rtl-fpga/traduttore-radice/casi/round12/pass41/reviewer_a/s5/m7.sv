@@ -1,0 +1,1 @@
+module m7(input logic clk, rst, input logic we, input logic [11:0] a, input logic [31:0] d, output logic [31:0] q, output logic v); logic [31:0] m [4096]; logic [4095:0] vl; always_ff @(posedge clk) begin if (rst) vl <= '0; else if (we) vl[a] <= 1; if (we) m[a] <= d; if (rst) q <= 0; else q <= vl[a] ? m[a] : 0; v <= vl[a]; end endmodule

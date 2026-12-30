@@ -1,0 +1,2 @@
+module w3(input logic clk, input logic [7:0][7:0] k, input logic [2:0] p, output logic [2:0][7:0] mx3, output logic [7:0] med); // partial sort by tasks with ref-like inout
+  task automatic cs(inout logic [7:0] x, y); if (x < y) {x, y} = {y, x}; endtask logic [7:0][7:0] t; always_comb begin t = k; for (int i = 0; i < 7; i++) for (int j = 0; j < 7 - i; j++) cs(t[j], t[j + 1]); mx3 = t[2:0]; med = t[p]; end endmodule

@@ -1,0 +1,1 @@
+module h32(input logic clk, clr, input logic [7:0][4:0] b, input logic [7:0] v, input logic [4:0] a, output logic [15:0] q); logic [15:0] h [32], n [32]; always_comb begin n = h; for (int i = 0; i < 8; i++) if (v[i]) n[b[i]] = n[b[i]] + 1; if (clr) for (int i = 0; i < 32; i++) n[i] = 0; end always_ff @(posedge clk) h <= n; assign q = h[a]; endmodule

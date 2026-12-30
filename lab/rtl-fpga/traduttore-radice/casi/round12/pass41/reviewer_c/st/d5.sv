@@ -1,0 +1,1 @@
+module d5(input clk, rst_n, output logic [7:0] o); logic c2, c4; always_ff @(posedge clk or negedge rst_n) if (!rst_n) c2 <= 0; else c2 <= ~c2; always_ff @(posedge c2 or negedge rst_n) if (!rst_n) c4 <= 0; else c4 <= ~c4; always_ff @(posedge c4 or negedge rst_n) if (!rst_n) o <= 0; else o <= o + 1; endmodule

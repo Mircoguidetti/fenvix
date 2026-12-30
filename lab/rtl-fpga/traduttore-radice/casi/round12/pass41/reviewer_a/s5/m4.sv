@@ -1,0 +1,1 @@
+module m4(input logic clk, input logic we, input logic [12:0] a, input logic [1:0] w, input logic [31:0] d, output logic [127:0] q); logic [127:0] m [8192]; initial for (int i = 0; i < 8192; i++) m[i] = '0; always_ff @(posedge clk) begin if (we) m[a][w*32 +: 32] <= d; q <= m[a]; end endmodule

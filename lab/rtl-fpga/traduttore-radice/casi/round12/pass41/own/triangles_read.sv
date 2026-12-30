@@ -1,0 +1,4 @@
+module ts1(input logic clk, input logic [7:0] a,b, output logic [3:0][7:0] o); logic [7:0] sa [2]; assign sa[0]=a; assign sa[1]=b; for (genvar i=0;i<4;i++) assign o[i]=sa[i]; endmodule
+module ts2(input logic clk, input logic [7:0] a,b, output logic [3:0][7:0] o); logic [7:0] sa [3]; assign sa[0]=a; assign sa[1]=b; assign sa[2]=~a; for (genvar i=0;i<4;i++) assign o[i]=sa[i]; endmodule
+module ts3(input logic clk, input logic [3:0][7:0] a, output logic [3:0][7:0] o); for (genvar i=0;i<4;i++) begin:s logic [7:0] sa [0:1]; assign sa[0]=a[i]; assign sa[1]=~a[i]; assign o[i]=sa[i+2]; end endmodule
+module ts4(input logic clk, input logic [3:0][7:0] a, output logic [3:0][7:0] o); for (genvar i=0;i<4;i++) begin:s logic [7:0] sa [0:i+1]; always_ff @(posedge clk) sa[(i+3)] <= a[i]; assign o[i]=sa[0]; end endmodule

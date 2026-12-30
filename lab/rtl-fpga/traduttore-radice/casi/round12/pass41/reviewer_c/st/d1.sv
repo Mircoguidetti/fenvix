@@ -1,0 +1,1 @@
+module d1(input clk, rst_n, input [1:0] op, input [15:0] a, b, output logic [15:0] y, output logic z); struct packed {logic [15:0] r; logic c, z;} f; always_comb begin f = '0; {f.c, f.r} = op[0] ? {1'b0, a} - b : a + b; f.z = f.r == 0; if (op[1]) f.r = {f.r[7:0], f.r[15:8]}; end always_ff @(posedge clk) {y, z} <= {f.r, f.z}; endmodule

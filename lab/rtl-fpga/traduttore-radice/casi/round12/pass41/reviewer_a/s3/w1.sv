@@ -1,0 +1,1 @@
+module w1(input logic clk, input logic [6:0] a, b, input logic [7:0] d, input logic we, input logic [2:0] k, output logic [7:0] q, output logic p); logic [7:0] m [100]; always_ff @(posedge clk) begin if (we) begin m[a] <= d; m[b][k] <= d[0]; end q <= m[b]; end assign p = m[a][k]; endmodule

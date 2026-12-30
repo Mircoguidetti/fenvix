@@ -1,0 +1,1 @@
+module e4(input clk, input signed [7:0] a, b, input [1:0] m, output logic signed [15:0] p, output logic signed [31:0] acc); wire signed [8:0] ax = {m[0] & a[7], a}, bx = $signed({m[1] & b[7], b}); assign p = ax * bx; always_ff @(posedge clk) acc <= acc + p; endmodule

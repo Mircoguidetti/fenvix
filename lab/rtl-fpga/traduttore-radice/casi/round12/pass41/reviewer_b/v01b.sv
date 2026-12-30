@@ -1,0 +1,6 @@
+// false-note candidates & ordinary AI blocks: softmax-ish max, argmax, requant with rounding, relu clamp param, avgpool, line buffer
+module v01b #(parameter C=32)(input logic clk, rst_n, input logic v, input logic signed [C-1:0][7:0] x, input logic [4:0] sh, input logic signed [7:0] lo, hi, input logic [15:0] ml, output logic signed [C-1:0][7:0] y, output logic [4:0] am, output logic signed [7:0] mx, output logic ov, output logic signed [15:0] avg);
+ logic signed [C-1:0][31:0] p; logic [1:0] vv; always_ff @(posedge clk or negedge rst_n) if (!rst_n) vv <= '0; else vv <= {vv[0], v}; assign ov = vv[1];
+ for (genvar i=0;i<C;i++) begin : g logic signed [31:0] r; logic signed [7:0] c; always_ff @(posedge clk) if (v) p[i] <= $signed(x[i]) * $signed({1'b0, ml}); assign r = (p[i] + (32'sd1 <<< (sh - 1))) >>> sh; assign c = r > hi ? hi : r < lo ? lo : r[7:0]; always_ff @(posedge clk) if (vv[0]) y[i] <= c; end
+ always_comb begin mx = $signed(x[0]); am = '0; for (int i=1;i<C;i++) if ($signed(x[i]) > mx) begin mx = $signed(x[i]); am = 5'(i); end end
+ always_comb begin automatic logic signed [12:0] s = '0; for (int i=0;i<C;i++) s += 11'($signed(x[i])); avg = (s + (s < 0 ? -11'sd4 : 11'sd4)) / 8; end endmodule

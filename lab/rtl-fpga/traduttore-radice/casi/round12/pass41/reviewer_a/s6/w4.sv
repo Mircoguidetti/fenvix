@@ -1,0 +1,3 @@
+module w4(input logic clk, rst, input logic [3:0] rq, input logic [3:0][1:0] pr, output logic [3:0] gn, output logic [1:0] id); // priority tree arbiter with ageing
+  logic [3:0][3:0] ag; logic [5:0] bk [4]; logic [5:0] w [2]; logic [1:0] wi [2]; always_comb begin foreach (bk[i]) bk[i] = rq[i] ? {pr[i], ag[i]} : '0; for (int i = 0; i < 2; i++) begin wi[i] = bk[2*i+1] > bk[2*i] ? 2'(2*i+1) : 2'(2*i); w[i] = bk[wi[i]]; end id = w[1] > w[0] ? wi[1] : wi[0]; gn = '0; gn[id] = |rq; end
+  always_ff @(posedge clk) foreach (ag[i]) if (rst || gn[i]) ag[i] <= '0; else if (rq[i] && ~&ag[i]) ag[i]++; endmodule

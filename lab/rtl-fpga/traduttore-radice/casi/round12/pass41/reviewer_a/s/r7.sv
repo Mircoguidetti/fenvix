@@ -1,0 +1,3 @@
+module r7(input logic clk, rst, vi, li, ro, input logic [7:0] di, output logic ri, vo, lo, output logic [31:0] doo, output logic [3:0] ko); // width converter
+  logic [3:0][7:0] b; logic [1:0] c; logic f, l; assign ri = !f || ro; assign vo = f; assign lo = l; assign doo = b; always_comb for (int i = 0; i < 4; i++) ko[i] = !l || c > i || c == 0;
+  always_ff @(posedge clk) if (rst) begin c <= 0; f <= 0; l <= 0; b <= '0; end else begin if (vi && ri) begin if (f) b <= '0; b[f ? 0 : c] <= di; c <= (f ? 2'd0 : c) + 1; f <= li || (!f && c == 3); l <= li; end else if (ro && f) begin f <= 0; c <= 0; b <= '0; l <= 0; end end endmodule

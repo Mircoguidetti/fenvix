@@ -1,0 +1,1 @@
+module mm16(input logic clk, input logic signed [15:0][15:0][7:0] a, b, output logic signed [15:0][15:0][23:0] c); always_ff @(posedge clk) for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) begin automatic logic signed [23:0] s = '0; for (int k = 0; k < 16; k++) s += $signed(a[i][k]) * $signed(b[k][j]); c[i][j] <= s; end endmodule

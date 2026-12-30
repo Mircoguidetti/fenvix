@@ -1,0 +1,3 @@
+module w5(input logic clk, rst, input logic [31:0] a, w, input logic s, wr, output logic [31:0] r, output logic er, irq); // apb-like csr bank
+  localparam int N = 6; logic [31:0] csr [N]; localparam logic [31:0] RST [N] = '{32'h1, 32'h0, 32'hff, 32'h1234, 32'h0, 32'h80000000}; localparam logic [31:0] WM [N] = '{32'hf, 32'hffffffff, 32'hff00ff, 32'h0, 32'hffff, 32'h1}; logic [2:0] ix; assign ix = a[4:2]; assign er = s && (ix >= N || a[1:0] != 0);
+  always_ff @(posedge clk) if (rst) csr <= RST; else begin if (s && wr && !er) csr[ix] <= (csr[ix] & ~WM[ix]) | (w & WM[ix]); csr[4] <= csr[4] | {31'b0, csr[1] > csr[2]}; if (s && wr && ix == 4 && !er) csr[4] <= csr[4] & ~w; end assign irq = |(csr[4] & csr[0]); assign r = er || !s ? '0 : csr[ix]; endmodule

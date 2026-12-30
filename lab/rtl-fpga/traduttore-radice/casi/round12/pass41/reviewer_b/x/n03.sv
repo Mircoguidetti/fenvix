@@ -1,0 +1,3 @@
+// name clash of generate block / hierarchical with escaped
+module n03s(input logic clk, input logic [3:0] d, output logic [3:0] q); logic [3:0] r; always_ff @(posedge clk) r <= d; assign q = r; endmodule
+module n03(input logic clk, input logic [3:0] d, output logic [3:0] a, b, c); logic [3:0] g_0__r; always_ff @(posedge clk) g_0__r <= ~d; for (genvar i=0;i<2;i++) begin : g logic [3:0] r; always_ff @(posedge clk) r <= d + 4'(i); n03s s(.clk,.d(r),.q()); end assign a = g[0].r ^ g_0__r; assign b = g[1].s.r; logic [3:0] \g[1].r ; always_ff @(negedge clk) \g[1].r <= g[1].r - 1; assign c = \g[1].r ; endmodule

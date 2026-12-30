@@ -1,0 +1,7 @@
+module df1(input clk, input signed [32:0] i33s, input [30:0] i31u, input signed [6:0] i7s, input signed [2:0] i3s, output logic [1:0] q4); always_comb case (~&(((i31u[28] >> i7s) <= i33s))) i3s[2:0]: q4 = 1; default: q4 = 0; endcase endmodule
+module df2(input clk, input signed [32:0] i33s, input [30:0] i31u, input signed [6:0] i7s, output logic q); assign q = (i31u[28] >> i7s) <= i33s; endmodule
+module df3(input clk, input signed [8:0] i9s, input [11:0] i12u, input signed [4:0] i5s, input [4:0] i5u, output logic [8:0] q, output logic r); assign q = i9s % (i12u ? i5s : i5u); assign r = 1'b1 == (i9s % (i12u ? i5s : i5u)); endmodule
+module df4(input clk, input signed [11:0] i12s, input signed [4:0] i5s, input signed [5:0] m, output logic [1:0] q); assign q = (i12s == (i5s - m)); endmodule
+module df5(input clk, input signed [8:0] i9s, input [11:0] i12u, input signed [4:0] i5s, input [4:0] i5u, input c, output logic [1:0] q); always_comb case (c) (i9s % (i12u ? i5s : i5u)): q = 1; default: q = 2; endcase endmodule
+module df6(input clk, input signed [8:0] i9s, input signed [4:0] i5s, input c, output logic [1:0] q, output logic [8:0] r); always_comb case (c) (i9s % i5s): q = 1; default: q = 2; endcase always_comb case (c) (i9s % i5s), 9'd77: r = 1; default: r = 2; endcase endmodule
+module df7(input clk, input signed [8:0] i9s, input signed [2:0] i3s, input c, output logic [1:0] q); always_comb case (c) i3s[2:0]: q = 0; i9s: q = 1; default: q = 2; endcase endmodule

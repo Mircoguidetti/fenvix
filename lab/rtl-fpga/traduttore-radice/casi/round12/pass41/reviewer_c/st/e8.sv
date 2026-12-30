@@ -1,0 +1,2 @@
+module e8(input clk, input [7:0] a, output logic [7:0] q); generate genvar i; for (i = 0; i < 8; i = i + 1) begin : b if (i < 4) begin : lo dff u(clk, a[i], q[i]); end else begin : hi dff #(1) u(clk, a[i], q[i]); end end endgenerate endmodule
+module dff #(parameter I = 0) (input c, d, output reg q); generate if (I) begin always @(posedge c) q <= ~d; end else begin always @(posedge c) q <= d; end endgenerate endmodule

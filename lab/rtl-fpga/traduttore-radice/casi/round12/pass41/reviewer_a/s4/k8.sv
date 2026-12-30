@@ -1,0 +1,2 @@
+module subicg(input logic ck, e, te, output logic g); logic l; always_latch if (!ck) l = e | te; assign g = ck & l; endmodule
+module k8(input logic clk, pr_n, cl_n, input logic d, output logic q, output logic [3:0] c); always_ff @(posedge clk or negedge pr_n or negedge cl_n) if (!cl_n) q <= 0; else if (!pr_n) q <= 1; else q <= d; always_ff @(posedge q or negedge cl_n) if (!cl_n) c <= 0; else c <= c + 1; endmodule

@@ -22,6 +22,7 @@ MAX_COLUMN = 1 << 14   # bits of a vector where the places of a column are looke
 MAX_LANES = 1 << 10   # elements of an array of latches whose parts are written by different processes
 SMALLEST = "the smallest number divided by -1: Verilator gives it back when it does the division by itself, and 0 when the circuit does it"
 SHORT = 32          # writes that are copied when another path goes on from the same Log
+WIDE = 1 << 12         # bits of a vector whose parts wait also when the paths of an `if` divide or come together; for a smaller one it is as quick to make it again each time
 MAX_WHOLE = 1 << 12   # elements of an array that is written or read all at once
 
 
@@ -147,6 +148,25 @@ def together(a, b):
     return True
 
 
+def alike(most, equal):
+    """the largest number up to `most` for which equal(number) is true, when it is true for all the smaller ones too. It is mostly near `most`, or near 0. Two lists of the same objects are compared quickly, going through them is not"""
+    if equal(most): return most
+    low, high, step = 0, most, 1   # true for low, false for high
+    while step < most and low == 0:
+        if equal(most - step): low = most - step
+        else: high = most - step; step *= 4
+    step = 1
+    while low == 0 and step < high:
+        if equal(step): step *= 4
+        else: high = step; break
+    if low == 0 and step > 1: low = step // 4
+    while high - low > 1:
+        k = (low + high) // 2
+        if equal(k): low = k
+        else: high = k
+    return low
+
+
 class Values(dict):
     """{variable: node}. What is written at constant places of a vector, one after the other, waits here until somebody looks at the variable: a vector written one bit at a time in a loop would otherwise be made again,
     as long as it is, at every bit. A matrix of 128 x 128 requests is 16,384 bits: 2 GB"""
@@ -155,16 +175,33 @@ class Values(dict):
     def __init__(self, g, given=()): self.g, self.waiting = g, {}; super().__init__(given)
 
     def apart(self, v, low, w):
-        """w bits from `low` up are above all of those that wait, or below"""
-        row = self.waiting.get(v); return not row or low >= row[-1][0] + row[-1][1] or low + w <= row[0][0]
+        """w bits from `low` up are above all of those that wait, or below; or they are just the last ones that have been written (`s[i] <= a; if (b) s[i] <= c`)"""
+        row = self.waiting.get(v); return not row or low >= row[-1][0] + row[-1][1] or low + w <= row[0][0] or self.there(v, low, w) is not None
+
+    def there(self, v, low, w):
+        """what waits for exactly these bits, at one end"""
+        row = self.waiting.get(v); return next((x[2] for x in (row[-1], row[0]) if x[:2] == (low, w)), None) if row else None
 
     def below(self, v): return super().__getitem__(v)   # the value without what waits
 
     def put(self, v, old, low, w, x):
         """x in w bits of v, that `apart` has looked at. old: the value of v, when there is none"""
-        row = self.waiting.setdefault(v, collections.deque()); super().setdefault(v, old)
-        if row and low + w <= row[0][0]: row.appendleft((low, w, x))
+        row = self.waiting.setdefault(v, []); super().setdefault(v, old)
+        if self.there(v, low, w) is not None: row[-1 if row[-1][0] == low else 0] = low, w, x
+        elif row and low + w <= row[0][0]: row.insert(0, (low, w, x))
         else: row.append((low, w, x))
+
+    def joined(self, c, other, v, old):
+        """the value of v for two paths, this one if c: (the value without what waits, the parts that wait). None if their parts are not the same bits, or if nothing waits. An `if` in a loop over a large vector asks for it at every round: what the
+        two have in common is the same, and only the rest is looked at. old: the value on a path that has not written it"""
+        g, a, b = self.g, self.waiting.get(v, []), other.waiting.get(v, []); under = self.below(v) if v in self else old
+        if not (a or b) or under != (other.below(v) if v in other else old) or g.width(under) < WIDE: return None
+        least = min(len(a), len(b)); first = alike(least, lambda k: a[:k] == b[:k]); last = alike(least - first, lambda k: a[len(a) - k:] == b[len(b) - k:])
+        x, y = ({p[:2]: p[2] for p in z[first:len(z) - last]} for z in (a, b)); end, out = 0, []
+        for low, w in sorted({*x, *y}):
+            if low < end: return None
+            end = low + w; out.append((low, w, g.mux(c, *(z[low, w] if (low, w) in z else g.extract(under, low, w) for z in (x, y)))))
+        return under, a[:first] + out + a[len(a) - last:]
 
     def __getitem__(self, v):
         old, row = super().__getitem__(v), self.waiting.pop(v, None)
@@ -185,7 +222,14 @@ class Values(dict):
 
     def values(self): return [self[v] for v in self]
 
-    def copy(self): return Values(self.g, self.items())
+    def copy(self):
+        out = Values(self.g)
+        for v in self:
+            if v in self.waiting and self.g.width(self.below(v)) >= WIDE: dict.__setitem__(out, v, self.below(v)); out.waiting[v] = [*self.waiting[v]]
+            else: dict.__setitem__(out, v, self[v])
+        return out
+
+    def take(self, v, found): dict.__setitem__(self, v, found[0]); self.waiting[v] = found[1]
 
 
 class State:
@@ -300,23 +344,34 @@ class Runner:
         """(value of every element, writes that come after) if on this path every element of the array has been written: what it was worth before does not count any more"""
         key = log.key(), len(log), path
         if key not in self.covered:
-            g, last, k = self.g, {}, len(log)
-            while k and len(last) < shape.words():
+            g, k, bits, full = self.g, len(log), {}, 0; words, w = shape.words(), shape.width
+            while k and full < words:   # every bit of every element, also a field at a time: `t[i].valid = 0; t[i].tag = q[i].tag`
                 k -= 1; x = log[k]; a = g.value(x.address)
-                if a is not None and a not in last and self.entire(x, path, shape): last[a] = k
-            whole = len(last) == shape.words(); end = max(last.values(), default=0) + 1; together = whole and end - k == shape.words()
-            self.covered[key] = log, ([log[last[a]].data for a in range(shape.words())], log[end if together else k:]) if whole else (None, log)   # the log is kept, so that its id stays its own
+                if a is None or a >= words or bits.get(a) == ones(w) or not self.surely(x.cond, path): continue
+                bits[a] = bits.get(a, 0) | ones(g.width(x.data)) << x.low; full += bits[a] == ones(w)
+            if full == words:
+                values, end = [None] * words, k
+                while end < len(log) and (a := g.value((x := log[end]).address)) is not None and self.surely(x.cond, path):
+                    if a < words: values[a] = x.data if x.low == 0 and g.width(x.data) == w else after(g, g.const(0, w) if values[a] is None else values[a], x.address, [x])
+                    end += 1
+                self.covered[key] = log, ([g.const(0, w) if x is None else x for x in values], log[end:])   # what is still 0 here is written by one of those that come after. The log is kept, so that its id stays its own
+            else: self.covered[key] = log, (None, log)
         return self.covered[key][1]
 
     def entire(self, x, path, shape): return x.low == 0 and self.g.width(x.data) == shape.width and self.surely(x.cond, path)
 
     def surely(self, cond, path):
         """cond is one of the conditions that make up the path"""
-        g, stack = self.g, [path]
-        while stack:
-            i = stack.pop()
-            if i == cond: return True
-            if g.nodes[i][0] == "and": stack += g.nodes[i][2]
+        g, known, left = self.g, {}, [200]
+
+        def leads(i):
+            """where i is true cond is too. What two paths have done is on `a | b`, or on `c ? a : b`"""
+            if i == cond or g.value(i) == 0: return True
+            if i not in known:
+                known[i] = False; left[0] -= 1; op, _, args, _ = g.nodes[i]
+                if left[0] > 0: known[i] = any(map(leads, args)) if op == "and" else all(map(leads, args)) if op == "or" else op == "mux" and all(map(leads, args[1:]))
+            return known[i]
+        if leads(path): return True
         return g.value(cond) == 1
 
     def choose(self, values, address):
@@ -802,10 +857,11 @@ class Runner:
         s, g = State(path, self.g), self.g; s.bound = a.bound & b.bound; self.lost |= a.bound ^ b.bound
         for name in ("now", "later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
-            for v in {**x, **y}:
+            for v in dict.fromkeys([*x, *y]):
                 if isinstance(v, Local) and not (v in x and v in y): continue   # it has no value here: reading it stops the translation
                 old = None if v in x and v in y else self.before(v, name == "later")
-                z[v] = g.mux(c, x.get(v, old), y.get(v, old))
+                if found := x.joined(c, y, v, old): z.take(v, found)
+                else: z[v] = g.mux(c, x.get(v, old), y.get(v, old))
         for name in ("array_now", "array_later"):
             x, y, z = getattr(a, name), getattr(b, name), getattr(s, name)
             for v in {**x, **y}:
@@ -850,7 +906,8 @@ class Runner:
             old = values.below(var) if waits and var in values else values.get(var)
             if old is not None and later:
                 first, end = (g.lowest(at), min(g.highest(at) + g.width(value), s.width)) if at is not None else (0, s.width)   # a position that changes may be any of them
-                if first < end and g.extract(old, first, end - first) != g.extract(self.before(var, later), first, end - first): self.rewritten_later.add(var)
+                here = values.there(var, k, g.width(value)) if waits else None
+                if first < end and (g.extract(old, first, end - first) if here is None else here) != g.extract(self.before(var, later), first, end - first): self.rewritten_later.add(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value
             if at is None: new, known = value, True
             elif waits: low, known = k, True; values.put(var, old, k, g.width(value), value)

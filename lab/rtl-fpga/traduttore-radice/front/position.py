@@ -115,6 +115,8 @@ class Index:
             w = {"type": op, k: n[k], "rhsp" if k == "lhsp" else "lhsp": w["lhsp"]}
         if op in SUMS or op in ("XNOR", "DIV", "MODDIV"):
             if w["type"] != "CONST" and w["type"].rstrip("S") != op.rstrip("S"): raise Unknown
+            here = lambda x: x["type"] == "CONST" or x["type"] == "VARREF" and x["name"] in self.numbers   # noqa: E731
+            if op in SUMS and op != "SUB" and w["type"] != "CONST" and bare(w["lhsp"][0])["type"] == "CONST" != bare(w["rhsp"][0])["type"] and here(n["rhsp"][0]) and not here(n["lhsp"][0]): w = {**w, "lhsp": w["rhsp"], "rhsp": w["lhsp"]}   # `j * 3`: Verilator puts the number first
             (a, s, f), (b, t, g) = inside("lhsp"), inside("rhsp"); return max(a, b), s and t, lambda to, z: self.both(op, f(to, z), g(to, z), to, z)
         if op in ("NOT", "NEGATE"):
             if w["type"] not in (op, "CONST"): raise Unknown

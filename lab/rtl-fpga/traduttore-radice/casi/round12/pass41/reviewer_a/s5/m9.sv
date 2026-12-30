@@ -1,0 +1,1 @@
+module m9(input logic clk, input logic we, input logic [2:0] c, input logic [6:0] r, input logic [7:0] d, output logic [7:0] q); logic [7:0] m [8][128]; logic [7:0] w; assign w = m[c][r]; always_ff @(posedge clk) begin if (we) m[c][r] <= w + d; q <= m[c ^ 1][r]; end endmodule

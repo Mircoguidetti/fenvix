@@ -1,0 +1,1 @@
+module m1(input logic clk, input logic we, input logic [11:0] a, b, input logic [7:0] be, input logic [63:0] d, output logic [63:0] q); logic [63:0] m [4096]; always_ff @(posedge clk) begin if (we) for (int i = 0; i < 8; i++) if (be[i]) m[a][8*i +: 8] <= d[8*i +: 8]; q <= m[b]; end endmodule

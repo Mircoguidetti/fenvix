@@ -1527,6 +1527,8 @@ class Proof:
 
         # Verilator: what its first instructions leave, then any state, then everything that follows from it
         model.still = {*names.values()} - model.moving
+        for v, n in (*net.inputs.items(), *net.outputs.items()):   # a port that is called `\y[0] ` is y_0_ for us
+            if n not in names and net.names[v].strip() in names: names[n] = names[net.names[v].strip()]
         places = {v: names[net.names[v]] for v in {*(v for v, _ in net.state_ids), *net.memory_ids} if net.names[v] in names}
         model.single |= {places[v] for v, _ in net.state_ids if v in places} | {names[n] for n in (*net.inputs.values(), *net.outputs.values()) if n in names}; kept = {places[v] for v in net.memory_ids if v in places}; model.single -= kept; model.plain -= kept
         for x in ("_eval_static", "_eval_initial"): model.function(x)

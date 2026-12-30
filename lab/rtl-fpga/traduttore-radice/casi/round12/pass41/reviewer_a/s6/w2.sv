@@ -1,0 +1,3 @@
+module w2(input logic clk, rst, input logic [15:0] s, input logic sv, output logic sr, output logic [47:0] m, output logic mv, input logic mr); // 16 to 48 packer with skid, enum with functions
+  typedef enum logic [1:0] {E0, E1, E2, FULL} st; st q, n; logic [2:0][15:0] b; function automatic st nx(st x); return x == FULL ? E0 : st'(x + 2'd1); endfunction assign sr = q != FULL || mr; assign mv = q == FULL; assign m = b;
+  always_comb begin n = q; if (q == FULL && mr) n = E0; if (sv && sr) n = nx(n); end always_ff @(posedge clk) begin if (rst) q <= E0; else q <= n; if (sv && sr) b[q == FULL ? 0 : q] <= s; end endmodule

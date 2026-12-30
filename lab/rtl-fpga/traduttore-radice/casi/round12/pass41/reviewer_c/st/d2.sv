@@ -1,0 +1,1 @@
+module d2(input clk, input [3:0] v, input [3:0][7:0] d, output logic [9:0] s); logic [9:0] p [5]; assign p[0] = 0; for (genvar i = 0; i < 4; i++) assign p[i+1] = p[i] + (v[i] ? d[i] : 0); always_ff @(posedge clk) s <= p[4]; endmodule

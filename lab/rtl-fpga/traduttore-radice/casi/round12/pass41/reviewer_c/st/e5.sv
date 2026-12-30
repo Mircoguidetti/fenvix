@@ -1,0 +1,1 @@
+module e5(input clk, rst_n, input a, output logic q); logic [2:0] s; always_ff @(posedge clk or negedge rst_n) if (!rst_n) s <= 3'b001; else unique case (1'b1) s[0]: if (a) s <= 3'b010; s[1]: s <= 3'b100; s[2]: s <= 3'b001; endcase assign q = s[2]; endmodule

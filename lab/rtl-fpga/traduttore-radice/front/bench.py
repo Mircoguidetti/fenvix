@@ -704,6 +704,7 @@ class Side:
 
     def align(self, state):
         """gives the state of Verilator, {variable: [value of every element]}, to every register, also to those that the translation has added"""
+        if not self.v2: return
         net, R = self.net, self.v2.inner.R; state = {**state, **self.ref.read_latches()}; leaf = net.reader(self.everything(state), self.ref.now, self.v2.i.tick_reale())
         words = {v: state[v] if v in state else self.values(v, net.shape(v).words()) for v in {*net.memory_ids, *(v for v, _ in net.state_ids)}}   # if Verilator has removed it: ours, with what was about to change
         for v, x in words.items():
@@ -774,7 +775,7 @@ def compare(ref, net, fnx, seed, ticks, resets, scatter, lowered=False, junk=Non
         """puts the differences of a tick in `out`, after looking at which bits depend on the extra inputs; then the second translation goes on from Verilator's state"""
         before = second.save() if second else None; free = second.changing(before, x, found, random.Random(f"{seed} {k} extra")) if second and found and k >= 0 else {}
         out.extend((k, "undefined" if not (a ^ b) & ~free.get(where, 0) else kind, n, a, b) for kind, n, where, a, b in found)
-        if second and theirs is not None:
+        if second and second.v2 and theirs is not None:   # without registers of its own (one that nothing writes may be an extra input there) it has nothing to go on from
             if k >= 0: second.step(x)
             second.align(theirs)
     if not ours.v2:

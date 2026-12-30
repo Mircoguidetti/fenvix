@@ -1,0 +1,1 @@
+module c3(input clk, input r, input [7:0] d, output logic [7:0] q); logic [7:0] m [16]; logic [3:0] a; always_ff @(posedge clk) begin if (r) a <= 0; else a++; m[a] <= d; q <= m[a - 4'd3]; end endmodule

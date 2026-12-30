@@ -1,0 +1,1 @@
+module hx(input logic clk, clr, input logic [15:0][5:0] b, input logic [15:0] v, input logic [5:0] a, output logic [15:0] q); logic [15:0] h [64], n [64]; always_comb begin n = h; for (int i = 0; i < 16; i++) if (v[i]) n[b[i]] = n[b[i]] + 1; if (clr) for (int i = 0; i < 64; i++) n[i] = 0; end always_ff @(posedge clk) h <= n; assign q = h[a]; endmodule

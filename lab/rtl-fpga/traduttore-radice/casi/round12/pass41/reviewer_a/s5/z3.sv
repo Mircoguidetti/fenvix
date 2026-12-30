@@ -1,0 +1,1 @@
+module z3(input logic clk, we, input logic [63:0] be, input logic [6:0] a, input logic [511:0] d, output logic [511:0] q); logic [511:0] m [128]; always_ff @(posedge clk) begin if (we) for (int i = 0; i < 64; i++) if (be[i]) m[a][i*8 +: 8] <= d[i*8 +: 8]; q <= m[a]; end endmodule

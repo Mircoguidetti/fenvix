@@ -1,0 +1,2 @@
+module v3(input logic clk, input logic [15:0] x, output logic [15:0] y); // bfloat16 exp approx with LUT and interpolation
+  localparam logic [8:0] L [0:8] = '{256, 279, 304, 332, 362, 395, 431, 470, 512}; logic [6:0] m; logic [2:0] i; logic [3:0] f; logic [17:0] t; always_comb begin m = x[6:0]; {i, f} = m; t = L[i] * (5'd16 - f) + L[i + 4'd1] * f; end always_ff @(posedge clk) y <= {x[15], x[14:7] + 8'(t[12]), t[11:5]}; endmodule

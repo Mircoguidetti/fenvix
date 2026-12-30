@@ -1,0 +1,5 @@
+module u9(input logic [7:0] d, input logic [1:0] n, output logic [7:0] r); function automatic logic [7:0] lane(input logic [31:0] x, input int k); return x[k*8 +: 8]; endfunction assign r = lane({d, ~d, d, 8'h1}, 2); endmodule
+module h6(input logic [31:0] d, output logic [7:0] s); function automatic logic [7:0] pick(input logic [31:0] x, input int k); return x[k*8 +: 8]; endfunction always_comb begin s = 0; for (int i = 0; i < 4; i++) s ^= pick(d, i); end endmodule
+module h8(input logic [31:0] d, input logic [1:0] m, output logic [7:0] s); int k; always_comb begin k = m * 8; s = d[k +: 8]; end endmodule
+module h11(input logic [31:0] d, output logic [7:0] s); always_comb begin s = 0; for (int i = 0, k = 0; i < 4; i++, k += 8) s ^= d[k +: 8]; end endmodule
+module u1(input logic clk, input logic [7:0] n, output logic [15:0] r); function automatic logic [15:0] rec(input int k); return k == 0 ? 16'hffff : 16'((65536 + k / 2) / k); endfunction logic [15:0] tb [256]; initial foreach (tb[i]) tb[i] = rec(i); always_ff @(posedge clk) r <= tb[n]; endmodule

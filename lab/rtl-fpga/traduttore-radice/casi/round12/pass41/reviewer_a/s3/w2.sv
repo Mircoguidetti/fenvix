@@ -1,0 +1,1 @@
+module w2(input logic clk, input logic [6:0] a, b, input logic [12:0] d, input logic [1:0] we, input logic [3:0] k, output logic [12:0] q); logic [12:0] m [128]; always_ff @(posedge clk) begin if (we[0]) m[a][k +: 4] <= d[3:0]; if (we[1]) m[b] <= d; end assign q = m[b] >> k; endmodule

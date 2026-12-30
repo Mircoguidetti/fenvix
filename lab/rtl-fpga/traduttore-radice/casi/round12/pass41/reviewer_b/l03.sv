@@ -1,0 +1,3 @@
+// two gated clocks and inverted clock flops, enable from negedge, outputs of clocks
+module l03(input logic clk, arst, e0, e1, input logic [5:0] d, output logic [5:0] q0,q1,q2, output logic gc, output logic [5:0] cnt);
+ logic l0,l1; always_latch if (!clk) l0 <= e0; always_latch if (clk) l1 <= e1; wire g0 = clk & l0; wire g1 = ~clk & l1; assign gc = g0; always_ff @(posedge g0) q0 <= d; always_ff @(posedge g1 or posedge arst) if (arst) q1 <= '0; else q1 <= q0 ^ d; always_ff @(negedge clk) q2 <= q1 + q0; always_ff @(posedge g0 or posedge arst) if (arst) cnt <= 6'd5; else if (q2[0]) cnt <= cnt - 1; endmodule

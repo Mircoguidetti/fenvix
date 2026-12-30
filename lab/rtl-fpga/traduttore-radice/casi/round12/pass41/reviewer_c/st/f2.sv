@@ -1,0 +1,1 @@
+module f2(input clk, input [1:0] a, input [7:0] d, input w, output logic [7:0] q); logic [3:0][7:0] r; assign q = r[a]; always_ff @(posedge clk) if (w) begin r[3:1] <= r[2:0]; r[0] <= d; end else r[a] <= '0; endmodule

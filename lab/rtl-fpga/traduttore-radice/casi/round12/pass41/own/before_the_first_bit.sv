@@ -1,0 +1,6 @@
+module pb1(input logic [32:1] x, input logic [2:0] j, output logic [32:1] r); always_comb begin r = x; r[j*3 +: 3] = '1; end endmodule
+module pb2(input logic [32:1] x, input logic [2:0] j, output logic [32:1] r); int k; assign k = {1'b0,j}; always_comb begin r = x; r[k*3 +: 3] = '1; end endmodule
+module pb3(input logic [32:1] x, input logic [2:0] j, output logic [32:1] r); function automatic logic [32:1] f(input logic [32:1] x, input int k); logic [32:1] t; t = x; t[k*3 +: 3] = '1; return t; endfunction assign r = f(x, j); endmodule
+module pb4(input logic [32:1] x, input logic [2:0] j, output logic [32:1] r); function automatic logic [32:1] f(input logic [32:1] x, input int k); logic [32:1] t; t = x; t[k +: 3] = '1; return t; endfunction assign r = f(x, j); endmodule
+module pb5(input logic [32:1] x, input logic [2:0] j, output logic [2:0] r); function automatic logic [2:0] f(input logic [32:1] x, input int k); return x[k*3 +: 3]; endfunction assign r = f(x, j); endmodule
+module pb6(input logic [32:1] x, input logic [2:0] j, output logic [32:1] r); function automatic logic [32:1] f(input logic [32:1] x, input logic [5:0] k); logic [32:1] t; t = x; t[k*3 +: 3] = '1; return t; endfunction assign r = f(x, j); endmodule

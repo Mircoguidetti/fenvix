@@ -1,0 +1,1 @@
+module c5(input clk, input [1:0] m, input [15:0] a, output logic [15:0] y); function automatic logic [15:0] rot(input logic [15:0] x, input int n); if (n == 0) return x; return rot({x[14:0], x[15]}, n - 1); endfunction assign y = m == 0 ? a : m == 1 ? rot(a, 3) : rot(a, 5); endmodule

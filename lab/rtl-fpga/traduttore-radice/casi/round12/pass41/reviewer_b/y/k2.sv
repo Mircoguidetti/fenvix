@@ -1,0 +1,2 @@
+module k2(input logic clk, input logic [1:0] m, input logic signed [15:0] a, b, output logic signed [31:0] y); logic signed [8:0] ah, al, bh, bl; always_comb begin ah = {m[0] & a[15], a[15:8]}; al = {m[1] & a[7], a[7:0]}; bh = {m[0] & b[15], b[15:8]}; bl = {m[1] & b[7], b[7:0]}; end logic signed [17:0] p0, p1, p2, p3; always_ff @(posedge clk) begin p0 <= al*bl; p1 <= ah*bl; p2 <= al*bh; p3 <= ah*bh; y <= m[1] ? {p3[15:0], p0[15:0]} : 32'(p0) + (32'(p1) <<< 8) + (32'(p2) <<< 8) + (32'(p3) <<< 16); end
+endmodule

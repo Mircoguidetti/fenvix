@@ -1,0 +1,1 @@
+module m6(input logic clk, input logic [1:0] we, input logic [1:0][11:0] a, input logic [1:0][31:0] d, output logic [1:0][31:0] q); logic [31:0] m [4096]; always_ff @(posedge clk) for (int p = 0; p < 2; p++) begin if (we[p]) m[a[p]] <= d[p]; q[p] <= m[a[p]]; end endmodule

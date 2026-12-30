@@ -1,0 +1,1 @@
+module m11(input logic clk, input logic we, input logic [9:0] a, input logic [3:0] n, input logic [255:0] d, output logic [255:0] q); logic [7:0] m [1024]; always_ff @(posedge clk) begin if (we) for (int i = 0; i < 32; i++) if (i <= n) m[a + 10'(i)] <= d[8*i +: 8]; for (int i = 0; i < 32; i++) q[8*i +: 8] <= m[a + 10'(i)]; end endmodule

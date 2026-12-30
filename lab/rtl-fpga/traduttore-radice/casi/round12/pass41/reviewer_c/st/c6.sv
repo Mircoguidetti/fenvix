@@ -1,0 +1,1 @@
+module c6(input clk, input st, output logic [3:0] s, output logic b); logic [3:0] n; enum {A, B, C} x; always @(posedge clk) begin case (x) A: if (st) begin x = B; n = 0; end B: begin n = n + 1; if (n == 7) x = C; end C: x = A; endcase s <= n; b <= x == B; end endmodule

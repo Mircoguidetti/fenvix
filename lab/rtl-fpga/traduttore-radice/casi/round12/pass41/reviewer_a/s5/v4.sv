@@ -1,0 +1,6 @@
+module v4(input logic clk, input logic [31:0] a, b, input logic [2:0] rm, output logic [31:0] y, output logic [4:0] fl); // fp add with rounding modes
+  logic [31:0] h, l; logic [7:0] d; logic [26:0] mh, ml; logic [27:0] s; logic [8:0] e; logic st, up; logic [4:0] z; logic [24:0] r; logic sg;
+  always_comb begin {h, l} = a[30:0] >= b[30:0] ? {a, b} : {b, a}; d = h[30:23] - l[30:23]; mh = {|h[30:23], h[22:0], 3'b0}; ml = {|l[30:23], l[22:0], 3'b0}; st = 0; for (int i = 0; i < 27; i++) if (i < d) st |= ml[i]; ml = d > 26 ? '0 : ml >> d; ml[0] |= st; s = h[31] ^ l[31] ? mh - ml : mh + ml; e = {1'b0, h[30:23]}; sg = h[31]; z = 0;
+    if (s[27]) begin s = {1'b0, s[27:2], s[1] | s[0]}; e++; end else begin for (int i = 0; i < 27; i++) if (s[i]) z = 5'(26 - i); if (e > z) begin s <<= z; e -= z; end else begin s <<= (e == 0 ? 0 : e - 1); e = 0; end end
+    unique case (rm) 3'd0: up = s[2] & (s[1] | s[0] | s[3]); 3'd1: up = 0; 3'd2: up = sg & |s[2:0]; 3'd3: up = ~sg & |s[2:0]; 3'd4: up = s[2]; default: up = 0; endcase r = {1'b0, s[26:3]} + up; if (r[24]) begin r >>= 1; e++; end fl = {1'b0, 1'b0, e >= 255, e == 0 && |s[2:0], |s[2:0]}; end
+  always_ff @(posedge clk) y <= s == 0 ? 0 : e >= 255 ? {sg, 8'hff, 23'b0} : {sg, e[7:0], r[22:0]}; endmodule
