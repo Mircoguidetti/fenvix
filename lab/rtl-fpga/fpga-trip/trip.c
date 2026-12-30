@@ -6,7 +6,10 @@
  * tr, tw: when the host gives the start to B and to A; cA, cB: how long a start takes to reach them; tail: what the timer still counts after the news.
  *   - cA - cB goes away by doing it both ways (A to B and B to A) and taking the mean. With A = B it is zero.
  *   - tail(B) is measured on the same board: the new value is already there, so timer = one read + tail; one read is measured alone.
- *     One read in flight: there is no tail, the trip is EXACT. More: from a standstill the reads leave all together and the tail is the shortest there is;
+ *     One read in flight: the tail is always the one read that leaves before the generator stops, so the MEAN is exact; min, max and percentiles also have in them
+ *     how much that read changes from one time to the next. "mean_approx": with the load (the tail is measured without the reads of A), or if the host is not quiet;
+ *     "at_most_approx", with more reads in flight.
+ *     More reads in flight: from a standstill the reads leave all together and the tail is the shortest there is;
  *     when they are spread out it can be up to one read longer. The trip printed is then AT MOST that much, and at least that less one read.
  * trip: from the start of the write inside A to the news inside B, with the wait for the next read in it.
  * nowait (one read in flight only): the mean less half a read, that is, less the mean wait: what a reader that never waits would see.
@@ -52,7 +55,7 @@ static void loops(int b, uint32_t writes, uint32_t reads) {
 }
 static int quiet(int b) {                                                     /* both machines stopped and every answer in */
   double t0 = bd_ns();
-  while (r(b, ATG_VIA) & 7) { if (bd_ns() - t0 > WAIT_NS) { w(b, ATG_VIA, 0); FAIL("board %d does not stop", b); return 1; } bd_pause(); }
+  while (r(b, ATG_VIA) & 7) { if (bd_ns() - t0 > WAIT_NS && (r(b, ATG_VIA) & 7)) { w(b, ATG_VIA, 0); FAIL("board %d does not stop", b); return 1; } bd_pause(); }
   return 0;
 }
 static int setup(int b, int compare, unsigned inflight, uint32_t writes, uint32_t reads) {
@@ -85,8 +88,10 @@ static int torn(int b, uint32_t fresh) {
 static void wait_ns(double t0, double d) { while (bd_ns() - t0 < d) bd_pause(); }
 
 /* Gives a start and returns when: < 0 if the host was interrupted there (the hour of the start is then not known, and the sample is taken again). */
-#define DISTURBED_NS 2000
-static double start(int b, uint32_t v) { double t = bd_ns(); w(b, ATG_VIA, v); bd_push(); return bd_ns() - t < DISTURBED_NS ? t : -1; }
+static double limit_ns = 1e9, took[256];
+static long taken;
+static int loose;                                                             /* the limit had to be wide: the host is not quiet, and the mean may not be exact */
+static double start(int b, uint32_t v) { double t = bd_ns(), t1; w(b, ATG_VIA, v); bd_push(); t1 = bd_ns() - t; if (taken < 256) took[taken++] = t1; return t1 <= limit_ns ? t : -1; }
 
 /* One start of the reader. a < 0: the news is already there (tail). Result in ns; FAILED or AGAIN if there is none. */
 #define FAILED -1e18
@@ -111,13 +116,13 @@ static double shot(int a, int b, long k) {
     tw = start(a, a == b || load ? 3 : 1);
   }
   t0 = bd_ns();
-  while (r(b, ATG_VIA) & 6) if (bd_ns() - t0 > WAIT_NS) { FAIL("board %d never saw the news", b); w(b, ATG_VIA, 0); quiet(b); if (a >= 0) { w(a, ATG_VIA, 0); quiet(a); } return FAILED; }
+  while (r(b, ATG_VIA) & 6) if (bd_ns() - t0 > WAIT_NS && (r(b, ATG_VIA) & 6)) { FAIL("board %d never saw the news", b); w(b, ATG_VIA, 0); quiet(b); if (a >= 0) { w(a, ATG_VIA, 0); quiet(a); } return FAILED; }
   double timer = (double)r(b, ATG_R_TEMPO) * CICLO_NS;
   if (load && a >= 0 && a != b) w(a, ATG_VIA, 0);
   if (quiet(b) || (a >= 0 && quiet(a))) return FAILED;
   if (!(r(b, ATG_ERRORE) & 1)) { FAIL("board %d stopped without the news", b); return FAILED; }
   if (torn(b, fresh)) { FAIL("%d-%d sample %ld: a line arrived in pieces", a, b, k); return FAILED; }
-  if (tr < 0 || tw < 0) return AGAIN;
+  if (a >= 0 && (tr < 0 || tw < 0)) return AGAIN;                             /* a < 0: the hours are not used */
   return timer - (tw - tr);
 }
 
@@ -126,9 +131,24 @@ static double at(const double *v, long n, double q) { long i = (long)(q * (doubl
 static double middle(const double *v, long n) { return at(v, n, 0.5); }
 static double body(const double *v, long n) { double s = 0; long i = n / 10, m = 0; for (; i < n - n / 10; i++, m++) s += v[i]; return s / (double)m; }     /* mean without the ends */
 
+static double average(const double *v, long n) { double s = 0; for (long i = 0; i < n; i++) s += v[i]; return s / (double)n; }
+
+/* How long a start takes on the host, in the very conditions of the samples: the limit is just above, so a pause that stays hidden in a sample is shorter
+ * than the limit, which is printed. If too many samples are thrown away the limit was too tight: it is doubled, the run is not lost. */
+static long again;
+static int learn_limit(int a, int b) {
+  long n = samples / 2 < 100 ? samples / 2 + 1 : 100;
+  limit_ns = 1e9; taken = 0; again = 0;
+  for (long k = 0; k < n; k++) if (shot(a, b, k) == FAILED) return 1;
+  qsort(took, (size_t)taken, sizeof *took, cmp);
+  double p95 = 1.2 * at(took, taken, 0.95);
+  limit_ns = 2 * middle(took, taken) + 50; loose = p95 > 2 * (2 * at(took, taken, 0.1) + 50);   /* the 10th percentile: half of the starts may be slow */
+  if (p95 > limit_ns) limit_ns = p95;
+  return 0;
+}
 static double sample(int a, int b, long k) {
   double x;
-  while ((x = shot(a, b, k)) == AGAIN) if (++disturbed > 1000 + samples) { FAIL("the host is interrupted too often"); return FAILED; }
+  while ((x = shot(a, b, k)) == AGAIN) { disturbed++; if (++again > 100 + samples / 10) { limit_ns *= 2; again = 0; loose = 1; } }
   return x;
 }
 
@@ -143,16 +163,16 @@ static int tail_of(int b, unsigned inflight, double *one, double *tail) {
     if (load) { instruction(b, 0, load_pa(b, 0), 0, 64); w(b, ATG_VIA, 1); (void)r(b, ATG_IN_VOLO); double t0 = bd_ns(); wait_ns(t0, 4000); }
     w(b, ATG_VIA, load ? 3 : 2);
     double t0 = bd_ns();
-    while (r(b, ATG_VIA) & 6) if (bd_ns() - t0 > WAIT_NS) { FAIL("board %d: one read never ends", b); break; }
+    while (r(b, ATG_VIA) & 6) if (bd_ns() - t0 > WAIT_NS && (r(b, ATG_VIA) & 6)) { FAIL("board %d: one read never ends", b); break; }
     v[ok++] = (double)r(b, ATG_R_TEMPO) * CICLO_NS;
     if (load) { w(b, ATG_VIA, 0); if (quiet(b)) break; }
   }
   if (r(b, ATG_ERRORE) & 1) FAIL("board %d: one read, wrong data", b);
   if (ok < n) { free(v); return 1; }
-  qsort(v, (size_t)ok, sizeof *v, cmp); *one = body(v, ok); period = *one;
+  qsort(v, (size_t)ok, sizeof *v, cmp); *one = inflight == 1 ? average(v, ok) : body(v, ok); period = *one;
   if (setup(b, 1, inflight, load ? FOREVER : 1, FOREVER)) { free(v); return 1; }
   for (ok = 0; ok < n; ok++) if ((v[ok] = sample(-1, b, ok)) == FAILED) { free(v); return 1; }
-  qsort(v, (size_t)ok, sizeof *v, cmp); *tail = body(v, ok) - *one;
+  qsort(v, (size_t)ok, sizeof *v, cmp); *tail = (inflight == 1 ? average(v, ok) : body(v, ok)) - *one;
   printf("FNX|TRIP|tail|board=%d|inflight=%u|load=%d|one_read=%.0f|tail=%.0f|p1=%.0f|p99=%.0f\n", b, inflight, load, *one, *tail, at(v, ok, 0.01) - *one, at(v, ok, 0.99) - *one);
   free(v);
   return 0;
@@ -162,6 +182,7 @@ static int tail_of(int b, unsigned inflight, double *one, double *tail) {
 static int one_way(int a, int b, unsigned inflight, double tail, double *v) {
   if (a != b && setup(a, 0, load ? 32 : 1, 1, load ? FOREVER : 1)) return 1;
   if (setup(b, 1, inflight, load && a != b ? FOREVER : 1, FOREVER)) return 1;
+  if (learn_limit(a, b)) return 1;
   for (long k = 0; k < samples; k++) {
     double x = sample(a, b, k);
     if (x == FAILED) return 1;
@@ -173,11 +194,10 @@ static int one_way(int a, int b, unsigned inflight, double tail, double *v) {
   qsort(v, (size_t)samples, sizeof *v, cmp);
   return e != 0;
 }
-static void show(int a, int b, unsigned inflight, const double *v, double skew, double one) {
-  double s = 0; for (long k = 0; k < samples; k++) s += v[k];
-  printf("FNX|TRIP|%s|%d-%d|inflight=%u|load=%d|n=%ld|mean=%.0f|min=%.0f|p1=%.0f|p50=%.0f|p99=%.0f|p99.9=%.0f|p99.99=%.0f|max=%.0f|skew=%.0f|%s", a == b ? "same" : "pair", a, b, inflight, load, samples,
-         s / (double)samples - skew, v[0] - skew, at(v, samples, 0.01) - skew, middle(v, samples) - skew, at(v, samples, 0.99) - skew, at(v, samples, 0.999) - skew, at(v, samples, 0.9999) - skew, v[samples - 1] - skew, skew, inflight == 1 ? "exact" : "at_most");
-  if (inflight == 1) printf("|nowait=%.0f", s / (double)samples - skew - one / 2);
+static void show(int a, int b, unsigned inflight, const double *v, double skew, double one, double hidden, int wide) {
+  printf("FNX|TRIP|%s|%d-%d|inflight=%u|load=%d|n=%ld|mean=%.0f|min=%.0f|p1=%.0f|p50=%.0f|p99=%.0f|p99.9=%.0f|p99.99=%.0f|max=%.0f|skew=%.0f|hidden_pause=%.0f|%s", a == b ? "same" : "pair", a, b, inflight, load, samples,
+         average(v, samples) - skew, v[0] - skew, at(v, samples, 0.01) - skew, middle(v, samples) - skew, at(v, samples, 0.99) - skew, at(v, samples, 0.999) - skew, at(v, samples, 0.9999) - skew, v[samples - 1] - skew, skew, hidden, (const char *[]){"mean_exact", "mean_approx", "at_most", "at_most_approx"}[2 * (inflight > 1) + (load || wide)]);
+  if (inflight == 1) printf("|nowait=%.0f", average(v, samples) - skew - one / 2);
   printf("\n");
   fflush(stdout);
 }
@@ -214,11 +234,12 @@ int main(int argc, char **argv) {
         if (!good[a]) good[a] = !tail_of(a, inflight, &one[a], &tail[a]);
         if (!good[b]) good[b] = !tail_of(b, inflight, &one[b], &tail[b]);
         if (!good[a] || !good[b]) continue;
-        if (a == b) { if (!one_way(a, a, inflight, tail[a], ab)) show(a, a, inflight, ab, 0, one[a]); continue; }
+        if (a == b) { if (!one_way(a, a, inflight, tail[a], ab)) show(a, a, inflight, ab, 0, one[a], limit_ns, loose); continue; }
         period = one[b]; if (one_way(a, b, inflight, tail[b], ab)) continue;
+        double hidden = limit_ns; int wide = loose;
         period = one[a]; if (one_way(b, a, inflight, tail[a], ba)) continue;
         double skew = (body(ab, samples) - body(ba, samples)) / 2;            /* cA - cB, if the two ways are equal; the mean of the two ways does not need that */
-        show(a, b, inflight, ab, skew, one[b]); show(b, a, inflight, ba, -skew, one[a]);
+        show(a, b, inflight, ab, skew, one[b], hidden, wide || loose); show(b, a, inflight, ba, -skew, one[a], limit_ns, wide || loose);
       }
     }
   for (int b = 0; b < boards; b++) w(b, ATG_VIA, 0);

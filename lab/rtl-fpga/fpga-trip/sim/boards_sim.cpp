@@ -1,7 +1,8 @@
 // The boards of trip.c without an F2: the generator of AWS (cl_tst.sv, not changed) in Verilator, one for each FPGA, around one fake memory of the host.
 // A write lands SIM_W cycles after it leaves its FPGA and is confirmed after SIM_ACK; a read looks at the memory after SIM_U and its answer is back after
 // SIM_D more; a write of the CPU to a register arrives after SIM_C. Each is a list, one number for each FPGA ("150,170"); the last one is repeated.
-// SIM_JITTER: up to so many cycles more, at random, on each landing and each answer (answers stay in order, unless SIM_REORDER=1). SIM_FAULT: none | lost (the news never lands)
+// SIM_JITTER: up to so many cycles more, at random, on each landing and each answer (answers stay in order, unless SIM_REORDER=1). SIM_PAUSE: so many cycles
+// of pause of the host just before 1 start in 100 (SIM_PAUSE_ONE_IN). SIM_SLOW: cycles more for every start after a wait. SIM_FAULT: none | lost (the news never lands)
 // | torn (half of the line first, the rest 40 cycles later) | slverr. SIM_TRUTH: a file with the true trip of every news, in ns: from the address of the
 // write on the bus of its FPGA to the first answer with the news on the bus of the reader.
 #include "../boards.h"
@@ -20,6 +21,7 @@ const uint64_t PA = 0x400000000ull;
 std::vector<uint8_t> mem(PAGE_BYTES);
 std::string fault = "none";
 bool reorder = false;
+uint64_t one_in = 100, host_pause = 0, slow_start = 0, last_write = 0;
 uint64_t jitter = 0, rng = 12345;
 FILE *truth = nullptr;
 uint64_t dice(uint64_t n) { rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17; return n ? rng % (n + 1) : 0; }
@@ -113,7 +115,7 @@ void steps(uint64_t n) { while (n--) step(); }
 extern "C" {
 int bd_open(int n) {
   if (getenv("SIM_FAULT")) fault = getenv("SIM_FAULT");
-  jitter = list("SIM_JITTER", 0, 0); reorder = list("SIM_REORDER", 0, 0);
+  jitter = list("SIM_JITTER", 0, 0); reorder = list("SIM_REORDER", 0, 0); host_pause = list("SIM_PAUSE", 0, 0); one_in = list("SIM_PAUSE_ONE_IN", 0, 100); slow_start = list("SIM_SLOW", 0, 0);
   if (getenv("SIM_TRUTH")) truth = fopen(getenv("SIM_TRUTH"), "w");
   boards.resize((size_t)n);
   for (size_t i = 0; i < boards.size(); i++) {
@@ -126,7 +128,12 @@ int bd_open(int n) {
 }
 void bd_close(void) { for (auto &x : boards) { x.m->final(); delete x.m; } boards.clear(); if (truth) fclose(truth); }
 const char *bd_name(void) { return "simulated"; }
-int bd_write(int b, uint32_t off, uint32_t v) { boards[b].regs.push_back({now + boards[b].C, off, v}); steps(2); return 0; }
+int bd_write(int b, uint32_t off, uint32_t v) {
+  if (host_pause && off == 0x08 && v && dice(one_in - 1) == 0) steps(host_pause);
+  if (slow_start && off == 0x08 && v && now - last_write > 100) steps(slow_start);
+  last_write = now;
+  boards[b].regs.push_back({now + boards[b].C, off, v}); steps(2); return 0;
+}
 int bd_read(int b, uint32_t off, uint32_t *v) {
   Board &x = boards[b]; steps(x.C); x.read_off = off; x.answered = false; x.reading = true;
   for (int i = 0; i < 100000; i++) { step(); if (x.answered) { steps(x.C); *v = x.answer; return 0; } }

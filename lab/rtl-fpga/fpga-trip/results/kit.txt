@@ -1,0 +1,26 @@
+ok    times and cost, two ways 
+1 FPGA, tipico: 25 min, 0.94 euro con IVA (stima)
+1 FPGA, massimo: 75 min, 2.83 euro con IVA (stima)
+2 FPGA, tipico: 25 min, 1.87 euro con IVA (stima)
+2 FPGA, massimo: 75 min, 5.62 euro con IVA (stima)
+8 FPGA, tipico: 25 min, 7.44 euro con IVA (stima)
+8 FPGA, massimo: 75 min, 22.31 euro con IVA (stima)
+ok    1 FPGA, whole 
+ok    2 FPGAs, whole 
+ok    8 FPGAs, whole 
+ok    no yes, no spending 
+ok    quota too small 
+ok    alarm refused 
+ok    rows lost 
+ok    once more 
+ok    page closed early 
+ok    another run on 
+ok    answer missed 
+ok    page closed at launch 
+ok    machine listed late 
+ok    machine ended after the launch 
+ok    file changed 
+ok    page closed, part 0 (35)
+ok    page closed, part 1 (35)
+ok    page closed, part 2 (35)
+ok    page closed, part 3 (35)

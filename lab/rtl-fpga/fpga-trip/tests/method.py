@@ -37,9 +37,12 @@ def case(trip, seed):
     n = rng.choice((1, 2, 2, 2, 2, 3))
     env = {k: ','.join(str(rng.randint(*r)) for _ in range(n)) for k, r in (('SIM_W', (60, 300)), ('SIM_ACK', (20, 60)), ('SIM_U', (60, 250)), ('SIM_D', (60, 250)), ('SIM_C', (40, 400)))}
     env['SIM_JITTER'] = str(rng.choice((0, 20)))
-    env['SIM_REORDER'] = str(seed % 2)                                      # with jitter: a later read may be answered before
+    if seed % 2:                                                            # a later read may be answered before
+        env['SIM_REORDER'], env['SIM_JITTER'] = '1', '20'
     flight, load = rng.choice(('1', '1', '16', '64', '256')), n > 1 and rng.random() < 0.5
-    code, out, rows = run(trip, ['--boards', str(n), '--samples', '60', '--inflight', flight] + ['--load'] * load, **env)
+    many = 150 if flight == '1' and env['SIM_JITTER'] != '0' else 60        # the noise of the mean must stay well under NEAR
+    skip = many // 2 + 1                                                    # the first ones are for learn_limit()
+    code, out, rows = run(trip, ['--boards', str(n), '--samples', str(many), '--inflight', flight] + ['--load'] * load, **env)
     if code or 'ERRORE' in out:
         return [f'seed {seed}: exit {code}\n{out}'], [], []
     order = collections.defaultdict(list)                                   # truth, in the order of the runs: without load first
@@ -60,8 +63,8 @@ def case(trip, seed):
         if a > b:
             continue
         def true(x, y):
-            v = order[x, y][60 * int(on):60 * int(on) + 60]
-            return sum(v) / 60 if len(v) == 60 else float('nan')
+            v = order[x, y][(skip + many) * int(on):(skip + many) * (int(on) + 1)][skip:]
+            return sum(v) / many if len(v) == many else float('nan')
         mine = (found[a, b, on][0] + found[b, a, on][0]) / 2
         d = mine - (true(a, b) + true(b, a)) / 2
         (exact if flight == '1' else most).append(d)
@@ -88,19 +91,39 @@ def nowait(trip):
     bad = []
     for u in ('60', '250'):
         code, out, _ = run(trip, ['--boards', '1', '--samples', '400', '--inflight', '1'], SIM_W='140', SIM_D='170', SIM_U=u)
-        f = fields(out.splitlines()[2])
+        f = fields(out.splitlines()[-2])
         if code or not abs(float(f['nowait']) - 4 * (140 + 170)) <= 60:
             bad.append(f'nowait with U={u}: {f["nowait"]} instead of {4 * (140 + 170)}')
     return bad
 
 
+def paused(trip):
+    """The host stops for 1.5 us just before 1 start in 100: those samples are taken again, and the longest trip stays the true one."""
+    code, out, rows = run(trip, ['--boards', '1', '--samples', '1000', '--inflight', '1'], SIM_PAUSE='375')
+    f, end = fields(out.splitlines()[-2]), fields(out.splitlines()[-1])
+    slow, text, _ = run(trip, ['--boards', '2', '--samples', '60', '--inflight', '1', '--pairs', '0-1', '--load'], SIM_SLOW='20')
+    if slow or text.count('|pair|') != 4:                                  # starts slower after a wait: normal on a real CPU, the run must not be lost
+        return [f'slow starts: {text}']
+    if 'mean_exact' not in out or text.count('mean_approx') != 2:            # the two rows with the load
+        return [f'labels: {out} {text}']
+    for one_in, flight, label in (('5', '1', 'mean_approx'), ('2', '1', 'mean_approx'), ('5', '16', 'at_most_approx')):
+        noisy, text, _ = run(trip, ['--boards', '2', '--samples', '100', '--inflight', flight, '--pairs', '0-0,0-1'], SIM_PAUSE='375', SIM_PAUSE_ONE_IN=one_in)
+        if noisy or text.count(f'|{label}') != 3:
+            return [f'a host that is not quiet: {text}']
+    if code or int(end['taken_again']) < 5 or abs(float(f['max']) - max(float(t) for _, _, t in rows)) > 100:
+        return [f'pauses of the host: {out}']
+    return []
+
+
 MUTANTS = (('the tail is not taken away', 'v[k] = x - tail;', 'v[k] = x - 0 * tail;'),
            ('the starts are not taken away', 'return timer - (tw - tr);', 'return timer - 4000;'),
-           ('one read counted as tail', '*tail = body(v, ok) - *one;', '*tail = body(v, ok);'),
+           ('one read counted as tail', 'body(v, ok)) - *one;', 'body(v, ok));'),
            ('pieces are not looked at', 'if (torn(b, fresh))', 'if (torn(b, fresh) && 0)'),
            ('a missing news is not an error', 'FAIL("board %d never saw the news", b);', ''),
            ('answers with an error are not looked at', 'if (e) FAIL', 'if (0) FAIL'),
            ('the second way is the first again', 'one_way(b, a, inflight, tail[a], ba)', 'one_way(a, b, inflight, tail[b], ba)'),
+           ('pauses of the host are not looked at', '<= limit_ns ? t', '<= 1e9 ? t'),
+           ('a host that is not quiet is not said', 'loose = p95 >', 'loose = 0 * p95 >'),
            ('nowait takes away a whole read', 'skew - one / 2', 'skew - one'),
            ('the tail of the other board', 'one_way(a, b, inflight, tail[b], ab)', 'one_way(a, b, inflight, 0, ab)'))
 
@@ -122,7 +145,7 @@ def mutant(i, built):
     finally:
         os.unlink(c)
     trip = os.path.join(out, 'trip')
-    return name, bool(faults(trip) or nowait(trip) or any(case(trip, s)[0] for s in range(8)))
+    return name, bool(faults(trip) or nowait(trip) or paused(trip) or any(case(trip, s)[0] for s in range(8)))
 
 
 def mutants(trip, pool):
@@ -137,9 +160,9 @@ def main():
         if '--mutants' in sys.argv:
             return mutants(trip, pool)
         done = list(pool.map(lambda s: case(trip, s), range(40)))
-        bad = [b for d in done for b in d[0]] + faults(trip) + nowait(trip)
+        bad = [b for d in done for b in d[0]] + faults(trip) + nowait(trip) + paused(trip)
         exact, most = ([x for d in done for x in d[k]] for k in (1, 2))
-        print(f'cases: {len(done)}, wrong: {len([1 for d in done if d[0]])}, distance from the true trip, one read in flight: {len(exact)} pairs, {min(exact):.0f} to {max(exact):.0f} ns; more, where it is AT MOST: {len(most)} pairs, {min(most):.0f} to {max(most):.0f} ns; faults of the memory: {len(FAULTS)}')
+        print(f'cases: {len(done)}, wrong: {len([1 for d in done if d[0]])}, distance from the true trip, one read in flight: {len(exact)} pairs, {min(exact):.0f} to {max(exact):.0f} ns; more, where it is AT MOST: {len(most)} pairs, {min(most):.0f} to {max(most):.0f} ns; out of order with several reads in flight: {sum(bool(d[2]) for d in done[1::2])} cases; faults of the memory: {len(FAULTS)}')
     print('\n'.join(bad) or 'all right')
     sys.exit(bool(bad))
 

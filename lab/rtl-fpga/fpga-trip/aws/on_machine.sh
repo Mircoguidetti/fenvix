@@ -76,6 +76,7 @@ sysctl -q vm.nr_hugepages=16
 for ((s = 0; s < N; s++)); do load "$s" || { load "$s" || end image; }; done  # one more try
 [ -x "$MEASURE" ] && lines_of "$MEASURE_MIN" "$MEASURE" --campioni 5000 --solo M5,M1,M2
 nodes=$(ls -d "$NODES"/node[0-9]* 2>/dev/null | wc -l); BIND=(); [ "$nodes" -lt 2 ] || ! command -v numactl >/dev/null || BIND=(numactl --cpunodebind=0 --membind=0)
+say "processori|nodi=$nodes|programma e memoria: $([ ${#BIND[@]} -gt 0 ] && echo "sul nodo 0" || { [ "$nodes" -lt 2 ] && echo "un nodo solo" || echo "NON LEGATI, manca numactl"; })"
 case $N in
   1) lines_of "$TRIP_MIN" "${BIND[@]}" "$TRIP" --boards 1 --samples 200000;;
   2) lines_of "$TRIP_MIN" "${BIND[@]}" "$TRIP" --boards 2 --samples 50000 --load;;

@@ -35,6 +35,10 @@ class World:
         shutil.copytree(os.path.join(SHORT, 'bin'), os.path.join(fake, 'bin'))
         text = open(os.path.join(SHORT, 'fake_aws.py')).read()
         assert text.count('"f2.6xlarge"') == 4
+        for old, new in (('{"instance-state-name": "state"}', '{"instance-state-name": "state", "client-token": "token"}'),
+                         ('        if m["token"] == p["ClientToken"]:\n', '        if m["token"] == p["ClientToken"]:\n            need(m["state"] != "terminated", "IdempotentInstanceTerminated")\n')):
+            assert text.count(old) == 1
+            text = text.replace(old, new)
         open(os.path.join(fake, 'fake_aws.py'), 'w').write(text.replace('"f2.6xlarge"', f'"{TYPES[fpgas]}"'))
         c = os.path.join(fake, 'bin', 'curl')
         text, k = re.subn(r'^ROOT = .*$', f'ROOT = {ROOT!r}', open(c).read(), flags=re.M)
@@ -164,12 +168,129 @@ def once_more():
     w = World(1)
     w.console(DONE)
     w.run()
-    code, out = w.run(FNX_ANCORA='si')
-    assert code == 0 and w.state()['serial'] == 2, out
+    old = open(os.path.join(w.home, '.fnx-trip-last-1')).read().split()[0]
+    assert f'FNX_ANCORA={old}' in w.run()[1]
+    w.run(FNX_ANCORA=old, FAKE_KILL='GetConsoleOutput')
+    s = w.state()
+    assert s['serial'] == 2, s
+    for m in s['machines'].values():                                          # the page closes, the machine ends by itself, and the same command comes again
+        m['state'] = 'terminated'
+    w.state(machines=s['machines'], volumes={})
+    code, out = w.run(FNX_ANCORA=old)
+    assert code == 0 and 'già stata fatta' in out and w.state()['serial'] == 2, out
     w.clean()
     w.state(machines={})
     code, out = w.run()
     assert code == 0 and 'già stata fatta' in out and 'RISULTATI: completi' in out, out
+
+
+def early_close():
+    """The page closes before any result is in and the machine ends by itself: the same command still finds the results."""
+    w = World(1)
+    w.run(FAKE_KILL='GetConsoleOutput')
+    assert w.state()['serial'] == 1
+    w.console(DONE)
+    s = w.state()
+    for m in s['machines'].values():
+        m['state'] = 'terminated'
+    w.state(machines=s['machines'], volumes={})
+    code, out = w.run()
+    assert code == 0 and 'già stata fatta' in out and 'RISULTATI: completi' in out and w.state()['serial'] == 1, out
+    w.clean()
+
+
+def closed_at_launch():
+    """The page closes just after the machine is on, before its name is saved."""
+    w = World(1)
+    w.console(DONE)
+    w.run(FAKE_KILL='12')
+    s = w.state()
+    assert s['serial'] == 1 and s['log'][-1] == 'RunInstances' and '-us-east-1b' in list(s['machines'].values())[0]['token'], s
+    code, out = w.run()                                                       # found by its tag
+    assert code == 0 and w.state()['serial'] == 1, out
+    code, out = w.run(FNX_ANCORA=list(s['machines'])[0])                                        # and the next one is really new
+    assert code == 0 and w.state()['serial'] == 2, out
+    w = World(1)
+    w.console(DONE)
+    w.run(FAKE_KILL='12')
+    s = w.state()
+    for m in s['machines'].values():                                          # AWS does not list it yet, and there is room in a zone that comes first
+        m['tags'] = {}
+    w.state(machines=s['machines'], zones={z: 'room' for z in s['zones']})
+    code, out = w.run()
+    assert code == 0 and w.state()['serial'] == 1, out
+    w.clean()
+    old = list(w.state()['machines'])[0]                                      # a paid repeat, closed at the launch, then the plain command: the results of the new machine, not the old ones
+    calls = len(w.state()['log'])
+    w.run(FNX_ANCORA=old, FAKE_KILL=str(calls + 10))
+    s = w.state()
+    assert s['serial'] == 2 and s['log'][-1] == 'RunInstances', s['log'][calls:]
+    new = [m for m in s['machines'] if m != old][0]
+    s['machines'][new]['tags'] = {}
+    w.state(machines=s['machines'])
+    code, out = w.run()
+    assert code == 0 and new in out and old not in out and w.state()['serial'] == 2, out
+    w.clean()
+
+
+def listed_late():
+    """The page closes at the launch and the command comes back at once, from another commit, while AWS does not list the machine yet: a minute later it does."""
+    w = World(1)
+    w.console(DONE)
+    w.run(FAKE_KILL='12')
+    s = w.state()
+    m = list(s['machines'].values())[0]
+    json.dump(m['tags'], open(os.path.join(w.aws, 'late'), 'w'))
+    m['tags'] = {}
+    w.state(machines=s['machines'])
+    sleep = os.path.join(w.dir, 'fake', 'bin', 'sleep')
+    body = open(sleep).read()
+    open(sleep, 'w').write(body + '''[ ! -f $FAKE_AWS/late ] || { python3 - <<'P'
+import json, os
+d = os.environ['FAKE_AWS']; s = json.load(open(d + '/state.json'))
+list(s['machines'].values())[0]['tags'] = json.load(open(d + '/late'))
+json.dump(s, open(d + '/state.json', 'w')); os.unlink(d + '/late')
+P
+}
+''')
+    code, out = w.run(FNX_SHA='b' * 40, FAKE_SHA='b' * 40)
+    assert code == 0 and 'riprendo la macchina' in out and w.state()['serial'] == 1, out
+    w.clean()
+
+
+def ended_at_launch():
+    """The page closes at the launch and comes back when that machine has already ended: its results, and no new machine."""
+    w = World(1)
+    w.console(DONE)
+    w.run(FAKE_KILL='12')
+    s = w.state()
+    for m in s['machines'].values():
+        m['state'] = 'terminated'
+    w.state(machines=s['machines'], volumes={})
+    code, out = w.run(FNX_SHA='b' * 40, FAKE_SHA='b' * 40)                    # even from another commit
+    assert code == 0 and 'già stata fatta' in out and 'RISULTATI: completi' in out and w.state()['serial'] == 1, out
+    w.clean()
+
+
+def missed_answer():
+    """AWS does not answer once while the machine works: the wait goes on. If it never answers again, it says so and stops waiting."""
+    w = World(1)
+    w.console('FNX|START|x\n')
+    code, out = w.run(FAKE_FAIL='DescribeInstances:4:InvalidInstanceID.NotFound', FNX_WAIT_S='600')
+    assert w.state()['fired'] == 1 and 'INCOMPLETI' in out and 'non risponde' not in out, out
+    w.clean()
+    w = World(1)
+    w.console('FNX|START|x\n')
+    code, out = w.run(FAKE_FAIL=','.join(f'DescribeInstances:{k}:InvalidInstanceID.NotFound' for k in range(4, 40)))
+    assert w.state()['serial'] == 1 and code and 'AWS non risponde' in out and 'rilancia lo stesso comando' in out, out
+
+
+def other_run():
+    """The machine of another run is on: this command does not take it as its own, and turns on nothing."""
+    w = World(1)
+    w.run(FAKE_KILL='GetConsoleOutput')
+    code, out = w.run(FNX_FPGA='2')
+    assert code and "di un'altra corsa" in out and w.state()['serial'] == 1 and not os.path.exists(os.path.join(w.home, '.fnx-trip-last-2')), out
 
 
 def changed_file():
@@ -193,7 +314,7 @@ def times():
 
 if __name__ == '__main__':
     tests = (('times and cost, two ways', times), ('1 FPGA, whole', lambda: whole(1)), ('2 FPGAs, whole', lambda: whole(2)), ('8 FPGAs, whole', lambda: whole(8)), ('no yes, no spending', no_yes),
-                    ('quota too small', quota), ('alarm refused', no_alarm), ('rows lost', missing_rows), ('once more', once_more), ('file changed', changed_file), *((f'page closed, part {k}', lambda k=k: closed_page(k)) for k in range(4)))
+                    ('quota too small', quota), ('alarm refused', no_alarm), ('rows lost', missing_rows), ('once more', once_more), ('page closed early', early_close), ('another run on', other_run), ('answer missed', missed_answer), ('page closed at launch', closed_at_launch), ('machine listed late', listed_late), ('machine ended after the launch', ended_at_launch), ('file changed', changed_file), *((f'page closed, part {k}', lambda k=k: closed_page(k)) for k in range(4)))
     tests = [x for x in tests if not sys.argv[1:] or any(a in x[0] for a in sys.argv[1:])]
 
     def one_test(test):
