@@ -8,20 +8,26 @@ import json
 import os
 import re
 
-from tree import Stop, children, walk
+from tree import Stop, children, number, walk
 
 DELAYED = r"(^|\.)__V[dD]ly"   # names that Verilator makes for the values of <= that have not arrived yet
 TEMPORARY = r"(^|\.)__V"
 
 
+def mark(n, names):
+    """what tells this node from the same one of another copy of a `generate for`: the name of a variable, or a constant place in it (`en[p]`, that is `en[1]` in the second one)"""
+    if n["type"] == "VARREF": return names.get(n.get("varScopep"), n["name"])
+    if n["type"] in ("SEL", "ARRAYSEL") and (x := n["fromp"][0])["type"] == "VARREF" and (k := number(n["lsbp" if n["type"] == "SEL" else "bitp"][0])) is not None: return names.get(x.get("varScopep"), x["name"]), n["type"], k
+
+
 class Step:
-    """one statement of the functions that run at a clock edge: names written and read, and [(name, place in the source)] of every assignment inside"""
+    """one statement of the functions that run at a clock edge: names written and read, [(name, place in the source)] of every assignment inside, and the marks of its nodes"""
 
     def __init__(self, node, functions, names):
-        self.writes, self.reads, self.assigned = set(), set(), set()
+        self.writes, self.reads, self.assigned, self.marks = set(), set(), set(), set()
         stack, called = [(node, None)], set()
         while stack:
-            n, place = stack.pop(); t = n["type"]
+            n, place = stack.pop(); t = n["type"]; self.marks.add(mark(n, names))
             if t.startswith("ASSIGN") or t == "CMETHODHARD": place = n.get("loc")
             if t == "VARREF":
                 name = names.get(n.get("varScopep"), n["name"])
@@ -83,10 +89,21 @@ class Schedule:
         new value into the variable does not count)"""
         return frozenset(self.done(name, places, later)) or self.of([name], places)
 
-    def turns(self, name, processes):
-        """for every process (its places in the source) the step where it writes `name`; None if they are not all found, one after the other"""
+    def turns(self, name, processes, marks):
+        """for every process (its places in the source, the marks of its nodes) the step where it writes `name`; None if they are not all found, one after the other"""
         found = [self.of([name], p) for p in processes]
         if None in found: return None
+        at = {}
+        for k, steps in enumerate(found):
+            for n in steps: at.setdefault(n, []).append(k)
+        if any(len(ks) > 1 for ks in at.values()):   # the copies of a `generate for` have the same places: each step is of the only one that has something of its own in it
+            times = {ks: collections.Counter(x for k in ks for x in marks[k]) for ks in {tuple(ks) for ks in at.values() if len(ks) > 1}}
+            for n, ks in at.items():
+                whose = [k for k in ks if any(times[tuple(ks)][x] == 1 for x in marks[k] & self.steps[n].marks)] if len(ks) > 1 else ks
+                if len(whose) != 1: return None
+                at[n] = whose
+            found = [{n for n, (k,) in at.items() if k == j} for j in range(len(found))]
+            if not all(found): return None
         spans = sorted((min(x), max(x)) for x in found)
         return [max(x) for x in found] if all(a[1] < b[0] for a, b in zip(spans, spans[1:])) else None
 

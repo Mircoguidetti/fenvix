@@ -1,0 +1,1 @@
+module t(input clk, input [1023:0] e, input [1023:0][9:0] p, input [15:0] d, output logic [1023:0][15:0] y); logic [15:0] x [1024]; always_comb begin y = 0; for (int i = 0; i < 1024; i++) begin x[i][7:0] = d[7:0] ^ 8'(i); x[i][15:8] = e[i] ? d[15:8] : 0; end for (int k = 0; k < 1024; k++) if (e[k]) y[k] = x[p[k]]; else if (d[k%16]) y[k] = x[p[k] ^ 1]; end endmodule

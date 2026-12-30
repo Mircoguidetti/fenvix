@@ -218,7 +218,7 @@ class Tree:
     def doubts(self):
         """{(line, what): (models, variables, others that Verilator makes from these)}, each variable as in cxx.Reader: where the C++ of Verilator is not worth what its tree says (cxx.py), in the model of a customer, in the same one without optimizations and in the one with public variables"""
         if self.unsure is None:
-            self.unsure, self.after, self.at_once, self.hasty = {}, {}, set(), False   # at_once: the places of what the model of a customer does once, at the beginning; hasty: there it also looks at a signal that starts processes before it has worked out a piece of it, that V3DfgRegularize.cpp keeps in a variable of its own
+            self.unsure, self.after, self.at_once, self.given_once, self.hasty = {}, {}, set(), set(), False   # at_once: the places of what the model of a customer does once, at the beginning; given_once: those of the numbers that it writes there, when what is left is only the wire that shows them; hasty: there it also looks at a signal that starts processes before it has worked out a piece of it, that V3DfgRegularize.cpp keeps in a variable of its own
             if not self.source: return self.unsure
             with ThreadPoolExecutor(2) as pool: other = pool.submit(customer, *self.source, ["-O0"], False); self.left, t = customer(*self.source); self.plain, plainest = other.result(); self.plain.text = self.written()
             for model, t in (("", t), ("only with public variables", last(self.folder)), ("only with -O0", plainest)):
@@ -226,7 +226,7 @@ class Tree:
                 reader = cxx.Reader(t)
                 for x, names in reader.bad.items(): models, found, copies = self.unsure.setdefault(x, ([], set(), set())); models.append(model); found |= names; copies |= reader.copies[x]
                 if model == "":
-                    self.at_once = {x["loc"] for x in reached(t, "_eval_initial") if x["type"].startswith("ASSIGN")}
+                    self.at_once = {x["loc"] for x in reached(t, "_eval_initial") if x["type"].startswith("ASSIGN")}; self.given_once = {y["loc"] for x in reached(t, "_eval_initial") if x["type"].startswith("ASSIGN") for y in walk(x["rhsp"][0]) if y["type"] == "CONST"}
                     self.hasty = any(any(y["name"].startswith("__Vtrigprev") for y in walk(x["lhsp"][0]) if y["type"] == "VARREF") and any(y["name"].startswith("__Vdfg") for y in walk(x["rhsp"][0]) if y["type"] == "VARREF")
                                      for name in ("_eval_static", "_eval_initial") for x in reached(t, name) if x["type"].startswith("ASSIGN"))
         return self.unsure

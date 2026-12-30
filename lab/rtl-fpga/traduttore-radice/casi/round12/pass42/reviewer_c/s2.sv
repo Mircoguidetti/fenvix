@@ -1,0 +1,4 @@
+module t #(parameter N=16, D=8, A=32, L=$clog2(N)) (input clk, rst_n, clr, ld, input [N-1:0] en, input signed [N-1:0][D-1:0] a, w, input [L-1:0] r, output logic signed [N-1:0][A-1:0] y);
+typedef struct packed {logic v; logic signed [D-1:0] a; logic signed [A-1:0] p;} c_t; c_t [N-1:0][N-1:0] q, n; logic signed [D-1:0] wb [2][N][N]; logic b;
+always_comb begin n=q; for (int i=0;i<N;i++) for (int j=0;j<N;j++) begin n[i][j].v = j==0 ? en[i] : q[i][j-1].v; if (n[i][j].v) begin n[i][j].a = (j==0) ? a[i] : q[i][j-1].a; n[i][j].p = (i==0 ? 32'sd0 : q[i-1][j].p) + n[i][j].a*wb[b][i][j]; end if (clr) n[i][j] = '0; end end
+always_ff @(posedge clk or negedge rst_n) if (!rst_n) begin q<='0; b<=0; end else begin q<=n; if (clr) b<=~b; end always_ff @(posedge clk) if (ld) for (int j=0;j<N;j++) wb[~b][r][j]<=w[j]; always_comb for (int j=0;j<N;j++) y[j]=0; endmodule

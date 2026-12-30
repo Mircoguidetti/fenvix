@@ -1,0 +1,2 @@
+module ca4(input [4095:0] a, b, output logic [4095:0] y, output logic [4096:0] c); always_comb begin c[0] = 0; for (int i = 0; i < 4096; i++) begin y[i] = a[i] ^ b[i] ^ c[i]; c[i+1] = (a[i] & b[i]) | (c[i] & (a[i] ^ b[i])); end end endmodule
+module ca8(input [8191:0] a, b, output logic [8191:0] y, output logic [8192:0] c); always_comb begin c[0] = 0; for (int i = 0; i < 8192; i++) begin y[i] = a[i] ^ b[i] ^ c[i]; c[i+1] = (a[i] & b[i]) | (c[i] & (a[i] ^ b[i])); end end endmodule

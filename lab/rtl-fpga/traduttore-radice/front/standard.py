@@ -117,6 +117,7 @@ def against(t, alone=False, shown=3):
     if summed: added(t, first, alone_, there, note)
     if raised: raises(t, raised, there, note)
     if streams: streamed(t, first, there, note)
+    unsigned_(t, every, at, note)
     for n in walk(t.wide.root) if history or sums or through else ():
         if n["type"] in PAST | {"SAMPLED"} and any(x["type"] == "VARREF" and str(t.wide.at.get(x.get("varp"), {}).get("lifetime")).startswith("VAUTOM") for x in walk(n)): note("$past, $rose, $fell, $stable, $changed or $sampled of something that has a variable of a loop, or of a block, in it (`$rose(a[i])`): for the standard that variable has the value that it has there, Verilator and this circuit take also for it the one of the clock before, mostly the same for all the rounds", n)
         if n["type"] in ("ADD", "MUL", "MULS") and n["loc"] in sums and any(x["type"] in ("EXTEND", "EXTENDS") and (n["type"] == "ADD" or width(t.wide, x["lhsp"][0]) != 1) for x in (n["lhsp"][0], n["rhsp"][0])): note(SUMS, n)
@@ -543,7 +544,7 @@ def copies(t, loc):
     if t.made is None:
         t.made = {}; names = collections.Counter(m.get("origName") for m in t.wide.root.get("modulesp", []))
         for m in (m for v in t.written().values() if isinstance(v, list) for m in v if isinstance(m, dict)):
-            for x in walk(m): t.made.setdefault(x.get("loc"), names[m.get("origName") or m.get("name")])
+            for x in walk(m) if names[m.get("origName") or m.get("name")] else (): t.made.setdefault(x.get("loc"), names[m.get("origName") or m.get("name")])   # a number that Verilator has already worked out is also in what is not a module
     return t.made.get(loc, 1)
 
 
@@ -1919,11 +1920,23 @@ def wider(n):
     return any(x.startswith("'") for x in names) or n["type"] != "CONST" and any(not x.lstrip("?").startswith("32") or "'s" not in x and "?s" not in x for x in names)
 
 
+def unsigned_(t, every, at, note):
+    """V3WidthSel.cpp takes the sign away from the type of a vector of vectors, and not only from the element that is read"""
+    cast = {id(x): x for n in every if n["type"].startswith("CAST") for x in parts(n)[:1]}
+    if not cast: return
+    cuts(t); kinds(t, at); right = {n["lhsp"][0]["loc"] for n in walk(t.wide.root) if n["type"] == "EXTENDS"}
+    for x in cast.values():
+        d = at["typed"](x)[0]
+        if x["loc"] in right or not isinstance(d, dict) or d["type"] != "PACKARRAYDTYPE": continue
+        while d["type"] in ("PACKARRAYDTYPE", "REFDTYPE") and (y := t.wide.at.get(d.get("refDTypep"))): d = y
+        if d["type"] == "BASICDTYPE" and not d.get("signed") and at.get(d["addr"], {}).get("signed"): note("a cast of a whole vector of vectors that is declared with a sign (`40'(v)`, with `logic signed [3:0][7:0] v`), when one of its elements is read somewhere: for the standard the vector has a sign, Verilator has forgotten it, and so does this circuit", x)
+
+
 def cuts(t):
     """{place of an index: [(its expression, the bits that the array needs, how many elements it has (elements_of), its shape)]} for the indexes that have more bits than that, from the tree of the pass `width`: later Verilator moves the cut inside of the
     expression, and nobody can see any more that `m[i + 1]` had 32 bits. All the copies that a `generate` makes have the same place"""
     if t.selects is None:
-        t.selects, t.turns, t.outlines = {}, {}, {}; source, sorted_ = {}, {}; t.wide = type(t)(t.dumped("width"), last=True); rounds(t.wide)
+        t.selects, t.turns, t.outlines = {}, {}, {}; source, sorted_ = {}, {}; t.wide = type(t)(t.dumped("width"), last=True); rounds(t.wide, t.dumped("cells"))
         t.wide.casts = {y["loc"] for n in walk(t.written()) if n["type"].startswith("CAST") for y in parts(n)}
         for m, n in ((m, n) for v in t.written().values() if isinstance(v, list) for m in v if isinstance(m, dict) for n in walk(m)):   # each copy of a module has its own values, and each round of a `generate for`
             if n["type"] in SELECTS and n.get("bitp"): source.setdefault((m.get("name"), n["loc"]), []).append(n["bitp"][0])
@@ -1978,7 +1991,7 @@ def arguments(t):
     return t.given
 
 
-def rounds(t):
+def rounds(t, cells):
     """t.turns = {id of a VARREF: (smallest, largest value)} for the variables that count the rounds of a loop (`for (int i = 0; i < N; i++)`), where they are read inside of it. In a function Verilator has already opened
     the loop when the tree is run, and nobody can see any more what the variable was worth"""
     t.turns, t.loops, t.counted = {}, {}, {}   # loops: {id of the loop: (variable, its values one after the other)}; counted: as turns, with all the values
@@ -2006,17 +2019,19 @@ def rounds(t):
                 for x in inside:
                     if x.get("access") == "RD": t.turns[id(x)] = found; t.counted[id(x)] = range(start, found[1] + 1 if step > 0 else found[0] - 1, step) if None not in (start, end) else range(found[0], found[1] + 1)
 
-    given_there(t)
+    given_there(t, cells)
 
 
-def given_there(t):
-    """the same for the inputs of a function that nobody writes inside of it: from the smallest to the largest value that its calls give them (`lane(x, i)` in a loop that counts i)"""
-    calls, bodies = collections.defaultdict(list), {}
+def given_there(t, cells):
+    """the same for the inputs of a function that nobody writes inside of it: from the smallest to the largest value that its calls give them (`lane(x, i)` in a loop that counts i). cells: the tree with all that is written in the source"""
+    calls, bodies = collections.defaultdict(list), {}; left = {n["loc"] for n in walk(t.root) if n["type"] in ("FUNCREF", "TASKREF")}
+    before = {n.get("name") for n in walk(cells) if n["type"] in ("FUNCREF", "TASKREF") and n["loc"] not in left}   # called in a parameter, in a width or in the `if` of a `generate` too: Verilator has already worked it out, and the numbers that it gave are not here
     for n in walk(t.root):
         if n["type"] in ("FUNCREF", "TASKREF"): calls[n.get("taskp")].append(n.get("argsp", []))
         elif n["type"] in ("FUNC", "TASK"): bodies[n["addr"]] = n
     inputs = []   # (the reads of it inside of the function, its smallest and its largest value, what each call gives)
     for f, given in calls.items():
+        if bodies.get(f, {}).get("name") in before: continue
         ports_ = [x for x in bodies.get(f, {}).get("stmtsp", []) if x["type"] == "VAR" and x.get("direction") not in (None, "NONE")]; read = collections.defaultdict(list)
         for x in walk(bodies[f]) if ports_ else (): read[x.get("varp")].append(x) if x["type"] == "VARREF" else None
         for k, v in enumerate(ports_):

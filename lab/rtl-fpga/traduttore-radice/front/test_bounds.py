@@ -1,4 +1,4 @@
-"""What graph.py says about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`) against all the values of its leaves: random expressions
+"""What graph.py says about the values that a node may have (`within`, `ranged`, `never`, `most`, `lowest`, `highest`, `steady`) against all the values of its leaves: random expressions
 on few bits, where the same signal, or a piece of it, comes back in more than one place, under paths that grow one condition at a time as those of an `else if` do.
 
   python3 -I test_bounds.py [COUNT] [SEED]"""
@@ -24,7 +24,8 @@ class Few:
         if not deep or r.random() < 0.2: return r.choice(self.made)
         k = r.choice(("concat", "concat", "again", "wide", "signed", "extract", "extract", "add", "add", "sub", "mul", "and", "or", "xor", "mux", "modu", "divu")); a = self.node(deep - 1); w = g.width(a)
         if w > 12: k = "extract"
-        if k == "extract": low = r.randrange(w); out = g.extract(a, low, r.randint(1, w - low))
+        if k in ("and", "or") and r.random() < 0.3: a = g.op("and", w, [a, g.const(graph.ones(w) >> (j := r.randrange(w)) << j, w)]); a = g.op("add", w, [a, self.number(w)]) if r.random() < 0.3 else a; b = r.getrandbits(min(w, j + r.randint(0, 1))) if k == "or" else graph.ones(w); out = g.op(k, w, [a, g.const(b, w)])   # `(p & 12) | 1`
+        elif k == "extract": low = r.randrange(w); out = g.extract(a, low, r.randint(1, w - low))
         elif k == "wide": out = g.extend(a, w + r.randint(1, 3))
         elif k == "signed": out = g.extend(a, w + r.randint(1, 3), True)
         elif k == "again": out = g.concat([a, *r.choice(((), (self.node(deep - 1),), (self.number(r.randint(1, 3)),))), a])
@@ -59,6 +60,8 @@ def main(a):
                 for name, (low, high) in said.items():
                     seen = some if name in ("within", "ranged") else all_
                     if min(seen) < low or high is not None and max(seen) > high: bad = name, i, low, high, min(seen), max(seen)
+                n, rest = g.steady(i)
+                if any((x - rest) % n if n else x != rest for x in all_): bad = "steady", i, n, rest
             if g.never(path_) and any(there): bad = "never", path_
         if bad: wrong += 1; print("WRONG seed", s, *bad)
     print(f"COUNT bounds | {count} graphs, {asked} expressions, wrong: {wrong}"); return 1 if wrong else 0

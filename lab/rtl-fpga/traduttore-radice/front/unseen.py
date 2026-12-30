@@ -115,7 +115,6 @@ def apart(net, one, other, clocks, hidden=(), most=200_000):
 def together(one, other):
     """the two circuits, from their beginning, give the same outputs for WALK ticks. A state where they differ, that `apart` has found, may be one where the circuit never goes; but it may also be one that takes millions of ticks"""
     r, now, same = random.Random(0), {}, {n for n, _ in one.uscite if not n.startswith("view~")} & {n for n, _ in other.uscite}; run = [bench.Version2(x, False).i if x.domini_usati() else None for x in (one, other)]; free = [(n, w) for _, n, w in one.ingressi if n not in one.clocks]
-    if any((x is None) != (run[0] is None) for x in run): return False
     resets = {n for n, w in free if w == 1 and re.search("rst|reset|clr|clear", n.lower())}
     for tick in range(WALK):
         out, times = [], [i.tick_reale() for i in run if i]; t = min(times, default=0)

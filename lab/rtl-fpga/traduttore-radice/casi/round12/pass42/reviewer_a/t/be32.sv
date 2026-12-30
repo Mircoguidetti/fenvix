@@ -1,0 +1,1 @@
+module t(input clk, rst, en, input [31:0][31:0] d, input [15:0] s, output logic [31:0] y); logic [31:0][31:0] q; always_ff @(posedge clk) for (int i = 0; i < 32; i++) if (rst) q[i] <= 0; else if (en) begin q[i][31:24] <= d[i][7:0]; q[i][23:16] <= d[i][15:8]; q[i][15:8] <= d[i][23:16]; q[i][7:0] <= d[i][31:24]; end assign y = q[s[4:0]]; endmodule

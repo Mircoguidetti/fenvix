@@ -23,6 +23,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I proof.py FILE.sv:TOP [CLOCK]` | la dimostrazione da sola: l'ultimo albero di Verilator contro la nostra rete, per tutti gli stati |
 | `python3 test_proof.py [SECONDI] [SEME]` | le regole con cui la dimostrazione scrive le due parti, contro le operazioni semplici del risolutore, su espressioni a caso |
 | `python3 test_log.py [SECONDI] [SEME]` | le scritture di un array, che i due rami di un `if` tengono in comune, contro liste semplici |
+| `python3 test_values.py [SECONDI] [SEME]` | i pezzi di un vettore scritti in qualunque ordine, riletti e uniti dai rami di un `if`, contro numeri di Python. `FRONT_WIDE=4` davanti a un altro comando usa quella strada anche per i vettori piccoli |
 | `bash solver_install.sh` | il risolutore che dice al banco che cosa provare, in una cartella sua |
 | `python3 -I starts.py [PARTE/PARTI] [PROCESSI]` | ogni modo di dare un valore all'accensione, di guidare quel filo e di leggerlo: nessuna doppia risposta senza avviso |
 | `python3 -I past_end.py QUANTI SEME [PARTE/PARTI] [PROCESSI]` | scritture a posizioni a caso: dice se manca l'avviso su una che può finire oltre la fine (qui il confronto con Verilator non può vedere niente) |
@@ -33,7 +34,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I typed_check.py TIPO DAL_SEME AL_SEME` | circuiti a caso su vettori, strutture, array ed elenchi, con i valori giusti calcolati dal programma stesso secondo lo standard, senza simulatori (`logic`, `registers`, `wide`, o `all`) |
 | `python3 -I table.py [PARTE/PARTI] [PROCESSI] [FILE...] [-v] [-copies]` | (con `-copies`: ogni riga con un `localparam` in due copie con numeri diversi) le tabelle di `casi/tables/`: ogni forma in ogni posto del linguaggio, una riga per circuito, `quello che viene prima del modulo ||| quello che c'è dentro`, dove `y` è la forma ed `e` il valore giusto, 16 bit: dove il valore non è quello ci deve essere l'avviso |
 | `python3 -I by_value/constants.py DAL_SEME AL_SEME` (anche `running.py`, `functions.py`; `J=` processi) | espressioni a caso in tutti i posti dove serve un numero, mentre il circuito gira, e dentro le funzioni; il valore giusto lo calcola il programma secondo lo standard |
-| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 88 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato |
+| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 92 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato, o se la più grande passa 1 GB di memoria e la memoria cresce più del doppio |
 | `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 

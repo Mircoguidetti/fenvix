@@ -1,0 +1,3 @@
+module j1(input [15:0] v, input [4:0] s, input [7:0] a, b, output [7:0] y, output [7:0] z); reg [7:0] k; wire [7:0] t = v[s +: 8] ^ k; assign y = t + a; assign z = a < b ? t : a - b; endmodule
+module j2(input clk, input [15:0] v, input [4:0] s, input [7:0] a, b, output [7:0] y, output logic [7:0] z); reg [7:0] k [4]; wire [7:0] t = v[s +: 8] ^ k[a[1:0]]; assign y = t + a; always_ff @(posedge clk) z <= a < b ? t : z - b; endmodule
+module j3(input clk, input [2:0] c, input [31:0] a, input [15:0] b, output logic [7:0] q, output logic [31:0] w); reg [31:0] k; always_ff @(posedge clk) begin q <= a[b[5:0] +: 8]; if (c[0]) w <= (a >> b[2:0]) + k; else if (c[1] && !c[2]) w <= w ^ {q, b, q}; end endmodule

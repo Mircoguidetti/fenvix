@@ -1,0 +1,7 @@
+module w1(input logic [31:0] a, output bit y); function automatic bit f(input logic [31:0] x, input int k); bit r; if (x[k*8 +: 8] == 0) r = 1; else r = 0; return r; endfunction assign y = f(a, 4); endmodule
+module w2(input logic [31:0] a, output bit y, z); function automatic bit f(input logic [31:0] x, input int k); bit r; if (x[k*8 +: 8] == 0) r = 1; else r = 0; return r; endfunction assign y = f(a, 4), z = f(a, 1); endmodule
+module w3(input logic [31:0] a, output bit y, z); function automatic bit f(input logic [31:0] x, input int k); return x[k]; endfunction assign y = f(a, 32), z = f(a, 1); endmodule
+module w4(input logic [31:0] a, output bit y); function automatic bit f(input logic [31:0] x, input int k); return x[k]; endfunction assign y = f(a, 32); endmodule
+module w5(input logic [31:0] a, output logic [31:0] y); function automatic logic [31:0] f(input logic [31:0] x, input int k); logic [31:0] r; r = x; r[k] = 1; return r; endfunction assign y = f(a, 32); endmodule
+module w6(input logic [7:0] a, output bit [7:0] y); function automatic logic [7:0] f(input logic [7:0] x, input int k); logic [7:0] r [4]; for (int i=0;i<4;i++) r[i] = x+i; return r[k]; endfunction assign y = f(a, 5); endmodule
+module w7(input logic [7:0] a, output bit [7:0] y); function automatic logic [7:0] f(input logic [7:0] x, input int k); logic [7:0] r [4]; for (int i=0;i<4;i++) r[i] = x+i; r[k] = 0; return r[0]^r[1]; endfunction assign y = f(a, 5); endmodule

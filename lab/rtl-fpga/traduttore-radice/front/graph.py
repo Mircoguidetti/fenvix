@@ -562,6 +562,10 @@ class Graph:
         if i not in self.steps: self.steps[i] = self._steady(i)
         return self.steps[i]
 
+    def apart(self, a, b):
+        """no bit is 1 in both: one is a multiple of a power of two that the other one never gets to"""
+        return any((low := (n | r) & -(n | r)) == 0 or self.highest(y) < low for (n, r), y in ((self.steady(a), b), (self.steady(b), a)))
+
     def _steady(self, i):
         op, w, args, numbers = self.nodes[i]
         if op == "const": return 0, numbers[0]
@@ -572,6 +576,7 @@ class Graph:
         if op == "mux": (n, r), (n2, r2) = self.steady(args[1]), self.steady(args[2]); n = gcd(n, n2, abs(r - r2)); return n, r % n if n else r
         if op == "and" and (c := next((v for v in map(self.value, args) if v), 0)): return c & -c, 0   # `(p + 1) % 4 * 4` is a sum & 12
         if op == "extract" and numbers[0] == 0: x, top = self.steady(args[0]), self.highest(args[0])
+        elif op == "or" and len(args) == 2 and self.apart(*args): x, top = functools.reduce(plus, (self.steady(a) for a in args)), sum(self.highest(a) for a in args)   # `(p & 12) | k` is a sum
         elif op == "add": x, top = functools.reduce(plus, (self.steady(a) for a in args)), sum(self.highest(a) for a in args)
         elif op == "sub" and self.lowest(args[0]) >= self.highest(args[1]): n, r = self.steady(args[1]); return plus(self.steady(args[0]), (n, -r))
         elif op == "mul" and any(self.value(a) for a in args): c, a = sorted(args, key=lambda a: self.value(a) is None); c = self.value(c); (n, r), top = self.steady(a), c * self.highest(a); x = n * c, r * c

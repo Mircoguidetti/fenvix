@@ -24,7 +24,7 @@ from early import early  # noqa: E402
 from execute import SMALLEST, Runner, State, Values, after, overflows  # noqa: E402
 from graph import DECIDED, Graph, ones  # noqa: E402
 from moment import MAX_ARRAY_BITS, MAX_CHOICES, MAX_REGISTERS, Loop, Moment, Views  # noqa: E402
-from schedule import TEMPORARY, Schedule  # noqa: E402
+from schedule import TEMPORARY, Schedule, mark  # noqa: E402
 import mixed  # noqa: E402
 import standard  # noqa: E402
 from tree import Stop, children, forgotten, number, place, walk  # noqa: E402
@@ -91,7 +91,7 @@ class Netlist:
         junk: see Runner.junk. watch: adds outputs that show what registers and memories are worth at the end of a tick, also when a clock or a reset made inside is
         about to change them (Verilator has done it already, here it is the beginning of the next tick)"""
         self.known_driven, self.known_written = {}, None
-        self.known_reads = None; self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow, self.known_carried = clocks, None, None, None, {}, None, None, None, {}
+        self.known_reads = self.readers = None; self.given, self.known_remarks, self.known_needs, self.known_same, self.kept_cones, self.ringed, self.known_plainest, self.known_flow, self.known_carried = clocks, None, None, None, {}, None, None, None, {}
         self.by_place = None; self.dropped, self.kept_clocks = set(), set()   # clocks that a translation did not need and that are ordinary inputs in the next one; those that have to be looked at as clocks all the same, though nothing comes from them (see emit)
         self.watch, self.general = watch, general   # general: the way that can do every circuit, but whose registers have no clock of their own
         self.tree, self.g, self.fate, self.junk = tree, Graph(), fate, junk
@@ -185,7 +185,7 @@ class Netlist:
         called = lambda names: {v for v, n in self.names.items() if n in names}   # noqa: E731
         if self.raced: out.append((f"{len(self.raced)} values that depend on the order that Verilator gives to the processes: {first(self.names[v] for v in self.raced)}", self.raced))
         if self.begun: out.append((f"processes that start before the first clock edge, because their signal is active from the beginning: {some(self.begun)}", written(p for p in self.edge if place(p.node) in self.begun)))
-        self.tree.doubts(); quiet = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and all(s.kind == "CHANGED" and not self.moves(s) for s in p.senses) and any(x["type"].startswith("ASSIGN") and x["loc"] in self.tree.at_once for x in walk(p.node))]
+        self.tree.doubts(); quiet = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and all(s.kind == "CHANGED" and not self.moves(s) for s in p.senses) and any(x["type"].startswith("ASSIGN") and x["loc"] in self.tree.at_once or x["type"] == "CONST" and x["loc"] in self.tree.given_once for x in walk(p.node))]
         if quiet: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): the usual Verilator runs it once at the beginning (V3Const.cpp), with -O0 or with public variables it never does, and nor does this circuit: {some(place(p.node) for p in quiet)}", written(quiet), {""}))
         waits = [p for p in self.edge if p.senses and id(p) not in self.begun_ids and p not in quiet and all(s.kind == "CHANGED" and self.quiet(s) for s in p.senses)]
         if waits: out.append((f"a process with a list of signals that never change (`wire w = a & !a; always @(w) ...`): for the standard it runs once at the beginning, when they get their value; for Verilator and here it never does: {some(place(p.node) for p in waits)}", set()))
@@ -383,8 +383,12 @@ class Netlist:
             return {k: x for k, x in out.items() if x}
         g, ours = other.g, {n: v for v, n in self.names.items()}; standard.cuts(self.tree); wide = {}   # wide: the bits that are read, before Verilator keeps only those that somebody needs
         chosen = [x for x in walk(self.tree.wide.root) if x["type"] == "SEL" and number(x["lsbp"][0]) is None]; inner = {id(y) for x in chosen for y in standard.chain(x)}   # g[i][j]: the position goes on with j, and what is read is the bit j
+        field = {id(x["fromp"][0]): x for x in walk(self.tree.wide.root) if x["type"] == "SEL" and number(x["lsbp"][0]) is not None}   # g[i].a: Verilator adds the place of the field to the position, and what is read is only the field
         for x in chosen:
-            for y in walk(x["lsbp"][0]) if id(x) not in inner else (): wide[y["loc"]] = max(wide.get(y["loc"], 0), self.tree.wide.shape(x["dtypep"]).width)   # what is written as the position is the only thing that Verilator leaves in its place
+            if id(x) in inner: continue
+            what = x
+            while id(what) in field: what = field[id(what)]
+            for y in walk(x["lsbp"][0]): wide[y["loc"]] = max(wide.get(y["loc"], 0), self.tree.wide.shape(what["dtypep"]).width)   # what is written as the position is the only thing that Verilator leaves in its place
 
         def always(x):
             try: return g.value(x) if g.value(x) is not None else g.value(other.free.resolve(x))
@@ -713,8 +717,14 @@ class Netlist:
         g, out = self.g, set(); named = lambda x: {g.nodes[i][3][0] for i in g.support(x) if g.nodes[i][0] in ("ref", "aref", "keep")} & self.by_variable.keys()   # noqa: E731
         for s in p.senses:
             if s.kind != "CHANGED" and (s.clocks or not s.outside): continue
-            known = self.facts(s.node, s.kind); out |= {v for x in self.nodes_of(p, known) for v in named(g.replace(x, known) if known else x)}
+            known = self.facts(s.node, s.kind); out |= {v for x in self.nodes_of(p, known, self.passing(p)) for v in named(g.replace(x, known) if known else x)}
         return out - {v for s in p.senses for v in named(s.node)}
+
+    def passing(self, p):
+        """what process p, and nobody else, writes and reads, always after writing it, as the result of a function that it calls: what is made from it is in the other things that p writes"""
+        g = self.g
+        if self.readers is None: self.readers = collections.Counter(v for q in self.edge + self.comb + self.initial for v in [*self.written(q.node, "RD"), *self.written(q.node), *{g.nodes[i][3][0] for s in q.senses for y in s.nodes for i in g.support(y) if g.nodes[i][0] in ("ref", "aref")}])
+        return {v for v in self.its_own(p) if self.readers[v] == 2 and v in self.written(p.node, "RD") and v in self.written(p.node) and not self.tree.variables[v][1].get("isPrimaryIO")}
 
     def seen_through(self, variables, stops=()):
         """these variables and those that they are made from through logic; stops: where not to go on"""
@@ -871,7 +881,7 @@ class Netlist:
     def runner(self): r = Runner(self.tree, self.g, self.junk); r.settled = self.settled; return r
 
     def sense(self, s):
-        r, nowhere = self.runner(), State(self.g.const(1, 1)); hidden = {v for v, _ in self.hidden(s)}
+        r, nowhere = self.runner(), State(self.g.const(1, 1), self.g); hidden = {v for v, _ in self.hidden(s)}
         if hidden: raise Stop(f"{place(s)}: a function that stays a function (it calls itself, or it has `no_inline_task`) reads or writes {min(self.names[v] for v in hidden)} by itself, in a condition that starts a process")
         condition = r.bool(s["condp"][0], nowhere) if s.get("condp") else None
         if r.samples: raise Stop(f"{place(s)}: a condition with $sampled, $past or $rose that starts a process")
@@ -1457,10 +1467,11 @@ class Netlist:
             elif big and (s.words() > MAX_REGISTERS or moving and (ports <= MAX_PORTS or s.words() * ports > MAX_CHOICES)): raise Stop(f"{self.names[v]}: array of {s.words()} x {s.width} bits " + ("written in too many ways" if ports > MAX_PORTS else "whose first contents are not all 0 (FNX-IR has no place for them)"))
         self.live = {(v, k) for v, ps in owners.items() if v not in self.memories for p in ps for k in self.elements(p, v)}   # the elements that some process writes
 
-    def nodes_of(self, p, known=None):
-        """all the nodes that say what process p does. known: {node: constant}; the writes that then are not done do not count"""
+    def nodes_of(self, p, known=None, but=()):
+        """all the nodes that say what process p does, but in the variables `but`. known: {node: constant}; the writes that then are not done do not count"""
         nodes = []
         for v in p.runner.writes:
+            if v in but: continue
             if v in self.memories: nodes += [y for x in (*p.end.array_later.get(v, ()), *p.end.array_now.get(v, ())) if not known or self.g.value(self.g.replace(x.cond, dict(known))) != 0 for y in (x.cond, x.address, x.data)]
             else: nodes += [self.next_value(p, v, k) for k in self.elements(p, v)]
         return nodes
@@ -1587,7 +1598,7 @@ class Netlist:
     def turns(self, v):
         """{process: place} of all the processes that write variable v in the C++ of Verilator, None if it is not known"""
         if v not in self.seeing:
-            ps = self.owners[v]; found = self.schedule().turns(self.names[v], [self.places(p) for p in ps]); self.seeing[v] = found and {id(p): k for p, k in zip(ps, found)}
+            ps = self.owners[v]; found = self.schedule().turns(self.names[v], [self.places(p) for p in ps], [{mark(n, self.names) for n in self.inside(p)} - {None} for p in ps]); self.seeing[v] = found and {id(p): k for p, k in zip(ps, found)}
         return self.seeing[v]
 
     def read_of(self, p):
@@ -2034,7 +2045,7 @@ class Netlist:
 
     def prepare(self):
         """what `translate` does first, as far as the first evaluation: the clocks, or None if some of them were not needed and it has to begin again"""
-        g = self.g; self.known_remarks = self.known_needs = None; self.kept_cones = {}; self.check_constants()
+        g = self.g; self.known_remarks = self.known_needs = self.readers = None; self.kept_cones = {}; self.check_constants()
         self.closed = {}; self.clock_outputs = set(); self.memories, self.read_latches, self.checked, self.undecided, self.cycles, self.seeing, self.raced = {}, set(), set(), set(), set(), {}, set(); self.find_registers()
         self.free = Moment(self, {n: g.make("clock", 1, (), (n,)) for n in self.clocks}, "in"); self.free.sample = self.free
         self.unsampled = Moment(self, self.free.clock, "in", sample="before")

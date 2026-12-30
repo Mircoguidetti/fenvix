@@ -1,8 +1,9 @@
 """How the time of the translation and of the notes grows with the size of the circuit. Every family of circuits is made at three sizes, each one twice the one before: where the time grows like the square, the
 last doubling costs about four times as much. The time of Verilator is not counted.
 
-  python3 -I scale.py [PART/PARTS] [JOBS] [FAMILY ...]      prints a line for each family, with SLOW where the last doubling costs more than LIMIT times and the last circuit more than LEAST seconds"""
+  python3 -I scale.py [PART/PARTS] [JOBS] [FAMILY ...]      prints a line for each family, with SLOW where the last doubling costs more than LIMIT times and the last circuit more than LEAST seconds, or where that one needs more than MOST megabytes and MORE times those of the one before"""
 import os
+import resource
 import shutil
 import sys
 import tempfile
@@ -15,7 +16,7 @@ import check  # noqa: E402
 import netlist  # noqa: E402
 import tree  # noqa: E402
 
-LIMIT, LEAST, BOTH = 3.2, 5, 4.6
+LIMIT, LEAST, BOTH, MOST, MORE = 3.2, 5, 4.6, 1000, 2.8   # MOST: megabytes; MORE: times those of the circuit of half the size
 J = "\n".join
 REG = "module r(input clk, en, input [7:0] d, output logic [7:0] q); always_ff @(posedge clk) if (en) q <= d; endmodule\n"
 GATE = "module g(input clk, en, input [7:0] d, output logic [7:0] q); logic l; always_latch if (!clk) l = en; wire c = clk & l; always_ff @(posedge c) q <= d; endmodule\n"
@@ -127,6 +128,10 @@ FAMILIES = {   # name: (first size, text of the circuit of this size)
     "a grid of accumulators in one loop, with the `if` of the reset inside": (1024, lambda n: f"module t(input clk, rst, en, input [{side(n)-1}:0][7:0] a, w, input [7:0] r, c, output logic signed [31:0] y); logic signed [31:0] s [{side(n)}][{side(n)}]; logic signed [7:0] h [{side(n)}][{side(n)}]; logic signed [7:0] v [{side(n)}][{side(n)}]; "
         f"always_ff @(posedge clk) for (int i = 0; i < {side(n)}; i++) for (int j = 0; j < {side(n)}; j++) if (rst) begin s[i][j] <= 0; h[i][j] <= 0; v[i][j] <= 0; end else if (en) begin h[i][j] <= j == 0 ? a[i] : h[i][j-1]; v[i][j] <= i == 0 ? w[j] : v[i-1][j]; s[i][j] <= s[i][j] + h[i][j] * v[i][j]; end assign y = s[r][c]; endmodule\n"),
     "a grid of accumulators in packed vectors, with the `if` of the reset inside of the loop": (256, lambda n: f"module t(input clk, rst, en, input [{side(n)-1}:0][7:0] a, input [7:0] r, c, output logic signed [31:0] y); logic [{side(n)-1}:0][{side(n)-1}:0][31:0] s; logic [{side(n)-1}:0][{side(n)-1}:0][7:0] h; always_ff @(posedge clk) for (int i = 0; i < {side(n)}; i++) for (int j = 0; j < {side(n)}; j++) if (rst) begin s[i][j] <= 0; h[i][j] <= 0; end else if (en) begin h[i][j] <= j == 0 ? a[i] : h[i][j == 0 ? 0 : j-1]; s[i][j] <= s[i][j] + 32'(h[i][j]); end assign y = s[r][c]; endmodule"),
+    "a grid of cells in a packed structure, written a field at a time": (1024, lambda n: f"module t(input clk, rst, en, input [{side(n)-1}:0][7:0] a, input [7:0] r, c, output logic [31:0] y); typedef struct packed {{logic v; logic [7:0] h; logic [31:0] s;}} pe_t; pe_t [{side(n)-1}:0][{side(n)-1}:0] p; always_ff @(posedge clk) for (int i = 0; i < {side(n)}; i++) for (int j = 0; j < {side(n)}; j++) if (rst) begin p[i][j].v <= 0; p[i][j].h <= 0; p[i][j].s <= 0; end else if (en) begin p[i][j].v <= 1; p[i][j].h <= j == 0 ? a[i] : p[i][j == 0 ? 0 : j-1].h; p[i][j].s <= p[i][j].s + 32'(p[i][j].h); end assign y = p[r][c].s; endmodule"),
+    "the next state of a grid in packed vectors, where each cell reads again what it has just written": (1024, lambda n: f"module t(input clk, rst, clr, en, input [{side(n)-1}:0][7:0] a, w, input [7:0] r, c, output logic [31:0] y, output logic [15:0] k); logic [{side(n)-1}:0][{side(n)-1}:0][31:0] q, d; logic [{side(n)-1}:0][{side(n)-1}:0][15:0] nq, nd; always_comb begin d = q; nd = nq; for (int i = 0; i < {side(n)}; i++) for (int j = 0; j < {side(n)}; j++) begin if (clr) begin d[i][j] = '0; nd[i][j] = '0; end if (en) begin d[i][j] = d[i][j] + a[i] * w[j]; nd[i][j] = nd[i][j] + 16'd1; end end end always_ff @(posedge clk) if (rst) begin q <= '0; nq <= '0; end else begin q <= d; nq <= nd; end assign y = q[r][c]; assign k = nq[r][c]; endmodule"),
+    "the same without a first value for the whole of it": (1024, lambda n: f"module t(input clk, clr, en, input [{side(n)-1}:0][7:0] a, w, input [7:0] r, c, output logic [31:0] y); logic [{side(n)-1}:0][{side(n)-1}:0][31:0] q, d; always_comb for (int i = 0; i < {side(n)}; i++) for (int j = 0; j < {side(n)}; j++) begin d[i][j] = clr ? '0 : q[i][j]; if (en) d[i][j] = d[i][j] + a[i] * w[j]; end always_ff @(posedge clk) q <= d; assign y = q[r][c]; endmodule"),
+    "a table of structures written a field at a time in the two branches of an `if`": (256, lambda n: f"module t(input clk, clr, al, input [15:0] ap, dp, input [7:0] tag, output logic [7:0] y); typedef struct packed {{logic v; logic [7:0] tag; logic [2:0] cnt;}} e_t; e_t q [{n}], d [{n}]; always_comb begin for (int i = 0; i < {n}; i++) if (al && ap == i) begin d[i].v = 1; d[i].tag = tag; d[i].cnt = 3; end else begin d[i].v = q[i].v; d[i].tag = q[i].tag; d[i].cnt = q[i].cnt; end if (clr) d[dp].v = 0; end always_ff @(posedge clk) q <= d; assign y = q[dp].tag; endmodule"),
     "a vector written one bit at a time, from the last one, with a condition for each bit": (1024, lambda n: f"module t(input clk, rst, input [{n-1}:0] d, e, output logic [{n-1}:0] q); always_ff @(posedge clk) for (int i = {n-1}; i >= 0; i--) if (rst) q[i] <= 0; else if (e[i]) q[i] <= d[i]; endmodule"),
     "a vector in logic written twice for each bit, the second time with a condition": (1024, lambda n: f"module t(input [{n-1}:0] d, e, output logic [{n-1}:0] q); always_comb begin q = '0; for (int i = 0; i < {n}; i++) begin q[i] = d[i]; if (e[i]) q[i] = ~d[i]; end end endmodule"),
     "a packed table written in a loop where its number is the address": (1024, lambda n: f"module t(input clk, rst, en, input [15:0] wa, ra, input [31:0] d, output logic [31:0] q); logic [{n-1}:0][31:0] m; always_ff @(posedge clk) for (int i = 0; i < {n}; i++) if (rst) m[i] <= 0; else if (en && wa == i) m[i] <= d; assign q = m[ra]; endmodule"),
@@ -142,7 +147,7 @@ def one(kind, n):
         with open(path, "w") as h: h.write(FAMILIES[kind][1](n))
         os.mkdir(folder + "/v"); tree.verilator([path], "t", folder + "/v"); t = tree.load(folder + "/v", ([path], "t", ())); t.doubts()
         start = time.process_time(); _, net = netlist.translate(t, check.periods(netlist.clocks_of(t)[0])[0], None, False, True); middle = time.process_time(); net.remarks()
-        return middle - start, time.process_time() - middle
+        return middle - start, time.process_time() - middle, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss >> 10
     except tree.Stop as e: return str(e)[:100]
     finally: shutil.rmtree(folder, ignore_errors=True)
 
@@ -151,13 +156,13 @@ def main(a):
     part, parts = map(int, a.pop(0).split("/")) if a and "/" in a[0] else (0, 1)
     grow = {k: "gates */" in f[1](1) for k, f in FAMILIES.items()}   # n signals behind 20 n gates: twice of both is four times the work, not more
     jobs = int(a[0]) if a else 2; names = (a[1:] or list(FAMILIES))[part::parts]; slow = 0
-    with ProcessPoolExecutor(jobs) as pool:
+    with ProcessPoolExecutor(jobs, max_tasks_per_child=1) as pool:   # each circuit in a process of its own, to know its memory
         work = {k: [(n, pool.submit(one, k, n)) for n in (FAMILIES[k][0] << s for s in range(3))] for k in names}
         for k, tries in work.items():
             found = [(n, f.result()) for n, f in tries]
             if any(isinstance(x, str) for _, x in found): print("STOP", k, [x for _, x in found if isinstance(x, str)][0], flush=True); slow += 1; continue
-            bad = [what for j, what in enumerate(("translation", "notes")) if found[2][1][j] > LEAST and found[2][1][j] > (BOTH if grow[k] else LIMIT) * found[1][1][j]]; slow += bool(bad)
-            print("SLOW" if bad else "ok  ", k, *bad, "|", "; ".join(f"{n}: {x[0]:.1f} s and {x[1]:.1f} s" for n, x in found), flush=True)
+            bad = [what for j, what in enumerate(("translation", "notes")) if found[2][1][j] > LEAST and found[2][1][j] > (BOTH if grow[k] else LIMIT) * found[1][1][j]] + ["memory"] * (found[2][1][2] > MOST and found[2][1][2] > MORE * found[1][1][2]); slow += bool(bad)
+            print("SLOW" if bad else "ok  ", k, *bad, "|", "; ".join(f"{n}: {x[0]:.1f} s and {x[1]:.1f} s, {x[2]} MB" for n, x in found), flush=True)
     print("COUNT scale |", len(names), "families, too slow or stopped:", slow)
     return bool(slow)
 

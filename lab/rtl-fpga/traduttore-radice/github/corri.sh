@@ -27,11 +27,13 @@ while read -r elenco modo quanti seme; do
   # the new translator (front/): "known", "fuzz COUNT SEED [GENERATOR]", "public LIST", "sample PLACES FROM-TO SEED", "regress", "mutants COUNT SEED", "graph COUNT SEED" and "bounds COUNT SEED" (COUNT for each part), "other known", "other COUNT SEED GENERATOR" (COUNT for each part), "variants", "typed KIND SEED COUNT" (COUNT for each part), "standard KIND SEED FILES" (FILES of 100 circuits for each part and kind), "scale", "past COUNT SEED" (COUNT in all, as for fuzz);
   # "plain off", "plain on" (the usual one) or "plain all": the lines after it are not, or are, also compared with a model that has no public variables (check.PLAIN), and with one made with -O0 too (check.WITHOUT)
   if [[ "$elenco" == plain ]]; then if [[ "$modo" == on ]]; then unset FRONT_PLAIN; elif [[ "$modo" == all ]]; then export FRONT_PLAIN=all; else export FRONT_PLAIN=0; fi; continue; fi
+  if [[ "$elenco" == wide ]]; then if [[ "$modo" == off ]]; then unset FRONT_WIDE; else export FRONT_WIDE="$modo"; fi; continue; fi   # "wide 4": the lines after it keep the pieces of each vector from 4 bits up apart until somebody reads it (execute.WIDE); "wide off"
   if [[ "$elenco" == known ]]; then icarus || unset ICARUS; python3 -I "$RADICE/front/known.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == fuzz ]]; then icarus || unset ICARUS; python3 -I "$RADICE/front/fuzz.py" "$modo" "$quanti" "$1/$2" 4 $seme || esito=1; continue; fi
   if [[ "$elenco" == bounds ]]; then python3 -I "$RADICE/front/test_bounds.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == graph ]]; then python3 -I "$RADICE/front/test_graph.py" "$modo" "$(( quanti + $1 * modo ))" || esito=1; continue; fi
   if [[ "$elenco" == rules ]]; then python3 -I "$RADICE/front/test_proof.py" "$modo" "$(( quanti + $1 * 1000000 ))" || esito=1; continue; fi   # "rules SECONDS SEED": how the proof writes the two sides
+  if [[ "$elenco" == log || "$elenco" == values ]]; then python3 -I "$RADICE/front/test_$elenco.py" "$modo" "$(( quanti + $1 * 1000000 ))" || esito=1; continue; fi   # "log SECONDS SEED" and "values SECONDS SEED": what a process has written so far, against plain lists and numbers
   if [[ "$elenco" == regress ]]; then python3 -I "$RADICE/front/regress.py" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == past ]]; then python3 -I "$RADICE/front/past_end.py" "$modo" "$quanti" "$1/$2" 4 || esito=1; continue; fi
   if [[ "$elenco" == blind || "$elenco" == starts ]]; then python3 -I "$RADICE/front/$elenco.py" "$1/$2" 4 || esito=1; continue; fi
