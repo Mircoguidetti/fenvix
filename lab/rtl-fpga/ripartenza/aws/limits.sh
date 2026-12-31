@@ -1,0 +1,10 @@
+# The only place with times (minutes) and money of this run. Read by run.sh and on_machine.sh. Fixed format: NAME=number, one per line.
+CAP_MIN=300
+START_MAX_MIN=15
+HOLD_MIN=120
+FETCH_MIN=5
+BASE_MIN=110
+REDO_MIN=35
+MAX_RUNS=3
+MAX_CENTS_HOUR=85
+TOTAL_DOLLARS=20

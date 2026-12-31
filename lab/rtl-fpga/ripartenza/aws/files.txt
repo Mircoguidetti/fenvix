@@ -1,0 +1,6 @@
+lab/rtl-fpga/ripartenza/aws/limits.sh
+lab/rtl-fpga/ripartenza/base.tcl
+lab/rtl-fpga/ripartenza/rifai.tcl
+lab/rtl-fpga/ripartenza/sopra.v
+lab/rtl-fpga/ripartenza/pezzo_a.v
+lab/rtl-fpga/ripartenza/pezzo_b.v
