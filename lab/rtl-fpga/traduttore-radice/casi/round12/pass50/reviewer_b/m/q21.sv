@@ -1,0 +1,1 @@
+module q21(input logic clk, input logic [7:0] d, input logic en, output logic [7:0] y, output logic [7:0] sh); logic [7:0] sr; always_ff @(posedge clk iff en) sr <= d; assign sh = sr; always_ff @(posedge clk) y <= $past(sr, 2) ^ $past(d); endmodule

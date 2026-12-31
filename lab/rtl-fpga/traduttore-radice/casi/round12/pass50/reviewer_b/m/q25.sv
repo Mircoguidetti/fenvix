@@ -1,0 +1,1 @@
+module q25(input logic clk, input logic [9:0] a, output logic [9:0] y, output logic [2:0] i); always_ff @(posedge clk) begin y <= '0; i <= 'x; for (int k = $high(a); k >= $low(a); k--) if (a[k]) begin y[k] <= 1'b1; i <= k; break; end end endmodule

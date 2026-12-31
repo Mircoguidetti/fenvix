@@ -1,0 +1,3 @@
+interface mif #(parameter A=4, D=8)(input logic clk); logic [A-1:0] a; logic [D-1:0] w, r; logic we, en; modport c(output a, w, we, en, input r, clk); modport m(input a, w, we, en, clk, output r); endinterface
+module ram(mif.m p); logic [7:0] m [16]; always_ff @(posedge p.clk) if (p.en) begin if (p.we) m[p.a] <= p.w; p.r <= m[p.a]; end endmodule
+module p04(input logic clk, input logic [1:0] en, we, input logic [1:0][3:0] a, input logic [7:0] w, output logic [7:0] r0, r1); mif #(4, 8) b[2](clk); for (genvar i = 0; i < 2; i++) begin : g assign b[i].a = a[i], b[i].w = w ^ {8{i[0]}}, b[i].we = we[i], b[i].en = en[i]; ram u(b[i]); end assign r0 = b[0].r, r1 = b[1].r; endmodule

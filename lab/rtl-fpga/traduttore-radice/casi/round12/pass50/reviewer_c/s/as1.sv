@@ -1,0 +1,1 @@
+module as1 (input logic clk, rst_n, v, r, input logic [15:0] d, output logic [15:0] y); always_ff @(posedge clk) y <= d; assert property (@(posedge clk) disable iff (!rst_n) v |-> ##1 y == $past(d)); endmodule

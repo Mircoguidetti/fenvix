@@ -1,0 +1,1 @@
+module v01 (input logic clk, rst_n, v, input logic [2:0] a, b, input logic [15:0] d, e, output logic [15:0] y); logic [15:0] m [1024]; initial for (int i = 0; i < 1024; i++) m[i] = 1; always_ff @(posedge clk) begin if (v) m[d[9:0]] <= e; y <= m[e[9:0]]; end endmodule

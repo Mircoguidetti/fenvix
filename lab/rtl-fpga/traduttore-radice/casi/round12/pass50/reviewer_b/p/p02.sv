@@ -1,0 +1,1 @@
+module p02(input logic clk, input logic we, input logic [3:0] a, input logic [7:0] d, output logic [7:0] wf, rf, nc); logic [7:0] m [16]; always_ff @(posedge clk) begin if (we) m[a] = d; wf <= m[a]; end logic [7:0] n [16]; always_ff @(posedge clk) begin if (we) n[a] <= d; rf <= n[a]; if (!we) nc <= n[a]; end endmodule

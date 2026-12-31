@@ -1,0 +1,1 @@
+module p08(input logic clk, input logic [15:0] a, b, output logic [15:0] mx, mn, output logic [31:0] abs); wire signed [15:0] x = a, y = b; always_ff @(posedge clk) begin {mx, mn} <= x > y ? {x, y} : {y, x}; abs <= 32'(signed'(x - y)) < 0 ? -(x - y) : 32'(x) - 32'(y); end endmodule

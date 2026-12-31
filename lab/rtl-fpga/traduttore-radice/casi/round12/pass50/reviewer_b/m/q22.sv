@@ -1,0 +1,1 @@
+module q22(input logic clk, rst_n, input logic v, output logic [7:0] l); logic [7:0] l_n; always_comb l_n = {l[6:0], l[7] ^ l[5] ^ l[4] ^ l[3]}; property p; @(posedge clk) disable iff (!rst_n) v |=> l != 0; endproperty assert property (p); always_ff @(posedge clk or negedge rst_n) if (!rst_n) l <= 8'h1; else if (v) l <= l_n; endmodule

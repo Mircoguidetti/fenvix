@@ -1,0 +1,1 @@
+module p10(input logic clk, input logic [7:0] a, output logic [7:0] g, b, output logic [2:0] c); assign g = a ^ (a >> 1); for (genvar i = 7; i >= 0; i--) if (i == 7) assign b[i] = a[i]; else assign b[i] = b[i+1] ^ a[i]; always_ff @(posedge clk) c <= 3'($countones(a)) + {2'b0, ^a} + (a inside {[8'h10:8'h1f], 8'h80, 8'b1???_0001}); endmodule

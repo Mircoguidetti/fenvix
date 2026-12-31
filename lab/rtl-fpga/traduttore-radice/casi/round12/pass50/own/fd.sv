@@ -1,0 +1,1 @@
+module fd(input logic [15:0] s, output logic [7:0] y); function automatic logic [7:0] f(input [15:0] s); logic [7:0] v; int k; k = 0; v = 0; for (int j = 0; j < 2; j++) for (int i = 0; i < 6; i++) v[3'(i)] = s[i + j]; return v; endfunction assign y = f(s); endmodule

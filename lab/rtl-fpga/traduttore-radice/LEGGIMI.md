@@ -38,7 +38,7 @@ Prima di tutto `source /home/claude/strumenti/ambiente.sh` (li mette lì `lab/rt
 | `python3 -I by_value/constants.py DAL_SEME AL_SEME` (anche `running.py`, `functions.py`; `J=` processi) | espressioni a caso in tutti i posti dove serve un numero, mentre il circuito gira, e dentro le funzioni; il valore giusto lo calcola il programma secondo lo standard |
 | `python3 -I scale.py grid PRIMA QUANTE LATO [PROCESSI]` | griglie scritte in tanti modi da `gen_grid.py`, ognuna con LATO, 2 LATO e 4 LATO celle per lato: `SLOW` se il tempo o la memoria crescono più delle celle, `STOP` se solo una misura si ferma |
 | `python3 -I scale.py loops PRIMA QUANTE LATO [PROCESSI]` | lo stesso per i processi con cicli su righe e quadrati di posti di `gen_loops.py` (allocatori, code, accumulatori, `break`, posti che cambiano); piccoli li giudica `fuzz.py QUANTI SEME 0/1 PROCESSI loops` |
-| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 104 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato, o se la più grande passa 1 GB di memoria e la memoria cresce più del doppio |
+| `python3 -I scale.py [PARTE/PARTI] [PROCESSI] [FAMIGLIA...]` | 110 famiglie di circuiti a tre misure (parti da 0), ognuna il doppio della prima: `SLOW` se il tempo della traduzione o degli avvisi cresce come il quadrato, o se la più grande passa 1 GB di memoria e la memoria cresce più del doppio |
 | `python3 -I covered.py [PROCESSI] [GENERATORE QUANTI SEME]...` | i pezzi del traduttore che nessun circuito ha mai usato (traduce soltanto) |
 | `python3 -I cost.py FILE.v TOP CLOCK=PERIODO` | istruzioni nel motore, traduttore di oggi contro nuovo |
 

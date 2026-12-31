@@ -1,0 +1,9 @@
+||| input signed [1:0] i, input [1:0] k, input d ||| logic [2:0][2:0][4:0] ||| X[i+3][2][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<5;q++) if (int'(i+3)==p && k==q) X[p][2][q] = d;
+||| input [1:0] i, input [1:0] k, input d ||| logic [2:0][2:0][4:0] ||| X[i+1][2][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<5;q++) if (int'(i+1)==p && k==q) X[p][2][q] = d;
+||| input [2:0] i, input [1:0] k, input d ||| logic [2:0][2:0][4:0] ||| X[i][2][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<5;q++) if (i==p && k==q) X[p][2][q] = d;
+||| input [1:0] i, input [1:0] k, input d ||| logic [2:0][2:0][4:0] ||| X[i-1][2][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<5;q++) if (int'(i)-1==p && k==q) X[p][2][q] = d;
+||| input signed [2:0] i, input [1:0] k, input d ||| logic [2:0][2:0][4:0] ||| X[i][2][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<5;q++) if (i==p && k==q) X[p][2][q] = d;
+||| input signed [1:0] i, input [3:0] k, input d ||| logic [2:0][14:0] ||| X[i+3][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<15;q++) if (int'(i+3)==p && k==q) X[p][q] = d;
+||| input signed [1:0] i, input [2:0] k, input d ||| logic [2:0][4:0] ||| X[i+2][k] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<5;q++) if (int'(i+2)==p && k==q) X[p][q] = d;
+||| input signed [1:0] i, input [4:0] d ||| logic [2:0][2:0][4:0] ||| X[i+3][2] = d; ||| for (int p=0;p<3;p++) if (int'(i+3)==p) X[p][2] = d;
+||| input signed [1:0] i, input [1:0] j, input [4:0] d ||| logic [2:0][2:0][4:0] ||| X[i+3][j] = d; ||| for (int p=0;p<3;p++) for (int q=0;q<3;q++) if (int'(i+3)==p && j==q) X[p][q] = d;

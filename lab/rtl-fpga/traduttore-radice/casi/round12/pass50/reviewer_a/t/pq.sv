@@ -1,0 +1,3 @@
+module t #(parameter N=128)(input clk, rst, push, pop, input [15:0] k, input [15:0] d, output logic [31:0] top); typedef struct packed {logic v; logic [15:0] k, d;} e_t; e_t q [N], n [N];
+ always_comb begin for (int i=0;i<N;i++) n[i]=q[i]; if (pop) for (int i=0;i<N;i++) n[i] = i==N-1 ? '0 : q[i+1]; if (push) begin automatic logic ins=0; for (int i=N-1;i>=0;i--) begin if (!ins && n[i].v && n[i].k<=k && i!=N-1) begin n[i+1]='{1'b1,k,d}; ins=1; end else if (!ins && i!=N-1) n[i+1]=n[i]; end if (!ins) n[0]='{1'b1,k,d}; end end
+ always_ff @(posedge clk) for (int i=0;i<N;i++) if (rst) q[i]<='0; else q[i]<=n[i]; assign top={q[0].k,q[0].d}; endmodule

@@ -1,0 +1,1 @@
+module q16(input logic clk, input logic [2:0] wp, input logic [7:0] d, output logic [7:0] y); logic [7:0] m [0:4]; always_ff @(posedge clk) begin if (wp <= 4) m[wp] <= d; y <= m[wp > 4 ? 3'd4 : wp]; end endmodule

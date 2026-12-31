@@ -1,0 +1,2 @@
+package q; typedef struct packed {logic [3:0] op; union packed {logic [11:0] imm; struct packed {logic [5:0] a,b;} r;} u;} ins; function automatic logic [11:0] ex(ins i); return i.op[3] ? i.u.imm : 12'(i.u.r.a * i.u.r.b); endfunction endpackage
+module t import q::*; (input clk, input ins i, output logic [11:0] y, output ins o); always_ff @(posedge clk) begin y<=ex(i); o<=i; if (i.op==4'd3) o.u.r.b<=~i.u.r.b; end endmodule

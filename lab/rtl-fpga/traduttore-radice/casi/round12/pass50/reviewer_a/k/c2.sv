@@ -1,0 +1,1 @@
+module t(input clk, rst_n, scan, sclk, srst_n, input [3:0] a, output logic [3:0] q); wire c = scan ? sclk : clk, r = scan ? srst_n : rst_n; always_ff @(posedge c or negedge r) if (!r) q<='0; else q<=a; endmodule

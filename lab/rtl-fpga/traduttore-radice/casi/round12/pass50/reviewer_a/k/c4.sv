@@ -1,0 +1,1 @@
+module t(input clk, rst_n, en, input [3:0] a, output logic [3:0] q); logic l; always_latch if (!clk) l=en; wire g=clk&l; always_ff @(posedge g or negedge rst_n) begin if (rst_n) q<=a; else q<=4'(clk); end endmodule

@@ -1,0 +1,1 @@
+module as6 (input logic clk, rst_n, v, r, input logic [15:0] d, output logic [15:0] y); always_ff @(posedge clk) y <= d; always_comb begin assert final (!(v && r)); assert #0 (!(v && r)) else $error; end endmodule

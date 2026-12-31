@@ -1,0 +1,3 @@
+module k01 (input tck, trst_n, tms, tdi, input clk, rst_n, input [7:0] d, output reg tdo, output reg [7:0] q); reg [3:0] st; reg [7:0] sr, up; wire cap = st == 6, sh = st == 4, u = st == 8;
+always @(posedge tck or negedge trst_n) if (!trst_n) st <= 0; else st <= tms ? st + 1 : st ^ {3'b0, tdi}; always @(posedge tck) if (cap) sr <= q; else if (sh) sr <= {tdi, sr[7:1]}; always @(negedge tck or negedge trst_n) if (!trst_n) begin up <= 0; tdo <= 0; end else begin tdo <= sr[0]; if (u) up <= sr; end
+wire tclk = up[7] ? tck : clk; wire r = up[6] ? trst_n : rst_n; always @(posedge tclk or negedge r) if (!r) q <= 0; else q <= d + up; endmodule

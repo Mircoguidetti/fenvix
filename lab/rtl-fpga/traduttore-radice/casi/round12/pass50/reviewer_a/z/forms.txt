@@ -1,0 +1,82 @@
+input [7:0] a, output logic [7:0] y ||| always_comb begin y = a; y[3:0] += 1; {y[7],y[0]} ^= 2'b11; end
+input [7:0] a, output logic [7:0] y ||| let mx(p,q) = p>q?p:q; assign y = mx(a, 8'd9);
+input [7:0] a, output logic [7:0] y ||| always_comb begin y = 0; for (int i=0, j=7; i<8; i++, j--) y[i]=a[j]; end
+input [7:0] a, output logic [7:0] y ||| typedef enum logic [2:0] {A=1,B=3,C=6} e; e x; always_comb begin x = e'(a[2:0]); y = 8'(x.num()) + 8'(x.next()); end
+input [7:0] a, output logic [7:0] y ||| logic [7:0] q[$]; always_comb begin q = {}; q.push_back(a); y = q.pop_front(); end
+input [7:0] a, output logic [7:0] y ||| assign y = {<<4{a}}; 
+input [7:0] a, output logic [15:0] y ||| assign y = {>>{a,{<<1{a}}}};
+input [15:0] a, output logic [7:0] y ||| byte b[2]; assign b = '{a[7:0], a[15:8]}; assign y = b[0] ^ b[1];
+input [15:0] a, output logic [7:0] y ||| logic [7:0] b[2]; always_comb begin {>>{b}} = a; y = b[1]; end
+input [7:0] a, output logic [7:0] y ||| always_comb begin y = 0; foreach (a[i]) if (i % 2) y[i] = a[i]; end
+input [7:0] a, output logic [7:0] y ||| always_comb begin automatic int i = 0; y = 0; while (i < 8) begin y[7-i] = a[i]; i += 2; end end
+input [7:0] a, output logic [7:0] y ||| always_comb begin y = a; repeat (3) y = {y[6:0], y[7]}; end
+input [7:0] a, output logic [7:0] y ||| always_comb begin int i; i = 0; y = 0; do begin y += a >> i; i++; end while (i < 4); end
+input [7:0] a, output logic [7:0] y ||| parameter string S = "a  b\n   c"; assign y = S == "a  b\n   c" ? a : ~a;
+input [7:0] a, output logic [47:0] y ||| localparam [47:0] S = "a\n   b"; assign y = S ^ a;
+input [7:0] a, output logic y ||| assign y = a inside {8'b1?0?_??1?, [8'd3:8'd9]};
+input [7:0] a, output logic [7:0] y ||| always_comb case (a) inside [0:3]: y=1; 8'b1???_????: y=2; default: y=3; endcase
+input [7:0] a, output logic [7:0] y ||| function automatic void f(input logic [7:0] x, output logic [7:0] z, inout logic [7:0] w); z = x + w; w = z; endfunction logic [7:0] w; always_comb begin w = a; f(a, y, w); y ^= w; end
+input [7:0] a, output logic [7:0] y ||| task automatic tk(input int n, ref logic [7:0] z); z[n] = 1; endtask always_comb begin y = a; tk(3, y); end
+input [7:0] a, output logic [7:0] y ||| wire [7:0] w; assign #1 w = a; assign y = w;
+input [7:0] a, output wire [7:0] y ||| and g[7:0] (y, a, 8'hf5);
+input [7:0] a, output wire y ||| wire x; xor (x, a[0], a[1], a[2]); not n1(y, x);
+input [7:0] a, output wire [7:0] y ||| supply1 v; supply0 g; assign y = {a[6:0], v} ^ {8{g}};
+input [7:0] a, output logic [7:0] y ||| struct packed {logic [3:0] h, l;} s; assign s = '{h: a[3:0], default: a[7:4]}; assign y = s;
+input [7:0] a, output logic [7:0] y ||| struct {logic [3:0] h; logic [3:0] l;} s; always_comb begin s.h = a[3:0]; s.l = a[7:4]; end assign y = {s.h, s.l};
+input [7:0] a, output logic [7:0] y ||| struct {logic [3:0] h; logic [3:0] l;} s, r; always_comb begin s = '{a[3:0], a[7:4]}; r = s; end assign y = {r.h, r.l};
+input [7:0] a, output logic [7:0] y ||| union packed {logic [7:0] b; logic [1:0][3:0] n;} u; assign u.b = a; assign y = {u.n[0], u.n[1]};
+input [7:0] a, output logic [7:0] y ||| localparam logic [3:0] T [2][2] = '{'{1,2},'{3,4}}; assign y = T[a[0]][a[1]];
+input [7:0] a, output logic [7:0] y ||| localparam int unsigned P [3] = '{3{7}}; assign y = 8'(P[a[1:0]]);
+input [7:0] a, output logic signed [7:0] y ||| assign y = $signed(a) >>> 2 <<< 1;
+input [7:0] a, output logic [7:0] y ||| assign y = $clog2(a) + $bits(a) + $onehot(a) + $isunknown(a);
+input [7:0] a, output logic [7:0] y ||| assign y = a[0] ? a[1] ? 1 : 2 : a[2] ? 3 : 'x;
+input [7:0] a, output logic [7:0] y ||| always_comb unique0 if (a[0]) y=1; else if (a[1]) y=2; else y = a;
+input [7:0] a, output logic [7:0] y ||| always_comb priority case (1'b1) a[0]: y=1; a[1]: y=2; default: y=a; endcase
+input [7:0] a, output logic [7:0] y ||| generate case (3) 1: assign y=a; 3: begin : g wire [7:0] k = ~a; end endcase if (1) assign y = g.k; endgenerate
+input [7:0] a, output logic [7:0] y ||| for (genvar i=0;i<8;i+=2) begin : g if (i==0) assign y[1:0]=a[1:0]; else assign y[i+:2] = a[i+:2] ^ y[i-2+:2]; end
+input [7:0] a, output logic [7:0] y ||| assign y = a ** 2 + 2 ** a[2:0];
+input [7:0] a, output logic [7:0] y ||| assign y = a / 3 + a % 7 + (a / {1'b0,a[2:0]});
+input [63:0] a, output logic [127:0] y ||| assign y = a * {a[31:0], a[63:32]} + 128'(signed'(a[7:0]));
+input [7:0] a, output logic [7:0] y ||| assign y = 8'(unsigned'(3'(signed'(a[1:0]))));
+input [7:0] a, output logic [7:0] y ||| shortint s; longint l; assign s = shortint'(signed'(a)); assign l = s * 100000; assign y = l[20:13];
+input [7:0] a, output logic [7:0] y ||| bit [7:0] b; byte unsigned c; always_comb begin b = a; c = b + 1; y = c++; end
+input [7:0] a, output logic [7:0] y ||| always_comb begin y = a; if (a > 3) begin : blk logic [7:0] t; t = a * 3; y = t; end : blk end
+input [7:0] a, output logic [7:0] y ||| logic [0:7] r; assign r = a; assign y = r[2:5] + r[1+:3] + r[7-:2];
+input [7:0] a, output logic [7:0] y ||| logic [7:0] m [0:1][0:1]; always_comb begin m = '{default:'0}; m[a[0]][a[1]] = a; y = m[1][0] | m[0][1]; end
+input [7:0] a, output logic [7:0] y ||| logic [3:0] m [2]; always_comb begin m[0] = a[3:0]; m[1] = a[7:4]; if (a[0]) m[0:1] = '{m[1], m[0]}; y = {m[1],m[0]}; end
+input [7:0] a, output logic [7:0] y ||| function int fact(int n); return n <= 1 ? 1 : n * fact(n-1); endfunction localparam F = fact(5); assign y = a + 8'(F);
+input [7:0] a, output logic [7:0] y ||| function automatic logic [7:0] rv(logic [7:0] x, int n); return n == 0 ? 8'h0 : {rv(x >> 1, n-1)} << 1 | x[0]; endfunction assign y = rv(a, 4);
+input [7:0] a, output logic [7:0] y ||| initial begin $display("x  y"); if ($test$plusargs("Q")) $finish; end assign y = a;
+input [7:0] a, output logic [7:0] y ||| specify (a => y) = 1; endspecify assign y = a;
+input [7:0] a, output logic [7:0] y ||| property p; @(posedge clk) a[0] |-> ##1 a[1]; endproperty assert property (p) else $error("no"); cover property (@(posedge clk) a[1]); assign y=a;
+input [7:0] a, output logic [7:0] y ||| always_ff @(posedge clk) begin y <= a; assert (a < 200) else $warning("big"); end
+input [7:0] a, output logic [7:0] y ||| always_ff @(posedge clk iff a[0]) y <= a;
+input [7:0] a, output logic [7:0] y ||| always_ff @(posedge clk) begin y <= $past(a, 2) ^ {8{$rose(a[0])}} ^ {8{$stable(a)}}; end
+input [7:0] a, output logic [7:0] y ||| always_ff @(posedge clk) begin int k; k = k + 1; y <= a + 8'(k); end
+input [7:0] a, output logic [7:0] y ||| always_ff @(posedge clk) begin static logic [7:0] k = 3; k = k ^ a; y <= k; end
+input [7:0] a, output logic [7:0] y ||| logic [7:0] r = 8'h5a; always @(posedge clk) r <= {r[6:0], ^(r & 8'hb8) ^ a[0]}; assign y = r;
+input [7:0] a, output logic [7:0] y ||| (* full_case, parallel_case *) always @(posedge clk) case (a[1:0]) 0: y<=1; 1: y<=2; 2: y<=a; endcase
+input [7:0] a, output logic [7:0] y ||| always_ff @(posedge clk) {y[3:0], y[7:4]} <= {a[0], a} >> 1;
+input [7:0] a, output logic [7:0] y ||| logic [7:0] m [16]; always_ff @(posedge clk) begin m[a[3:0]][a[6:4]] <= a[7]; m[~a[3:0]] <= m[a[3:0]]; end assign y = m[a[7:4]];
+input [7:0] a, output logic [7:0] y ||| logic [7:0] m [16]; always_ff @(posedge clk) if (a[7]) m <= '{default: 8'h1}; else m[a[3:0]] <= a; assign y = m[3];
+input [7:0] a, output logic [7:0] y ||| logic [7:0] m [16], k [16]; always_ff @(posedge clk) begin m[a[3:0]] <= a; k <= m; end assign y = k[a[3:0]];
+input [7:0] a, output logic [7:0] y ||| logic [3:0][7:0] p; always_ff @(posedge clk) p <= {p[2:0], a}; assign y = p[3] - p[a[1:0]];
+input [7:0] a, output tri [7:0] y ||| assign y = a[0] ? a : 'z; assign y = a[0] ? 'z : ~a;
+input [7:0] a, output logic [7:0] y ||| real r; assign y = a;
+input [7:0] a, output logic [7:0] y ||| localparam real F = 2.5; localparam int K = int'(F * 4); assign y = a + K;
+input [7:0] a, output logic [7:0] y ||| localparam K = $rtoi($ceil(10.2)) + $clog2(33); assign y = a + K;
+input [7:0] a, output logic [7:0] y ||| wire signed [3:0] s = a[3:0]; assign y = s * -4'sd3 + (s < 0 ? -s : s);
+input [7:0] a, output logic [7:0] y ||| chandle c; assign y = a;
+input [7:0] a, output logic [7:0] y ||| always_latch begin if (clk) y <= a; end
+input [7:0] a, output logic [7:0] y ||| always @(a or clk) if (clk) y = a;
+input [7:0] a, output logic [7:0] y ||| always @(clk) y = a;
+input [7:0] a, output logic [7:0] y ||| always @(edge clk) y <= a;
+input [7:0] a, output logic [7:0] y ||| int n; always_ff @(posedge clk) begin for (n=0;n<8;n=n+1) y[n] <= a[7-n]; end
+input [7:0] a, output logic [7:0] y ||| integer n; always @* begin for (n=0;n<8;n=n+1) if (a[n]) y = n; end
+input [7:0] a, output logic [7:0] y ||| wire [7:0] y1 = a, y2; assign y2 = y1; alias y3 = y2; wire [7:0] y3; assign y=y3;
+input [7:0] a, output logic [7:0] y ||| logic [7:0] x; always_comb x = a; final $display("%0d", x); assign y = x;
+input [7:0] a, output logic [7:0] y ||| assign y = ({4'b0, a[3:0]} <-> {4'b0, a[7:4]}) ? 1 : (a[0] -> a[1]);
+input [7:0] a, output logic [7:0] y ||| assign y = (a ==? 8'b1??1_0??0) + (a !=? 8'b0xx0_xxxx) + (a === 8'h33);
+input [7:0] a, output logic [7:0] y ||| logic [1:0][1:0][1:0] c; assign c = a; assign y = {c[a[0]], c[1][a[1]], c[0][1:0]};
+input [7:0] a, output logic [7:0] y ||| wire [7:0] v [3]; assign v[0]=a, v[1]=~a, v[2]=a+1; assign y = v.sum() with (item & 8'h3);
+input [7:0] a, output logic [7:0] y ||| wire [7:0] v [3]; assign v[0]=a, v[1]=~a, v[2]=a+1; assign y = v.xor() | v.and();

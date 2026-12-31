@@ -1,0 +1,5 @@
+// N asynchronous fifos of 8 words between two clocks, gray pointers, one module for each
+module af (input logic wc, rc, rn, wv, rr, input logic [31:0] d, output logic wr, rv, output logic [31:0] q); logic [31:0] m [8]; logic [3:0] wb, rb, wg, rg, wg1, wg2, rg1, rg2; wire [3:0] wn = wb + (wv & wr), rnx = rb + (rv & rr);
+  always_ff @(posedge wc) if (wv & wr) m[wb[2:0]] <= d; always_ff @(posedge wc or negedge rn) if (!rn) {wb, wg, rg1, rg2} <= '0; else begin wb <= wn; wg <= wn ^ (wn >> 1); rg1 <= rg; rg2 <= rg1; end always_ff @(posedge rc or negedge rn) if (!rn) {rb, rg, wg1, wg2} <= '0; else begin rb <= rnx; rg <= rnx ^ (rnx >> 1); wg1 <= wg; wg2 <= wg1; end
+  assign wr = wg != {~rg2[3:2], rg2[1:0]}, rv = rg != wg2, q = m[rb[2:0]]; endmodule
+module t44 #(parameter int N = `ifdef SZ `SZ `else 4 `endif) (input logic ca, cb, rst_n, input logic [N-1:0] v, r, input logic [N-1:0][31:0] d, output logic [N-1:0] wr, rv, output logic [N-1:0][31:0] q); af f [N-1:0] (.wc(ca), .rc(cb), .rn(rst_n), .wv(v), .rr(r), .d, .wr, .rv, .q); endmodule

@@ -1,0 +1,1 @@
+module as7 (input logic clk, rst_n, v, r, input logic [15:0] d, output logic [15:0] y); always_ff @(posedge clk) begin y <= d; if (rst_n) a: assert (!$isunknown(d)) else $fatal(1, "bad"); end endmodule

@@ -1,0 +1,1 @@
+module n59 (input logic clk, input logic s, input logic [3:0][3:0][1:0][7:0] d, output logic [3:0][3:0][1:0][7:0] y); always_ff @(posedge clk) for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) for (int c = 0; c < 2; c++) if (s) begin if (j != 0) y[i][j-1][c] <= y[i][j][c]; else y[i][3][c] <= d[i][3][c]; end else y[i][j][c] <= d[i][j][c]; endmodule

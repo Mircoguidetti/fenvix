@@ -1,0 +1,1 @@
+module q23(input logic clk, input logic [1:0] op, input logic [7:0] a, b, output logic [7:0] y); typedef enum logic [1:0] {ADD, SUB, MUL, NOP} op_e; op_e o; assign o = op_e'(op); always_ff @(posedge clk) unique case (o) ADD: y <= a + b; SUB: y <= a - b; MUL: y <= a * b; NOP: ; endcase endmodule

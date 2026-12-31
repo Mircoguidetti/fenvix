@@ -1,0 +1,1 @@
+module c2(input logic clk, rst_n, input logic e, input logic [3:0] d, output logic [3:0] q); logic l; always_latch if (!clk) l = e; wire g = clk & l; always_ff @(posedge g or negedge rst_n) if (!rst_n) q <= 0; else q <= d; endmodule

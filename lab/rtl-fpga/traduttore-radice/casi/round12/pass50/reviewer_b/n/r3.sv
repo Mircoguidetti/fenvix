@@ -1,0 +1,1 @@
+module r3(input logic clk, input logic [3:0] div, output logic a, b); reg s; always_ff @(posedge clk) case (div) 3: s <= 1; 7: s <= 0; default: ; endcase always_ff @(posedge s) a <= div[0]; assign b = s; endmodule

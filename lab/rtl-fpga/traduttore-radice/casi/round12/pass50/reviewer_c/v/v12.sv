@@ -1,0 +1,1 @@
+module v12 (input logic clk, rst_n, v, input logic [2:0] a, b, input logic [15:0] d, e, output logic [15:0] y); logic [15:0] m [0:3]; always_comb begin case (a[1:0]) 0: m[0] = d; 1: m[0] = e; 2: m[0] = 1; default: m[0] = 2; endcase m[1] = m[0]; m[2] = 0; m[3] = 0; m[0] = m[0] + 1; end assign y = m[b[1:0]]; endmodule

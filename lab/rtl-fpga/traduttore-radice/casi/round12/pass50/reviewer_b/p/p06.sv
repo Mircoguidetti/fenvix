@@ -1,0 +1,1 @@
+module p06(input logic clk, input logic [2:0] sel, input logic [7:0][3:0] d, output tri [3:0] b, output logic [3:0] q); for (genvar i = 0; i < 8; i++) assign b = sel == i ? d[i] : 4'bz; always_ff @(posedge clk) q <= b; endmodule

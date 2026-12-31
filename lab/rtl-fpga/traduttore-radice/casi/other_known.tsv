@@ -746,3 +746,8 @@ round12/pass44/reviewer_a/b3.sv:b3	race: two processes, or a wire and who reads 
 round12/pass44/reviewer_b/m2.sv:m2	Icarus: a wire that is always the same number never changes, and `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
 round12/pass44/reviewer_b/m3.sv:m3	race: `a & ~a` is 1 for an instant when a rises, and Icarus takes it for an edge; the standard lets each simulator choose
 round12/pass45/reviewer_b/b07.sv:b07	race: two processes, or a wire and who reads it, in the same instant; the standard lets each simulator choose
+round12/pass44/reviewer_b/d3.sv:d3	Icarus: a wire that is always the same number never changes, so `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change; for z also the first value of the list at time 0
+round12/pass45/reviewer_a/m/e2.sv:t24	Icarus: a wire that is always the same number never changes, so `always @(w)` never starts; for the standard it gets its value at the beginning, and that is a change
+round12/pass42/reviewer_b/n/gg.sv:e2	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass42/reviewer_b/n/gg.sv:e3	x: an index past the end is x for the standard, 0 for Verilator and here (section 3 of the plan)
+round12/pass28/reviewer_c/d3/w33_2.sv:w33_2	Icarus: -1 to a power below 0 on more than 32 bits is 0, the standard says 1 or -1 (table 11-4)

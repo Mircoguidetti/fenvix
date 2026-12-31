@@ -1,0 +1,1 @@
+module q3(input logic clk, input logic [3:0] div, output logic a, b); reg [1:0] s; always_ff @(posedge clk) begin if (div == 3) s <= 1; if (div == 7) s <= 2; if (div == 8) s[1] <= 0; if (div == 11) s[0] <= 0; end always_ff @(posedge s[0]) a <= div[0]; assign b = s[1]; endmodule

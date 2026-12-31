@@ -1,0 +1,1 @@
+module t(input clk, arst, input [3:0] a, output logic q, output logic [3:0] n); always_ff @(posedge clk or posedge arst) q <= ~arst & a[0]; always_ff @(posedge clk or posedge arst) n <= arst ? 4'd3 : n + a; endmodule

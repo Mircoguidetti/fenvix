@@ -1,0 +1,1 @@
+module as5 (input logic clk, rst_n, v, r, input logic [15:0] d, output logic [15:0] y); always_ff @(posedge clk) y <= d; property p; @(posedge clk) disable iff (!rst_n) (v && !r) |=> v; endproperty a1: assert property (p); a2: assume property (p); c1: cover property (p); endmodule

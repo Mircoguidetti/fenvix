@@ -1,0 +1,1 @@
+module t(input ck1, ck2, input [3:0] a, b, output logic [3:0] q, r, s); always_ff @(posedge ck1 or posedge ck2) if (ck1) q<=a; else q<=b; always_ff @(posedge ck1) r<=a; always_ff @(posedge ck2) s<=b; endmodule

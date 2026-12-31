@@ -1,0 +1,1 @@
+module as8 (input logic clk, rst_n, v, r, input logic [15:0] d, output logic [15:0] y); always_ff @(posedge clk) y <= d; assert property (@(posedge clk) $onehot0({v, r})); assert property (@(posedge clk) $rose(v) |-> ##[1:3] r); endmodule

@@ -1,0 +1,1 @@
+module p1014(input logic clk, we, s, input logic [2:0] base, input logic [0:0] off, input logic [7:0] d, output logic [7:0] y); logic [7:0] q [19]; assign y = q[base % 19]; int p; assign p = s ? base : off; always_ff @(posedge clk) if (we && p != 0 && p < 18) q[p + 2] <= d; endmodule

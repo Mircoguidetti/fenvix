@@ -30,6 +30,7 @@ LANE = 32    # bits of an element whose writes are kept in one list
 ROW = min(WIDE, 128)   # bits of an element of an array that is read and put together a piece at a time
 ONE_BY_ONE = 1 << 10   # elements of an array that is not written as a whole, whose values are kept one by one, see `folded`
 LATE = 16   # writes at a place that changes that are looked at one by one by every read, see `folded`
+WHOLE = 60   # bits: more than any index can need (Runner.uncut_sum)
 FEW = 256   # writes of an element that are looked at one by one, to know if the path that reads it has surely done them
 CELL = 0      # bits of such a vector whose parts are kept in one list; 0: it depends on how long the vector is (Row.empty)
 LONG = 1 << 10   # bits of the longest part
@@ -351,7 +352,7 @@ class Runner:
         self.risks = []       # only for the tree of -O0: (node, "divs" or "zero", dividend, divisor, 0, path), (node, "power", base, exponent, 0, path) and (node, "sel", position, width, bits of the vector, path), see Netlist.unfolded
         self.partial = set()  # arrays with an element read and written again to change only some bits
         self.unordered = set()   # arrays written with <= all at once, or in a loop: Verilator commits these writes in the order its processes run
-        self.given = ()   # see `here`
+        self.given = None   # Given: see `here`
         self.conditional, self.covered, self.sure, self.folds, self.scans, self.samples = 0, {}, {}, {}, {}, False   # folds: see `folded`; samples: it has a $sampled (also $past, $rose, $fell, $stable, $changed)
         self.clean = {}       # {variable: the nodes where `read` has already found that its old value is not there}
         self.loops, self.turning = [], {}   # the loops that are running: (label, place); {place of a loop: (variables read inside, variables written inside with <=)}
@@ -367,6 +368,7 @@ class Runner:
         self.partly, self.pieces = set(), set()   # partly: those that combinational logic has read as a whole when it had written only some of their bits; pieces: the nodes read only for a constant part of them
         self.common = set()   # variables that other processes write too
         self.lost = set()     # variables that only one side of an `if` had written with =, when the two sides came together
+        self.unsure = {}   # {a place, or a text of `odd`: [(path, position, the last one that it may be)]}: Netlist.remarks looks at them again with what the wires are made of (Netlist.stays)
         self.against = {}     # {where Verilator, and we with it, do not do what the standard says: places}: see standard.py
         self.spots = {}         # array -> the elements written with =, on any path; None: one that changes
         self.rewritten = set()   # variables written with = again after the same path had already written them
@@ -584,7 +586,7 @@ class Runner:
         if t == "VARREF": return self.read(n, st)
         if t in SAME_WIDTH:
             a, w, before = self.expr(n["lhsp"][0], st), self.width(n), self.given
-            if w == 1 and t in ("AND", "OR"): self.given = (*before, a if t == "AND" else g.invert(a))   # Verilator makes this of `&&` and `||` too
+            if w == 1 and t in ("AND", "OR"): self.given = Given(before, a if t == "AND" else g.invert(a))   # Verilator makes this of `&&` and `||` too
             b = self.expr(n["rhsp"][0], st); self.given = before
             self.check(n, w, a, b)
             if t == "DIVS" and w in (32, 64) and not self.tree.folder: self.risks.append((n, "divs", a, b, 0, st.path))
@@ -695,6 +697,12 @@ class Runner:
 
     def strange(self, n, what): self.odd.add(f"{place(n)}: {what}"); return self.junk
 
+    def beyond(self, n, what, path, at, last):
+        """a part of a vector that seems to start after the last place where it fits, where path is 1"""
+        text = f"{place(n)}: {what}"; seen = self.unsure.get(text, None if text in self.odd else []); self.odd.add(text)
+        if seen is not None and len(seen) < FEW and at is not None and last >= 0: self.unsure[text] = [*seen, (path, at, last)]
+        else: self.unsure.pop(text, None)
+
     def unknown(self, w): self.g.unknown += 1; return self.g.make("junk", w, (), (self.g.unknown,))
 
     def bool(self, n, st): return self.g.true(self.expr(n, st))
@@ -778,8 +786,8 @@ class Runner:
     def wraps(self, n, index, st):
         """n: an element or a bit that is written, index: its position. Verilator takes only the bits that the array needs, so a write past the end goes to another place; for the standard it does nothing"""
         if not self.tree.folder: return   # the tree of -O0, which is run only to see what it starts (netlist.lost_starts), and has no notes of its own
-        g, here, places = self.g, None, self.against.setdefault("an index with more bits than it needs: a write past the end goes to another element for Verilator and here, for the standard it does nothing", set())
-        if place(n) in places or n["loc"] not in standard.cuts(self.tree): return
+        g, here, places = self.g, None, self.against.setdefault(standard.CUT, set())
+        if place(n) in places and place(n) not in self.unsure or n["loc"] not in standard.cuts(self.tree): return
         if index["type"] == "SEL" and not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(index)): here = index["fromp"][0]   # those would be run twice
         swung, known = {}, {}   # swung: the same with a sign, `s[j + 1]` after `for (j = i - 1; j >= 0; j--) if (...) break;`. known: the variables that cannot have all their values here: the one that counts the rounds of a loop, or one that an `if` has looked at
         for y in walk(index):
@@ -812,11 +820,42 @@ class Runner:
                 if g.width(a) <= w or g.within(st.path, a)[1] < 1 << w: continue
             if index["type"] == "CONST" and self.uncut(n, index, st): return
             if index["type"] == "CONST" and turns.fits(self.tree).get(n["loc"]): return   # a loop inside a function, whose index is already cut: its rounds are counted again in the tree where it is whole
+            whole = self.expr(here, st) if here and standard.number(index["lsbp"][0]) == 0 and standard.intact(self.tree, n["loc"], here, True) else self.uncut_sum(n, index, st)
+            seen = self.unsure.get(place(n), None if place(n) in places else []) if whole is not None else None
+            if seen is not None and len(seen) < FEW:
+                self.unsure[place(n)] = [*seen, (st.path, whole, (1 << w) - 1)]
+                if here and standard.from_below(self.tree, n["loc"]): self.unsure[place(n)] += [(st.path, self.expr(y, st), ones(self.width(y) - 1)) for y in walk(here) if y["type"] == "VARREF"]   # and none of them is less than 0
+            else: self.unsure.pop(place(n), None)
             places.add(place(n)); return
+
+    def uncut_sum(self, n, index, st):
+        """the index as the source writes it, on more bits than it can need, when it is a sum of variables and numbers (`q[p + 2]`, that by now is 2 plus some bits of p); None if it is not. What is less than 0 is a number much too large"""
+        g, found, named = self.g, {id(x): x for x, *_ in standard.cuts(self.tree)[n["loc"]]}, {}; w = self.tree.wide
+        for y in walk(index):
+            if y["type"] == "VARREF": named.setdefault(y["name"].split(".")[-1], []).append(y)
+
+        def one(x):
+            op = x["type"]
+            if op == "CONST": k = standard.number(x); return g.const(k, WHOLE) if k is not None and k < 1 << 31 else None
+            y = x["lhsp"][0] if op in ("EXTEND", "EXTENDS") else x
+            if y["type"] == "VARREF":
+                ys = named.get(y["name"].split(".")[-1], []); s = self.shape(self.variable(ys[0])) if len(ys) == 1 else None
+                if s is None or s.width > 32 or s.dims: return None
+                a = self.expr(ys[0], st); minus = op == "EXTENDS" or op == "VARREF" and w.struct(w.at.get(y.get("dtypep"), {})).get("signed")
+                return g.concat([g.op("repl", WHOLE - s.width, [g.extract(a, s.width - 1, 1)]), a]) if minus else g.extend(a, WHOLE)
+            if op in ("EXTEND", "EXTENDS"): return one(y) if op == "EXTEND" else None   # with a sign: a sum of 8 bits that is 200 is less than 0
+            if op not in ("ADD", "MUL", "MULS"): return None
+            a, b = one(x["lhsp"][0]), one(x["rhsp"][0])
+            if None in (a, b) or op != "ADD" and not any((k := g.value(y)) is not None and k < 1 << 12 for y in (a, b)): return None
+            return g.op("add" if op == "ADD" else "mul", WHOLE, [a, b])
+        return one(*found.values()) if len(found) == 1 else None
 
     def uncut(self, n, index, st):
         """the index is a number that Verilator has already cut, and the source writes a variable there (`n = 0; for (...) begin up[n] = ~w[l]; n = 2 * n + 1 + w[l]; end`): what that is worth here has not lost any bit"""
-        whole = [x["fromp"][0] if x["type"] == "SEL" and standard.number(x["lsbp"][0]) == 0 else x for x, *_ in standard.cuts(self.tree)[n["loc"]]]; names = {x["name"].split(".")[-1] if x["type"] == "VARREF" else None for x in whole}
+        cut, w = [x for x, *_ in standard.cuts(self.tree)[n["loc"]]], self.tree.wide; k = standard.number(index)
+        for x in cut:   # `v[3'(i)]` with an i that has a sign: the cast keeps it, and 3'(4) is -4
+            if x["type"] == "SEL" and x["loc"] in w.casts and w.struct(w.at.get(x["fromp"][0].get("dtypep"), {})).get("signed") and k >> standard.width(w, x) - 1 & 1: return False
+        whole = [x["fromp"][0] if x["type"] == "SEL" and standard.number(x["lsbp"][0]) == 0 else x for x in cut]; names = {x["name"].split(".")[-1] if x["type"] == "VARREF" else None for x in whole}
         if len(names) != 1 or None in names: return False
         if (name := names.pop()) not in self.called: like = re.compile(rf"(?:.*(?:\.|__))?{re.escape(name)}(?:_\d+)?"); self.called[name] = [v for v, (full, _) in self.tree.variables.items() if like.fullmatch(full)]
         there = [self.g.value(st.now[v]) for v in self.called[name] if v in st.now]; return bool(there) and all(x == standard.number(index) for x in there)
@@ -828,11 +867,11 @@ class Runner:
         todo = [k]
         while todo:
             x = todo.pop()
-            if x["type"] == "EXTEND" and x["lhsp"][0]["type"] == "ADD": x = x["lhsp"][0]
+            if x["type"] == "EXTEND" and x["lhsp"][0]["type"] == "ADD": x = x["lhsp"][0]; w = min(w, self.width(x))   # a field at a fixed place, `v[r][i].d`: the position is cut before it
             if x["type"] == "ADD": todo += x["lhsp"], x["rhsp"]; todo[-2:] = [y[0] for y in todo[-2:]]
             else: sides.append(self.expr(x, st))
         if sum(map(g.highest, sides)) >> w == 0: return
-        whole = g.op("add", w + 4, [g.fit(x, w + 4) for x in sides]) if len(sides) > 1 else g.fit(sides[0], w + 4)
+        whole = functools.reduce(lambda x, y: g.op("add", w + 4, [x, y]), [g.fit(x, w + 4) for x in sides])   # two at a time: an addition of the graph has two sides
         if g.within(st.path, whole)[1] >> w and not g.never(g.both(st.path, g.true(g.extract(whole, w, 4)))): places.add(place(n))
 
     def middle(self, n, st, what):
@@ -842,12 +881,17 @@ class Runner:
             todo, found = [n["lsbp"][0]], []
             while todo:
                 x = todo.pop()
-                if x["loc"] != n["loc"] and x["loc"] in fields and x["type"] != "CONST": found.append(x)
-                elif x["type"] in ("ADD", "EXTEND"): todo += [x[k][0] for k in ("lhsp", "rhsp") if x.get(k)]
+                if x["type"] == "ADD" or x["type"] == "EXTEND" and x["lhsp"][0]["type"] == "ADD": todo += [x[k][0] for k in ("lhsp", "rhsp") if x.get(k)]   # Verilator gives the whole sum the place of the last index
+                elif x["loc"] != n["loc"] and x["loc"] in fields and x["type"] != "CONST": found.append(x)
+                elif x["type"] == "EXTEND": todo += x["lhsp"]
             self.inside[id(n)] = [x for x in found if not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(x))]
         for x in self.inside[id(n)]:
             if place(n) in places: return
-            last = max(whole - many for whole, many, _ in fields[x["loc"]]); at = self.expr(x, st)
+            k = x
+            while k["type"] in ("SEL", "EXTEND"): k = k["fromp" if k["type"] == "SEL" else "lhsp"][0]
+            each = standard.number(k["lhsp"][0]) or 1 if k["type"] in ("MUL", "MULS") else 1 << (standard.number(k["rhsp"][0]) or 0) if k["type"] == "SHIFTL" else 1
+            if not (mine := [whole - many for whole, many, _ in fields[x["loc"]] if each % whole]): continue   # the row that it is in: Verilator may give it the place of the index after it
+            last = max(mine); at = self.expr(x, st)
             if g.highest(at) > last and g.within(here := self.here(st) if what == "read" else st.path, at)[1] > last and not g.never(g.both(here, g.op("ugt", 1, [at, g.const(last, g.width(at))]))): places.add(place(n))
 
     def outside(self, n, at, st, what):
@@ -935,7 +979,11 @@ class Runner:
 
     def here(self, st):
         """the path of a process, with the conditions of the `?:`, `&&` and `||` that lead to the expression that is worked out: `i < 6 ? f[i] : 0`"""
-        return functools.reduce(self.g.both, self.given, st.path)
+        way, x = [], self.given
+        while x is not None and st.path not in x.path: way.append(x); x = x.before
+        path = st.path if x is None else x.path[st.path]
+        for x in reversed(way): path = x.path[st.path] = self.g.both(path, x.when)
+        return path
 
     def settle_part(self, st, var, low, w):
         """the same as `read` does for a whole variable, for the bits that are read: the others may still have to be written"""
@@ -1189,7 +1237,7 @@ class Runner:
             elif old is not None and later:
                 first, end = (g.lowest(at), min(g.highest(at) + g.width(value), s.width)) if at is not None else (0, s.width)   # a position that changes may be any of them
                 here = values.part(var, k, g.width(value)) if waits else None
-                if first < end and (g.extract(old, first, end - first) if here is None else here) != g.extract(self.before(var, later), first, end - first): self.rewritten_later.add(var)
+                if first < end and var not in self.rewritten_later and not g.untouched(st.path, g.extract(old, first, end - first) if here is None else here, g.extract(self.before(var, later), first, end - first)): self.rewritten_later.add(var)
             if old is None: old = self.before(var, later) if at is not None or not isinstance(var, Local) else value
             if at is None: new, known = value, True
             elif waits: low, known = k, True; values.put(var, old, k, g.width(value), value, self.mine(var))
@@ -1199,7 +1247,7 @@ class Runner:
             else: new, low, known = g.insert_at(old, value, at), g.value(at) or 0, g.value(at) is not None
             if at is None and w > s.width: raise Stop(f"{place(n)}: {w} bits written on {s.width}")
             if at is None and w < s.width: new, w = g.extend(new, s.width), s.width   # Verilator leaves it so for {<<{x}} = narrower
-            if not inside and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > (s.width + 31) // 32 * 32 else ""))
+            if not inside and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > s.width: self.beyond(n, "bits that may be written past the end of a vector" + (", also past its last word, where Verilator writes over its other variables" if s.width > 64 and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > (s.width + 31) // 32 * 32 else ""), st.path, at, s.width - g.width(value))
             first, last = (low, low + w) if known else (g.within(st.path, at)[0], g.within(st.path, at)[1] + g.width(value)) if var in self.common else (self.g.lowest(at), self.furthest(at, s.width - g.width(value), st.path) + g.width(value))
             if inside and not known: first, last = max(first, inside[0]), min(last, inside[1])   # one row of a table for each process
             every, r = (0, low) if known else self.g.steady(at); self.strides.setdefault(var, set()).add((every, r, w))
@@ -1231,7 +1279,7 @@ class Runner:
             if later and self.loops: self.unordered.add(var)
             for _, where in self.loops if later and v is not None and all(x["bitp"][0]["type"] == "CONST" for x in walk(n) if x["type"] == "ARRAYSEL") else (): self.turning[where][1].add(var)   # with constant indexes, in the source, a small array is many plain variables for Verilator; otherwise the writes wait in a queue (`chooseScheme` in V3Delayed.cpp)
             if not fixed:   # a position that is not constant: the whole element is written, if the places are many
-                if self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > s.width: self.strange(n, "bits that may be written past the end of a vector")
+                if self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > s.width: self.beyond(n, "bits that may be written past the end of a vector", st.path, at, s.width - g.width(value))
                 if s.width > 64 and self.furthest(at, s.width - g.width(value), st.path) + g.width(value) > (s.width + 31) // 32 * 32: raise Stop(f"{place(n)}: bits that may be written past the end of an element of an array, where Verilator writes them in the next element")
                 if few:
                     log[var] = log.get(var, NOTHING)
@@ -1297,12 +1345,19 @@ def own_guard(n):
     return n["loc"] == (n.get("condp") or n["lhsp"])[0]["loc"]
 
 
+class Given:
+    """one more condition that leads to an expression, after those before it. path: {the path of the process: the same with all of these}, because each step of a long chain of `?:` asks for it"""
+    __slots__ = ("before", "when", "path")
+
+    def __init__(self, before, when): self.before, self.when, self.path = before, when, {}
+
+
 class Conditional:
     """inside: an expression that is computed only on some paths; when: node, 1 on those paths, or None if they are not known"""
 
     def __init__(self, runner, when=None): self.r, self.when = runner, when
 
-    def __enter__(self): self.before = self.r.given; self.r.conditional += 1; self.r.given = self.before if self.when is None else (*self.before, self.when)
+    def __enter__(self): self.before = self.r.given; self.r.conditional += 1; self.r.given = self.before if self.when is None else Given(self.before, self.when)
 
     def __exit__(self, *_): self.r.conditional -= 1; self.r.given = self.before
 

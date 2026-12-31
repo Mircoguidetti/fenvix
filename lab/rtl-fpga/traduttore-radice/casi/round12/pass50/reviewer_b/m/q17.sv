@@ -1,0 +1,1 @@
+module q17(input logic clk, input logic [7:0] a, b, input logic s, output logic signed [16:0] y); wire signed [8:0] x = {s & a[7], a}, z = {s & b[7], b}; always_ff @(posedge clk) y <= x * z; endmodule

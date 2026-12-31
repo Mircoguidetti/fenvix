@@ -1,0 +1,5 @@
+module t(input logic clk, input logic [5:0] e, input logic [1:0] a, input logic [2:0] b, input logic [1:0] c, input logic [3:0][2:0][1:0] d, output logic [3:0][5:0] o);
+  logic [3:0][2:0][1:0] x, y; int t; for (genvar g = 0; g < 4; g++) assign y[g] = d[g];
+  always_comb begin t = 0; x = 0; for (int i = 0; i < 4; i++) begin for (int j = 0; j < 3; j++) begin t = t - i; end if (c > 2) begin if (int'(i ^ 1) >= 0 && int'(i ^ 1) < 4 && int'(t) >= 0 && int'(t) < 3) x[i ^ 1][t] = c + i; t = t - i; t = t + e[i]; end else begin if (int'(t) >= 0 && int'(t) < 4 && int'(b) >= 0 && int'(b) < 3) x[t][b][1] = ~c; if (c > 2) begin x[0] = 0; if (int'(a) >= 0 && int'(a) < 4 && int'(b) >= 0 && int'(b) < 3) x[a][b] = ((int'(i ^ 1) >= 0 && int'(i ^ 1) < 4 && int'((0 + b) % 3) >= 0 && int'((0 + b) % 3) < 3) ? x[i ^ 1][(0 + b) % 3][1] : c); end if (int'(a) >= 0 && int'(a) < 4 && int'(a) >= 0 && int'(a) < 3) x[a][a] = t; end x[i] = y[0]; t = t + 1; end end
+  for (genvar g = 0; g < 4; g++) assign o[g] = x[g];
+endmodule

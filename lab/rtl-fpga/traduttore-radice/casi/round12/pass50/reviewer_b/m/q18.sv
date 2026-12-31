@@ -1,0 +1,1 @@
+module q18(input logic clk, rst, inc, dec, output logic [3:0] n, output logic e); always_ff @(posedge clk) begin case ({inc, dec}) 2'b10: n <= n + 1; 2'b01: n <= n - 1; endcase e <= n == 0; if (rst) begin n <= '0; e <= 1; end end endmodule

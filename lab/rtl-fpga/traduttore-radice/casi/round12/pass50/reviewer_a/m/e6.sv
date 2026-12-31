@@ -1,0 +1,6 @@
+// hierarchical access, bind like probes, functions in interface, param struct, nested packages
+package cfg; typedef struct packed {int unsigned w; int unsigned d; bit r;} c_t; localparam c_t A='{w:8,d:4,r:1}, B='{w:12,d:8,r:0}; function automatic int unsigned mx(int unsigned a,b); return a>b?a:b; endfunction endpackage
+interface st_if #(parameter cfg::c_t C=cfg::A)(input clk); logic [C.w-1:0] d; logic v, r; function automatic logic go(); return v & r; endfunction modport o(output d, v, input r, import go); modport i(input d, v, output r, import go); endinterface
+module fifo #(parameter cfg::c_t C=cfg::A)(input clk, rst, st_if.i s, st_if.o m); logic [C.w-1:0] q [C.d]; logic [$clog2(C.d):0] w, r; assign s.r = (w-r)!=C.d; assign m.v = w!=r; assign m.d = q[r[$clog2(C.d)-1:0]];
+ always_ff @(posedge clk) if (rst) begin w<=0; r<=0; if (C.r) for (int i=0;i<C.d;i++) q[i]<='0; end else begin if (s.v&s.r) begin q[w[$clog2(C.d)-1:0]]<=s.d; w<=w+1; end if (m.v&m.r) r<=r+1; end endmodule
+module t(input clk, rst, input [11:0] a, input v, r, output logic [11:0] y, output logic yv, output logic [3:0] lv); st_if #(cfg::B) x(clk), z(clk); assign x.d=a, x.v=v, z.r=r, y=z.d, yv=z.v; fifo #(cfg::B) f(clk,rst,x,z); assign lv = f.w - f.r; endmodule

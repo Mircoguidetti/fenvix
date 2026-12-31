@@ -15,6 +15,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from ops import OPS  # noqa: E402
 
 MAX_CELLS = 1 << 22   # values that Graph.tables keeps, more or less
+MAX_FACTS = 200   # what is known where a condition is true: a few of the last ones, when it is made of thousands (Graph.sure)
+SUMS = 16   # j - 1 - 1 - 1...: how many it goes back through. A loop that nobody can count is as long as the rounds that are tried
+FEW_CHOICES = 4   # see Graph.picked
 TRIED = 10   # bits of the leaves, at most, when all their values are tried
 TOGETHER = {"and": operator.and_, "or": operator.or_, "xor": operator.xor}
 TURNED = {"ult": "ugt", "ule": "uge", "ugt": "ult", "uge": "ule", "slt": "sgt", "sle": "sge", "sgt": "slt", "sge": "sle", "eq": "eq", "ne": "ne"}   # the same comparison with its operands exchanged
@@ -63,6 +66,7 @@ class Graph:
         key = (op, w, tuple(args), tuple(numbers))
         i = self.index.get(key)
         if i is None:
+            if op in ("add", "sub", "mul") and len(args) != 2: raise ValueError(f"{op} of {len(args)} sides")   # only two of them would count
             if self.room is not None and op != "const":
                 if not self.room: raise Full
                 self.room -= 1
@@ -495,8 +499,39 @@ class Graph:
                 found = self.table(whole, few[0], few[2])
                 if held is not None: found = [x & ones(self.width(node)) for x in found if x >> self.width(node)]
                 if found: low, high = max(low, min(found)), min(high, max(found))
+            elif found := self.picked(path, node): low, high = max(low, min(found)), min(high, max(found))
             self.ranges[key] = (low, high) if low <= high else (self.lowest(node), self.highest(node))   # nothing gets there
         return self.ranges[key]
+
+    def untouched(self, path, node, base, deep=FEW_CHOICES):
+        """where path is 1, node is still base: `if (n == 3) s <= 1; if (n == 7) s <= 0;` never gives s two values together"""
+        if node == base: return True
+        op, w, args, _ = self.nodes[node]; no = lambda c: self.never(self.both(path, c))   # noqa: E731
+        if not deep: return False
+        if op == "mux": return all(no(c) or self.untouched(path, x, base, deep - 1) for c, x in ((args[0], args[1]), (self.invert(args[0]), args[2])))
+        if w == 1 and op in ("and", "or"): return any(x == base or self.untouched(path, x, base, deep - 1) for x in args) and all(x == base or no(x if op == "or" else self.invert(x)) or self.untouched(path, x, base, deep - 1) for x in args)
+        return False
+
+    def picked(self, path, node):
+        """the values, where `path` is 1, of a node that is made only of numbers and of a few choices between them (`t = gap[i][l] ? i - 4 : i` under `if (t >= 0)`), whatever the conditions of the choices are made of; [] if it is not"""
+        def cut(top, stop):
+            """(the conditions of the choices that a node is made of, whether there is nothing else but numbers)"""
+            conds, seen, stack = set(), set(), [top]
+            while stack:
+                i = stack.pop(); op, _, args, _ = self.nodes[i]
+                if i in seen or op == "const" or i in stop: continue
+                seen.add(i)
+                if not args or op in ("aref", "memr") or len(seen) > 64: return conds, False
+                if op == "mux" and not stop: conds.add(args[0]); stack += args[1:]
+                else: stack += args
+            return conds, True
+        conds, plain = cut(node, ())
+        if not plain or not 0 < len(conds) <= FEW_CHOICES: return []
+        parts = [i for i in self.conditions(path) if cut(i, conds)[1]]; out = []
+        for bits in itertools.product((0, 1), repeat=len(conds)) if parts else ():
+            known = dict(zip(conds, bits))
+            if all(self.compute(i, known, None) for i in parts): out.append(self.compute(node, known, None))
+        return out
 
     def facts(self, path):
         """{node: (smallest, largest)} from the comparisons with a number that the path is made of, and {variable: [(first bit, bits, smallest, largest)]} for its pieces, and what `ranged` has found already"""
@@ -509,21 +544,21 @@ class Graph:
 
     def learn(self, bounds, node, low, high):
         """the node is between low and high, and so what it is made of"""
-        todo = [(node, low, high)]
+        todo = [(node, low, high, SUMS)]
         while todo:
-            i, low, high = todo.pop(); op, w, args, _ = self.nodes[i]; a, b = bounds.get(i, (0, ones(w))); low, high = max(a, low), min(b, high)
+            i, low, high, more = todo.pop(); op, w, args, _ = self.nodes[i]; a, b = bounds.get(i, (0, ones(w))); low, high = max(a, low), min(b, high)
             if low > high or op == "const" or (low, high) == (a, b) and i in bounds: continue
             a, b = bounds[i] = low, high
             if op == "concat":
                 for left, x in zip(range(len(args) - 1, -1, -1), reversed(args)):   # from the lowest bits. left: how many are above it (the same node may be there more than once)
                     n = self.width(x)
-                    if a >> n == b >> n: todo.append((x, a & ones(n), b & ones(n)))
-                    elif not left: todo.append((x, a, b))
+                    if a >> n == b >> n: todo.append((x, a & ones(n), b & ones(n), more))
+                    elif not left: todo.append((x, a, b, more))
                     a, b = a >> n, b >> n
-            elif op == "add" and len(args) == 2:
+            elif op == "add" and len(args) == 2 and more:
                 for x, y in (args, args[::-1]):
-                    if (k := self.value(y)) is not None and (a - k) >> w == (b - k) >> w: todo.append((x, a - k & ones(w), b - k & ones(w)))
-            elif op == "sub" and (k := self.value(args[1])) is not None and (a + k) >> w == (b + k) >> w: todo.append((args[0], a + k & ones(w), b + k & ones(w)))
+                    if (k := self.value(y)) is not None and (a - k) >> w == (b - k) >> w: todo.append((x, a - k & ones(w), b - k & ones(w), more - 1))
+            elif op == "sub" and more and (k := self.value(args[1])) is not None and (a + k) >> w == (b + k) >> w: todo.append((args[0], a + k & ones(w), b + k & ones(w), more - 1))
 
     def sure(self, path, true):
         """({node: (smallest, largest)}, {node: the same with a sign}) where a condition is true, or false. A path is the one before it and one condition more: what was found for that one is kept"""
@@ -550,7 +585,7 @@ class Graph:
                     elif op != "ne": sides[a] = (-(1 << w - 1), s - (op == "slt")) if op in ("slt", "sle") else (s + (op == "sgt"), (1 << w - 1) - 1)
             elif len(each) == 1: bounds, sides = each[0]
             elif each and op == ("and" if yes else "or"):
-                (one, first), (two, second) = sorted(each, key=lambda x: -len(x[0])); bounds, sides = dict(one), dict(first)
+                (one, first), (two, second) = sorted(each, key=lambda x: -len(x[0])); bounds, sides = dict([*one.items()][-MAX_FACTS:]) if len(one) > 2 * MAX_FACTS else dict(one), dict([*first.items()][-MAX_FACTS:]) if len(first) > 2 * MAX_FACTS else dict(first)
                 for k, x in two.items(): self.learn(bounds, k, *x)
                 for k, (a, b) in second.items(): c, d = sides.get(k, (a, b)); sides[k] = max(a, c), min(b, d)
             elif each:   # one of these: what is true in both of them

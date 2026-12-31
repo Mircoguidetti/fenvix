@@ -1,0 +1,2 @@
+module k02 (input clk, arst, en, se, input [7:0] d, output reg [7:0] q, output reg [3:0] c, output reg [7:0] p); reg l; always @(clk or en or se) if (~clk) l = en | se; wire g = clk & l;
+always @(posedge g or posedge arst) if (arst) q <= 8'h55; else q <= q ^ d; always @(posedge clk or posedge arst) begin if (arst) c <= 0; else if (en) c <= c + 1; end always @(posedge c[3] or posedge arst) if (arst) p <= 0; else p <= q; endmodule

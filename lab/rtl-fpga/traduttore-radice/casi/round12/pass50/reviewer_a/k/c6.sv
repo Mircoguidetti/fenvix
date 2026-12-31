@@ -1,0 +1,1 @@
+module t(input clk, rst_n, soft, input [3:0] a, output logic [3:0] q); logic sr; wire r = rst_n & ~sr; always_ff @(posedge clk or negedge rst_n) if (!rst_n) sr<=0; else sr<=soft; always_ff @(posedge clk or negedge r) case (r) 1'b0: q<='0; default: q<=a; endcase endmodule

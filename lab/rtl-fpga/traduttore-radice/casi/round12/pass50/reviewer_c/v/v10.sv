@@ -1,0 +1,1 @@
+module v10 (input logic clk, rst_n, v, input logic [2:0] a, b, input logic [15:0] d, e, output logic [15:0] y); logic [2:0] l; always_latch if (!clk) l[0] = v; always_latch if (clk) l[1] = l[0]; assign y = l; endmodule

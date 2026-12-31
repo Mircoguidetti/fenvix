@@ -1,0 +1,1 @@
+module p12(input logic clk, input logic up, input logic [7:0] d, input logic [2:0] n, output logic [63:0] q); always_ff @(posedge clk) q <= up ? {q[55:0], d} : {d, q[63:8]} ^ (64'(d) << (8 * n)); endmodule

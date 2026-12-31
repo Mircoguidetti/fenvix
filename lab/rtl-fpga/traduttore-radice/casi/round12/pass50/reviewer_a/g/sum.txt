@@ -1,0 +1,11 @@
+||| input [3:0] i, input [1:0] j, input [4:0] d ||| logic [8:0][-2:9][4:0] ||| X[i+j][4] = d; ||| for (int k=0;k<9;k++) if (int'({i+j})==k) X[k][4] = d;
+||| input [3:0] i, input [1:0] j, input [4:0] d ||| logic [8:0][11:0][4:0] ||| X[i+j][4] = d; ||| for (int k=0;k<9;k++) if (int'({i+j})==k) X[k][4] = d;
+||| input [3:0] i, input [1:0] j, input [4:0] d ||| logic [8:0][4:0] ||| X[i+j] = d; ||| for (int k=0;k<9;k++) if (int'({i+j})==k) X[k] = d;
+||| input [3:0] i, input [1:0] j, input [59:0] d ||| logic [8:0][11:0][4:0] ||| X[i+j] = d; ||| for (int k=0;k<9;k++) if (int'({i+j})==k) X[k] = d;
+||| input [3:0] i, input [1:0] j, input [3:0] c, input [4:0] d ||| logic [8:0][11:0][4:0] ||| X[i+j][c] = d; ||| for (int k=0;k<9;k++) for (int m=0;m<12;m++) if (int'({i+j})==k && c==m) X[k][m] = d;
+||| input [3:0] i, input [1:0] j, input [4:0] d ||| logic [8:0][3:0][4:0] ||| X[i+j][2] = d; ||| for (int k=0;k<9;k++) if (int'({i+j})==k) X[k][2] = d;
+||| input [3:0] i, input [1:0] j, input [4:0] d ||| logic [15:0][3:0][4:0] ||| X[i+j][2] = d; ||| for (int k=0;k<16;k++) if (int'({i+j})==k) X[k][2] = d;
+||| input [3:0] i, input [1:0] j, input [2:0] c, input [4:0] d ||| logic [15:0][5:0][4:0] ||| X[i+j][c] = d; ||| for (int k=0;k<16;k++) for (int m=0;m<6;m++) if (int'({i+j})==k && m==c) X[k][m] = d;
+||| input [3:0] i, input [4:0] d ||| logic [8:0][11:0][4:0] ||| X[i+4'd3][4] = d; ||| for (int k=0;k<9;k++) if (int'({i+4'd3})==k) X[k][4] = d;
+||| input [3:0] i, input [4:0] d ||| logic [8:0][11:0][4:0] ||| X[i-4'd3][4] = d; ||| for (int k=0;k<9;k++) if (int'({i-4'd3})==k) X[k][4] = d;
+||| input [3:0] i, input [4:0] d ||| logic [8:0][-2:9][4:0] ||| X[i-4'd3][4] = d; ||| for (int k=0;k<9;k++) if (int'({i-4'd3})==k) X[k][4] = d;

@@ -1,0 +1,1 @@
+module p05(input logic clk, rst_n, input logic [3:0] a, output logic [7:0] y, z); function automatic void add(ref logic [7:0] acc, input logic [7:0] v); acc += v; endfunction logic [7:0] t; always_comb begin t = 8'd1; for (int i = 0; i < 4; i++) if (a[i]) t = t + (8'd1 << i); y = t; end always_ff @(posedge clk or negedge rst_n) if (!rst_n) z <= '0; else z <= z + t; endmodule

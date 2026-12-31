@@ -1,0 +1,1 @@
+module q26(input logic clk, rst_n, input logic [7:0] in, output logic [7:0] out); reg [7:0] q, qn; always @(*) begin qn = q; if (in[0]) qn[3:0] = in[7:4]; if (in[1]) qn[7:4] = qn[3:0]; end always @(posedge clk or negedge rst_n) if (~rst_n) q <= #1 8'd0; else q <= #1 qn; assign #0 out = q; endmodule

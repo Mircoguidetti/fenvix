@@ -1,0 +1,22 @@
+# vectors with 3 and 4 dimensions, an index in the middle, or the first, past its end or below 0. y: form, e: right value (what is out is x: 0 here, only where the standard writes nothing)
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]] = 8'hff; y = $countones(v); end assign e = i[1:0] < 3 ? 8 : 0;
+||| logic [2:0][1:0][1:0][3:0] v; always_comb begin v = '0; v[i[1:0]][n[0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][2:0][2:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][i[3:2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 && i[3:2] < 3 ? 4 : 0;
+||| logic [1:0][2:0][2:0][3:0] v; always_comb begin v = '0; v[n[0]][1][i[3:2]] = 4'hf; y = $countones(v); end assign e = i[3:2] < 3 ? 4 : 0;
+||| logic [1:0][3:1][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] != 0 ? 4 : 0;
+||| logic [1:0][0:2][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][i[2]][1:0] = 2'h3; y = $countones(v); end assign e = i[1:0] < 3 ? 2 : 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][i[2]][n[2:1]] = 1; y = $countones(v); end assign e = i[1:0] < 3 ? 1 : 0;
+||| logic [2:0][1:0][3:0] v [2]; always_comb begin v = '{default: '0}; v[n[0]][i[1:0]][i[2]] = 4'hf; y = $countones(v[0]) + $countones(v[1]); end assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][3:0] v [2][3]; always_comb begin y = 0; foreach (v[j, k]) v[j][k] = 0; v[n[0]][i[1:0]][i[2]] = 4'hf; foreach (v[j, k]) y += $countones(v[j][k]); end assign e = i[1:0] < 3 ? 4 : 0;
+||| typedef struct packed { logic [2:0][1:0][3:0] m; logic [3:0] t; } s_t; s_t [1:0] v; always_comb begin v = '0; v[n[0]].m[i[1:0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 4 : 0;
+||| typedef struct packed { logic [3:0] t; logic [2:0][1:0][3:0] m; } s_t; s_t v; always_comb begin v = '0; v.m[i[1:0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; for (int j = 0; j < 2; j++) v[j][i[1:0]][i[2]] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 8 : 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; for (int j = 0; j < 2; j++) for (int k = 0; k <= 3; k++) v[j][k][i[2]] = 4'hf; y = $countones(v); end assign e = 24;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; v[1][3][i[2]] = 4'hf; v[0][3][i[2]] = 4'hf; y = $countones(v); end assign e = 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; for (int j = -1; j < 2; j++) v[1][j][i[2]] = 4'hf; y = $countones(v); end assign e = 8;
+||| logic [1:0][2:0][1:0][3:0] v; function automatic logic [3:0] f(input logic [1:0][2:0][1:0][3:0] q, input logic [1:0] k); q = '0; q[1][k][0] = 4'hf; return $countones(q); endfunction assign y = f('0, i[1:0]); assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][2:0][1:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0]][0 +: 1] = 4'hf; y = $countones(v); end assign e = i[1:0] < 3 ? 4 : 0;
+||| logic [1:0][2:0][3:0] v; always_comb begin v = '0; v[n[0]][i[1:0] -: 2] = 8'hff; y = $countones(v); end assign e = i[1:0] == 0 || i[1:0] == 3 ? 4 : 8;
+||| logic [3:0][2:0][4:0] v; always_comb begin v = '0; v[n[1:0]][i[1:0]][s[2:0]] = 1; y = $countones(v); end assign e = i[1:0] < 3 && s[2:0] < 5;

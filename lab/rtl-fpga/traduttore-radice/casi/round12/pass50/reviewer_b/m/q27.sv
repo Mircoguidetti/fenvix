@@ -1,0 +1,1 @@
+module q27(input clk, input [3:0] a, b, output [3:0] y); wire [3:0] c, g, p; genvar i; assign g = a & b, p = a ^ b; assign c[0] = 1'b0; generate for (i = 1; i < 4; i = i + 1) begin assign c[i] = g[i-1] | p[i-1] & c[i-1]; end endgenerate assign y = p ^ c; endmodule

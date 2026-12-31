@@ -1,0 +1,2 @@
+module t(input logic clk, input logic [255:0][31:0] x, input logic [255:0][4:0] s, output logic [255:0][31:0] y, output logic [255:0][5:0] z); function automatic logic [37:0] f(input logic [31:0] a, input logic [4:0] k); logic [5:0] l; logic [31:0] b; l = 32; for (int i = 31; i >= 0; i--) if (a[i]) begin l = 31 - i; break; end b = a << l; for (int i = 0; i < 5; i++) if (k[i]) b = (b >> (1 << i)) | 32'(|(b & ((32'd1 << (1 << i)) - 1))); return {l, b}; endfunction
+ always_ff @(posedge clk) for (int i = 0; i < 256; i++) {z[i], y[i]} <= f(x[i], s[i]); endmodule

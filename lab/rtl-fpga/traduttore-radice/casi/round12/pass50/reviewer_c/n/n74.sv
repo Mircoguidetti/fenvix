@@ -1,0 +1,1 @@
+module n74 (input logic clk, rst_n, v, r, input logic [15:0] d, output logic [15:0] y); default clocking cb @(posedge clk); endclocking always_ff @(posedge clk) y <= d; assert property (v |=> r); endmodule

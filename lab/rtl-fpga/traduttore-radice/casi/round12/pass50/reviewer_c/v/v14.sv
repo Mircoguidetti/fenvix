@@ -1,0 +1,1 @@
+module v14 (input logic clk, rst_n, v, input logic [2:0] a, b, input logic [15:0] d, e, output logic [15:0] y); assign y[7:0] = d[7:0]; wire [7:0] u; pullup p [7:0] (u); assign u = v ? e[7:0] : 8'bz; assign y[15:8] = u; endmodule

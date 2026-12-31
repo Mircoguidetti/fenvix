@@ -1,0 +1,3 @@
+module k03 (input wr_clk, rd_clk, reset, input we, re, input [7:0] d, output reg [7:0] q, output reg f); reg [7:0] m [0:7]; reg [2:0] w, r; reg s1, s2; reg rr1, rr2;
+always @(posedge wr_clk or posedge reset) if (reset) {s1, s2} <= 2'b11; else {s1, s2} <= {1'b0, s1}; always @(posedge rd_clk or posedge reset) if (reset) {rr1, rr2} <= 2'b11; else {rr1, rr2} <= {1'b0, rr1};
+always @(posedge wr_clk or posedge s2) if (s2) w <= 0; else if (we) w <= w + 1; always @(posedge wr_clk) if (we) m[w] <= d; always @(posedge rd_clk or posedge rr2) if (rr2) begin r <= 0; q <= 0; end else if (re) begin r <= r + 1; q <= m[r]; end always @(posedge wr_clk or posedge s2) if (s2) f <= 0; else f <= w == 7; endmodule

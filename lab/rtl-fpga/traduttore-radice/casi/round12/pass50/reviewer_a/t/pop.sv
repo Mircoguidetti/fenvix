@@ -1,0 +1,1 @@
+module t #(parameter N=4096)(input clk, input [N-1:0] a, output logic [12:0] c, output logic [N-1:0] g, output logic [12:0] f); always_comb begin c='0; for (int i=0;i<N;i++) c+=13'(a[i]); g[N-1]=a[N-1]; for (int i=N-2;i>=0;i--) g[i]=g[i+1]^a[i]; f=13'(N); for (int i=N-1;i>=0;i--) if (a[i]) f=13'(i); end endmodule

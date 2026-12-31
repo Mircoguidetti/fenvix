@@ -1,0 +1,1 @@
+typedef struct packed { logic [1:0] a; logic [2:0] c; } e_t; module w09(input logic clk, input logic [2:0] r, input logic [2:0] d, output e_t [4:0] t); always_ff @(posedge clk) begin t[r] <= '{a: 2'd1, c: d}; end endmodule
