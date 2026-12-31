@@ -1,0 +1,1 @@
+module jr05(input clk, input en, input [1:0] u, input [3:0] a, b, output logic [3:0] y); always_comb begin y = a; for (int i = 0; i < 4; i++) begin if (a > b) y[i] = b[i] ^ en; else begin if (en) y[i] = 1; break; end end end endmodule

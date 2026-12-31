@@ -1,0 +1,1 @@
+module k4(input struct packed {logic clk; logic rst;} cr, input [3:0] d, input en, output logic [3:0] q, p); always_ff @(posedge cr.clk) if (cr.rst) q <= 0; else q <= d; always_ff @(negedge cr.clk or posedge en) if (en) p <= 1; else p <= q; endmodule

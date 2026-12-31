@@ -1,0 +1,2 @@
+module sc00(input clk, input [31:0] d, output [31:0] q, output [31:0] r, output [15:0] z); wire [7:0] a [0:3], b [3:0]; logic [7:0] c [3:0], e [0:3]; assign {a[0], a[1], a[2], a[3]} = d; assign b = a; assign q = {b[3], b[2], b[1], b[0]}; always_ff @(posedge clk) begin c <= a; e[1:2] <= c[2:1]; e[0] <= c[0]; e[3] <= c[3]; end assign r = {e[0], e[1], e[2], e[3]}; ssc00 u(.x(a), .y(z)); endmodule
+module ssc00(input [7:0] x [3:0], output [15:0] y); assign y = {x[3], x[0]}; endmodule

@@ -1,0 +1,1 @@
+module jq03(input clk, input en, input [1:0] u, input [3:0] a, b, output logic [3:0] y); function automatic logic [3:0] f(input logic [3:0] a, b, input logic [1:0] u); logic [3:0] y; y = b; for (int i = 0; i < 4; i++) begin if (u != 2) y = y + a; else return i; end return y; endfunction assign y = f(a, b, u); endmodule

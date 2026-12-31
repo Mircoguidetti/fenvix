@@ -1,0 +1,1 @@
+module sc15(input clk, input [7:0] a, output logic [7:0] q, output logic [7:0] p); wire [7:0] #0 w = a; reg [7:0] r; always @(posedge clk) r = a; always @(posedge clk) q <= r; always @(negedge clk) p <= r; endmodule

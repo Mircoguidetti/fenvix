@@ -59,7 +59,9 @@ def uncut(n, w):
     if w["type"] != "SEL" or number(w["lsbp"][0]) != 0: return w
     x = y = w["fromp"][0]; op = n["type"]
     if op == "VARREF": return x if x["type"] == "VARREF" and x["name"].split(".")[-1] == n["name"] else w
-    if op == "MEMBERSEL": return x if x["type"] in ("SEL", "STRUCTSEL") else w
+    if op == "MEMBERSEL":   # `s.g.f`, `m[i].f`: Verilator has one selection for each step of the name, and the cut is one more
+        while n["type"] in ("MEMBERSEL", "SELBIT") and y["type"] in ("SEL", "STRUCTSEL", "ARRAYSEL"): n, y = n["fromp"][0], y["fromp"][0]
+        return w if n["type"] in ("MEMBERSEL", "SELBIT") else x
     while op == "SELBIT" and n["type"] == "SELBIT" and y["type"] == "ARRAYSEL": n, y = n["fromp"][0], y["fromp"][0]
     return x if op == "SELBIT" and n["type"] == y["type"] == "VARREF" else w   # `z[c][0]` is one bit by itself
 
@@ -106,7 +108,8 @@ class Index:
             elif to.get("type") == "BASICDTYPE": raise Unknown
             if not size and to.get("type") and not to["type"].endswith("DTYPE"): size = self.bits(w)   # `$clog2(N)'(x)`, `(W + 1)'(x)`: Verilator has worked it out. Without more bits than x has, x is worth the same
             if not size or size > 64: raise Unknown
-            if w["type"] == "SEL" and not number(w["lsbp"][0]) and w["fromp"][0]["type"] != "VARREF" or w["type"] == "SEL" and self.bits(w) == size and n.get("lhsp", [{}])[0].get("type") not in ("SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS", "MEMBERSEL"): w = w["fromp"][0]
+            if n.get("lhsp", [{}])[0].get("type") == "MEMBERSEL": w = uncut(n["lhsp"][0], w)
+            elif w["type"] == "SEL" and not number(w["lsbp"][0]) and w["fromp"][0]["type"] != "VARREF" or w["type"] == "SEL" and self.bits(w) == size and n.get("lhsp", [{}])[0].get("type") not in ("SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS", "MEMBERSEL"): w = w["fromp"][0]
             a, s, f = self.standard((n.get("lhsp") or n["fromp"])[0], w); x = self.wider(f(max(a, size), s), max(a, size), size, False); sign = sign if to.get("type") in ("BASICDTYPE", "REFDTYPE") else s; return size, sign, lambda to, t: self.wider(x, size, to, t and sign)
         if op == "CONST" or op == "VARREF" and w["type"] == "CONST":
             m = re.fullmatch(r"\?32\?(s?)h[0-9a-f]+|(\d+)'(s?)h[0-9a-f]+", (n if op == "CONST" else w).get("name", ""))
@@ -173,7 +176,7 @@ class Index:
 
     def tried(self, run, budget, near=None):
         """(what `run` gives for the values of the leaves, True if it has been tried with all of them). near: numbers that are tried in any case, where a condition has to be true: there two leaves are also given the same value. With all the values when they are few, otherwise from some places by chance, one leaf at a time, and on both sides of where it starts to give something else"""
-        all_ = [[v & ones(w) for v in turns] if turns is not None else range(1 << w) for _, w, turns in self.leaves.values()]; sizes = [x.stop if isinstance(x, range) else len(x) for x in all_]; many = math.prod(sizes); out = set()   # len() of a range stops at 63 bits
+        all_ = [turns if turns.__class__ is range and turns[:1] == range(1) and turns.step == 1 else [v & ones(w) for v in turns] if turns is not None else range(1 << w) for _, w, turns in self.leaves.values()]; sizes = [x.stop if isinstance(x, range) else len(x) for x in all_]; many = math.prod(sizes); out = set()   # len() of a range stops at 63 bits
         if many <= EXHAUSTIVE and budget[0] >= many: budget[0] -= many; return {x for v in itertools.product(*all_) for x in run(*v)}, True
         r = random.Random("index")
         for _ in range(STARTS):

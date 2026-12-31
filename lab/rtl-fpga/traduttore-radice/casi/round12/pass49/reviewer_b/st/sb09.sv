@@ -1,0 +1,1 @@
+module sb09(input clk, input rst, input [7:0] a, output logic [7:0] q, output logic [3:0] c); always_ff @(posedge clk, posedge rst) if (rst) c <= '0; else unique case (a[1:0]) 0: c <= c + 1; 1: c <= c - 1; 2, 3: c <= c; endcase always_comb priority casez (a) 8'b1???????: q = 7; 8'b01??????: q = 6; 8'b0?1?????: q = 5; default: q = 0; endcase endmodule

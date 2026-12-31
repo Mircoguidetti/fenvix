@@ -1,0 +1,1 @@
+module sa24(input clk, input [7:0] d, input [2:0] s, output logic [7:0] q, output logic o); wire [7:0] w; assign w = 8'b1 << s; bufif1 b0(o, d[0], s[0]); bufif0 b1(o, d[1], s[0]); always_ff @(posedge clk) q <= w; endmodule

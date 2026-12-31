@@ -1,0 +1,1 @@
+module jr08(input clk, input en, input [1:0] u, input [3:0] a, b, output logic [3:0] y); always_comb begin : c y = a; if (en && a != 0) begin y = b; if (a == 0) y = 7; else if (a != 0) y = b + 1; else disable c; y = y + 1; end end endmodule

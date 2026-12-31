@@ -1,0 +1,8 @@
+//C clk=2
+module u_g_pos8(input clk, input [7:0] c, input [0:0] a, input [2:0] s, t, input [8:0] d, e, output logic [8:0] q, y, output logic [3:0] z);
+  logic [1:0][8:0] m; logic [8:0] n;
+  function automatic logic [3:0] f(input logic [7:0] x, input logic [3:0] y); f = y; for (int i = 0; i < 4; i++) if (x[i]) f[i] = ~y[3 - i]; endfunction
+  always_comb begin for (int i = 0; i < 2; i++) m[i] = '1;
+    for (int i = 0; i < 2; i++) begin case (t[1:0]) 0: case (t[1:0]) 0: m[1][(4 * s[0] + 2) +: 1] = e[0 +: 1]; 1, 2: begin m[a][t +: 1] = m[1][4 +: 1]; m[i][(4 * s[1:0] + 1) +: 3] = ~m[a][(1 * s[1:0]) +: 3]; end default: ; endcase 1, 2: begin case (t[1:0]) 0: m[0][(4 * t[1:0]) +: 4] = m[0][(s[0] ? 4 : 2) +: 4]; 1, 2: begin m[1][(7 - s[0] * 4) +: 2] = ~m[i][7 +: 2]; m[i][(3 * t[1:0] + 1) +: 1] = ~m[1][8 +: 1]; end default: m[i][(t[2] ? 4 : 0) +: 3] = m[1][3 +: 3]; endcase case (s[1:0]) 0: m[1][(3 * s[0] + 0) +: 3] = m[i][6 +: 3]; 1, 2: begin m[a][(1 * t[0] + 3) +: 2] = m[a][7 +: 2]; m[a] = d; end default: ; endcase end default: if (c[1] & ~c[2]) begin case (s[1:0]) 0: m[a][(1 * s[0] + 3) +: 3] = 3'(f(c, m[i][0 +: 4])); 1, 2: begin m[a][6 +: 2] = m[0][6 +: 2]; m[i][(5 - t[0] * 5) +: 4] = d[3 +: 4]; end default: m[i][(s[1] ? 2 : 0) +: 1] = 1'(f(c, m[i][1 +: 4])); endcase if (i == a) begin m[0][(t[1] ? 5 : 2) +: 4] = e[0 +: 4]; m[1][(2 * s[1:0]) +: 3] = m[i][(s[0] ? 6 : 4) +: 3]; end end else begin if (s[2]) continue; end endcase m[1][(s[2] ? 2 : 1) +: 2] = 2'(f(c, m[0][(1 * s[0] + 2) +: 4])); m[0][(4 * s[0] + 1) +: 3] = m[0][5 +: 3]; m[i] = e; end end
+  assign y = m[a]; always_ff @(posedge clk) q <= m[0] ^ m[1]; assign z = m[1][(1 * t[0] + 1) +: 4];
+endmodule

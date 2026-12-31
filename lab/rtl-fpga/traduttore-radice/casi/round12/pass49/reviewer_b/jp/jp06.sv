@@ -1,0 +1,1 @@
+module jp06(input clk, input push, full, input [3:0] w, d, output logic [3:0] y); function automatic logic [3:0] f(input logic p, u, input logic [3:0] w, d); if (p) begin if (p) begin if (u) return w; else return d; end end return w ^ d; endfunction assign y = f(push, full, w, d); endmodule

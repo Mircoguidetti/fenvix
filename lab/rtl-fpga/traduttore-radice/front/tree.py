@@ -1,5 +1,6 @@
 """The circuit as Verilator has read it: its own tree after the pass "active", where modules, functions, parameters, widths, `case`, tri-states and
 unknown values are already decided and every process stands under what starts it. Verilator is not changed: the tree comes from its option --dumpi-tree-json."""
+import gc
 import glob
 import itertools
 import json
@@ -81,6 +82,11 @@ def reached(t, name):
 EQUAL = {"CONST", "VARREF", "CCAST", "EQ", "NEQ", "COND", "AND", "OR", "XOR", "NOT", "NEGATE", "ADD", "SUB", "MUL", "SEL", "WORDSEL", "ARRAYSEL", "CONCAT", "EXTEND", "SHIFTL", "SHIFTR", "GT", "GTE", "LT", "LTE", "REDOR", "REDAND", "REDXOR"}   # expressions that nobody looks for by their address
 
 
+def unspaced(path):
+    """a tree of Verilator without the spaces before each line: they are half of the file, or more, and nearly all of it where each stage of a network is inside the one before (1,300 MB for a rotator of 512 lanes)"""
+    with open(path) as h: return "".join(iter(lambda: "".join(map(str.lstrip, itertools.islice(h, 9999))), ""))
+
+
 def dumped(folder, name, once=()):
     """the tree after this pass. once: of the nodes of these types that are equal, with all that they have inside, and that differ only in their address, one is kept, and it is in more than one place of the tree: a table in a
     module that is there hundreds of times (the S-box of a cipher) is, in the C++ of -O0, hundreds of chains of `if` that are all the same"""
@@ -93,8 +99,10 @@ def dumped(folder, name, once=()):
         for k in ("loc", "type", "dtypep", "name", "varp"):
             if k in n and n[k].__class__ is str: n[k] = same(n[k], n[k])
         return whole.setdefault((*n, *(tuple(map(id, v)) if v.__class__ is list else v for k, v in n.items() if k != "addr")), n) if n.get("type") in once else n   # what is inside is already there once, and stays as long as `whole` does
-    with open(found[0]) as h: text = "".join(iter(lambda: "".join(map(str.lstrip, itertools.islice(h, 9999))), ""))   # half of the file, or more, is the spaces before each line
-    return json.loads(text, object_hook=shared)
+    text, on = unspaced(found[0]), gc.isenabled(); gc.disable()   # the collector looks for what holds itself: in a tree there is nothing like that, and it would go through millions of nodes again and again
+    try: return json.loads(text, object_hook=shared)
+    finally:
+        if on: gc.enable()
 
 
 def last(folder, once=()):
@@ -179,7 +187,7 @@ class Shape:
 
 
 class Tree:
-    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = casts = turns = loops = places = copies = outlines = inner = given = made = falls = fell = None   # what is worked out only when it is needed
+    forgotten = left = source = unsure = narrow = after = plain = text = selects = wide = casts = turns = loops = places = copies = outlines = inner = around = given = made = falls = fell = None   # what is worked out only when it is needed
     powers = {}   # see last
 
     def __init__(self, root, last=False):

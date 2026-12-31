@@ -117,6 +117,7 @@ class Netlist:
         self.looped = set()   # wires of a loop of logic, that keep their value like a latch
         self.starts_of, self.by_index, self.touched, self.ends = (None, {}), None, {}, {}   # ends: what `driven` has worked out
         self.olds = {}   # {variable: Old}
+        self.made_of, self.elements_of, self.needs = {}, {}, {}   # needs: see `needed_for`; {(variable, element): what its process makes it of}; {((variable, element), array): elements}: see `elements_behind`
         self.steady = {}   # {(name, place where it is declared): what `one_value` says of its copies}
         self.fine, self.latches, self.read_latches, self.checked, self.fates, self.push_memo, self.wires, self.looked = False, set(), set(), set(), None, {}, {}, {}
         for a in tree.active: self.sort(a)
@@ -255,7 +256,7 @@ class Netlist:
             if vs: out.append((f"a register that an `initial` writes with <=, and a clocked process, or the `initial` itself, with <= in a loop that Verilator leaves as a loop{'' if models is None else ' with public variables'}: it writes only the last round: {first(self.names[v] for v in vs)}", vs, models))
         if again: out.append((f"a register written with <= and read again in a loop that Verilator leaves as a loop: its pass `life-post` may write it at once, and the next round reads the new value: {first(self.names[v] for v in again)}", again))
         stale = [(p, v) for p in self.edge if p.runner for v, w in p.runner.after.items() if w and v not in p.runner.writes and w.keys() & (self.seen_through({v}) - {v})]
-        middle = [(p, v) for p in self.comb if p.runner and (again := {x for x, k in p.runner.puts.items() if len(k) > 1}) for v in p.runner.looks if v not in p.runner.writes and (found := again & (self.seen_through({v}, exact=True) - {v})) and p.runner.between(v, found, functools.partial(self.elements_behind, v))]
+        middle = [(p, v) for p in self.comb if p.runner and (again := {x for x, k in p.runner.puts.items() if len(k) > 1}) for v in p.runner.looks if v not in p.runner.writes and (found := again & (self.seen_through({v}, exact=True) - {v})) and p.runner.between(v, found, self.elements_behind)]
         if middle: out.append((f"a wire that a process reads between two = to something that the wire is made of: the pass `dfg` of Verilator 5.054 may put the logic of the wire in its place, and give the value of the first one: {first({f'{self.names[v]} at {place(p.node)}' for p, v in middle})}", written(p for p, _ in middle), {""}))
         before = [(p, v) for p in self.edge if p.runner and (mine := {x for x, k in p.runner.kinds.items() if "=" in k and x in self.names}) for v, w in p.runner.after.items() if v in self.by_variable and v not in p.runner.writes and any(v in self.reaches(x) for x in mine - w.keys() - {v})]
         if before: out.append((f"a wire that a clocked process reads before it writes with = something that the wire is made of: the pass `split` of Verilator may cut the process in two and run the second part first, and give the new value: {first({f'{self.names[v]} at {place(p.node)}' for p, v in before})}", written(p for p, _ in before), {""}))
@@ -764,29 +765,39 @@ class Netlist:
             if v in seen: continue
             seen.add(v)
             for p in self.by_variable.get(v, ()) if v not in stops else ():
-                if exact and p.runner and p.end and v in {*p.end.now, *p.end.array_now}: todo += self.needed_for(p, v)
+                if exact and p.runner and p.end and (v in p.end.now or v in p.end.array_now): todo += self.needed_for(p, v)
                 elif id(p) not in opened: opened.add(id(p)); todo += self.written(p.node, "RD") - self.its_own(p)   # whatever it writes, it reads the same things
         return seen
 
-    def elements_behind(self, v, x):
-        """the elements of array x that variable v is made of, through logic; None if it may be any of them"""
-        g, seen, todo = self.g, set(), [(v, None)]
+    def elements_behind(self, start, x):
+        """the elements of array x that a variable, or one of its elements, is made of, through logic; None if it may be any of them. start: (variable, element or None)"""
+        if (start, x) not in self.elements_of: self.elements_of[start, x] = self.look_behind(start, x)
+        return self.elements_of[start, x]
+
+    def look_behind(self, start, x):
+        g, seen, todo = self.g, set(), [start]
         while todo:
             at = todo.pop()
             if at in seen: continue
             seen.add(at); y, k = at
             if y == x and k is None or len(seen) > 5000: return None
-            for p in self.by_variable.get(y, ()):
-                if not p.end: return None
-                for i in {i for e in [*([p.end.now[y]] if y in p.end.now else ()), *(e for w in p.end.array_now.get(y, ()) if k is None or g.value(w.address) in (k, None) for e in (w.cond, w.address, w.data))] for i in g.support(e)}:
-                    op, _, _, z = g.nodes[i]
-                    if op == "ref": s = self.shape(z[0]); todo.append((z[0], z[1] // s.width if s.dims and g.width(i) <= s.width else None))
-                    elif op == "aref": todo.append((z[0], None))
+            if at not in self.made_of:   # the same for every process that asks
+                found = set()
+                for p in self.by_variable.get(y, ()):
+                    if not p.end: return None
+                    for i in {i for e in [*([p.end.now[y]] if y in p.end.now else ()), *(e for w in p.end.array_now.get(y, ()) if k is None or g.value(w.address) in (k, None) for e in (w.cond, w.address, w.data))] for i in g.support(e)}:
+                        op, _, _, z = g.nodes[i]
+                        if op == "ref": s = self.shape(z[0]); found.add((z[0], z[1] // s.width if s.dims and g.width(i) <= s.width else None))
+                        elif op == "aref": found.add((z[0], None))
+                self.made_of[at] = found
+            todo += self.made_of[at] - seen
         return {k for y, k in seen if y == x}
 
     def needed_for(self, p, v):
         """the variables that make what process p gives to v"""
-        g, end = self.g, p.end; return {g.nodes[i][3][0] for x in [*([end.now[v]] if v in end.now else ()), *(y for x in end.array_now.get(v, ()) for y in (x.cond, x.address, x.data))] for i in g.support(x) if g.nodes[i][0] in ("ref", "aref")} - {v}
+        g, end = self.g, p.end; known = self.needs.get((end, v))   # asked again for each process that reads something made of it
+        if known is None: known = self.needs[end, v] = {g.nodes[i][3][0] for x in [*([end.now[v]] if v in end.now else ()), *(y for x in end.array_now.get(v, ()) for y in (x.cond, x.address, x.data))] for i in g.support(x) if g.nodes[i][0] in ("ref", "aref")} - {v}
+        return known
 
     @staticmethod
     def its_own(p): r = p.runner; return r.writes.keys() - r.reads - r.halfway - r.elsewhere if r else set()   # what process p always writes before it reads it, as the variable of a loop: nothing comes in through it
@@ -997,14 +1008,27 @@ class Netlist:
 
         inside = lambda n: [x for y in n.values() if isinstance(y, list) for x in y if isinstance(x, dict) and "type" in x]   # noqa: E731
 
+        def zeros(n):
+            """how many of the last bits of a position are certainly 0: `{i, 2'd0}`, `i << 2`"""
+            x, k = n["type"], standard.number(n) if n["type"] == "CONST" else None
+            if x == "CONST": return 64 if k == 0 else (k & -k).bit_length() - 1 if k else 0
+            if x == "EXTEND" or x == "SEL" and standard.number(n["lsbp"][0]) == 0: return zeros(n["lhsp" if x == "EXTEND" else "fromp"][0])
+            if x == "SHIFTL": return zeros(n["lhsp"][0]) + (standard.number(n["rhsp"][0]) or 0)
+            if x == "CONCAT": k = zeros(n["rhsp"][0]); return k if k < size(n["rhsp"][0]) else size(n["rhsp"][0]) + zeros(n["lhsp"][0])
+            return min(zeros(n[y][0]) for y in ("lhsp", "rhsp")) if x in ("ADD", "OR", "SUB") else max(zeros(n[y][0]) for y in ("lhsp", "rhsp")) if x == "MUL" else 0
+
         def place(n):
-            """(first bit, how many) of a selection at fixed places of v, or None"""
-            low, w = 0, size(n)
+            """(first bit, how many, True) of a selection of v at a fixed place, or None. False: it is somewhere there, `s[1][i]`"""
+            low, w, exact = 0, size(n), True
             while n["type"] in ("SEL", "ARRAYSEL"):
                 k = fixed(n["lsbp" if n["type"] == "SEL" else "bitp"][0])
-                if k is None or not size(n): return None
-                low += k * (1 if n["type"] == "SEL" else size(n)); n = n["fromp"][0]
-            return (low, w) if w and n["type"] == "VARREF" and v in (n["varp"], n.get("varScopep")) else None
+                if not size(n): return None
+                if k is None:   # `s[1][i]` is by now `s[{1, i}]`
+                    unit = 1 if n["type"] == "SEL" else size(n); a, b = standard.span(self.tree, n["lsbp" if n["type"] == "SEL" else "bitp"][0], lambda *_: None); whole = size(n["fromp"][0]); b -= (b - a) % (1 << min(zeros(n["lsbp" if n["type"] == "SEL" else "bitp"][0]), 64))
+                    low, w, exact = (low + a * unit, w + (b - a) * unit, False) if 0 <= a and b * unit + low + w <= whole else (0, whole, False)
+                else: low += k * (1 if n["type"] == "SEL" else size(n))
+                n = n["fromp"][0]
+            return (low, w, exact) if w and n["type"] == "VARREF" and v in (n["varp"], n.get("varScopep")) else None
 
         def look(n, done):
             """goes through n as it runs; done: the bits that are certainly written there. Returns those that are after it"""
@@ -1012,7 +1036,9 @@ class Netlist:
             if kind in ("FUNCREF", "TASKREF", "CCALL", "METHODCALL"): raise Stop(kind)
             if kind in ("SEL", "ARRAYSEL", "VARREF"):
                 where = place(n)
-                if where: x = (1 << where[1]) - 1 << where[0]; found[0] |= x; found[1] |= x & own & ~done
+                if where:
+                    x = (1 << where[1]) - 1 << where[0]; found[0] |= x; found[1] |= x & own & ~done
+                    while not where[2] and n["type"] != "VARREF": look(n["lsbp" if n["type"] == "SEL" else "bitp"][0], done); n = n["fromp"][0]
                 elif kind == "VARREF": found[1] |= own if v in (n["varp"], n.get("varScopep")) else 0
                 else:
                     for x in inside(n): look(x, done)
@@ -1020,7 +1046,7 @@ class Netlist:
             if kind.startswith("ASSIGN") and n.get("lhsp"):
                 to = n["lhsp"][0]; where = place(to)
                 for x in n.get("rhsp", []): look(x, done)
-                if where: return done | (1 << where[1]) - 1 << where[0]
+                if where and where[2]: return done | (1 << where[1]) - 1 << where[0]
                 for x in walk(to):
                     if x["type"] in ("SEL", "ARRAYSEL"): look(x["lsbp" if x["type"] == "SEL" else "bitp"][0], done)
                 return done
@@ -2507,6 +2533,13 @@ class Netlist:
                 elif len(found) > 1: several.append(found); others = True
                 elif not found: others = True
             if len(roots) < 2 and not others: clocks |= set(roots); continue
+            tested = self.tested(p)
+            if tested:   # the usual way to write it: what the first `if` looks at is a reset, the one that nobody looks at is the clock, also when it is in the data
+                for found, reset in tested:
+                    if reset: resets |= set(found) if len(found) == 1 else set()
+                    elif len(found) == 1: clocks |= set(found)
+                    elif found: mixed.append(found)
+                continue
             read = {n for v in self.written(p.node, "RD") if self.tree.shape(self.tree.variables[v][1]["dtypep"]) and self.shape(v).width == 1 and not self.shape(v).dims
                     for n in {g.nodes[i][3][0] for i in g.support(self.free.resolve(g.make("ref", 1, (), (v, 0)))) if g.nodes[i][0] == "in" and g.width(i) == 1}}   # also through logic: a reset that a register may turn on, `rst_n & ~soft`
             if all(n in read for n in roots):   # data made with the clock (`clk ? p : d`): what is read as it is comes first
@@ -2518,6 +2551,26 @@ class Netlist:
         for found in mixed:   # a clock with an enable: one of its inputs is the clock
             if not clocks & set(found): clocks.add(next((n for n in found if re.search("cl?o?c?k", n, re.I)), found[0]))
         return clocks, resets - clocks
+
+    def tested(self, p):
+        """[(inputs of one bit that make what the process p starts on, whether it is a reset)], one for each: `if (!rst_n) ... else if (set) ... else ...` looks at all of them but the clock. [] if it is written in another way"""
+        g = self.g; leaves = lambda node: frozenset(i for i in g.support(node) if g.nodes[i][0] in ("in", "ref", "var"))   # noqa: E731
+        senses = {}
+        for s in p.senses:
+            if s.kind == "CHANGED": return []
+            senses.setdefault(leaves(self.signal(self.free, s)), False)
+        todo = p.node.get("stmtsp", [])[:1]
+        while todo and sum(not x for x in senses.values()) > 1:
+            n = todo.pop(); op = n["type"]
+            if op == "BEGIN": todo = n.get("stmtsp", [])[:1]; continue
+            if op.startswith("ASSIGN") and n.get("rhsp"): todo = n["rhsp"][:]; continue
+            if op not in ("IF", "COND", "AND"): break   # Verilator writes `if (!r) q <= 0; else q <= d` as `q <= r ? d : 0`, or `r & d`
+            conds = [n[k][0] for k in ("lhsp", "rhsp") if n[k][0]["type"] in ("VARREF", "NOT")] if op == "AND" else n["condp"]
+            looked = {leaves(self.free.resolve(g.make("ref", 1, (), (v, 0)))) for c in conds for v in self.written(c, "RD") if self.shape(v) and self.shape(v).width == 1 and not self.shape(v).dims}
+            for x in senses: senses[x] = senses[x] or x in looked
+            todo = next((b[:] for k in ("elsesp", "thensp", "elsep", "thenp", "rhsp", "lhsp") if len(b := n.get(k, [])) == 1 and b[0]["type"] in ("IF", "COND", "AND")), [])
+        if sum(not x for x in senses.values()) != 1 or not any(senses.values()): return []
+        return [(sorted({g.nodes[i][3][0] for i in x if g.nodes[i][0] == "in" and g.width(i) == 1}, key=str), reset) for x, reset in senses.items()]
 
     def root(self, node):
         """[input] if a 1 bit node is an input or its inverse, otherwise []"""

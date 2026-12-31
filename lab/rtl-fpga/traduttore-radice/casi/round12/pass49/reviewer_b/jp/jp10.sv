@@ -1,0 +1,1 @@
+module jp10(input clk, input push, full, input [3:0] w, d, output logic [3:0] y); function automatic logic [3:0] f(input logic p, u, input logic [3:0] w, d); f = 1; case (w[1:0]) 2'd3: begin f = d; if (w[1:0] == 3) return f + 1; f = 2; end 2'd1: if (w[1:0] == 1) return d; default: ; endcase if (u) f = f + w; endfunction assign y = f(push, full, w, d); endmodule

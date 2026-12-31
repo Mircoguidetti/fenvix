@@ -1,0 +1,1 @@
+module sa08(input clk, input [7:0] d, output [7:0] q, output [7:0] e); logic [4:0][7:0] p; logic [4:0] v; assign p[0] = d, v[0] = d[0]; always_ff @(posedge clk) for (int i = 0; i < 4; i++) begin p[i+1] <= p[i]; v[i+1] <= v[i]; end assign q = p[4], e = v; endmodule

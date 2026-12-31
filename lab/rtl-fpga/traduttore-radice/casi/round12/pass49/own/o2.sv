@@ -1,0 +1,1 @@
+module o2(input clk, input [3:0] a, b, output logic [3:0] o); logic [2:0][3:0] s; logic [3:0] t; assign s[0] = a; assign s[2] = b; assign o = s[1] ^ t; always_comb begin t = '0; for (int i = 0; i < 4; i++) t[i] = s[i[1:0]][0] & b[i]; s[1] = a; end endmodule

@@ -1,0 +1,1 @@
+typedef struct {logic v; logic [7:0] d [4]; int c;} u_t; module sa09(input clk, input [7:0] d, input [1:0] a, output logic [7:0] q); u_t s; always_ff @(posedge clk) begin s.v <= 1; s.d[a] <= d; s.c <= s.c + 1; if (s.v) q <= s.d[~a] + s.c; end endmodule

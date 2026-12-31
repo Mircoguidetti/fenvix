@@ -1,0 +1,1 @@
+module sa07(input clk, input [7:0] d, output [7:0] q); reg [7:0] p [0:4]; always @* p[0] = d; genvar i; generate for (i = 0; i < 4; i = i + 1) begin : s always @(posedge clk) p[i+1] <= p[i] + i; end endgenerate assign q = p[4]; endmodule

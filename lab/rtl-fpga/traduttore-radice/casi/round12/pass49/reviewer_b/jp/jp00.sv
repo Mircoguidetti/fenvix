@@ -1,0 +1,1 @@
+module jp00(input clk, input push, full, input [3:0] w, d, output logic [3:0] y); function automatic logic [3:0] f(input logic p, u, input logic [3:0] w, d); logic [3:0] n; n = d; if (p && !u) begin n = w + 1; if (!u) return n ^ 4'd5; n = 4'd9; end return n; endfunction assign y = f(push, full, w, d); endmodule

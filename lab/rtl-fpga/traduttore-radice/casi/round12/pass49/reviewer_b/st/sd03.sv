@@ -1,0 +1,1 @@
+module sd03(input clk, we, input [9:0] a, input [31:0] d, output logic [31:0] q); logic [31:0] m [0:999]; logic [9:0] r; always_ff @(posedge clk) begin if (we && a < 1000) m[a] <= d; r <= a; end assign q = r < 1000 ? m[r] : '0; endmodule

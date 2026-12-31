@@ -1,0 +1,2 @@
+//TOP t
+module t(input clk, input [1:0] s, u, input g, input [31:0] a, b, output logic [127:0] y); logic [127:0] m [2]; for (genvar i=0;i<2;i++) always @* begin m[i][{1'b0,s[0],5'd0} +: 32] = a; m[i][{1'b0,~s[0],5'd0} +: 32] = b; end always @* begin m[0][{1'b1,s[1],5'd0} +: 32] = a; m[0][{1'b1,~s[1],5'd0} +: 32] = m[1][{1'b0,s[0],5'd0} +: 32]; end assign m[1][127:64] = 0; assign y = m[0] ^ m[1]; endmodule

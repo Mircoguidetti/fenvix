@@ -338,7 +338,7 @@ class Runner:
         - a value of 32 bits shifted left by 32 or more for a wider result (undefined in C++, 0 here);
         - `~(a != b) >> n` and `-(a != b) < c` on 32 bits, where Verilator 5.054 is wrong: in its C++ such a value is an `int`, and when it is negative ones come in from
           the left and it is less than zero (the standard wants a number without sign, as here)"""
-        self.junk, self.asked, self.made, self.led = junk, {}, (None, ()), {}   # asked: see `grown`; made: see `surely`; led: see `makes`
+        self.junk, self.asked, self.made, self.led, self.called, self.inside = junk, {}, (None, ()), {}, {}, {}   # asked: see `grown`; made: see `surely`; led: see `makes`; called: {name in the source: the variables that have it}, see `uncut`; inside: see `middle`
         self.tree, self.g, self.exits, self.steps = tree, graph, {}, 0
         self.writes = {}      # variable -> set of (low, width) that some path may write, in bits from the start of the variable
         self.columns = {}     # Netlist.columns
@@ -730,15 +730,19 @@ class Runner:
 
     def own(self, var): return lambda i: self.g.nodes[i][0] == "ref" and self.g.nodes[i][3][0] == var   # a leaf that is what var had before the process
 
-    def seen(self, var):
+    def seen(self, var, k=None):
+        """variable var is read; k: which element of it, when it is only one"""
         self.reads.add(var)
         if not isinstance(var, Local): was = self.after.setdefault(var, {}); was.update((v, self.moves) for v, k in self.kinds.items() if v not in was and "=" in k and not isinstance(v, Local))
-        if self.logic and not isinstance(var, Local) and (self.moves, self.side) not in self.looks.setdefault(var, [])[-1:]: self.looks[var].append((self.moves, self.side))
+        if self.logic and not isinstance(var, Local) and (self.moves, self.side, k) not in self.looks.setdefault(var, [])[-1:]: self.looks[var].append((self.moves, self.side, k))
 
     def between(self, var, others, parts):
-        """those of the others that are written with = before `var` is read and again after it, on the same path. parts: a function that gives the elements of one of them that `var` is made of, None for all"""
-        def puts(x): some = parts(x) if all(k is not None for *_, k in self.puts[x]) else None; return [(a, s) for a, s, k in self.puts[x] if some is None or k in some]   # `s[1] = u; s[2] = w;` with a w made of s[1]
-        return {x for x in others for old in [any(any(a <= b and together(s, u) for a, s, _ in self.puts[x]) and any(c > b and together(t, u) for c, t, _ in self.puts[x]) for b, u in self.looks[var])] if old and (now := puts(x)) and any(any(a <= b and together(s, u) for a, s in now) and any(c > b and together(t, u) for c, t in now) for b, u in self.looks[var])}
+        """those of the others that are written with = before `var` is read and again after it, on the same path. parts: a function that gives the elements of one of them that `var`, or its element k, is made of, None for all"""
+        def around(puts, b, u): return any(a <= b and together(s, u) for a, s, _ in puts) and any(c > b and together(t, u) for c, t, _ in puts)
+
+        def one(x, k):   # `s[1] = u; s[2] = w;` with a w made of s[1]; `o[0] = s[k][0]; o[1] = s[k][1];` where only s[k + 1] is made of o
+            some = parts((var, k), x); return self.puts[x] if some is None else [y for y in self.puts[x] if y[2] in some or some and y[2] is None]
+        return {x for x in others if any(around(one(x, k), b, u) for b, u, k in self.looks[var] if around(self.puts[x], b, u))}
 
     def array(self, n, st, writing=False):
         """(variable, address of the element) of an ARRAYSEL, whatever the number of dimensions"""
@@ -751,7 +755,7 @@ class Runner:
         if n["type"] != "VARREF": raise Stop(f"{place(n)}: element of a {n['type']}")
         var = self.variable(n); s = self.shape(var); index = index[::-1]
         if len(index) != len(s.dims): raise Stop(f"{place(n)}: {n['name']} used with {len(index)} indexes of {len(s.dims)}")
-        self.seen(var)
+        fixed = [*map(g.value, index)]; self.seen(var, None if None in fixed or any(i >= d for i, d in zip(fixed, s.dims)) else functools.reduce(lambda x, y: x * y[1] + y[0], zip(fixed, s.dims), 0))
         if self.logic and var in self.writes and var not in st.array_now: self.elsewhere.add(var)
         if len(index) == 1: address = self.shorter(index[0], s.dims[0])
         else:
@@ -806,13 +810,53 @@ class Runner:
             if here and not always and here["type"] == "VARREF" and (low := standard.number(index["lsbp"][0])) and (many := standard.taken_from(self.tree, n["loc"], low)):
                 a = self.expr(here, st); a = g.extract(a, low, min(many, g.width(a) - low))
                 if g.width(a) <= w or g.within(st.path, a)[1] < 1 << w: continue
+            if index["type"] == "CONST" and self.uncut(n, index, st): return
             if index["type"] == "CONST" and turns.fits(self.tree).get(n["loc"]): return   # a loop inside a function, whose index is already cut: its rounds are counted again in the tree where it is whole
             places.add(place(n)); return
+
+    def uncut(self, n, index, st):
+        """the index is a number that Verilator has already cut, and the source writes a variable there (`n = 0; for (...) begin up[n] = ~w[l]; n = 2 * n + 1 + w[l]; end`): what that is worth here has not lost any bit"""
+        whole = [x["fromp"][0] if x["type"] == "SEL" and standard.number(x["lsbp"][0]) == 0 else x for x, *_ in standard.cuts(self.tree)[n["loc"]]]; names = {x["name"].split(".")[-1] if x["type"] == "VARREF" else None for x in whole}
+        if len(names) != 1 or None in names: return False
+        if (name := names.pop()) not in self.called: like = re.compile(rf"(?:.*(?:\.|__))?{re.escape(name)}(?:_\d+)?"); self.called[name] = [v for v, (full, _) in self.tree.variables.items() if like.fullmatch(full)]
+        there = [self.g.value(st.now[v]) for v in self.called[name] if v in st.now]; return bool(there) and all(x == standard.number(index) for x in there)
+
+    def turned(self, n, st):
+        """the row and the bit are both in the position, and together they need more bits than it has: it starts again from 0"""
+        g, places = self.g, self.against.setdefault(standard.AROUND, set()); k, w, sides = n["lsbp"][0], self.width(n["lsbp"][0]), []
+        if place(n) in places or any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(k)): return
+        todo = [k]
+        while todo:
+            x = todo.pop()
+            if x["type"] == "EXTEND" and x["lhsp"][0]["type"] == "ADD": x = x["lhsp"][0]
+            if x["type"] == "ADD": todo += x["lhsp"], x["rhsp"]; todo[-2:] = [y[0] for y in todo[-2:]]
+            else: sides.append(self.expr(x, st))
+        if sum(map(g.highest, sides)) >> w == 0: return
+        whole = g.op("add", w + 4, [g.fit(x, w + 4) for x in sides]) if len(sides) > 1 else g.fit(sides[0], w + 4)
+        if g.within(st.path, whole)[1] >> w and not g.never(g.both(st.path, g.true(g.extract(whole, w, 4)))): places.add(place(n))
+
+    def middle(self, n, st, what):
+        """as `outside`, for an index that is not the last one (`v[r][j].v = 1`, `v[r][j][0]`): the position of n has in it the one of each of them, that has its own place"""
+        fields, g, places = standard.fields(self.tree), self.g, self.against.setdefault(standard.INNER[what], set())
+        if id(n) not in self.inside:
+            todo, found = [n["lsbp"][0]], []
+            while todo:
+                x = todo.pop()
+                if x["loc"] != n["loc"] and x["loc"] in fields and x["type"] != "CONST": found.append(x)
+                elif x["type"] in ("ADD", "EXTEND"): todo += [x[k][0] for k in ("lhsp", "rhsp") if x.get(k)]
+            self.inside[id(n)] = [x for x in found if not any(y["type"] in ("CCALL", "EXPRSTMT", "SAMPLED") for y in walk(x))]
+        for x in self.inside[id(n)]:
+            if place(n) in places: return
+            last = max(whole - many for whole, many, _ in fields[x["loc"]]); at = self.expr(x, st)
+            if g.highest(at) > last and g.within(here := self.here(st) if what == "read" else st.path, at)[1] > last and not g.never(g.both(here, g.op("ugt", 1, [at, g.const(last, g.width(at))]))): places.add(place(n))
 
     def outside(self, n, at, st, what):
         """n: bits that are written, or read (what), at: their position in the variable, or in the element of an array. Verilator, and this circuit, look only at the end of that, not at the end of the field.
         Gives back (first bit, end) of what holds them, if they are proven to stay inside of it"""
-        if not self.tree.folder or n["loc"] not in standard.fields(self.tree): return
+        if not self.tree.folder: return
+        if what == "write" and n["loc"] in standard.rows(self.tree): self.turned(n, st)
+        if standard.fields(self.tree): self.middle(n, st, what)
+        if n["loc"] not in standard.fields(self.tree): return
         g, places = self.g, self.against.setdefault(standard.INNER[what], set())
         if place(n) in places: return
         k = n["lsbp"][0]; found = standard.fields(self.tree)[n["loc"]]
@@ -954,7 +998,7 @@ class Runner:
                     k = g.value(self.expr(x["lsbp"][0], st))
                     if k is not None and k + x["widthConst"] > 1 << self.width(x["lsbp"][0]): self.against.setdefault(standard.PARTLY, set()).add(place(x))
             if g.value(c) is not None:
-                if n["condp"][0]["type"] != "CONST" and known != 1 and self.jumps(n): self.jumped.add(jump)   # the pass `dfg` does not know yet that only one path is possible, or none
+                if n["condp"][0]["type"] != "CONST" and self.jumps(n) and (known != 1 or self.jumps({"addr": (n["addr"], "else"), "type": "BEGIN", "stmtsp": n.get("elsesp", [])})): self.jumped.add(jump)   # the pass `dfg` does not know yet that only one path is possible, or none
                 return self.block(n.get("thensp" if g.value(c) else "elsesp", []), st)
             path = st.path
             here = self.side; self.sides += 1; which = self.sides; self.side = *here, (which, 1); a = self.block(n.get("thensp", []), st.copy(g.both(path, c)))

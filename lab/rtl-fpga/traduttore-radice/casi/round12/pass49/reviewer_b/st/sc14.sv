@@ -1,0 +1,1 @@
+module sc14(input clk, input [7:0] a, output logic [7:0] q, output logic [7:0] n); int cnt; bit [7:0] z; byte sb; shortint sh; longint lg; always_ff @(posedge clk) begin cnt <= cnt - 1; z <= z + a; sb <= sb + a; sh <= sb * 3; lg <= lg + sh; q <= cnt[7:0] ^ lg[15:8]; n <= sb > 0 ? sh[7:0] : lg[7:0]; end endmodule

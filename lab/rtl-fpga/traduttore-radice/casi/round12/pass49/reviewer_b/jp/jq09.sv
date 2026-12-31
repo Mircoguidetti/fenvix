@@ -1,0 +1,1 @@
+module jq09(input clk, input en, input [1:0] u, input [3:0] a, b, output logic [3:0] y); function automatic logic [3:0] f(input logic [3:0] a, b, input logic [1:0] u, input logic en); logic [3:0] r; r = a; if (a > b) begin r = r + 1; if (a > b) r = r ^ b; else return 5; end return r; endfunction assign y = f(a, b, u, en); endmodule

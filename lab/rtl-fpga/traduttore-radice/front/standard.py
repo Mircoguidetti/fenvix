@@ -2106,6 +2106,21 @@ def fields(t):
     return t.inner
 
 
+AROUND = "a row past the end of a vector of rows (`v[r][i] = d` with a `logic [2:0][4:0] v` and r = 3): the position has more bits than Verilator, and this circuit, keep, and a bit of another row is written; for the standard nothing is"
+
+
+def rows(t):
+    """the places of the bits of a row whose position in the whole vector may have more bits than Verilator gives it, from the tree of the pass `width`: each index by itself has all of its own"""
+    if t.around is None:
+        cuts(t); t.around = set(); w = t.wide
+        for x in alive(w, w.root):
+            if x["type"] != "SEL" or x["fromp"][0]["type"] != "SEL": continue
+            low = top = 0; f = x
+            while f["type"] == "SEL": a, b = place_of(w, f); low, top, f = min(low, a), top + b, f["fromp"][0]
+            if low >= 0 and top >> (width(w, f) - 1).bit_length(): t.around.add(x["loc"])
+    return t.around
+
+
 def arguments(t):
     """{(name, place) of an input of a function, or of a variable of its own: [the variables (name, place) that it is given, each time]}, from the tree of the pass `width`: later Verilator has already put the function where it is called"""
     if t.given is None:
@@ -2151,7 +2166,41 @@ def rounds(t, cells):
                 for x in inside:
                     if x.get("access") == "RD": t.turns[id(x)] = found; t.counted[id(x)] = range(start, found[1] + 1 if step > 0 else found[0] - 1, step) if None not in (start, end) else range(found[0], found[1] + 1)
 
-    given_there(t, cells)
+    given_there(t, cells); growing(t)
+
+
+def growing(t):
+    """the same for a variable with a sign, of 32 bits or more, that starts from 0 or more and to which only something with less than 16 bits is added (`p = 0; for (...) begin b[p +: 8] = s[i]; p = p + l[i]; end`): it is never less than 0"""
+    def order(n, first=True):
+        """(statement or read, whether every path goes through it) in the order in which they happen"""
+        if n["type"].startswith("ASSIGN") and n.get("lhsp"):
+            for k in ("rhsp", "lhsp"): yield from ((x, False) for x in walk(n[k][0]) if x["type"] == "VARREF" and not (k == "lhsp" and x is n[k][0]))
+            yield n, first; return
+        if n["type"] == "VARREF": yield n, False
+        for v in n.values():
+            for x in v if isinstance(v, list) else ():
+                if isinstance(x, dict): yield from order(x, first and n["type"] in ("ALWAYS", "FUNC", "TASK", "BEGIN", "INITIALAUTOMATICSTMT", "PROCEDURE", "JUMPBLOCK"))
+
+    def adds(n, v):
+        """how much is added to v, None if it is something else"""
+        if n["type"] == "VARREF" and n["varp"] == v: return 0
+        if n["type"] != "ADD": return None
+        for a, b in (("lhsp", "rhsp"), ("rhsp", "lhsp")):
+            if (more := adds(n[a][0], v)) is not None and 0 <= (r := span(t, n[b][0], lambda *_: None))[0] <= r[1] < 1 << 16: return more + r[1]
+        return None
+    everywhere = collections.Counter(x["varp"] for x in walk(t.root) if x["type"] in ("VARREF", "VARXREF") and "varp" in x)
+    for p in walk(t.root):
+        if p["type"] not in ("ALWAYS", "FUNC", "TASK"): continue
+        there = collections.defaultdict(list)
+        for x, first in order(p):
+            v = x if x["type"] == "VARREF" else x["lhsp"][0]
+            if v["type"] == "VARREF": there[v["varp"]].append((x, first))
+        for v, xs in there.items():
+            s = t.shape(t.at.get(v, {}).get("dtypep")); begins, always = xs[0]
+            if not s or s.dims or not 32 <= s.width <= 64 or not always or begins["type"] == "VARREF" or not positive(t, begins["lhsp"][0]) or everywhere[v] != len(xs): continue
+            writes = [x["rhsp"][0] for x, _ in xs if x["type"] != "VARREF"]; k = [number(x) for x in writes]
+            if k[0] is None or any(x["type"] == "VARREF" and x.get("access") != "RD" or x["type"] == "ASSIGNDLY" for x, _ in xs) or any((adds(x, v) if n is None else 0 if n < 1 << 16 else None) is None for x, n in zip(writes, k)): continue
+            for x in (y for x, _ in xs for y in ([x] if x["type"] == "VARREF" else walk(x["rhsp"][0])) if y["type"] == "VARREF" and y["varp"] == v): t.counted.setdefault(id(x), range(1 << s.width - 1))
 
 
 def given_there(t, cells):
@@ -2559,6 +2608,11 @@ def fallen(t):
     if t.falls is None:
         cuts(t); t.falls, t.fell, kept, sources, budget = [], {}, {}, {}, [ENOUGH]; modules = lambda root: [m for v in root.values() if isinstance(v, list) for m in v if isinstance(m, dict)]   # noqa: E731
         numbers = {m.get("name"): {x["name"]: number(x["valuep"][0]) for x in m.get("stmtsp", []) if x["type"] == "VAR" and x.get("isParam") and x.get("valuep") and number(x["valuep"][0]) is not None} for m in modules(t.wide.root)}
+        items = collections.defaultdict(dict)
+        for x in walk(t.wide.root):
+            if x["type"] == "ENUMITEM" and x.get("valuep"): items[x["name"]][x["valuep"][0].get("name")] = x["valuep"][0]
+        items = {name: next(iter(values.values())) for name, values in items.items() if len(values) == 1}   # a name that two `enum` give to two numbers says nothing
+        named = {m.get("name"): items | {x["name"]: x["valuep"][0] for x in walk(m) if x["type"] == "VAR" and x.get("isParam") and x.get("valuep") and number(x["valuep"][0]) is not None} for m in modules(t.wide.root)}
         for m, n in ((m, n) for m in modules(t.written()) for n in walk(m)):
             if n["type"] in ("SELBIT", "SELPLUS", "SELMINUS") and n.get("bitp"): sources.setdefault((m.get("name"), n["loc"]), []).append(n)
         for m in modules(t.wide.root):
@@ -2567,7 +2621,10 @@ def fallen(t):
             for x in taken:
                 if not (there := sources.get((m.get("name"), x["loc"]))): continue
                 turn = seen[x["loc"]]; seen[x["loc"]] += 1; k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
-                if k["type"] == "CONST" or id(x) not in living: continue
+                if id(x) not in living: continue
+                if k["type"] == "CONST" or k["type"] in ("EXTEND", "EXTENDS") and k["lhsp"][0]["type"] == "CONST":
+                    if all(elsewhere(t.wide, x, span(t.wide, k, lambda *_: None)[0] if k["type"] != "CONST" else number(k), y, named.get(m.get("name"), {})) for y in (there[turn:turn + 1] if len(there) == copies[x["loc"]] else there)): t.falls.append((x, {"number"}))
+                    continue
                 there = there[turn:turn + 1] if len(there) == copies[x["loc"]] else list({written_as(y): y for y in there}.values())   # each round of a `generate for` has its own numbers
                 key = x["type"], x["loc"], written_as(k), x["fromp"][0].get("dtypep"), x.get("dtypep"), written_as(there[0]) if len(there) == 1 else None, tuple((written_as(c), yes) for c, yes in guards.get(id(x), ()))
                 if key not in kept: kept[key] = found = next((y for y in (falls(t.wide, positive, x, y, moved, numbers.get(m.get("name"), {}), budget, len(there) == 1, guards.get(id(x), ())) for y in there) if y is not None), None)
@@ -2576,6 +2633,23 @@ def fallen(t):
                 t.falls.append((x, found[0]))
                 for n in found[1]: t.fell[id(n)] = found[0]
     return t.falls
+
+
+NUMBERED = "a number with a size of its own as an index, in a vector or an array that begins below 0 (`v[2'd2]` with a `logic [5:-2] v`): Verilator, and this circuit, work out the position with the bits of that number alone, and another place is read or written"
+
+
+def elsewhere(wide, x, at, source, named):
+    """the selection x, that starts at the position `at`, does not start where the index of the source says, a number that is one of a vector that begins below 0. named: {name of a parameter or of an `enum`: its value}"""
+    k = source["bitp"][0]; d = wide.at.get(x["fromp"][0].get("dtypep"), {}); m = re.fullmatch(r"\[?(-?\d+):(-?\d+)\]?", d.get("declRange") or d.get("range") or ""); bits = 0
+    if at is None or not m or min(a := int(m[1]), b := int(m[2])) >= 0: return False
+    while k["type"] == "CASTPARSE" and (n := number(k["dtp"][0])): bits = n if not bits else min(bits, n); k = k["lhsp"][0]   # `2'(1)` has the sign of what is in it
+    if k["type"] in ("VARREF", "PARSEREF", "ENUMITEMREF"): k = named.get(k["name"], {})
+    if k.get("type") != "CONST" or (v := number(k)) is None or not (size := re.match(r"(?:(\d+)'|\?32\?)(s?)", k["name"])) or not (size[1] or bits): return False   # one without a size has 32 bits, that are always enough
+    bits = bits or int(size[1]); v &= ones(bits); v -= (v >> bits - 1 << bits) if size[2] else 0; low, top = sorted((a, b)); w = width(wide, x)
+    if not low <= v <= top: return False
+    if x["type"] == "ARRAYSEL": return at != v - low
+    if source["type"] == "SELBIT": return at != (v - low if a > b else top - v) * w
+    return a > b and v - (w - 1) * (source["type"] == "SELMINUS") >= low and at != v - low - (w - 1) * (source["type"] == "SELMINUS")
 
 
 def guarded(root):
@@ -2600,6 +2674,7 @@ def turned_wide(t, every, note):
             if "sign" in how or "negative" in how and whole.get("access") != "RD": note(SIGNLESS, x)
             if "bits" in how or "wrapped" in how and whole.get("access") != "RD": note(TURNED, x)
             if "part" in how: note(PART_BELOW, x)
+            if "number" in how: note(NUMBERED, x)
             continue
         k = x["bitp"][0] if x["type"] == "ARRAYSEL" else x["lsbp"][0]
         while k["type"] in ("SEL", "EXTEND", "MUL"): k = k["fromp"][0] if k["type"] == "SEL" else k["lhsp"][0] if k["type"] == "EXTEND" else k["rhsp"][0]

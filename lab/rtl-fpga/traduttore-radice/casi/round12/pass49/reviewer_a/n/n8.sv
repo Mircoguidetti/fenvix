@@ -1,0 +1,1 @@
+module t(input clk, input [1:0] s0, s1, input r0, input [2:0] e, input [31:0] a, b, output logic [127:0] y); logic [127:0] m; always_ff @(posedge clk) m[32'(2'(s0 + 2'd3)) * 32 +: 32] <= a; assign y = m; endmodule

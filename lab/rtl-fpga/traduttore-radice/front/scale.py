@@ -206,6 +206,34 @@ endmodule
   for (genvar c = 0; c < C; c++) begin : gb assign bv[0][c] = b[c], acc[0][c] = '0, o[c] = acc[R][c]; end
 endmodule
 """)(side(n))),
+    "a sorting network, each comparator with its pair in an array of its own": (16, lambda n: """module t #(parameter N=SIZE, W=16) (input clk, input [N-1:0][W-1:0] d, output logic [N-1:0][W-1:0] q);
+ localparam L = $clog2(N), S = L*(L+1)/2; logic [W-1:0] st [S+1][N];
+ for (genvar i=0;i<N;i++) assign st[0][i] = d[i];
+ for (genvar p=0;p<L;p++) for (genvar k=0;k<=p;k++) begin : T localparam P = 1<<p, K = P>>k, I = p*(p+1)/2+k;
+  for (genvar i=0;i<N;i++) begin : C
+   localparam bit LOW = (i >= K%P) && (((i-(K%P))/K)%2==0) && (i+K<N) && (i/(2*P)==(i+K)/(2*P)); localparam bit HIGH = (i >= K) && (i-K >= K%P) && (((i-K-(K%P))/K)%2==0) && ((i-K)/(2*P)==i/(2*P));
+   if (LOW) begin : X logic [W-1:0] o [2]; always_comb begin o[0] = st[I][i]; o[1] = st[I][i+K]; if (st[I][i] > st[I][i+K]) begin o[0] = st[I][i+K]; o[1] = st[I][i]; end end assign st[I+1][i] = o[0]; assign st[I+1][i+K] = o[1]; end
+   else if (!HIGH) assign st[I+1][i] = st[I][i]; end end
+ always_ff @(posedge clk) for (int i=0;i<N;i++) q[i] <= st[S][i]; endmodule
+""".replace("SIZE", str(n))),
+    "cells of logic, each one with its scores in an array of its own": (64, lambda n: """module t #(parameter N=SIZE, W=10) (input clk, input [N-1:0][1:0] a, b, output logic [W-1:0] q);
+ logic [W-1:0] h [N+1][N+1]; logic [W-1:0] e [N+1][N+1], f [N+1][N+1];
+ for (genvar i=0;i<=N;i++) begin assign h[i][0] = 0; assign e[i][0] = 0; assign f[i][0] = 0; if (i > 0) begin assign h[0][i] = 0; assign e[0][i] = 0; assign f[0][i] = 0; end end
+ for (genvar r=1;r<=N;r++) for (genvar c=1;c<=N;c++) begin : C logic [W-1:0] s [3];
+  always_comb begin
+   s[0] = a[r-1] == b[c-1] ? h[r-1][c-1] + 2 : h[r-1][c-1] > 1 ? h[r-1][c-1] - 1 : 0;
+   s[1] = h[r][c-1] > 3 ? h[r][c-1] - 3 : 0; if (e[r][c-1] > s[1] + 1) s[1] = e[r][c-1] - 1;
+   s[2] = h[r-1][c] > 3 ? h[r-1][c] - 3 : 0; if (f[r-1][c] > s[2] + 1) s[2] = f[r-1][c] - 1;
+   if (s[1] > s[0]) s[0] = s[1]; if (s[2] > s[0]) s[0] = s[2]; end
+  assign h[r][c] = s[0]; assign e[r][c] = s[1]; assign f[r][c] = s[2]; end
+ always_ff @(posedge clk) q <= h[N][N]; endmodule
+""".replace("SIZE", str(side(n)))),
+    "a rotator written in one stage for each bit of its shift": (64, lambda n: """module t #(parameter N = SIZE, L = $clog2(N))(input clk, input [N-1:0][7:0] d, input [L-1:0] sh, output logic [N-1:0][7:0] o);
+  logic [L:0][N-1:0][7:0] t; assign t[0] = d;
+  for (genvar i = 0; i < L; i++) for (genvar j = 0; j < N; j++) begin : g assign t[i+1][j] = sh[i] ? t[i][(j + (1 << i)) % N] : t[i][j]; end
+  always_ff @(posedge clk) o <= t[L];
+endmodule
+""".replace("SIZE", str(n))),
 }
 
 

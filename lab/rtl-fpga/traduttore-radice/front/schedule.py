@@ -8,7 +8,7 @@ import json
 import os
 import re
 
-from tree import Stop, children, number, walk
+from tree import Stop, children, number, unspaced, walk
 
 DELAYED = r"(^|\.)__V[dD]ly"   # names that Verilator makes for the values of <= that have not arrived yet
 TEMPORARY = r"(^|\.)__V"
@@ -42,7 +42,7 @@ class Schedule:
         self.names, self.twins, self.writers, self.families, self.placed, self.known, self.halves = {}, set(), {}, {}, {}, {}, {}   # placed: name -> {place in the source: steps}; name -> steps that write it; name of the source -> names of the C++ that take part in writing it with <=
         self.cuts, self.steps, self.act, functions, found = set(), [], 0, {}, glob.glob(os.path.join(folder, "Vt_*_sched.tree.json"))
         if len(found) != 1: return
-        with open(found[0]) as h: root = json.load(h)
+        root = json.loads(unspaced(found[0]))
         stack, bodies = [root], {}; self.names = {n["addr"]: n["name"] for n in walk(root) if n["type"] == "VARSCOPE"}   # with the module, that a VARREF may leave out
         self.twins = {x for x, k in collections.Counter(self.names.values()).items() if k > 1}   # `\s.t ` and the `t` of the instance `s`
         while stack:

@@ -1,0 +1,1 @@
+module sb13(input clk, input [15:0] a, input we, input [3:0] ad, output logic [15:0] q); logic [15:0] m [16]; initial for (int i = 0; i < 16; i++) m[i] = i * 3; always_ff @(posedge clk) begin if (we) m[ad] <= a; q <= m[ad]; end endmodule

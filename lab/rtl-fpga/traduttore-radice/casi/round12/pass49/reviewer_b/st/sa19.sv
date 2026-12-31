@@ -1,0 +1,1 @@
+module sa19(input clk, input [15:0] a, output logic [4:0] n, output logic [15:0] g); always_comb begin logic [15:0] t; t = a; n = 0; while (t != 0) begin n++; t = t & (t - 1); end end assign g = a ^ (a >> 1); endmodule

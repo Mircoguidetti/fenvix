@@ -1,0 +1,1 @@
+module sb18(input clk, input [7:0] a, output logic [7:0] q); generate genvar i; for (i = 7; i >= 0; i = i - 1) begin : b if (i % 2) assign q[i] = a[i]; else begin wire t; assign t = a[i] ^ a[i+1]; assign q[i] = b[i+1].x; end wire x = a[7-i]; end endgenerate endmodule

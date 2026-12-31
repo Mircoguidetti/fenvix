@@ -1,0 +1,1 @@
+module jr04(input clk, input en, input [1:0] u, input [3:0] a, b, output logic [3:0] y); always_comb begin y = a; for (int i = 0; i < 3; i++) begin if (u != 2) begin y = y + b; if (u != 2) y = y ^ 1; else continue; end y = y + 1; end end endmodule

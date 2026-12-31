@@ -1,0 +1,1 @@
+module sd11(input clk, we, input [1:0] a, input [2:0] b, input [11:0] d, output logic [11:0] q, output [3:0] y); logic [11:0] m [3][5]; always_ff @(posedge clk) begin if (we && a < 3 && b < 5) m[a][b] <= d; q <= m[~a][b]; end assign y = m[a][~b][b +: 4]; endmodule

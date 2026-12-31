@@ -205,7 +205,8 @@ class Reader:
     def shift(self, n, t, a, b):
         if "w" in (a[0], b[0]): return self.kind(n)
         self.need(n, b, 32); k, low, high, right = a; first, last = (max(0, min(x, 63)) for x in (b[1], b[2])); last = min(last, max(self.width(n), 1, self.width(n["lhsp"][0]) if n["type"] == "SHIFTR" else 1) - 1); first = min(first, last)   # `(IData)(f >> 32)` has 32 bits, and what it moves has 64
-        if t == "SHIFTL": return self.made(n, k, min(low << last, low), high << last, right) if k != "u" or self.width(n) > 32 or high << last <= FULL[k][1] else (k, 0, FULL[k][1], right)
+        up = right + first if right < ALL and n["type"] == "SHIFTL" else right   # the bits that come in from below are 0. Not for the two sides of a concatenation: the JSON gives the lower one the bits of its type, that may be more than its own (`{x, d}` of 40 bits, with 8 of d)
+        if t == "SHIFTL": return self.made(n, k, min(low << last, low), high << last, up) if k != "u" or self.width(n) > 32 or high << last <= FULL[k][1] else (k, 0, FULL[k][1], up)
         return k, min(low >> last, low >> first), high >> first, right if right == ALL else max(0, right - last)
 
     def other(self, n, sides=None):

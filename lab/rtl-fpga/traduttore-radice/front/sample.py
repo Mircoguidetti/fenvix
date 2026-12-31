@@ -76,7 +76,7 @@ def modules(path):
         except subprocess.TimeoutExpired: return []
         found = glob.glob(os.path.join(folder, "*.tree.json"))
         if r.returncode or not found: return []
-        with open(found[0]) as h: root = json.load(h)
+        root = json.loads(tree.unspaced(found[0]))
         out = []
         for m in root["modulesp"]:
             ways = {v.get("direction") for v in m.get("stmtsp", []) if v.get("type") == "VAR"}

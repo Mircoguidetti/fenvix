@@ -1,0 +1,1 @@
+module jp05(input clk, input push, full, input [3:0] w, d, output logic [3:0] y); always_comb begin y = d; for (int i = 0; i < 3; i++) begin if (push) begin y = y + i; if (push) begin y = y ^ w; break; end end y = y + 1; end end endmodule

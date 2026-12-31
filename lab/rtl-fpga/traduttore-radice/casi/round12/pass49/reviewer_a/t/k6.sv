@@ -1,0 +1,2 @@
+//TOP t
+module t(input clk, input [63:0][15:0] d, output logic [63:0][15:0] q); logic [63:0][15:0] s; logic [15:0] x; always_comb begin s = d; for (int p=1;p<64;p=p*2) for (int k=p;k>=1;k=k/2) for (int j=k%p;j+k<64;j=j+2*k) for (int i=0;i<k;i++) if (i+j+k<64 && (i+j)/(p*2)==(i+j+k)/(p*2)) if (s[i+j] > s[i+j+k]) begin x = s[i+j]; s[i+j] = s[i+j+k]; s[i+j+k] = x; end end always_ff @(posedge clk) q <= s; endmodule
