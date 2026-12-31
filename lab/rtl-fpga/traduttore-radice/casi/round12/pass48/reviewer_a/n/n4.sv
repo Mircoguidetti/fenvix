@@ -1,0 +1,1 @@
+module t(input logic [7:0] a, output logic [7:0] y, output logic e); always_comb begin e = 0; y = a; for (int i = 0; i < 8; i++) begin if (!e) y[i] = ~a[i]; else for (int j = 0; j < 8; j++) y[j] = a[7-j]; end end endmodule

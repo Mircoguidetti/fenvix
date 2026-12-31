@@ -1,0 +1,5 @@
+// lzc tree parametric by generate, popcount via recursion function, normaliser both ways, width casts
+module lz #(parameter W=16)(input [W-1:0] a, output [$clog2(W)-1:0] n, output z); localparam L=$clog2(W); wire [W-1:0] s[0:L]; assign s[0]=a; genvar k; for (k=0;k<L;k=k+1) begin : g localparam H = W >> (k+1); assign n[L-1-k] = ~|s[k][W-1 -: H]; assign s[k+1] = n[L-1-k] ? s[k] << H : s[k]; end assign z = ~s[L][W-1]; endmodule
+module t(input clk, input signed [15:0] a, input [4:0] e, output reg [10:0] m, output reg [5:0] x, output reg s, output [4:0] pc, output [15:0] rv); wire [15:0] u = a[15] ? ~a + 1'b1 : a; wire [3:0] n; wire z; lz #(16) l(u, n, z); wire [15:0] nn = u << n; wire g = nn[4], st = |nn[3:0]; wire [11:0] r = {1'b0, nn[15:5]} + (g & (st | nn[5]));
+ always @(posedge clk) begin s <= a < 0; m <= z ? 0 : r[11] ? r[11:1] : r[10:0]; x <= z ? 0 : e + 6'd16 - n + r[11]; end
+ function automatic [4:0] pop(input [15:0] v, input int w); if (w == 1) return v[0]; return pop(v & ((1<<(w/2))-1), w/2) + pop(v >> (w/2), w/2); endfunction assign pc = pop(a, 16); assign rv = {<<{a}}; endmodule

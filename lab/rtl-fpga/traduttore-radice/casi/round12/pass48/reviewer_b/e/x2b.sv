@@ -1,0 +1,5 @@
+// parametrised ram wrapper: generate selection, wmask by bit, ecc bits, init to value by loop, output register w/ enable
+module ram #(parameter int unsigned DW=12, AW=3, parameter bit [DW-1:0] INIT='1)(input logic clk, input logic cs, input logic [DW-1:0] wm, input logic we, input logic [AW-1:0] a, input logic [DW-1:0] d, output logic [DW-1:0] q); logic [DW-1:0] mem [2**AW]; initial for (int i=0;i<2**AW;i++) mem[i]=0; 
+ always_ff @(posedge clk) if (cs) begin if (we) mem[a] <= (d & wm) | (mem[a] & ~wm); q <= we ? INIT : mem[a]; end endmodule
+module t(input logic clk, rst, input logic [1:0] cs, input logic we, input logic [3:0] a, input logic [11:0] d, wm, output logic [11:0] q, output logic [3:0] sel); logic [11:0] x[2]; logic [1:0] csq; for (genvar i=0;i<2;i++) ram #(.INIT(i ? 12'habc : 12'hfff)) u(.clk, .cs(cs[i] && a[3]==i), .wm, .we, .a(a[2:0]), .d, .q(x[i]));
+ always_ff @(posedge clk) if (rst) csq<=0; else csq <= {cs[1]&a[3], cs[0]&~a[3]}; always_comb unique case (csq) inside 2'b?1: q = x[0]; 2'b10: q = x[1]; default: q = '0; endcase assign sel = {csq, 2'($clog2(9))}; endmodule

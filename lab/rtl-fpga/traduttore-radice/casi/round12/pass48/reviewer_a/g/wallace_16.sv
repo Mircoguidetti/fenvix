@@ -1,0 +1,1 @@
+module t #(N=16)(input logic clk, input logic [N-1:0] a, b, output logic [2*N-1:0] y); logic [2*N-1:0] c, s, x, t; always_comb begin c = 0; s = 0; for (int i = 0; i < N; i++) begin x = b[i] ? (2*N)'(a) << i : 0; t = s ^ c ^ x; c = ((s & c) | (s & x) | (c & x)) << 1; s = t; end end always_ff @(posedge clk) y <= s + c; endmodule

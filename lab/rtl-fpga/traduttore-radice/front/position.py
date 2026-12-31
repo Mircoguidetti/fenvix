@@ -54,6 +54,16 @@ def once(n):
     return number(n["countp"][0]) == 1
 
 
+def uncut(n, w):
+    """w without the cut that Verilator has moved from a cast to what is inside it: `2'(p - z[c])` is by now `p[1:0] - z[c][1:0]`. n: the same as the source writes it, a variable, an element of an array or a field"""
+    if w["type"] != "SEL" or number(w["lsbp"][0]) != 0: return w
+    x = y = w["fromp"][0]; op = n["type"]
+    if op == "VARREF": return x if x["type"] == "VARREF" and x["name"].split(".")[-1] == n["name"] else w
+    if op == "MEMBERSEL": return x if x["type"] in ("SEL", "STRUCTSEL") else w
+    while op == "SELBIT" and n["type"] == "SELBIT" and y["type"] == "ARRAYSEL": n, y = n["fromp"][0], y["fromp"][0]
+    return x if op == "SELBIT" and n["type"] == y["type"] == "VARREF" else w   # `z[c][0]` is one bit by itself
+
+
 class Index:
     """an index as the source writes it next to what Verilator has made of it (the tree of its pass `width`, wide). leaves: {text: (its name in the code, its bits, its values if they are not all those)}; numbers: the parameters of the module; sure: nobody
     doubts that the two are the same index: otherwise their numbers have to be the same"""
@@ -88,12 +98,13 @@ class Index:
 
     def standard(self, n, w):
         """(own bits, sign, function (bits, sign that everything around it has) -> name of its value) of n, an expression of the source; w: the same one in the other tree, or the number that Verilator has already made of it"""
-        op, w = n["type"], bare(w); inside = lambda k: self.standard(n[k][0], w if w["type"] == "CONST" else w[k][0])   # noqa: E731
+        op, w = n["type"], uncut(n, bare(w)); inside = lambda k: self.standard(n[k][0], w if w["type"] == "CONST" else w[k][0])   # noqa: E731
         if op in ("SIGNED", "UNSIGNED"): a, s, f = self.standard(n["lhsp"][0], w); x = f(a, s); sign = op == "SIGNED"; return a, sign, lambda to, s: self.wider(x, a, to, s and sign)
         if op in ("CAST", "CASTPARSE"):
             to = (n.get("dtp") or n.get("childDTypep") or [{}])[0]; size, sign = number(to) or KEYWORDS.get(to.get("keyword")) or self.numbers.get(to.get("name")) if to.get("type") in ("CONST", "VARREF", "BASICDTYPE") else None, to.get("type") == "BASICDTYPE"
             if w["type"] == "CASTWRAP": size, sign, w = self.bits(w), self.positive(self.wide, w), w["lhsp"][0]
             elif to.get("type") == "BASICDTYPE": raise Unknown
+            if not size and to.get("type") and not to["type"].endswith("DTYPE"): size = self.bits(w)   # `$clog2(N)'(x)`, `(W + 1)'(x)`: Verilator has worked it out. Without more bits than x has, x is worth the same
             if not size or size > 64: raise Unknown
             if w["type"] == "SEL" and not number(w["lsbp"][0]) and w["fromp"][0]["type"] != "VARREF" or w["type"] == "SEL" and self.bits(w) == size and n.get("lhsp", [{}])[0].get("type") not in ("SELBIT", "SELEXTRACT", "SELPLUS", "SELMINUS", "MEMBERSEL"): w = w["fromp"][0]
             a, s, f = self.standard((n.get("lhsp") or n["fromp"])[0], w); x = self.wider(f(max(a, size), s), max(a, size), size, False); sign = sign if to.get("type") in ("BASICDTYPE", "REFDTYPE") else s; return size, sign, lambda to, t: self.wider(x, size, to, t and sign)

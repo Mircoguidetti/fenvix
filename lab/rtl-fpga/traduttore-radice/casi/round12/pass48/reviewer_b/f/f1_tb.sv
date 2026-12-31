@@ -1,0 +1,1 @@
+module tb; logic clk=0; logic [65:0] y; t u(clk,8'hb7,8'shb7,4'd9,16'hbeef,3'd5,1'b0,1'b1,y); initial begin #1; for (int i=0;i<66;i++) if (y[i] !== 1'b1) $display("BAD %0d", i); $finish; end endmodule

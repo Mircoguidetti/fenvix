@@ -1,0 +1,2 @@
+module q_ex_2060000127(input logic clk, push, pop, full, empty, input logic [2:0] k, input logic [7:0] a, w, output logic [7:0] y, q);
+logic [7:0] nx; always_comb begin nx = w; for (int i = 0; i < 3; i++) begin nx = nx + 1; nx = nx >> 1; if (empty) begin if ((!(pop) && !(empty))) begin if (!(pop)) continue; if (!(push)) break; nx = nx >> 1; end end nx = nx + 8'd1; end y = nx; end always_ff @(posedge clk) q <= y; endmodule

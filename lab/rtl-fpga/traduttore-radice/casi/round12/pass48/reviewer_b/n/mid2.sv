@@ -1,0 +1,1 @@
+module t(input clk, input ce, we, input [17:0] a, input [15:0] be, input [127:0] d, output reg [127:0] q); reg [127:0] m [0:262143]; integer i; always @(posedge clk) if (ce) begin if (we) for (i=0;i<16;i=i+1) if (be[i]) m[a][8*i +: 8] <= d[8*i +: 8]; if (!we) q <= m[a]; end endmodule

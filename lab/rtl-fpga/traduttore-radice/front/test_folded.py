@@ -19,7 +19,7 @@ class Shape:
 
 
 def runner(g, shape):
-    r = Runner.__new__(Runner); r.g, r.halfway, r.asked, r.covered, r.sure, r.folds, r.scans = g, set(), {}, {}, {}, {}, {}; r.shape = lambda v: shape; return r
+    r = Runner.__new__(Runner); r.g, r.halfway, r.asked, r.covered, r.sure, r.folds, r.scans = g, set(), {}, {}, {}, {}, {}; r.made, r.led = (None, ()), {}; r.shape = lambda v: shape; return r
 
 
 def main(seconds=20, seed=1):

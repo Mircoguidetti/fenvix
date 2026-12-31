@@ -1,0 +1,1 @@
+module t #(N=16)(input logic clk, input logic [N-1:0][7:0] a, output logic [N-1:0][7:0] y); logic [7:0] s [N]; logic [7:0] k; int j; always_comb begin for (int i = 0; i < N; i++) s[i] = a[i]; for (int i = 1; i < N; i++) begin k = s[i]; for (j = i - 1; j >= 0; j--) begin if (s[j] <= k) break; s[j+1] = s[j]; end s[j+1] = k; end for (int i = 0; i < N; i++) y[i] = s[i]; end endmodule

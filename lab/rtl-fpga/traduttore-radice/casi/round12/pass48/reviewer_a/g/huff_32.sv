@@ -1,0 +1,1 @@
+module t #(N=32)(input logic clk, input logic [N-1:0][3:0] ln, input logic [N-1:0][7:0] cd, output logic [N*8-1:0] o, output logic [15:0] tt); logic [N*8-1:0] b; logic [15:0] p; always_comb begin b = 0; p = 0; for (int i = 0; i < N; i++) begin b |= (N*8)'(cd[i] & ((9'd1 << ln[i]) - 9'd1)) << p; p += 16'(ln[i]); end end always_ff @(posedge clk) begin o <= b; tt <= p; end endmodule

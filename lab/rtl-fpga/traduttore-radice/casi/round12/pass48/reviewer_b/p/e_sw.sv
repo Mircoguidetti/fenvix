@@ -1,0 +1,2 @@
+// 64 x 64 edit distance worked out in logic
+module t(input clk, input [63:0][1:0] a, b, output logic [7:0] d); logic [7:0] m[65][65]; function automatic logic [7:0] mn(input logic [7:0] x, y); return x < y ? x : y; endfunction always_comb begin for (int i=0;i<=64;i++) begin m[i][0] = i; m[0][i] = i; end for (int i=1;i<=64;i++) for (int j=1;j<=64;j++) if (a[i-1] == b[j-1]) m[i][j] = m[i-1][j-1]; else m[i][j] = mn(mn(m[i-1][j], m[i][j-1]), m[i-1][j-1]) + 1'b1; end always_ff @(posedge clk) d <= m[64][64]; endmodule

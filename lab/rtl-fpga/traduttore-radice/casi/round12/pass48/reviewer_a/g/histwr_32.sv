@@ -1,0 +1,1 @@
+module t #(N=32, B=32)(input logic clk, rst, input logic [N-1:0] v, input logic [N-1:0][4:0] k, output logic [B-1:0][15:0] h); logic [15:0] c [B]; always_ff @(posedge clk) begin if (rst) for (int i = 0; i < B; i++) c[i] = 0; else for (int i = 0; i < N; i++) if (v[i]) c[k[i]]++; for (int i = 0; i < B; i++) h[i] <= c[i]; end endmodule

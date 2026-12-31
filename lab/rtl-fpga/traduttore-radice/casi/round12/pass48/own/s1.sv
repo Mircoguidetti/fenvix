@@ -1,0 +1,1 @@
+module s1(input logic [3:0][7:0] a, input [1:0] m, output logic [3:0][7:0] y); logic [7:0] s [4]; int j; always_comb begin for (int i = 0; i < 4; i++) s[i] = a[i]; for (j = 3; j >= 0; j--) if (s[j] < 5) break; s[j] = 9; s[j+2] = m; for (int i = 0; i < 4; i++) y[i] = s[i]; end endmodule

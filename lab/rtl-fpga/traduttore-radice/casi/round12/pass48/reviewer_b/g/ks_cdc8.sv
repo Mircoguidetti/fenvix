@@ -1,0 +1,4 @@
+module af(input wc, rc, rn, input w, r, input [15:0] d, output [15:0] q, output f, e); reg [15:0] m[0:7]; reg [3:0] wb, rb, wg, rg, w1, w2, r1, r2; wire [3:0] wn = wb + (w&~f), rnn = rb + (r&~e); always @(posedge wc or negedge rn) if (!rn) begin wb<=0; wg<=0; r1<=0; r2<=0; end else begin wb<=wn; wg<=wn^(wn>>1); r1<=rg; r2<=r1; end always @(posedge rc or negedge rn) if (!rn) begin rb<=0; rg<=0; w1<=0; w2<=0; end else begin rb<=rnn; rg<=rnn^(rnn>>1); w1<=wg; w2<=w1; end
+ assign f = wg=={~r2[3:2],r2[1:0]}, e = rg==w2; always @(posedge wc) if (w&~f) m[wb[2:0]]<=d; assign q=m[rb[2:0]]; endmodule
+module t(input ca, cb, cc, rn, input [2:0] w, r, input [15:0] d, output [2:0][15:0] q, output [2:0] f, e); for (genvar i=0;i<3;i++) begin : x wire wc = i%3==0 ? ca : i%3==1 ? cb : cc; wire rc = i%3==0 ? cb : i%3==1 ? cc : ca; af u(wc, rc, rn, w[i], r[i], d^16'(i), q[i], f[i], e[i]); end endmodule
+//CLK=ca=2,cb=4,cc=6

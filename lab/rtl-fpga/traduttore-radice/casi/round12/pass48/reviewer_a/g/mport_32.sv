@@ -1,0 +1,1 @@
+module t #(N=32, L=$clog2(N), P=8)(input logic clk, rst, input logic [P-1:0] w, input logic [P-1:0][L-1:0] wa, ra, input logic [P-1:0][15:0] d, output logic [P-1:0][15:0] q); logic [15:0] m [N]; always_ff @(posedge clk) begin for (int p = 0; p < P; p++) begin q[p] <= m[ra[p]]; if (w[p]) m[wa[p]] = d[p]; end if (rst) for (int i = 0; i < N; i++) m[i] = 0; end endmodule

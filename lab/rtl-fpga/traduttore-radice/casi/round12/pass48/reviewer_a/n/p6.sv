@@ -1,0 +1,2 @@
+module sub(input logic clk, rst_n, input logic en = 1'b1, input logic [3:0] d, output logic [3:0] q); always_ff @(posedge clk or negedge rst_n) if (!rst_n) q <= 0; else if (en) q <= d; endmodule
+module t(input logic clk, rst_n, e, f, input logic [3:0] d, output logic [3:0] q, output logic [3:0] z); logic en; assign en = e & f; sub u(.clk, .rst_n, .en, .d, .q); logic r; always_ff @(posedge clk or negedge rst_n) if (!rst_n) r <= 0; else r <= e; sub w(.clk, .rst_n, .en(r), .d, .q(z)); endmodule

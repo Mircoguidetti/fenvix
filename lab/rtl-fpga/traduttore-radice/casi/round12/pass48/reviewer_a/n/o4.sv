@@ -1,0 +1,1 @@
+module t(input logic clk, input logic [2:0] k, r, input logic [7:0] a, output logic [7:0] y, z); logic [7:0] m; always_ff @(posedge clk) m = m + a; assign z = m; logic [7:0] u [2]; assign u[0] = a; assign u[1] = z; always_ff @(posedge clk) begin logic [7:0] s; s = u[0]; for (int i = 1; i < 2; i++) if (u[i] > s) s = u[i]; y <= s; end endmodule

@@ -1438,9 +1438,11 @@ def defaults(t, first, at, note):
         if v.get("addr") in seen: return set()   # a module that has itself inside gives them to itself
         seen.add(v.get("addr", id(n)))
         return set().union(*(full(x, seen) for x in (*v["valuep"], *at.get(("given", v["addr"]), ())))) if v.get("valuep") and untyped(v) else {n.get("name") == "'1"}
+
+    def one(n): return any(map(one, (n["thenp"][0], n["elsep"][0]))) if n["type"] == "COND" and value(n) is None else value(n) in (1, None)
     for x, v in every:
         a, b = full(x), full(d := v["valuep"][0])
-        if any((s := t.wide.shape(k)) is None or s.width > 1 for k in declared(t, v)) and (True in a and False in b and value(d) in (1, None) or False in a and True in b and value(x) in (1, None)): note(ONES, x)
+        if any((s := t.wide.shape(k)) is None or s.width > 1 for k in declared(t, v)) and (True in a and False in b and one(d) or False in a and True in b and one(x)): note(ONES, x)
     for x, v in typed:   # `parameter int P = 200 + 55` and `.P(-8'sd1)`
         if v["valuep"][0]["type"] == "CONST": continue
         w, s = kind(x); a, b = value(x), value(v["valuep"][0])

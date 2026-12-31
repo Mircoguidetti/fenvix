@@ -5,7 +5,7 @@ import random
 
 ROWS = ("[N-1:0][W-1:0] {}", "[W-1:0] {} [N]", "[N*W-1:0] {}")
 SQUARES = ("[N-1:0][N-1:0][W-1:0] {}", "[W-1:0] {} [N][N]", "[N-1:0][W-1:0] {} [N]", "[N*N*W-1:0] {}")
-STEPS = ("cells", "row", "search", "corner", "line", "read", "scatter", "gather", "sum", "shift", "pack", "swap", "grant", "most", "clear", "column")
+STEPS = ("cells", "row", "search", "corner", "line", "read", "scatter", "gather", "sum", "shift", "pack", "swap", "grant", "most", "clear", "column", "route")
 
 
 class Loops:
@@ -38,6 +38,7 @@ class Loops:
         if what == "swap": return f"for (int i = {pick('01')}; i < N - 1; i += 2) if ({row(x, 'i')} > {row(x, 'i + 1')}) begin t = {row(x, 'i')}; {row(x, 'i')} {op} {row(x, 'i + 1')}; {row(x, 'i + 1')} {op} t; end"
         if what == "grant": return f"{both}begin k = L'(j){pick(('', ' + p'))}; if ({pick(('rq[i][k]', 'rq[k][i]', 'hit[k]'))} && !busy[k]) begin busy[k] = 1; {row(x, 'i')} {op} {pick(('a[k]', 'W' + chr(39) + '(k)'))}; break; end end"
         if what == "most": return f"t = 0; k = 0; {each}if ({row(x, 'i')} {pick(('>', '>='))} t) begin t = {row(x, 'i')}; k = L'(i); end {row(y, 'k')} {op} t;"
+        if what == "route": return f"for (int s = 0; s < L; s++) for (int i = 0; i < N / 2; i++) begin if (hit[i]) {cell(m, 's + 1', '2 * i + 32' + chr(39) + '(a[i][s % W])')} {op} {cell(m, 's', 'i')}; {cell(m, 's + 1', '2 * i + 32' + chr(39) + '(!a[i][s % W])')} {op} {cell(m, 's', 'i + N / 2')}; end"   # the switches of a butterfly network
         return f"if (clr) {both}{cell(m, 'i', 'j')} {op} '0;"
 
     def text(self, name, n):

@@ -130,7 +130,7 @@ class Members:
 
     def place(self, name, original):
         """C++ expression; None if Verilator has removed the variable or if two have the same name"""
-        c = self.found.get(name, [])
+        c = self.found.get(name) or self.found.get(re.sub(r"^(__V(?:func|task)_)(.+\.)", r"\2\1", name), [])   # what a function called in a module that is not inlined leaves: the name of the module comes first there
         if len(c) > 1: c = [x for x in c if re.search(r"(?:\.|__DOT__|__PVT__)" + re.escape(original) + "$", x)]
         return c[0] if len(c) == 1 else None
 
